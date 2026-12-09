@@ -96,3 +96,12 @@ a new reader or schema. Developer context and impact analysis retain
 historical fields for old revisions; current records contain no REQ edges.
 Verify active contracts and historical compatibility in the existing
 source tests before requesting CAD qualification.
+
+Focused run 48248150635: all selected source layers passed (1656 unit,
+164 integration); documentation and build module checks passed. The
+verification module found one obsolete assertion expecting requirement
+records in the current Box developer context. Pages found a layout test
+copying the deleted file and two broken documentation-map links. Update
+those consumers and retain the existing checks for reverse navigation,
+source authority, relative links and historical requirement validation.
+No CAD tests were requested or executed.

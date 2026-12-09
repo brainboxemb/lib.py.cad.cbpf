@@ -24,6 +24,8 @@ def test_dhf_is_the_single_current_authority(tmp_path: Path) -> None:
     assert (docs / "dhf/changes").is_dir()
     assert not (docs / "dhf/api").exists()
     assert not (docs / "notes/specifications").exists()
+    assert not (docs / "dhf/requirements").exists()
+    assert (docs / "notes/archive/repository-requirements.md").is_file()
 
     operations = load_contract(ROOT)
     ids = specification_api_ids(ROOT, operations)
@@ -37,11 +39,39 @@ def test_dhf_is_the_single_current_authority(tmp_path: Path) -> None:
     (legacy / "step.txt").write_text(step_name(ROOT) + "\n")
     for name in ("specifications", "verification"):
         shutil.copytree(docs / "dhf" / name, old / name)
-    shutil.copyfile(docs / "dhf/requirements/README.md", old / "requirements.md")
     historic = load_specifications(legacy, ids)
     assert historic is not None
     expected = json.loads(json.dumps(current).replace("docs/dhf/", "docs/"))
     assert historic == expected
+    assert all(
+        "refines" not in clause
+        for family in current["families"]
+        for clause in family["specifications"]
+    )
+
+    # Older sources may still contain repository requirement links.
+    shutil.copyfile(
+        docs / "notes/archive/repository-requirements.md", old / "requirements.md"
+    )
+    box = old / "specifications/primitives3d/box.yml"
+    original = box.read_text(encoding="utf-8")
+    box.write_text(
+        original.replace(
+            "  - id: SPEC-BOX-GEOMETRY\n",
+            "  - id: SPEC-BOX-GEOMETRY\n    refines: [REQ-010]\n",
+        ),
+        encoding="utf-8",
+    )
+    historic_with_link = load_specifications(legacy, ids)
+    assert historic_with_link is not None
+    family = next(
+        row for row in historic_with_link["families"] if row["key"] == "primitives3d/box"
+    )
+    clause = next(
+        row for row in family["specifications"] if row["id"] == "SPEC-BOX-GEOMETRY"
+    )
+    assert clause["refines"] == ["REQ-010"]
+    box.write_text(original, encoding="utf-8")
 
     # Never read a second, competing authority.
     (legacy / "docs/dhf").mkdir()
@@ -112,7 +142,7 @@ def test_active_documentation_map_has_resolvable_relative_links() -> None:
         docs / "notes/plan.md",
         docs / "notes/handoff.md",
         *sorted((dhf / "architecture").glob("*.md")),
-        *sorted((dhf / "requirements").glob("*.md")),
+        docs / "notes/archive/repository-requirements.md",
         *sorted((dhf / "risks").glob("*.md")),
     ]
     broken = []

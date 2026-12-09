@@ -5,7 +5,6 @@ documentation convention, not a claim of regulatory compliance.
 
 | Location | Role |
 | --- | --- |
-| [requirements](requirements/README.md) | Current system requirements (REQ) |
 | [architecture](architecture/README.md) | Current ownership and dependency boundaries |
 | [testing](architecture/testing.md) | Current test ownership and review rules |
 | [traceability](architecture/traceability.md) | Current specification-led relationship model |
@@ -15,6 +14,9 @@ documentation convention, not a claim of regulatory compliance.
 | [risks](risks/design-impact.md) | Design impact, constraints and deferred decisions |
 | [changes](changes/) | Numbered controlled change records, approval, scope, verification and acceptance |
 | [history](history/) | Completed product milestone reviews and accepted historical product/verification design records; not live authority |
+
+The [initial repository requirements](../notes/archive/repository-requirements.md)
+are historical development records, not current functional specifications.
 
 The public API remains at [root api/](../../api/). It is formal and not
 duplicated here. TEST identities live in test source, observed outcomes
