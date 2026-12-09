@@ -363,3 +363,27 @@ for this restricted immediate cut, not arbitrary history.
 Run 48307768773 stopped before CAD on formatting (1.9 s runner);
 apply the exact formatter output while incorporating the lineage
 audit into the next probe.
+
+### Native 2D mouth evidence and order sensitivity
+
+Run 48308060333, artifact 16287821862: static and three module
+checks passed. The 2D sketch construction proves exact initial
+lineage: 41 full cut boundary edges, 12 excluded bottom edges,
+29 mouth edges partitioned into 7,7,7,8. The provenance selector
+matches the independent geometric oracle after both successful
+mutations. Initial -X (7 edges, native 0.433 s) and +Y (7 edges,
+0.450 s) blends pass independent intermediate volumes. The third
+group (+X, 8 edges across the seam) is rejected with SMLib status
+1001 trim_leaks. No saved replay attempted. Runner 60.0 s,
+backend 14.1 s. Fail-fast prevented the 3D comparison. No
+timeout, no partial success claimed as a complete model.
+
+This differs from the earlier successful 3D probe, which placed
+the seam-split +X group last and sent the individual group indices
+in native index order. Try smaller groups first, with exact names
+only for deterministic tie-breaking, and sort live references by
+index within the group. That is a feasibility ordering experiment,
+not a new universal kernel scheduling rule. Start fresh; never
+retry an already mutated failed document. Keep both geometric
+oracles and full saved edit tests. If the experiment fails, isolate
+the order/kernel dependency before further API design.

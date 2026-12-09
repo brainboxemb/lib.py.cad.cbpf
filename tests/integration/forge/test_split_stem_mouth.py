@@ -89,8 +89,11 @@ def test_split_stem_mouth_fillet(method, native_case, forge_session, native_quer
             assert sorted(map(len, groups)) == remaining
             # Rebind each group to live indices. The names of later edges
             # can be renumbered when a seam fragment is consumed.
-            group = groups[0]
-            references = [{"body": "Stem", "index": edge["index"]} for edge in group]
+            group = min(groups, key=lambda group: (len(group), group[0]["name"]))
+            references = [
+                {"body": "Stem", "index": index}
+                for index in sorted(edge["index"] for edge in group)
+            ]
             start = time.monotonic()
             native_query(
                 backend,
