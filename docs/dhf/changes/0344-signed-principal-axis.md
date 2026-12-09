@@ -74,5 +74,18 @@ gates; do not introduce new measurement infrastructure.
 
 S132 software and Extended qualification passed. I015 permanent and
 Extended qualification passed; S132's Markdown retrospective needs
-fresh exact-head classification after I015. This preparation changes
-only a design document; no S133 code or active milestone change yet.
+fresh exact-head classification after I015. Its original branch role was
+rejected; replacement Markdown-only #743 merged at 8f691d1b and #734 closed.
+I015 review also merged at dc6edf4e. Source implementation is based on that
+DEV revision; active step remains S132 during draft feedback.
+
+## Implementation checkpoint
+
+All 47 frontend modules were screened for Axis/Vector signatures and
+normalization paths. No additional oriented vector consumers were found.
+Principal-axis-only contour mirror and rotation remain unchanged. Subtract
+unit components from positive zero so unused components serialize as zero,
+not negative zero. Reuse the canonical hole composition example and retain
+its expected IR. Add one explicit drilling specification/verification and
+focused source tests for the generic public boundaries. No new CAD test or
+backend change. No source qualification has yet been observed.
