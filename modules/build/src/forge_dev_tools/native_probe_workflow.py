@@ -26,9 +26,7 @@ def reproduce_impossible_shell(root: Path) -> None:
         check=False,
     )
     if result.returncode != 1:
-        raise RuntimeError(
-            f"Expected impossible-shell exit 1, got {result.returncode}"
-        )
+        raise RuntimeError(f"Expected impossible-shell exit 1, got {result.returncode}")
 
 
 if __name__ == "__main__":
