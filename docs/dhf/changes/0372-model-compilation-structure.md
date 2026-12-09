@@ -82,4 +82,20 @@ relocation correction, not a new root-binding policy.
 Default-branch searches of catalog, runtime and remote did not return
 direct internal compiler imports; this is not proof of absence on all
 branches. Existing documentation worker uses the public Forge path.
-No implementation or new qualification claimed by this preparation.
+## Candidate implementation and evidence
+
+A01 permanent run 48366606922 passed. The five compilation modules
+have moved; the parser file is byte-identical. Direct comparison of
+all five implementation bodies found no differences except the stated
+namespace-preserving predicate. Nine existing callers have updated
+imports, and two regression cases cover literal public factory roots
+and imported ordinary user functions. No old internal root module or
+wrapper is retained. The architecture owner map and active plan now
+reflect the integrated S136 and A01 evidence.
+
+Draft 48377426990 at 89b91448 passed 1,703 unit cases, six architecture
+tests, lint, formatting, types, test contracts and API checks in 18.4 s.
+Earlier draft runs stopped at an import formatting finding and a
+formatter difference before unit execution. Full Ready and permanent
+qualification remain required; source feedback is not CAD equivalence
+proof.
