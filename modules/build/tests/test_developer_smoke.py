@@ -1,7 +1,11 @@
 """Validate pilot command extraction and isolated mutation boundaries."""
 
+from pathlib import Path
+from unittest.mock import Mock
+
 import pytest
 
+from forge_dev_tools import developer_smoke
 from forge_dev_tools.developer_smoke import _command, _seed_zero_regression
 
 
@@ -22,3 +26,25 @@ def test_regression_requires_exact_boundary():
     for invalid in (b"unrelated", original + original):
         with pytest.raises(ValueError, match="boundary changed"):
             _seed_zero_regression(invalid)
+
+
+def test_disposable_route_does_not_inherit_launcher_import_paths(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("PYTHONPATH", "/launcher/src")
+    monkeypatch.setenv("PYTHONHOME", "/launcher")
+    monkeypatch.setenv("KEEP_ME", "yes")
+    execute = Mock(return_value=Mock(returncode=0))
+    monkeypatch.setattr(developer_smoke.subprocess, "run", execute)
+    stages: dict = {}
+    python = tmp_path / "venv/bin/python"
+    developer_smoke._execute(
+        tmp_path, tmp_path, python, "setup", ["python", "-m", "pip"], stages
+    )
+    assert execute.call_args.args[0] == [str(python), "-m", "pip"]
+    assert execute.call_args.kwargs["cwd"] == tmp_path
+    env = execute.call_args.kwargs["env"]
+    assert "PYTHONPATH" not in env
+    assert "PYTHONHOME" not in env
+    assert env["KEEP_ME"] == "yes"
+    assert stages["setup"]["returncode"] == 0
