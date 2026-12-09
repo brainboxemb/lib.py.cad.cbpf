@@ -13,7 +13,7 @@ verifications:
       - "Named diameter parameter and feature label survive; native diameter is the parameter expression."
   - id: VER-DRILL-BAD-DIAMETER
     verifies: [SPEC-DRILL-SIZE]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Try zero, negative and boolean diameter."
     criteria:
       - "Each raises ForgeError."
@@ -37,31 +37,31 @@ verifications:
       - "Native plan retains the exact original face owner; distinct receiver fails."
   - id: VER-DRILL-RADIUS
     verifies: [SPEC-DRILL-SIZE, SPEC-DRILL-EDIT]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Compare equivalent radius and diameter inputs for all four kinds, including a symbolic radius."
     criteria:
       - "All equivalent constructors agree; standard threaded diameter is absent; the only driving parameter is the authored radius and evaluated diameter is twice its value."
   - id: VER-DRILL-BAD-SIZE
     verifies: [SPEC-DRILL-SIZE]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Try seven missing, conflicting or boolean radius/diameter requests."
     criteria:
       - "Each raises ForgeError."
   - id: VER-DRILL-AFTER-FILLET
     verifies: [SPEC-DRILL-APPLY, SPEC-DRILL-FACE]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Place a hole on the filleted receiver's top datum and apply using plus, minus or union operator."
     criteria:
       - "The exact current receiver and local datum identity survive; minus and pipe are rejected."
   - id: VER-DRILL-API-OWNER
     verifies: [SPEC-DRILL-APPLY]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Inspect all four public constructors."
     criteria:
       - "Each is exported by frontend.primitives3d and implemented in its hole module."
   - id: VER-DRILL-EXTENT
     verifies: [SPEC-DRILL-EXTENT]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Compare default and explicit extent forms across all four hole families."
     criteria:
       - "Default equals through-all; depth equals explicit through_all=False; contradictory, missing, nonboolean and nonpositive depth forms fail."

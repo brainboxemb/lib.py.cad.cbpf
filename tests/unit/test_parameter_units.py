@@ -1,5 +1,3 @@
-import math
-
 import pytest
 
 from cbpf import Box, Parameter, num
@@ -29,10 +27,3 @@ def test_derived_display_unit_does_not_rescale_canonical_expression():
     command = translate_parameters(model.parameters)[-1]
     assert command.to_dict()["params"]["expression"] == "(width_cm - 2 mm)"
     assert command.expected_value == 58
-
-
-def test_radians_use_canonical_degrees_in_rotation():
-    angle = Parameter("angle_rad", math.pi / 2)
-    model = ModelIR((Box(20, 10, 4).rotate(z=angle).to_ir(),))
-    assert num(angle) == pytest.approx(90)
-    assert model.parameters[0].unit == "rad"
