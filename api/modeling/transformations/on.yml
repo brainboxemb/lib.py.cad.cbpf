@@ -5,8 +5,8 @@ summary: Place the local bottom on a target datum.
 description: |
   Place the child's local bottom on the target reference, with opposing
   outward normals. The x and y offsets follow the target's tangent axes.
-  Placement does not perform a Boolean operation. Origin and center are
-  not valid targets for on. For a composite TOP, SolidCraft resolves the
+  Placement does not perform a Boolean operation.
+  Origin and center targets are unsupported. For a composite TOP, SolidCraft resolves the
   actual top face when evaluating the model. The supported child is a Box
   or Cylinder aligned with the Cartesian axes; its target must be the same
   receiving shape in the same model or component. Other composite references are

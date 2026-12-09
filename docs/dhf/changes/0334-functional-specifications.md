@@ -305,3 +305,11 @@ and on in the current API descriptions. Only documentation changed
 after the measured pilot run; use source checks for this wording
 pass rather than repeat the targeted CAD checks. Full qualification
 and permanent acceptance remain open pending the A06 review.
+
+The source-only wording run 48252592695 passed the selected source
+layers, but Pages rejected a changed sentence that its existing API
+reader regression expects verbatim. Restore the clear original sentence
+about unsupported origin and center targets, without changing its meaning
+or weakening the test. Clarify that supported placement works in a
+standalone model as well as a component. No new CAD run is necessary for
+these wording-only corrections before the full acceptance run.
