@@ -193,6 +193,4 @@ def test_requested_groups_must_have_eligible_cases(
     assert set(report["omitted"]) == nodes - selected
     assert len(report["selected"]) == len(selected)
     assert report["requested"] == requested
-    assert report["retired"] == [
-        "step0001/tests/backend/test_mitcad.py::test_mitcad"
-    ]
+    assert report["retired"] == ["step0001/tests/backend/test_mitcad.py::test_mitcad"]
