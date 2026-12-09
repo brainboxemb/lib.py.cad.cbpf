@@ -174,6 +174,12 @@ jobs:
             echo "Explicit historical maintenance requested." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          if [[ "$REQUEST" =~ ^/build\ dev\ archive\ ([0-9a-f]{40})\ ([0-9a-f]{40})$ ]]; then
+            gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref dev \
+              -f mode=archive -f source_sha="${BASH_REMATCH[1]}" -f evidence_sha="${BASH_REMATCH[2]}"
+            echo "Explicit archive recovery requested for immutable source and evidence." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [[ "$REQUEST" == "/build main qualification" ]]; then
             gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=qualification
             echo "Explicit stable qualification requested." >> "$GITHUB_STEP_SUMMARY"

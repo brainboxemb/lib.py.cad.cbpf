@@ -1,5 +1,7 @@
 """Verify the checked-in event routing and publication trust boundary."""
 
+import os
+import subprocess
 from pathlib import Path
 
 import yaml
@@ -317,3 +319,57 @@ def test_test_lane_publication_accepts_skipped_document_ancestors():
         "needs.verify-publisher.result == 'success' && "
         "needs.render-lane.result == 'success'"
     )
+
+
+def test_history_publish_does_not_dispatch_another_workflow():
+    jobs = _workflow("history.yml")["jobs"]
+    assert jobs["publish"]["permissions"] == {
+        "contents": "write",
+        "pages": "write",
+    }
+    assert not any(
+        "gh workflow run" in step.get("run", "") for step in jobs["publish"]["steps"]
+    )
+
+
+def test_owner_archive_command_requires_exact_immutable_pair(tmp_path):
+    job = _workflow("merge-policy.yml")["jobs"]["dispatch"]
+    assert "github.actor == github.repository_owner" in job["if"]
+    assert job["permissions"] == {"actions": "write"}
+    script = job["steps"][0]["run"]
+    gh = tmp_path / "gh"
+    gh.write_text('#!/bin/sh\nprintf "%s\\n" "$@" > "$RECORDED"\n')
+    gh.chmod(0o755)
+    recorded = tmp_path / "args"
+    env = {
+        **os.environ,
+        "PATH": f"{tmp_path}:{os.environ['PATH']}",
+        "GITHUB_REPOSITORY": "owner/repo",
+        "GITHUB_STEP_SUMMARY": str(tmp_path / "summary"),
+        "RECORDED": str(recorded),
+    }
+    source, evidence = "a" * 40, "b" * 40
+    valid = f"/build dev archive {source} {evidence}"
+    subprocess.run(["bash", "-c", script], env={**env, "REQUEST": valid}, check=True)
+    assert recorded.read_text().splitlines() == [
+        "workflow",
+        "run",
+        "ci.yml",
+        "--repo",
+        "owner/repo",
+        "--ref",
+        "dev",
+        "-f",
+        "mode=archive",
+        "-f",
+        f"source_sha={source}",
+        "-f",
+        f"evidence_sha={evidence}",
+    ]
+    recorded.unlink()
+    for invalid in (valid.replace("dev", "main"), valid + "; echo bad", valid[:-1]):
+        result = subprocess.run(
+            ["bash", "-c", script], env={**env, "REQUEST": invalid}, check=False
+        )
+        assert result.returncode != 0
+        assert not recorded.exists()
