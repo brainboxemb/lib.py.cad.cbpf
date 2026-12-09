@@ -439,10 +439,10 @@ def _check_archive(
         maintenance_entries(repo, "all")
 
 
-def test_recovery_archives_investigations_and_accepted_step_atomically(
+def test_archive_keeps_published_investigations_and_rejects_missing_history(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Preserve real trees, failed evidence, research parents and qualification order."""
+    """Keep the archived research evidence and refuse to skip missing steps."""
     repo = tmp_path / "source"
     remote = tmp_path / "remote.git"
     repo.mkdir()
@@ -564,22 +564,69 @@ def test_recovery_archives_investigations_and_accepted_step_atomically(
     monkeypatch.setattr(archive, "INVESTIGATIONS", investigations)
     monkeypatch.setattr(archive, "_RECOVERY", (source, evidence))
     before = git("ls-remote", "--refs", "origin")
-    downloads = []
-    bad = True
-
-    def download(_repo, artifact, path):
-        downloads.append(artifact.artifact)
-        data = payloads[artifact.artifact]
-        path.write_bytes(b"corrupt" if bad and artifact.artifact == 1350 else data)
-
-    monkeypatch.setattr(archive, "_download_investigation", download)
-    with pytest.raises(ValueError, match="advance in accepted step order"):
-        archive_accepted(repo, source, other)
-    assert not downloads
-    with pytest.raises(ValueError, match="evidence digest differs"):
-        archive_accepted(repo, source, evidence)
+    for candidate in (other, evidence):
+        with pytest.raises(ValueError, match="advance in accepted step order"):
+            archive_accepted(repo, source, candidate)
     assert git("ls-remote", "--refs", "origin") == before
-    bad = False
+
+    # These are already published historical records, not an execution route.
+    # Construct them in the disposable Git remote and exercise the reader.
+    parent = previous
+    for step, record in investigations.items():
+        def snapshot_for(corrupt: bool) -> str:
+            files = {"identity.json": archive._identity(record).encode()}
+            files.update(
+                {
+                    archive._artifact_name(item): (
+                        b"corrupt" if corrupt else payloads[item.artifact]
+                    )
+                    for item in record.artifacts
+                }
+            )
+            entries = []
+            for name, payload in sorted(files.items()):
+                blob = subprocess.check_output(
+                    ["git", "-C", str(repo), "hash-object", "-w", "--stdin"],
+                    input=payload,
+                ).decode().strip()
+                entries.append(f"100644 blob {blob}\t{name}\n")
+            tree = subprocess.check_output(
+                ["git", "-C", str(repo), "mktree"],
+                input="".join(entries),
+                text=True,
+            ).strip()
+            parents = [
+                argument
+                for item in record.artifacts
+                for argument in ("-p", item.checkout)
+            ]
+            proof = git("commit-tree", tree, *parents, "-m", "Retained evidence")
+            return git(
+                "commit-tree",
+                record.tree,
+                "-p",
+                parent,
+                "-p",
+                record.source,
+                "-p",
+                proof,
+                "-m",
+                archive._investigation_message(step, record, proof),
+            )
+
+        with pytest.raises(ValueError, match="evidence digest differs"):
+            archive.validate_investigation(repo, step, snapshot_for(corrupt=True))
+        snapshot = snapshot_for(corrupt=False)
+        archive.validate_investigation(repo, step, snapshot)
+        git(
+            "push",
+            "--atomic",
+            "origin",
+            f"{snapshot}:refs/heads/archive/steps",
+            f"{snapshot}:refs/tags/snapshot/{step}",
+        )
+        parent = snapshot
+
     final = archive_accepted(repo, source, evidence)
     rows = maintenance_entries(repo, "all")
     assert [row["step"] for row in rows] == [
@@ -620,9 +667,7 @@ def test_recovery_archives_investigations_and_accepted_step_atomically(
         "step0136",
     ]
     published = git("ls-remote", "--refs", "origin")
-    downloads.clear()
     assert archive_accepted(repo, source, evidence) == final
-    assert not downloads
     assert git("ls-remote", "--refs", "origin") == published
     assert git("rev-parse", "HEAD") == source
     assert not git("status", "--porcelain")
