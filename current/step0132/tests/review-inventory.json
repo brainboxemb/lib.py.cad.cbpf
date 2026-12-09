@@ -407,6 +407,24 @@
   {
     "owner": "forge",
     "scope": "primary",
+    "source": "tests/integration/forge/test_body_copy_native.py",
+    "line": 15,
+    "test": "test_native_copy_retains_one_source_history_and_independent_geometry",
+    "contract": "Given: The body-copy example with a shared source and independent cuts.\nWhen: Execute, measure, save and reopen the model in SolidCraft.\nThen: Source history is shared; both named bodies retain their geometry.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "forge",
+    "scope": "primary",
+    "source": "tests/integration/forge/test_body_copy_native.py",
+    "line": 102,
+    "test": "test_native_body_name_edges",
+    "contract": "Given: A body definition and one of seven naming or placement cases.\nWhen: Execute the authored roots and inspect the resulting commands.\nThen: The names, geometry and copy commands match the case expectations.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "forge",
+    "scope": "primary",
     "source": "tests/integration/forge/test_boolean_join_edges_native.py",
     "line": 13,
     "test": "test_mirrored_join_roots_survive_later_joins_and_saved_edit",
@@ -1082,6 +1100,24 @@
   {
     "owner": "forge",
     "scope": "primary",
+    "source": "tests/integration/forge/test_parameter_sketch_move_native.py",
+    "line": 14,
+    "test": "test_native_moved_hole_parameter",
+    "contract": "Given: A plate sketch with a parameter-driven circular hole center.\nWhen: Edit the offset from -10 to 15 mm in SolidCraft.\nThen: The center changes; the radius and final plate volume match.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "forge",
+    "scope": "primary",
+    "source": "tests/integration/forge/test_parameter_transforms_native.py",
+    "line": 14,
+    "test": "test_edit_parameter_transform",
+    "contract": "Given: A box with an editable translation or rotation parameter.\nWhen: Change that parameter through the SolidCraft command interface.\nThen: Body identity and volume remain; the bounds match the new placement.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "forge",
+    "scope": "primary",
     "source": "tests/integration/forge/test_parameter_units_native.py",
     "line": 20,
     "test": "test_native_display_length_unit",
@@ -1604,24 +1640,6 @@
   {
     "owner": "native.legacy",
     "scope": "primary",
-    "source": "tests/native_legacy/test_body_copy_native.py",
-    "line": 18,
-    "test": "test_native_copy_retains_one_source_history_and_independent_geometry",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "native.legacy",
-    "scope": "primary",
-    "source": "tests/native_legacy/test_body_copy_native.py",
-    "line": 102,
-    "test": "test_native_body_name_edges",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "native.legacy",
-    "scope": "primary",
     "source": "tests/native_legacy/test_cardinal_datum_through_all_native.py",
     "line": 17,
     "test": "test_box_datum_through_cut_saved_edit",
@@ -2084,24 +2102,6 @@
     "source": "tests/native_legacy/test_parameter_publication_native.py",
     "line": 26,
     "test": "test_csg_cube_single_parameter_save_reopen",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "native.legacy",
-    "scope": "primary",
-    "source": "tests/native_legacy/test_parameter_sketch_move_native.py",
-    "line": 15,
-    "test": "test_native_moved_hole_parameter",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "native.legacy",
-    "scope": "primary",
-    "source": "tests/native_legacy/test_parameter_transforms_native.py",
-    "line": 15,
-    "test": "test_edit_parameter_transform",
     "contract": "",
     "documentation_status": "legacy-pending"
   },
