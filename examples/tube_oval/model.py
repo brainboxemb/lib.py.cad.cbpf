@@ -1,3 +1,0 @@
-from cbpf import OvalTube
-
-model = OvalTube(60, 40, 2, 30)
