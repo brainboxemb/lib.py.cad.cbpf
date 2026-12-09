@@ -146,7 +146,11 @@ def _pattern(backend, query, features, name):
 
 def _seed_edge(backend, query):
     faces = query(backend, "model.faces", {"body": "Plate"})["faces"]
-    (top,) = [f["name"] for f in faces if f.get("plane_normal") == [0, 0, 1]]
+    (top,) = [
+        f["name"]
+        for f in faces
+        if f.get("plane_normal") == pytest.approx([0, 0, 1], abs=1e-9)
+    ]
     (bore,) = [
         f["name"]
         for f in faces
@@ -199,7 +203,11 @@ def _verify(backend, query, values, *, holes=4, chamfers=4):
         ([0, 0, -1], holes, 2 * math.pi * radius),
         ([0, 0, 1], chamfers, 2 * math.pi * (radius + distance)),
     ):
-        (cap,) = [f["name"] for f in faces if f.get("plane_normal") == normal]
+        (cap,) = [
+            f["name"]
+            for f in faces
+            if f.get("plane_normal") == pytest.approx(normal, abs=1e-9)
+        ]
         circular = {
             f["name"]
             for f in faces
