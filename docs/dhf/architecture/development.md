@@ -183,6 +183,36 @@ Use its logs and JUnit reports under build/<step>/ for diagnosis.
 It replaces that local step directory; retain diagnostics separately
 before another invocation. A focused pass is exploratory feedback.
 
+### Select SolidCraft tests directly
+
+Use a branch-owned build.yml to request particular test files or directories
+relative to `tests/`. For example, with the current milestone substituted:
+
+~~~yaml
+schema: 1
+branch: issue/734-step0132-test-paths
+steps: [step0132]
+layers: [backend]
+library_tests:
+  - integration/backend/solidcraft/test_adapter_box.py
+~~~
+
+Run the existing qualification command with `--focus` on that branch,
+or open a draft PR. The list selects eligible primary tests in the
+backend layer; any selected source layers remain complete. An unknown
+path, a file with no eligible cases, or an out-of-scope request fails.
+Directory matches are deduplicated. No additional smoke tests are
+automatically added to a path request. The runner records all collected,
+selected and omitted case identities. Use `library_tests: all` or omit
+the key for the complete selected layers. No separate model group file
+is required for the active source.
+
+This is developer feedback, not qualification: Ready and permanent
+runs ignore the draft subset and execute the complete primary scope in
+ci.yml. Extended and retired test ownership remains in qualification.yml;
+retired tests do not qualify. Accepted historical group requests retain
+their original meaning.
+
 ### Source-only documentation check
 
 ```sh

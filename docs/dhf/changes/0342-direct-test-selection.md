@@ -94,3 +94,24 @@ can use the existing complete-draft rules.
 
 This design is not a qualification result. Do not merge a partial
 implementation or alter another workstream's PR.
+
+
+## Implementation checkpoint — source feedback
+
+The first draft at 4fd758d1, run 48262053955, passed the independent
+build module (318 passed, 2 skipped). Its primary source check rejected
+three formatting differences. Applied only the formatter output.
+Corrected draft c06b7db4, run 48262245110: source qualification and build
+module passed; 318 passed, 2 skipped. The new path validation and
+collection tests exercise exact selected/omitted nodes, invalid inputs,
+directory overlap, and complete draft/Ready isolation. No SolidCraft
+execution in either run.
+
+Remove the active 195-line model group file after this successful cheap
+feedback. Keep the existing historical group loader and report fields.
+The current completeness authority is qualification.yml and the actual
+collected test inventory. Request a direct composition/placement
+backend run at the current milestone before changing the milestone
+number. Compare against S131 A04's 13 requested cases and 79 additional
+automatic core/smoke cases; do not treat summed case durations as wall
+time or infer an unmeasured speedup.

@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/702-step0131-specifications
+branch: issue/734-step0132-test-paths
 steps: [step0131]
-layers: [static, unit, docs, integration]
-run_strategy: continue-on-error
+layers: [static, unit, docs, backend]
+library_tests:
+  - native_legacy/test_solidcraft_plate_composition_native.py
+  - native_legacy/test_native_placement_probe.py
