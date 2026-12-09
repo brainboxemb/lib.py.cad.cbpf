@@ -1,9 +1,8 @@
-"""Native geometry checks after editing translation and rotation parameters."""
+"""Geometry after editing translation and rotation parameters in SolidCraft."""
 
 import json
 
 import pytest
-from test_parameters_native import _query, _runtime
 
 from cbpf import Box, Parameter
 from cbpf.backend.solidcraft import SolidCraftBackend
@@ -12,8 +11,12 @@ from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.parametrize("kind", ["move", "at", "rotate", "compound_rotate"])
-def test_edit_parameter_transform(kind):
-    output, command = _runtime(f"parameter_{kind}")
+def test_edit_parameter_transform(kind, native_case, native_query):
+    """Given: A box with an editable translation or rotation parameter.
+    When: Change that parameter through the SolidCraft command interface.
+    Then: Body identity and volume remain; the bounds match the new placement.
+    """
+    output, command = native_case(f"parameter_{kind}")
     if kind == "move":
         shape = Box(20, 10, 4).move(x=Parameter("offset_mm", 0))
         name, value = "offset_mm", 30
@@ -41,7 +44,7 @@ def test_edit_parameter_transform(kind):
             (before,) = forge.measure()
             assert before.closed
             assert before.volume_mm3 == pytest.approx(800)
-            changed = _query(
+            changed = native_query(
                 backend, "parameters.change", {"name": name, "expression": value}
             )
             assert changed["errors"] == []
