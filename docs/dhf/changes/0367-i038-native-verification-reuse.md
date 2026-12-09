@@ -59,3 +59,14 @@ benchmark. Focused runner 65.635 s, backend 26.055 s. Inherited
 build request restored at 09d3f2ba. I037 merged at 6aef9ddd;
 base refreshed, full Ready evidence still required after its
 permanent qualification boundary.
+
+## S136 integration boundary
+
+Ready run 48344872862 passed on 9f337ce9 against 6aef9ddd (S133).
+S136 #808 advanced DEV to 154e257e while that run was active.
+Refresh the base and qualify the new active step0136. Do not merge
+using the previous S133 evidence. The I037 permanent primary and
+Extended both passed, but its agent publication correctly refused
+an obsolete source after DEV advanced; do not retry an obsolete
+publication. Wait for S136 permanent qualification and archive
+before any new integration.
