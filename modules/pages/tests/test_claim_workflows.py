@@ -102,7 +102,8 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
     )
     assert [step["run"] for step in steps[2:] if "run" in step] == [
         "python -I modules/common/src/forge_dev_tools/source_setup.py "
-        '--github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}',
+        '--github-env "$GITHUB_ENV" '
+        "modules/{common,verification,documentation,archive,pages}",
         "python -m forge_dev_tools.pr_output",
         'gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=test',
     ]
