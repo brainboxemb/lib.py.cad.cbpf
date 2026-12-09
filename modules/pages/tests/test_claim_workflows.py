@@ -321,21 +321,15 @@ def test_test_lane_publication_accepts_skipped_document_ancestors():
     )
 
 
-def test_ordered_recovery_only_dispatches_from_trusted_history_publish():
+def test_history_publish_does_not_dispatch_another_workflow():
     jobs = _workflow("history.yml")["jobs"]
     assert jobs["publish"]["permissions"] == {
         "contents": "write",
         "pages": "write",
-        "actions": "write",
     }
-    followup = jobs["publish"]["steps"][-1]
-    assert followup["if"] == (
-        "inputs.lane == 'dev' && (inputs.step == 'step0134' || inputs.step == 'step0135')"
+    assert not any(
+        "gh workflow run" in step.get("run", "") for step in jobs["publish"]["steps"]
     )
-    assert followup["env"]["STEP"] == (
-        "${{ inputs.step == 'step0134' && 'step0135' || 'step0136' }}"
-    )
-    assert '-f mode=append -f lane=dev -f step="$STEP"' in followup["run"]
 
 
 def test_owner_archive_command_requires_exact_immutable_pair(tmp_path):
