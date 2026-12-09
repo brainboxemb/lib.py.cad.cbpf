@@ -23,6 +23,7 @@ def test_constructor_and_single_shape():
     When: Create an instance with a length of 40 and create two more instances.
     Then: The name and authored length agree, and instances are independent.
     """
+
     @component
     class Plate:
         def __init__(self, length=20):

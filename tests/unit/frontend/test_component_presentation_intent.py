@@ -31,6 +31,7 @@ def test_existing_factory_fields_not_intercepted():
     When: Use the arguments to annotate its box.
     Then: The body receives the annotations without setting a component default.
     """
+
     @component
     class Part:
         def __init__(self, material=None, appearance=None):
