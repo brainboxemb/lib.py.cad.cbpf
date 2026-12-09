@@ -449,6 +449,34 @@ the relevant integration layer. The accepted full and permanent gates
 remain mandatory for each software milestone. No new step is allocated
 for this draft or purely editorial architecture cleanup.
 
+## S136 implementation boundary for review
+
+The first implementation slice is an internal, behavior-preserving
+separation. Introduce exact application lookup on the existing receiver
+spine, independently of applicability. Preserve the existing JOIN/CUT
+selector behavior and its diagnostic at existing call sites. Do not
+change public pattern acceptance or the serialized selector schema in
+this slice. A later reviewed change may admit exact edge modifier results
+for pattern selection, with matching encoder and decoder policies.
+
+Acceptance checks:
+
+- Exact earlier result resolves to its own application, not the latest.
+- Reusing an operand twice is ambiguous; distinct result snapshots remain
+  distinguishable.
+- Equal-valued unrelated operands do not match by equality.
+- Copy and independent receiver boundaries prevent lookup of earlier
+  private history.
+- A modifier result is identifiable internally without making it a
+  repeatable or suppressible feature.
+- Existing cut/join selection, full-spine offsets, legacy selectors and
+  suppression diagnostics retain their existing behavior.
+
+Use existing receiver-history tests and neutral IR fixtures. Run source
+checks first; retain full qualification before integration. No backend
+realization change, public capability claim or active milestone advance
+is authorized by this proposal alone.
+
 ## Review decisions still open
 
 - Which operations need identifiable results versus actual repeat,
