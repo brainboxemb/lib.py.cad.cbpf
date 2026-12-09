@@ -17,8 +17,8 @@ from cbpf import Box a = Box(30, 30, 5) b = Box(20, 20, 8).move(z=6.5) c = Box(1
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 30, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 30 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 6.5 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 13 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 8200 Min: [-15,-15,-2.5]
-Max: [15,15,15.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;a4b12fc1-8ebc-4182-afdc-e5536e188731&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 15, 15.5 ], &#34;minimum&#34;: [ -15, -15, -2.5 ], &#34;volume_mm3&#34;: 8200 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 15, 15.5 ], &#34;minimum&#34;: [ -15, -15, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8200 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed
-Source revision: 3555e92d0377154c0b580289580f858210fa4173
+Max: [15,15,15.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;c968661d-60be-457e-8cfb-8e22b7502ef0&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 15, 15.5 ], &#34;minimum&#34;: [ -15, -15, -2.5 ], &#34;volume_mm3&#34;: 8200 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 15, 15.5 ], &#34;minimum&#34;: [ -15, -15, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8200 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed
+Source revision: 154e257e8fbe91a8156857102e8d8748defd9530
 Related record Overview API Reference Union Join two solid shapes.
 a | b
 Use | between two Shapes to form a Boolean union. The result is a new composite Shape; neither original operand is changed. The &#43; operator also joins two Shapes, and additionally applies placed hole primitives. The | operator accepts solid operands only. Chain multiple unions to build one part. Parentheses specify the composition order. The result can be moved like a primitive. Composite operands retain their Boolean relationships in the SolidCraft command plan. For a &#43; b &#43; c, create a, then join b, then c. For a &#43; (b &#43; c), create b, join c, then join a. The completed right union is the SolidCraft target in the latter case; the IR retains the authored operand order. Connected unions producing one solid are supported. A union is not a group of independent objects or an assembly. Do not assume arbitrary disconnected unions are supported. Parameters a · Shape Left geometry operand. b · Shape Right geometry operand. Full API Reference
@@ -4966,7 +4966,7 @@ model = a &#43; b &#43; c
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;a4b12fc1-8ebc-4182-afdc-e5536e188731&#34;,
+  &#34;execution_id&#34;: &#34;c968661d-60be-457e-8cfb-8e22b7502ef0&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -5011,8 +5011,8 @@ model = a &#43; b &#43; c
     Execution evidenceGeometry verificationIRNative session trace
   
   Qualification context
-  step0133 · passed
-  Source revision: 3555e92d0377154c0b580289580f858210fa4173
+  step0136 · passed
+  Source revision: 154e257e8fbe91a8156857102e8d8748defd9530
   
   
 
@@ -5096,8 +5096,8 @@ from cbpf import Box a = Box(30, 30, 5) b = Box(20, 20, 8).move(z=6.5) c = Box(1
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 30, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 30 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 6.5 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 13 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 8200 Min: [-15,-15,-2.5]
-Max: [15,15,15.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;a4b12fc1-8ebc-4182-afdc-e5536e188731&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 15, 15.5 ], &#34;minimum&#34;: [ -15, -15, -2.5 ], &#34;volume_mm3&#34;: 8200 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 15, 15.5 ], &#34;minimum&#34;: [ -15, -15, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8200 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed
-Source revision: 3555e92d0377154c0b580289580f858210fa4173
+Max: [15,15,15.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;c968661d-60be-457e-8cfb-8e22b7502ef0&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 15, 15.5 ], &#34;minimum&#34;: [ -15, -15, -2.5 ], &#34;volume_mm3&#34;: 8200 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 15, 15.5 ], &#34;minimum&#34;: [ -15, -15, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8200 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed
+Source revision: 154e257e8fbe91a8156857102e8d8748defd9530
 Related record Overview API Reference Union Join two solid shapes.
 a | b
 Use | between two Shapes to form a Boolean union. The result is a new composite Shape; neither original operand is changed. The &#43; operator also joins two Shapes, and additionally applies placed hole primitives. The | operator accepts solid operands only. Chain multiple unions to build one part. Parentheses specify the composition order. The result can be moved like a primitive. Composite operands retain their Boolean relationships in the SolidCraft command plan. For a &#43; b &#43; c, create a, then join b, then c. For a &#43; (b &#43; c), create b, join c, then join a. The completed right union is the SolidCraft target in the latter case; the IR retains the authored operand order. Connected unions producing one solid are supported. A union is not a group of independent objects or an assembly. Do not assume arbitrary disconnected unions are supported. Parameters a · Shape Left geometry operand. b · Shape Right geometry operand. Full API Reference
@@ -5114,8 +5114,8 @@ from cbpf import Box a = Box(30, 30, 5) b = Box(20, 20, 8).move(z=6.5) c = Box(1
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 30, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 30 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 6.5 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 13 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 8200 Min: [-15,-15,-2.5]
-Max: [15,15,15.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;a4b12fc1-8ebc-4182-afdc-e5536e188731&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 15, 15.5 ], &#34;minimum&#34;: [ -15, -15, -2.5 ], &#34;volume_mm3&#34;: 8200 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 15, 15.5 ], &#34;minimum&#34;: [ -15, -15, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8200 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0133 · passed
-Source revision: 3555e92d0377154c0b580289580f858210fa4173
+Max: [15,15,15.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;c968661d-60be-457e-8cfb-8e22b7502ef0&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 15, 15.5 ], &#34;minimum&#34;: [ -15, -15, -2.5 ], &#34;volume_mm3&#34;: 8200 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 15, 15, 15.5 ], &#34;minimum&#34;: [ -15, -15, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8200 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed
+Source revision: 154e257e8fbe91a8156857102e8d8748defd9530
 Related record Overview API Reference Union Join two solid shapes.
 a | b
 Use | between two Shapes to form a Boolean union. The result is a new composite Shape; neither original operand is changed. The &#43; operator also joins two Shapes, and additionally applies placed hole primitives. The | operator accepts solid operands only. Chain multiple unions to build one part. Parentheses specify the composition order. The result can be moved like a primitive. Composite operands retain their Boolean relationships in the SolidCraft command plan. For a &#43; b &#43; c, create a, then join b, then c. For a &#43; (b &#43; c), create b, join c, then join a. The completed right union is the SolidCraft target in the latter case; the IR retains the authored operand order. Connected unions producing one solid are supported. A union is not a group of independent objects or an assembly. Do not assume arbitrary disconnected unions are supported. Parameters a · Shape Left geometry operand. b · Shape Right geometry operand. Full API Reference
@@ -9998,7 +9998,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/75dace25568449c3eb50e75e549a07cfc068d199/step0133/examples/triple_join/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/75dace25568449c3eb50e75e549a07cfc068d199/step0133/examples/triple_join/preview.png" alt="Native preview of Chain three boxes" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/triple_join/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/triple_join/preview.png" alt="Native preview of Chain three boxes" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10447,7 +10447,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3555e92d0377154c0b580289580f858210fa4173/examples/triple_join/model.py"><code>examples/triple_join/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/154e257e8fbe91a8156857102e8d8748defd9530/examples/triple_join/model.py"><code>examples/triple_join/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
@@ -10576,7 +10576,7 @@ No explicit example-to-verification evidence link in this projection.">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "a4b12fc1-8ebc-4182-afdc-e5536e188731",
+  "execution_id": "c968661d-60be-457e-8cfb-8e22b7502ef0",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -10618,11 +10618,11 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75dace25568449c3eb50e75e549a07cfc068d199/step0133/examples/triple_join/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75dace25568449c3eb50e75e549a07cfc068d199/step0133/examples/triple_join/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75dace25568449c3eb50e75e549a07cfc068d199/step0133/examples/triple_join/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/75dace25568449c3eb50e75e549a07cfc068d199/step0133/examples/triple_join/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/triple_join/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/triple_join/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/triple_join/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/examples/triple_join/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0133 · passed</p>
-  <p>Source revision: <code>3555e92d0377154c0b580289580f858210fa4173</code></p>
+  <p>step0136 · passed</p>
+  <p>Source revision: <code>154e257e8fbe91a8156857102e8d8748defd9530</code></p>
   
   
 </section>
@@ -10804,7 +10804,7 @@ disconnected unions are supported.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.b658f19f09f2f727e644c435109ab8aba5a912760eeaf657035e84fdf872acf3.js" integrity="sha256-tljxnwny9yfmRMQ1EJq4q6WpEnYO6vZXA16E/fhyrPM="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.52b5a5b07c8b72fbe4662333bc591d3f932ca3416f5af000cada425c8e03fe1b.js" integrity="sha256-UrWlsHyLcvvkZiMzvFkdP5Mso0FvWvAAytpCXI4D/hs="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
