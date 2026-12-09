@@ -66,6 +66,37 @@ def test_source_setup_rejects_invalid_local_closure(
         source_setup.external_requirements(packages)
 
 
+def test_test_extras_are_explicit_and_use_declared_pins(tmp_path, monkeypatch):
+    common = _project(tmp_path, "common", ["PyYAML==6.0.2"])
+    with (common / "pyproject.toml").open("a", encoding="utf-8") as stream:
+        stream.write(
+            "\n[project.optional-dependencies]\n"
+            'test = ["pytest==8.3.5"]\n'
+            'other = ["unused==1.0"]\n'
+        )
+    assert source_setup.external_requirements([common]) == ["PyYAML==6.0.2"]
+    assert source_setup.external_requirements([common], include_tests=True) == [
+        "PyYAML==6.0.2",
+        "pytest==8.3.5",
+    ]
+    run = Mock()
+    monkeypatch.setattr(source_setup.subprocess, "run", run)
+    monkeypatch.setattr(sys, "argv", ["source_setup.py", "--test", str(common)])
+    source_setup.main()
+    run.assert_called_once_with(
+        [
+            sys.executable,
+            "-I",
+            "-m",
+            "pip",
+            "install",
+            "PyYAML==6.0.2",
+            "pytest==8.3.5",
+        ],
+        check=True,
+    )
+
+
 def _project(root: Path, name: str, dependencies: list[str]) -> Path:
     folder = root / name
     (folder / "src").mkdir(parents=True)
