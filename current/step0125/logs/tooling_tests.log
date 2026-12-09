@@ -4,11 +4,11 @@ platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0
 rootdir: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf
 configfile: pyproject.toml
 plugins: cov-6.1.1
-collected 327 items
+collected 325 items
 
 modules/common/tests/test_common_layout.py .....                         [  1%]
 modules/verification/tests/test_agent_bundle.py ....                     [  2%]
-modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (3, 1, 4, 4), context projection 0.014s, MD=6291 JSON=7281 compact JSON=5585 YAML=5518 bytes; grouped MD=5849; index MD=4747 index grouped MD=4261 index compact JSON=4139 bytes
+modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (3, 1, 4, 4), context projection 0.008s, MD=6291 JSON=7281 compact JSON=5585 YAML=5518 bytes; grouped MD=5849; index MD=4747 index grouped MD=4261 index compact JSON=4139 bytes
 Example grouped index for review:
 # Developer context
 
@@ -17,7 +17,7 @@ Query: `primitives3d.box`
 ## Revision
 
 - **step:** step0125
-- **source sha:** 5dceab306fd9cb5eb97d7a5c524d73a152922f3f
+- **source sha:** 1a599a41e080ac6e078bf4762c9105ca270216de
 - **dirty:** False
 - **repository url:** https://github.com/brainboxemb/lib.py.cad.cbpf
 
@@ -151,32 +151,31 @@ family
 - **state:** unavailable
 - **reason:** Source-only query; no observed results
 
-.Context pilot features.shell: (6, 3, 13, 13), context projection 0.037s, MD=15346 JSON=17811 compact JSON=13742 YAML=13664 bytes; grouped MD=13409; index MD=10895 index grouped MD=8844 index compact JSON=9556 bytes
-.Context pilot components.at-occurrence: (5, 5, 14, 17), context projection 0.038s, MD=23021 JSON=26096 compact JSON=21013 YAML=21095 bytes; grouped MD=20432; index MD=15135 index grouped MD=12424 index compact JSON=13412 bytes
+.Context pilot features.shell: (6, 3, 13, 13), context projection 0.021s, MD=15346 JSON=17811 compact JSON=13742 YAML=13664 bytes; grouped MD=13409; index MD=10895 index grouped MD=8844 index compact JSON=9556 bytes
+.Context pilot components.at-occurrence: (5, 5, 14, 17), context projection 0.022s, MD=23021 JSON=26096 compact JSON=21013 YAML=21095 bytes; grouped MD=20432; index MD=15135 index grouped MD=12424 index compact JSON=13412 bytes
 ...Direct scope SPEC-BOX-DIMENSIONS: family=5855, direct=3160 bytes
 ......         [  6%]
 modules/verification/tests/test_publish_agent.py .....                   [  7%]
 modules/verification/tests/test_published_evidence.py .................. [ 13%]
 ....                                                                     [ 14%]
-modules/verification/tests/test_test_catalog.py ..                       [ 14%]
+modules/verification/tests/test_test_catalog.py ..                       [ 15%]
 modules/verification/tests/test_test_collection.py ......                [ 16%]
 modules/verification/tests/test_verification_artifacts.py ...            [ 17%]
 modules/verification/tests/test_verification_delta.py ............       [ 21%]
 modules/verification/tests/test_verification_impact.py ..........        [ 24%]
-modules/documentation/tests/test_contract_examples.py ...........        [ 27%]
-modules/documentation/tests/test_documentation.py .......                [ 29%]
-modules/build/tests/test_checks.py .............................         [ 38%]
+modules/documentation/tests/test_contract_examples.py ...........        [ 28%]
+modules/documentation/tests/test_documentation.py .......                [ 30%]
+modules/build/tests/test_checks.py .............................         [ 39%]
 modules/build/tests/test_composition.py ............                     [ 42%]
 modules/build/tests/test_developer_smoke.py ..                           [ 43%]
-modules/build/tests/test_developer_trace.py ..                           [ 43%]
+modules/build/tests/test_developer_trace.py ..                           [ 44%]
 modules/build/tests/test_migration_audit.py ............................ [ 52%]
 ..............                                                           [ 56%]
-modules/build/tests/test_migration_equivalence.py ss                     [ 57%]
 modules/build/tests/test_model_collections.py ..........                 [ 60%]
-modules/build/tests/test_model_probe.py ...                              [ 61%]
+modules/build/tests/test_model_probe.py ...                              [ 60%]
 modules/build/tests/test_native_batch.py ...........                     [ 64%]
 modules/build/tests/test_native_case.py ...                              [ 65%]
-modules/build/tests/test_native_parallel.py ............................ [ 74%]
+modules/build/tests/test_native_parallel.py ............................ [ 73%]
 ........                                                                 [ 76%]
 modules/build/tests/test_publish_evidence.py .........                   [ 79%]
 modules/build/tests/test_qualification_environment.py ........           [ 81%]
@@ -186,4 +185,4 @@ modules/build/tests/test_selection.py ...........................        [ 92%]
 modules/build/tests/test_test_layout.py ..........................       [100%]
 
 - generated xml file: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0125/tests/tooling.xml -
-======================= 325 passed, 2 skipped in 25.86s ========================
+============================= 325 passed in 16.16s =============================
