@@ -11,6 +11,7 @@ from cbpf import (
     CounterboreHole,
     CountersinkHole,
     Cylinder,
+    Edges,
     ForgeError,
     Hole,
     Sketch,
@@ -75,6 +76,8 @@ def test_signed_primitive_and_pattern_directions(axis, expected):
     """
     vector = Vector(*expected)
     assert AxisLine(-axis) == AxisLine(vector)
+    assert Edges.parallel(-axis) == Edges.parallel(vector)
+    assert Edges.parallel(-axis).direction == expected
     for constructor in (Cylinder, Cone):
         assert (
             constructor(d=10, h=20, axis=-axis).to_ir()

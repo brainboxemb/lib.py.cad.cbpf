@@ -114,3 +114,20 @@ in the existing architecture contract and keep all other restrictions.
 This dependency was missed in the original impact audit. No unit or
 SolidCraft execution in the failed run. No weakening of the dependency
 check or new infrastructure.
+
+## Source acceptance and milestone preparation
+
+Draft 48272103925 passed static, unit and source documentation (1680
+unit cases, including all 12 new cases; runner 24.3 s). All four
+selected infrastructure modules passed; no SolidCraft workers.
+The final shared-geometry review found one more public Axis/Vector
+consumer, Edges.parallel; add its equivalence and exact direction
+assertions to the existing parameterized cases, not another test
+matrix. Earlier frontend-only screening missed this shared API.
+The selector remains unoriented for actual edge matching: parallel and
+antiparallel select the same edges. No product implementation change.
+I016 retrospective accepted at 38626eba. I017 #748 has the Ready and
+permanent qualification boundary; keep this PR draft until its
+accepted evidence is complete. Prepare the milestone in this same
+batch, without an extra SolidCraft probe, then reconcile the exact
+current DEV before Ready. No competing merge.
