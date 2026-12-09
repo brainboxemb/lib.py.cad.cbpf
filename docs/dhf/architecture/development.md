@@ -114,7 +114,7 @@ for exact authorization and freshness rules.
 | [pages.yml](../../../.github/workflows/pages.yml) | Render qualified current documentation and isolated PR previews | Documentation/site refs; no CAD execution |
 | [history.yml](../../../.github/workflows/history.yml) | Append one archived milestone to the published history | History pages only |
 | [maintenance.yml](../../../.github/workflows/maintenance.yml) | Explicit historical verification, requalification or publication; developer diagnostics | Only the requested maintenance scope |
-| [branch-cleanup.yml](../../../.github/workflows/branch-cleanup.yml) | Owner requests conservative retirement of integrated temporary branches | Eligible branch refs only; preserves active, permanent and unique work |
+| [branch-cleanup.yml](../../../.github/workflows/branch-cleanup.yml) | Owner requests conservative cleanup or explicit exact-SHA retirement of individually reviewed superseded branches | Same shared released tool; preserves active and permanent refs; unique work is never retired automatically |
 | [pr-claim-change.yml](../../../.github/workflows/pr-claim-change.yml) | Control the shared PR preview slot | Preview claim administration |
 
 ### Qualification execution
