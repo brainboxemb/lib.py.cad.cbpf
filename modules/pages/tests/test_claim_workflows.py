@@ -148,8 +148,8 @@ def test_pages_prs_keep_current_checks_without_history():
         if step.get("name") == "Verify actual lane-local rendering"
     )
     assert proof["if"] == "!github.event.pull_request.draft"
-    assert '--lane "$lane" --current-only' in proof["run"]
-    assert "history-content" not in proof["run"]
+    assert proof["run"] == "python -m forge_dev_tools.pages.preview_workflow lanes"
+    assert render["permissions"] == {"contents": "read", "actions": "read"}
     publish = next(
         step
         for step in jobs["render-lane"]["steps"]
@@ -163,7 +163,13 @@ def test_pages_prs_keep_current_checks_without_history():
     assert not (WORKFLOWS / "agent-docs.yml").exists()
     template_steps = jobs["verify-current-templates"]["steps"]
     commands = "\n".join(step.get("run", "") for step in template_steps)
-    assert commands.count("--agent-out build/agent") == 1
+    assert (
+        commands.count("python -m forge_dev_tools.pages.preview_workflow templates")
+        == 1
+    )
+    assert (
+        commands.count("python -m forge_dev_tools.pages.preview_workflow family") == 1
+    )
     assert any(
         step.get("with", {}).get("name") == "agent-documentation"
         for step in template_steps
@@ -176,9 +182,20 @@ def test_pages_prs_keep_current_checks_without_history():
         Loader=yaml.BaseLoader,
     )
     assert composite["inputs"]["current-only"]["default"] == "false"
-    commands = "\n".join(step.get("run", "") for step in composite["runs"]["steps"])
-    assert commands.count("args=(--current-only)") == 2
-    assert "forge_dev_tools.pages.chapter_audit" in commands
+    composite_steps = composite["runs"]["steps"]
+    assert not any("setup-python" in step.get("uses", "") for step in composite_steps)
+    assert [step["run"] for step in composite_steps if "run" in step] == [
+        "python -m forge_dev_tools.pages.preview_workflow markdown",
+        "python -m forge_dev_tools.pages.preview_workflow candidate",
+        "python -m forge_dev_tools.pages.preview_workflow render",
+    ]
+    for step in (composite_steps[-3], composite_steps[-1]):
+        assert step["env"]["CURRENT_ONLY"] == "${{ inputs.current-only }}"
+    for job in (render, jobs["verify-current-templates"]):
+        commands = [step["run"] for step in job["steps"] if "run" in step]
+        assert sum("source_setup.py" in command for command in commands) == 1
+        assert not any("pip install ./modules" in command for command in commands)
+        assert all(len(command.splitlines()) == 1 for command in commands)
 
 
 def test_permanent_current_scope_is_consistent_and_independent():
