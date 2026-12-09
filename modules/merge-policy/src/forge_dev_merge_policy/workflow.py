@@ -1,0 +1,220 @@
+"""Trusted workflow operations around the existing merge policy."""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from forge_dev_merge_policy.merge import exact_sha, request, require_ref
+
+
+@dataclass(frozen=True)
+class Dispatch:
+    """One explicitly allowed workflow request."""
+
+    workflow: str
+    ref: str
+    inputs: dict[str, str]
+    summary: str = ""
+
+
+def main() -> None:
+    """Execute a trusted workflow operation without importing accepted source."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "operation", choices=("merged", "qualification", "parse-dispatch")
+    )
+    operation = parser.parse_args().operation
+    repository = os.environ["GITHUB_REPOSITORY"]
+    if operation == "merged":
+        revision = merged_revision(repository, int(os.environ["PR"]))
+        if revision is not None:
+            ref, sha = revision
+            _write_outputs(ref=ref, sha=sha)
+    elif operation == "qualification":
+        dispatch_qualification(
+            repository,
+            Path(os.environ["ACCEPTED_SOURCE"]),
+            os.environ["TARGET"],
+            os.environ["EXPECTED"],
+            os.environ.get("ADOPTION_ARTIFACT_ID", ""),
+        )
+    else:
+        try:
+            event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+            command = parse_dispatch_event(
+                repository,
+                os.environ["GITHUB_ACTOR"],
+                os.environ["GITHUB_EVENT_NAME"],
+                event,
+            )
+        except (KeyError, ValueError) as error:
+            print(f"::error::{error}")
+            raise SystemExit(2) from error
+        _write_outputs(
+            workflow=command.workflow,
+            ref=command.ref,
+            inputs=json.dumps(command.inputs, separators=(",", ":")),
+            summary=command.summary,
+        )
+
+
+def merged_revision(repository: str, number: int) -> tuple[str, str] | None:
+    """Return only an exact current merged main or dev revision."""
+    pr = request(repository, f"pulls/{number}")
+    if pr["merged"] is not True:
+        raise ValueError("PR has not been merged")
+    ref = pr["base"]["ref"]
+    sha = pr["merge_commit_sha"]
+    if not isinstance(sha, str) or not sha:
+        raise ValueError("Missing merged revision")
+    if ref not in {"main", "dev"}:
+        print(f"No permanent qualification for {ref}")
+        return None
+    exact_sha(sha)
+    require_ref(repository, ref, sha)
+    return ref, sha
+
+
+def dispatch_qualification(
+    repository: str,
+    source: Path,
+    target: str,
+    expected: str,
+    adoption_id: str,
+) -> None:
+    """Dispatch only software changes on the still-current accepted revision."""
+    exact_sha(expected)
+    if target not in {"main", "dev"}:
+        raise ValueError("Invalid permanent qualification lane")
+    actual = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=source, text=True
+    ).strip()
+    if actual != expected:
+        raise ValueError("Accepted source checkout differs from merged revision")
+    paths = subprocess.check_output(
+        ["git", "diff", "--no-renames", "--name-only", "-z", "HEAD^1", "HEAD"],
+        cwd=source,
+    ).split(b"\0")
+    if not any(path and not path.endswith(b".md") for path in paths):
+        print("Markdown-only or empty merge; no software qualification.")
+        return
+    require_ref(repository, target, expected)
+    command = [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "--repo",
+        repository,
+        "--ref",
+        target,
+        "-f",
+        "mode=qualification",
+    ]
+    ci = source / ".github/workflows/ci.yml"
+    if (
+        target == "dev"
+        and re.fullmatch(r"[1-9][0-9]*", adoption_id)
+        and ci.is_file()
+        and re.search(rb"(?m)^      adoption_artifact_id:", ci.read_bytes())
+    ):
+        result = subprocess.run(
+            [*command, "-f", f"adoption_artifact_id={adoption_id}"], check=False
+        )
+        if result.returncode == 0:
+            return
+        print(
+            "::warning::Optional adoption dispatch unavailable; running fresh qualification."
+        )
+    subprocess.run(command, check=True)
+
+
+def parse_dispatch_event(
+    repository: str, actor: str, event_name: str, event: dict[str, Any]
+) -> Dispatch:
+    """Authorize only the repository owner's new non-PR issue command."""
+    if (
+        event_name != "issue_comment"
+        or event["action"] != "created"
+        or actor != repository.split("/", 1)[0]
+        or event["comment"]["user"]["login"] != actor
+        or event["issue"].get("pull_request")
+    ):
+        raise ValueError("Only the repository owner may issue a non-PR command")
+    return parse_owner_request(event["comment"]["body"])
+
+
+def parse_owner_request(body: str) -> Dispatch:
+    """Parse the original exact maintenance, history and build grammar."""
+    if match := re.fullmatch(r"/history bootstrap (main|dev)", body):
+        return Dispatch(
+            "history.yml",
+            "main",
+            {"mode": "bootstrap", "lane": match[1]},
+            "History index bootstrap requested.",
+        )
+    if match := re.fullmatch(r"/history append (main|dev) (step[0-9]{4})", body):
+        return Dispatch(
+            "history.yml",
+            "main",
+            {"mode": "append", "lane": match[1], "step": match[2]},
+            "Single accepted history step requested.",
+        )
+    if match := re.fullmatch(r"/history current (main|dev)", body):
+        return Dispatch(
+            "pages.yml",
+            "main",
+            {"lane": match[1]},
+            "Current Pages publication requested.",
+        )
+    if body.startswith("/history"):
+        raise ValueError(
+            "Use /history bootstrap main|dev, /history append main|dev stepXXXX, "
+            "or /history current main|dev."
+        )
+    if body == "/maintenance contracts all":
+        return Dispatch(
+            "maintenance.yml",
+            "main",
+            {"operation": "contracts"},
+            "Explicit legacy API corpus validation requested.",
+        )
+    if match := re.fullmatch(
+        r"/maintenance (verify|qualify|publish) (all|step[0-9]{4})", body
+    ):
+        return Dispatch(
+            "maintenance.yml",
+            "main",
+            {"operation": match[1], "step": match[2]},
+            "Explicit historical maintenance requested.",
+        )
+    if body == "/build main qualification":
+        return Dispatch(
+            "ci.yml",
+            "main",
+            {"mode": "qualification"},
+            "Explicit stable qualification requested.",
+        )
+    if body in {"/build dev all-steps", "/build main all-steps"}:
+        return Dispatch(
+            "maintenance.yml", "main", {"operation": "qualify", "step": "all"}
+        )
+    raise ValueError(
+        "Unsupported request. Use /maintenance verify|qualify|publish all|stepXXXX "
+        "or /maintenance contracts all."
+    )
+
+
+def _write_outputs(**values: str) -> None:
+    with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+        for name, value in values.items():
+            output.write(f"{name}={value}\n")
+
+
+if __name__ == "__main__":
+    main()
