@@ -1,0 +1,78 @@
+# Change 0344 — S133: Signed principal axis directions (#741)
+
+Status: approved design, 2026-12-09. Maintainer approval in #741.
+Preparation base CBPF DEV `acd3d10e1e5195470d9926b4390b8c465b9dd155`
+(I015 accepted). Production SCPF main
+`92a32a8d08ae7dd50579a19f72edfaf21c3ce5f9`.
+Refresh the base before integration, after the S132 retrospective #738.
+I016 #740 owns Change 0343; do not modify its test migrations.
+
+## Objective and design impact
+
+Let model authors write `-Axis.Z` instead of `Vector(0, 0, -1)`
+where an oriented vector is already accepted. Implement unary negation
+on the existing Axis enum, returning the existing immutable Vector.
+All three enum members and their serialized values remain unchanged.
+No direction inference, new geometry, backend command, enum, vector
+arithmetic or qualification infrastructure is introduced.
+
+Production SCPF's `cadlib/src/scpf/frontend/selectors.py` defines
+the three positive string enum values. Preserve those values and
+existing CBPF principal-axis-only operations. Signed vector shorthand
+is a CBPF extension, not claimed production parity. Rotation selectors,
+Tube and sketch mirror retain their existing Axis-only contract.
+Sketch.revolve accepts Axis or AxisLine; use AxisLine(-Axis.Z) only
+when appropriate to the sketch and supported by its existing contract.
+
+## Initial impact review
+
+The pinned CBPF source shows the following Axis/Vector consumers:
+AxisLine, Cylinder, Cone, all four Hole constructors, Shape.linear_pattern,
+Shape.circular_pattern and Sketch.linear_pattern. They already normalize
+an explicit Vector through existing paths. Sketch linear patterns require
+a direction in the local XY plane; a negative Z vector must still fail.
+The existing rotation helper rejects a Vector as a principal rotation axis.
+Check remaining public source and API declarations before claiming a
+complete inventory.
+
+The motivating catalog screw-seat places drill operations in opposite
+directions. The negative Z shorthand is equivalent to the previous
+vector and positive Z uses Axis.Z. Composition retains its explicit
+direction and free-placement requirements.
+
+## Work plan and acceptance
+
+1. Finish S132 closeout and coordinate I016; refresh DEV without changing
+   other workstreams. Complete the public signature audit and record the
+   active design comparison before editing source.
+2. Add unary negation on Axis. Prove exact negative Cartesian Vector
+   components for X, Y and Z, unchanged enum values and positive unit
+   directions, and unchanged Axis-only rejection behavior. Compare
+   explicit and shorthand directions through the actual frontend/IR
+   boundaries, including the four Hole types and planar pattern rejection.
+3. Update the existing Axis API description and relevant functional and
+   verification records; use existing examples and independently expected
+   IR, retaining existing test assertions. Include a screw-seat usage
+   example. Do not invent a separate verification framework.
+4. Batch the complete small source change into one draft; retain inherited
+   build.yml for light static/unit/docs feedback. No extra SolidCraft
+   probe unless a concrete evidence gap is identified. Complete the
+   required Ready and permanent qualification, publication and exact
+   immutable S133 snapshot before claiming acceptance.
+5. Record a single final retrospective after acceptance. Catalog
+   migration is independent consumer work.
+
+## Efficiency evaluation
+
+Measure this small change as a workflow pilot: actual start/end,
+productive work and coordination waits, changed product and contract
+lines, each CI trigger, queue and execution duration, selected layers
+and cases, backend launches, failures, retries and reuse opportunities.
+Compare with S132's measured runner/backend elapsed values without
+claiming causality across different scopes. Retain the full acceptance
+gates; do not introduce new measurement infrastructure.
+
+S132 software and Extended qualification passed. I015 permanent and
+Extended qualification passed; S132's Markdown retrospective needs
+fresh exact-head classification after I015. This preparation changes
+only a design document; no S133 code or active milestone change yet.
