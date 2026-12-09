@@ -281,6 +281,52 @@ research seed is identified by its expected station and observed
 face adjacency. The public omission, generated-edge selection and
 modifier-source interfaces still need review.
 
+### Same-fixture MFT comparison
+
+The final research [run 48330779800](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48330779800)
+passed all six cases (four small modifier-pattern cases and both MFT
+constructions), 561 deselected. Research head
+`690bc2f387f9c7c0bee6ce718d9e96a23e27e4a3`; pytest 61.21 s,
+backend 61.5 s, complete focused runner 103.5 s. All selected
+static/module checks passed.
+
+| MFT modifier construction | Chamfer command | Pattern command | Combined commands |
+| --- | ---: | ---: | ---: |
+| One seed and rectangular repeat with twelve omissions | 0.188 s | 5.869 s | 6.057 s |
+| One chamfer of 51 observed hole-top edges | 2.842 s | — | 2.842 s |
+
+Both produced identical measured nominal volume 7,397,120.500188 mm³
+and the same volumes through saved edits and restoration, with all
+51 bevel centers, 51 bore cylinders and 16 full-height slot-end
+cylinders verified. An additional independent inspection of the
+downloaded face traces derived all sixteen slot-end centers from
+pitch and 80 mm straight slot length. Every observed center agreed
+within 3.1e-11 mm, including at pitch 75 mm and after restoration.
+
+These are single observations on one runner, including command RPC,
+not a statistically established speedup. They show that a large
+selection is not automatically worse than feature repetition. The
+direct chamfer selected existing hole-top adjacencies by observed
+radius and station in a research test; neither research route has
+the approved semantic public reference needed in the actual catalog.
+
+**Recommendation for review:** use the simpler one-operation semantic
+selection for this MFT if S138 qualifies it and the consumer review
+agrees. Keep the general modifier-pattern work in S136/S137: it is
+a useful independent modeling capability. Do not introduce a public
+pattern-omission API solely to satisfy this MFT now that the direct
+route is proven feasible. If omission support is independently
+approved, prefer the existing sketch pattern's zero-based grid
+coordinate convention over exposing SolidCraft's flattened slot
+numbers; define origin/alignment and invalid/excluded-seed behavior
+explicitly before implementation.
+
+Artifact 16298129641, digest
+`sha256:42bbce09f374e2983f020dbe76772545fd8f859b01528feb4541bfcb2e6dff2b`.
+The downloaded archive digest, timing JSON and face/measure traces
+were inspected. No reference geometry, accepted snapshots or current
+catalog source were modified.
+
 ## Concrete verification design
 
 These are proposed product acceptance witnesses, not new verification
