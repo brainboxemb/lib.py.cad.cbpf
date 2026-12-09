@@ -38,3 +38,24 @@ own first launch on a worker; distinguish local launches from total.
    cross-runner timings with a causal benchmark.
 4. Use only the governed merge path. No active_step, accepted snapshot,
    inventory, workflow or public lifecycle change.
+
+
+## Focused proof
+
+Run 48343493242, source 52346e59, artifact 16304437074, passed
+static and all 12 selected cases. Both baseline and candidate ZIP
+hashes verified; exact node IDs and outcomes match. All 24 phase
+traces checked: 14 successful empty-document resets and ten unchanged
+cold Forge builds. All 377 non-reset commands and arguments match
+after workspace-path normalization. All 168 geometry, face/edge,
+sketch, pick, timeline and component payloads match at absolute
+tolerance 1e-8 and relative tolerance 1e-10. All 24 model files remain.
+
+Case-local launches 24 to 10, plus the two shared role launches
+in the focused worker. All 12 actual exits zero, no preparation
+or cleanup errors; runtime identity equal. Observed JUnit sum
+28.194 to 23.249 s across different runners, not a causal wall-time
+benchmark. Focused runner 65.635 s, backend 26.055 s. Inherited
+build request restored at 09d3f2ba. I037 merged at 6aef9ddd;
+base refreshed, full Ready evidence still required after its
+permanent qualification boundary.
