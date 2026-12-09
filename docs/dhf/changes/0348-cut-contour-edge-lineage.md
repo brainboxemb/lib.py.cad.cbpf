@@ -172,12 +172,12 @@ Run 48288505604 stopped at formatting (2.0 s), before SolidCraft;
 apply the exact formatter diff.
 
 Downloaded and audited actual traces from run 48288054335. The
-mirrored initial session contains 38 request records, including
+mirrored initial session contains 33 request records, including
 five parameter additions, one sketch, one extrusion, two copy
 operations implemented through solid.move, two mirrors, two source
 removals, two joins, one lower chamfer, one upper fillet with 16
 references, one cut and measurement/save. The two-cut initial
-session contains 29 request records, two sketches, two extrusions,
+session contains 27 request records, two sketches, two extrusions,
 two cuts, one chamfer. Counts include queries and session setup;
 not a controlled time comparison. The four mirrored edits reported
 12, 5, 11 and 5 recomputations with no errors and measured geometry
@@ -189,3 +189,51 @@ and the fixed through point (0,-4), correctly. A likely replay cause
 is the unconstrained arc center; inspect the edited sketch/arc
 before attributing the volume discrepancy to either system. Do not
 change the expected volume or declare ArcTo generally broken.
+
+## Exterior blend evidence and revised probe
+
+Run 48288904640: static gates passed; exact selection of the 24
+non-horizontal outer/slot intersections succeeded. SolidCraft
+did not respond to the single radius 0.2 fillet within its 60 s
+response timeout. Backend duration 68.7 s; cleanup reported incomplete
+runtime lifecycle evidence. The evidence collector subsequently failed
+on a JUnit failure plus teardown error for the same case. Reported
+to the infrastructure track separately; no timeout increase or
+qualification workaround.
+
+Downloaded actual mouth-provenance.json from the failed run.
+All 35 post-cut face records are exact. The original cylindrical
+side F1:side survives, while the chamfer becomes four distinct
+faces with split names. The 24 selected edges comprise eight
+chamfer intersections, eight long side intersections and eight
+curved upper transitions. Five more edges join the outer side to
+the cutter's horizontal roof face F4:top: four slot openings,
+one crossing the cylinder seam. Our initial horizontal exclusion
+incorrectly omitted those five. Full mouth = 29 edges, not 24.
+All opposite slot face names in this set are exact pre-cut tool
+names. Split chamfer names are observed, not parsed as a new
+public or backend identity convention.
+
+Corrected independent reference selects the full mouth and verifies
+each opening in order +Y, -X, -Y, +X (7,7,7,8 edges at nominal
+cylindrical state). Sequential radius 0.2 blending is valid in
+all four independent width/taper states. Nominal stage volumes:
+5332.884237725, 5332.528955565, 5332.173672981, 5331.818391046 mm³.
+Final volumes at width 1.6 are 5273.129518161 (Installed) and
+5329.721089324 (Free). Nominal Free final 5388.795265720.
+The earlier CadQuery partial selection propagated across tangent
+roof transitions; SolidCraft explicit selection must not assume
+that behavior. Try complete openings separately, measure each
+command and retain pre-/partial-blend models. Stop at any failure;
+no general edge-selection API can fix an engine blending timeout.
+
+Actual JUnit time for the mirrored saved-edit case was 2.775 s;
+the two-cut case failed after 0.929 s, not comparable durations.
+The saved two-cut SolidCraft model independently confirms that
+a1.center is a free point with no expression or constraint.
+It does not retain the authored through point as an independent
+driving point. Verify edited arc geometry before proposing a
+generic fix. A two-cut alternative using two explicit 0.5 mm
+sketch corner radii with a flat roof also produces valid independent
+geometry, but still has four elliptical junction edges at the
+crossing. It is not equivalent to the preferred mirrored tool.
