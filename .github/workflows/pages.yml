@@ -84,10 +84,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install ./modules/common pytest
+      - name: Install external publisher test dependencies
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --test modules/common
       - name: Test atomic publisher and freshness guards
         env:
-          PYTHONPATH: modules/pages/src
+          PYTHONPATH: modules/common/src:modules/pages/src
         run: python -m pytest -q modules/pages/tests/test_pages_publish.py
 
   render-preview:
@@ -194,8 +195,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install only the selected source lane documentation tools
-        run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - name: Prepare selected source lane documentation tools
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
       - name: Generate the lane projection without write permission
         env:
           LANE: ${{ inputs.lane }}
@@ -225,7 +226,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
       - uses: actions/download-artifact@v4
         with:
           name: lane-documents
@@ -263,7 +264,7 @@ jobs:
         with:
           hugo-version: "0.169.0"
           extended: true
-      - run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
       - name: Render exactly this lane's own document projection
         id: render
         env:
@@ -299,10 +300,11 @@ jobs:
         with:
           name: lane-site
           path: ${{ runner.temp }}/lane-site
-      - run: python -m pip install ./modules/common
+      - name: Install external publisher dependencies
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py modules/common
       - name: Publish only the validated static lane
         env:
-          PYTHONPATH: modules/pages/src
+          PYTHONPATH: modules/common/src:modules/pages/src
           LANE: ${{ inputs.lane }}
           EXPECTED_REFS: ${{ needs.render-lane.outputs.expected-refs }}
           RENDER_SCOPE: ${{ needs.render-lane.outputs.scope }}
@@ -366,10 +368,10 @@ jobs:
         if: steps.notification.outputs.reconcile != 'false'
         with:
           python-version: "3.12"
-      - name: Install trusted projection dependencies
+      - name: Prepare trusted projection source tooling
         if: steps.notification.outputs.reconcile != 'false'
         working-directory: publisher-source
-        run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
       - name: Publish current claim
         id: claim
         if: steps.notification.outputs.reconcile != 'false'
