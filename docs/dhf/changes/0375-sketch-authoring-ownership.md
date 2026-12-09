@@ -125,3 +125,19 @@ or rollback than the implementation provides.
    do not modify an accepted historical snapshot.
 
 This is a proposed bounded design, not an accepted implementation.
+
+## Existing failure evidence review
+
+At A03b candidate 0b51bf92, test_context_restored_on_error in
+[tests/unit/test_sketch_context.py](../../../tests/unit/test_sketch_context.py)
+checks an arbitrary exception and subsequent successful construction.
+The existing test_open_chain_must_finish_and_remain_open in
+[tests/unit/frontend/test_sheet_metal_frontend.py](../../../tests/unit/frontend/test_sheet_metal_frontend.py)
+checks unfinished-chain rejection and enters a subsequent sketch, so it
+already detects a leaked active context. It does not collect roots or
+assert the failed sketch has no completed intent. Add a focused root
+registration witness: retain one unrelated existing root, leave an open
+chain unfinished, verify the expected diagnostic and unchanged roots,
+verify to_ir rejects, then complete a fresh sketch and verify the
+resulting roots. No new CAD run is required specifically for this
+frontend failure contract; full qualification still applies.
