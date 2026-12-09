@@ -23,7 +23,7 @@
       <description>
         
         
-        &lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/architecture/README.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Controlled source&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/architecture/README.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Controlled source&lt;/a&gt;&lt;/p&gt;
 &lt;h1 data-hextra-search-id=&#34;architecture&#34;&gt;Architecture&lt;/h1&gt;&lt;p&gt;Status: accepted baseline. The architecture establishes ownership boundaries, not a prescribed set of classes.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;system-context&#34;&gt;System context&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;system-context&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#system-context&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
@@ -102,7 +102,7 @@
     &lt;a href=&#34;#incremental-snapshots&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Since Step0083 (Change 0106), the active development checkout contains one root source, tests, examples and package configuration. Stable main adopts that layout only through reviewed promotion. Since I001, &lt;code&gt;ci.yml&lt;/code&gt; &lt;code&gt;active_step&lt;/code&gt; identifies the milestone; the former &lt;code&gt;step.txt&lt;/code&gt; remains only in historical snapshots. Historical snapshots live as immutable commits on &lt;code&gt;archive/steps&lt;/code&gt; with tags &lt;code&gt;snapshot/stepXXXX&lt;/code&gt;; legacy step trees are indexed in &lt;code&gt;modules/archive/data/legacy-snapshots.json&lt;/code&gt;. Use isolated installs/test processes and never import another snapshot. Common development tools must not supply hidden CAD functionality. Freeze accepted snapshots; corrections require a new documented change, not necessarily a new step. Normal qualification runs only the active package; historical maintenance is explicit. The latest accepted step is the evolving implementation, not a set of concurrently maintained releases.&lt;/p&gt;
 &lt;p&gt;S1 introduces frontend and IR plus a minimal backend-free engine model-file loader. S2 adds active backend execution with Forge coordinating the session. S3 retains the SolidCraft backend and adds a selectable in-process StubBackend. S4 introduces typed relative translation and Boolean Join intent without runtime execution. S5 executes both, S6 extends the same operation family with Cut and Intersect. Reserve the frontend, ir and backend package directories from S1. Backend-specific packages are added under backend/&lt;!-- raw HTML omitted --&gt;/ only when implemented. Each active checkout has one src/cbpf package and one pyproject.toml; these boundaries are logical, not separately distributed installations.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;design-review-per-step&#34;&gt;Design review per step&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;design-review-per-step&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#design-review-per-step&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Explain the change in responsibilities, API, dependency graph, requirement impact, alternatives and test evidence. Review source from public entry points down to implementation. Add abstractions only for observed needs; prefer direct functions/classes to pass-through wrappers.&lt;/p&gt;
+    &lt;a href=&#34;#design-review-per-step&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Explain the change in responsibilities, API, dependency graph, affected functional specifications, alternatives and test evidence. Review source from public entry points down to implementation. Add abstractions only for observed needs; prefer direct functions/classes to pass-through wrappers.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;object-oriented-design&#34;&gt;Object-oriented design&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;object-oriented-design&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#object-oriented-design&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Classes own real behavior or data invariants. Use composition first: Box owns a BoxIR value, and Forge consumes the public modeling result. Add inheritance only when a shared substitutable contract is established. Avoid static utility classes, forwarding wrappers, speculative base classes and global registries. Keep the public/high-level methods first. Backend objects will own their respective communication and runtime state when introduced; inject them into execution coordination rather than making frontend objects depend on them.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;generic-model-loading-and-diagnostics&#34;&gt;Generic model loading and diagnostics&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;generic-model-loading-and-diagnostics&#34;&gt;&lt;/span&gt;
@@ -137,8 +137,8 @@ Backend choice is made by the client, not the model or the IR. Execution
 returns backend-scoped identities; stub identities are simulated, not
 geometry handles. Measure, save and screenshot are explicitly unsupported
 by the stub. There is no capability registry or second engine.
-Documentation distinguishes successful simulated execution from verified
-native geometry. REQ-015 still requires a second real CAD adapter.&lt;/p&gt;
+Documentation distinguishes successful simulated execution from measured
+CAD geometry. Support for another CAD system needs independent evidence.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s4-boolean-intent&#34;&gt;S4 Boolean intent&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s4-boolean-intent&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#s4-boolean-intent&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Shape defines the + and | join operators. BooleanShape owns its two
 operands and converts them polymorphically to an immutable BooleanIR.
@@ -158,18 +158,18 @@ schema; the SolidCraft translator maps the centered definition to its
 corner-based command. Explicit anchor selection is deferred until a
 concrete use case. No frontend geometry evaluation is required.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s5-shape-composition-approved-direction&#34;&gt;S5 Shape composition (approved direction)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s5-shape-composition-approved-direction&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s5-shape-composition-approved-direction&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/history/design/shape-ir-backend.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;three end-to-end use cases&lt;/a&gt; and
-&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0016-shape-composition.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0016&lt;/a&gt;. The latest snapshot
+    &lt;a href=&#34;#s5-shape-composition-approved-direction&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/history/design/shape-ir-backend.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;three end-to-end use cases&lt;/a&gt; and
+&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0016-shape-composition.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0016&lt;/a&gt;. The latest snapshot
 will use common immutable ShapeIR with geometry and position, with
 Boolean payloads retaining the operand tree. The S4 section above
 records the earlier snapshot, not the S5 architecture.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s5-connector-substitution-change-0018&#34;&gt;S5 connector substitution (change 0018)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s5-connector-substitution-change-0018&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#s5-connector-substitution-change-0018&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The SolidCraft backend and its protocol session run unchanged in both
 native and scripted tests. Only the line-oriented Connector is injected.
-See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0018-connector-substitution.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0018&lt;/a&gt;. S3&amp;rsquo;s separate
+See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0018-connector-substitution.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0018&lt;/a&gt;. S3&amp;rsquo;s separate
 StubBackend is historical, not the current testing architecture.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s6-ordered-boolean-execution&#34;&gt;S6 ordered Boolean execution&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s6-ordered-boolean-execution&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s6-ordered-boolean-execution&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0020-ordered-booleans.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0020&lt;/a&gt;. Extend BooleanIR
+    &lt;a href=&#34;#s6-ordered-boolean-execution&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0020-ordered-booleans.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0020&lt;/a&gt;. Extend BooleanIR
 with cut/intersect, preserve the dependency tree, and bind typed native
 commands to earlier observed results. Composite tools can be realized
 before native combine; no new public geometry layer.&lt;/p&gt;
@@ -179,13 +179,13 @@ open questions and review triggers. Carry unresolved design items into
 subsequent snapshots by issue reference. A temporary qualification boundary
 must not silently become a permanent API or IR invariant.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;next-modeling-cases-and-catalog-scale-decision&#34;&gt;Next modeling cases and catalog-scale decision&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;next-modeling-cases-and-catalog-scale-decision&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#next-modeling-cases-and-catalog-scale-decision&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/notes/proposals/modeling-next-use-cases.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;next modeling use cases and implementation strategy&lt;/a&gt;.
+    &lt;a href=&#34;#next-modeling-cases-and-catalog-scale-decision&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/notes/proposals/modeling-next-use-cases.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;next modeling use cases and implementation strategy&lt;/a&gt;.
 Keep the current typed path while proving heterogeneous primitives,
 anchors, topology-dependent faces and component ownership/reuse.
 Code generation and interpreted mappings remain deferred alternatives,
 not current implementation tasks.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;proposed-s7-heterogeneous-primitives&#34;&gt;Proposed S7 heterogeneous primitives&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;proposed-s7-heterogeneous-primitives&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#proposed-s7-heterogeneous-primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0023-heterogeneous-primitives.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0023&lt;/a&gt; for the next
+    &lt;a href=&#34;#proposed-s7-heterogeneous-primitives&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0023-heterogeneous-primitives.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;change 0023&lt;/a&gt; for the next
 use-case design. Common ShapeIR and ordered Boolean execution remain;
 primitive-specific typed payloads and native commands are extended only.
 This section records a proposal, not accepted API signatures.&lt;/p&gt;
@@ -198,19 +198,19 @@ The adapter plans observed feature spans and binds actual runtime identities;
 capability checks remain backend-owned. Generic backend contracts and services
 live in backend/core; stable compatibility imports re-export the same objects.
 No adapter-specific state enters frontend or IR, and no new public feature class
-or CAD command framework is introduced. See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0198-generic-operations-and-backend-core.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Change 0198&lt;/a&gt;.&lt;/p&gt;
+or CAD command framework is introduced. See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0198-generic-operations-and-backend-core.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Change 0198&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s99-assembly-realization-order&#34;&gt;S99 assembly realization order&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s99-assembly-realization-order&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#s99-assembly-realization-order&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The backend-neutral assembly planner folds authored owner-local poses and copy dependencies without native handles. SolidCraft realizes the full document in three phases: definitions (including geometry), linked occurrences in source-dependency order, then captured placements. Logical copy-time placement survives the reordered realization. Observed component tree membership is checked before and after placement when linked occurrences exist. The existing public construction/copy API and IR serialization are unchanged; explicit definition instancing is a separate change (#489). See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0202-assembly-execution-planning.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Change 0202&lt;/a&gt;.&lt;/p&gt;
+    &lt;a href=&#34;#s99-assembly-realization-order&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The backend-neutral assembly planner folds authored owner-local poses and copy dependencies without native handles. SolidCraft realizes the full document in three phases: definitions (including geometry), linked occurrences in source-dependency order, then captured placements. Logical copy-time placement survives the reordered realization. Observed component tree membership is checked before and after placement when linked occurrences exist. The existing public construction/copy API and IR serialization are unchanged; explicit definition instancing is a separate change (#489). See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0202-assembly-execution-planning.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Change 0202&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s101-backend-operation-ownership-m2&#34;&gt;S101 backend operation ownership (M2)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s101-backend-operation-ownership-m2&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#s101-backend-operation-ownership-m2&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Change 0210 separates native planning families (patterns, modifiers, rigid transforms, Booleans and standalone sketch features) from ShapeTranslator&amp;rsquo;s one dependency and copy coordinator. The immutable plan DTOs retain their original aliases and metadata. One narrow per-plan context exposes the exact dependencies, prior indices and native emission; no global registry, duplicate history state or runtime query in a translator. The positive direct-primitive eligibility is equivalent over the validated neutral ShapeIR union; the registered primitive translator remains the capability owner. S99/S100 assembly planning and instance semantics are not changed.&lt;/p&gt;
-&lt;p&gt;SolidCraft results.py owns standard immutable BodyResponse normalization and pure ValidatedTransition checks. The executor alone performs native commands and demanded independent owner/topology/feature observations. Exact body effects and feature identity are validated before the neutral BodyExecution ledger records them together; rejected local transitions do not partially record a feature. Existing native name, owner and mirror-removal policies remain. The native document is not a transaction and a failed native reply is not a rollback guarantee. Feature-ID domains are preserved, including the legacy pattern exception; no new native capability is asserted. See Change 0210 and compact unit contracts in tests/unit/backend/test_native_result_contracts.py and test_atomic_operation_commit.py. REQ-002/008/012/014/024/027 remain the governing requirements.&lt;/p&gt;
+&lt;p&gt;SolidCraft results.py owns standard immutable BodyResponse normalization and pure ValidatedTransition checks. The executor alone performs native commands and demanded independent owner/topology/feature observations. Exact body effects and feature identity are validated before the neutral BodyExecution ledger records them together; rejected local transitions do not partially record a feature. Existing native name, owner and mirror-removal policies remain. The native document is not a transaction and a failed native reply is not a rollback guarantee. Feature-ID domains are preserved, including the legacy pattern exception; no new native capability is asserted. See Change 0210 and compact unit contracts in tests/unit/backend/test_native_result_contracts.py and test_atomic_operation_commit.py. The ownership, diagnostic and measured-result boundaries described above remain in force.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s102-neutral-geometry-and-parameter-ownership-m3&#34;&gt;S102 neutral geometry and parameter ownership (M3)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s102-neutral-geometry-and-parameter-ownership-m3&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#s102-neutral-geometry-and-parameter-ownership-m3&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Change 0212 consolidates the symbolic occurrence Pose used by both the authored relative resolver and backend-neutral assembly planning; evaluation stays at numeric matrix/inspection boundaries. Copy chronology, fresh identity and native editable guards are preserved. Direct relative snapshots must agree with the prior validated owner prefix, including exact parameter declaration identity and derived rotation. This is validation of existing intent, not a live constraint solver.&lt;/p&gt;
 &lt;p&gt;Qualified primitive support is separate from world-axis bounds and from native observed topology. Anchor owns cardinal directions, Frame owns cardinal orientation, and Box/Cylinder/Sphere own local support extents. Extrude owns signed authored interval and exact profile-side extent; Loft owns section-axis support. Reference retains closed history eligibility/resolution and the literal-only direct primitive inspection boundary. Scalar coordinate arithmetic is shared but preserves the two existing near-cardinal coefficient policies. Backend observed-face and through-cut capability checks remain explicit and independent.&lt;/p&gt;
-&lt;p&gt;Existing dataclass fields declare exceptional dimension roles; generic parameter traversal uses object identity and role with cycle checks, preserving declaration identity, order and unit conflict rules. No new public modeling API, IR fields or adapter capability. REQ-001/002/003/010/011/013/017; exact source and native qualification required.&lt;/p&gt;
+&lt;p&gt;Existing dataclass fields declare exceptional dimension roles; generic parameter traversal uses object identity and role with cycle checks, preserving declaration identity, order and unit conflict rules. No new public modeling API, IR fields or adapter capability. Qualification must cover the exact source revision and the affected CAD behavior.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s103-residual-family-and-component-ownership-m4-candidate&#34;&gt;S103 residual family and component ownership (M4 candidate)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s103-residual-family-and-component-ownership-m4-candidate&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#s103-residual-family-and-component-ownership-m4-candidate&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Change 0213 keeps existing Path elements responsible for their segment intent, with one internal normalized record and unchanged contour/native batching. Symbolic coincident closure now uses the same exact declaration-identity comparison as relative snapshots. The backend shares text-sketch capability checks while retaining caller diagnostics and extrusion-specific restrictions.&lt;/p&gt;
-&lt;p&gt;Plastic spec fields own dimension/vector role and optionality; the adapter owns explicit native kind mapping. Existing Hole options own receiver applicability without a new public feature class. Component placement and selected-root compilation share ordered occurrence conversion, and function/component root binding shares the existing parameter-publication rule. No new public modeling API, serialized field, native capability or global state. See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0213-residual-family-and-component-ownership.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Change 0213&lt;/a&gt;; qualification pending.&lt;/p&gt;
+&lt;p&gt;Plastic spec fields own dimension/vector role and optionality; the adapter owns explicit native kind mapping. Existing Hole options own receiver applicability without a new public feature class. Component placement and selected-root compilation share ordered occurrence conversion, and function/component root binding shares the existing parameter-publication rule. No new public modeling API, serialized field, native capability or global state. See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0213-residual-family-and-component-ownership.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Change 0213&lt;/a&gt;; qualification pending.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;s118-solidcraft-execution-owners-change-0280-618&#34;&gt;S118 SolidCraft execution owners (Change 0280, #618)&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;s118-solidcraft-execution-owners-change-0280-618&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#s118-solidcraft-execution-owners-change-0280-618&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The SolidCraft adapter retains lifecycle, public result handles and export
 coordination. At model execution it constructs one explicit execution context
@@ -267,8 +267,9 @@ net source line-count target. See Change 0280.&lt;/p&gt;
       <description>
         
         
-        &lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/risks/design-impact.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Controlled source&lt;/a&gt;&lt;/p&gt;
-&lt;h1 data-hextra-search-id=&#34;design-impact-analysis&#34;&gt;Design impact analysis&lt;/h1&gt;&lt;p&gt;Status: accepted baseline. This records present constraints and deferred decisions. It does not duplicate the requirement list.&lt;/p&gt;
+        &lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/risks/design-impact.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Controlled source&lt;/a&gt;&lt;/p&gt;
+&lt;h1 data-hextra-search-id=&#34;design-impact-analysis&#34;&gt;Design impact analysis&lt;/h1&gt;&lt;p&gt;Status: accumulated design history, including constraints and deferred decisions.
+The REQ identifiers below refer to the &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/notes/archive/repository-requirements.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;initial repository requirements&lt;/a&gt;, retired from current product traceability in Change 0334. The table and earlier reviews record decisions in their original context; current product behavior is specified in the functional specifications.&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
@@ -439,7 +440,7 @@ No separate construction manager or post-extrusion body move. Historical
 cardinal datums use the authored frame; oblique supports remain rejected.
 Other plane consumers are deferred until separately qualified.&lt;/p&gt;
 &lt;h2 data-hextra-search-id=&#34;change-0198--m1-generic-operations-and-explicit-backend-core&#34;&gt;Change 0198 — M1 generic operations and explicit backend core&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;change-0198--m1-generic-operations-and-explicit-backend-core&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#change-0198--m1-generic-operations-and-explicit-backend-core&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;REQ-001/002/006/008/014/015/023: preserve public backend contracts and native behavior while relocating shared services. Distinguish authored source, application and observed realization. Keep legacy pattern selectors and explicit native capability gates. See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/changes/0198-generic-operations-and-backend-core.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Change 0198&lt;/a&gt;, accepted through successor #490, source 3ae10e9d, permanent primary and extended gates passed. Native Boss and other unqualified new pattern combinations remain explicitly unsupported.&lt;/p&gt;
+    &lt;a href=&#34;#change-0198--m1-generic-operations-and-explicit-backend-core&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;REQ-001/002/006/008/014/015/023: preserve public backend contracts and native behavior while relocating shared services. Distinguish authored source, application and observed realization. Keep legacy pattern selectors and explicit native capability gates. See &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/dhf/changes/0198-generic-operations-and-backend-core.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Change 0198&lt;/a&gt;, accepted through successor #490, source 3ae10e9d, permanent primary and extended gates passed. Native Boss and other unqualified new pattern combinations remain explicitly unsupported.&lt;/p&gt;
 &lt;p&gt;S99 (#487, Change 0202): native SolidCraft 0.54.1 can lose mirrored-body ownership with interleaved realization. Separate definitions, linked occurrences and placement; independently verify ownership. Compact library-native tests own the regression, while catalog acceptance remains independent. Preserve copy-time pose and existing editable-placement restrictions. Explicit fresh instances and immutable presentation variants remain #489, not qualified by S99.&lt;/p&gt;
 &lt;p&gt;S100 (#489, Change 0204): explicit factory instance reuse is owner-scoped and keyed by exact definition/configuration/presentation identity; fresh pose and inherited copy are distinct IR semantics. Ordinary constructor and legacy copy behavior remain. Immutable factory presentation variants use existing native presentation defaults; no shared native geometry claim across variants. Root selection validates the genuine marked callable. #493 preserves unique observed shell lineage only through qualified receiver-preserving additive patterns; reject ambiguity. #494 native counter behavior remains a separate evidence/diagnostic concern, not a substitute for measured geometry. Full S100 qualification pending.&lt;/p&gt;
 &lt;p&gt;S101 (M2, Change 0210): native planner extraction must preserve exact prior command indices, metadata, symbolic values and copy liveness. Standard native response normalization and atomic local body/feature validation must retain owner-local versus document scope and exact S97/S99 naming/mirror policies. No rollback of an already mutated native document; no new query on valid matching-name paths. Invalid pure effects may reject before unnecessary owner queries. Preserve feature evidence order and existing capability/error boundaries. No new public contract, #494 telemetry interpretation or assembly redesign.&lt;/p&gt;
@@ -462,214 +463,7 @@ Other plane consumers are deferred until separately qualified.&lt;/p&gt;
         
         
         &lt;p&gt;The development plan is a live, non-normative work record. It coordinates work order; it is not an accepted contract.&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/notes/plan.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Open current development plan&lt;/a&gt;&lt;/p&gt;
-
-      </description>
-    </item>
-    
-    <item>
-      <title>Requirements</title>
-      <link>https://brainboxemb.github.io/lib.py.cad.cbpf/dev/guide/requirements/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://brainboxemb.github.io/lib.py.cad.cbpf/dev/guide/requirements/</guid>
-      <description>
-        
-        
-        &lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/requirements/README.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Controlled source&lt;/a&gt;&lt;/p&gt;
-&lt;h1 data-hextra-search-id=&#34;requirements-and-phases&#34;&gt;Requirements and phases&lt;/h1&gt;&lt;p&gt;Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a promise that later features will be implemented. Each row has an observable acceptance criterion. Design consequences are tracked in &lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/risks/design-impact.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;design-impact.md&lt;/a&gt;.&lt;/p&gt;
-&lt;table&gt;
-	&lt;thead&gt;
-			&lt;tr&gt;
-					&lt;th&gt;ID&lt;/th&gt;
-					&lt;th&gt;Requirement&lt;/th&gt;
-					&lt;th&gt;First proof&lt;/th&gt;
-					&lt;th&gt;Acceptance criterion&lt;/th&gt;
-			&lt;/tr&gt;
-	&lt;/thead&gt;
-	&lt;tbody&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-001&lt;/td&gt;
-					&lt;td&gt;Public Python CAD API works without backend&lt;/td&gt;
-					&lt;td&gt;S1&lt;/td&gt;
-					&lt;td&gt;Load a single-box Python model file returning a Shape directly using the engine in an environment without CAD runtime; the modeling API also works without importing engine or backend modules.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-002&lt;/td&gt;
-					&lt;td&gt;Backend-neutral IR&lt;/td&gt;
-					&lt;td&gt;S1&lt;/td&gt;
-					&lt;td&gt;Assert typed representation of centered box dimensions; no engine/backend imports.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-003&lt;/td&gt;
-					&lt;td&gt;Inspectable IR&lt;/td&gt;
-					&lt;td&gt;S1&lt;/td&gt;
-					&lt;td&gt;Produce deterministic JSON evidence of the example; serialization is not required for execution.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-004&lt;/td&gt;
-					&lt;td&gt;Layered verification&lt;/td&gt;
-					&lt;td&gt;S1&lt;/td&gt;
-					&lt;td&gt;Static, unit and script integration gates run independently.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-005&lt;/td&gt;
-					&lt;td&gt;Generated API reference&lt;/td&gt;
-					&lt;td&gt;S1&lt;/td&gt;
-					&lt;td&gt;Generate Markdown reference with public signature, types and docstring from source.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-006&lt;/td&gt;
-					&lt;td&gt;Active backend communication&lt;/td&gt;
-					&lt;td&gt;S2&lt;/td&gt;
-					&lt;td&gt;Execute real box operation and receive usable backend result or explicit failure; preserve request/result trace.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-007&lt;/td&gt;
-					&lt;td&gt;Independent backend setup&lt;/td&gt;
-					&lt;td&gt;S2&lt;/td&gt;
-					&lt;td&gt;Document pinned runtime, installation, health check and separate runtime test invocation.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-008&lt;/td&gt;
-					&lt;td&gt;API-to-execution traceability&lt;/td&gt;
-					&lt;td&gt;S2&lt;/td&gt;
-					&lt;td&gt;Link example API call, IR operation and observed backend action/result through an execution ID.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-009&lt;/td&gt;
-					&lt;td&gt;Multiple independent objects&lt;/td&gt;
-					&lt;td&gt;Later&lt;/td&gt;
-					&lt;td&gt;Two boxes remain distinct in IR; no implicit union; frontend-only integration runs without CAD runtime.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-010&lt;/td&gt;
-					&lt;td&gt;Transformations&lt;/td&gt;
-					&lt;td&gt;S4/S5+&lt;/td&gt;
-					&lt;td&gt;Verify relative translation intent and actual geometry; Box defaults to centered XYZ.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-011&lt;/td&gt;
-					&lt;td&gt;Boolean operations&lt;/td&gt;
-					&lt;td&gt;S4–S6&lt;/td&gt;
-					&lt;td&gt;Verify union/difference semantics and resulting geometry.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-012&lt;/td&gt;
-					&lt;td&gt;Geometric queries and references&lt;/td&gt;
-					&lt;td&gt;Later&lt;/td&gt;
-					&lt;td&gt;Query actual backend topology and resolve a reference or report ambiguity.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-013&lt;/td&gt;
-					&lt;td&gt;Parametric modeling&lt;/td&gt;
-					&lt;td&gt;Later&lt;/td&gt;
-					&lt;td&gt;Change a parameter and verify dependent geometry.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-014&lt;/td&gt;
-					&lt;td&gt;Feature history&lt;/td&gt;
-					&lt;td&gt;Later&lt;/td&gt;
-					&lt;td&gt;Preserve ordered model intent and distinguish feature identity from backend handles.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-015&lt;/td&gt;
-					&lt;td&gt;Multiple backends&lt;/td&gt;
-					&lt;td&gt;Later&lt;/td&gt;
-					&lt;td&gt;Same supported public example executes on two backends; capability gaps explicit.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-016&lt;/td&gt;
-					&lt;td&gt;Assemblies&lt;/td&gt;
-					&lt;td&gt;Later&lt;/td&gt;
-					&lt;td&gt;Distinguish reusable definitions, occurrences and placement.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-017&lt;/td&gt;
-					&lt;td&gt;Configurations&lt;/td&gt;
-					&lt;td&gt;Later&lt;/td&gt;
-					&lt;td&gt;Verify selected configuration changes behavior with explicit defaults.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-018&lt;/td&gt;
-					&lt;td&gt;Machine-readable API discovery&lt;/td&gt;
-					&lt;td&gt;S1&lt;/td&gt;
-					&lt;td&gt;Export version/step-specific public API inventory, concept and source references without runtime.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-019&lt;/td&gt;
-					&lt;td&gt;MCP integration&lt;/td&gt;
-					&lt;td&gt;Later&lt;/td&gt;
-					&lt;td&gt;MCP consumer obtains compatible discovery data and executes supported operations through public boundaries.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-020&lt;/td&gt;
-					&lt;td&gt;Modeling skills&lt;/td&gt;
-					&lt;td&gt;Later&lt;/td&gt;
-					&lt;td&gt;Maintained skills link to current API and validated examples; unresolved symbols fail validation.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-021&lt;/td&gt;
-					&lt;td&gt;Executable examples&lt;/td&gt;
-					&lt;td&gt;S1&lt;/td&gt;
-					&lt;td&gt;Documentation includes the same example source exercised in integration tests.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-022&lt;/td&gt;
-					&lt;td&gt;Independent snapshots&lt;/td&gt;
-					&lt;td&gt;S1&lt;/td&gt;
-					&lt;td&gt;Install and test one pinned snapshot without importing another; from S83, keep only the active package in the development checkout.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-023&lt;/td&gt;
-					&lt;td&gt;Efficient, centralized CI&lt;/td&gt;
-					&lt;td&gt;S0/S1&lt;/td&gt;
-					&lt;td&gt;One shared active-only test entrypoint with validated layer selection; historical maintenance separate; build evidence separated from source.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-024&lt;/td&gt;
-					&lt;td&gt;Readable object-oriented source and architecture&lt;/td&gt;
-					&lt;td&gt;S0/S1&lt;/td&gt;
-					&lt;td&gt;Shared style rules configured and dependency boundaries checked; step review explains new owners.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-025&lt;/td&gt;
-					&lt;td&gt;Concept overview and backend support&lt;/td&gt;
-					&lt;td&gt;S1/S2&lt;/td&gt;
-					&lt;td&gt;Generate concept overview from API inventory; distinguish untested, unsupported and observed execution.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-026&lt;/td&gt;
-					&lt;td&gt;Structured actionable diagnostics&lt;/td&gt;
-					&lt;td&gt;S1&lt;/td&gt;
-					&lt;td&gt;Stable codes, source context when known, and actual unsupported Sphere rejection evidence.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-027&lt;/td&gt;
-					&lt;td&gt;Selectable test connector&lt;/td&gt;
-					&lt;td&gt;S3/S5&lt;/td&gt;
-					&lt;td&gt;Historical S3 uses StubBackend. S5 substitutes only the final connector while executing real backend translation and protocol/result handling; simulated evidence is labeled.&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;REQ-028&lt;/td&gt;
-					&lt;td&gt;Shared PR evidence&lt;/td&gt;
-					&lt;td&gt;S2 closeout&lt;/td&gt;
-					&lt;td&gt;One exclusive PR claim; publish candidate results including failure to build/test and doc/test (/pr/) without changing permanent lanes.&lt;/td&gt;
-			&lt;/tr&gt;
-	&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;h2 data-hextra-search-id=&#34;phase-gates&#34;&gt;Phase gates&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;phase-gates&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#phase-gates&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;S0 / step0000: bootstrap and prove only the necessary tooling alongside S1.&lt;/li&gt;
-&lt;li&gt;S1 / step0001: load a Python model file containing one box, no backend. Review the entire source, IR, tests and API extraction before progressing.&lt;/li&gt;
-&lt;li&gt;S2 / step0002: same public example, first real backend; SolidCraft is the proposed first target, subject to runtime setup review.&lt;/li&gt;
-&lt;li&gt;S3 / step0003: selectable StubBackend; retain the real backend and prove stub operation independently. Change 0012 corrects the script contract in S1–S4 to return a Shape directly, without a public Model wrapper.&lt;/li&gt;
-&lt;li&gt;S4 / step0004: Boolean Join (+ and |) and relative move, frontend and typed IR.&lt;/li&gt;
-&lt;li&gt;S5 / step0005: execute relative move and Join through SolidCraftBackend with both native and scripted connectors.&lt;/li&gt;
-&lt;li&gt;S6 / step0006: Boolean Cut (-) and Intersect (&amp;amp;) end to end.&lt;/li&gt;
-&lt;li&gt;Later: order independent objects, transforms, queries, parameters, assemblies, configurations, additional backends and MCP by concrete use cases.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;No later requirement authorizes speculative implementation in earlier steps. A new phase needs its own accepted change and review evidence.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/docs/notes/plan.md&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Open current development plan&lt;/a&gt;&lt;/p&gt;
 
       </description>
     </item>

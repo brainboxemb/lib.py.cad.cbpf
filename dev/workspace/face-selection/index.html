@@ -16,9 +16,8 @@ from cbpf import Box, Faces plate = Box(60, 40, 10).move(x=20, y=5, z=3) face = 
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 20, 5, 3 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 No body measurements are available in this report; see the complete report below.
-Complete published geometry report { &#34;observed_faces&#34;: [ { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 0, &#34;name&#34;: &#34;F1:&#43;z&#34;, &#34;normal&#34;: [ 0, 0, 1 ], &#34;point&#34;: [ 3.9444872453601074, -1.0555127546398921, 8 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 5, &#34;name&#34;: &#34;F1:-z&#34;, &#34;normal&#34;: [ 0, 0, -1 ], &#34;point&#34;: [ 3.9444872453601074, -1.0555127546398921, -2 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 2, &#34;name&#34;: &#34;F1:-x&#34;, &#34;normal&#34;: [ -1, 0, 0 ], &#34;point&#34;: [ -10, 20.615528128088304, 2.3844718719116975 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 4, &#34;name&#34;: &#34;F1:&#43;x&#34;, &#34;normal&#34;: [ 1, 0, 0 ], &#34;point&#34;: [ 50, -10.615528128088304, 2.3844718719116975 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 3, &#34;name&#34;: &#34;F1:-y&#34;, &#34;normal&#34;: [ 0, -1, 0 ], &#34;point&#34;: [ -5.4138126514910985, -15, 2.5861873485089015 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 1, &#34;name&#34;: &#34;F1:&#43;y&#34;, &#34;normal&#34;: [ 0, 1, 0 ], &#34;point&#34;: [ 45.4138126514911, 25, 2.5861873485089015 ] } ], &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0130 · passed (adopted)
-Source revision: 42867ccc9423ea34e79ca8b856c7d289fe04bb5a
-Original execution: 6878d7af0d080b5e9a362c3bb399304d9f04f72b · Adoption evidence.
+Complete published geometry report { &#34;observed_faces&#34;: [ { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 0, &#34;name&#34;: &#34;F1:&#43;z&#34;, &#34;normal&#34;: [ 0, 0, 1 ], &#34;point&#34;: [ 3.9444872453601074, -1.0555127546398921, 8 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 5, &#34;name&#34;: &#34;F1:-z&#34;, &#34;normal&#34;: [ 0, 0, -1 ], &#34;point&#34;: [ 3.9444872453601074, -1.0555127546398921, -2 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 2, &#34;name&#34;: &#34;F1:-x&#34;, &#34;normal&#34;: [ -1, 0, 0 ], &#34;point&#34;: [ -10, 20.615528128088304, 2.3844718719116975 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 4, &#34;name&#34;: &#34;F1:&#43;x&#34;, &#34;normal&#34;: [ 1, 0, 0 ], &#34;point&#34;: [ 50, -10.615528128088304, 2.3844718719116975 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 3, &#34;name&#34;: &#34;F1:-y&#34;, &#34;normal&#34;: [ 0, -1, 0 ], &#34;point&#34;: [ -5.4138126514910985, -15, 2.5861873485089015 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 1, &#34;name&#34;: &#34;F1:&#43;y&#34;, &#34;normal&#34;: [ 0, 1, 0 ], &#34;point&#34;: [ 45.4138126514911, 25, 2.5861873485089015 ] } ], &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0131 · passed
+Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
 Related record Overview API Reference face Select an actual planar cardinal or shell-relative surface.
 shape.face(selector)
 Return a neutral reference to the exact Shape snapshot, not a native face index or a bounds datum. Resolution requires one planar match in the owning component frame. Ambiguous and missing matches fail. Unlike a local TOP datum (body.top), this selector does not choose the highest of multiple parallel faces. Use as Sketch(plane=plate.face(Faces.TOP)) for exact native attachment. After an inward shell, INNER_* identifies the offset of the original source face, OUTER_* its surviving exterior, and RIM_* the opening rim. These require observed exact native lineage; missing or changed lineage fails rather than falling back to an arbitrary parallel face. Parameters selector · Faces Cardinal outward normal or explicit shell-relative lineage. Full API Reference
@@ -4427,11 +4426,27 @@ No explicit example-to-verification evidence link in this projection." /><link r
     
   
     
+      
+      
+        
+          
+        
+      
+    
+  
+    
   
     
   
     
   
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -4970,9 +4985,9 @@ model = plate
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0130 · passed (adopted)
-  Source revision: 42867ccc9423ea34e79ca8b856c7d289fe04bb5a
-  Original execution: 6878d7af0d080b5e9a362c3bb399304d9f04f72b · Adoption evidence.
+  step0131 · passed
+  Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
+  
   
 
 
@@ -5048,15 +5063,14 @@ from cbpf import Box, Faces plate = Box(60, 40, 10).move(x=20, y=5, z=3) face = 
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 20, 5, 3 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 No body measurements are available in this report; see the complete report below.
-Complete published geometry report { &#34;observed_faces&#34;: [ { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 0, &#34;name&#34;: &#34;F1:&#43;z&#34;, &#34;normal&#34;: [ 0, 0, 1 ], &#34;point&#34;: [ 3.9444872453601074, -1.0555127546398921, 8 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 5, &#34;name&#34;: &#34;F1:-z&#34;, &#34;normal&#34;: [ 0, 0, -1 ], &#34;point&#34;: [ 3.9444872453601074, -1.0555127546398921, -2 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 2, &#34;name&#34;: &#34;F1:-x&#34;, &#34;normal&#34;: [ -1, 0, 0 ], &#34;point&#34;: [ -10, 20.615528128088304, 2.3844718719116975 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 4, &#34;name&#34;: &#34;F1:&#43;x&#34;, &#34;normal&#34;: [ 1, 0, 0 ], &#34;point&#34;: [ 50, -10.615528128088304, 2.3844718719116975 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 3, &#34;name&#34;: &#34;F1:-y&#34;, &#34;normal&#34;: [ 0, -1, 0 ], &#34;point&#34;: [ -5.4138126514910985, -15, 2.5861873485089015 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 1, &#34;name&#34;: &#34;F1:&#43;y&#34;, &#34;normal&#34;: [ 0, 1, 0 ], &#34;point&#34;: [ 45.4138126514911, 25, 2.5861873485089015 ] } ], &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0130 · passed (adopted)
-Source revision: 42867ccc9423ea34e79ca8b856c7d289fe04bb5a
-Original execution: 6878d7af0d080b5e9a362c3bb399304d9f04f72b · Adoption evidence.
+Complete published geometry report { &#34;observed_faces&#34;: [ { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 0, &#34;name&#34;: &#34;F1:&#43;z&#34;, &#34;normal&#34;: [ 0, 0, 1 ], &#34;point&#34;: [ 3.9444872453601074, -1.0555127546398921, 8 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 5, &#34;name&#34;: &#34;F1:-z&#34;, &#34;normal&#34;: [ 0, 0, -1 ], &#34;point&#34;: [ 3.9444872453601074, -1.0555127546398921, -2 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 2, &#34;name&#34;: &#34;F1:-x&#34;, &#34;normal&#34;: [ -1, 0, 0 ], &#34;point&#34;: [ -10, 20.615528128088304, 2.3844718719116975 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 4, &#34;name&#34;: &#34;F1:&#43;x&#34;, &#34;normal&#34;: [ 1, 0, 0 ], &#34;point&#34;: [ 50, -10.615528128088304, 2.3844718719116975 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 3, &#34;name&#34;: &#34;F1:-y&#34;, &#34;normal&#34;: [ 0, -1, 0 ], &#34;point&#34;: [ -5.4138126514910985, -15, 2.5861873485089015 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 1, &#34;name&#34;: &#34;F1:&#43;y&#34;, &#34;normal&#34;: [ 0, 1, 0 ], &#34;point&#34;: [ 45.4138126514911, 25, 2.5861873485089015 ] } ], &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0131 · passed
+Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
 Related record Overview API Reference face Select an actual planar cardinal or shell-relative surface.
 shape.face(selector)
 Return a neutral reference to the exact Shape snapshot, not a native face index or a bounds datum. Resolution requires one planar match in the owning component frame. Ambiguous and missing matches fail. Unlike a local TOP datum (body.top), this selector does not choose the highest of multiple parallel faces. Use as Sketch(plane=plate.face(Faces.TOP)) for exact native attachment. After an inward shell, INNER_* identifies the offset of the original source face, OUTER_* its surviving exterior, and RIM_* the opening rim. These require observed exact native lineage; missing or changed lineage fails rather than falling back to an arbitrary parallel face. Parameters selector · Faces Cardinal outward normal or explicit shell-relative lineage. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="919">
+	<meta itemprop="wordCount" content="912">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Native planar face selection">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -5066,9 +5080,8 @@ from cbpf import Box, Faces plate = Box(60, 40, 10).move(x=20, y=5, z=3) face = 
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 20, 5, 3 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 No body measurements are available in this report; see the complete report below.
-Complete published geometry report { &#34;observed_faces&#34;: [ { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 0, &#34;name&#34;: &#34;F1:&#43;z&#34;, &#34;normal&#34;: [ 0, 0, 1 ], &#34;point&#34;: [ 3.9444872453601074, -1.0555127546398921, 8 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 5, &#34;name&#34;: &#34;F1:-z&#34;, &#34;normal&#34;: [ 0, 0, -1 ], &#34;point&#34;: [ 3.9444872453601074, -1.0555127546398921, -2 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 2, &#34;name&#34;: &#34;F1:-x&#34;, &#34;normal&#34;: [ -1, 0, 0 ], &#34;point&#34;: [ -10, 20.615528128088304, 2.3844718719116975 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 4, &#34;name&#34;: &#34;F1:&#43;x&#34;, &#34;normal&#34;: [ 1, 0, 0 ], &#34;point&#34;: [ 50, -10.615528128088304, 2.3844718719116975 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 3, &#34;name&#34;: &#34;F1:-y&#34;, &#34;normal&#34;: [ 0, -1, 0 ], &#34;point&#34;: [ -5.4138126514910985, -15, 2.5861873485089015 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 1, &#34;name&#34;: &#34;F1:&#43;y&#34;, &#34;normal&#34;: [ 0, 1, 0 ], &#34;point&#34;: [ 45.4138126514911, 25, 2.5861873485089015 ] } ], &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0130 · passed (adopted)
-Source revision: 42867ccc9423ea34e79ca8b856c7d289fe04bb5a
-Original execution: 6878d7af0d080b5e9a362c3bb399304d9f04f72b · Adoption evidence.
+Complete published geometry report { &#34;observed_faces&#34;: [ { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 0, &#34;name&#34;: &#34;F1:&#43;z&#34;, &#34;normal&#34;: [ 0, 0, 1 ], &#34;point&#34;: [ 3.9444872453601074, -1.0555127546398921, 8 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 5, &#34;name&#34;: &#34;F1:-z&#34;, &#34;normal&#34;: [ 0, 0, -1 ], &#34;point&#34;: [ 3.9444872453601074, -1.0555127546398921, -2 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 2, &#34;name&#34;: &#34;F1:-x&#34;, &#34;normal&#34;: [ -1, 0, 0 ], &#34;point&#34;: [ -10, 20.615528128088304, 2.3844718719116975 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 4, &#34;name&#34;: &#34;F1:&#43;x&#34;, &#34;normal&#34;: [ 1, 0, 0 ], &#34;point&#34;: [ 50, -10.615528128088304, 2.3844718719116975 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 3, &#34;name&#34;: &#34;F1:-y&#34;, &#34;normal&#34;: [ 0, -1, 0 ], &#34;point&#34;: [ -5.4138126514910985, -15, 2.5861873485089015 ] }, { &#34;body&#34;: &#34;Box&#34;, &#34;exact&#34;: true, &#34;index&#34;: 1, &#34;name&#34;: &#34;F1:&#43;y&#34;, &#34;normal&#34;: [ 0, 1, 0 ], &#34;point&#34;: [ 45.4138126514911, 25, 2.5861873485089015 ] } ], &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0131 · passed
+Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
 Related record Overview API Reference face Select an actual planar cardinal or shell-relative surface.
 shape.face(selector)
 Return a neutral reference to the exact Shape snapshot, not a native face index or a bounds datum. Resolution requires one planar match in the owning component frame. Ambiguous and missing matches fail. Unlike a local TOP datum (body.top), this selector does not choose the highest of multiple parallel faces. Use as Sketch(plane=plate.face(Faces.TOP)) for exact native attachment. After an inward shell, INNER_* identifies the offset of the original source face, OUTER_* its surviving exterior, and RIM_* the opening rim. These require observed exact native lineage; missing or changed lineage fails rather than falling back to an arbitrary parallel face. Parameters selector · Faces Cardinal outward normal or explicit shell-relative lineage. Full API Reference
@@ -9951,7 +9964,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/face_selection/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/face_selection/preview.png" alt="Native preview of Native planar face selection" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/face_selection/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/face_selection/preview.png" alt="Native preview of Native planar face selection" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -9990,11 +10003,27 @@ No explicit example-to-verification evidence link in this projection.">
     
   
     
+      
+      
+        
+          
+        
+      
+    
+  
+    
   
     
   
     
   
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -10375,7 +10404,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/examples/face_selection/model.py"><code>examples/face_selection/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/examples/face_selection/model.py"><code>examples/face_selection/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Faces</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
@@ -10530,12 +10559,12 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/face_selection/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/face_selection/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/face_selection/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/face_selection/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/face_selection/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/face_selection/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/face_selection/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/face_selection/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/face_selection/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/face_selection/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0130 · passed (adopted)</p>
-  <p>Source revision: <code>42867ccc9423ea34e79ca8b856c7d289fe04bb5a</code></p>
-  <p>Original execution: <code>6878d7af0d080b5e9a362c3bb399304d9f04f72b</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/adoption.json">Adoption evidence</a>.</p>
+  <p>step0131 · passed</p>
+  <p>Source revision: <code>a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d</code></p>
+  
   
 </section>
 </div>
@@ -10710,7 +10739,7 @@ fails rather than falling back to an arbitrary parallel face.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.8d9783158bb06b750a90d830c0ebf406ff3bfc17ba3b943181c9111c0553345c.js" integrity="sha256-jZeDFYuwa3UKkNgwwOv0Bv87/Be6O5QxgckRHAVTNFw="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.a7347045c2676344df4346b06fb93e7545a58c3953513fc33020e2216aa7f331.js" integrity="sha256-pzRwRcJnY0TfQ0awb7k&#43;dUWljDlTUT/DMCDiIWqn8zE="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

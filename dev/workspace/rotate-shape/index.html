@@ -16,9 +16,8 @@ from cbpf import Box, Cylinder plate = Box(60, 40, 10) - Cylinder(d=8, h=20).mov
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angles&#34;: [ 0, 0, 90 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_rotate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 23497.34517542563 Min: [-20.000000000000004,-30,-5]
-Max: [20.000000000000004,30,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;4459a2dd-ca30-4216-ad4c-3501304afc18&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 30, 5 ], &#34;minimum&#34;: [ -20, -30, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.000000000000004, 30, 5 ], &#34;minimum&#34;: [ -20.000000000000004, -30, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0130 · passed (adopted)
-Source revision: 42867ccc9423ea34e79ca8b856c7d289fe04bb5a
-Original execution: 6878d7af0d080b5e9a362c3bb399304d9f04f72b · Adoption evidence.
+Max: [20.000000000000004,30,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;8c809316-3633-4700-b2e7-5b65a45bb146&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 30, 5 ], &#34;minimum&#34;: [ -20, -30, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.000000000000004, 30, 5 ], &#34;minimum&#34;: [ -20.000000000000004, -30, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0131 · passed
+Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
 Related record Overview API Reference rotate Rotate a body around its authored origin in degrees.
 shape.rotate(axis, angle) shape.rotate(*, x=0, y=0, z=0)
 Rotate about the Shape&#39;s own origin (including its constructor anchor and previous placement), using the owner&#39;s X, Y and Z axes in that order. The pivot stays fixed. The returned shape retains its name and native body identity; source history remains intact. Within authoring contexts the new shape replaces the source among final roots. Use either one principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. Zero angles are a no-op. Chained calls preserve their order. Unlike Component.rotate and Occurrence.rotate, this changes geometry, not occurrence placement. Explicit pivot and rotated face references are deferred. Production Forge uses a different transform API. Symbolic coordinates or angles retain native parameter dependencies. Primitive absolute placement (including an explicit alternate anchor) and ordered moves/rotations preserve the authored origin and its dependencies. Numeric-only relative reference frames remain a separate limitation. Parameters axis · Axis | None Principal owner axis for the axis-angle form. angle · Scalar | None (degrees) Required with axis. x · Scalar | None (degrees) Rotation about owner X; omitted means zero. y · Scalar | None (degrees) Rotation about owner Y; omitted means zero. z · Scalar | None (degrees) Rotation about owner Z; omitted means zero. Full API Reference
@@ -4427,11 +4426,27 @@ No explicit example-to-verification evidence link in this projection." /><link r
     
   
     
+      
+      
+        
+          
+        
+      
+    
+  
+    
   
     
   
     
   
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -4934,7 +4949,7 @@ model = plate.rotate(z=90)
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;4459a2dd-ca30-4216-ad4c-3501304afc18&#34;,
+  &#34;execution_id&#34;: &#34;8c809316-3633-4700-b2e7-5b65a45bb146&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -4979,9 +4994,9 @@ model = plate.rotate(z=90)
     Execution evidenceGeometry verificationIRNative session trace
   
   Qualification context
-  step0130 · passed (adopted)
-  Source revision: 42867ccc9423ea34e79ca8b856c7d289fe04bb5a
-  Original execution: 6878d7af0d080b5e9a362c3bb399304d9f04f72b · Adoption evidence.
+  step0131 · passed
+  Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
+  
   
 
 
@@ -5063,15 +5078,14 @@ from cbpf import Box, Cylinder plate = Box(60, 40, 10) - Cylinder(d=8, h=20).mov
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angles&#34;: [ 0, 0, 90 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_rotate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 23497.34517542563 Min: [-20.000000000000004,-30,-5]
-Max: [20.000000000000004,30,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;4459a2dd-ca30-4216-ad4c-3501304afc18&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 30, 5 ], &#34;minimum&#34;: [ -20, -30, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.000000000000004, 30, 5 ], &#34;minimum&#34;: [ -20.000000000000004, -30, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0130 · passed (adopted)
-Source revision: 42867ccc9423ea34e79ca8b856c7d289fe04bb5a
-Original execution: 6878d7af0d080b5e9a362c3bb399304d9f04f72b · Adoption evidence.
+Max: [20.000000000000004,30,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;8c809316-3633-4700-b2e7-5b65a45bb146&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 30, 5 ], &#34;minimum&#34;: [ -20, -30, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.000000000000004, 30, 5 ], &#34;minimum&#34;: [ -20.000000000000004, -30, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0131 · passed
+Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
 Related record Overview API Reference rotate Rotate a body around its authored origin in degrees.
 shape.rotate(axis, angle) shape.rotate(*, x=0, y=0, z=0)
 Rotate about the Shape&#39;s own origin (including its constructor anchor and previous placement), using the owner&#39;s X, Y and Z axes in that order. The pivot stays fixed. The returned shape retains its name and native body identity; source history remains intact. Within authoring contexts the new shape replaces the source among final roots. Use either one principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. Zero angles are a no-op. Chained calls preserve their order. Unlike Component.rotate and Occurrence.rotate, this changes geometry, not occurrence placement. Explicit pivot and rotated face references are deferred. Production Forge uses a different transform API. Symbolic coordinates or angles retain native parameter dependencies. Primitive absolute placement (including an explicit alternate anchor) and ordered moves/rotations preserve the authored origin and its dependencies. Numeric-only relative reference frames remain a separate limitation. Parameters axis · Axis | None Principal owner axis for the axis-angle form. angle · Scalar | None (degrees) Required with axis. x · Scalar | None (degrees) Rotation about owner X; omitted means zero. y · Scalar | None (degrees) Rotation about owner Y; omitted means zero. z · Scalar | None (degrees) Rotation about owner Z; omitted means zero. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="1002">
+	<meta itemprop="wordCount" content="995">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Rotate an asymmetric body">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -5081,9 +5095,8 @@ from cbpf import Box, Cylinder plate = Box(60, 40, 10) - Cylinder(d=8, h=20).mov
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angles&#34;: [ 0, 0, 90 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_rotate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 23497.34517542563 Min: [-20.000000000000004,-30,-5]
-Max: [20.000000000000004,30,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;4459a2dd-ca30-4216-ad4c-3501304afc18&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 30, 5 ], &#34;minimum&#34;: [ -20, -30, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.000000000000004, 30, 5 ], &#34;minimum&#34;: [ -20.000000000000004, -30, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0130 · passed (adopted)
-Source revision: 42867ccc9423ea34e79ca8b856c7d289fe04bb5a
-Original execution: 6878d7af0d080b5e9a362c3bb399304d9f04f72b · Adoption evidence.
+Max: [20.000000000000004,30,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;8c809316-3633-4700-b2e7-5b65a45bb146&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 30, 5 ], &#34;minimum&#34;: [ -20, -30, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.000000000000004, 30, 5 ], &#34;minimum&#34;: [ -20.000000000000004, -30, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0131 · passed
+Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
 Related record Overview API Reference rotate Rotate a body around its authored origin in degrees.
 shape.rotate(axis, angle) shape.rotate(*, x=0, y=0, z=0)
 Rotate about the Shape&#39;s own origin (including its constructor anchor and previous placement), using the owner&#39;s X, Y and Z axes in that order. The pivot stays fixed. The returned shape retains its name and native body identity; source history remains intact. Within authoring contexts the new shape replaces the source among final roots. Use either one principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. Zero angles are a no-op. Chained calls preserve their order. Unlike Component.rotate and Occurrence.rotate, this changes geometry, not occurrence placement. Explicit pivot and rotated face references are deferred. Production Forge uses a different transform API. Symbolic coordinates or angles retain native parameter dependencies. Primitive absolute placement (including an explicit alternate anchor) and ordered moves/rotations preserve the authored origin and its dependencies. Numeric-only relative reference frames remain a separate limitation. Parameters axis · Axis | None Principal owner axis for the axis-angle form. angle · Scalar | None (degrees) Required with axis. x · Scalar | None (degrees) Rotation about owner X; omitted means zero. y · Scalar | None (degrees) Rotation about owner Y; omitted means zero. z · Scalar | None (degrees) Rotation about owner Z; omitted means zero. Full API Reference
@@ -9966,7 +9979,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/rotate_shape/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/rotate_shape/preview.png" alt="Native preview of Rotate an asymmetric body" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/rotate_shape/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/rotate_shape/preview.png" alt="Native preview of Rotate an asymmetric body" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10005,11 +10018,27 @@ No explicit example-to-verification evidence link in this projection.">
     
   
     
+      
+      
+        
+          
+        
+      
+    
+  
+    
   
     
   
     
   
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -10394,7 +10423,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/examples/rotate_shape/model.py"><code>examples/rotate_shape/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/examples/rotate_shape/model.py"><code>examples/rotate_shape/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
@@ -10512,7 +10541,7 @@ No explicit example-to-verification evidence link in this projection.">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "4459a2dd-ca30-4216-ad4c-3501304afc18",
+  "execution_id": "8c809316-3633-4700-b2e7-5b65a45bb146",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -10554,12 +10583,12 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/rotate_shape/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/rotate_shape/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/rotate_shape/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/rotate_shape/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/rotate_shape/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/rotate_shape/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/rotate_shape/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/rotate_shape/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0130 · passed (adopted)</p>
-  <p>Source revision: <code>42867ccc9423ea34e79ca8b856c7d289fe04bb5a</code></p>
-  <p>Original execution: <code>6878d7af0d080b5e9a362c3bb399304d9f04f72b</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/adoption.json">Adoption evidence</a>.</p>
+  <p>step0131 · passed</p>
+  <p>Source revision: <code>a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d</code></p>
+  
   
 </section>
 </div>
@@ -10740,7 +10769,7 @@ Numeric-only relative reference frames remain a separate limitation.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.8d9783158bb06b750a90d830c0ebf406ff3bfc17ba3b943181c9111c0553345c.js" integrity="sha256-jZeDFYuwa3UKkNgwwOv0Bv87/Be6O5QxgckRHAVTNFw="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.a7347045c2676344df4346b06fb93e7545a58c3953513fc33020e2216aa7f331.js" integrity="sha256-pzRwRcJnY0TfQ0awb7k&#43;dUWljDlTUT/DMCDiIWqn8zE="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

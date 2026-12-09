@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Optional native cut – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Authored API example description (exact same model source):
 Construct with the cut present, then set the length below its threshold.
 Model source examples/optional_cut_set/model.py
@@ -18,9 +18,8 @@ from cbpf import Box, Cylinder size_mm = 80 body = Box(size_mm, 20, 4) cutter = 
 Name Declared expression Unit size_mm 80 mm Configurations Active configuration: Default
 Configuration parameter:size_mm feature:@final Default 80 false Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Default&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34;, &#34;feature:@final&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Default&#34;: [ 80, false ] }, &#34;switches&#34;: [ { &#34;below&#34;: 60, &#34;feature&#34;: &#34;feature:@final&#34;, &#34;parameter&#34;: &#34;size_mm&#34; } ] }, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 5, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameter_edits&#34;: [ { &#34;changes&#34;: { &#34;size_mm&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 } } } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 4000.0000000000005 Min: [-25,-10,-2]
-Max: [25,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 2 ], &#34;minimum&#34;: [ -25, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4000.0000000000005 } ], &#34;execution_id&#34;: &#34;2babcbcc-de3a-4b9a-99cc-c0f4dabef4ee&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed (adopted)
-Source revision: 42867ccc9423ea34e79ca8b856c7d289fe04bb5a
-Original execution: 6878d7af0d080b5e9a362c3bb399304d9f04f72b · Adoption evidence.
+Max: [25,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 2 ], &#34;minimum&#34;: [ -25, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4000.0000000000005 } ], &#34;execution_id&#34;: &#34;b07bb0f5-d1cb-4e69-a732-42abeed9b10c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0131 · passed
+Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
 Related record Overview API Reference feature_suppress_when Automatically suppress an applied cut below an input threshold.
 shape.feature_suppress_when(source, parameter, *, below)
 Pass the exact previously applied cutter or placed Hole, just as for applied feature patterns. No explicit feature context or name is needed. On an ordinary solid, the cut must be the final direct operation and active in the nominal design. On native sheet metal, an ordinary full-depth XY cut on flat stock may precede folds; declare the switch on the completed sheet, including within a reusable component. Initially absent sheet cuts are recorded suppressed at the requested length. Independent sheet definitions can each declare one automatic switch; linked occurrences share the definition. A fixed numeric or parameter-free length expression for sheet metal selects the native feature&#39;s nominal state without adding an editable parameter or a rule. The threshold is in the editable input&#39;s declared unit, or canonical millimeters for a fixed length. Derived parameter-dependent expressions are not supported as switch drivers. Below it the cut is suppressed; at or above it the same native cut is restored. Keep pattern counts positive. For editable inputs SolidCraft stores complementary native rules and a nominal row; normal edits rebuild without Python replay. Combined with set, the final edit happens after the rules are installed. Combining automatic switches with manual configurations remains deferred.
@@ -28,20 +27,10 @@ Parameters source · Shape | PlacedHole Exact previously applied cutter or place
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-PARAM-SET-SWITCH Execute the public optional cutter and placed Hole, then edit the reopened native parameter.
 Acceptance criteria Initial final size has no cut, with the original native feature suppressed. Ordinary saved edits restore and suppress the same feature with independent volume and bounds. Linked specifications and requirements BKS-SC-PARAM-SET-SWITCH — Use one nominal configuration row and complementary native parameter rules on the exact observed cut before applying final parameter edits. Verify the actual rule payload, feature identity and saved behavior. SPEC-PARAM-SET-SWITCH — Select a nominally present applied cut by its exact operand on a final ordinary solid and a threshold in an existing editable input&#39;s declared unit. Preserve the cut identity and complementary below/at-or-above behavior in the native design. Install rules before any final model.set edit. Direct verification targets: SPEC-PARAM-SET-SWITCH, BKS-SC-PARAM-SET-SWITCH, body.feature-suppress-when
-Parent requirements (refines): REQ-013 REQ-014 REQ-017 . These are traceability links, not claims of complete requirement satisfaction. Read the pinned requirement definitions.
+No parent requirement link in the projected specifications.
 Observed cases for this example TEST-PARAM-SET-SWITCH · Test source
 tests/integration/forge/test_configuration_native.py::test_public_optional_cut_set[cutter] — passed · Report · Wire trace · Wire trace Find in Verification Matrix
-Linked specifications BKS-SC-PARAM-SET-SWITCH Use one nominal configuration row and complementary native parameter rules on the exact observed cut before applying final parameter edits. Verify the actual rule payload, feature identity and saved behavior. Realizes: SPEC-PARAM-SET-SWITCH SPEC-PARAM-SET-SWITCH Select a nominally present applied cut by its exact operand on a final ordinary solid and a threshold in an existing editable input&#39;s declared unit. Preserve the cut identity and complementary below/at-or-above behavior in the native design. Install rules before any final model.set edit. Refines: REQ-013 REQ-014 REQ-017 Full specification
-Linked requirements These are parent requirements of linked specifications; this is not proof of complete requirement satisfaction.
-REQ-013 — Parametric modeling First proof: Later
-Acceptance criterion Change a parameter and verify dependent geometry.
-Pinned requirements source
-REQ-014 — Feature history First proof: Later
-Acceptance criterion Preserve ordered model intent and distinguish feature identity from backend handles.
-Pinned requirements source
-REQ-017 — Configurations First proof: Later
-Acceptance criterion Verify selected configuration changes behavior with explicit defaults.
-Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/workspace/optional-cut-set/" itemprop="url" />
+Linked specifications BKS-SC-PARAM-SET-SWITCH Use one nominal configuration row and complementary native parameter rules on the exact observed cut before applying final parameter edits. Verify the actual rule payload, feature identity and saved behavior. Realizes: SPEC-PARAM-SET-SWITCH SPEC-PARAM-SET-SWITCH Select a nominally present applied cut by its exact operand on a final ordinary solid and a threshold in an existing editable input&#39;s declared unit. Preserve the cut identity and complementary below/at-or-above behavior in the native design. Install rules before any final model.set edit. Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/workspace/optional-cut-set/" itemprop="url" />
 
 <meta property="og:title" content="Optional native cut">
 <meta
@@ -416,6 +405,318 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Reusable angled sketch support
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        
+      
+        
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               SlotArcCenter2D cut in plate
             
           
@@ -723,318 +1024,6 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Raised editable text
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-        
-      
-        
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              Reusable angled sketch support
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
             
           
             
@@ -4442,11 +4431,27 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
     
   
     
+      
+      
+        
+          
+        
+      
+    
+  
+    
   
     
   
     
   
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -5011,7 +5016,7 @@ model.set(size_mm=50)
       &#34;volume_mm3&#34;: 4000.0000000000005
     }
   ],
-  &#34;execution_id&#34;: &#34;2babcbcc-de3a-4b9a-99cc-c0f4dabef4ee&#34;,
+  &#34;execution_id&#34;: &#34;b07bb0f5-d1cb-4e69-a732-42abeed9b10c&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5021,9 +5026,9 @@ model.set(size_mm=50)
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0130 · passed (adopted)
-  Source revision: 42867ccc9423ea34e79ca8b856c7d289fe04bb5a
-  Original execution: 6878d7af0d080b5e9a362c3bb399304d9f04f72b · Adoption evidence.
+  step0131 · passed
+  Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
+  
   
 
 
@@ -5148,9 +5153,17 @@ model.set(size_mm=50)
               
             
               
+            
+              
                 BKS-SC-PARAM-SET-SWITCH — Use one nominal configuration row and complementary native parameter rules on the exact observed cut before applying final parameter edits. Verify the actual rule payload, feature identity and saved behavior.
 
                 
+              
+            
+              
+            
+              
+            
               
             
               
@@ -5382,6 +5395,22 @@ model.set(size_mm=50)
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -5425,6 +5454,8 @@ model.set(size_mm=50)
                 
               
             
+              
+                
               
                 
               
@@ -5563,7 +5594,7 @@ model.set(size_mm=50)
             
             Direct verification targets: SPEC-PARAM-SET-SWITCH, BKS-SC-PARAM-SET-SWITCH, body.feature-suppress-when
             
-              Parent requirements (refines): REQ-013 REQ-014 REQ-017 . These are traceability links, not claims of complete requirement satisfaction. Read the pinned requirement definitions.
+              No parent requirement link in the projected specifications.
             
             Observed cases for this example
             
@@ -5656,12 +5687,20 @@ model.set(size_mm=50)
       
     
       
+    
+      
         
           BKS-SC-PARAM-SET-SWITCH
           Use one nominal configuration row and complementary native parameter rules on the exact observed cut before applying final parameter edits. Verify the actual rule payload, feature identity and saved behavior.
 
           Realizes: SPEC-PARAM-SET-SWITCH 
         
+      
+    
+      
+    
+      
+    
       
     
       
@@ -5833,7 +5872,7 @@ model.set(size_mm=50)
             SPEC-PARAM-SET-SWITCH
             Select a nominally present applied cut by its exact operand on a final ordinary solid and a threshold in an existing editable input&#39;s declared unit. Preserve the cut identity and complementary below/at-or-above behavior in the native design. Install rules before any final model.set edit.
 
-            Refines: REQ-013 REQ-014 REQ-017 
+            
             Full specification
           
         
@@ -5896,6 +5935,22 @@ model.set(size_mm=50)
       
         
       
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -5939,6 +5994,8 @@ model.set(size_mm=50)
         
       
     
+      
+        
       
         
       
@@ -6074,46 +6131,6 @@ model.set(size_mm=50)
       
     
   
-  
-    Linked requirements
-    These are parent requirements of linked specifications; this is not proof of complete requirement satisfaction.
-    
-      
-      
-      
-        REQ-013 — Parametric modeling
-        
-          First proof: Later
-          Acceptance criterion
-          Change a parameter and verify dependent geometry.
-        
-        Pinned requirements source
-      
-    
-      
-      
-      
-        REQ-014 — Feature history
-        
-          First proof: Later
-          Acceptance criterion
-          Preserve ordered model intent and distinguish feature identity from backend handles.
-        
-        Pinned requirements source
-      
-    
-      
-      
-      
-        REQ-017 — Configurations
-        
-          First proof: Later
-          Acceptance criterion
-          Verify selected configuration changes behavior with explicit defaults.
-        
-        Pinned requirements source
-      
-    
   
 
 
@@ -6133,7 +6150,7 @@ model.set(size_mm=50)
 
 	<meta itemprop="name" content="Optional native cut">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Authored API example description (exact same model source):
 Construct with the cut present, then set the length below its threshold.
 Model source examples/optional_cut_set/model.py
@@ -6141,9 +6158,8 @@ from cbpf import Box, Cylinder size_mm = 80 body = Box(size_mm, 20, 4) cutter = 
 Name Declared expression Unit size_mm 80 mm Configurations Active configuration: Default
 Configuration parameter:size_mm feature:@final Default 80 false Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Default&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34;, &#34;feature:@final&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Default&#34;: [ 80, false ] }, &#34;switches&#34;: [ { &#34;below&#34;: 60, &#34;feature&#34;: &#34;feature:@final&#34;, &#34;parameter&#34;: &#34;size_mm&#34; } ] }, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 5, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameter_edits&#34;: [ { &#34;changes&#34;: { &#34;size_mm&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 } } } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 4000.0000000000005 Min: [-25,-10,-2]
-Max: [25,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 2 ], &#34;minimum&#34;: [ -25, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4000.0000000000005 } ], &#34;execution_id&#34;: &#34;2babcbcc-de3a-4b9a-99cc-c0f4dabef4ee&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed (adopted)
-Source revision: 42867ccc9423ea34e79ca8b856c7d289fe04bb5a
-Original execution: 6878d7af0d080b5e9a362c3bb399304d9f04f72b · Adoption evidence.
+Max: [25,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 2 ], &#34;minimum&#34;: [ -25, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4000.0000000000005 } ], &#34;execution_id&#34;: &#34;b07bb0f5-d1cb-4e69-a732-42abeed9b10c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0131 · passed
+Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
 Related record Overview API Reference feature_suppress_when Automatically suppress an applied cut below an input threshold.
 shape.feature_suppress_when(source, parameter, *, below)
 Pass the exact previously applied cutter or placed Hole, just as for applied feature patterns. No explicit feature context or name is needed. On an ordinary solid, the cut must be the final direct operation and active in the nominal design. On native sheet metal, an ordinary full-depth XY cut on flat stock may precede folds; declare the switch on the completed sheet, including within a reusable component. Initially absent sheet cuts are recorded suppressed at the requested length. Independent sheet definitions can each declare one automatic switch; linked occurrences share the definition. A fixed numeric or parameter-free length expression for sheet metal selects the native feature&#39;s nominal state without adding an editable parameter or a rule. The threshold is in the editable input&#39;s declared unit, or canonical millimeters for a fixed length. Derived parameter-dependent expressions are not supported as switch drivers. Below it the cut is suppressed; at or above it the same native cut is restored. Keep pattern counts positive. For editable inputs SolidCraft stores complementary native rules and a nominal row; normal edits rebuild without Python replay. Combined with set, the final edit happens after the rules are installed. Combining automatic switches with manual configurations remains deferred.
@@ -6151,25 +6167,15 @@ Parameters source · Shape | PlacedHole Exact previously applied cutter or place
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-PARAM-SET-SWITCH Execute the public optional cutter and placed Hole, then edit the reopened native parameter.
 Acceptance criteria Initial final size has no cut, with the original native feature suppressed. Ordinary saved edits restore and suppress the same feature with independent volume and bounds. Linked specifications and requirements BKS-SC-PARAM-SET-SWITCH — Use one nominal configuration row and complementary native parameter rules on the exact observed cut before applying final parameter edits. Verify the actual rule payload, feature identity and saved behavior. SPEC-PARAM-SET-SWITCH — Select a nominally present applied cut by its exact operand on a final ordinary solid and a threshold in an existing editable input&#39;s declared unit. Preserve the cut identity and complementary below/at-or-above behavior in the native design. Install rules before any final model.set edit. Direct verification targets: SPEC-PARAM-SET-SWITCH, BKS-SC-PARAM-SET-SWITCH, body.feature-suppress-when
-Parent requirements (refines): REQ-013 REQ-014 REQ-017 . These are traceability links, not claims of complete requirement satisfaction. Read the pinned requirement definitions.
+No parent requirement link in the projected specifications.
 Observed cases for this example TEST-PARAM-SET-SWITCH · Test source
 tests/integration/forge/test_configuration_native.py::test_public_optional_cut_set[cutter] — passed · Report · Wire trace · Wire trace Find in Verification Matrix
-Linked specifications BKS-SC-PARAM-SET-SWITCH Use one nominal configuration row and complementary native parameter rules on the exact observed cut before applying final parameter edits. Verify the actual rule payload, feature identity and saved behavior. Realizes: SPEC-PARAM-SET-SWITCH SPEC-PARAM-SET-SWITCH Select a nominally present applied cut by its exact operand on a final ordinary solid and a threshold in an existing editable input&#39;s declared unit. Preserve the cut identity and complementary below/at-or-above behavior in the native design. Install rules before any final model.set edit. Refines: REQ-013 REQ-014 REQ-017 Full specification
-Linked requirements These are parent requirements of linked specifications; this is not proof of complete requirement satisfaction.
-REQ-013 — Parametric modeling First proof: Later
-Acceptance criterion Change a parameter and verify dependent geometry.
-Pinned requirements source
-REQ-014 — Feature history First proof: Later
-Acceptance criterion Preserve ordered model intent and distinguish feature identity from backend handles.
-Pinned requirements source
-REQ-017 — Configurations First proof: Later
-Acceptance criterion Verify selected configuration changes behavior with explicit defaults.
-Pinned requirements source">
-	<meta itemprop="wordCount" content="1413">
+Linked specifications BKS-SC-PARAM-SET-SWITCH Use one nominal configuration row and complementary native parameter rules on the exact observed cut before applying final parameter edits. Verify the actual rule payload, feature identity and saved behavior. Realizes: SPEC-PARAM-SET-SWITCH SPEC-PARAM-SET-SWITCH Select a nominally present applied cut by its exact operand on a final ordinary solid and a threshold in an existing editable input&#39;s declared unit. Preserve the cut identity and complementary below/at-or-above behavior in the native design. Install rules before any final model.set edit. Full specification">
+	<meta itemprop="wordCount" content="1310">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Optional native cut">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Authored API example description (exact same model source):
 Construct with the cut present, then set the length below its threshold.
 Model source examples/optional_cut_set/model.py
@@ -6177,9 +6183,8 @@ from cbpf import Box, Cylinder size_mm = 80 body = Box(size_mm, 20, 4) cutter = 
 Name Declared expression Unit size_mm 80 mm Configurations Active configuration: Default
 Configuration parameter:size_mm feature:@final Default 80 false Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Default&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34;, &#34;feature:@final&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Default&#34;: [ 80, false ] }, &#34;switches&#34;: [ { &#34;below&#34;: 60, &#34;feature&#34;: &#34;feature:@final&#34;, &#34;parameter&#34;: &#34;size_mm&#34; } ] }, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 5, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameter_edits&#34;: [ { &#34;changes&#34;: { &#34;size_mm&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 } } } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 4000.0000000000005 Min: [-25,-10,-2]
-Max: [25,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 2 ], &#34;minimum&#34;: [ -25, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4000.0000000000005 } ], &#34;execution_id&#34;: &#34;2babcbcc-de3a-4b9a-99cc-c0f4dabef4ee&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0130 · passed (adopted)
-Source revision: 42867ccc9423ea34e79ca8b856c7d289fe04bb5a
-Original execution: 6878d7af0d080b5e9a362c3bb399304d9f04f72b · Adoption evidence.
+Max: [25,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 2 ], &#34;minimum&#34;: [ -25, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4000.0000000000005 } ], &#34;execution_id&#34;: &#34;b07bb0f5-d1cb-4e69-a732-42abeed9b10c&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0131 · passed
+Source revision: a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d
 Related record Overview API Reference feature_suppress_when Automatically suppress an applied cut below an input threshold.
 shape.feature_suppress_when(source, parameter, *, below)
 Pass the exact previously applied cutter or placed Hole, just as for applied feature patterns. No explicit feature context or name is needed. On an ordinary solid, the cut must be the final direct operation and active in the nominal design. On native sheet metal, an ordinary full-depth XY cut on flat stock may precede folds; declare the switch on the completed sheet, including within a reusable component. Initially absent sheet cuts are recorded suppressed at the requested length. Independent sheet definitions can each declare one automatic switch; linked occurrences share the definition. A fixed numeric or parameter-free length expression for sheet metal selects the native feature&#39;s nominal state without adding an editable parameter or a rule. The threshold is in the editable input&#39;s declared unit, or canonical millimeters for a fixed length. Derived parameter-dependent expressions are not supported as switch drivers. Below it the cut is suppressed; at or above it the same native cut is restored. Keep pattern counts positive. For editable inputs SolidCraft stores complementary native rules and a nominal row; normal edits rebuild without Python replay. Combined with set, the final edit happens after the rules are installed. Combining automatic switches with manual configurations remains deferred.
@@ -6187,20 +6192,10 @@ Parameters source · Shape | PlacedHole Exact previously applied cutter or place
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-PARAM-SET-SWITCH Execute the public optional cutter and placed Hole, then edit the reopened native parameter.
 Acceptance criteria Initial final size has no cut, with the original native feature suppressed. Ordinary saved edits restore and suppress the same feature with independent volume and bounds. Linked specifications and requirements BKS-SC-PARAM-SET-SWITCH — Use one nominal configuration row and complementary native parameter rules on the exact observed cut before applying final parameter edits. Verify the actual rule payload, feature identity and saved behavior. SPEC-PARAM-SET-SWITCH — Select a nominally present applied cut by its exact operand on a final ordinary solid and a threshold in an existing editable input&#39;s declared unit. Preserve the cut identity and complementary below/at-or-above behavior in the native design. Install rules before any final model.set edit. Direct verification targets: SPEC-PARAM-SET-SWITCH, BKS-SC-PARAM-SET-SWITCH, body.feature-suppress-when
-Parent requirements (refines): REQ-013 REQ-014 REQ-017 . These are traceability links, not claims of complete requirement satisfaction. Read the pinned requirement definitions.
+No parent requirement link in the projected specifications.
 Observed cases for this example TEST-PARAM-SET-SWITCH · Test source
 tests/integration/forge/test_configuration_native.py::test_public_optional_cut_set[cutter] — passed · Report · Wire trace · Wire trace Find in Verification Matrix
-Linked specifications BKS-SC-PARAM-SET-SWITCH Use one nominal configuration row and complementary native parameter rules on the exact observed cut before applying final parameter edits. Verify the actual rule payload, feature identity and saved behavior. Realizes: SPEC-PARAM-SET-SWITCH SPEC-PARAM-SET-SWITCH Select a nominally present applied cut by its exact operand on a final ordinary solid and a threshold in an existing editable input&#39;s declared unit. Preserve the cut identity and complementary below/at-or-above behavior in the native design. Install rules before any final model.set edit. Refines: REQ-013 REQ-014 REQ-017 Full specification
-Linked requirements These are parent requirements of linked specifications; this is not proof of complete requirement satisfaction.
-REQ-013 — Parametric modeling First proof: Later
-Acceptance criterion Change a parameter and verify dependent geometry.
-Pinned requirements source
-REQ-014 — Feature history First proof: Later
-Acceptance criterion Preserve ordered model intent and distinguish feature identity from backend handles.
-Pinned requirements source
-REQ-017 — Configurations First proof: Later
-Acceptance criterion Verify selected configuration changes behavior with explicit defaults.
-Pinned requirements source">
+Linked specifications BKS-SC-PARAM-SET-SWITCH Use one nominal configuration row and complementary native parameter rules on the exact observed cut before applying final parameter edits. Verify the actual rule payload, feature identity and saved behavior. Realizes: SPEC-PARAM-SET-SWITCH SPEC-PARAM-SET-SWITCH Select a nominally present applied cut by its exact operand on a final ordinary solid and a threshold in an existing editable input&#39;s declared unit. Preserve the cut identity and complementary below/at-or-above behavior in the native design. Install rules before any final model.set edit. Full specification">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
@@ -7073,6 +7068,318 @@ Pinned requirements source">
           
         </optgroup>
       
+        <optgroup label="Transformations">
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </optgroup>
+      
         <optgroup label="Sketches and profiles">
           
             
@@ -7395,318 +7702,6 @@ Pinned requirements source">
           
             
               <option value="text2d">Raised editable text</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-        </optgroup>
-      
-        <optgroup label="Transformations">
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="reusable-construction-plane">Reusable angled sketch support</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
             
           
             
@@ -11114,11 +11109,27 @@ Pinned requirements source">
     
   
     
+      
+      
+        
+          
+        
+      
+    
+  
+    
   
     
   
     
   
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -11506,7 +11517,7 @@ Pinned requirements source">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/examples/optional_cut_set/model.py"><code>examples/optional_cut_set/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/examples/optional_cut_set/model.py"><code>examples/optional_cut_set/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="mi">80</span>
@@ -11683,19 +11694,19 @@ Pinned requirements source">
       "volume_mm3": 4000.0000000000005
     }
   ],
-  "execution_id": "2babcbcc-de3a-4b9a-99cc-c0f4dabef4ee",
+  "execution_id": "b07bb0f5-d1cb-4e69-a732-42abeed9b10c",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/optional_cut_set/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/optional_cut_set/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/optional_cut_set/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/optional_cut_set/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/optional_cut_set/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/optional_cut_set/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/optional_cut_set/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/optional_cut_set/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/optional_cut_set/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/optional_cut_set/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/optional_cut_set/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/optional_cut_set/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0130 · passed (adopted)</p>
-  <p>Source revision: <code>42867ccc9423ea34e79ca8b856c7d289fe04bb5a</code></p>
-  <p>Original execution: <code>6878d7af0d080b5e9a362c3bb399304d9f04f72b</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/adoption.json">Adoption evidence</a>.</p>
+  <p>step0131 · passed</p>
+  <p>Source revision: <code>a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d</code></p>
+  
   
 </section>
 </div>
@@ -11820,9 +11831,17 @@ Pinned requirements source">
               
             
               
+            
+              
                 <p><a href="#example-bks-sc-param-set-switch" data-forge-record-link>BKS-SC-PARAM-SET-SWITCH</a> — Use one nominal configuration row and complementary native parameter rules on the exact observed cut before applying final parameter edits. Verify the actual rule payload, feature identity and saved behavior.
 </p>
                 
+              
+            
+              
+            
+              
+            
               
             
               
@@ -12054,6 +12073,22 @@ Pinned requirements source">
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -12097,6 +12132,8 @@ Pinned requirements source">
                 
               
             
+              
+                
               
                 
               
@@ -12235,15 +12272,15 @@ Pinned requirements source">
             
             <p>Direct verification targets: SPEC-PARAM-SET-SWITCH, BKS-SC-PARAM-SET-SWITCH, body.feature-suppress-when</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-013" data-forge-record-link>REQ-013</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> <a href="#example-req-017" data-forge-record-link>REQ-017</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>No parent requirement link in the projected specifications.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-PARAM-SET-SWITCH</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/tests/integration/forge/test_configuration_native.py#L398">Test source</a></p>
-                <code>tests/integration/forge/test_configuration_native.py::test_public_optional_cut_set[cutter]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-PARAM-SET-SWITCH</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/integration/forge/test_configuration_native.py#L398">Test source</a></p>
+                <code>tests/integration/forge/test_configuration_native.py::test_public_optional_cut_set[cutter]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/optional_cut_set/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/428563e517caabdeeb0c65aa6bd3b55eadde96d0/current/step0130/examples/optional_cut_set/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/optional_cut_set/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/optional_cut_set/session.json">Wire trace</a>
 
 
               
@@ -12328,12 +12365,20 @@ Pinned requirements source">
       
     
       
+    
+      
         <details class="forge-details" id="example-bks-sc-param-set-switch" data-workspace-record="BKS-SC-PARAM-SET-SWITCH">
           <summary>BKS-SC-PARAM-SET-SWITCH</summary>
           <p>Use one nominal configuration row and complementary native parameter rules on the exact observed cut before applying final parameter edits. Verify the actual rule payload, feature identity and saved behavior.
 </p>
           <p>Realizes: <a href="#example-spec-param-set-switch" data-forge-record-link>SPEC-PARAM-SET-SWITCH</a> </p>
         </details>
+      
+    
+      
+    
+      
+    
       
     
       
@@ -12505,7 +12550,7 @@ Pinned requirements source">
             <summary>SPEC-PARAM-SET-SWITCH</summary>
             <p>Select a nominally present applied cut by its exact operand on a final ordinary solid and a threshold in an existing editable input&#39;s declared unit. Preserve the cut identity and complementary below/at-or-above behavior in the native design. Install rules before any final model.set edit.
 </p>
-            <p>Refines: <a href="#example-req-013" data-forge-record-link>REQ-013</a> <a href="#example-req-014" data-forge-record-link>REQ-014</a> <a href="#example-req-017" data-forge-record-link>REQ-017</a> </p>
+            
             <p><a href="/lib.py.cad.cbpf/dev/specifications/features/parameter-edits/#spec-param-set-switch">Full specification</a></p>
           </details>
         
@@ -12568,6 +12613,22 @@ Pinned requirements source">
       
         
       
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -12611,6 +12672,8 @@ Pinned requirements source">
         
       
     
+      
+        
       
         
       
@@ -12746,46 +12809,6 @@ Pinned requirements source">
       
     
   
-  
-    <h2>Linked requirements</h2>
-    <p>These are parent requirements of linked specifications; this is not proof of complete requirement satisfaction.</p>
-    
-      
-      
-      <details class="forge-details" id="example-req-013" data-workspace-record="REQ-013">
-        <summary>REQ-013 — Parametric modeling</summary>
-        
-          <p>First proof: Later</p>
-          <h3>Acceptance criterion</h3>
-          <p>Change a parameter and verify dependent geometry.</p>
-        
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
-      </details>
-    
-      
-      
-      <details class="forge-details" id="example-req-014" data-workspace-record="REQ-014">
-        <summary>REQ-014 — Feature history</summary>
-        
-          <p>First proof: Later</p>
-          <h3>Acceptance criterion</h3>
-          <p>Preserve ordered model intent and distinguish feature identity from backend handles.</p>
-        
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
-      </details>
-    
-      
-      
-      <details class="forge-details" id="example-req-017" data-workspace-record="REQ-017">
-        <summary>REQ-017 — Configurations</summary>
-        
-          <p>First proof: Later</p>
-          <h3>Acceptance criterion</h3>
-          <p>Verify selected configuration changes behavior with explicit defaults.</p>
-        
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/42867ccc9423ea34e79ca8b856c7d289fe04bb5a/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
-      </details>
-    
   
 </section>
 
@@ -12910,7 +12933,7 @@ Pinned requirements source">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.8d9783158bb06b750a90d830c0ebf406ff3bfc17ba3b943181c9111c0553345c.js" integrity="sha256-jZeDFYuwa3UKkNgwwOv0Bv87/Be6O5QxgckRHAVTNFw="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.a7347045c2676344df4346b06fb93e7545a58c3953513fc33020e2216aa7f331.js" integrity="sha256-pzRwRcJnY0TfQ0awb7k&#43;dUWljDlTUT/DMCDiIWqn8zE="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
