@@ -10,7 +10,9 @@ from cbpf.forge import Forge
 
 @pytest.mark.verifies("VER-SHELL-PUBLIC-EXAMPLE", id="TEST-SHELL-PUBLIC-EXAMPLE")
 def test_documented_shell_box(native_case, snapshot_examples, write_model_evidence):
-    """Given: An 80 x 50 x 30 mm box with a 2 mm wall and open top.
+    """Verify the public open-top tray example.
+
+    Given: An 80 x 50 x 30 mm box with a 2 mm wall and open top.
     When: Load and execute the documented shell_box example through Forge.
     Then: IR matches the example; the closed Tray has volume 22112 mm³.
     """

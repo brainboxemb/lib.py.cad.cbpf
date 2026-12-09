@@ -27,7 +27,9 @@ from cbpf.ir.primitives3d.hole import (
 @pytest.mark.parametrize("depth", [None, 4])
 @pytest.mark.verifies("VER-DRILL-PLAN", id="TEST-DRILL-PLAN")
 def test_native_hole_plan(depth):
-    """Given: A named 60 x 40 x 10 mm plate and a 6 mm blind or through hole.
+    """Translate blind and through drilling into the correct SolidCraft command.
+
+    Given: A named 60 x 40 x 10 mm plate and a 6 mm blind or through hole.
     When: Apply the hole and translate the model to SolidCraft commands.
     Then: Two commands retain the plate, normalize direction and include
           a 4 mm depth only for the blind hole.
@@ -54,7 +56,9 @@ def test_native_hole_plan(depth):
 
 @pytest.mark.verifies("VER-DRILL-PARAMETER", id="TEST-DRILL-PARAMETER")
 def test_parameter_and_named_hole():
-    """Given: A hole named mount with a 6 mm diameter parameter.
+    """Retain the named feature and diameter expression.
+
+    Given: A hole named mount with a 6 mm diameter parameter.
     When: Apply it to a box and create a three-copy linear pattern.
     Then: The command retains the feature name and bore_mm expression.
     """
@@ -73,7 +77,9 @@ def test_parameter_and_named_hole():
 
 @pytest.mark.verifies("VER-DRILL-PLACEMENT", id="TEST-DRILL-PLACEMENT")
 def test_hole_requires_placement_but_direction_can_be_unresolved():
-    """Given: A 6 mm hole with no explicit direction.
+    """Require placement but allow inferred direction.
+
+    Given: A 6 mm hole with no explicit direction.
     When: Apply it without placement, then at the top of a plate.
     Then: Unplaced application fails; the placed through-hole retains its
           target without a direction or depth field.
@@ -111,7 +117,9 @@ def test_hole_requires_placement_but_direction_can_be_unresolved():
 )
 @pytest.mark.verifies("VER-DRILL-OPTIONS", id="TEST-DRILL-OPTIONS")
 def test_native_hole_options(hole, expected):
-    """Given: A counterbore, countersink or standard cosmetic M6 hole.
+    """Translate each recess and thread option.
+
+    Given: A counterbore, countersink or standard cosmetic M6 hole.
     When: Place it on a box and translate the model.
     Then: The command contains the stated recess or thread options;
           the standard threaded hole omits an explicit diameter.
@@ -126,7 +134,9 @@ def test_native_hole_options(hole, expected):
 
 @pytest.mark.verifies("VER-DRILL-FACE-OWNER", id="TEST-DRILL-FACE-OWNER")
 def test_face_hole_receiver_identity():
-    """Given: A 6 mm hole attached to the top of one plate.
+    """Reject a hole applied to a different face owner.
+
+    Given: A 6 mm hole attached to the top of one plate.
     When: Translate the drilled plate and try applying the same hole elsewhere.
     Then: The plan retains the original plate identity and rejects another plate.
     """

@@ -113,7 +113,8 @@ basenames are unique. The compatibility selector `backend` and report
 ## 4. Write a readable test
 
 The module docstring states its responsibility. The test name names the
-behavior. Each function has three concise, concrete lines: Given the
+behavior. Start the function docstring with a concise purpose for the
+published test index, followed by three concrete parts: Given the
 input and initial state; When the action is performed; Then the independent
 expected result. Use ordinary engineering English. Name the system,
 model, command, dimension, error or measured quantity; avoid vague phrases
@@ -134,7 +135,9 @@ demonstrates the adapter boundary. Its criterion is
 ```python
 @pytest.mark.verifies("VER-BOX-NATIVE-GEOMETRY", id="TEST-BOX-NATIVE-GEOMETRY")
 def test_adapter_box_geometry(native_backend, native_query):
-    """Given: A centered BoxIR, 60 x 40 x 10 mm.
+    """Measure a centered rectangular solid and its six planar faces.
+
+    Given: A centered BoxIR, 60 x 40 x 10 mm.
     When: The SolidCraft adapter executes the model.
     Then: One closed body has volume 24000 mm³, the stated bounds
           and six planar faces at the corresponding face centers.

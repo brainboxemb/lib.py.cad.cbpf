@@ -17,7 +17,9 @@ from cbpf.ir.shape import BodyPatternIR, BooleanIR
 def test_adapter_pattern_one_original_saved_edits(
     kind, applied, native_case, native_session, native_query
 ):
-    """Given: A linear or rectangular pattern of one box or one drilled cut.
+    """Keep a one-instance pattern editable without replacing its source.
+
+    Given: A linear or rectangular pattern of one box or one drilled cut.
     When: Save, reopen and change the copy count from one to two and back.
     Then: Body count, cut centers, bounds, volume and pattern identity agree.
     """

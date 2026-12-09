@@ -21,7 +21,9 @@ from cbpf.ir.scalar import scalar_value
 
 @pytest.mark.verifies("VER-HOLE-ORDER-POSE", id="TEST-HOLE-ORDER-POSE")
 def test_composed_seat_order_rotation_and_copy():
-    """Given: Three ordered seat operations using wall and recess parameters.
+    """Preserve drilling order and independent operation identities.
+
+    Given: Three ordered seat operations using wall and recess parameters.
     When: Copy, rotate and apply the seat twice to a box.
     Then: Six distinct operations retain the stated entries and directions;
           the original seat and both named parameters remain unchanged.
@@ -61,7 +63,9 @@ def test_composed_seat_order_rotation_and_copy():
 
 @pytest.mark.verifies("VER-HOLE-MIXED-ROTATION", id="TEST-HOLE-MIXED-ROTATION")
 def test_nonzero_pivot_and_mixed_axis_rotation():
-    """Given: Two holes with different directions and a nonzero first entry.
+    """Rotate and place a hole pair about its original first entry.
+
+    Given: Two holes with different directions and a nonzero first entry.
     When: Rotate the pair about X and Z and place its first entry at (1, 2, 3).
     Then: Entries and directions match the stated coordinates; the source
           pair remains at its original placement.
@@ -82,7 +86,9 @@ def test_nonzero_pivot_and_mixed_axis_rotation():
     id="TEST-HOLE-OPTIONS-APPLICATION",
 )
 def test_all_hole_options_and_duplicate_application():
-    """Given: Four placed hole types, including both recesses and a thread.
+    """Reuse all four hole types without sharing operation identities.
+
+    Given: Four placed hole types, including both recesses and a thread.
     When: Apply the same ordered group twice to a box.
     Then: Eight distinct operation identities retain the original option order.
     """
@@ -106,7 +112,9 @@ def test_all_hole_options_and_duplicate_application():
 
 @pytest.mark.verifies("VER-HOLE-INVALID-INTENT", id="TEST-HOLE-INVALID-INTENT")
 def test_unsupported_intents_fail_explicitly():
-    """Given: Face-attached, direction-inferred and explicitly placed holes.
+    """Reject unsupported hole transformations and operators.
+
+    Given: Face-attached, direction-inferred and explicitly placed holes.
     When: Request each of the eleven unsupported transformations or operators.
     Then: Every request raises ForgeError.
     """

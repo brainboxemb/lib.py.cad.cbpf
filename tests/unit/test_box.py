@@ -10,7 +10,9 @@ from cbpf.ir import BoxIR
 
 @pytest.mark.verifies("VER-BOX-API-INTENT", id="TEST-BOX-API-INTENT")
 def test_box_intent() -> None:
-    """Given: A Box with literal dimensions 60, 40 and 10 mm.
+    """Convert literal dimensions to immutable geometry.
+
+    Given: A Box with literal dimensions 60, 40 and 10 mm.
     When: Convert the Box to neutral geometry and attempt to change its length.
     Then: Dimensions are floats with the stated values; mutation is rejected.
     """

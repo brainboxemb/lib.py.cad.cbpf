@@ -16,7 +16,9 @@ from cbpf.shared.geometry import Faces
 
 @pytest.mark.verifies("VER-SC-SHELL-WIRE-BINDING", id="TEST-SC-SHELL-WIRE-BINDING")
 def test_shell_binds_symbolic_thickness():
-    """Given: ShellIR with wall_mm and top and bottom openings.
+    """Retain the wall parameter when binding the shell command.
+
+    Given: ShellIR with wall_mm and top and bottom openings.
     When: Translate and bind the command to Tray and the two face names.
     Then: The solid.shell command retains wall_mm, both names and inward direction.
     """

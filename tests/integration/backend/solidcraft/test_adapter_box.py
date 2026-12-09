@@ -7,7 +7,9 @@ from cbpf.ir import BoxIR, ModelIR, ShapeIR
 
 @pytest.mark.verifies("VER-BOX-NATIVE-GEOMETRY", id="TEST-BOX-NATIVE-GEOMETRY")
 def test_adapter_box_geometry(native_backend, native_query):
-    """Given: A centered BoxIR, 60 x 40 x 10 mm.
+    """Measure a centered rectangular solid and its six planar faces.
+
+    Given: A centered BoxIR, 60 x 40 x 10 mm.
     When: The SolidCraft adapter executes the model.
     Then: One closed body has volume 24000 mm³, the stated bounds
           and six planar faces at the corresponding face centers.
