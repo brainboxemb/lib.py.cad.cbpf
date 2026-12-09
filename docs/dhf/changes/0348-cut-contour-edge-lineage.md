@@ -154,3 +154,16 @@ selects observed exact outer/slot face pairs directly at the
 command boundary. It checks all four width/taper states at r=0.2,
 including residual chamfer areas. This is intentionally a feasibility
 probe, not a public API, and it must not be copied as consumer code.
+
+Run 48287651182 stopped at format before CAD (1.4 s runner).
+Run 48288054335: mirrored construction passed again. The two-cut
+candidate builds and reopens at nominal width, but changing width
+1.5 to 1.6 gives 5281.134824038 instead of 5284.354572848 mm³
+(delta -3.219748810 mm³), with no reported edit errors. No tolerance
+relaxation; this is a real replay discrepancy against the independent
+reference. Runner 47.3 s, backend 6.0 s, four CLI launches and
+3.7 s session wall. Fail-fast prevented the mouth case from running.
+Keep the failing two-cut assertion in the draft; do not keep
+rerunning it while independently investigating the mouth. Isolate
+the mouth in its own primary file and select it alone. Capture exact
+pre-cut operand face records and post-cut adjacency for the design.
