@@ -16,8 +16,8 @@ from cbpf import Cylinder, Vector model = Cylinder(d=10, h=20, axis=Vector(0, 0,
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;axis&#34;: [ 0, 0, -1 ], &#34;diameter&#34;: 10, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Cylinder true 1570.7963267948962 Min: [-4.999999999999999,-5,-10]
-Max: [4.999999999999999,4.999999999999999,10] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;40068f9a-7fdf-4a8d-89b8-3a85f99bd942&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 10 ], &#34;minimum&#34;: [ -5, -5, -10 ], &#34;volume_mm3&#34;: 1570.7963267948965 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.999999999999999, 4.999999999999999, 10 ], &#34;minimum&#34;: [ -4.999999999999999, -5, -10 ], &#34;name&#34;: &#34;Cylinder&#34;, &#34;volume_mm3&#34;: 1570.7963267948962 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: d2ac25e2ada3055da86906f218031c41a7b1aa94
+Max: [4.999999999999999,4.999999999999999,10] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;e8bea317-b213-4781-a878-4a1ad94c958e&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 10 ], &#34;minimum&#34;: [ -5, -5, -10 ], &#34;volume_mm3&#34;: 1570.7963267948965 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.999999999999999, 4.999999999999999, 10 ], &#34;minimum&#34;: [ -4.999999999999999, -5, -10 ], &#34;name&#34;: &#34;Cylinder&#34;, &#34;volume_mm3&#34;: 1570.7963267948962 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
+Source revision: 5dceab306fd9cb5eb97d7a5c524d73a152922f3f
 Related record Overview API Reference Cylinder Create an oriented cylindrical solid with a selectable origin.
 Cylinder(*, d=None, r=None, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)
 Create a cylinder centered on its local XYZ origin. The height is along its axis, not necessarily Z. Supply exactly one of d (diameter) or r (radius); both are equivalent size specifications. Axis.X, Axis.Y and Axis.Z select principal directions; Vector(x, y, z) selects an arbitrary direction. A Vector contains Cartesian components, not angles. Its magnitude does not affect the cylinder height; a zero vector is not a valid axis. Uppercase string tokens X, Y and Z retain production Forge compatibility. Anchor selects the oriented XYZ bounds datum. Angle constructors are deferred. Dimensions may be literal or symbolic with any constructor anchor. The selected bounds datum remains invariant when editable dimensions change; native coordinates preserve the dimension dependencies. Parameters d · Scalar | None (mm) Positive diameter; alternative to r. r · Scalar | None (mm) Positive radius; alternative to d. h · Scalar (mm) Height along the axis, finite and positive. axis · Axis | Vector | str Principal axis or nonzero Cartesian direction. anchor · Anchor | str Bounds datum after applying the axis direction. name · str | None Optional authored body name. Full API Reference
@@ -4437,7 +4437,7 @@ model = Cylinder(d=10, h=20, axis=Vector(0, 0, -1))
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;40068f9a-7fdf-4a8d-89b8-3a85f99bd942&#34;,
+  &#34;execution_id&#34;: &#34;e8bea317-b213-4781-a878-4a1ad94c958e&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -4483,7 +4483,7 @@ model = Cylinder(d=10, h=20, axis=Vector(0, 0, -1))
   
   Qualification context
   step0125 · passed
-  Source revision: d2ac25e2ada3055da86906f218031c41a7b1aa94
+  Source revision: 5dceab306fd9cb5eb97d7a5c524d73a152922f3f
   
   
 
@@ -4562,8 +4562,8 @@ from cbpf import Cylinder, Vector model = Cylinder(d=10, h=20, axis=Vector(0, 0,
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;axis&#34;: [ 0, 0, -1 ], &#34;diameter&#34;: 10, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Cylinder true 1570.7963267948962 Min: [-4.999999999999999,-5,-10]
-Max: [4.999999999999999,4.999999999999999,10] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;40068f9a-7fdf-4a8d-89b8-3a85f99bd942&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 10 ], &#34;minimum&#34;: [ -5, -5, -10 ], &#34;volume_mm3&#34;: 1570.7963267948965 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.999999999999999, 4.999999999999999, 10 ], &#34;minimum&#34;: [ -4.999999999999999, -5, -10 ], &#34;name&#34;: &#34;Cylinder&#34;, &#34;volume_mm3&#34;: 1570.7963267948962 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: d2ac25e2ada3055da86906f218031c41a7b1aa94
+Max: [4.999999999999999,4.999999999999999,10] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;e8bea317-b213-4781-a878-4a1ad94c958e&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 10 ], &#34;minimum&#34;: [ -5, -5, -10 ], &#34;volume_mm3&#34;: 1570.7963267948965 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.999999999999999, 4.999999999999999, 10 ], &#34;minimum&#34;: [ -4.999999999999999, -5, -10 ], &#34;name&#34;: &#34;Cylinder&#34;, &#34;volume_mm3&#34;: 1570.7963267948962 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
+Source revision: 5dceab306fd9cb5eb97d7a5c524d73a152922f3f
 Related record Overview API Reference Cylinder Create an oriented cylindrical solid with a selectable origin.
 Cylinder(*, d=None, r=None, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)
 Create a cylinder centered on its local XYZ origin. The height is along its axis, not necessarily Z. Supply exactly one of d (diameter) or r (radius); both are equivalent size specifications. Axis.X, Axis.Y and Axis.Z select principal directions; Vector(x, y, z) selects an arbitrary direction. A Vector contains Cartesian components, not angles. Its magnitude does not affect the cylinder height; a zero vector is not a valid axis. Uppercase string tokens X, Y and Z retain production Forge compatibility. Anchor selects the oriented XYZ bounds datum. Angle constructors are deferred. Dimensions may be literal or symbolic with any constructor anchor. The selected bounds datum remains invariant when editable dimensions change; native coordinates preserve the dimension dependencies. Parameters d · Scalar | None (mm) Positive diameter; alternative to r. r · Scalar | None (mm) Positive radius; alternative to d. h · Scalar (mm) Height along the axis, finite and positive. axis · Axis | Vector | str Principal axis or nonzero Cartesian direction. anchor · Anchor | str Bounds datum after applying the axis direction. name · str | None Optional authored body name. Full API Reference
@@ -4579,8 +4579,8 @@ from cbpf import Cylinder, Vector model = Cylinder(d=10, h=20, axis=Vector(0, 0,
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;axis&#34;: [ 0, 0, -1 ], &#34;diameter&#34;: 10, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Cylinder true 1570.7963267948962 Min: [-4.999999999999999,-5,-10]
-Max: [4.999999999999999,4.999999999999999,10] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;40068f9a-7fdf-4a8d-89b8-3a85f99bd942&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 10 ], &#34;minimum&#34;: [ -5, -5, -10 ], &#34;volume_mm3&#34;: 1570.7963267948965 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.999999999999999, 4.999999999999999, 10 ], &#34;minimum&#34;: [ -4.999999999999999, -5, -10 ], &#34;name&#34;: &#34;Cylinder&#34;, &#34;volume_mm3&#34;: 1570.7963267948962 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: d2ac25e2ada3055da86906f218031c41a7b1aa94
+Max: [4.999999999999999,4.999999999999999,10] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;e8bea317-b213-4781-a878-4a1ad94c958e&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 10 ], &#34;minimum&#34;: [ -5, -5, -10 ], &#34;volume_mm3&#34;: 1570.7963267948965 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.999999999999999, 4.999999999999999, 10 ], &#34;minimum&#34;: [ -4.999999999999999, -5, -10 ], &#34;name&#34;: &#34;Cylinder&#34;, &#34;volume_mm3&#34;: 1570.7963267948962 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
+Source revision: 5dceab306fd9cb5eb97d7a5c524d73a152922f3f
 Related record Overview API Reference Cylinder Create an oriented cylindrical solid with a selectable origin.
 Cylinder(*, d=None, r=None, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)
 Create a cylinder centered on its local XYZ origin. The height is along its axis, not necessarily Z. Supply exactly one of d (diameter) or r (radius); both are equivalent size specifications. Axis.X, Axis.Y and Axis.Z select principal directions; Vector(x, y, z) selects an arbitrary direction. A Vector contains Cartesian components, not angles. Its magnitude does not affect the cylinder height; a zero vector is not a valid axis. Uppercase string tokens X, Y and Z retain production Forge compatibility. Anchor selects the oriented XYZ bounds datum. Angle constructors are deferred. Dimensions may be literal or symbolic with any constructor anchor. The selected bounds datum remains invariant when editable dimensions change; native coordinates preserve the dimension dependencies. Parameters d · Scalar | None (mm) Positive diameter; alternative to r. r · Scalar | None (mm) Positive radius; alternative to d. h · Scalar (mm) Height along the axis, finite and positive. axis · Axis | Vector | str Principal axis or nonzero Cartesian direction. anchor · Anchor | str Bounds datum after applying the axis direction. name · str | None Optional authored body name. Full API Reference
@@ -9013,7 +9013,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/94b388a3f6f1310faef3c941a3c9e0730b73afd9/current/step0125/examples/cylinder_negative/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/94b388a3f6f1310faef3c941a3c9e0730b73afd9/current/step0125/examples/cylinder_negative/preview.png" alt="Native preview of Negative direction" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/44f92df8c65a615d9a9bfbecbe9f8e77028f4e70/current/step0125/examples/cylinder_negative/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/44f92df8c65a615d9a9bfbecbe9f8e77028f4e70/current/step0125/examples/cylinder_negative/preview.png" alt="Native preview of Negative direction" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -9421,7 +9421,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d2ac25e2ada3055da86906f218031c41a7b1aa94/examples/cylinder_negative/model.py"><code>examples/cylinder_negative/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5dceab306fd9cb5eb97d7a5c524d73a152922f3f/examples/cylinder_negative/model.py"><code>examples/cylinder_negative/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Vector</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">Vector</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
@@ -9503,7 +9503,7 @@ No explicit example-to-verification evidence link in this projection.">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "40068f9a-7fdf-4a8d-89b8-3a85f99bd942",
+  "execution_id": "e8bea317-b213-4781-a878-4a1ad94c958e",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -9545,11 +9545,11 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/94b388a3f6f1310faef3c941a3c9e0730b73afd9/current/step0125/examples/cylinder_negative/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/94b388a3f6f1310faef3c941a3c9e0730b73afd9/current/step0125/examples/cylinder_negative/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/94b388a3f6f1310faef3c941a3c9e0730b73afd9/current/step0125/examples/cylinder_negative/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/94b388a3f6f1310faef3c941a3c9e0730b73afd9/current/step0125/examples/cylinder_negative/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/94b388a3f6f1310faef3c941a3c9e0730b73afd9/current/step0125/examples/cylinder_negative/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44f92df8c65a615d9a9bfbecbe9f8e77028f4e70/current/step0125/examples/cylinder_negative/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44f92df8c65a615d9a9bfbecbe9f8e77028f4e70/current/step0125/examples/cylinder_negative/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44f92df8c65a615d9a9bfbecbe9f8e77028f4e70/current/step0125/examples/cylinder_negative/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44f92df8c65a615d9a9bfbecbe9f8e77028f4e70/current/step0125/examples/cylinder_negative/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44f92df8c65a615d9a9bfbecbe9f8e77028f4e70/current/step0125/examples/cylinder_negative/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0125 · passed</p>
-  <p>Source revision: <code>d2ac25e2ada3055da86906f218031c41a7b1aa94</code></p>
+  <p>Source revision: <code>5dceab306fd9cb5eb97d7a5c524d73a152922f3f</code></p>
   
   
 </section>
@@ -9727,7 +9727,7 @@ change; native coordinates preserve the dimension dependencies.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.075b5f61702d74e5b1cb738141a933017caa028417c478004a7a7349bd8de2d5.js" integrity="sha256-B1tfYXAtdOWxy3OBQakzAXyqAoQXxHgASnpzSb2N4tU="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.16c4c673015dbf61017c16eca8ff51fc19fdcb9c61e32efe350932e0277d9bc2.js" integrity="sha256-FsTGcwFdv2EBfBbsqP9R/Bn9y5xh4y7&#43;NQky4Cd9m8I="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
