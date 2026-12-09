@@ -6,9 +6,9 @@ title: "Cheatsheet"
 
 Snapshot: **step0133**
 
-Qualified source: `3555e92d0377154c0b580289580f858210fa4173`
+Qualified source: `97b5eeac604b4fdcce0995fe91173678c24364ac`
 
-Qualification: **passed**
+Qualification: **passed (adopted)**
 
 {{< forge-anchor "forge-api-cheatsheet-marker" "" >}}
 
