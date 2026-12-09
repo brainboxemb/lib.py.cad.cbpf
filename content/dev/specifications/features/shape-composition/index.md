@@ -7,7 +7,7 @@ excludeSearch: true
 
 Build a part from separate shapes. Place the upper shape on the lower shape, join them, and use the top of the combined solid for the next operation.
 
-Snapshot **step0131** · passed
+Snapshot **step0131** · passed (adopted)
 
 [Modeling Guide](../../../modeling-guide/) · [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -25,9 +25,9 @@ model = plate + pin.on(plate.top, x=10, y=5)
 
 The joined solid is 18 mm high and has volume 27200 mm³ before drilling. The highest top face is at Z 18 mm. A centered 4 mm diameter through hole removes material through the full 18 mm height.
 
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/on_top/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/on_top/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/on_top/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/on_top/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/on_top/preview.png)
 
 ## Expected behavior
 
@@ -49,9 +49,9 @@ The joined solid is 18 mm high and has volume 27200 mm³ before drilling. The hi
 
 Snapshot: **step0131**
 
-Qualified source: `a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d`
+Qualified source: `60572962901f700b1a7559ec618496e09c523464`
 
-Qualification: **passed**
+Qualification: **passed (adopted)**
 
 ### Transformations
 
@@ -135,13 +135,13 @@ model = plate + pin.on(plate.top)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/on_top/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/stub_on_top/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/transformations.on/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/transformations.on/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/transformations.on/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/on_top/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/on_top/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/on_top/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/stub_on_top/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/transformations.on/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/transformations.on/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/transformations.on/3.json)
 
 #### attach {#transformations-attach}
 
@@ -225,13 +225,13 @@ model = box - cutter.attach(box.top, cutter.center)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/attach_side/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/attach_side/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/attach_side/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/stub_attach_side/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/transformations.attach/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/transformations.attach/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/transformations.attach/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/attach_side/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/attach_side/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/attach_side/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/stub_attach_side/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/transformations.attach/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/transformations.attach/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/transformations.attach/3.json)
 
 ### Booleans
 
@@ -346,15 +346,15 @@ model = Box(60, 40, 10) + Cylinder(d=10, h=20).move(z=10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/join/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/join/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/join/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/stub_join/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.union/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.union/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.union/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.union/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.union/5.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/join/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/join/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/join/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/stub_join/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/booleans.union/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/booleans.union/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/booleans.union/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/booleans.union/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/booleans.union/5.json)
 
 #### Cut {#booleans-cut}
 
@@ -456,15 +456,15 @@ model = Box(60, 40, 10) - Cylinder(d=10, h=20)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/cut/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/cut/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/cut/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/stub_cut/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.cut/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.cut/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.cut/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.cut/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.cut/5.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/cut/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/cut/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/cut/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/stub_cut/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/booleans.cut/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/booleans.cut/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/booleans.cut/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/booleans.cut/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/booleans.cut/5.json)
 
 #### Intersect {#booleans-intersect}
 
@@ -556,14 +556,14 @@ model = Cylinder(d=30, h=10) & Sphere(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/intersect/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/intersect/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/intersect/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/examples/stub_intersect/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.intersect/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.intersect/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.intersect/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/api-examples/booleans.intersect/4.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/intersect/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/intersect/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/intersect/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/examples/stub_intersect/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/booleans.intersect/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/booleans.intersect/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/booleans.intersect/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/api-examples/booleans.intersect/4.json)
 
 ### Geometry
 
@@ -685,9 +685,9 @@ Realizes: [`SPEC-SHAPE-PLACE-ON`](#spec-shape-place-on), [`SPEC-SHAPE-TOP-OFFSET
 
 **10 verification obligations** · 7 functional specifications · 3 backend specifications
 
-Snapshot: **step0131** · Qualification: **passed**
+Snapshot: **step0131** · Qualification: **passed (adopted)**
 
-Qualified source: `a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d`
+Qualified source: `60572962901f700b1a7559ec618496e09c523464`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -710,12 +710,12 @@ Verifies: [`SPEC-SHAPE-INDEPENDENT`](#spec-shape-independent)
 
 Owner: native.legacy
 
-Test: **[TEST-SHAPE-INDEPENDENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/native_legacy/test_independent_bodies.py#L22)**
+Test: **[TEST-SHAPE-INDEPENDENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60572962901f700b1a7559ec618496e09c523464/tests/native_legacy/test_independent_bodies.py#L22)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies&#91;independent_bodies-40&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/native-workers/worker-3/tests/backend.xml) |
-| tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies&#91;overlapping_bodies-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/native-workers/worker-3/tests/backend.xml) |
+| tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies&#91;independent_bodies-40&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/native-workers/worker-3/tests/backend.xml) |
+| tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies&#91;overlapping_bodies-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -734,11 +734,11 @@ Verifies: [`SPEC-SHAPE-JOIN`](#spec-shape-join)
 
 Owner: unit.legacy
 
-Test: **[TEST-SHAPE-JOIN-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/unit/test_boolean.py#L9)**
+Test: **[TEST-SHAPE-JOIN-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60572962901f700b1a7559ec618496e09c523464/tests/unit/test_boolean.py#L9)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_boolean.py::test_composite_preserves_order | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/tests/unit.xml) |
+| tests/unit/test_boolean.py::test_composite_preserves_order | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -757,11 +757,11 @@ Verifies: [`SPEC-SHAPE-CUT-INTERSECT`](#spec-shape-cut-intersect)
 
 Owner: unit.legacy
 
-Test: **[TEST-SHAPE-CUT-INTERSECT-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/unit/test_boolean.py#L42)**
+Test: **[TEST-SHAPE-CUT-INTERSECT-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60572962901f700b1a7559ec618496e09c523464/tests/unit/test_boolean.py#L42)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_boolean.py::test_ordered_cut_and_intersection | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/tests/unit.xml) |
+| tests/unit/test_boolean.py::test_ordered_cut_and_intersection | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -781,11 +781,11 @@ Verifies: [`SPEC-SHAPE-PLACE-ON`](#spec-shape-place-on)
 
 Owner: unit.frontend
 
-Test: **[TEST-SHAPE-PLACE-ON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/unit/frontend/test_surface_placement.py#L10)**
+Test: **[TEST-SHAPE-PLACE-ON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60572962901f700b1a7559ec618496e09c523464/tests/unit/frontend/test_surface_placement.py#L10)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_surface_placement.py::test_on_uses_local_bottom_and_surface_offsets | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/tests/unit.xml) |
+| tests/unit/frontend/test_surface_placement.py::test_on_uses_local_bottom_and_surface_offsets | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -804,11 +804,11 @@ Verifies: [`SPEC-SHAPE-REFERENCE-OWNER`](#spec-shape-reference-owner)
 
 Owner: unit.frontend
 
-Test: **[TEST-SHAPE-REFERENCE-OWNER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/unit/frontend/test_attachment_intent.py#L105)**
+Test: **[TEST-SHAPE-REFERENCE-OWNER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60572962901f700b1a7559ec618496e09c523464/tests/unit/frontend/test_attachment_intent.py#L105)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_attachment_intent.py::test_reference_ownership_and_explicit_scope | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/tests/unit.xml) |
+| tests/unit/frontend/test_attachment_intent.py::test_reference_ownership_and_explicit_scope | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -827,11 +827,11 @@ Verifies: [`SPEC-SHAPE-COMPOSITE-TOP`](#spec-shape-composite-top), [`BKS-SC-SHAP
 
 Owner: unit.legacy
 
-Test: **[TEST-SHAPE-TOP-PROJECTION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/unit/test_composite_reference.py#L51)**
+Test: **[TEST-SHAPE-TOP-PROJECTION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60572962901f700b1a7559ec618496e09c523464/tests/unit/test_composite_reference.py#L51)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_composite_reference.py::test_local_top_projects_actual_plane_points_and_explicit_face_stays_strict | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/tests/unit.xml) |
+| tests/unit/test_composite_reference.py::test_local_top_projects_actual_plane_points_and_explicit_face_stays_strict | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -849,11 +849,11 @@ Verifies: [`SPEC-SHAPE-COMPOSITE-TOP`](#spec-shape-composite-top), [`BKS-SC-SHAP
 
 Owner: integration.forge
 
-Test: **[TEST-SHAPE-TOP-AMBIGUITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/integration/forge/test_composite_reference_native.py#L109)**
+Test: **[TEST-SHAPE-TOP-AMBIGUITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60572962901f700b1a7559ec618496e09c523464/tests/integration/forge/test_composite_reference_native.py#L109)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_composite_reference_native.py::test_composite_top_equal_height_is_ambiguous | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_composite_reference_native.py::test_composite_top_equal_height_is_ambiguous | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -874,11 +874,11 @@ Verifies: [`SPEC-SHAPE-JOIN`](#spec-shape-join), [`SPEC-SHAPE-PLACE-ON`](#spec-s
 
 Owner: integration.forge
 
-Test: **[TEST-SHAPE-TOP-STEP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/integration/forge/test_composite_reference_native.py#L160)**
+Test: **[TEST-SHAPE-TOP-STEP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60572962901f700b1a7559ec618496e09c523464/tests/integration/forge/test_composite_reference_native.py#L160)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_composite_reference_native.py::test_relative_stepped_box_with_through_hole | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_composite_reference_native.py::test_relative_stepped_box_with_through_hole | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -897,11 +897,11 @@ Verifies: [`SPEC-SHAPE-TOP-OFFSET-EDIT`](#spec-shape-top-offset-edit), [`BKS-SC-
 
 Owner: integration.forge
 
-Test: **[TEST-SHAPE-TOP-OFFSET-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a1b8b6ceb2f2e55eb16f3e5e99b5f439a2d87e1d/tests/integration/forge/test_composite_reference_native.py#L129)**
+Test: **[TEST-SHAPE-TOP-OFFSET-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60572962901f700b1a7559ec618496e09c523464/tests/integration/forge/test_composite_reference_native.py#L129)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_composite_reference_native.py::test_composite_top_symbolic_offset_after_join | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/703af3a31ff616ec1edd18710f612d0060ca995f/step0131/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_composite_reference_native.py::test_composite_top_symbolic_offset_after_join | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0bc5f1acf6ef5e7e3eda28d17563a07dadc149/current/step0131/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 

@@ -13,13 +13,13 @@ verifications:
       - "The named plan step and feature index are retained; the native features field contains the observed cut and no bodies field."
   - id: VER-SOLPAT-FOREIGN-FEATURE
     verifies: [SPEC-SOLPAT-SOURCE]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Pattern an unrelated named cut on a different body."
     criteria:
       - "ForgeError is raised."
   - id: VER-SOLPAT-EMPTY-FEATURE
     verifies: [SPEC-SOLPAT-SOURCE]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Author an empty named feature context."
     criteria:
       - "ForgeError is raised."
@@ -37,7 +37,7 @@ verifications:
       - "Neutral alignment is preserved in IR; native alignment agrees with the independent expected vocabulary, including the second grid alignment."
   - id: VER-SOLPAT-INVALID-ALIGNMENT
     verifies: [SPEC-SOLPAT-PLACEMENT]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Author three invalid alignment values."
     criteria:
       - "Each raises ForgeError."
@@ -67,7 +67,7 @@ verifications:
       - "Each plan binds the same exact applied feature step."
   - id: VER-SOLPAT-INVALID-SOURCES
     verifies: [SPEC-SOLPAT-SOURCE]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Request patterns of unapplied, unrelated and repeatedly applied tools or Holes."
     criteria:
       - "Every request raises ForgeError with the expected exactly-one-applied-cut diagnostic."
