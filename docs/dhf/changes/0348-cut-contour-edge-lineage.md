@@ -1,0 +1,156 @@
+# Change 0348 — S134: Symmetric rounded slot modeling (#752)
+
+Status: revised modeling investigation, 2026-12-09.
+Accepted S133 source: `3555e92d0377154c0b580289580f858210fa4173`;
+snapshot: `e516b0b0abac87a47db8391dfc7f788f4bbbefd6`.
+Investigation base: `39417edcf65fa09a1752c299ef435be0369550a1`.
+Production SCPF main: `92a32a8d08ae7dd50579a19f72edfaf21c3ce5f9`.
+Catalog adoption remains separate, #260, after the design is accepted.
+
+## Design intent
+
+Express one rounded L-shaped quarter of the cutting profile and reuse
+its symmetry. Round the upper perimeter of the complete cutting solid
+before subtraction. Round the slot opening where it meets the outer
+stem, including the transition into the lower insertion chamfer.
+Keep the slot roof at z=-4 and the stem from z=-20 to 0.
+The quarter contour extends 1 mm below the stem and 1.2 mm outside
+its nominal radius. Study 1.5 and 1.6 mm slot widths, zero and nonzero
+taper, 0.5 mm corner and root radii, 1 mm lower chamfer. The outer
+radius 0.2 or 0.3 mm is provisional, not an accepted design dimension.
+
+## Public modeling alternatives and implementation impact
+
+The intended 2D composition is one quarter reflected twice and
+united into one contour before extrusion. CBPF already offers
+independent contour reflection and 2D Boolean authoring, but
+ExtrudeTranslator._material accepts only two strictly nested
+rectangles/circles with literal containment. It cannot unite the
+touching polygon quarters. Sketch.mirror copies curves and does
+not remove shared boundaries. Do not silently substitute four
+overlapping sketch loops or add an unapproved planar kernel.
+
+Test two existing public constructions instead. The first uses
+one directional Path2D, a single extrusion, two solid copy/mirror
+and join operations, then a top-face fillet and one cut. The
+radius on the Up element rounds its starting vertex, the inside
+corner, not the preceding outside corner. The second uses a
+semicircular vertical path extruded symmetrically in XZ and YZ;
+the two cuts intersect and leave central roof junction edges.
+It cannot independently set roof and corner radii.
+
+The executable candidate sources are in
+tests/integration/forge/fixtures/split_stem_mirrored.py.txt and
+split_stem_two_cuts.py.txt. They deliberately do not use the proposed
+cut-vertex extension. The test checks measured independent volumes,
+one closed stem, Z bounds, roof plane and saved width/taper edits.
+
+No product source, public signatures, IR or protocol changes in
+this investigation. The original implementation is preserved in
+the PR history at 469341e8 but removed from the current diff so
+the experiment tests accepted CBPF alone.
+
+## Independent geometry results
+
+CadQuery 2.8.0: construct one rounded quarter, fuse its XZ reflection,
+then fuse the YZ reflection of that half; clean coincident boundaries.
+Both widths produce a single valid tool, one top plane before fillet,
+and zero symmetric solid difference against the direct rounded
+cross tool after top fillet. The latter is an independent reference,
+not recommended model code.
+
+| Stem diameter | Slot width | Mirrored cutter volume after cut | Two roof cuts volume |
+| ---: | ---: | ---: | ---: |
+| 20 | 1.5 | 5333.239518958 | 5341.797151893 |
+| 20 | 1.6 | 5274.569835999 | 5284.354572848 |
+| 20.2 | 1.5 | 5390.215656825 | 5398.785006463 |
+| 20.2 | 1.6 | 5331.160784109 | 5340.961175095 |
+
+All volumes in mm³, include lower chamfer and exclude outer-mouth
+fillet. Both alternatives yield valid closed solids. The two cuts
+are not geometrically equivalent.
+
+For the mirrored tool, select independent mouth edges using adjacency
+of the stem's axial cylindrical/conical outer faces and the remaining
+non-horizontal slot faces. Exclude seams, cap faces and edges between
+two outer faces. After an early chamfer, 24 edges are selected
+(16 without the chamfer). Both radii 0.2 and 0.3 give valid closed
+solids in all four early-chamfer states. Late chamfer after mouth
+fillet on the four circular bottom perimeter arcs gives invalid
+solids in all eight tested cases. Do not claim this proves all possible
+late-chamfer constructions impossible.
+
+| Stem diameter | Slot width | Mouth r=0.2 volume | Mouth r=0.3 volume |
+| ---: | ---: | ---: | ---: |
+| 20 | 1.5 | 5331.818391058 | 5329.982881661 |
+| 20 | 1.6 | 5273.129518155 | 5271.269161996 |
+| 20.2 | 1.5 | 5388.795264455 | 5386.962812405 |
+| 20.2 | 1.6 | 5329.723341969 | 5327.866151976 |
+
+At r=0.2 four equal-area conical chamfer faces remain within 2e-8 mm²
+in each state. Rotated Boolean difference was zero for three states,
+but the fourth returned an inconsistent whole-body difference despite
+equal chamfer areas and valid solids; do not treat it as a proven
+symmetry result. Investigate independent section or surface checks.
+This is geometry feasibility only, not a stress or strength proof.
+
+## Original selector investigation, retained for traceability
+
+Run 48280471576 on 8512d86e passed both selected SolidCraft cases:
+all four exact tool edge names and adjacent face pairs survived a
+sharp cross cut. Runner 49.8 s, backend 3.5 s, two CLI launches.
+Candidate extension reused named vertex picks by observing two
+adjacent sketch curves, their common vertex and extruded endpoints,
+then binding the surviving edge name on the receiver. It modified
+ShapeIR, frontend normalization, named_edges and modifier planning;
+no new API or serialization. The final match did not independently
+compare the saved face pair and permitted shortened edges. It did
+not address outer-wall/slot-wall intersection edges.
+Candidate runs 48281622058, 48282034517, 48282185051 stopped at
+import ordering, invalid test selection and formatting respectively.
+48282368409 stopped on mismatched PR checkout parents. No candidate
+runtime qualification was obtained. Those avoidable failures remain
+part of the retrospective. No need to qualify obsolete code.
+
+## Ordered work and acceptance
+
+1. Run the existing public examples on SolidCraft, measure operation
+   count and time. Verify complete saved width/taper transitions.
+2. Investigate exact slot/outer-wall intersection face identities and
+   the 24-edge set, including the lower chamfer and roof transitions.
+   Use observed identities for an isolated feasibility probe; no
+   coordinate fallback or speculative new selector. Compare geometry
+   with the independent reference, symmetry and residual chamfer.
+3. Recommend the simplest verified construction. If it requires an
+   extension, document the specific public contract and design impact
+   for owner approval before changing the library. Prefer 2D symmetry
+   and one extrusion if supported, not manual 12-point cross code.
+4. Integrate only useful evidence and examples after acceptance,
+   restore inherited focused build configuration and coordinate the
+   I020 track. Retain required Ready, permanent acceptance and archive
+   if a software step is accepted. No catalog source change or new
+   product design dimension without separate acceptance.
+
+## First SolidCraft evidence and next probe
+
+Run 48287232943 on 5d6ecc32: static gates and three affected module
+jobs passed. Mirrored construction passed the complete save/reopen
+and width/taper edit/restore sequence, including all independent
+volumes and roof plane. Two-cut construction failed at creation
+of the second sketch because both used the default name Sketch.
+Use distinct explicit names; this was an avoidable authoring error,
+not a geometry failure. Runner 48.4 s, backend 5.8 s, one batch
+container, three CLI launches, session wall 3.5 s.
+
+Independent rotated surface sampling addressed the inconsistent
+whole-solid difference. For each of the eight early-chamfer states,
+rotate 1315–1333 boundary samples by 90 degrees and measure their
+distance to the original exact faces. Maximum error 0.000147 mm.
+This is sampled symmetry evidence, not an exact Boolean-equivalence
+proof; the residual chamfer areas agree in all four quadrants.
+
+Next SolidCraft probe uses the successful mirrored construction and
+selects observed exact outer/slot face pairs directly at the
+command boundary. It checks all four width/taper states at r=0.2,
+including residual chamfer areas. This is intentionally a feasibility
+probe, not a public API, and it must not be copied as consumer code.
