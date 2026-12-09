@@ -3,6 +3,7 @@
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -11,13 +12,18 @@ import yaml
 WORKFLOW = Path(__file__).resolve().parents[3] / ".github/workflows/merge-policy.yml"
 
 
+def _jobs() -> dict:
+    return yaml.load(WORKFLOW.read_text(), Loader=yaml.BaseLoader)["jobs"]
+
+
 def _job() -> dict:
-    return yaml.load(WORKFLOW.read_text(), Loader=yaml.BaseLoader)["jobs"]["dispatch"]
+    return _jobs()["dispatch"]
 
 
 def test_history_request_retains_owner_only_non_pr_gate():
     job = _job()
-    assert " ".join(job["if"].split()) == (
+    parser = _jobs()["parse-dispatch"]
+    assert " ".join(parser["if"].split()) == (
         "!github.event.issue.pull_request && "
         "github.actor == github.repository_owner && "
         "github.event.comment.user.login == github.repository_owner && "
@@ -26,10 +32,20 @@ def test_history_request_retains_owner_only_non_pr_gate():
         "startsWith(github.event.comment.body, '/history '))"
     )
     assert job["permissions"] == {"actions": "write"}
-    assert len(job["steps"]) == 1
-    assert "uses" not in job["steps"][0]
-    assert job["steps"][0]["env"]["REQUEST"] == "${{ github.event.comment.body }}"
-    assert set(job["steps"][0]["env"]) == {"GH_TOKEN", "REQUEST"}
+    assert " ".join(job["if"].split()) == (
+        "needs.parse-dispatch.result == 'success' && "
+        + " ".join(parser["if"].split())
+    )
+    assert parser["permissions"] == {"contents": "read"}
+    assert parser["steps"][0]["with"]["ref"] == "${{ github.sha }}"
+    assert parser["steps"][0]["with"]["persist-credentials"] == "false"
+    assert all("uses" not in step for step in job["steps"])
+    assert job["steps"][0]["env"] == {
+        "GH_TOKEN": "${{ github.token }}",
+        "WORKFLOW": "${{ needs.parse-dispatch.outputs.workflow }}",
+        "REF": "${{ needs.parse-dispatch.outputs.ref }}",
+        "INPUTS": "${{ needs.parse-dispatch.outputs.inputs }}",
+    }
     workflow = yaml.load(WORKFLOW.read_text(), Loader=yaml.BaseLoader)
     assert workflow["on"] == {"issue_comment": {"types": ["created"]}}
     assert workflow["concurrency"]["cancel-in-progress"] == "false"
@@ -40,7 +56,7 @@ def test_history_request_retains_owner_only_non_pr_gate():
     )
     assert "format('forge-merge-caller-{0}', github.repository)" in group
     assert "format('forge-command-{0}', github.event.comment.id)" in group
-    assert "needs" not in job
+    assert job["needs"] == "parse-dispatch"
     assert workflow["jobs"]["qualification"]["needs"] == "merge"
     assert not (WORKFLOW.parent / "build-request.yml").exists()
 
@@ -53,16 +69,35 @@ def dispatch(tmp_path):
         "#!/usr/bin/env python3\n"
         "import json, os, sys\n"
         "with open(os.environ['DISPATCH_LOG'], 'a') as log:\n"
-        "    log.write(json.dumps(sys.argv[1:]) + '\\n')\n"
+        "    args = sys.argv[1:]\n"
+        "    assert args.pop() == '--json'\n"
+        "    for key, value in json.load(sys.stdin).items():\n"
+        "        args.extend(['-f', f'{key}={value}'])\n"
+        "    log.write(json.dumps(args) + '\\n')\n"
     )
     gh.chmod(0o755)
     log = tmp_path / "dispatch.jsonl"
     summary = tmp_path / "summary.txt"
 
     def run(request):
+        event = tmp_path / "event.json"
+        event.write_text(
+            json.dumps(
+                {
+                    "action": "created",
+                    "comment": {"user": {"login": "example"}, "body": request},
+                    "issue": {},
+                }
+            )
+        )
+        outputs = tmp_path / "outputs.txt"
         env = {
             **os.environ,
-            "REQUEST": request,
+            "GITHUB_EVENT_PATH": str(event),
+            "GITHUB_EVENT_NAME": "issue_comment",
+            "GITHUB_ACTOR": "example",
+            "GITHUB_OUTPUT": str(outputs),
+            "PYTHONPATH": str(WORKFLOW.parents[2] / "modules/merge-policy/src"),
             "GITHUB_REPOSITORY": "example/repository",
             "GITHUB_STEP_SUMMARY": str(summary),
             "DISPATCH_LOG": str(log),
@@ -70,6 +105,19 @@ def dispatch(tmp_path):
         }
         env.pop("GH_TOKEN", None)
         env.pop("HISTORY_ACTIVE", None)
+        result = subprocess.run(
+            [sys.executable, "-m", "forge_dev_merge_policy.workflow", "parse-dispatch"],
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode:
+            assert not outputs.exists()
+            assert not log.exists()
+            return result, []
+        values = dict(line.split("=", 1) for line in outputs.read_text().splitlines())
+        env.update({key.upper(): values[key] for key in ("workflow", "ref", "inputs")})
         result = subprocess.run(
             ["bash", "-c", _job()["steps"][0]["run"]],
             env=env,
