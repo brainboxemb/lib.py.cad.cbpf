@@ -10,14 +10,14 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Editable compensated dimensions – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/dimensional_compensation/model.py
 from cbpf import Box, Compensation, grow, shrink nominal_mm = 10 SLIDE = Compensation(relative=0.005, minimum=0.15, maximum=0.2) PRINT = Compensation(fixed=0.1) Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit nominal_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.005 }, &#34;type&#34;: &#34;binary&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.15 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 }, &#34;type&#34;: &#34;binary&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 403.76000000000005 Min: [-5.15,-4.9,-2]
-Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;ceb8be18-605b-4bbe-8763-0ab7a775ef48&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
-Source revision: 2f184266831bbd1c5ea7b396c4fef51d8c00b007
-Original execution: 6d493eaf1f9144f4b33c445630b8c2a0d9053b1a · Adoption evidence.
+Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;4c79e554-1187-4389-abcf-27ea1a3e95d4&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
+Source revision: ee7044f54e3c1cb501d092be7cca1724c8057ec5
+Original execution: bad309352e1682159033dee3dfb6f4e11e05e7f6 · Adoption evidence.
 Related record Overview API Reference Compensation Define a reusable signed per-side correction.
 Compensation(fixed=0, relative=0, minimum=None, maximum=None)
 Immutable policy: fixed plus relative times nominal, clamped to optional per-side bounds. Signed values allowed. All policy fields are finite literal numbers; omitted bounds use None. The policy can be called with a scalar nominal to obtain its per-side correction. It does not set a global printer tolerance.
@@ -411,6 +411,318 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Reusable angled sketch support
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        
+      
+        
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               SlotArcCenter2D cut in plate
             
           
@@ -718,318 +1030,6 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
           
             
               Raised editable text
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-        
-      
-        
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              Reusable angled sketch support
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
             
           
             
@@ -5081,7 +5081,7 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
       &#34;nominal_mm&#34;: 10
     }
   ],
-  &#34;execution_id&#34;: &#34;ceb8be18-605b-4bbe-8763-0ab7a775ef48&#34;,
+  &#34;execution_id&#34;: &#34;4c79e554-1187-4389-abcf-27ea1a3e95d4&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5092,8 +5092,8 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
   
   Qualification context
   step0136 · passed (adopted)
-  Source revision: 2f184266831bbd1c5ea7b396c4fef51d8c00b007
-  Original execution: 6d493eaf1f9144f4b33c445630b8c2a0d9053b1a · Adoption evidence.
+  Source revision: ee7044f54e3c1cb501d092be7cca1724c8057ec5
+  Original execution: bad309352e1682159033dee3dfb6f4e11e05e7f6 · Adoption evidence.
   
 
 
@@ -6249,14 +6249,14 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
 
 	<meta itemprop="name" content="Editable compensated dimensions">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/dimensional_compensation/model.py
 from cbpf import Box, Compensation, grow, shrink nominal_mm = 10 SLIDE = Compensation(relative=0.005, minimum=0.15, maximum=0.2) PRINT = Compensation(fixed=0.1) Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit nominal_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.005 }, &#34;type&#34;: &#34;binary&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.15 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 }, &#34;type&#34;: &#34;binary&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 403.76000000000005 Min: [-5.15,-4.9,-2]
-Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;ceb8be18-605b-4bbe-8763-0ab7a775ef48&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
-Source revision: 2f184266831bbd1c5ea7b396c4fef51d8c00b007
-Original execution: 6d493eaf1f9144f4b33c445630b8c2a0d9053b1a · Adoption evidence.
+Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;4c79e554-1187-4389-abcf-27ea1a3e95d4&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
+Source revision: ee7044f54e3c1cb501d092be7cca1724c8057ec5
+Original execution: bad309352e1682159033dee3dfb6f4e11e05e7f6 · Adoption evidence.
 Related record Overview API Reference Compensation Define a reusable signed per-side correction.
 Compensation(fixed=0, relative=0, minimum=None, maximum=None)
 Immutable policy: fixed plus relative times nominal, clamped to optional per-side bounds. Signed values allowed. All policy fields are finite literal numbers; omitted bounds use None. The policy can be called with a scalar nominal to obtain its per-side correction. It does not set a global printer tolerance.
@@ -6280,14 +6280,14 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Editable compensated dimensions">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/dimensional_compensation/model.py
 from cbpf import Box, Compensation, grow, shrink nominal_mm = 10 SLIDE = Compensation(relative=0.005, minimum=0.15, maximum=0.2) PRINT = Compensation(fixed=0.1) Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit nominal_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.005 }, &#34;type&#34;: &#34;binary&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.15 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 }, &#34;type&#34;: &#34;binary&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 403.76000000000005 Min: [-5.15,-4.9,-2]
-Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;ceb8be18-605b-4bbe-8763-0ab7a775ef48&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
-Source revision: 2f184266831bbd1c5ea7b396c4fef51d8c00b007
-Original execution: 6d493eaf1f9144f4b33c445630b8c2a0d9053b1a · Adoption evidence.
+Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;4c79e554-1187-4389-abcf-27ea1a3e95d4&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
+Source revision: ee7044f54e3c1cb501d092be7cca1724c8057ec5
+Original execution: bad309352e1682159033dee3dfb6f4e11e05e7f6 · Adoption evidence.
 Related record Overview API Reference Compensation Define a reusable signed per-side correction.
 Compensation(fixed=0, relative=0, minimum=None, maximum=None)
 Immutable policy: fixed plus relative times nominal, clamped to optional per-side bounds. Signed values allowed. All policy fields are finite literal numbers; omitted bounds use None. The policy can be called with a scalar nominal to obtain its per-side correction. It does not set a global printer tolerance.
@@ -7179,6 +7179,318 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
           
         </optgroup>
       
+        <optgroup label="Transformations">
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </optgroup>
+      
         <optgroup label="Sketches and profiles">
           
             
@@ -7501,318 +7813,6 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
           
             
               <option value="text2d">Raised editable text</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-        </optgroup>
-      
-        <optgroup label="Transformations">
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="reusable-construction-plane">Reusable angled sketch support</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
             
           
             
@@ -11184,7 +11184,7 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/dimensional_compensation/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/dimensional_compensation/preview.png" alt="Native preview of Editable compensated dimensions" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/dimensional_compensation/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/dimensional_compensation/preview.png" alt="Native preview of Editable compensated dimensions" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11632,7 +11632,7 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/examples/dimensional_compensation/model.py"><code>examples/dimensional_compensation/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee7044f54e3c1cb501d092be7cca1724c8057ec5/examples/dimensional_compensation/model.py"><code>examples/dimensional_compensation/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Compensation</span><span class="p">,</span> <span class="n">grow</span><span class="p">,</span> <span class="n">shrink</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">nominal_mm</span> <span class="o">=</span> <span class="mi">10</span>
@@ -11864,19 +11864,19 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
       "nominal_mm": 10
     }
   ],
-  "execution_id": "ceb8be18-605b-4bbe-8763-0ab7a775ef48",
+  "execution_id": "4c79e554-1187-4389-abcf-27ea1a3e95d4",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/dimensional_compensation/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/dimensional_compensation/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/dimensional_compensation/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/dimensional_compensation/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/dimensional_compensation/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/dimensional_compensation/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/dimensional_compensation/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/dimensional_compensation/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/dimensional_compensation/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/dimensional_compensation/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/dimensional_compensation/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/dimensional_compensation/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0136 · passed (adopted)</p>
-  <p>Source revision: <code>2f184266831bbd1c5ea7b396c4fef51d8c00b007</code></p>
-  <p>Original execution: <code>6d493eaf1f9144f4b33c445630b8c2a0d9053b1a</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/adoption.json">Adoption evidence</a>.</p>
+  <p>Source revision: <code>ee7044f54e3c1cb501d092be7cca1724c8057ec5</code></p>
+  <p>Original execution: <code>bad309352e1682159033dee3dfb6f4e11e05e7f6</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -12479,10 +12479,10 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-COMPENSATION-SC-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/tests/integration/forge/test_compensation_native.py#L13">Test source</a></p>
-                <code>tests/integration/forge/test_compensation_native.py::test_compensation_native_saved_edits</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/native-workers/worker-2/tests/backend.xml">Report</a>
+                <p><code>TEST-COMPENSATION-SC-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee7044f54e3c1cb501d092be7cca1724c8057ec5/tests/integration/forge/test_compensation_native.py#L13">Test source</a></p>
+                <code>tests/integration/forge/test_compensation_native.py::test_compensation_native_saved_edits</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/dimensional_compensation/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/dimensional_compensation/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/dimensional_compensation/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/dimensional_compensation/session.json">Wire trace</a>
 
 
               
@@ -13137,7 +13137,7 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.b7487358af6f64c891ee87cf89d0b47b08434dd40080f47aae089b120da59b47.js" integrity="sha256-t0hzWK9vZMiR7ofPidC0ewhDTdQAgPR6rgibEg2lm0c="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.2258f211aefbaab064aa4aa9d1024a8b83dc8e88caeb0f44b218ba133c4706c2.js" integrity="sha256-IljyEa77qrBkqkqp0QJKi4PcjojK6w9Eshi6EzxHBsI="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

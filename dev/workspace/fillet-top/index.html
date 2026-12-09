@@ -15,9 +15,9 @@ Model source examples/fillet_top/model.py
 from cbpf import Box, Edges, Faces radius_mm = 2 plate = Box(80, 50, 15, name=&#34;Plate&#34;) model = plate.fillet(radius_mm, edges=Edges.from_faces(Faces.TOP)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit radius_mm 2 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edges&#34;: { &#34;faces&#34;: [ &#34;top&#34; ], &#34;kind&#34;: &#34;faces&#34;, &#34;points&#34;: [] }, &#34;kind&#34;: &#34;fillet&#34;, &#34;size&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 15, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 50 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;edge_modifier&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 59779.88194080924 Min: [-40,-25,-7.5]
-Max: [40,25,7.5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59779.88194080924 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59508.18569905617 } ], &#34;execution_id&#34;: &#34;ac577962-e455-4ad1-b579-67480fbea76a&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
-Source revision: 2f184266831bbd1c5ea7b396c4fef51d8c00b007
-Original execution: 6d493eaf1f9144f4b33c445630b8c2a0d9053b1a · Adoption evidence.
+Max: [40,25,7.5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59779.88194080924 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59508.18569905617 } ], &#34;execution_id&#34;: &#34;5cf6553b-f4e1-459d-b9da-2060b3d223c2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
+Source revision: ee7044f54e3c1cb501d092be7cca1724c8057ec5
+Original execution: bad309352e1682159033dee3dfb6f4e11e05e7f6 · Adoption evidence.
 Related record Overview API Reference fillet Round selected edges with a native exact constant radius.
 shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)
 Select owner-relative vertical, horizontal, parallel or all edges, a cardinal pair, face boundaries or explicit XYZ picks. Curved horizontal membership requires exact native planar evidence. Exact edges by default; opt in to native tangent propagation with tangent_chain=True. Parameters radius · Scalar Positive radius in mm. edges · Edges | Anchor | list[tuple[float, float, float]] Semantic edge selection or fixed XYZ picks. tangent_chain · bool Include native tangent continuations of selected edges. name · str | None Optional operation name for generated edge selection. Full API Reference
@@ -4976,7 +4976,7 @@ model = plate.fillet(radius_mm, edges=Edges.from_faces(Faces.TOP))
       &#34;volume_mm3&#34;: 59508.18569905617
     }
   ],
-  &#34;execution_id&#34;: &#34;ac577962-e455-4ad1-b579-67480fbea76a&#34;,
+  &#34;execution_id&#34;: &#34;5cf6553b-f4e1-459d-b9da-2060b3d223c2&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4987,8 +4987,8 @@ model = plate.fillet(radius_mm, edges=Edges.from_faces(Faces.TOP))
   
   Qualification context
   step0136 · passed (adopted)
-  Source revision: 2f184266831bbd1c5ea7b396c4fef51d8c00b007
-  Original execution: 6d493eaf1f9144f4b33c445630b8c2a0d9053b1a · Adoption evidence.
+  Source revision: ee7044f54e3c1cb501d092be7cca1724c8057ec5
+  Original execution: bad309352e1682159033dee3dfb6f4e11e05e7f6 · Adoption evidence.
   
 
 
@@ -5056,9 +5056,9 @@ Model source examples/fillet_top/model.py
 from cbpf import Box, Edges, Faces radius_mm = 2 plate = Box(80, 50, 15, name=&#34;Plate&#34;) model = plate.fillet(radius_mm, edges=Edges.from_faces(Faces.TOP)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit radius_mm 2 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edges&#34;: { &#34;faces&#34;: [ &#34;top&#34; ], &#34;kind&#34;: &#34;faces&#34;, &#34;points&#34;: [] }, &#34;kind&#34;: &#34;fillet&#34;, &#34;size&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 15, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 50 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;edge_modifier&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 59779.88194080924 Min: [-40,-25,-7.5]
-Max: [40,25,7.5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59779.88194080924 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59508.18569905617 } ], &#34;execution_id&#34;: &#34;ac577962-e455-4ad1-b579-67480fbea76a&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
-Source revision: 2f184266831bbd1c5ea7b396c4fef51d8c00b007
-Original execution: 6d493eaf1f9144f4b33c445630b8c2a0d9053b1a · Adoption evidence.
+Max: [40,25,7.5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59779.88194080924 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59508.18569905617 } ], &#34;execution_id&#34;: &#34;5cf6553b-f4e1-459d-b9da-2060b3d223c2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
+Source revision: ee7044f54e3c1cb501d092be7cca1724c8057ec5
+Original execution: bad309352e1682159033dee3dfb6f4e11e05e7f6 · Adoption evidence.
 Related record Overview API Reference fillet Round selected edges with a native exact constant radius.
 shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)
 Select owner-relative vertical, horizontal, parallel or all edges, a cardinal pair, face boundaries or explicit XYZ picks. Curved horizontal membership requires exact native planar evidence. Exact edges by default; opt in to native tangent propagation with tangent_chain=True. Parameters radius · Scalar Positive radius in mm. edges · Edges | Anchor | list[tuple[float, float, float]] Semantic edge selection or fixed XYZ picks. tangent_chain · bool Include native tangent continuations of selected edges. name · str | None Optional operation name for generated edge selection. Full API Reference
@@ -5073,9 +5073,9 @@ Model source examples/fillet_top/model.py
 from cbpf import Box, Edges, Faces radius_mm = 2 plate = Box(80, 50, 15, name=&#34;Plate&#34;) model = plate.fillet(radius_mm, edges=Edges.from_faces(Faces.TOP)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit radius_mm 2 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edges&#34;: { &#34;faces&#34;: [ &#34;top&#34; ], &#34;kind&#34;: &#34;faces&#34;, &#34;points&#34;: [] }, &#34;kind&#34;: &#34;fillet&#34;, &#34;size&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 15, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 50 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;edge_modifier&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 59779.88194080924 Min: [-40,-25,-7.5]
-Max: [40,25,7.5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59779.88194080924 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59508.18569905617 } ], &#34;execution_id&#34;: &#34;ac577962-e455-4ad1-b579-67480fbea76a&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
-Source revision: 2f184266831bbd1c5ea7b396c4fef51d8c00b007
-Original execution: 6d493eaf1f9144f4b33c445630b8c2a0d9053b1a · Adoption evidence.
+Max: [40,25,7.5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59779.88194080924 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 25, 7.5 ], &#34;minimum&#34;: [ -40, -25, -7.5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 59508.18569905617 } ], &#34;execution_id&#34;: &#34;5cf6553b-f4e1-459d-b9da-2060b3d223c2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
+Source revision: ee7044f54e3c1cb501d092be7cca1724c8057ec5
+Original execution: bad309352e1682159033dee3dfb6f4e11e05e7f6 · Adoption evidence.
 Related record Overview API Reference fillet Round selected edges with a native exact constant radius.
 shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)
 Select owner-relative vertical, horizontal, parallel or all edges, a cardinal pair, face boundaries or explicit XYZ picks. Curved horizontal membership requires exact native planar evidence. Exact edges by default; opt in to native tangent propagation with tangent_chain=True. Parameters radius · Scalar Positive radius in mm. edges · Edges | Anchor | list[tuple[float, float, float]] Semantic edge selection or fixed XYZ picks. tangent_chain · bool Include native tangent continuations of selected edges. name · str | None Optional operation name for generated edge selection. Full API Reference
@@ -9958,7 +9958,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/fillet_top/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/fillet_top/preview.png" alt="Native preview of Top face edges" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/fillet_top/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/fillet_top/preview.png" alt="Native preview of Top face edges" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10400,7 +10400,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f184266831bbd1c5ea7b396c4fef51d8c00b007/examples/fillet_top/model.py"><code>examples/fillet_top/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee7044f54e3c1cb501d092be7cca1724c8057ec5/examples/fillet_top/model.py"><code>examples/fillet_top/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">Faces</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">radius_mm</span> <span class="o">=</span> <span class="mi">2</span>
@@ -10547,19 +10547,19 @@ No explicit example-to-verification evidence link in this projection.">
       "volume_mm3": 59508.18569905617
     }
   ],
-  "execution_id": "ac577962-e455-4ad1-b579-67480fbea76a",
+  "execution_id": "5cf6553b-f4e1-459d-b9da-2060b3d223c2",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/fillet_top/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/fillet_top/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/fillet_top/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/fillet_top/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/fillet_top/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/examples/fillet_top/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/fillet_top/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/fillet_top/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/fillet_top/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/fillet_top/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/fillet_top/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/fillet_top/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0136 · passed (adopted)</p>
-  <p>Source revision: <code>2f184266831bbd1c5ea7b396c4fef51d8c00b007</code></p>
-  <p>Original execution: <code>6d493eaf1f9144f4b33c445630b8c2a0d9053b1a</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/76feed34c731d896b944c2aaa24ba1a7276f04e6/current/step0136/adoption.json">Adoption evidence</a>.</p>
+  <p>Source revision: <code>ee7044f54e3c1cb501d092be7cca1724c8057ec5</code></p>
+  <p>Original execution: <code>bad309352e1682159033dee3dfb6f4e11e05e7f6</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -10727,7 +10727,7 @@ requires exact native planar evidence. Exact edges by default; opt in to native 
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.b7487358af6f64c891ee87cf89d0b47b08434dd40080f47aae089b120da59b47.js" integrity="sha256-t0hzWK9vZMiR7ofPidC0ewhDTdQAgPR6rgibEg2lm0c="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.2258f211aefbaab064aa4aa9d1024a8b83dc8e88caeb0f44b218ba133c4706c2.js" integrity="sha256-IljyEa77qrBkqkqp0QJKi4PcjojK6w9Eshi6EzxHBsI="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
