@@ -543,14 +543,58 @@ class MergeTests(unittest.TestCase):
     def test_branch_roles(self):
         for base in ("main", "dev", "exp"):
             self.assertEqual(policy.merge_method(base, "step/0097"), "squash")
+            self.assertEqual(policy.merge_method(base, "issue/734-step0132-closeout"), "squash")
         for pair in [("main", "dev"), ("dev", "main"), ("main", "exp"), ("exp", "main")]:
             self.assertEqual(policy.merge_method(*pair), "merge")
         for pair in [
             ("dev", "exp"), ("archive/steps", "step/0097"),
             ("dev", "backup/old"), ("dev", "build/main"), ("dev", "dev"),
+            ("dev", "review/step0132-direct-test-selection"), ("dev", "resolve/pr-7"),
         ]:
             with self.assertRaises(policy.Refused):
                 policy.merge_method(*pair)
+
+    def test_pr_branch_preflight(self):
+        cases = [
+            ("dev", "issue/734-step0132-closeout", REPO, True),
+            ("dev", "review/step0132-direct-test-selection", REPO, False),
+            ("main", "dev", REPO, True),
+            ("dev", "main", REPO, True),
+            ("main", "dev", "fork/forge", False),
+            ("dev", "resolve/pr-7", REPO, True),
+            ("main", "resolve/pr-7", REPO, True),
+            ("dev", "resolve/pr-7", "fork/forge", False),
+            ("dev", "resolve/", REPO, False),
+            ("archive/steps", "resolve/pr-7", REPO, False),
+            ("dev", "build/main", REPO, False),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            event = Path(tmp) / "event.json"
+            with patch.dict(os.environ, {
+                "GITHUB_EVENT_NAME": "pull_request",
+                "GITHUB_EVENT_PATH": str(event),
+                "GITHUB_REPOSITORY": REPO,
+            }):
+                for base, head, repo, allowed in cases:
+                    for draft in (False, True):
+                        with self.subTest(base=base, head=head, repo=repo, draft=draft):
+                            pr = pr_fixture()
+                            pr["base"]["ref"] = base
+                            pr["head"]["ref"] = head
+                            pr["head"]["repo"]["full_name"] = repo
+                            pr["draft"] = draft
+                            event.write_text(json.dumps({"pull_request": pr}))
+                            if allowed:
+                                policy.validate_pr_branch()
+                            else:
+                                with self.assertRaises(policy.Refused):
+                                    policy.validate_pr_branch()
+
+    def test_non_pr_branch_preflight_does_not_read_event(self):
+        for event_name in ("workflow_dispatch", "push"):
+            with patch.dict(os.environ, {"GITHUB_EVENT_NAME": event_name}):
+                with patch.object(Path, "read_text", side_effect=AssertionError):
+                    policy.validate_pr_branch()
 
     def test_squash_uses_expected_head_and_verifies_tree_and_parent(self):
         pr = pr_fixture()
