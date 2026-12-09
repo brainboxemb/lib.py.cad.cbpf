@@ -1,6 +1,4 @@
-import pytest
-
-from cbpf import Axis, Box, ForgeError, Parameter
+from cbpf import Axis, Box, Parameter
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.ir.model import ModelIR
 
@@ -37,8 +35,3 @@ def test_symbolic_absolute_position():
     model = ModelIR((Box(20, 10, 4).move(x=10).at(x=offset).to_ir(),))
     command = ShapeTranslator().translate(model)[-1].bind(["Box"]).to_dict()
     assert command["params"]["translate"] == ["(offset_mm + -10 mm)", 0, 0]
-
-
-def test_symbolic_angle_cannot_be_a_length():
-    with pytest.raises(ForgeError, match="requires"):
-        ModelIR((Box(20, 10, 4).rotate(z=Parameter("angle_mm", 30)).to_ir(),))

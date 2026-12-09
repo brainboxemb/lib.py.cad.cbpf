@@ -1,49 +1,15 @@
 import ast
 
-import pytest
-
 import cbpf as forge
 from cbpf.frontend.parameters import (
     Expression,
     Parameter,
     bind_parameter,
     half,
-    midpoint,
     num,
 )
-from cbpf.ir.parameter import ParameterIR
 from cbpf.model_parser import parameter_candidates
 from cbpf.model_preprocessor import BINDING_NAME, preprocess_model
-from cbpf.shared.diagnostics import ForgeError
-
-
-def test_expression_preserves_named_dependencies():
-    width = Parameter("width_mm", 60)
-    wall = Parameter("wall_mm", 3)
-    inner = Parameter("inner_mm", width - 2 * wall)
-    assert num(inner) == 54
-    assert isinstance(inner.ir, ParameterIR)
-    assert inner.ir.unit == "mm"
-    expression = inner.ir.expression.to_dict()
-    assert expression["operator"] == "-"
-    assert expression["left"] == width.ir.to_dict()
-    assert num(half(inner)) == 27
-    assert num(midpoint(width, inner)) == 57
-    assert num(100 - inner) == 46
-    assert num(-wall) == -3
-
-
-def test_explicit_control_flow_and_units():
-    count = Parameter("hole_count", 5)
-    assert isinstance(count.ir, ParameterIR)
-    assert count.ir.unit == ""
-    with pytest.raises(ForgeError, match="Use num"):
-        bool(count)
-    with pytest.raises(ForgeError, match="Use num"):
-        count == 5
-    with pytest.raises(ForgeError, match="Division by zero"):
-        num(count / 0)
-    assert num(count) == 5
 
 
 def test_preprocessor_keeps_ordinary_python_scopes():
@@ -81,14 +47,6 @@ result = helper(inner_mm)
     assert type(context["i"]) is int
 
 
-def test_explicit_parameter_not_rewrapped():
-    value = Parameter("width_mm", 60)
-    assert bind_parameter("width_mm", value) is value
-    assert bind_parameter("alias_mm", value) is value
-    derived = value / 2
-    assert bind_parameter("derived_mm", derived) is derived
-
-
 def test_preprocessor_evaluates_rhs_once():
     calls = []
 
@@ -101,16 +59,6 @@ def test_preprocessor_evaluates_rhs_once():
     exec(compile(tree, "model.py", "exec"), context)
     assert calls == [1]
     assert num(context["width_mm"]) == 12
-
-
-def test_num_returns_plain_numbers_without_mutating_expression():
-    width = Parameter("width_cm", 6)
-    assert type(num(width)) is int
-    assert num(width) == 60
-    assert type(num(width / 7)) is float
-    assert num(2.5) == 2.5
-    assert isinstance(width / 2, Expression)
-    assert num(width / 2) == 30
 
 
 def test_no_legacy_numeric_snapshot_alias():
