@@ -47,3 +47,17 @@ These are observed individual runner intervals, not a controlled benchmark.
   controlled comparisons or full qualification time savings.
 - Agent publication and trusted Pages writes remain unmeasured. Ready
   acceptance must use the current DEV base after I033 integration.
+
+## Current-base qualification checkpoint
+
+The first Ready attempt on #798 and two subsequent attempts stopped
+at the live governance metadata check, not at CAD or module tests.
+The old PR's reported base differed from the checkout's actual merge
+parent. Replacement #806 has the same seven-file change relative to
+DEV; its draft primary 48339865013, eight installed-module jobs and
+Pages 48339865097 passed. Modeling #800 then advanced DEV to a221c048.
+The PR base field was explicitly refreshed, but Ready run 48340670329
+still checked out the older c0216811 merge ref and refused. A new
+synchronize event on the refreshed Ready PR must qualify the exact
+current merge parents. Do not waive the live metadata check or reuse
+an obsolete run. No change to code or policy in this checkpoint.
