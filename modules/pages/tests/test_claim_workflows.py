@@ -360,7 +360,8 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert entry["with"]["path"] == "workflow-source"
     assert entry["with"]["persist-credentials"] == "false"
     assert set(entry["with"]["sparse-checkout"].split()) == {
-        "modules/archive/src",
+        "modules/common",
+        "modules/archive",
         "modules/ci/src",
     }
     assert identity["id"] == "identity"
@@ -377,8 +378,10 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert ci["publish-agent"]["needs"] == ["qualify-and-publish", "archive-accepted"]
     append = next(step for step in archive["steps"] if step.get("id") == "archive")
     assert append["env"] == {
+        "GH_TOKEN": "${{ github.token }}",
         "SOURCE": "${{ steps.identity.outputs.source }}",
         "EVIDENCE": "${{ steps.identity.outputs.evidence }}",
+        "MODE": "${{ inputs.mode }}",
     }
     assert append["run"].endswith("archive_workflow.py archive accepted-source")
     dispatch = archive["steps"][-1]

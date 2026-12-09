@@ -41,6 +41,15 @@ class DispatchGrammarTests(unittest.TestCase):
                 self.assertEqual((command.workflow, command.ref), (name, "main"))
                 self.assertEqual(command.inputs, inputs)
 
+    def test_archive_recovery_is_exact_and_development_only(self) -> None:
+        evidence = "b" * 40
+        command = workflow.parse_owner_request(f"/build dev archive {SHA} {evidence}")
+        self.assertEqual((command.workflow, command.ref), ("ci.yml", "dev"))
+        self.assertEqual(
+            command.inputs,
+            {"mode": "archive", "source_sha": SHA, "evidence_sha": evidence},
+        )
+
     def test_rejects_malformed_or_extended_commands(self) -> None:
         for body in (
             "/history append dev step133",
@@ -49,6 +58,10 @@ class DispatchGrammarTests(unittest.TestCase):
             "/maintenance verify all ",
             "/maintenance contracts step0001",
             "/build dev qualification",
+            f"/build main archive {SHA} {SHA}",
+            f"/build dev archive {SHA} main",
+            f"/build dev archive {SHA} {SHA}; echo injected",
+            f"/build dev archive {SHA} {SHA} extra",
             "/build main all-steps; echo injected",
             "/merge",
         ):

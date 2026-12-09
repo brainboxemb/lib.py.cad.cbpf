@@ -3,6 +3,7 @@
 import pytest
 
 from cbpf.ir.model import ModelIR
+from cbpf.ir.operations.history import is_pattern_source, operation_matches
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import ShapeIR
@@ -15,7 +16,7 @@ from cbpf.ir.sheet_metal import (
     SheetPerforateIR,
     SheetRuleIR,
 )
-from cbpf.ir.sketch import Rectangle2DIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, OpenChainIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Edges, Faces, Plane
 
@@ -89,6 +90,8 @@ def test_sheet_continuation_angle_and_height_units():
     flange = SheetEdgeFlangeIR(folded, ((20, 0, 20),), height, angle)
     model = ModelIR((ShapeIR(flange),))
     assert flange.source is folded
+    assert not is_pattern_source(folded)
+    assert not is_pattern_source(ShapeIR(flange))
     assert flange.angle is angle
     assert [(p.name, p.unit) for p in model.parameters] == [
         ("angle_deg", "deg"),
@@ -145,6 +148,11 @@ def test_sheet_additional_continuations_keep_scalar_roles():
     intent = SheetPerforateIR(hem, diameter, 10)
     model = ModelIR((ShapeIR(intent),))
     assert intent.source is hem
+    perforated = ShapeIR(intent)
+    (matched,) = operation_matches(perforated, hem)
+    assert matched is hem
+    assert not is_pattern_source(hem)
+    assert not is_pattern_source(perforated)
     assert intent.diameter is diameter
     assert intent.pattern == "staggered"
     assert intent.to_dict()["type"] == "sheet_perforate"
@@ -226,3 +234,26 @@ def test_sheet_rejects_unqualified_edge_kinds(edges):
     for operation in (SheetEdgeFlangeIR, SheetHemIR):
         with pytest.raises(ForgeError, match="cardinal sheet edge pairs"):
             operation(blank, edges, 12)
+
+
+def test_sheet_path_flange_identity_does_not_imply_pattern_eligibility():
+    """Given: A sheet and a valid open path flange.
+    When: Match its exact operation result.
+    Then: Identify the operation without admitting it as a pattern seed.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    path = SketchIR(
+        "Path",
+        Plane.XZ,
+        (),
+        open_chain=OpenChainIR(((40, 2), (40, 14)), (LineSegmentIR("path1"),)),
+    )
+    flange = ShapeIR(SheetPathFlangeIR(blank, (40, 0, 2), path, 3))
+    (matched,) = operation_matches(flange, flange)
+    assert matched is flange
+    assert not is_pattern_source(flange)

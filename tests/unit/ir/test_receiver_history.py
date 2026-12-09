@@ -10,6 +10,7 @@ from cbpf.ir.operations.history import (
     can_name,
     can_suppress,
     history_offset,
+    is_pattern_source,
     lineage_of,
     material_dependencies,
     operation_matches,
@@ -62,6 +63,7 @@ def test_receiver_spine_excludes_tool_history():
     assert resolve_applied(renamed, cutter) is cut
     (matched_shell,) = operation_matches(renamed, shell)
     assert matched_shell is shell
+    assert not is_pattern_source(shell)
     assert operation_matches(renamed, private_cutter) == ()
     with pytest.raises(ForgeError, match="exactly one applied cut"):
         resolve_applied(renamed, private_cutter)
@@ -143,6 +145,7 @@ def test_independent_body_history_stops_at_boundary(kind):
     assert operation_matches(moved, cut) == ()
     (matched_boundary,) = operation_matches(moved, boundary)
     assert matched_boundary is boundary
+    assert not is_pattern_source(boundary)
     for selected in (tool, cut, boundary, moved):
         with pytest.raises(ForgeError):
             resolve_applied(moved, selected)
@@ -172,6 +175,7 @@ def test_placement_retains_two_dependencies_but_stops_receiver_history(kind):
     assert tuple(map(id, receiver_history(placed))) == (id(placed),)
     (matched,) = operation_matches(placed, placed)
     assert matched is placed
+    assert not is_pattern_source(placed)
     assert operation_matches(placed, target) == ()
     assert operation_matches(placed, child) == ()
 
@@ -194,6 +198,7 @@ def test_feature_pattern_keeps_continuity_without_becoming_seed():
     assert at_history_offset(pattern, 1) is cut
     (matched_pattern,) = operation_matches(pattern, pattern)
     assert matched_pattern is pattern
+    assert not is_pattern_source(pattern)
     with pytest.raises(ForgeError):
         resolve_applied(pattern, pattern)
     for offset in (0, -1, True, 2):
@@ -219,6 +224,8 @@ def test_intersection_is_ancestry_not_an_applied_feature_seed():
     assert matched_intersection is intersect
     (matched_move,) = operation_matches(moved, moved)
     assert matched_move is moved
+    assert not is_pattern_source(intersect)
+    assert not is_pattern_source(moved)
     assert operation_matches(moved, base) == ()
     for selected in (mask, intersect, moved, base):
         with pytest.raises(ForgeError):
@@ -270,7 +277,7 @@ def test_invalid_or_multiple_operation_selectors(selectors):
 def test_named_operation_policy_does_not_expand_with_generic_selection():
     """Given: A named modifier, cut and additive join on one receiver.
     When: Inspect named provenance and naming/suppression eligibility.
-    Then: Keep cut eligibility and modifier lineage separate from pattern seeds.
+    Then: Keep naming and suppression rules independent of pattern selection.
     """
     base = ShapeIR(BoxIR(20, 20, 6))
     modifier = ShapeIR(EdgeModifierIR(base, 1, Edges.VERTICAL), operation_name="Round")
@@ -317,6 +324,14 @@ def test_operation_identity_is_independent_of_feature_eligibility(kind):
     assert history_offset(moved, cut) == 1
     assert at_history_offset(moved, 1) is cut
     assert operation_matches(ShapeIR(BodyCopyIR(moved)), modifier) == ()
+    assert is_pattern_source(modifier)
+    assert resolve_applied(moved, modifier, eligible=is_pattern_source) is modifier
+    assert history_offset(moved, modifier, eligible=is_pattern_source) == 2
+    assert at_history_offset(moved, 2, eligible=is_pattern_source) is modifier
+    pattern = BodyPatternIR(moved, "linear", (2,), (5,), (1, 0, 0), operation_ref=2)
+    assert pattern.feature_source() is modifier
+    assert pattern.to_dict()["operation_ref"] == 2
+    assert "source_step" not in pattern.to_dict()
 
 
 def test_operation_matches_expose_ambiguous_operand_without_guessing():
@@ -363,3 +378,20 @@ def test_legacy_policy_filters_matches_before_rejecting_ambiguity():
     assert serialized["operation_ref"] == 1
     assert serialized["feature"] is None
     assert "source_step" not in serialized
+
+
+def test_dual_role_result_and_operand_remains_ambiguous():
+    """Given: An earlier cut result later used as an applied operand.
+    When: Match that object under the pattern eligibility policy.
+    Then: Reject two eligible applications rather than guessing precedence.
+    """
+    base = ShapeIR(BoxIR(20, 20, 6))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    first = ShapeIR(BooleanIR(base, tool, "cut"))
+    later = ShapeIR(BooleanIR(first, first, "join"))
+
+    latest, earliest = operation_matches(later, first)
+    assert latest is later
+    assert earliest is first
+    with pytest.raises(ForgeError, match="exactly one applied cut"):
+        resolve_applied(later, first, eligible=is_pattern_source)
