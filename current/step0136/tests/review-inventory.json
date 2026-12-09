@@ -8462,6 +8462,24 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
+    "source": "tests/unit/test_root_parameter_binding.py",
+    "line": 133,
+    "test": "test_imported_public_function_is_not_a_parameterized_root",
+    "contract": "Given: A public CBPF factory implemented as an ordinary function.\nWhen: Compile an explicit model assignment using literal arguments.\nThen: Preserve the literal geometry instead of binding its signature.",
+    "documentation_status": "legacy-pending"
+  },
+  {
+    "owner": "unit.legacy",
+    "scope": "source",
+    "source": "tests/unit/test_root_parameter_binding.py",
+    "line": 146,
+    "test": "test_imported_user_function_retains_parameter_binding",
+    "contract": "Given: A separately imported ordinary model-author function.\nWhen: Compile it as the explicit model root.\nThen: Publish only its authored editable argument.",
+    "documentation_status": "legacy-pending"
+  },
+  {
+    "owner": "unit.legacy",
+    "scope": "source",
     "source": "tests/unit/test_rotate.py",
     "line": 15,
     "test": "test_rotate_copy_keeps_source_realization_single",
