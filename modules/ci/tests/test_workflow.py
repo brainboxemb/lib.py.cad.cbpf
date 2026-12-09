@@ -19,9 +19,9 @@ from forge_dev_ci import workflow
 class WorkflowTests(unittest.TestCase):
     def test_primary_workflow_contains_only_single_command_invocations(self):
         root = Path(__file__).resolve().parents[3]
-        config = yaml.safe_load(
-            (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-        )
+        source = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        self.assertFalse(any(line.lstrip().startswith("#") for line in source.splitlines()))
+        config = yaml.safe_load(source)
         jobs = config["jobs"]
         self.assertEqual(set(jobs), {
             "qualify-read-only", "qualify-and-publish", "archive-accepted",
@@ -39,7 +39,6 @@ class WorkflowTests(unittest.TestCase):
                         self.assertEqual(len(step["run"].splitlines()), 1)
                         self.assertNotIn("python3 -c ", step["run"])
                         self.assertNotIn("python -c ", step["run"])
-
 
     def test_history_dispatch_uses_exact_lane_and_step(self):
         for lane in ("main", "dev"):

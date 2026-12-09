@@ -1,12 +1,3 @@
-# Entry points and ownership:
-# - Draft PR: fast automatic feedback, or the explicitly selected build.yml scope.
-# - Ready PR: complete active-step acceptance; exact prior evidence may be reused.
-# - MAIN/DEV push or qualification dispatch: qualify and publish durable evidence.
-# - Focused dispatch / non-permanent branch: read-only qualification.
-# - Module dispatch: independently installed module checks, no CAD qualification.
-# - DEV archive dispatch: recover an accepted snapshot using exact source/evidence SHAs.
-# Required PR context: qualify-read-only. Module checks supplement this context.
-# Only permanent-lane publication jobs receive write permissions.
 name: Step qualification
 
 on:
@@ -62,7 +53,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Required PR acceptance context; never publish from a candidate checkout.
   qualify-read-only:
     if: >-
       github.event_name == 'pull_request' ||
@@ -114,7 +104,6 @@ jobs:
           layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
 
-  # Permanent-lane qualification and evidence publication. Pages/history/extended work is dispatched independently.
   qualify-and-publish:
     if: >-
       (github.event_name == 'push' ||
@@ -177,7 +166,6 @@ jobs:
           EVIDENCE_SHA: ${{ steps.publish.outputs.evidence_sha }}
         run: python modules/ci/src/forge_dev_ci/workflow.py extended
 
-  # Archive accepted DEV evidence only; explicit recovery uses the same verified archive path.
   archive-accepted:
     needs: qualify-and-publish
     if: >-
@@ -234,7 +222,6 @@ jobs:
           STEP: ${{ steps.archive.outputs.new_step }}
         run: python workflow-source/modules/ci/src/forge_dev_ci/workflow.py history dev
 
-  # Publish the DEV agent view after qualification and any required archive.
   publish-agent:
     needs: [qualify-and-publish, archive-accepted]
     if: >-
@@ -260,8 +247,6 @@ jobs:
         run: python -m forge_dev_tools.publish_agent
 
   request-dev-pages:
-    # Let agent publication settle before Pages pins build/dev. A failed
-    # agent job must not prevent the existing independent Pages delivery.
     needs: [qualify-and-publish, publish-agent]
     if: >-
       always() &&
@@ -283,7 +268,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 modules/ci/src/forge_dev_ci/workflow.py pages dev
 
-  # Select affected owners and reverse dependencies from the exact PR diff or manual request.
   module-select:
     if: >-
       (github.event_name == 'pull_request' && contains(fromJSON('["opened", "synchronize", "reopened"]'), github.event.action)) ||
@@ -312,7 +296,6 @@ jobs:
       - id: selection
         run: python -m forge_dev_ci.module_selection
 
-  # Validate each selected module in an isolated installation, without CAD.
   module-tests:
     needs: module-select
     if: needs.module-select.outputs.run == 'true'
