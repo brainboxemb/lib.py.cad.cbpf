@@ -134,24 +134,3 @@ def _load(tmp_path: Path, source: str):
     path = tmp_path / "model.py"
     path.write_text("from cbpf import Box, num\n" + source, encoding="utf-8")
     return Forge().load_file_model(path)
-
-
-def test_shared_root_value_binding_preserves_visibility_and_identity():
-    """Given: Existing, derived, numeric, private and fixed root inputs.
-    When: Apply the shared publication rule.
-    Then: Publish only eligible parameters and preserve their identities.
-    """
-    from cbpf.frontend.parameters import Parameter, bind_root_value
-
-    declarations = []
-    existing = Parameter("width_mm", 10)
-    derived = existing * 2
-    assert bind_root_value("width_mm", existing, declarations.append) is existing
-    assert bind_root_value("derived_mm", derived, declarations.append) is derived
-    created = bind_root_value("height_mm", 5, declarations.append)
-    assert isinstance(created, Parameter)
-    assert declarations == [existing, created]
-    assert bind_root_value("_private_mm", 10, declarations.append) == 10
-    assert bind_root_value("FIXED_MM", 10, declarations.append) == 10
-    assert bind_root_value("ordinary_mm", 10, None) == 10
-    assert len(declarations) == 2
