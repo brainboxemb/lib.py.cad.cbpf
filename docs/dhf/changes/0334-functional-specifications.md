@@ -266,3 +266,42 @@ primary/extended/retired guarantees or historical compatibility.
 
 Refresh against accepted I010 and its retrospective (DEV 77473031).
 All nine intervening paths are disjoint from S131; retain them exactly.
+
+## Pilot review checkpoint
+
+Run 48251969276 at 384c8e84 on DEV base 77473031 passed all five
+selected layers and all affected modules. 1668 unit, 164 integration,
+93 SolidCraft cases passed (468 deselected, 43.1 s CAD checks).
+Both the extended Box geometry test and the relative stepped-block
+test passed. Evidence artifact 16258124213. Pages run 48251969318
+passed the rendered preview and browser checks.
+
+Current pilot inventory: 26 functional families, 144 SPEC, 79 BKS and
+317 VER records. These counts describe the declarations, not the
+percentage of all library behavior that is verified. No active REQ
+parent links remain. The archive, historical readers and current
+source link checks remain intact.
+
+A01–A05 review outcome: retire the historical repository requirements;
+read the Box and shape composition families from the existing solid
+modeling chapter; use measured and source assertions for the stated
+scope. Remaining gaps are explicit: the split-cut verification is
+not linked to the mixed legacy test function; arbitrary operations
+on split solids, successful empty intersections and arbitrary saved
+reference edits are not qualified by the pilot. Do not expand
+these claims or add test families merely to raise mapping counts.
+
+A04 proposal: adopt SCPF's direct `library_tests` path selection
+concept in a separately reviewed infrastructure change, not in this
+modeling pilot. Confirm whether draft feedback must always add the
+79 current smoke cases; full Ready/permanent qualification remains
+complete in either case. Consider deriving scope for migrated test
+modules from existing directories. No new registry or CI behavior
+is introduced here.
+
+Final wording pass removes remaining active claims that the archived
+REQ list is governing and clarifies the difference between attach
+and on in the current API descriptions. Only documentation changed
+after the measured pilot run; use source checks for this wording
+pass rather than repeat the targeted CAD checks. Full qualification
+and permanent acceptance remain open pending the A06 review.
