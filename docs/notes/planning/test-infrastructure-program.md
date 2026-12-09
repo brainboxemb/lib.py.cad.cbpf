@@ -62,35 +62,57 @@ Sources: `tests/unit.xml`, `tests/backend.xml`, `tests/model-selection.json`, `t
 
 Legacy proportions: 945/1078 unit nodes (87.7%) and 375/391 primary native nodes (95.9%). Prior module-count inventory is not equivalent to node counts. Fixture closure and cross-test imports remain to be collected reproducibly; no claims about full semantic coverage or all code having been audited.
 
-## Current completion work — maintainer direction, 2026-12-09
+## Current priorities — maintainer direction, 2026-12-09
 
-The accepted scope is test clarity and architecture, not another sequence of
-micro-optimizations. Issue #374 owns this completion work. S136 is archived;
-I038 is integrated. I039 and research-only I040 are not prerequisites for
-this review. Do not start a new performance experiment without evidence of
-a specific redundant obligation or avoidable cost.
+This is the single active plan for #374. The objective is a small,
+understandable and verifiable infrastructure, not an unlimited series of
+optimization iterations. The product workstream remains independent.
+
+| Priority | Work | Current evidence and remaining acceptance |
+| --- | --- | --- |
+| P0 | Maintain the central development plan | This table is the current scope and order; update it in place. |
+| P0 | Restore and execute existing branch cleanup | Shared cleanup restored in #828/#829 and executed; conservative policy deleted no unique tips. 83 branches inspected. Exact duplicate archive-recovery staging refs have equivalent published trees and evidence; explicit leased removal requested in #837. Do not delete unrelated unique or active work. |
+| P1 | Review architecture and directory structure | CI, test and traceability diagrams are in the existing DHF architecture documents (#827); module ownership and dependency closure belong in modules/README.md. Historical test migration inventory is no longer in the root. #831/#835 corrected test owners and all mapped VER owners. |
+| P1 | Identify and remove unnecessary infrastructure | Retire the completed S134–136 reconstruction route and two S83/S84 tests which always skip on current source. Retain the actual archived source, evidence, validation and ordinary archive/maintenance paths. Do not introduce new frameworks or remove current test obligations. |
+| P2 | Integrate outstanding test improvements | I038 integrated. Review I039 (#815) on the current accepted base; preserve lifecycle and geometry observations. Research-only I036/I040 are not integration candidates. |
+| P2 | Measure performance again | Compare full primary qualification and unchanged scope using pinned manifests. Do not count focused runs as full runs. |
+| P3 | Further optimization only from measurements | No new experiment unless a measured cost and a concrete unnecessary operation are identified. The 120 s target is not an excuse to weaken coverage. |
+
+### Measured current baseline
+
+| Full primary manifest | S136 accepted | Current DEV at a48d0972 |
+| --- | ---: | ---: |
+| Runner wall time | 224.685 s | 236.508 s |
+| SolidCraft backend check | 149.798 s | 155.912 s |
+| CLI launches | 807 | 794 |
+| Workers | 4 | 4 |
+| All five gates | Passed | Passed |
+
+Exact evidence: [S136](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/manifest.json);
+[current DEV](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3109287ca1fd9c4ca8e8a3cf7916e0d4654c64c/current/step0136/manifest.json).
+These are separate hosted runs on different source revisions, not a paired
+benchmark. Fewer launches have not yet produced a demonstrated improvement
+in total wall time. Do not claim a speedup from them.
+
+### Completion criteria
 
 Use the current controlled architecture and verification guides as the
 authoritative documents. Update them in place. Historical change records
 remain history; do not create an additional root report or a parallel plan.
+Complete the priority above before opening another optimization. Compare
+exact source and test case identities and preserve independently specified
+assertions, all required gates, and historical evidence. Maintain readable
+engineering English and explicit Given/When/Then descriptions. Remaining
+legacy functions are visible review debt, not failed tests and not a
+justification for moving every file without a reason.
 
-| Order | Work | Acceptance |
-| --- | --- | --- |
-| 1 | CI and test architecture | Explain actual trigger, selection, execution, evidence and publication paths using diagrams; link the owning code and exact configuration. |
-| 2 | Test review | Inspect actual setup, action, assertions and VER links. Explain the distinct owner boundaries; simplify only demonstrated duplication. Use ordinary engineering English and explicit Given/When/Then descriptions. |
-| 3 | Repository hygiene | Restore conservative branch cleanup using the existing shared policy; protect permanent refs, active work and unique history. Review root file responsibilities. |
-| 4 | Acceptance | Full active qualification, compare actual case identities and evidence, report remaining unmapped obligations honestly. No new modeling step, no relaxed criteria. |
-
-Initial source audit at S136: the retained review inventory contains 1065
-test function records, of which 584 have the documented owner structure
-and 481 are legacy-pending. 426 have no function description; 171
-documented descriptions still contain the prohibited descriptive term
-"native". These are source-review findings, not counts of failed tests.
-The Box/Shell/Hole family is the first concrete review: its existing
-functional criteria and assertions are the authority. Keep all test IDs,
-case identities and expected behavior unless an explicitly reviewed
-equivalent migration is recorded. Do not rename protocol fields or stable
-IDs merely to improve wording.
+Initial S136 inventory: 1065 function records; 584 documented owner
+structure, 481 legacy-pending. #835 accepted evidence: 622 documented,
+447 legacy-pending; 360 logical tests, 826 linked passing cases, no mapped
+VER owner mismatch. Two intentionally held Tube obligations remain
+unmapped. The current module and test source are the authority for further
+review; the earlier detailed migration notes below record reviewed
+identity mappings, not additional open work.
 
 ### Reviewed case relocation
 
