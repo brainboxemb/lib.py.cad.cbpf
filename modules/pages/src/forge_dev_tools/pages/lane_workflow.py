@@ -7,7 +7,6 @@ import re
 from pathlib import Path
 
 
-
 def main() -> None:
     """Execute one lane operation in the workflow's selected checkout."""
     parser = argparse.ArgumentParser(description=__doc__)
