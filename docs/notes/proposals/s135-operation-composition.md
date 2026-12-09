@@ -116,9 +116,9 @@ Pinned release source `7e2995b7b28dc8bde00ff9159c191839a95634f6`,
 
 | Upstream test | What its assertions establish in source |
 | --- | --- |
-| circular_pattern_of_a_hole_and_its_chamfers_copies_all_of_them | Six copies of a hole plus top/bottom chamfers, analytic volume |
+| circular_pattern_of_a_hole_and_its_chamfers_copies_all_of_them | Six stations including the original hole, each with top/bottom chamfers; analytic volume |
 | pattern_of_features_picked_in_any_order_copies_them_in_timeline_order | Reordering input feature names retains the reference volume |
-| circular_pattern_of_a_groove_and_its_fillet_rounds_every_copy_alike | Ten copies of a revolved cut plus fillet; face-type counts and volume |
+| circular_pattern_of_a_groove_and_its_fillet_rounds_every_copy_alike | Ten stations including the original revolved cut and fillet; face-type counts and volume |
 | a_pattern_of_a_join_and_a_later_cut_keeps_the_original_cut | Dependent join/cut, analytic volume and original cut face names |
 | circular_pattern_of_a_combine_cuts_a_slot_round_the_axis | Six slots from a Combine operation, analytic volume and retained tool body |
 | patterns_and_mirrors_of_patterns_and_mirrors | Pattern/mirror composition, one body, material/void stations and volume |
@@ -131,6 +131,84 @@ already existing holes and a repeat of hole+chamfer together are both
 supported for the rectangular MFT use case. The latter is not proof of
 the former. A user-approved MFT chamfer dimension and slot interaction
 are still separate catalog design decisions.
+
+## Concrete verification design
+
+These are proposed acceptance witnesses, not executed tests or new
+verification IDs. Update the existing specification and verification
+records on approval. The dimensions below belong to small independent
+fixtures, not to the catalog products.
+
+### S136 — operation identity before realization
+
+| Case | Expected observable result |
+| --- | --- |
+| Exact earlier applied result, followed by another operation | Resolves to that earlier operation on the receiver, not the latest operation or the operand's private history |
+| Same operand applied twice | Operand-only selection is ambiguous; selecting each exact applied result distinguishes the two applications |
+| Distinct equal-valued operands | Does not substitute one for the other |
+| Independent body, copied receiver or foreign component | Rejects an application outside the applicable owner/receiver history |
+| Fillet/chamfer result | Identifiable without requiring a CAD session; identifying it does not assert repeat support |
+| Existing cut suppression and legacy pattern selectors | Existing applicability, serialized selectors and diagnostics retained |
+
+Run these checks at the authoring and IR layers. Inspect operation
+identity, root ownership and exact serialized selectors, not just
+whether a call raises an exception. Exercise all existing pattern modes
+where source selection is common; do not broaden their CAD capability
+by passing a shared source-resolution test.
+
+### S137 — repeat a feature or an explicitly selected group
+
+Use an 80 × 60 × 8 mm plate with four circular through holes of
+diameter 6 mm, centered at (±20, ±15) mm. The top has a 0.5 mm
+45-degree bevel at each hole mouth, and the bottom remains sharp.
+
+Investigate independently:
+
+- Repeat only a chamfer onto an already existing four-hole arrangement.
+- Repeat a hole and its dependent chamfer together, starting with one
+  hole. Check the original-inclusive count and exact feature order.
+- Use a separate fillet fixture with a measurable rounded section.
+  A chamfer result cannot establish fillet behavior.
+
+For hole radius r, plate thickness h and top bevel setback c, the
+independent removed volume per hole is
+π r² h + π c² (r + c/3). The second term follows from rotating the
+right-triangle bevel section about the hole axis. For the dimensions
+above, the remaining plate volume is 37485.272939 mm³.
+Check four distinct bore axes and radii, four top bevels with outer
+radius 3.5 mm, absence of bottom bevels, unchanged outer bounds and
+one material body. Volume alone is insufficient: modifying a wrong
+edge could remove the same amount of material.
+
+Save, reopen, change pitch, hole diameter, plate thickness and
+chamfer setback independently, then restore the starting parameters.
+Check the analytic volume and feature stations after each edit.
+Check a count change separately where supported. No Python replay.
+An unsupported chamfer-only repeat must remain an explicit capability
+limitation, not be replaced with unrelated geometry or a repeated
+hole cut. A qualified hole-plus-chamfer pattern does not establish
+chamfer-only repeat, or vice versa.
+
+### S138–S140 — selection, execution and consumer composition
+
+For selection, add an unrelated through slot to a small hole plate.
+The reference must identify only the intended top hole boundaries.
+An independently derived edge-set check excludes the slot, bottom
+hole boundaries and outside perimeter. Exercise lost and ambiguous
+references and wrong receivers. Do not select by numeric coordinates
+in the implementation under test.
+
+For grouped blending, use the S134 split-stem geometry and its measured
+41/12/29 edge partition and four connected groups. Verify the selected
+set separately from group execution, record exact observed features,
+check geometry and saved edits, and report actual commands and queries.
+A successful ordering for this geometry is not a universal ordering rule.
+
+Finally, execute the actual catalog consumers, not just the simplified
+witnesses. The Simple MFT slot and perimeter and the Flex Bench Dog
+Free/Installed fit must retain their intended behavior. Compare against
+independent catalog expectations and record the precise qualified
+library revision. A synthetic fixture is not consumer acceptance.
 
 ## Ordered acceptance checkpoints
 
