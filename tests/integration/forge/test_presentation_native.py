@@ -1,12 +1,10 @@
-"""Public API qualification of physical and visual final-body intent."""
+"""Public Forge qualification of physical and visual body properties."""
 
 import json
 import math
 from dataclasses import asdict
-from pathlib import Path
 
 import pytest
-from test_parameters_native import _query, _runtime
 
 from cbpf import Box, Cylinder, ForgeError, Parameter
 from cbpf.backend.solidcraft import SolidCraftBackend
@@ -16,8 +14,12 @@ from cbpf.ir.model import ModelIR
 
 @pytest.mark.parametrize("appearance_first", [False, True])
 @pytest.mark.verifies("VER-PRES-BODY-NATIVE", id="TEST-PRES-BODY-NATIVE")
-def test_public_final_body_presentation(appearance_first):
-    output, command = _runtime(f"public_presentation_{appearance_first}")
+def test_public_final_body_presentation(appearance_first, native_case, native_query):
+    """Given: Two bodies, one with both material and appearance in either order.
+    When: Execute the model and inspect mass properties and appearance.
+    Then: The cut volume, material, mass and RGB agree; the other body is distinct.
+    """
+    output, command = native_case(f"public_presentation_{appearance_first}")
     body = Box(20, 10, 10, name="Part") - Cylinder(d=4, h=20)
     if appearance_first:
         body = body.with_appearance("#B80D0A")
@@ -30,7 +32,7 @@ def test_public_final_body_presentation(appearance_first):
     forge.configure_backend(backend)
     with forge:
         forge.execute(ModelIR((body.to_ir(), other.to_ir())))
-        response = _query(
+        response = native_query(
             backend, "assembly.mass_properties", {"every_placement": True}
         )
         bodies = {
@@ -44,14 +46,18 @@ def test_public_final_body_presentation(appearance_first):
         assert part["mass_kg"] == pytest.approx(expected * 1.27 / 1e6)
         assert part["material"] == "PETG prototype"
         assert bodies["Other"]["material"] != part["material"]
-        look = _query(backend, "appearance.list", {"body": "Part"})
+        look = native_query(backend, "appearance.list", {"body": "Part"})
         assert look["body"]["appearance"]["color"].upper() == "#B80D0A"
         forge.save(output / "model.sc")
 
 
 @pytest.mark.verifies("VER-PRES-COPY-NATIVE", id="TEST-PRES-COPY-NATIVE")
-def test_public_copy_material_reuse_and_saved_edit():
-    output, command = _runtime("public_presentation_copy")
+def test_public_copy_material_reuse_and_saved_edit(native_case, native_query):
+    """Given: A material-annotated source, colored copy and shared material.
+    When: Execute, save, reopen and change the height parameter.
+    Then: One material is created and each checked mass, volume and RGB is correct.
+    """
+    output, command = native_case("public_presentation_copy")
     original = Box(20, 10, Parameter("height_mm", 10), name="Original")
     original = original.with_material(
         "PETG prototype", density_g_cm3=1.27, color="#30343B"
@@ -65,9 +71,9 @@ def test_public_copy_material_reuse_and_saved_edit():
     model = ModelIR((original.to_ir(), copy.to_ir(), other.to_ir()))
     with forge:
         forge.execute(model)
-        _check_body(backend, "Original", 2000, "#B80D0A")
-        _check_body(backend, "Copy", 2000, "#334455")
-        _check_body(backend, "Other", 1000, "#30343B")
+        _check_body(native_query, backend, "Original", 2000, "#B80D0A")
+        _check_body(native_query, backend, "Copy", 2000, "#334455")
+        _check_body(native_query, backend, "Other", 1000, "#30343B")
         created = [
             c.to_dict()
             for c in backend.last_commands
@@ -79,21 +85,25 @@ def test_public_copy_material_reuse_and_saved_edit():
     fresh = Forge()
     fresh.configure_backend(reopened)
     with fresh:
-        _query(reopened, "doc.open", {"path": str(output / "model.sc")})
-        _check_body(reopened, "Original", 2000, "#B80D0A")
-        _check_body(reopened, "Copy", 2000, "#334455")
-        change = _query(
+        native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        _check_body(native_query, reopened, "Original", 2000, "#B80D0A")
+        _check_body(native_query, reopened, "Copy", 2000, "#334455")
+        change = native_query(
             reopened, "parameters.change", {"name": "height_mm", "expression": 12}
         )
         assert change["errors"] == []
-        _check_body(reopened, "Original", 2400, "#B80D0A")
-        _check_body(reopened, "Copy", 2400, "#334455")
+        _check_body(native_query, reopened, "Original", 2400, "#B80D0A")
+        _check_body(native_query, reopened, "Copy", 2400, "#334455")
         fresh.save(output / "edited.sc")
 
 
 @pytest.mark.verifies("VER-PRES-BODY-CONFLICT", id="TEST-PRES-BODY-CONFLICT")
-def test_public_conflicting_materials_fail_before_geometry():
-    output, command = _runtime("public_presentation_conflict")
+def test_public_conflicting_materials_fail_before_geometry(native_case):
+    """Given: Two bodies with equal material names but different densities.
+    When: Execute the model through Forge.
+    Then: Reject the conflict before recording any geometry or commands.
+    """
+    output, command = native_case("public_presentation_conflict")
     one = Box(10, 10, 10, name="One").with_material("PETG", density_g_cm3=1.27)
     two = Box(10, 10, 10, name="Two").with_material("petg", density_g_cm3=1.5)
     forge = Forge()
@@ -107,17 +117,21 @@ def test_public_conflicting_materials_fail_before_geometry():
 
 
 @pytest.mark.verifies("VER-PRES-BODY-EXAMPLE", id="TEST-PRES-BODY-EXAMPLE")
-def test_public_presentation_documented_example():
-    output, command = _runtime("presentation")
+def test_public_presentation_documented_example(
+    native_case, native_query, snapshot_examples
+):
+    """Given: The documented body presentation example.
+    When: Load and execute it, inspect properties and save model evidence.
+    Then: The exact Part name, volume, mass, material and RGB agree.
+    """
+    output, command = native_case("presentation")
     forge = Forge()
-    model = forge.load_file_model(
-        Path(__file__).resolve().parents[2] / "examples/presentation/model.py"
-    )
+    model = forge.load_file_model(snapshot_examples / "presentation" / "model.py")
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     with forge:
         result = forge.execute(model)
-        _check_body(backend, "Part", 1000, "#B80D0A")
+        _check_body(native_query, backend, "Part", 1000, "#B80D0A")
         measured = forge.measure()
         assert result.created_bodies == ("Part",)
         forge.save(output / "model.sc")
@@ -149,8 +163,12 @@ def test_public_presentation_documented_example():
 
 
 @pytest.mark.verifies("VER-PRES-BODY-LINK", id="TEST-PRES-BODY-LINK")
-def test_public_linked_component_presentation():
-    output, command = _runtime("public_presentation_linked")
+def test_public_linked_component_presentation(native_case, native_query):
+    """Given: One material-annotated component and two linked copies.
+    When: Compile the source and execute the three occurrences.
+    Then: One definition, two copies and three distinct bodies retain their properties.
+    """
+    output, command = native_case("public_presentation_linked")
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
@@ -170,7 +188,7 @@ def test_public_linked_component_presentation():
         result = forge.execute(model)
         assert len(result.created_components) == 1
         assert len(result.created_occurrences) == 2
-        response = _query(
+        response = native_query(
             backend, "assembly.mass_properties", {"every_placement": True}
         )
         bodies = [
@@ -181,12 +199,12 @@ def test_public_linked_component_presentation():
         assert len(bodies) == 3
         assert len({body["name"] for body in bodies}) == 3
         for body in bodies:
-            _check_body(backend, body["name"], 1000, "#B80D0A")
+            _check_body(native_query, backend, body["name"], 1000, "#B80D0A")
         forge.save(output / "model.sc")
 
 
-def _check_body(backend, name, volume, color):
-    response = _query(backend, "assembly.mass_properties", {"every_placement": True})
+def _check_body(query, backend, name, volume, color):
+    response = query(backend, "assembly.mass_properties", {"every_placement": True})
     bodies = {
         item["name"]: item
         for occurrence in response["occurrences"]
@@ -196,5 +214,5 @@ def _check_body(backend, name, volume, color):
     assert part["volume_mm3"] == pytest.approx(volume)
     assert part["mass_kg"] == pytest.approx(volume * 1.27 / 1e6)
     assert part["material"] == "PETG prototype"
-    look = _query(backend, "appearance.list", {"body": name})
+    look = query(backend, "appearance.list", {"body": name})
     assert look["body"]["appearance"]["color"].upper() == color

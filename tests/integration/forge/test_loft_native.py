@@ -1,12 +1,10 @@
-"""Native circular frustum and saved parameter edits."""
+"""Public Forge circular frustum and saved parameter edits."""
 
 import json
 import math
 from dataclasses import asdict
-from pathlib import Path
 
 import pytest
-from test_parameters_native import _query, _runtime
 
 from cbpf import Circle2D, Loft, Parameter, Sketch
 from cbpf.backend.solidcraft import SolidCraftBackend
@@ -15,9 +13,13 @@ from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies("VER-SC-LOFT-EXAMPLE", id="TEST-SC-LOFT-EXAMPLE")
-def test_loft_documented_example():
-    output, command = _runtime("loft_frustum")
-    folder = Path(__file__).resolve().parents[2] / "examples" / "loft_frustum"
+def test_loft_documented_example(native_case, snapshot_examples):
+    """Given: The documented circular frustum and expected model representation.
+    When: Load and execute the example and save its model and preview.
+    Then: The exact bounds, volume, closure and sketch count agree.
+    """
+    output, command = native_case("loft_frustum")
+    folder = snapshot_examples / "loft_frustum"
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
@@ -48,8 +50,12 @@ def test_loft_documented_example():
 
 
 @pytest.mark.verifies("VER-SC-LOFT-SAVED-EDIT", id="TEST-SC-LOFT-SAVED-EDIT")
-def test_loft_saved_height_and_radius():
-    output, command = _runtime("loft_saved_edits")
+def test_loft_saved_height_and_radius(native_case, native_query):
+    """Given: A circular frustum with editable height and tip radius.
+    When: Execute, save, reopen and change height and radius in sequence.
+    Then: Each checked volume, maximum bounds and tip plane origin agrees.
+    """
+    output, command = native_case("loft_saved_edits")
     height = Parameter("loft_height_mm", 12)
     radius = Parameter("tip_radius_mm", 4)
     with Sketch("Foot") as foot:
@@ -63,36 +69,36 @@ def test_loft_saved_height_and_radius():
     with forge:
         result = forge.execute(ModelIR((model.to_ir(),)))
         _, tip_id = result.created_sketches
-        _verify(forge, backend, tip_id, 12, 4)
+        _verify(native_query, forge, backend, tip_id, 12, 4)
         forge.save(output / "model.sc")
     fresh = Forge()
     reopened = SolidCraftBackend(command, workspace=output)
     fresh.configure_backend(reopened)
     with fresh:
-        _query(reopened, "doc.open", {"path": str(output / "model.sc")})
-        _verify(fresh, reopened, tip_id, 12, 4)
+        native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
+        _verify(native_query, fresh, reopened, tip_id, 12, 4)
         for name, value, expected in (
             ("loft_height_mm", 16, (16, 4)),
             ("tip_radius_mm", 5, (16, 5)),
         ):
-            changed = _query(
+            changed = native_query(
                 reopened, "parameters.change", {"name": name, "expression": value}
             )
             assert changed["errors"] == []
-            _verify(fresh, reopened, tip_id, *expected)
+            _verify(native_query, fresh, reopened, tip_id, *expected)
         fresh.save(output / "edited.sc")
     _write(output, "session", backend.trace)
     _write(output, "reopen-session", reopened.trace)
 
 
-def _verify(forge, backend, tip_id, height, radius):
+def _verify(query, forge, backend, tip_id, height, radius):
     (body,) = forge.measure()
     assert body.closed and body.name == "Frustum"
     assert body.maximum == pytest.approx((8, 8, height))
     assert body.volume_mm3 == pytest.approx(
         math.pi * height * (64 + 8 * radius + radius**2) / 3
     )
-    plane = _query(backend, "sketch.inspect", {"sketch": tip_id})["world_plane"]
+    plane = query(backend, "sketch.inspect", {"sketch": tip_id})["world_plane"]
     assert plane["origin"] == pytest.approx((0, 0, height))
 
 
