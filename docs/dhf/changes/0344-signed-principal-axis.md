@@ -104,3 +104,13 @@ qualification inventory without changes. No milestone advance before
 successful source feedback. The first draft was opened at 09:18:38 UTC;
 continuation resumed at 09:31:41 UTC. The interval is not measured
 productive work or CI wait.
+
+Run 48271874175 passed formatting and types, then stopped at the
+architecture dependency assertion (runner 14.6 s). The existing exact
+module import allowlist permits only enum in axis.py. The approved
+return type needs a one-way dependency on the existing shared Vector;
+Vector does not import Axis. Record only this specific same-layer edge
+in the existing architecture contract and keep all other restrictions.
+This dependency was missed in the original impact audit. No unit or
+SolidCraft execution in the failed run. No weakening of the dependency
+check or new infrastructure.
