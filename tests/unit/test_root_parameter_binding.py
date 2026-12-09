@@ -130,6 +130,39 @@ def test_decorated_functions_are_not_rewritten(tmp_path: Path):
     assert not model.parameters
 
 
+def test_imported_public_function_is_not_a_parameterized_root():
+    """Given: A public CBPF factory implemented as an ordinary function.
+    When: Compile an explicit model assignment using literal arguments.
+    Then: Preserve the literal geometry instead of binding its signature.
+    """
+    model = Forge().load_model(
+        "from cbpf import TaperedBox\n"
+        "model = TaperedBox(40, 30, 20, from_z=10, inset=2)\n"
+    )
+    assert not model.parameters
+    assert len(model.objects) == 1
+
+
+def test_imported_user_function_retains_parameter_binding(tmp_path):
+    """Given: A separately imported ordinary model-author function.
+    When: Compile it as the explicit model root.
+    Then: Publish only its authored editable argument.
+    """
+    (tmp_path / "a02_root_fixture.py").write_text(
+        "from cbpf import Box\n"
+        "def plate(width_mm=20, _height=4):\n"
+        "    return Box(width_mm, 10, _height)\n",
+        encoding="utf-8",
+    )
+    forge = Forge()
+    forge.set_import_paths([tmp_path])
+    model = forge.load_model(
+        "from a02_root_fixture import plate\nmodel = plate(35)\n"
+    )
+    assert {p.name: p.evaluate() for p in model.parameters} == {"width_mm": 35}
+    assert model.objects[0].geometry.length.evaluate() == 35
+
+
 def _load(tmp_path: Path, source: str):
     path = tmp_path / "model.py"
     path.write_text("from cbpf import Box, num\n" + source, encoding="utf-8")
