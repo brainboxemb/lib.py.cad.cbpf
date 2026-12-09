@@ -2,12 +2,12 @@
 title: "Design Impact"
 ---
 
-[Controlled source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f1c83c335fe7d3f2e31bf70162081aba893b7661/docs/dhf/risks/design-impact.md)
+[Controlled source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/802ba1f1da2064ceed63849a966ed9aaecc71112/docs/dhf/risks/design-impact.md)
 
 # Design impact analysis
 
 Status: accumulated design history, including constraints and deferred decisions.
-The REQ identifiers below refer to the [initial repository requirements](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f1c83c335fe7d3f2e31bf70162081aba893b7661/docs/notes/archive/repository-requirements.md), retired from current product traceability in Change 0334. The table and earlier reviews record decisions in their original context; current product behavior is specified in the functional specifications.
+The REQ identifiers below refer to the [initial repository requirements](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/802ba1f1da2064ceed63849a966ed9aaecc71112/docs/notes/archive/repository-requirements.md), retired from current product traceability in Change 0334. The table and earlier reviews record decisions in their original context; current product behavior is specified in the functional specifications.
 
 | Requirements | Impact now | Risk / future trigger | Deferred design |
 | --- | --- | --- | --- |
@@ -145,7 +145,7 @@ Other plane consumers are deferred until separately qualified.
 
 ## Change 0198 — M1 generic operations and explicit backend core
 
-REQ-001/002/006/008/014/015/023: preserve public backend contracts and native behavior while relocating shared services. Distinguish authored source, application and observed realization. Keep legacy pattern selectors and explicit native capability gates. See [Change 0198](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f1c83c335fe7d3f2e31bf70162081aba893b7661/docs/dhf/changes/0198-generic-operations-and-backend-core.md), accepted through successor #490, source 3ae10e9d, permanent primary and extended gates passed. Native Boss and other unqualified new pattern combinations remain explicitly unsupported.
+REQ-001/002/006/008/014/015/023: preserve public backend contracts and native behavior while relocating shared services. Distinguish authored source, application and observed realization. Keep legacy pattern selectors and explicit native capability gates. See [Change 0198](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/802ba1f1da2064ceed63849a966ed9aaecc71112/docs/dhf/changes/0198-generic-operations-and-backend-core.md), accepted through successor #490, source 3ae10e9d, permanent primary and extended gates passed. Native Boss and other unqualified new pattern combinations remain explicitly unsupported.
 
 S99 (#487, Change 0202): native SolidCraft 0.54.1 can lose mirrored-body ownership with interleaved realization. Separate definitions, linked occurrences and placement; independently verify ownership. Compact library-native tests own the regression, while catalog acceptance remains independent. Preserve copy-time pose and existing editable-placement restrictions. Explicit fresh instances and immutable presentation variants remain #489, not qualified by S99.
 
