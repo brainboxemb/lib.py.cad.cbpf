@@ -57,6 +57,25 @@ def test_archive_module_index_exact_source_and_evidence(
     )
 
 
+def test_archive_two_consecutive_nonaccepted_steps(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _check_archive(
+        tmp_path,
+        True,
+        True,
+        "modules/archive/data/legacy-snapshots.json",
+        monkeypatch,
+        parked_count=2,
+    )
+
+
+def test_current_accepted_step_order() -> None:
+    assert archive._next_accepted_step("step0132") == "step0133"
+    assert archive._next_accepted_step("step0133") == "step0136"
+    assert archive._next_accepted_step("step0136") == "step0137"
+
+
 def test_archive_index_rejects_missing_or_multiple_paths(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="exactly one legacy snapshot index"):
         verify_legacy(tmp_path)
@@ -77,8 +96,11 @@ def _check_archive(
     parked: bool,
     index_path: str,
     monkeypatch: pytest.MonkeyPatch,
+    *,
+    parked_count: int = 1,
 ) -> None:
-    step_name = "step0003" if parked else "step0002"
+    step_name = f"step{2 + (parked_count if parked else 0):04d}"
+    parked_steps = frozenset(f"step{n:04d}" for n in range(2, 2 + parked_count))
     repo = tmp_path / "source"
     remote = tmp_path / "remote.git"
     repo.mkdir()
@@ -210,11 +232,12 @@ def _check_archive(
     if parked:
         with pytest.raises(ValueError, match="accepted step order"):
             archive_accepted(repo, source, evidence)
-        monkeypatch.setattr(archive, "PARKED_STEPS", frozenset({"step0002"}))
-        git("push", "origin", f"{parent}:refs/tags/snapshot/step0002")
-        with pytest.raises(ValueError, match="must not have snapshot tags"):
-            archive_accepted(repo, source, evidence)
-        git("push", "origin", ":refs/tags/snapshot/step0002")
+        monkeypatch.setattr(archive, "PARKED_STEPS", parked_steps)
+        for skipped in sorted(parked_steps):
+            git("push", "origin", f"{parent}:refs/tags/snapshot/{skipped}")
+            with pytest.raises(ValueError, match="must not have snapshot tags"):
+                archive_accepted(repo, source, evidence)
+            git("push", "origin", f":refs/tags/snapshot/{skipped}")
     commit = archive_accepted(repo, source, evidence)
     assert git("rev-parse", f"{commit}^{{tree}}") == git(
         "rev-parse", f"{source}^{{tree}}"
@@ -238,8 +261,9 @@ def _check_archive(
         step_name,
     ]
     if parked:
-        with pytest.raises(ValueError, match="Unknown archived step"):
-            maintenance_entries(repo, "step0002")
+        for skipped in sorted(parked_steps):
+            with pytest.raises(ValueError, match="Unknown archived step"):
+                maintenance_entries(repo, skipped)
         with monkeypatch.context() as patch:
             patch.setattr(archive, "PARKED_STEPS", frozenset())
             with pytest.raises(ValueError, match="Invalid archived milestone"):

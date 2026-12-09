@@ -30,11 +30,13 @@ def test_archive_identity_selects_only_the_requested_pair() -> None:
 
 @pytest.mark.parametrize("modern", [True, False])
 @pytest.mark.parametrize("already_archived", [True, False])
+@pytest.mark.parametrize("recovery", [False, True])
 def test_archive_uses_exact_checkout_and_reports_only_new_snapshot(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     modern: bool,
     already_archived: bool,
+    recovery: bool,
 ) -> None:
     if modern:
         (tmp_path / "modules/archive/src").mkdir(parents=True)
@@ -49,7 +51,7 @@ def test_archive_uses_exact_checkout_and_reports_only_new_snapshot(
     monkeypatch.setattr(archive_workflow, "_git", git)
     monkeypatch.setattr(archive_workflow.subprocess, "run", run)
 
-    archive_workflow.archive_checkout(tmp_path, SOURCE, EVIDENCE)
+    archive_workflow.archive_checkout(tmp_path, SOURCE, EVIDENCE, recovery=recovery)
 
     assert git.call_args_list[0].args == (tmp_path, "rev-parse", "HEAD")
     assert git.call_args_list[-1].args == (
@@ -70,10 +72,17 @@ def test_archive_uses_exact_checkout_and_reports_only_new_snapshot(
         EVIDENCE,
     ]
     assert call.kwargs["cwd"] == tmp_path
-    roots = ("modules/common/src", "modules/archive/src") if modern else ("tools/src",)
-    assert call.kwargs["env"]["PYTHONPATH"] == os.pathsep.join(
-        str(tmp_path / root) for root in roots
+    archive_root = (
+        Path(archive_workflow.__file__).resolve().parents[1]
+        if recovery
+        else tmp_path / "modules/archive/src"
     )
+    roots = (
+        (tmp_path / "modules/common/src", archive_root)
+        if modern
+        else (tmp_path / "tools/src",)
+    )
+    assert call.kwargs["env"]["PYTHONPATH"] == os.pathsep.join(map(str, roots))
     assert run.call_count == (2 if modern else 1)
     if already_archived:
         assert not output.exists()
