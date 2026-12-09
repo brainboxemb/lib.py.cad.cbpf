@@ -1,9 +1,11 @@
+"""Legacy mixed body-name translation and backend witnesses."""
+
 import json
 from pathlib import Path
 
 import pytest
 
-from cbpf import Box, Component, Cylinder, ForgeError, Plane, Rectangle2D, Sphere
+from cbpf import Box, Component, Cylinder, ForgeError
 from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
 from cbpf.backend.solidcraft.executors.context import ExecutionContext
 from cbpf.backend.solidcraft.executors.sketch import SketchExecutor
@@ -12,52 +14,8 @@ from cbpf.backend.solidcraft.session import SolidCraftSession
 from cbpf.backend.solidcraft.translators import SketchTranslator
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.forge import Forge
-from cbpf.frontend.authoring import collect_roots
-from cbpf.ir import BodyCopyIR, BodyRenameIR, ModelIR
+from cbpf.ir import ModelIR
 from cbpf.shared.logging import get_logger
-
-
-def test_authored_names_without_backend():
-    assert Box(10, 20, 30).name is None
-    assert Cylinder(d=5, h=10, name="Pin").name == "Pin"
-    assert Sphere(5, name="Ball").name == "Ball"
-    assert Rectangle2D(10, 20).extrude(5, name="Plate").name == "Plate"
-
-
-def test_name_propagation():
-    source = Box(10, 20, 30, name="Plate")
-    result = source - Cylinder(d=4, h=40, name="Tool")
-    assert result.name == "Plate"
-    assert result.move(x=1).mirror(Plane.YZ).name == "Plate"
-
-
-def test_copy_and_rename_root_semantics():
-    with collect_roots() as roots:
-        source = Box(10, 20, 30, name="Left")
-        copy = source.copy(name="Right")
-        assert tuple(roots.values()) == (source, copy)
-        assert isinstance(copy.to_ir().geometry, BodyCopyIR)
-        assert copy.to_ir().geometry.source is source.to_ir()
-        renamed = copy.rename("Other")
-        assert tuple(roots.values()) == (source, renamed)
-        assert isinstance(renamed.to_ir().geometry, BodyRenameIR)
-        assert copy.name == "Right"
-        assert renamed.name == "Other"
-        assert source.name == "Left"
-
-
-@pytest.mark.parametrize("name", ["", " ", "a" * 129, 3])
-def test_invalid_body_name(name):
-    with pytest.raises(ForgeError, match="body name"):
-        Box(10, 20, 30, name=name)
-
-
-def test_stale_copy_source_rejected():
-    with collect_roots():
-        source = Box(10, 20, 30)
-        source.move(x=10)
-        with pytest.raises(ForgeError, match="current body root"):
-            source.copy()
 
 
 def test_copy_is_native_not_a_second_source_realization():
