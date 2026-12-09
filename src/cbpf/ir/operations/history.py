@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
@@ -104,34 +104,58 @@ def operation_matches(receiver: ShapeIR, source_key: object) -> tuple[ShapeIR, .
     return tuple(matches)
 
 
-def resolve_applied(receiver: ShapeIR, source_key: object) -> ShapeIR:
-    """Resolve exactly one application under the existing cut/join policy."""
+def is_material_application(node: ShapeIR) -> bool:
+    """Identify the existing applied material cut/join subset."""
+    lineage = lineage_of(node)
+    return lineage is not None and lineage.relation in (Relation.JOIN, Relation.CUT)
+
+
+def is_pattern_source(node: ShapeIR) -> bool:
+    """Identify eligible neutral pattern sources, not CAD capability."""
+    from cbpf.ir.shape import EdgeModifierIR
+
+    return is_material_application(node) or isinstance(node.geometry, EdgeModifierIR)
+
+
+def resolve_applied(
+    receiver: ShapeIR,
+    source_key: object,
+    *,
+    eligible: Callable[[ShapeIR], bool] = is_material_application,
+) -> ShapeIR:
+    """Resolve exactly one application under the requesting use's policy."""
     matches = [
-        node
-        for node in operation_matches(receiver, source_key)
-        if (lineage := lineage_of(node)) is not None and _eligible(lineage)
+        node for node in operation_matches(receiver, source_key) if eligible(node)
     ]
     if len(matches) != 1:
         raise _invalid("Expected exactly one applied cut or join source.")
     return matches[0]
 
 
-def history_offset(receiver: ShapeIR, target: ShapeIR) -> int:
+def history_offset(
+    receiver: ShapeIR,
+    target: ShapeIR,
+    *,
+    eligible: Callable[[ShapeIR], bool] = is_material_application,
+) -> int:
     """Return the exact receiver-spine offset of an eligible operation."""
     for offset, node in enumerate(receiver_history(receiver)):
-        lineage = lineage_of(node)
-        if node is target and lineage is not None and _eligible(lineage):
+        if node is target and eligible(node):
             return offset
     raise _invalid("Expected an eligible operation in receiver history.")
 
 
-def at_history_offset(receiver: ShapeIR, offset: int) -> ShapeIR:
+def at_history_offset(
+    receiver: ShapeIR,
+    offset: int,
+    *,
+    eligible: Callable[[ShapeIR], bool] = is_material_application,
+) -> ShapeIR:
     """Return the eligible operation at a nonnegative receiver-spine offset."""
     if type(offset) is int and offset >= 0:
         for index, node in enumerate(receiver_history(receiver)):
             if index == offset:
-                lineage = lineage_of(node)
-                if lineage is not None and _eligible(lineage):
+                if eligible(node):
                     return node
                 break
     raise _invalid("Expected an eligible operation at the receiver history offset.")
@@ -174,13 +198,6 @@ def legacy_pattern_history(
         elif isinstance(geometry, BooleanIR) and geometry.is_direct_revolve_join():
             joins.append(node)
     return tuple(cuts), tuple(joins)
-
-
-def _eligible(lineage: Lineage) -> bool:
-    # Only Boolean join/cut, Hole and additive plastic application declare
-    # these relations. Reachability alone is not feature eligibility or proof
-    # of native lowering support.
-    return lineage.relation in (Relation.JOIN, Relation.CUT)
 
 
 def _invalid(message: str) -> ForgeError:
