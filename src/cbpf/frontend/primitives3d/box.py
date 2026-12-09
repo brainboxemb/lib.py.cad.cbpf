@@ -1,7 +1,7 @@
 """Public CAD primitives."""
 
+from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.primitives3d.shape import Shape
 from cbpf.ir import BoxIR, ShapeIR
 from cbpf.shared.geometry import Anchor
 

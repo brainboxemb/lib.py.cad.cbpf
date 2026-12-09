@@ -1,7 +1,7 @@
 """A straight rectangular base with an inward drafted upper section."""
 
+from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.primitives3d.shape import Shape
 from cbpf.ir.dimensions import positive_scalar_dimension
 from cbpf.ir.scalar import scalar_value
 from cbpf.shared.diagnostics import ForgeError

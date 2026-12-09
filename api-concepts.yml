@@ -1,4 +1,4 @@
-modules: [backend.solidcraft, frontend.primitives3d.shape, cadmath]
+modules: [backend.solidcraft, frontend.bodies.shape, cadmath]
 symbols:
   cbpf.DrawingDimension:
     concept: components.drawing-dimension
@@ -129,7 +129,7 @@ symbols:
   cbpf.backend.solidcraft.SolidCraftBackend:
     concept: execution.solidcraft-backend
     group: Backends
-  cbpf.frontend.primitives3d.shape.Shape:
+  cbpf.frontend.bodies.shape.Shape:
     concept: modeling.boolean-join
     group: Boolean operations
     example: examples/join/model.py

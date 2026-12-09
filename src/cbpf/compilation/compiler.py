@@ -6,6 +6,7 @@ import re
 
 from cbpf.compilation.loader import LoadedSource, WarningSink, load_source_bytes
 from cbpf.frontend.authoring import collect_roots
+from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.components.component import (
     Assembly,
     Component,
@@ -14,7 +15,6 @@ from cbpf.frontend.components.component import (
 )
 from cbpf.frontend.parameters import Parameter
 from cbpf.frontend.primitives2d.shape import Shape2D
-from cbpf.frontend.primitives3d.shape import Shape
 from cbpf.frontend.sketch import Sketch
 from cbpf.ir.component import JointIR, PlacementIR
 from cbpf.ir.drawing import DrawingIR

@@ -1,6 +1,6 @@
 # Software architecture
 
-**S135 architecture description, updated by Changes 0366, 0368 and 0372.**
+**S135 architecture description, updated by Changes 0366, 0368, 0372 and 0373.**
 The original review baseline is product source `9a0900da24c7ba1a045ec890f1c3857aa93a5851` (S133).
 The S136 change below concerns neutral source identification, not new
 SolidCraft pattern support. See the [S135 design proposal](../../notes/proposals/s135-operation-composition.md)
@@ -70,6 +70,7 @@ implementation: it exports the frontend module itself.
 | Owner | Actual source | Responsibility |
 | --- | --- | --- |
 | Public modeling | [frontend/](../../../src/cbpf/frontend/) | Public objects, operation authoring, exact ownership and root registration |
+| Common body facade | [frontend/bodies/shape.py](../../../src/cbpf/frontend/bodies/shape.py) | Authored body identity, composition, placement and operation entry points; primitive constructors depend on this common class |
 | Scalar authoring | [frontend/parameters/](../../../src/cbpf/frontend/parameters/) | Public symbolic expressions, declaration tracking, CAD math, compensation and conversion of authored edits |
 | Neutral model | [ir/](../../../src/cbpf/ir/) | Immutable geometry and operation descriptions, parameters, references and component relations |
 | Shared values | [shared/](../../../src/cbpf/shared/) | Geometry vocabulary, frames and diagnostics |
@@ -174,6 +175,31 @@ and [ModelIR](../../../src/cbpf/ir/model.py).
 The parameter and ownership tracking contexts are scoped to model authoring.
 The return value retains declared dependencies, not runtime body handles.
 
+### 2.3 Body ownership (Change 0373)
+
+The single common Shape facade lives under `frontend/bodies/`, not
+`primitives3d/`. Primitive constructors, sketch extrusion, loft and
+components use the same body type. Shape depends on the existing
+Operand/Application protocol, ownership registration and neutral intent;
+it does not initialize concrete primitive packages. The placed Hole and
+plastic types appear in annotations only. Existing primitive package
+exports refer directly to the same Shape object.
+
+```mermaid
+flowchart LR
+    Primitive["Primitive constructors"] --> Body["bodies/shape.py: Shape"]
+    Sketch["Sketch / loft"] --> Body
+    Components["Component authoring"] --> Body
+    Body --> Operand["Operand / Application"]
+    Body --> Ownership["Authoring registration"]
+    Body --> IR["Neutral ShapeIR"]
+```
+
+This slice establishes ownership without splitting the method bodies.
+Further extraction must preserve atomic application registration and
+exact source identity; moving a class alone does not resolve its
+internal responsibility debt.
+
 ## 3. Model intent, identity and history
 
 A Shape is an authored value, not a SolidCraft body handle. An operation
@@ -225,7 +251,7 @@ qualified. See
 ### 3.1 Applied-source selection
 
 The frontend selection path in
-[Shape._pattern_source](../../../src/cbpf/frontend/primitives3d/shape.py)
+[Shape._pattern_source](../../../src/cbpf/frontend/bodies/shape.py)
 and the neutral history owner are separate from backend realization.
 
 ```mermaid
@@ -456,8 +482,9 @@ historical decisions in Changes and immutable accepted records.
 The current architecture separates the major layers, but physical
 module ownership is not yet consistent within them. S136's product tree
 contains 233 Python files, including 15 directly in the frontend root
-and 25 directly in the IR root. The general frontend Shape class is
-currently under primitives3d, and ir/shape.py still combines body,
+and 25 directly in the IR root. The general frontend Shape class has been moved out of primitives3d
+into bodies, but its implementation still has multiple responsibilities.
+The ir/shape.py module still combines body,
 operation, placement and reference responsibilities. These are known
 structural debts, not evidence that the desired decomposition is already
 implemented.
