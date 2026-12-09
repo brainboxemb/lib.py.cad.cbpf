@@ -71,5 +71,11 @@ def test_public_scalar_exports_have_one_frontend_owner():
     assert cbpf.grow is grow
     assert cbpf.shrink is shrink
     assert set(cadmath.__all__) == {
-        "min", "max", "sqrt", "abs", "round", "floor", "atan"
+        "min",
+        "max",
+        "sqrt",
+        "abs",
+        "round",
+        "floor",
+        "atan",
     }
