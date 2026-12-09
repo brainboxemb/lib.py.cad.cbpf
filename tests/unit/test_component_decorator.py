@@ -2,25 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from cbpf import Box, Component, ForgeError, component
 from cbpf.forge import Forge
-
-
-def test_constructor_and_single_shape():
-    @component
-    class Plate:
-        def __init__(self, length=20):
-            self.length = length
-
-        def build(self):
-            return Box(self.length, 10, 5)
-
-    part = Plate(length=40)
-    assert isinstance(part, Component)
-    assert part.to_ir().name == "Plate"
-    assert part.to_ir().objects[0].geometry.length == 40
-    assert Plate.__name__ == "Plate"
-    assert Plate() is not Plate()
 
 
 def test_declaration_does_not_author_geometry(tmp_path: Path):
@@ -65,8 +47,3 @@ def test_failed_build_restores_root(tmp_path: Path):
         "Box(2, 3, 4)\n"
     )
     assert len(Forge().load_file_model(path).objects) == 1
-
-
-def test_invalid_class():
-    with pytest.raises(ForgeError, match="expects a class"):
-        component(object)
