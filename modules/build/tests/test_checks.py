@@ -7,7 +7,9 @@ from threading import Event, Thread
 import pytest
 
 from forge_dev_tools.checks import Check, CheckResult, CheckRunner
-from forge_dev_tools.runner import _checks, _job_summary, run
+from forge_dev_tools.qualification_plan import build_checks
+from forge_dev_tools.qualification_report import write_job_summary
+from forge_dev_tools.runner import run
 from forge_dev_tools.selection import RunSelection
 from forge_dev_tools.source_setup import qualification_packages, source_path
 
@@ -68,7 +70,7 @@ def test_step_failure_strategy(tmp_path, monkeypatch, strategy):
 
 def test_integration_discovers_modules_and_excludes_separate_docs_gate(tmp_path):
     step = tmp_path / "step0029"
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         step,
         tmp_path / "output",
@@ -278,7 +280,7 @@ def test_check_output_is_visible_before_process_exits(tmp_path, monkeypatch):
 
 def test_docs_only_is_source_only_and_never_initializes_runtime(tmp_path):
     step = tmp_path / "step0080"
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         step,
         tmp_path / "output",
@@ -299,7 +301,7 @@ def test_docs_preflight_blocks_native_and_preserves_full_evidence_gate(
     contract = step / "tests/integration/test_docs_contract.py"
     contract.parent.mkdir(parents=True)
     contract.touch()
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         step,
         tmp_path / "output",
@@ -332,7 +334,7 @@ def test_static_inventory_validates_only_selected_api_owner(tmp_path):
         (tmp_path / name / "api/modeling").mkdir(parents=True)
     (tmp_path / "step0000").mkdir()
     step = tmp_path / "step0080"
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         step,
         tmp_path / "output",
@@ -361,7 +363,7 @@ def test_no_contract_does_not_validate_unselected_owners(tmp_path):
     (tmp_path / "step0001/api/modeling").mkdir(parents=True)
     step = tmp_path / "step0002"
     step.mkdir()
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         step,
         tmp_path / "output",
@@ -382,7 +384,7 @@ def test_clean_setup_order_preserves_independent_install_and_runtime_gate(
 ):
     step = tmp_path / "step0080"
     (step / "api/modeling").mkdir(parents=True)
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         step,
         tmp_path / "output",
@@ -410,7 +412,7 @@ def test_clean_setup_order_preserves_independent_install_and_runtime_gate(
 def test_clean_preparation_overlaps_only_independent_work(
     tmp_path, monkeypatch, strategy
 ):
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         tmp_path / "step0080",
         tmp_path / "output",
@@ -447,7 +449,7 @@ def test_clean_preparation_overlaps_only_independent_work(
 
 
 def test_clean_install_failure_blocks_integration_and_native(tmp_path, monkeypatch):
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         tmp_path / "step0080",
         tmp_path / "output",
@@ -495,7 +497,7 @@ def test_qualification_summary_retains_original_check_timings(
     }
     original = json.dumps(summary)
     receipt = {"run_id": 123, "validation_seconds": 37.54}
-    _job_summary(summary, reuse=receipt if reused else None)
+    write_job_summary(summary, reuse=receipt if reused else None)
     report = destination.read_text(encoding="utf-8")
     assert report == capsys.readouterr().out
     assert "| backend | backend | passed | 100.0 |" in report
@@ -515,7 +517,7 @@ def test_qualification_excludes_publication_packages(tmp_path, modern):
     """Retain static coverage but keep publication owners out of qualification."""
     if modern:
         (tmp_path / "modules/build").mkdir(parents=True)
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         tmp_path,
         tmp_path / "output",
@@ -550,7 +552,7 @@ def test_source_tooling_preserves_product_installations(tmp_path, monkeypatch):
     for package in packages:
         (package / "src").mkdir(parents=True)
     monkeypatch.setenv("PYTHONPATH", source_path(packages))
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         tmp_path,
         tmp_path / "output",
@@ -586,7 +588,7 @@ def test_modern_tooling_overlap_preserves_native_failure_barrier(
 ):
     """Tooling can overlap unit tests, but a failed suite blocks CAD."""
     (tmp_path / "modules/build").mkdir(parents=True)
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         tmp_path,
         tmp_path / "output",
@@ -638,7 +640,7 @@ def test_configured_priority_changes_dispatch(
     contract = tmp_path / "tests/integration/test_docs_contract.py"
     contract.parent.mkdir(parents=True)
     contract.touch()
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         tmp_path,
         tmp_path / "output",
@@ -671,7 +673,7 @@ def test_failed_source_contract_never_launches_native(tmp_path, monkeypatch, str
     contract = tmp_path / "tests/integration/test_docs_contract.py"
     contract.parent.mkdir(parents=True)
     contract.touch()
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         tmp_path,
         tmp_path / "output",
@@ -706,7 +708,7 @@ def test_failed_source_contract_never_launches_native(tmp_path, monkeypatch, str
 def test_invalid_active_root_order_is_rejected_before_execution(tmp_path):
     (tmp_path / "modules/build").mkdir(parents=True)
     with pytest.raises(ValueError, match="backend must follow"):
-        _checks(
+        build_checks(
             tmp_path,
             tmp_path,
             tmp_path / "output",
@@ -716,7 +718,7 @@ def test_invalid_active_root_order_is_rejected_before_execution(tmp_path):
             "continue-on-error",
             tmp_path / "runtime",
         )
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         tmp_path,
         tmp_path / "output",
