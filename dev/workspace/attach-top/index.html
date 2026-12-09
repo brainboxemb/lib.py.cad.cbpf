@@ -16,9 +16,8 @@ from cbpf import Anchor, Axis, Box, Cylinder box = Box(60, 40, 10, anchor=Anchor
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 3, 4, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;child&#34;: { &#34;name&#34;: &#34;bottom&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;X&#34;, &#34;diameter&#34;: 10, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } }, &#34;target&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 3, 4, 0 ] } }, &#34;type&#34;: &#34;attachment&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 25570.796326794894 Min: [-27,-16,0]
-Max: [33,24,30] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;22068050-17b9-46ba-a12d-9bafaf917e30&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 33, 24, 30 ], &#34;minimum&#34;: [ -27, -16, 0 ], &#34;volume_mm3&#34;: 25570.796326794898 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 33, 24, 30 ], &#34;minimum&#34;: [ -27, -16, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 25570.796326794894 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed (adopted)
-Source revision: 2ed01411aa50ae18e21a200828a7fd893809403e
-Original execution: e39c24a48c07fd58310704565b52a17803b0aa8a · Adoption evidence.
+Max: [33,24,30] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;9714d2fd-8ddd-4316-99b7-20ed3f69cff1&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 33, 24, 30 ], &#34;minimum&#34;: [ -27, -16, 0 ], &#34;volume_mm3&#34;: 25570.796326794898 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 33, 24, 30 ], &#34;minimum&#34;: [ -27, -16, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 25570.796326794894 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed
+Source revision: a7354e12509a93dac34646040364dac50a404d69
 Related record Overview API Reference attach Mate two object-owned reference frames.
 shape.attach(target, child)
 A primitive supplies named local references: origin, center, top, bottom, left, right, front and back. They follow the object&#39;s authored orientation and position. Unlike Anchor.BOTTOM, cylinder.bottom remains the original cylinder end when its axis changes. Attach returns the child with its selected point coincident with the target point, outward normals opposed and X tangents aligned. The inputs are unchanged. Use Boolean operators separately to join or cut. A cutter can use its center to straddle the target surface. Verified cases cover primitives and Box rotations aligned with the X, Y or Z axes. Each reference keeps the original shape&#39;s geometry and frame. SolidCraft resolves placement when it prepares the commands. General symbolic relative coordinates, composite attachment with attach, custom references and persistent constraints in saved CAD models are not established. Parameters target · Reference Named reference on the target primitive. child · Reference Named reference on this exact child shape. Full API Reference
@@ -4965,7 +4964,7 @@ model = box &#43; cyl.attach(box.top, cyl.bottom)
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;22068050-17b9-46ba-a12d-9bafaf917e30&#34;,
+  &#34;execution_id&#34;: &#34;9714d2fd-8ddd-4316-99b7-20ed3f69cff1&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -5010,9 +5009,9 @@ model = box &#43; cyl.attach(box.top, cyl.bottom)
     Execution evidenceGeometry verificationIRNative session trace
   
   Qualification context
-  step0136 · passed (adopted)
-  Source revision: 2ed01411aa50ae18e21a200828a7fd893809403e
-  Original execution: e39c24a48c07fd58310704565b52a17803b0aa8a · Adoption evidence.
+  step0136 · passed
+  Source revision: a7354e12509a93dac34646040364dac50a404d69
+  
   
 
 
@@ -5093,15 +5092,14 @@ from cbpf import Anchor, Axis, Box, Cylinder box = Box(60, 40, 10, anchor=Anchor
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 3, 4, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;child&#34;: { &#34;name&#34;: &#34;bottom&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;X&#34;, &#34;diameter&#34;: 10, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } }, &#34;target&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 3, 4, 0 ] } }, &#34;type&#34;: &#34;attachment&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 25570.796326794894 Min: [-27,-16,0]
-Max: [33,24,30] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;22068050-17b9-46ba-a12d-9bafaf917e30&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 33, 24, 30 ], &#34;minimum&#34;: [ -27, -16, 0 ], &#34;volume_mm3&#34;: 25570.796326794898 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 33, 24, 30 ], &#34;minimum&#34;: [ -27, -16, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 25570.796326794894 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed (adopted)
-Source revision: 2ed01411aa50ae18e21a200828a7fd893809403e
-Original execution: e39c24a48c07fd58310704565b52a17803b0aa8a · Adoption evidence.
+Max: [33,24,30] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;9714d2fd-8ddd-4316-99b7-20ed3f69cff1&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 33, 24, 30 ], &#34;minimum&#34;: [ -27, -16, 0 ], &#34;volume_mm3&#34;: 25570.796326794898 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 33, 24, 30 ], &#34;minimum&#34;: [ -27, -16, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 25570.796326794894 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed
+Source revision: a7354e12509a93dac34646040364dac50a404d69
 Related record Overview API Reference attach Mate two object-owned reference frames.
 shape.attach(target, child)
 A primitive supplies named local references: origin, center, top, bottom, left, right, front and back. They follow the object&#39;s authored orientation and position. Unlike Anchor.BOTTOM, cylinder.bottom remains the original cylinder end when its axis changes. Attach returns the child with its selected point coincident with the target point, outward normals opposed and X tangents aligned. The inputs are unchanged. Use Boolean operators separately to join or cut. A cutter can use its center to straddle the target surface. Verified cases cover primitives and Box rotations aligned with the X, Y or Z axes. Each reference keeps the original shape&#39;s geometry and frame. SolidCraft resolves placement when it prepares the commands. General symbolic relative coordinates, composite attachment with attach, custom references and persistent constraints in saved CAD models are not established. Parameters target · Reference Named reference on the target primitive. child · Reference Named reference on this exact child shape. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="975">
+	<meta itemprop="wordCount" content="968">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Top attachment of an oriented cylinder">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -5111,9 +5109,8 @@ from cbpf import Anchor, Axis, Box, Cylinder box = Box(60, 40, 10, anchor=Anchor
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 3, 4, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;child&#34;: { &#34;name&#34;: &#34;bottom&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;X&#34;, &#34;diameter&#34;: 10, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } }, &#34;target&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 3, 4, 0 ] } }, &#34;type&#34;: &#34;attachment&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 25570.796326794894 Min: [-27,-16,0]
-Max: [33,24,30] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;22068050-17b9-46ba-a12d-9bafaf917e30&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 33, 24, 30 ], &#34;minimum&#34;: [ -27, -16, 0 ], &#34;volume_mm3&#34;: 25570.796326794898 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 33, 24, 30 ], &#34;minimum&#34;: [ -27, -16, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 25570.796326794894 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed (adopted)
-Source revision: 2ed01411aa50ae18e21a200828a7fd893809403e
-Original execution: e39c24a48c07fd58310704565b52a17803b0aa8a · Adoption evidence.
+Max: [33,24,30] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;9714d2fd-8ddd-4316-99b7-20ed3f69cff1&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 33, 24, 30 ], &#34;minimum&#34;: [ -27, -16, 0 ], &#34;volume_mm3&#34;: 25570.796326794898 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 33, 24, 30 ], &#34;minimum&#34;: [ -27, -16, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 25570.796326794894 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0136 · passed
+Source revision: a7354e12509a93dac34646040364dac50a404d69
 Related record Overview API Reference attach Mate two object-owned reference frames.
 shape.attach(target, child)
 A primitive supplies named local references: origin, center, top, bottom, left, right, front and back. They follow the object&#39;s authored orientation and position. Unlike Anchor.BOTTOM, cylinder.bottom remains the original cylinder end when its axis changes. Attach returns the child with its selected point coincident with the target point, outward normals opposed and X tangents aligned. The inputs are unchanged. Use Boolean operators separately to join or cut. A cutter can use its center to straddle the target surface. Verified cases cover primitives and Box rotations aligned with the X, Y or Z axes. Each reference keeps the original shape&#39;s geometry and frame. SolidCraft resolves placement when it prepares the commands. General symbolic relative coordinates, composite attachment with attach, custom references and persistent constraints in saved CAD models are not established. Parameters target · Reference Named reference on the target primitive. child · Reference Named reference on this exact child shape. Full API Reference
@@ -9996,7 +9993,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/attach_top/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/attach_top/preview.png" alt="Native preview of Top attachment of an oriented cylinder" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/attach_top/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/attach_top/preview.png" alt="Native preview of Top attachment of an oriented cylinder" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10438,7 +10435,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/examples/attach_top/model.py"><code>examples/attach_top/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/examples/attach_top/model.py"><code>examples/attach_top/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">box</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
@@ -10573,7 +10570,7 @@ No explicit example-to-verification evidence link in this projection.">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "22068050-17b9-46ba-a12d-9bafaf917e30",
+  "execution_id": "9714d2fd-8ddd-4316-99b7-20ed3f69cff1",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -10615,12 +10612,12 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/attach_top/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/attach_top/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/attach_top/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/attach_top/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/attach_top/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/attach_top/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/attach_top/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aa4fd1103e799b9016b71e22542be644755674f7/current/step0136/examples/attach_top/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0136 · passed (adopted)</p>
-  <p>Source revision: <code>2ed01411aa50ae18e21a200828a7fd893809403e</code></p>
-  <p>Original execution: <code>e39c24a48c07fd58310704565b52a17803b0aa8a</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/adoption.json">Adoption evidence</a>.</p>
+  <p>step0136 · passed</p>
+  <p>Source revision: <code>a7354e12509a93dac34646040364dac50a404d69</code></p>
+  
   
 </section>
 </div>
@@ -10800,7 +10797,7 @@ references and persistent constraints in saved CAD models are not established.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.40da132526f35688e35711002fc91776af9e72e38ca611b90e1243145801b486.js" integrity="sha256-QNoTJSbzVojjVxEAL8kXdq&#43;ecuOMphG5DhJDFFgBtIY="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.769fa9e335cdf2752a86a6e43accd639a06bd046bb26d917c4e08e8249369e16.js" integrity="sha256-dp&#43;p4zXN8nUqhqbkOszWOaBr0Ea7JtkXxOCOgkk2nhY="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

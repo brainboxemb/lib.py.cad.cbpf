@@ -11,7 +11,7 @@
 <title>Architecture – CBPF</title>
   <meta name="description" content="Controlled source
 Architecture Start with the software architecture for the current system structure, responsibilities, dependencies, execution and model identity. It describes the implemented system, including limitations; the functional specifications define the required product behavior.
-Need Document Understand the modeling concepts Modeling fundamentals Understand the actual software Software architecture Understand required behavior Functional specifications Verify behavior Verification authoring and test architecture Understand the engineering records and website Traceability and documentation ownership Change the software Development workflow, policy and current plan The other documents in this directory retain their existing paths pending a separate ownership review. They are not additional descriptions of product architecture." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/guide/architecture/" itemprop="url" />
+Need Document Understand the modeling concepts Modeling fundamentals Understand the actual software Software architecture Follow source compilation and CAD execution Compilation flow, execution flow, ordered parameter edits Understand module ownership and structure debt Package boundaries, source organization program Understand required behavior Functional specifications Verify behavior Verification authoring and test architecture Understand the engineering records and website Traceability and documentation ownership Change the software Development workflow, policy and current plan The other documents in this directory retain their existing paths pending a separate ownership review. They are not additional descriptions of product architecture." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/guide/architecture/" itemprop="url" />
 
 <meta property="og:title" content="Architecture">
 <meta
@@ -38,6 +38,14 @@ the functional specifications define the required product behavior.
 			
 					Understand the actual software
 					Software architecture
+			
+			
+					Follow source compilation and CAD execution
+					Compilation flow, execution flow, ordered parameter edits
+			
+			
+					Understand module ownership and structure debt
+					Package boundaries, source organization program
 			
 			
 					Understand required behavior
@@ -75,13 +83,13 @@ product architecture.
 	<meta itemprop="name" content="Architecture">
 	<meta itemprop="description" content="Controlled source
 Architecture Start with the software architecture for the current system structure, responsibilities, dependencies, execution and model identity. It describes the implemented system, including limitations; the functional specifications define the required product behavior.
-Need Document Understand the modeling concepts Modeling fundamentals Understand the actual software Software architecture Understand required behavior Functional specifications Verify behavior Verification authoring and test architecture Understand the engineering records and website Traceability and documentation ownership Change the software Development workflow, policy and current plan The other documents in this directory retain their existing paths pending a separate ownership review. They are not additional descriptions of product architecture.">
-	<meta itemprop="wordCount" content="137">
+Need Document Understand the modeling concepts Modeling fundamentals Understand the actual software Software architecture Follow source compilation and CAD execution Compilation flow, execution flow, ordered parameter edits Understand module ownership and structure debt Package boundaries, source organization program Understand required behavior Functional specifications Verify behavior Verification authoring and test architecture Understand the engineering records and website Traceability and documentation ownership Change the software Development workflow, policy and current plan The other documents in this directory retain their existing paths pending a separate ownership review. They are not additional descriptions of product architecture.">
+	<meta itemprop="wordCount" content="161">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Architecture">
 	<meta name="twitter:description" content="Controlled source
 Architecture Start with the software architecture for the current system structure, responsibilities, dependencies, execution and model identity. It describes the implemented system, including limitations; the functional specifications define the required product behavior.
-Need Document Understand the modeling concepts Modeling fundamentals Understand the actual software Software architecture Understand required behavior Functional specifications Verify behavior Verification authoring and test architecture Understand the engineering records and website Traceability and documentation ownership Change the software Development workflow, policy and current plan The other documents in this directory retain their existing paths pending a separate ownership review. They are not additional descriptions of product architecture.">
+Need Document Understand the modeling concepts Modeling fundamentals Understand the actual software Software architecture Follow source compilation and CAD execution Compilation flow, execution flow, ordered parameter edits Understand module ownership and structure debt Package boundaries, source organization program Understand required behavior Functional specifications Verify behavior Verification authoring and test architecture Understand the engineering records and website Traceability and documentation ownership Change the software Development workflow, policy and current plan The other documents in this directory retain their existing paths pending a separate ownership review. They are not additional descriptions of product architecture.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
@@ -593,8 +601,8 @@ Need Document Understand the modeling concepts Modeling fundamentals Understand 
         <div class="hx:mb-16"></div>
         <div class="content">
           
-          <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/docs/dhf/architecture/README.md" target="_blank" rel="noopener">Controlled source</a></p>
-<h1 data-hextra-search-id="architecture">Architecture</h1><p>Start with the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/docs/dhf/architecture/software-architecture.md" target="_blank" rel="noopener">software architecture</a> for the
+          <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/architecture/README.md" target="_blank" rel="noopener">Controlled source</a></p>
+<h1 data-hextra-search-id="architecture">Architecture</h1><p>Start with the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/architecture/software-architecture.md" target="_blank" rel="noopener">software architecture</a> for the
 current system structure, responsibilities, dependencies, execution and
 model identity. It describes the implemented system, including limitations;
 the functional specifications define the required product behavior.</p>
@@ -608,11 +616,19 @@ the functional specifications define the required product behavior.</p>
 	<tbody>
 			<tr>
 					<td>Understand the modeling concepts</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/docs/dhf/architecture/fundamentals.md" target="_blank" rel="noopener">Modeling fundamentals</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/architecture/fundamentals.md" target="_blank" rel="noopener">Modeling fundamentals</a></td>
 			</tr>
 			<tr>
 					<td>Understand the actual software</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/docs/dhf/architecture/software-architecture.md" target="_blank" rel="noopener">Software architecture</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/architecture/software-architecture.md" target="_blank" rel="noopener">Software architecture</a></td>
+			</tr>
+			<tr>
+					<td>Follow source compilation and CAD execution</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/architecture/software-architecture.md#22-compilation-flow" target="_blank" rel="noopener">Compilation flow</a>, <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/architecture/software-architecture.md#51-backend-execution-flow" target="_blank" rel="noopener">execution flow</a>, <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/architecture/software-architecture.md#61-ordered-parameter-edits" target="_blank" rel="noopener">ordered parameter edits</a></td>
+			</tr>
+			<tr>
+					<td>Understand module ownership and structure debt</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/architecture/software-architecture.md#2-package-boundaries" target="_blank" rel="noopener">Package boundaries</a>, <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/architecture/software-architecture.md#8-source-organization-improvement-program" target="_blank" rel="noopener">source organization program</a></td>
 			</tr>
 			<tr>
 					<td>Understand required behavior</td>
@@ -620,15 +636,15 @@ the functional specifications define the required product behavior.</p>
 			</tr>
 			<tr>
 					<td>Verify behavior</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/docs/dhf/verification/authoring.md" target="_blank" rel="noopener">Verification authoring</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/docs/dhf/architecture/testing.md" target="_blank" rel="noopener">test architecture</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/verification/authoring.md" target="_blank" rel="noopener">Verification authoring</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/architecture/testing.md" target="_blank" rel="noopener">test architecture</a></td>
 			</tr>
 			<tr>
 					<td>Understand the engineering records and website</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/docs/dhf/architecture/traceability.md" target="_blank" rel="noopener">Traceability</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/docs/dhf/architecture/documentation.md" target="_blank" rel="noopener">documentation ownership</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/architecture/traceability.md" target="_blank" rel="noopener">Traceability</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/architecture/documentation.md" target="_blank" rel="noopener">documentation ownership</a></td>
 			</tr>
 			<tr>
 					<td>Change the software</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/docs/dhf/architecture/development.md" target="_blank" rel="noopener">Development workflow</a>, <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/docs/dhf/architecture/development-policy.md" target="_blank" rel="noopener">policy</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/docs/notes/plan.md" target="_blank" rel="noopener">current plan</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/architecture/development.md" target="_blank" rel="noopener">Development workflow</a>, <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/dhf/architecture/development-policy.md" target="_blank" rel="noopener">policy</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/notes/plan.md" target="_blank" rel="noopener">current plan</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -638,7 +654,7 @@ product architecture.</p>
 <p>Historical decisions belong to <a href="../changes/">Changes</a> and <a href="../history/">History</a>.
 The previous mixed historical architecture text remains available at its
 <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9a0900da24c7ba1a045ec890f1c3857aa93a5851/docs/dhf/architecture/README.md" target="_blank" rel="noopener">exact pre-review revision</a>.
-The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/docs/notes/proposals/s135-operation-composition.md" target="_blank" rel="noopener">S135 proposal</a> is
+The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a7354e12509a93dac34646040364dac50a404d69/docs/notes/proposals/s135-operation-composition.md" target="_blank" rel="noopener">S135 proposal</a> is
 a design review, not an accepted extension of the product contract.</p>
 
           
@@ -755,7 +771,7 @@ a design review, not an accepted extension of the product contract.</p>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.40da132526f35688e35711002fc91776af9e72e38ca611b90e1243145801b486.js" integrity="sha256-QNoTJSbzVojjVxEAL8kXdq&#43;ecuOMphG5DhJDFFgBtIY="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.769fa9e335cdf2752a86a6e43accd639a06bd046bb26d917c4e08e8249369e16.js" integrity="sha256-dp&#43;p4zXN8nUqhqbkOszWOaBr0Ea7JtkXxOCOgkk2nhY="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
