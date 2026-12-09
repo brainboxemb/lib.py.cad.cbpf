@@ -80,7 +80,6 @@ def test_native_boolean_cardinality(case) -> None:
     command = native_command(output)
     base = Box(60, 40, 10)
     shape = base & Box(10, 10, 20).move(x=100)
-    expected = []
     ir = ModelIR((shape.to_ir(),))
     backend = SolidCraftBackend(command, workspace=output)
     forge = Forge()
@@ -115,7 +114,7 @@ def test_native_boolean_cardinality(case) -> None:
         raise
     finally:
         (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
-    assert len(bodies) == len(expected)
+    assert not bodies
     assert set(result.created_bodies) == {body.name for body in bodies}
     _check_log(forge, backend)
     reopened = SolidCraftBackend(command, workspace=output)
@@ -191,6 +190,7 @@ def test_split_cut(native_case) -> None:
             indent=2,
         )
     )
+
 
 def _reopen(backend, path):
     backend._require_session().call(
