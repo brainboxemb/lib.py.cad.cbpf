@@ -229,7 +229,9 @@ def _run_test(
         "failures": len(failures),
         "errors": sum(len(case.findall("error")) for case in cases),
         "failure_messages": [failure.get("message", "") for failure in failures],
-        "failure_cases": [case.get("name", "") for case in cases if case.findall("failure")],
+        "failure_cases": [
+            case.get("name", "") for case in cases if case.findall("failure")
+        ],
     }
     if not cases or (expected == 0 and (failures or result["errors"])):
         raise RuntimeError("Invalid targeted test report")
