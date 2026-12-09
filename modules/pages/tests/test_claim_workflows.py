@@ -214,9 +214,7 @@ def test_permanent_current_scope_is_consistent_and_independent():
     }
     for name, operation in stages.items():
         steps = workflow["jobs"][name]["steps"]
-        commands = [
-            step for step in steps if "lane_workflow" in step.get("run", "")
-        ]
+        commands = [step for step in steps if "lane_workflow" in step.get("run", "")]
         assert len(commands) == 1
         assert commands[0]["run"] == (
             f"python -m forge_dev_tools.pages.lane_workflow {operation}"
