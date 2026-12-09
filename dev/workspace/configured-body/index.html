@@ -15,9 +15,8 @@ from cbpf import Box, Parameter size_mm = Parameter(&#34;size_mm&#34;, 80) model
 Name Declared expression Unit size_mm 80 mm Configurations Active configuration: Medium
 Configuration parameter:size_mm Medium 80 Small 60 Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Medium&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Medium&#34;: [ 80 ], &#34;Small&#34;: [ 60 ] } }, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6400 Min: [-40,-10,-2]
-Max: [40,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;f8515342-bac8-4de5-94a7-eeedd442c173&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0131 · passed (adopted)
-Source revision: 96dbd95682aff4832ae31e68d12961fce3636a61
-Original execution: ac324f9f8887893df16f78cb167ba8119fb080b3 · Adoption evidence.
+Max: [40,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;3bb9e200-9500-4b53-8c3f-c04c168b861b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0132 · passed
+Source revision: 9bb23bdba99ffe8b459ea0006028aadfc33be7f1
 Related record Overview API Reference configure Attach native editable configurations to a final body.
 shape.configure(*, active, columns, rows, drives=None)
 One final body, ordered parameter and named Feature columns, rows and independent drives. Numeric cells use declared units; expression text is validated by the native backend. True suppresses a feature. The active row is applied after native geometry is built.
@@ -4636,7 +4635,7 @@ model.configure(
       &#34;volume_mm3&#34;: 6400
     }
   ],
-  &#34;execution_id&#34;: &#34;f8515342-bac8-4de5-94a7-eeedd442c173&#34;,
+  &#34;execution_id&#34;: &#34;3bb9e200-9500-4b53-8c3f-c04c168b861b&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4646,9 +4645,9 @@ model.configure(
     Execution evidenceGeometry verificationIRNative modelNative session traceReopened and restored modelSaved-edit trace
   
   Qualification context
-  step0131 · passed (adopted)
-  Source revision: 96dbd95682aff4832ae31e68d12961fce3636a61
-  Original execution: ac324f9f8887893df16f78cb167ba8119fb080b3 · Adoption evidence.
+  step0132 · passed
+  Source revision: 9bb23bdba99ffe8b459ea0006028aadfc33be7f1
+  
   
 
 
@@ -5787,9 +5786,8 @@ from cbpf import Box, Parameter size_mm = Parameter(&#34;size_mm&#34;, 80) model
 Name Declared expression Unit size_mm 80 mm Configurations Active configuration: Medium
 Configuration parameter:size_mm Medium 80 Small 60 Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Medium&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Medium&#34;: [ 80 ], &#34;Small&#34;: [ 60 ] } }, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6400 Min: [-40,-10,-2]
-Max: [40,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;f8515342-bac8-4de5-94a7-eeedd442c173&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0131 · passed (adopted)
-Source revision: 96dbd95682aff4832ae31e68d12961fce3636a61
-Original execution: ac324f9f8887893df16f78cb167ba8119fb080b3 · Adoption evidence.
+Max: [40,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;3bb9e200-9500-4b53-8c3f-c04c168b861b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0132 · passed
+Source revision: 9bb23bdba99ffe8b459ea0006028aadfc33be7f1
 Related record Overview API Reference configure Attach native editable configurations to a final body.
 shape.configure(*, active, columns, rows, drives=None)
 One final body, ordered parameter and named Feature columns, rows and independent drives. Numeric cells use declared units; expression text is validated by the native backend. True suppresses a feature. The active row is applied after native geometry is built.
@@ -5802,7 +5800,7 @@ Observed cases for this example TEST-CONFIG-PUBLIC-SIZE-EXAMPLE · Test source
 tests/integration/forge/test_configuration_native.py::test_public_configured_body_example — passed · Report · Wire trace · Wire trace Find in Verification Matrix
 Linked specifications BKS-SC-CONFIG-TABLE Build a native table with parameter and suppression columns, initially disabled independent drive rules, and the declared active row. Saved documents retain rows and rule state and permit later activation without re-executing the authoring script. Realizes: SPEC-CONFIG-ROWS SPEC-CONFIG-DRIVE SPEC-CONFIG-ROWS Define ordered named rows with a declared active row and one cell per column. Parameter cells accept finite numbers in declared display units or nonempty native expression text; suppression cells are boolean. Selecting a row applies its parameter and suppression values. Full specification
 SPEC-CONFIG-DRIVE An independent checkbox overrides one configured parameter when enabled. Disabling the drive and activating a row restores that row&#39;s base value. The drive is independent of the named row and does not create alternate bodies. Full specification">
-	<meta itemprop="wordCount" content="1228">
+	<meta itemprop="wordCount" content="1221">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Size table">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -5811,9 +5809,8 @@ from cbpf import Box, Parameter size_mm = Parameter(&#34;size_mm&#34;, 80) model
 Name Declared expression Unit size_mm 80 mm Configurations Active configuration: Medium
 Configuration parameter:size_mm Medium 80 Small 60 Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Medium&#34;, &#34;columns&#34;: [ &#34;parameter:size_mm&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Medium&#34;: [ 80 ], &#34;Small&#34;: [ 60 ] } }, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;size_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6400 Min: [-40,-10,-2]
-Max: [40,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;f8515342-bac8-4de5-94a7-eeedd442c173&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0131 · passed (adopted)
-Source revision: 96dbd95682aff4832ae31e68d12961fce3636a61
-Original execution: ac324f9f8887893df16f78cb167ba8119fb080b3 · Adoption evidence.
+Max: [40,10,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 10, 2 ], &#34;minimum&#34;: [ -40, -10, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;3bb9e200-9500-4b53-8c3f-c04c168b861b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0132 · passed
+Source revision: 9bb23bdba99ffe8b459ea0006028aadfc33be7f1
 Related record Overview API Reference configure Attach native editable configurations to a final body.
 shape.configure(*, active, columns, rows, drives=None)
 One final body, ordered parameter and named Feature columns, rows and independent drives. Numeric cells use declared units; expression text is validated by the native backend. True suppresses a feature. The active row is applied after native geometry is built.
@@ -10703,7 +10700,7 @@ SPEC-CONFIG-DRIVE An independent checkbox overrides one configured parameter whe
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/preview.png" alt="Native preview of Size table" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/preview.png" alt="Native preview of Size table" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10713,12 +10710,12 @@ SPEC-CONFIG-DRIVE An independent checkbox overrides one configured parameter whe
       
         
         
-        <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/preview-medium.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/preview-medium.png" alt="Published configuration 1" loading="lazy"></a>
+        <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/preview-medium.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/preview-medium.png" alt="Published configuration 1" loading="lazy"></a>
           <figcaption>Configuration 1 — native capture</figcaption></figure>
       
         
         
-        <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/preview-small.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/preview-small.png" alt="Published configuration 2" loading="lazy"></a>
+        <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/preview-small.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/preview-small.png" alt="Published configuration 2" loading="lazy"></a>
           <figcaption>Configuration 2 — native capture</figcaption></figure>
       
     </div>
@@ -10808,7 +10805,7 @@ SPEC-CONFIG-DRIVE An independent checkbox overrides one configured parameter whe
   
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/96dbd95682aff4832ae31e68d12961fce3636a61/examples/configured_body/model.py"><code>examples/configured_body/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9bb23bdba99ffe8b459ea0006028aadfc33be7f1/examples/configured_body/model.py"><code>examples/configured_body/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Parameter</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">size_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;size_mm&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
@@ -10945,19 +10942,19 @@ SPEC-CONFIG-DRIVE An independent checkbox overrides one configured parameter whe
       "volume_mm3": 6400
     }
   ],
-  "execution_id": "f8515342-bac8-4de5-94a7-eeedd442c173",
+  "execution_id": "3bb9e200-9500-4b53-8c3f-c04c168b861b",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0131 · passed (adopted)</p>
-  <p>Source revision: <code>96dbd95682aff4832ae31e68d12961fce3636a61</code></p>
-  <p>Original execution: <code>ac324f9f8887893df16f78cb167ba8119fb080b3</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/adoption.json">Adoption evidence</a>.</p>
+  <p>step0132 · passed</p>
+  <p>Source revision: <code>9bb23bdba99ffe8b459ea0006028aadfc33be7f1</code></p>
+  
   
 </section>
 </div>
@@ -11532,10 +11529,10 @@ SPEC-CONFIG-DRIVE An independent checkbox overrides one configured parameter whe
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-CONFIG-PUBLIC-SIZE-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/96dbd95682aff4832ae31e68d12961fce3636a61/tests/integration/forge/test_configuration_native.py#L351">Test source</a></p>
-                <code>tests/integration/forge/test_configuration_native.py::test_public_configured_body_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-CONFIG-PUBLIC-SIZE-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9bb23bdba99ffe8b459ea0006028aadfc33be7f1/tests/integration/forge/test_configuration_native.py#L351">Test source</a></p>
+                <code>tests/integration/forge/test_configuration_native.py::test_public_configured_body_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7df8ae92cafaf1d11aff937b3cd191b8e085b19d/current/step0131/examples/configured_body/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7c358c667081efb5bd7323ccc5ac958b0173a674/step0132/examples/configured_body/session.json">Wire trace</a>
 
 
               
@@ -12196,7 +12193,7 @@ SPEC-CONFIG-DRIVE An independent checkbox overrides one configured parameter whe
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.9fc46bd977381b70200dd773c832d304308b8d3f898c416718e1533c8262a518.js" integrity="sha256-n8Rr2Xc4G3AgDddzyDLTBDCLjT&#43;JjEFnGOFTPIJipRg="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.140a49b434e4f2e5fc3a083e3a053239309d79f8cbc5122b25109c40fa6fde0d.js" integrity="sha256-FApJtDTk8uX8Ogg&#43;OgUyOTCdefjLxRIrJRCcQPpv3g0="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
