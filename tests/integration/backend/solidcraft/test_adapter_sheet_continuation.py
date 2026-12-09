@@ -662,7 +662,7 @@ def test_adapter_sheet_cut_pattern_fold_saved_edits(
         name="Sheet",
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(ModelIR((root,)))
         commands = [c.to_dict() for c in backend.last_commands]
         (cut_command,) = [
@@ -682,7 +682,9 @@ def test_adapter_sheet_cut_pattern_fold_saved_edits(
         assert not any(c["command"] == "sheet.perforate" for c in commands)
         _verify_sheet_openings(backend, native_query, 2, 35)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_sheet_openings(backend, native_query, 2, 35)
         for field, value, expected_count, expected_pitch in (
@@ -1014,7 +1016,7 @@ def test_adapter_sheet_counterbore_and_formed_cuts(
     owner = ComponentIR("Formed part", (result,))
     model = ModelIR((owner if component else result,))
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(model)
         (name,) = executed.created_bodies
         if component:
@@ -1029,7 +1031,9 @@ def test_adapter_sheet_counterbore_and_formed_cuts(
         assert not any(c["command"] == "solid.combine" for c in commands)
         _verify_sheet_counterbore(backend, native_query, name, 0.4)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_sheet_counterbore(backend, native_query, name, 0.4)
         for depth in (0.6, 0.4):
@@ -1110,7 +1114,7 @@ def test_adapter_sheet_contour_ordinary_hole(
     owner = ComponentIR("Spring part", (result,))
     model = ModelIR((owner if component else result,))
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(model)
         (name,) = executed.created_bodies
         if component:
@@ -1124,7 +1128,9 @@ def test_adapter_sheet_contour_ordinary_hole(
         assert hole["diameter"] == "bore_mm"
         _verify_sheet_contour_hole(backend, native_query, name, 3.2)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_sheet_contour_hole(backend, native_query, name, 3.2)
         for diameter in (3.4, 3.2):
@@ -1208,7 +1214,7 @@ def test_adapter_independent_sheet_sketch_patterns(
         name="Sheet",
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(ModelIR((folded,)))
         commands = [c.to_dict() for c in backend.last_commands]
         (extrusion,) = [
@@ -1220,7 +1226,9 @@ def test_adapter_independent_sheet_sketch_patterns(
         assert not any(c["command"] == "solid.combine" for c in commands)
         _verify_independent_openings(backend, native_query, (3, 2, 2))
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_independent_openings(backend, native_query, (3, 2, 2))
         for name, value, expected in (
