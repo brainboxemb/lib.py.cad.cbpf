@@ -5,7 +5,7 @@ governance previously maintained in root AGENTS.md; its existing approvals
 and constraints are preserved. Start with [AGENTS.md](../../../AGENTS.md).
 The active working track is dev unless explicitly selected otherwise.
 Inspect live issues and PRs, the current README, plan and handoff, the
-relevant requirements, architecture and design-impact records. If a
+relevant functional specifications, architecture and design-impact records. If a
 selected track is not initialized, read its approved baseline proposal.
 
 Follow [meta.cad.solidcraft](https://github.com/brainboxemb/meta.cad.solidcraft/tree/main):

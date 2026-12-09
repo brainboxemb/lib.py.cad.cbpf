@@ -4,19 +4,16 @@ specifications:
   - id: SPEC-FRAME-OFFSET
     statement: Signed standard-plane offset follows the right-handed plane normal. Omitting explicit origin and rotation preserves the legacy neutral representation.
   - id: SPEC-FRAME-ORIGIN
-    refines: [REQ-002, REQ-013]
     statement: An explicit standard-plane origin is an owner-local XYZ length tuple and retains symbolic length dependencies.
   - id: SPEC-FRAME-ROTATION
     statement: Fixed finite Euler angles rotate the standard-plane basis about its origin in X, Y, Z order.
   - id: SPEC-FRAME-VALIDATION
     statement: Explicit origin and rotation require a standard plane and zero offset. Invalid coordinates and non-finite or boolean angles are rejected.
   - id: SPEC-FRAME-EXTRUSION
-    refines: [REQ-013]
     statement: Finite extrusion follows the authored sketch frame and retains its origin and depth dependencies after supported saved edits.
   - id: SPEC-FRAME-LIMITS
     statement: Explicit frames do not extend the current supported revolve, loft or path-pattern contracts. The reusable-plane extension does not alter those operation-specific limits.
   - id: SPEC-FRAME-REUSABLE
-    refines: [REQ-002, REQ-010, REQ-013, REQ-014]
     statement: >-
       A standard Plane derives immutable reusable construction-plane values by XYZ
       owner-axis moves in mm and X then Y then Z right-handed rotations in degrees
@@ -24,7 +21,6 @@ specifications:
       rotations. Sketch and Shape.mirror accept the same value; do not combine
       a transformed plane with legacy explicit sketch frame arguments.
   - id: SPEC-FRAME-REUSABLE-REFLECTION
-    refines: [REQ-010, REQ-014]
     statement: >-
       Reflect an owned body exactly across the translated and rotated plane,
       preserving the source in history, authored root consumption, copy names,

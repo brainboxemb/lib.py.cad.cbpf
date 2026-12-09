@@ -9,8 +9,8 @@ description: |
   The default origin is the center; Anchor selects min/mid/max on each axis. Dimensions must
   be finite and strictly positive.
   Dimensions may be literal or symbolic with any constructor anchor.
-  The selected bounds datum remains invariant when editable dimensions
-  change; native coordinates preserve the dimension dependencies.
+  When valid dimension parameters change, an unchanged placement using
+  the constructor anchor keeps the selected bounds point fixed.
 usage:
   - description: Create a 60 by 40 mm plate, 10 mm thick.
     code: |

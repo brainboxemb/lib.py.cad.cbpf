@@ -110,6 +110,25 @@ def test_configuration_reader_starts_with_exact_example(
     assert "[Modeling Guide](../../../modeling-guide/)" in page
 
 
+def test_shape_composition_reader_shows_modeling_sequence(
+    tmp_path: Path, modeling_data: dict[str, Any]
+) -> None:
+    assert _modeling_pages(tmp_path, modeling_data)
+    page = (tmp_path / "specifications/features/shape-composition/index.md").read_text(
+        encoding="utf-8"
+    )
+    assert page.index("Create a stepped block with a through hole") < page.index(
+        "## Expected behavior"
+    )
+    assert page.index("## Expected behavior") < page.index("## Verification evidence")
+    assert "upper = Box(20, 20, 8).on(base.top)" in page
+    assert "model = joined + Hole(d=4).on(joined.top)" in page
+    assert "SPEC-SHAPE-COMPOSITE-TOP" in page
+    assert "VER-SHAPE-TOP-STEP" in page
+    assert "VER-SHAPE-SPLIT-CUT" in page
+    assert "Evidence: **Mapping unavailable**." in page
+
+
 @pytest.mark.parametrize(
     ("guide", "message"),
     [

@@ -13,12 +13,11 @@ description: |
   unchanged. Use Boolean operators separately to join or cut. A cutter can
   use its center to straddle the target surface.
 
-  Current proof covers primitives and Cartesian box rotations. References
-  retain immutable owner snapshots in IR. SolidCraft resolves the placement
-  and axis at command generation. Symbolic relative reference coordinates
-  are not yet qualified; valid intent may report a backend translation
-  limitation. Persistent native reference constraints,
-  composite references, custom handles and offsets are not established.
+  Verified cases cover primitives and Box rotations aligned with the X, Y
+  or Z axes. Each reference keeps the original shape's geometry and frame.
+  SolidCraft resolves placement when it prepares the commands. General
+  symbolic relative coordinates, composite attachment with attach, custom
+  references and persistent constraints in saved CAD models are not established.
 usage:
   - description: Automatically orient a cylinder against a box side.
     code: |
@@ -38,7 +37,7 @@ parameters:
   - {name: target, type: Reference, description: Named reference on the target primitive.}
   - {name: child, type: Reference, description: Named reference on this exact child shape.}
 returns: Shape
-return_description: A new oriented and positioned child; no implicit Boolean operation.
+return_description: A new oriented and positioned child. No Boolean operation is performed.
 examples:
   - name: Side attachment
     file: examples/attach_side/model.py

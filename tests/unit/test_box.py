@@ -2,7 +2,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from cbpf import Box, ForgeError
+from cbpf import Box, ForgeError, Parameter
 from cbpf.ir import BoxIR
 
 
@@ -28,12 +28,22 @@ def test_box_intent() -> None:
         float("nan"),
         float("inf"),
         10**1000,
+        pytest.param(Parameter("size_mm", 0), id="symbolic-zero"),
+        pytest.param(Parameter("size_mm", -1), id="symbolic-negative"),
     ],
 )
 @pytest.mark.verifies("VER-BOX-API-DIMENSIONS", id="TEST-BOX-API-DIMENSIONS")
 def test_invalid_dimensions(owner, index, bad) -> None:
+    """Given: A Box dimension with an invalid literal or parameter value.
+    When: Construct the public Box or its typed geometry directly.
+    Then: The dimension is rejected during model definition.
+    """
     dimensions = [1, 2, 3]
-    dimensions[index] = bad
+    if owner is BoxIR and isinstance(bad, Parameter):
+        dimensions[index] = bad.ir
+    else:
+        dimensions[index] = bad
     with pytest.raises(ForgeError) as caught:
         owner(*dimensions)
     assert caught.value.code == "INVALID_DIMENSION"
+    assert caught.value.phase == "model_definition"
