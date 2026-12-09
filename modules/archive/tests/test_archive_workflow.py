@@ -30,12 +30,43 @@ def test_archive_identity_selects_only_the_requested_pair() -> None:
 
 @pytest.mark.parametrize("modern", [True, False])
 @pytest.mark.parametrize("already_archived", [True, False])
-@pytest.mark.parametrize("recovery", [False, True])
 def test_archive_uses_exact_checkout_and_reports_only_new_snapshot(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     modern: bool,
     already_archived: bool,
+) -> None:
+    _check_checkout(tmp_path, monkeypatch, modern, already_archived, recovery=False)
+
+
+@pytest.mark.parametrize("modern", [True, False])
+@pytest.mark.parametrize("already_archived", [True, False])
+def test_explicit_recovery_uses_current_archive_only_for_modern_source(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    modern: bool,
+    already_archived: bool,
+) -> None:
+    _check_checkout(tmp_path, monkeypatch, modern, already_archived, recovery=True)
+
+
+def test_archive_rejects_wrong_checkout_before_execution(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(archive_workflow, "_git", Mock(return_value=EVIDENCE))
+    run = Mock()
+    monkeypatch.setattr(archive_workflow.subprocess, "run", run)
+    with pytest.raises(ValueError, match="checkout differs"):
+        archive_workflow.archive_checkout(tmp_path, SOURCE, EVIDENCE)
+    run.assert_not_called()
+
+
+def _check_checkout(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    modern: bool,
+    already_archived: bool,
+    *,
     recovery: bool,
 ) -> None:
     if modern:
@@ -88,14 +119,3 @@ def test_archive_uses_exact_checkout_and_reports_only_new_snapshot(
         assert not output.exists()
     else:
         assert output.read_text() == "new_step=step0133\n"
-
-
-def test_archive_rejects_wrong_checkout_before_execution(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    monkeypatch.setattr(archive_workflow, "_git", Mock(return_value=EVIDENCE))
-    run = Mock()
-    monkeypatch.setattr(archive_workflow.subprocess, "run", run)
-    with pytest.raises(ValueError, match="checkout differs"):
-        archive_workflow.archive_checkout(tmp_path, SOURCE, EVIDENCE)
-    run.assert_not_called()
