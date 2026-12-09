@@ -31,9 +31,20 @@ jobs:
     outputs:
       matrix: ${{ steps.select.outputs.matrix }}
     steps:
+      - name: Checkout the exact workflow entry point
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: workflow-source
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+          sparse-checkout: modules/archive/src/forge_dev_tools/maintenance_workflow.py
+          sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with:
           ref: dev
+          path: selected-source
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -41,20 +52,11 @@ jobs:
           python-version: "3.12"
       - name: Resolve verified archive entries
         id: select
+        working-directory: selected-source
         env:
           OPERATION: ${{ inputs.operation }}
           STEP: ${{ inputs.step }}
-        run: |
-          if [[ -d modules/archive ]]; then
-            export PYTHONPATH=modules/common/src:modules/archive/src
-          else
-            export PYTHONPATH=tools/src
-          fi
-          mode=verify
-          if [[ "$OPERATION" == qualify ]]; then mode=select; fi
-          matrix="$(python -m forge_dev_tools.archive "$mode" --step "$STEP")"
-          echo "$matrix"
-          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+        run: python ../workflow-source/modules/archive/src/forge_dev_tools/maintenance_workflow.py select
 
   qualify:
     needs: select
@@ -65,53 +67,42 @@ jobs:
       max-parallel: 4
       matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
     steps:
+      - name: Checkout the exact workflow entry point
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: workflow-source
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+          sparse-checkout: modules/archive/src/forge_dev_tools/maintenance_workflow.py
+          sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with:
           ref: ${{ matrix.source }}
+          path: selected-source
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install the pinned source's own tooling
+        working-directory: selected-source
+        env:
+          SOURCE: ${{ matrix.source }}
+        run: python ../workflow-source/modules/archive/src/forge_dev_tools/maintenance_workflow.py prepare
       - name: Qualify pinned source independently of current development
+        working-directory: selected-source
         env:
           STEP: ${{ matrix.step }}
           SOURCE: ${{ matrix.source }}
           ARCHIVE: ${{ matrix.archive }}
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$SOURCE"
-          if [[ -d modules/build ]]; then
-            python -m pip install ./modules/{common,verification,documentation,build,archive,pages}
-          else
-            python -m pip install ./tools
-          fi
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          import yaml
-          from forge_dev_tools.runner import run
-          from forge_dev_tools.selection import RunSelection
-          root = Path.cwd()
-          step = os.environ["STEP"]
-          source = os.environ["SOURCE"]
-          layers = yaml.safe_load((root / "ci.yml").read_text())["steps"][step]
-          selection = RunSelection(
-              {step: layers}, "continue-on-error", "maintenance",
-              "qualification", "selected",
-          )
-          success = run(root, selection, source, "archive/steps")
-          (root / "build/archive-provenance.json").write_text(json.dumps({
-              "step": step, "archive": os.environ["ARCHIVE"], "source": source,
-              "purpose": "new historical requalification, not original acceptance",
-          }, indent=2))
-          raise SystemExit(0 if success else 1)
-          PY
+        run: python ../workflow-source/modules/archive/src/forge_dev_tools/maintenance_workflow.py qualify
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: historical-${{ matrix.step }}-${{ matrix.archive }}
-          path: build/
+          path: selected-source/build/
           if-no-files-found: warn
 
   publish:
@@ -146,12 +137,12 @@ jobs:
           cache-dependency-path: tools/pyproject.toml
       - name: Install shared contract tooling
         run: python -m pip install ./tools
+      - name: Report pinned legacy corpus identity
+        run: git rev-parse HEAD
       - name: Validate historical API corpus
         env:
           FORGE_CONTRACT_SCOPE: all
-        run: |
-          git rev-parse HEAD
-          python -m pytest tools/tests/test_api_contracts.py tools/tests/test_modeling_api.py --junitxml=historical-api.xml
+        run: python -m pytest tools/tests/test_api_contracts.py tools/tests/test_modeling_api.py --junitxml=historical-api.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -205,13 +196,7 @@ jobs:
       - name: Probe model through actual native backend
         run: python -m forge_dev_tools.model_probe examples/parametric_bottom_box/model.py --out build/developer/model-probe --native --save --screenshot
       - name: Reproduce actual impossible native shell
-        shell: bash
-        run: |
-          set +e
-          python -m forge_dev_tools.model_probe modules/build/tests/fixtures/probe_impossible_shell.py --out build/developer/impossible-shell --native
-          result=$?
-          set -e
-          test "$result" = 1
+        run: python -m forge_dev_tools.native_probe_workflow
       - name: Verify independent probe expectations
         run: python -m pytest -q modules/build/tests/model_probe_acceptance.py
       - uses: actions/upload-artifact@v4
