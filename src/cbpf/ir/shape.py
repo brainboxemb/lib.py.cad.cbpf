@@ -280,7 +280,8 @@ class ShapeIR:
         material = receiver.geometry
         if not (
             isinstance(material, PrimitiveIR)
-            or isinstance(material, BooleanIR) and material.operation == "join"
+            or isinstance(material, BooleanIR)
+            and material.operation == "join"
         ):
             return None
         tool = cut.right
