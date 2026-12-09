@@ -200,7 +200,6 @@ jobs:
         env:
           LANE: ${{ inputs.lane }}
         run: python -m forge_dev_tools.pages.lane_workflow generate
-
       - uses: actions/upload-artifact@v4
         with:
           name: lane-documents
@@ -271,7 +270,6 @@ jobs:
           LANE: ${{ inputs.lane }}
           DOC_SHA: ${{ needs.publish-documents.outputs.doc_sha }}
         run: python -m forge_dev_tools.pages.lane_workflow render
-
       - uses: actions/upload-artifact@v4
         with:
           name: lane-site
@@ -309,7 +307,6 @@ jobs:
           EXPECTED_REFS: ${{ needs.render-lane.outputs.expected-refs }}
           RENDER_SCOPE: ${{ needs.render-lane.outputs.scope }}
         run: python -m forge_dev_tools.pages.lane_workflow publish
-
       - name: Request Pages hosting refresh if enabled
         env:
           GH_TOKEN: ${{ github.token }}
