@@ -40,3 +40,25 @@ The isolated mode retains its cold-session behavior.
 4. Use only the governed merge path. Never reduce qualification scope,
    modify accepted snapshots or claim a causal speedup from different
    hosted runners.
+
+## Focused proof
+
+Run 48346054326, source 2e7cf8ab, artifact 16304328497, passed
+static and all 28 module cases on S136. Downloaded archive SHA-256
+c3ba941b16f7a09710e20242d7f747bbfc6a3953e15eb0ccf737e6aebe56a84b
+matches GitHub. All 28 exact node IDs and outcomes match the S133
+I037 Ready artifact. The 11 newly reused cases have 24 independent
+phase traces, including both thicker-model verification phases.
+All 24 resets verified; 998 non-reset native requests have identical
+ordered commands and arguments after case-path normalization. All
+455 compared geometry/face/edge/sketch/component/timeline payloads
+match at absolute tolerance 1e-8 and relative tolerance 1e-10.
+All 22 saved model files retained. Runtime identity equal.
+
+Case-local launches for the changed cases 24 to 0; the entire
+focused module now has just five CLI launches (two persistent roles
+and three deliberately cold cases), all exits zero with no incomplete,
+preparation or cleanup errors. Focused runner 62.349 s, backend
+25.533 s. The observed complete module JUnit case-duration sum
+44.333 to 23.205 s is a cross-runner, full versus focused comparison,
+not a controlled qualification speedup. Full Ready still pending.
