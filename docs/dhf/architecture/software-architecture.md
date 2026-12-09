@@ -1,6 +1,6 @@
 # Software architecture
 
-**S135 architecture description, updated by Changes 0366, 0368, 0372 and 0373.**
+**S135 architecture description, updated by Changes 0366, 0368, 0372, 0373 and 0374.**
 The original review baseline is product source `9a0900da24c7ba1a045ec890f1c3857aa93a5851` (S133).
 The S136 change below concerns neutral source identification, not new
 SolidCraft pattern support. See the [S135 design proposal](../../notes/proposals/s135-operation-composition.md)
@@ -71,6 +71,7 @@ implementation: it exports the frontend module itself.
 | --- | --- | --- |
 | Public modeling | [frontend/](../../../src/cbpf/frontend/) | Public objects, operation authoring, exact ownership and root registration |
 | Common body facade | [frontend/bodies/shape.py](../../../src/cbpf/frontend/bodies/shape.py) | Authored body identity, composition, placement and operation entry points; primitive constructors depend on this common class |
+| Authored references | [frontend/references/](../../../src/cbpf/frontend/references/) | Ordered named contour references, edge selector normalization, construction-plane and axis-line intent; no observed CAD topology |
 | Scalar authoring | [frontend/parameters/](../../../src/cbpf/frontend/parameters/) | Public symbolic expressions, declaration tracking, CAD math, compensation and conversion of authored edits |
 | Neutral model | [ir/](../../../src/cbpf/ir/) | Immutable geometry and operation descriptions, parameters, references and component relations |
 | Shared values | [shared/](../../../src/cbpf/shared/) | Geometry vocabulary, frames and diagnostics |
@@ -195,10 +196,10 @@ flowchart LR
     Body --> IR["Neutral ShapeIR"]
 ```
 
-This slice establishes ownership without splitting the method bodies.
-Further extraction must preserve atomic application registration and
-exact source identity; moving a class alone does not resolve its
-internal responsibility debt.
+Change 0373 established body ownership. Change 0374 moves authored
+edge selection into the reference owner; operation application, capture
+and registration remain in Shape. Further extraction must preserve
+atomic application registration and exact source identity.
 
 ## 3. Model intent, identity and history
 
@@ -293,6 +294,33 @@ observes current geometry when a selector requires it. It binds exact
 face or edge identities and rejects unsupported, lost or ambiguous
 references. It does not infer a general topology guarantee from receiver
 history.
+
+### 4.1 Authored reference normalization (Change 0374)
+
+[Named references](../../../src/cbpf/frontend/references/named.py) owns
+ordered contour collections and selector normalization. [Provenance](../../../src/cbpf/frontend/references/provenance.py)
+reads the bounded authored contour history. The [construction plane](../../../src/cbpf/frontend/references/construction_plane.py)
+and [axis line](../../../src/cbpf/frontend/references/axis_line.py)
+convert authored scalar coordinates to neutral intent.
+
+```mermaid
+flowchart TD
+    Body["Shape modifier or sheet forming"] --> Select["Normalize authored edge selector"]
+    Select --> Kind{"Selector kind"}
+    Kind -->|Union| Members["Resolve each member in order"]
+    Members --> Select
+    Kind -->|Vertex or profile| Read["Read only the requested collection"]
+    Read --> Match["Match exact source/index or name; expand wildcard"]
+    Match -->|Missing or foreign| Error["Reject before registration"]
+    Match -->|Valid| Intent["Normalized Edges"]
+    Kind -->|Other| Intent
+    Intent --> Apply["Shape creates operation IR and registers result"]
+```
+
+The reference owner has no runtime dependency on concrete body or
+primitive constructors. Shape supplies its authored collections only
+when requested; ambiguous unused collections do not affect selection.
+No selector here queries the CAD system.
 
 Current operation-derived edge selection is bounded: the named modifier
 selector follows named edge modifications, while the named Boolean join
@@ -483,7 +511,8 @@ The current architecture separates the major layers, but physical
 module ownership is not yet consistent within them. S136's product tree
 contains 233 Python files, including 15 directly in the frontend root
 and 25 directly in the IR root. The general frontend Shape class has been moved out of primitives3d
-into bodies, but its implementation still has multiple responsibilities.
+into bodies and its authored edge normalization now belongs to references,
+but the body implementation still has multiple responsibilities.
 The ir/shape.py module still combines body,
 operation, placement and reference responsibilities. These are known
 structural debts, not evidence that the desired decomposition is already

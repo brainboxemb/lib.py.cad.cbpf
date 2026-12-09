@@ -41,7 +41,6 @@ from cbpf.frontend import (
     Tube,
     Up,
 )
-from cbpf.frontend.axis_line import AxisLine
 from cbpf.frontend.components.component import (
     ChildReference,
     Occurrence,
@@ -69,6 +68,7 @@ from cbpf.frontend.primitives3d.plastic import (
     Rest,
     SnapFit,
 )
+from cbpf.frontend.references.axis_line import AxisLine
 from cbpf.ir.component import OccurrenceDatum
 from cbpf.ir.drawing import DrawingDimension, DrawingNote, DrawingRevision, DrawingView
 from cbpf.ir.shape import Face, Reference

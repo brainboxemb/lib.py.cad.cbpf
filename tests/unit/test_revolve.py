@@ -6,6 +6,7 @@ from cbpf import Axis, AxisLine, Box, ForgeError, Parameter, Plane, Rectangle2D,
 from cbpf.backend.solidcraft.commands.revolve import RevolveCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.frontend.authoring import collect_roots
+from cbpf.frontend.references.axis_line import AxisLine as OwnedAxisLine
 from cbpf.ir.model import ModelIR
 from cbpf.ir.revolve import RevolveIR
 
@@ -97,3 +98,8 @@ def test_legacy_revolve_history_indices_follow_cuts_before_joins():
         assert pattern.source_step == expected
         assert pattern.feature_source() is target.to_ir()
         assert "operation_ref" not in pattern.to_dict()
+
+
+def test_public_axis_line_is_the_reference_owner():
+    """The public facade exports the actual implementation class."""
+    assert AxisLine is OwnedAxisLine

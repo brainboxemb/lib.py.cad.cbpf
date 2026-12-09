@@ -6,14 +6,14 @@ from dataclasses import replace
 from typing import Self
 
 from cbpf.frontend.authoring import register, require_owned
-from cbpf.frontend.named_references import (
+from cbpf.frontend.primitives2d.shape import Shape2D
+from cbpf.frontend.references.named import (
     NamedReferences,
     SegmentReference,
     VertexReference,
     segments,
     vertices,
 )
-from cbpf.frontend.primitives2d.shape import Shape2D
 from cbpf.frontend.sketch import _scope_error, active_sketch
 from cbpf.ir.scalar import ScalarIR, scale_scalar
 from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, ProfileIR, ProfileMoveIR

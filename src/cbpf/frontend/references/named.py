@@ -1,11 +1,19 @@
 """Read-only collections of authored contour references."""
 
+from __future__ import annotations
+
 from collections.abc import Iterator, Mapping
-from typing import TypeVar
+from dataclasses import replace
+from fnmatch import fnmatchcase
+from typing import TYPE_CHECKING, TypeVar
 
 from cbpf.ir.sketch import ContourIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.contour_reference import SegmentReference, VertexReference
+from cbpf.shared.geometry.edges import Edges
+
+if TYPE_CHECKING:
+    from cbpf.frontend.bodies.shape import Shape
 
 T = TypeVar("T", VertexReference, SegmentReference)
 
@@ -63,3 +71,45 @@ def segments(contours: tuple[ContourIR, ...]) -> NamedReferences[SegmentReferenc
             for i, name in enumerate(c.segment_names())
         )
     )
+
+
+def normalize_edges(owner: Shape, selection: Edges) -> Edges:
+    """Resolve authored names and ownership independently for each member."""
+    if selection.kind == "union":
+        return replace(
+            selection,
+            members=tuple(
+                normalize_edges(owner, member) for member in selection.members
+            ),
+        )
+    if selection.kind in ("vertices", "profile"):
+        collection = (
+            owner.vertices if selection.kind == "vertices" else owner.segments
+        )
+        names: list[str] = []
+        for item in selection.names:
+            if isinstance(item, str):
+                if item in collection:
+                    matches = [item]
+                else:
+                    matches = [
+                        name for name in collection if fnmatchcase(name, item)
+                    ]
+            else:
+                actual = collection.get(item.name)
+                matches = (
+                    [item.name]
+                    if actual is not None
+                    and actual.source is item.source
+                    and actual.index == item.index
+                    else []
+                )
+            if not matches:
+                raise ForgeError(
+                    "INVALID_EDGE_SELECTION",
+                    "Unknown named edge or reference from another contour.",
+                    "model_definition",
+                )
+            names.extend(name for name in matches if name not in names)
+        selection = replace(selection, names=tuple(names))
+    return selection

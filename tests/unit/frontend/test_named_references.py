@@ -5,6 +5,7 @@ from collections.abc import Mapping
 import pytest
 
 from cbpf import Box, Edges, ForgeError, Polygon2D, Sketch
+from cbpf.frontend.authoring import collect_roots
 
 
 def test_named_collections():
@@ -125,3 +126,46 @@ def test_invalid_and_ambiguous_named_selectors():
         Polygon2D([("a", (40, 0)), ("b", (60, 0)), ("c", (40, 20))])
     with pytest.raises(ForgeError, match="same name"):
         _ = sketch.extrude(10).vertices
+
+
+def test_mixed_union_preserves_order_identity_and_registration():
+    """Resolve each named member without changing other selector members."""
+    with collect_roots() as roots:
+        profile = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (0, 40))])
+        body = profile.extrude(15)
+        other = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (0, 40))])
+        original = tuple(roots.items())
+        invalid = Edges.VERTICAL + Edges.from_vertices(other.vertices["b"])
+        with pytest.raises(ForgeError, match="another contour"):
+            body.fillet(1, edges=invalid)
+        assert tuple(roots.items()) == original
+
+        selection = (
+            Edges.from_vertices(body.vertices["b"], "*", "b")
+            + Edges.HORIZONTAL
+            + Edges.from_profile("c", "*", "c", sides="top")
+        )
+        result = body.fillet(1, edges=selection)
+        expected = (
+            Edges.from_vertices("b", "a", "c")
+            + Edges.HORIZONTAL
+            + Edges.from_profile("c", "a", "b", sides="top")
+        )
+        actual = result.to_ir().geometry.edges
+        assert actual == expected
+        assert actual.members[1] is Edges.HORIZONTAL
+        assert list(roots.values()) == [other, result]
+
+
+def test_unused_ambiguous_segment_collection_is_not_resolved():
+    """Vertex selection must not construct an unused segment collection."""
+    with Sketch() as sketch:
+        Polygon2D([("a", (0, 0, 3)), ("b", (60, 0)), ("c", (0, 40))])
+        Polygon2D([("fillet_a", (80, 0)), ("d", (100, 0)), ("e", (80, 20))])
+    body = sketch.extrude(15)
+    with pytest.raises(ForgeError, match="same name"):
+        _ = body.segments
+    result = body.fillet(1, edges=Edges.VERTICAL + Edges.from_vertices("b"))
+    assert result.to_ir().geometry.edges == (
+        Edges.VERTICAL + Edges.from_vertices("b")
+    )

@@ -68,3 +68,13 @@ flowchart TD
 
 This is preparation only. Pattern source preparation, sketch/component
 decomposition and neutral IR ownership remain separate bounded changes.
+
+## Candidate implementation
+
+A03a permanent primary 48382664136 and Extended 48383721796 passed
+at DEV a48d0972. The reference module relocation preserves the three
+other modules byte for byte; named selection now calls the same
+algorithm with an explicit owner. The three existing Shape call sites
+retain their application and registration order. Added mixed-union,
+unused-collection and public AxisLine identity witnesses; extended the
+existing architecture checks. Candidate CI and evidence review pending.
