@@ -11,8 +11,8 @@
 <title>Configuration and Presentation – CBPF</title>
   <meta name="description" content="Define model variants and assign material or appearance without changing the meaning of the underlying geometry. For signatures, see the API reference. The verification matrix lists all obligations.
 Source and qualification · step0132 passed (adopted)
-Source revision: 57159194aee570ea6f36e6012c84c253dca4a8fb
-Original execution: 1a4d4ef0858b4a772b5b69fc0ed038c578006b3a · Adoption evidence.
+Source revision: 53cd6b814ff175502c0eef64117025acab0606ea
+Original execution: 11eb2d5afdd702fa338700be8624294dc40e263d · Adoption evidence.
 Contents Model configurations Body and component material and appearance Model configurations Use one parametric model for multiple sizes or options. A configuration is a named set of parameter values and feature states, not a second body. Detailed family reference
 Create two sizes of the same plate Define the length once, build the plate, then attach the size table to the completed body. Medium is the initially active row. from cbpf import Box, Parameter size_mm = Parameter(&#34;size_mm&#34;, 80) model = Box(size_mm, 20, 4) model.configure( active=&#34;Medium&#34;, columns=(size_mm,), rows={&#34;Medium&#34;: (80,), &#34;Small&#34;: (60,)} ) Select Small to change the length without changing the model script. In SolidCraft the saved document retains the native table; reopening it allows selecting another row. The same mechanism supports named cut suppression and independent parameter drives, as described below. Medium — actual native capture Small — actual native capture Native captures may use different view scales. The detailed family reference includes the common-scale dimension illustration.
 Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Expected behavior Behavior What Forge must do Attach to the finished model
@@ -207,8 +207,8 @@ The verification matrix lists all obligations.
   Source and qualification · step0132
   
     passed (adopted)
-    Source revision: 57159194aee570ea6f36e6012c84c253dca4a8fb
-    Original execution: 1a4d4ef0858b4a772b5b69fc0ed038c578006b3a · Adoption evidence.
+    Source revision: 53cd6b814ff175502c0eef64117025acab0606ea
+    Original execution: 11eb2d5afdd702fa338700be8624294dc40e263d · Adoption evidence.
   
 
 
@@ -2230,8 +2230,8 @@ tests/integration/source/test_configuration_source.py::test_creation_feature_rej
 	<meta itemprop="name" content="Configuration and Presentation">
 	<meta itemprop="description" content="Define model variants and assign material or appearance without changing the meaning of the underlying geometry. For signatures, see the API reference. The verification matrix lists all obligations.
 Source and qualification · step0132 passed (adopted)
-Source revision: 57159194aee570ea6f36e6012c84c253dca4a8fb
-Original execution: 1a4d4ef0858b4a772b5b69fc0ed038c578006b3a · Adoption evidence.
+Source revision: 53cd6b814ff175502c0eef64117025acab0606ea
+Original execution: 11eb2d5afdd702fa338700be8624294dc40e263d · Adoption evidence.
 Contents Model configurations Body and component material and appearance Model configurations Use one parametric model for multiple sizes or options. A configuration is a named set of parameter values and feature states, not a second body. Detailed family reference
 Create two sizes of the same plate Define the length once, build the plate, then attach the size table to the completed body. Medium is the initially active row. from cbpf import Box, Parameter size_mm = Parameter(&#34;size_mm&#34;, 80) model = Box(size_mm, 20, 4) model.configure( active=&#34;Medium&#34;, columns=(size_mm,), rows={&#34;Medium&#34;: (80,), &#34;Small&#34;: (60,)} ) Select Small to change the length without changing the model script. In SolidCraft the saved document retains the native table; reopening it allows selecting another row. The same mechanism supports named cut suppression and independent parameter drives, as described below. Medium — actual native capture Small — actual native capture Native captures may use different view scales. The detailed family reference includes the common-scale dimension illustration.
 Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Expected behavior Behavior What Forge must do Attach to the finished model
@@ -2412,8 +2412,8 @@ tests/integration/forge/test_configuration_native.py::test_public_optional_displ
 	<meta name="twitter:title" content="Configuration and Presentation">
 	<meta name="twitter:description" content="Define model variants and assign material or appearance without changing the meaning of the underlying geometry. For signatures, see the API reference. The verification matrix lists all obligations.
 Source and qualification · step0132 passed (adopted)
-Source revision: 57159194aee570ea6f36e6012c84c253dca4a8fb
-Original execution: 1a4d4ef0858b4a772b5b69fc0ed038c578006b3a · Adoption evidence.
+Source revision: 53cd6b814ff175502c0eef64117025acab0606ea
+Original execution: 11eb2d5afdd702fa338700be8624294dc40e263d · Adoption evidence.
 Contents Model configurations Body and component material and appearance Model configurations Use one parametric model for multiple sizes or options. A configuration is a named set of parameter values and feature states, not a second body. Detailed family reference
 Create two sizes of the same plate Define the length once, build the plate, then attach the size table to the completed body. Medium is the initially active row. from cbpf import Box, Parameter size_mm = Parameter(&#34;size_mm&#34;, 80) model = Box(size_mm, 20, 4) model.configure( active=&#34;Medium&#34;, columns=(size_mm,), rows={&#34;Medium&#34;: (80,), &#34;Small&#34;: (60,)} ) Select Small to change the length without changing the model script. In SolidCraft the saved document retains the native table; reopening it allows selecting another row. The same mechanism supports named cut suppression and independent parameter drives, as described below. Medium — actual native capture Small — actual native capture Native captures may use different view scales. The detailed family reference includes the common-scale dimension illustration.
 Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Expected behavior Behavior What Forge must do Attach to the finished model
@@ -3151,8 +3151,8 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
   <summary>Source and qualification · step0132</summary>
   <div class="forge-details-body">
     <p>passed (adopted)</p>
-    <p>Source revision: <code>57159194aee570ea6f36e6012c84c253dca4a8fb</code></p>
-    <p>Original execution: <code>1a4d4ef0858b4a772b5b69fc0ed038c578006b3a</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/adoption.json">Adoption evidence</a>.</p>
+    <p>Source revision: <code>53cd6b814ff175502c0eef64117025acab0606ea</code></p>
+    <p>Original execution: <code>11eb2d5afdd702fa338700be8624294dc40e263d</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/adoption.json">Adoption evidence</a>.</p>
   </div>
 </details>
 <nav aria-label="Chapter contents">
@@ -3370,20 +3370,20 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
             
             
             
-            <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_body/preview-medium.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_body/preview-medium.png" alt="Native SolidCraft model, Medium configuration" loading="lazy"></a>
+            <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_body/preview-medium.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_body/preview-medium.png" alt="Native SolidCraft model, Medium configuration" loading="lazy"></a>
             <figcaption>Medium — actual native capture</figcaption></figure>
           
             
             
             
-            <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_body/preview-small.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_body/preview-small.png" alt="Native SolidCraft model, Small configuration" loading="lazy"></a>
+            <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_body/preview-small.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_body/preview-small.png" alt="Native SolidCraft model, Small configuration" loading="lazy"></a>
             <figcaption>Small — actual native capture</figcaption></figure>
           
         </div>
         <p class="forge-diagram-caption">Native captures may use different view scales. The detailed family reference includes the common-scale dimension illustration.</p>
       
     
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_body/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_body/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_body/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_body/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_body/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_body/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_body/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_body/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_body/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_body/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_body/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_body/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_body/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_body/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h3 id="features-configuration-behavior">Expected behavior</h3>
   <table><thead><tr><th>Behavior</th><th>What Forge must do</th></tr></thead><tbody>
@@ -3485,9 +3485,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-CONFIG-FINAL-OWNER</code> <code>body.configure</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/frontend/test_configuration.py#L14"><code>TEST-CONFIG-FRONTEND-IDENTITY</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/frontend/test_configuration.py#L14"><code>TEST-CONFIG-FRONTEND-IDENTITY</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_configuration.py::test_final_shape_configuration_uses_authored_handles</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_configuration.py::test_final_shape_configuration_uses_authored_handles</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -3535,9 +3535,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-CONFIG-FINAL-OWNER</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/frontend/test_configuration.py#L42"><code>TEST-CONFIG-UNRELATED-PARAMETER</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/frontend/test_configuration.py#L42"><code>TEST-CONFIG-UNRELATED-PARAMETER</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_configuration.py::test_configuration_rejects_unrelated_parameter</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_configuration.py::test_configuration_rejects_unrelated_parameter</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -3585,9 +3585,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-CONFIG-SUPPRESSION</code> <code>features.feature</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/frontend/test_configuration.py#L60"><code>TEST-CONFIG-FRONTEND-SUPPRESSION</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/frontend/test_configuration.py#L60"><code>TEST-CONFIG-FRONTEND-SUPPRESSION</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_configuration.py::test_initial_suppression_preserves_named_cut</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_configuration.py::test_initial_suppression_preserves_named_cut</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -3635,9 +3635,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.source</code></p>
     <p>Verifies: <code>SPEC-CONFIG-ROWS</code> <code>SPEC-CONFIG-DRIVE</code> <code>body.configure</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_configuration_source.py#L28"><code>TEST-CONFIG-SOURCE-INTENT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_configuration_source.py#L28"><code>TEST-CONFIG-SOURCE-INTENT</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_configuration_source.py::test_configuration_preserves_exact_model_intent</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_configuration_source.py::test_configuration_preserves_exact_model_intent</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
@@ -3695,29 +3695,29 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.source</code></p>
     <p>Verifies: <code>SPEC-CONFIG-FINAL-OWNER</code> <code>SPEC-CONFIG-ROWS</code> <code>SPEC-CONFIG-DRIVE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_configuration_source.py#L59"><code>TEST-CONFIG-SOURCE-INVALID</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_configuration_source.py#L59"><code>TEST-CONFIG-SOURCE-INVALID</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-(60, 0)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-(60, 0)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-(60, 0, 1)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-(60, 0, 1)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-60]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(60, 0, True)-60]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(installed, 1)-(Parameter(&#39;installed&#39;, 0, unit=&#39;&#39;), 1)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(installed, 1)-(Parameter(&#39;installed&#39;, 0, unit=&#39;&#39;), 1)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(size_mm, installed, pin)-(size_mm, size_mm, pin)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[(size_mm, installed, pin)-(size_mm, size_mm, pin)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[active=&#34;Medium&#34;-active=&#34;Missing&#34;]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_configuration_rejects_invalid_intent[active=&#34;Medium&#34;-active=&#34;Missing&#34;]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
@@ -3765,9 +3765,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.source</code></p>
     <p>Verifies: <code>SPEC-CONFIG-DEFINITION</code> <code>components.configure</code> <code>components.feature-reference</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_configuration_source.py#L73"><code>TEST-CONFIG-SOURCE-DEFINITION</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_configuration_source.py#L73"><code>TEST-CONFIG-SOURCE-DEFINITION</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_configuration_source.py::test_component_configuration_references_definition_not_occurrence</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_configuration_source.py::test_component_configuration_references_definition_not_occurrence</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
@@ -3815,9 +3815,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.source</code></p>
     <p>Verifies: <code>SPEC-CONFIG-FINAL-OWNER</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_configuration_source.py#L112"><code>TEST-CONFIG-SOURCE-FINAL-OWNER</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_configuration_source.py#L112"><code>TEST-CONFIG-SOURCE-FINAL-OWNER</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_configuration_source.py::test_configuration_cannot_be_silently_discarded_by_later_geometry</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_configuration_source.py::test_configuration_cannot_be_silently_discarded_by_later_geometry</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
@@ -3865,11 +3865,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.backend.solidcraft</code></p>
     <p>Verifies: <code>BKS-SC-CONFIG-TABLE</code> <code>BKS-SC-CONFIG-SUPPRESSION</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/backend/solidcraft/test_native_configuration.py#L12"><code>TEST-CONFIG-SC-NATIVE-TABLE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/backend/solidcraft/test_native_configuration.py#L12"><code>TEST-CONFIG-SC-NATIVE-TABLE</code></a></p>
       
-      <ul><li><code>tests/integration/backend/solidcraft/test_native_configuration.py::test_native_configuration_combines_all_three_states</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-4/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/backend/solidcraft/test_native_configuration.py::test_native_configuration_combines_all_three_states</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/native_configuration_combined/installed-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/native_configuration_combined/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/native_configuration_combined/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/native_configuration_combined/installed-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/native_configuration_combined/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/native_configuration_combined/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -3915,11 +3915,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.backend.solidcraft</code></p>
     <p>Verifies: <code>BKS-SC-CONFIG-TABLE</code> <code>SPEC-CONFIG-DRIVE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/backend/solidcraft/test_native_configuration.py#L156"><code>TEST-CONFIG-SC-NATIVE-CLAMP</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/backend/solidcraft/test_native_configuration.py#L156"><code>TEST-CONFIG-SC-NATIVE-CLAMP</code></a></p>
       
-      <ul><li><code>tests/integration/backend/solidcraft/test_native_configuration.py::test_native_installed_drive_on_actual_clamp_ring</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-4/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/backend/solidcraft/test_native_configuration.py::test_native_installed_drive_on_actual_clamp_ring</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/native_installed_clamp/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/native_installed_clamp/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/native_installed_clamp/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/native_installed_clamp/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -3965,11 +3965,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-CONFIG-ROWS</code> <code>SPEC-CONFIG-DRIVE</code> <code>BKS-SC-CONFIG-TABLE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_configuration_native.py#L14"><code>TEST-CONFIG-PUBLIC-ROWS-DRIVE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_configuration_native.py#L14"><code>TEST-CONFIG-PUBLIC-ROWS-DRIVE</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_public_configuration_saved_rows_and_drive</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_public_configuration_saved_rows_and_drive</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/public_configuration/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/public_configuration/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/public_configuration/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/public_configuration/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -4015,11 +4015,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-CONFIG-SUPPRESSION</code> <code>BKS-SC-CONFIG-SUPPRESSION</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_configuration_native.py#L77"><code>TEST-CONFIG-PUBLIC-INITIAL-SUPPRESSION</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_configuration_native.py#L77"><code>TEST-CONFIG-PUBLIC-INITIAL-SUPPRESSION</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_public_initial_suppression_of_native_hole</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_public_initial_suppression_of_native_hole</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/public_initial_suppression/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/public_initial_suppression/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/public_initial_suppression/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/public_initial_suppression/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -4065,11 +4065,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-CONFIG-DEFINITION</code> <code>BKS-SC-CONFIG-BINDING</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_configuration_native.py#L118"><code>TEST-CONFIG-PUBLIC-INDEPENDENT-CHILD</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_configuration_native.py#L118"><code>TEST-CONFIG-PUBLIC-INDEPENDENT-CHILD</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_component_configuration_targets_independent_child_definition</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_component_configuration_targets_independent_child_definition</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/component_configuration/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/component_configuration/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/component_configuration/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/component_configuration/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -4115,11 +4115,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-CONFIG-DRIVE</code> <code>BKS-SC-CONFIG-TABLE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_configuration_native.py#L180"><code>TEST-CONFIG-PUBLIC-BINARY-CLAMP</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_configuration_native.py#L180"><code>TEST-CONFIG-PUBLIC-BINARY-CLAMP</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_public_free_installed_clamp_ring</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_public_free_installed_clamp_ring</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/public_installed_clamp/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/public_installed_clamp/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/public_installed_clamp/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/public_installed_clamp/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -4165,11 +4165,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-CONFIG-DEFINITION</code> <code>BKS-SC-CONFIG-SUPPRESSION</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_configuration_native.py#L273"><code>TEST-CONFIG-PUBLIC-LINKED-DEFINITION</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_configuration_native.py#L273"><code>TEST-CONFIG-PUBLIC-LINKED-DEFINITION</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_linked_occurrence_configuration_uses_shared_definition</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_linked_occurrence_configuration_uses_shared_definition</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_component/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_component/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_component/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_component/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -4215,11 +4215,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>body.configure</code> <code>SPEC-CONFIG-ROWS</code> <code>BKS-SC-CONFIG-TABLE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_configuration_native.py#L351"><code>TEST-CONFIG-PUBLIC-SIZE-EXAMPLE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_configuration_native.py#L351"><code>TEST-CONFIG-PUBLIC-SIZE-EXAMPLE</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_public_configured_body_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_public_configured_body_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_body/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configured_body/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_body/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configured_body/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -4279,37 +4279,37 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.backend</code></p>
     <p>Verifies: <code>BKS-SC-CONFIG-BINDING</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/backend/test_configuration_binding.py#L42"><code>TEST-CONFIG-SC-OBSERVED-BINDING</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/backend/test_configuration_binding.py#L42"><code>TEST-CONFIG-SC-OBSERVED-BINDING</code></a></p>
       
-      <ul><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[None-None-10]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[None-None-10]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[activation-Configuration activation failed-9]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[activation-Configuration activation failed-9]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[columns-Native table columns differ-3]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[columns-Native table columns differ-3]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[feature-id-did not resolve to the authored identity-1]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[feature-id-did not resolve to the authored identity-1]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[missing-binding-Missing native feature binding-0]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[missing-binding-Missing native feature binding-0]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[row-value-Native configuration state differs-10]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[row-value-Native configuration state differs-10]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[rule-value-Native configuration state differs-10]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[rule-value-Native configuration state differs-10]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[target-id-Native configuration state differs-10]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_configuration_binding.py::test_configuration_observed_native_binding[target-id-Native configuration state differs-10]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -4357,11 +4357,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.backend.solidcraft</code></p>
     <p>Verifies: <code>BKS-SC-CONFIG-SUPPRESSION</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L37"><code>TEST-CONFIG-SC-SHEET-PATTERN-SWITCH</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L37"><code>TEST-CONFIG-SC-SHEET-PATTERN-SWITCH</code></a></p>
       
-      <ul><li><code>tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_pattern_suppression_saved_edits</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-1/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_pattern_suppression_saved_edits</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/sheet_pattern_suppression_saved_edits/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/sheet_pattern_suppression_saved_edits/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/sheet_pattern_suppression_saved_edits/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/sheet_pattern_suppression_saved_edits/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -4407,11 +4407,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.backend.solidcraft</code></p>
     <p>Verifies: <code>BKS-SC-CONFIG-SUPPRESSION</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L113"><code>TEST-CONFIG-SC-SHEET-INITIAL-ABSENT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L113"><code>TEST-CONFIG-SC-SHEET-INITIAL-ABSENT</code></a></p>
       
-      <ul><li><code>tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_pattern_initial_absence</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-1/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_pattern_initial_absence</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/sheet_pattern_initial_absence/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/sheet_pattern_initial_absence/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/sheet_pattern_initial_absence/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/sheet_pattern_initial_absence/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -4459,13 +4459,13 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.source</code></p>
     <p>Verifies: <code>SPEC-CONFIG-SHEET-PRE-FOLD-SWITCH</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_configuration_source.py#L127"><code>TEST-CONFIG-SOURCE-SHEET-PRE-FOLD-SWITCH</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_configuration_source.py#L127"><code>TEST-CONFIG-SOURCE-SHEET-PRE-FOLD-SWITCH</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_configuration_source.py::test_sheet_switch_propagates_through_linked_component[120]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_configuration_source.py::test_sheet_switch_propagates_through_linked_component[120]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_sheet_switch_propagates_through_linked_component[50]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_sheet_switch_propagates_through_linked_component[50]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
@@ -4515,15 +4515,15 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.backend.solidcraft</code></p>
     <p>Verifies: <code>SPEC-CONFIG-SHEET-PRE-FOLD-SWITCH</code> <code>BKS-SC-CONFIG-SHEET-PRE-FOLD-SWITCH</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L1380"><code>TEST-CONFIG-SC-SHEET-PRE-FOLD-SWITCH</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L1380"><code>TEST-CONFIG-SC-SHEET-PRE-FOLD-SWITCH</code></a></p>
       
-      <ul><li><code>tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_optional_cut_before_fold_in_linked_component[120]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-1/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_optional_cut_before_fold_in_linked_component[120]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/optional_cut_before_fold_120/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/optional_cut_before_fold_120/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/optional_cut_before_fold_120/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/optional_cut_before_fold_120/session.json">Wire trace</a>
 
-</li><li><code>tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_optional_cut_before_fold_in_linked_component[50]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-1/tests/backend.xml">Report</a>
+</li><li><code>tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_optional_cut_before_fold_in_linked_component[50]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/optional_cut_before_fold_50/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/optional_cut_before_fold_50/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/optional_cut_before_fold_50/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/optional_cut_before_fold_50/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -4608,82 +4608,82 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.source</code></p>
     <p>Verifies: <code>SPEC-CONFIG-SHEET-INDEPENDENT-SWITCHES</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_configuration_source.py#L203"><code>TEST-CONFIG-SOURCE-INDEPENDENT-SHEET-SWITCHES</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_configuration_source.py#L203"><code>TEST-CONFIG-SOURCE-INDEPENDENT-SHEET-SWITCHES</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_configuration_source.py::test_independent_sheet_switches_from_reusable_arguments[100]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_configuration_source.py::test_independent_sheet_switches_from_reusable_arguments[100]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_independent_sheet_switches_from_reusable_arguments[120]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_independent_sheet_switches_from_reusable_arguments[120]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_independent_sheet_switches_from_reusable_arguments[50]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_independent_sheet_switches_from_reusable_arguments[50]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
 </li></ul>
       
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_configuration_source.py#L243"><code>TEST-CONFIG-SOURCE-FIXED-SHEET-SWITCHES</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_configuration_source.py#L243"><code>TEST-CONFIG-SOURCE-FIXED-SHEET-SWITCHES</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_configuration_source.py::test_fixed_sheet_switches_have_no_editable_configuration_columns</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_configuration_source.py::test_fixed_sheet_switches_have_no_editable_configuration_columns</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
 </li></ul>
       
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_configuration_source.py#L287"><code>TEST-CONFIG-SOURCE-SHARED-SHEET-DRIVER</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_configuration_source.py#L287"><code>TEST-CONFIG-SOURCE-SHARED-SHEET-DRIVER</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_configuration_source.py::test_independent_sheet_definitions_can_share_one_editable_driver</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_configuration_source.py::test_independent_sheet_definitions_can_share_one_editable_driver</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
 </li></ul>
       
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_configuration_source.py#L341"><code>TEST-CONFIG-SOURCE-FIXED-EXPRESSIONS</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_configuration_source.py#L341"><code>TEST-CONFIG-SOURCE-FIXED-EXPRESSIONS</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_configuration_source.py::test_fixed_expression_arguments_preserve_switch_intent[DEPTH_CM = 12\nPROFILE_MM = 10-DEPTH_CM - 2 * PROFILE_MM-100]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_configuration_source.py::test_fixed_expression_arguments_preserve_switch_intent[DEPTH_CM = 12\nPROFILE_MM = 10-DEPTH_CM - 2 * PROFILE_MM-100]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_fixed_expression_arguments_preserve_switch_intent[DEPTH_MM = 555\nPROFILE_MM = 18-DEPTH_MM - 2 * PROFILE_MM-519]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_fixed_expression_arguments_preserve_switch_intent[DEPTH_MM = 555\nPROFILE_MM = 18-DEPTH_MM - 2 * PROFILE_MM-519]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_fixed_expression_arguments_preserve_switch_intent[FIXED_CM = 10-FIXED_CM-100]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_fixed_expression_arguments_preserve_switch_intent[FIXED_CM = 10-FIXED_CM-100]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_fixed_expression_arguments_preserve_switch_intent[FIXED_MM = 100-FIXED_MM-100]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_fixed_expression_arguments_preserve_switch_intent[FIXED_MM = 100-FIXED_MM-100]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_fixed_expression_arguments_preserve_switch_intent[FIXED_MM = 120-FIXED_MM-120]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_fixed_expression_arguments_preserve_switch_intent[FIXED_MM = 120-FIXED_MM-120]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_fixed_expression_arguments_preserve_switch_intent[FIXED_MM = 50-FIXED_MM-50]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_fixed_expression_arguments_preserve_switch_intent[FIXED_MM = 50-FIXED_MM-50]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
 </li></ul>
       
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_fixed_rail_source.py#L54"><code>TEST-CONFIG-SOURCE-ACTUAL-FIXED-RAILS</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_fixed_rail_source.py#L54"><code>TEST-CONFIG-SOURCE-ACTUAL-FIXED-RAILS</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_fixed_rail_source.py::test_actual_fixed_rail_argument_binding</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_fixed_rail_source.py::test_actual_fixed_rail_argument_binding</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
 </li></ul>
       
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_fixed_sheet_stub.py#L62"><code>TEST-CONFIG-SOURCE-FIXED-EXPRESSIONS-STUB</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_fixed_sheet_stub.py#L62"><code>TEST-CONFIG-SOURCE-FIXED-EXPRESSIONS-STUB</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_fixed_sheet_stub.py::test_fixed_expression_source_to_stub</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_fixed_sheet_stub.py::test_fixed_expression_source_to_stub</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
@@ -4755,55 +4755,55 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.source</code></p>
     <p>Verifies: <code>SPEC-CONFIG-SHEET-INDEPENDENT-SWITCHES</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_configuration_source.py#L270"><code>TEST-CONFIG-SOURCE-INVALID-FIXED-SHEET-SWITCH</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_configuration_source.py#L270"><code>TEST-CONFIG-SOURCE-INVALID-FIXED-SHEET-SWITCH</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_configuration_source.py::test_invalid_fixed_sheet_switch_driver[True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_configuration_source.py::test_invalid_fixed_sheet_switch_driver[True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_invalid_fixed_sheet_switch_driver[float(&#39;inf&#39;)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_invalid_fixed_sheet_switch_driver[float(&#39;inf&#39;)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_invalid_fixed_sheet_switch_driver[float(&#39;nan&#39;)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_invalid_fixed_sheet_switch_driver[float(&#39;nan&#39;)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
 </li></ul>
       
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_configuration_source.py#L311"><code>TEST-CONFIG-SOURCE-DUPLICATE-SHEET-SWITCH</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_configuration_source.py#L311"><code>TEST-CONFIG-SOURCE-DUPLICATE-SHEET-SWITCH</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_configuration_source.py::test_duplicate_automatic_sheet_target_is_rejected</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_configuration_source.py::test_duplicate_automatic_sheet_target_is_rejected</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
 </li></ul>
       
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_configuration_source.py#L384"><code>TEST-CONFIG-SOURCE-INVALID-EXPRESSION-SHEET-SWITCH</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_configuration_source.py#L384"><code>TEST-CONFIG-SOURCE-INVALID-EXPRESSION-SHEET-SWITCH</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_configuration_source.py::test_invalid_expression_sheet_switch_driver[-Parameter(&#34;derived_mm&#34;, self.depth_mm &#43; 1)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_configuration_source.py::test_invalid_expression_sheet_switch_driver[-Parameter(&#34;derived_mm&#34;, self.depth_mm &#43; 1)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_invalid_expression_sheet_switch_driver[-self.depth_mm &#43; 1]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_invalid_expression_sheet_switch_driver[-self.depth_mm &#43; 1]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_invalid_expression_sheet_switch_driver[FIXED_DEG = 50-FIXED_DEG]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_invalid_expression_sheet_switch_driver[FIXED_DEG = 50-FIXED_DEG]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_invalid_expression_sheet_switch_driver[LENGTH_MM = 100-LENGTH_MM * 1e308]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_invalid_expression_sheet_switch_driver[LENGTH_MM = 100-LENGTH_MM * 1e308]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_invalid_expression_sheet_switch_driver[LENGTH_MM = 100-LENGTH_MM / 0]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_invalid_expression_sheet_switch_driver[LENGTH_MM = 100-LENGTH_MM / 0]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_invalid_expression_sheet_switch_driver[LENGTH_MM = 100\nWIDTH_MM = 2-LENGTH_MM / WIDTH_MM]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_invalid_expression_sheet_switch_driver[LENGTH_MM = 100\nWIDTH_MM = 2-LENGTH_MM / WIDTH_MM]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
@@ -4855,17 +4855,17 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.backend</code></p>
     <p>Verifies: <code>BKS-SC-CONFIG-INDEPENDENT-SHEET-SWITCHES</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/backend/test_configuration_binding.py#L217"><code>TEST-CONFIG-SC-FIXED-SHEET-SWITCH</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/backend/test_configuration_binding.py#L217"><code>TEST-CONFIG-SC-FIXED-SHEET-SWITCH</code></a></p>
       
-      <ul><li><code>tests/unit/backend/test_configuration_binding.py::test_fixed_sheet_switch_does_not_create_native_configuration[100]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/backend/test_configuration_binding.py::test_fixed_sheet_switch_does_not_create_native_configuration[100]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_configuration_binding.py::test_fixed_sheet_switch_does_not_create_native_configuration[120]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_configuration_binding.py::test_fixed_sheet_switch_does_not_create_native_configuration[120]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_configuration_binding.py::test_fixed_sheet_switch_does_not_create_native_configuration[50]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_configuration_binding.py::test_fixed_sheet_switch_does_not_create_native_configuration[50]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -4915,15 +4915,15 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.backend.solidcraft</code></p>
     <p>Verifies: <code>SPEC-CONFIG-SHEET-INDEPENDENT-SWITCHES</code> <code>BKS-SC-CONFIG-INDEPENDENT-SHEET-SWITCHES</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L1525"><code>TEST-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py#L1525"><code>TEST-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES</code></a></p>
       
-      <ul><li><code>tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_independent_sheet_switches_saved_edits[False]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-1/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_independent_sheet_switches_saved_edits[False]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/independent_sheet_switches_False/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/independent_sheet_switches_False/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/independent_sheet_switches_False/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/independent_sheet_switches_False/session.json">Wire trace</a>
 
-</li><li><code>tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_independent_sheet_switches_saved_edits[True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-1/tests/backend.xml">Report</a>
+</li><li><code>tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_independent_sheet_switches_saved_edits[True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/independent_sheet_switches_True/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/independent_sheet_switches_True/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/independent_sheet_switches_True/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/independent_sheet_switches_True/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -4969,11 +4969,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>components.configure</code> <code>SPEC-CONFIG-ROWS</code> <code>SPEC-OCCURRENCE-EDITABLE-TRANSLATION</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_configuration_native.py#L464"><code>TEST-CONFIG-PUBLIC-POSITION</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_configuration_native.py#L464"><code>TEST-CONFIG-PUBLIC-POSITION</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_display_plate_configuration</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_display_plate_configuration</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_position/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_position/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_position/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_position/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -5019,11 +5019,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.backend.solidcraft</code></p>
     <p>Verifies: <code>BKS-SC-CONFIG-TABLE</code> <code>BKS-SC-CONFIG-SUPPRESSION</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/backend/solidcraft/test_native_configuration.py#L263"><code>TEST-CONFIG-SC-OPTIONAL-COMPONENTS</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/backend/solidcraft/test_native_configuration.py#L263"><code>TEST-CONFIG-SC-OPTIONAL-COMPONENTS</code></a></p>
       
-      <ul><li><code>tests/integration/backend/solidcraft/test_native_configuration.py::test_native_optional_components</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-4/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/backend/solidcraft/test_native_configuration.py::test_native_optional_components</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/optional_components/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/optional_components/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/optional_components/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/optional_components/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -5078,26 +5078,26 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.source</code></p>
     <p>Verifies: <code>SPEC-CONFIG-COMPONENT-BOX</code> <code>features.feature</code> <code>components.configure</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_configuration_source.py#L428"><code>TEST-CONFIG-SOURCE-COMPONENT-BOX</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_configuration_source.py#L428"><code>TEST-CONFIG-SOURCE-COMPONENT-BOX</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_configuration_source.py::test_independent_box_creation_columns</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_configuration_source.py::test_independent_box_creation_columns</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
 </li></ul>
       
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/source/test_configuration_source.py#L467"><code>TEST-CONFIG-SOURCE-INVALID-COMPONENT-BOX</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/source/test_configuration_source.py#L467"><code>TEST-CONFIG-SOURCE-INVALID-COMPONENT-BOX</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets[with Component(&#34;Part&#34;) as model:\n    with feature(&#34;Body&#34;) as box:\n        body = Box(80, 2, 50)\n    body - Box(4, 4, 4)\nmodel.configure(active=&#34;Off&#34;, columns=(box,), rows={&#34;Off&#34;: (True,)})-INVALID_CONFIGURATION]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets[with Component(&#34;Part&#34;) as model:\n    with feature(&#34;Body&#34;) as box:\n        body = Box(80, 2, 50)\n    body - Box(4, 4, 4)\nmodel.configure(active=&#34;Off&#34;, columns=(box,), rows={&#34;Off&#34;: (True,)})-INVALID_CONFIGURATION]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets[with feature(&#34;Body&#34;) as box:\n    model = Box(80, 2, 50)\nmodel.configure(active=&#34;Off&#34;, columns=(box,), rows={&#34;Off&#34;: (True,)})-INVALID_CONFIGURATION]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets[with feature(&#34;Body&#34;) as box:\n    model = Box(80, 2, 50)\nmodel.configure(active=&#34;Off&#34;, columns=(box,), rows={&#34;Off&#34;: (True,)})-INVALID_CONFIGURATION]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets[with feature(&#34;Body&#34;, suppressed=True):\n    model = Box(80, 2, 50)-INVALID_FEATURE]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets[with feature(&#34;Body&#34;, suppressed=True):\n    model = Box(80, 2, 50)-INVALID_FEATURE]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/integration.xml">Report</a>
 
 
 
@@ -5145,11 +5145,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-CONFIG-COMPONENT-BOX</code> <code>BKS-SC-CONFIG-COMPONENT-BOX</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_configuration_native.py#L549"><code>TEST-CONFIG-PUBLIC-COMPONENT-BOX</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_configuration_native.py#L549"><code>TEST-CONFIG-PUBLIC-COMPONENT-BOX</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_public_optional_display_components</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_public_optional_display_components</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_optional_components/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_optional_components/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_optional_components/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_optional_components/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -5341,9 +5341,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
 </span></span></code></pre></div>
     
     
-      <p><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/presentation/preview.png" alt="Native model preview" loading="lazy"></p>
+      <p><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/presentation/preview.png" alt="Native model preview" loading="lazy"></p>
     
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/presentation/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/presentation/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/presentation/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/presentation/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/presentation/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/presentation/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/presentation/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/presentation/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/presentation/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/presentation/session.json">Native session trace</a></li></ul>
   
   <h3 id="features-presentation-behavior">Expected behavior</h3>
   <table><thead><tr><th>Behavior</th><th>What Forge must do</th></tr></thead><tbody>
@@ -5435,9 +5435,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.legacy</code></p>
     <p>Verifies: <code>SPEC-PRES-BODY</code> <code>BKS-SC-PRES-ORDER</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/test_presentation.py#L11"><code>TEST-PRES-BODY-ORDER</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/test_presentation.py#L11"><code>TEST-PRES-BODY-ORDER</code></a></p>
       
-      <ul><li><code>tests/unit/test_presentation.py::test_presentation_is_immutable_and_order_independent</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/test_presentation.py::test_presentation_is_immutable_and_order_independent</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -5493,25 +5493,25 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-PRES-VALUE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/frontend/test_body_presentation_intent.py#L10"><code>TEST-PRES-DENSITY</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/frontend/test_body_presentation_intent.py#L10"><code>TEST-PRES-DENSITY</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density[-1]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density[-1]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density[0]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density[0]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density[1001]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density[1001]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density[True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density[True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density[nan]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density[nan]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -5565,21 +5565,21 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-PRES-VALUE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/frontend/test_body_presentation_intent.py#L21"><code>TEST-PRES-RGB</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/frontend/test_body_presentation_intent.py#L21"><code>TEST-PRES-RGB</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_appearance[#12345678]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_appearance[#12345678]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_appearance[#123]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_appearance[#123]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_appearance[None]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_appearance[None]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_appearance[red]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_invalid_appearance[red]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -5627,9 +5627,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.legacy</code></p>
     <p>Verifies: <code>SPEC-PRES-BODY</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/test_presentation.py#L28"><code>TEST-PRES-FINAL</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/test_presentation.py#L28"><code>TEST-PRES-FINAL</code></a></p>
       
-      <ul><li><code>tests/unit/test_presentation.py::test_presentation_before_boolean_rejected</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/test_presentation.py::test_presentation_before_boolean_rejected</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -5677,9 +5677,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.legacy</code></p>
     <p>Verifies: <code>SPEC-PRES-COPY</code> <code>BKS-SC-PRES-ORDER</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/test_presentation.py#L35"><code>TEST-PRES-COPY-PLAN</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/test_presentation.py#L35"><code>TEST-PRES-COPY-PLAN</code></a></p>
       
-      <ul><li><code>tests/unit/test_presentation.py::test_copy_source_is_annotated_before_copy</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/test_presentation.py::test_copy_source_is_annotated_before_copy</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -5727,9 +5727,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-PRES-BODY</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/frontend/test_body_presentation_intent.py#L31"><code>TEST-PRES-REPLACE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/frontend/test_body_presentation_intent.py#L31"><code>TEST-PRES-REPLACE</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_repeated_annotation_replaces_only_its_category</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_body_presentation_intent.py::test_repeated_annotation_replaces_only_its_category</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -5777,9 +5777,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-PRES-COMPONENT</code> <code>SPEC-PRES-VALUE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/frontend/test_component_presentation_intent.py#L11"><code>TEST-PRES-CONTEXT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/frontend/test_component_presentation_intent.py#L11"><code>TEST-PRES-CONTEXT</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_context_and_fluent_defaults_match</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_context_and_fluent_defaults_match</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -5827,9 +5827,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-PRES-FACTORY</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/frontend/test_component_presentation_intent.py#L29"><code>TEST-PRES-FACTORY</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/frontend/test_component_presentation_intent.py#L29"><code>TEST-PRES-FACTORY</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_existing_factory_fields_not_intercepted</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_existing_factory_fields_not_intercepted</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -5885,25 +5885,25 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-PRES-SEAL</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/frontend/test_component_presentation_intent.py#L57"><code>TEST-PRES-EXPOSURE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/frontend/test_component_presentation_intent.py#L57"><code>TEST-PRES-EXPOSURE</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[child]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[child]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[copy]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[copy]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[feature]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[feature]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[move]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[move]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[to_ir]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected[to_ir]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -5951,9 +5951,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-PRES-SEAL</code> <code>SPEC-PRES-OWNERSHIP</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/frontend/test_component_presentation_intent.py#L83"><code>TEST-PRES-LINK-INTENT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/frontend/test_component_presentation_intent.py#L83"><code>TEST-PRES-LINK-INTENT</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_frozen_child_and_linked_definition_identity</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_frozen_child_and_linked_definition_identity</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -6001,9 +6001,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.legacy</code></p>
     <p>Verifies: <code>SPEC-PRES-COMPONENT</code> <code>SPEC-PRES-COPY</code> <code>BKS-SC-PRES-ROOTS</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/test_component_presentation.py#L11"><code>TEST-PRES-PRECEDENCE-PLAN</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/test_component_presentation.py#L11"><code>TEST-PRES-PRECEDENCE-PLAN</code></a></p>
       
-      <ul><li><code>tests/unit/test_component_presentation.py::test_plan_explicit_copy_annotations_and_default_precedence</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/test_component_presentation.py::test_plan_explicit_copy_annotations_and_default_precedence</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -6051,9 +6051,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-PRES-VALUE</code> <code>SPEC-PRES-COMPONENT</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/frontend/test_component_presentation_intent.py#L102"><code>TEST-PRES-INVALID-COMPONENT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/frontend/test_component_presentation_intent.py#L102"><code>TEST-PRES-INVALID-COMPONENT</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_invalid_component_defaults_rejected</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_invalid_component_defaults_rejected</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -6101,9 +6101,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-PRES-SEAL</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/frontend/test_component_presentation_intent.py#L116"><code>TEST-PRES-CONFIG-SEAL</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/frontend/test_component_presentation_intent.py#L116"><code>TEST-PRES-CONFIG-SEAL</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_configuration_seals_component_defaults</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_component_presentation_intent.py::test_configuration_seals_component_defaults</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -6151,9 +6151,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.legacy</code></p>
     <p>Verifies: <code>SPEC-PRES-SCOPE</code> <code>BKS-SC-PRES-ROOTS</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/test_component_presentation.py#L43"><code>TEST-PRES-MULTIBODY-GUARD</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/test_component_presentation.py#L43"><code>TEST-PRES-MULTIBODY-GUARD</code></a></p>
       
-      <ul><li><code>tests/unit/test_component_presentation.py::test_multi_body_pattern_defaults_fail_before_execution</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/test_component_presentation.py::test_multi_body_pattern_defaults_fail_before_execution</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -6203,13 +6203,13 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-PRES-BODY</code> <code>BKS-SC-PRES-ORDER</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_presentation_native.py#L17"><code>TEST-PRES-BODY-NATIVE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_presentation_native.py#L17"><code>TEST-PRES-BODY-NATIVE</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_presentation_native.py::test_public_final_body_presentation[False]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_presentation_native.py::test_public_final_body_presentation[False]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
 
  · trace not linked
-</li><li><code>tests/integration/forge/test_presentation_native.py::test_public_final_body_presentation[True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+</li><li><code>tests/integration/forge/test_presentation_native.py::test_public_final_body_presentation[True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
 
  · trace not linked
@@ -6257,9 +6257,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-PRES-COPY</code> <code>BKS-SC-PRES-MATERIAL</code> <code>BKS-SC-PRES-PERSIST</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_presentation_native.py#L55"><code>TEST-PRES-COPY-NATIVE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_presentation_native.py#L55"><code>TEST-PRES-COPY-NATIVE</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_presentation_native.py::test_public_copy_material_reuse_and_saved_edit</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_presentation_native.py::test_public_copy_material_reuse_and_saved_edit</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
 
  · trace not linked
@@ -6307,9 +6307,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>BKS-SC-PRES-MATERIAL</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_presentation_native.py#L101"><code>TEST-PRES-BODY-CONFLICT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_presentation_native.py#L101"><code>TEST-PRES-BODY-CONFLICT</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_presentation_native.py::test_public_conflicting_materials_fail_before_geometry</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_presentation_native.py::test_public_conflicting_materials_fail_before_geometry</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
 
  · trace not linked
@@ -6357,11 +6357,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-PRES-BODY</code> <code>BKS-SC-PRES-ORDER</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_presentation_native.py#L120"><code>TEST-PRES-BODY-EXAMPLE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_presentation_native.py#L120"><code>TEST-PRES-BODY-EXAMPLE</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_presentation_native.py::test_public_presentation_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_presentation_native.py::test_public_presentation_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/presentation/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/presentation/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -6407,9 +6407,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-PRES-OWNERSHIP</code> <code>BKS-SC-PRES-ROOTS</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_presentation_native.py#L166"><code>TEST-PRES-BODY-LINK</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_presentation_native.py#L166"><code>TEST-PRES-BODY-LINK</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_presentation_native.py::test_public_linked_component_presentation</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_presentation_native.py::test_public_linked_component_presentation</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
 
  · trace not linked
@@ -6457,11 +6457,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-PRES-COMPONENT</code> <code>SPEC-PRES-OWNERSHIP</code> <code>BKS-SC-PRES-ROOTS</code> <code>BKS-SC-PRES-MATERIAL</code> <code>BKS-SC-PRES-PERSIST</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_component_presentation_native.py#L14"><code>TEST-PRES-COMPONENT-NATIVE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_component_presentation_native.py#L14"><code>TEST-PRES-COMPONENT-NATIVE</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_component_presentation_native.py::test_component_presentation</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-4/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_component_presentation_native.py::test_component_presentation</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/component_presentation/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/component_presentation/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/component_presentation/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/component_presentation/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -6507,11 +6507,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>BKS-SC-PRES-MATERIAL</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_component_presentation_native.py#L77"><code>TEST-PRES-COMPONENT-CONFLICT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_component_presentation_native.py#L77"><code>TEST-PRES-COMPONENT-CONFLICT</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_component_presentation_native.py::test_component_material_conflict_before_native_edits</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-4/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_component_presentation_native.py::test_component_material_conflict_before_native_edits</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/component_material_conflict/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/component_material_conflict/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -6557,11 +6557,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-PRES-COPY</code> <code>SPEC-PRES-COMPONENT</code> <code>BKS-SC-PRES-ROOTS</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_component_presentation_native.py#L99"><code>TEST-PRES-COMPONENT-COPY</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_component_presentation_native.py#L99"><code>TEST-PRES-COMPONENT-COPY</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_component_presentation_native.py::test_component_copy_default_override</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-4/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_component_presentation_native.py::test_component_copy_default_override</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/component_presentation_copy/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/component_presentation_copy/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -6619,33 +6619,33 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-PRES-VALUE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/frontend/test_material_name_bounds.py#L22"><code>TEST-PRES-NAME-BOUNDS</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/frontend/test_material_name_bounds.py#L22"><code>TEST-PRES-NAME-BOUNDS</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds[blank]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds[blank]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds[bool]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds[bool]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds[empty]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds[empty]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds[max]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds[max]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds[min]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds[min]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds[none]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds[none]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds[too-long]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds[too-long]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -6693,11 +6693,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>BKS-SC-PRES-MATERIAL</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_component_presentation_native.py#L142"><code>TEST-PRES-EXISTING-CONFLICT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_component_presentation_native.py#L142"><code>TEST-PRES-EXISTING-CONFLICT</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_component_presentation_native.py::test_existing_document_material_conflict</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-4/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_component_presentation_native.py::test_existing_document_material_conflict</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/existing_material_conflict_builtin/session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/existing_material_conflict_user/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/existing_material_conflict_builtin/session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/existing_material_conflict_user/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -6751,25 +6751,25 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.backend</code></p>
     <p>Verifies: <code>BKS-SC-PRES-OBSERVATION</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/backend/test_presentation_observation.py#L28"><code>TEST-PRES-BAD-OBSERVATION</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/backend/test_presentation_observation.py#L28"><code>TEST-PRES-BAD-OBSERVATION</code></a></p>
       
-      <ul><li><code>tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation[appearance-body]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation[appearance-body]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation[color]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation[color]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation[material-body]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation[material-body]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation[material]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation[material]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation[missing-look]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation[missing-look]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -6817,9 +6817,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-PRES-IMMUTABLE-FACTORY</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/unit/frontend/test_component_instances.py#L53"><code>TEST-PRES-IMMUTABLE-FACTORY</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/unit/frontend/test_component_instances.py#L53"><code>TEST-PRES-IMMUTABLE-FACTORY</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_component_instances.py::test_variants_are_immutable_and_normalized</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_component_instances.py::test_variants_are_immutable_and_normalized</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/tests/unit.xml">Report</a>
 
 
 
@@ -6867,11 +6867,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-OCCURRENCE-INSTANCE</code> <code>BKS-SC-OCCURRENCE-INSTANCE</code> <code>SPEC-PRES-IMMUTABLE-FACTORY</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_component_instances_native.py#L11"><code>TEST-OCCURRENCE-INSTANCE-NATIVE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_component_instances_native.py#L11"><code>TEST-OCCURRENCE-INSTANCE-NATIVE</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_component_instances_native.py::test_fresh_mirrored_instances_and_variants</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_component_instances_native.py::test_fresh_mirrored_instances_and_variants</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/fresh_mirrored_instances/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/fresh_mirrored_instances/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/fresh_mirrored_instances/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/fresh_mirrored_instances/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -6999,7 +6999,7 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.a926b65e96b6d84a185ada850d7a65b2fcb675a584c6611cd46d18f321ee098e.js" integrity="sha256-qSa2Xpa22EoYWtqFDXplsvy2daWExmEc1G0Y8yHuCY4="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.e2e82582493aa2e597f8c9dfb677e862e03ba18c755d7e15eed99a7a96a8ce3e.js" integrity="sha256-4uglgkk6ouWX&#43;MnftnfoYuA7oYx1XX4V7tmaepaozj4="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

@@ -10,16 +10,16 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Optional front and rear display plates – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/configuration_optional_components/model.py
 from cbpf import Assembly, Box, Component, Material, feature steel = Material(&#34;DisplaySteel&#34;, density_g_cm3=7.85) def plate_geometry(): with feature(&#34;PlateBox&#34;): return Box(80, 2, 50) with Assembly(&#34;Display&#34;) as model: with Component(&#34;Screen&#34;) as screen: Box(80, 10, 50) screen.with_material(steel) with Component(&#34;FrontPlate&#34;) as front: plate_geometry() front.with_material(steel) with Component(&#34;RearPlate&#34;) as rear: plate_geometry() rear.with_material(steel) front.at(y=8) rear.at(y=-8) model.configure( active=&#34;Front&#34;, columns=(front.feature(&#34;PlateBox&#34;), rear.feature(&#34;PlateBox&#34;)), rows={ &#34;Front&#34;: (False, True), &#34;Rear&#34;: (True, False), &#34;Both&#34;: (False, False), &#34;None&#34;: (True, True), }, ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Configurations Active configuration: Front
 Configuration feature:0/1:PlateBox feature:0/2:PlateBox Both false false Front false true None true true Rear true false Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Front&#34;, &#34;columns&#34;: [ &#34;feature:0/1:PlateBox&#34;, &#34;feature:0/2:PlateBox&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Both&#34;: [ false, false ], &#34;Front&#34;: [ false, true ], &#34;None&#34;: [ true, true ], &#34;Rear&#34;: [ true, false ] } }, &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Display&#34;, &#34;objects&#34;: [ { &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 7.85, &#34;name&#34;: &#34;DisplaySteel&#34; }, &#34;name&#34;: &#34;Screen&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 7.85, &#34;name&#34;: &#34;DisplaySteel&#34; }, &#34;name&#34;: &#34;FrontPlate&#34;, &#34;objects&#34;: [ { &#34;feature&#34;: &#34;PlateBox&#34;, &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 2 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 7.85, &#34;name&#34;: &#34;DisplaySteel&#34; }, &#34;name&#34;: &#34;RearPlate&#34;, &#34;objects&#34;: [ { &#34;feature&#34;: &#34;PlateBox&#34;, &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 2 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 0, 8, 0 ] }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 2, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 0, -8, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 No body measurements are available in this report; see the complete report below.
-Complete published geometry report { &#34;execution_id&#34;: &#34;1ef5ca5b-2c07-42bc-916d-41ce41438c98&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;rows&#34;: { &#34;Both&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body2&#34;, &#34;volume_mm3&#34;: 8000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 6 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;FrontPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 9 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;RearPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 3, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 439.6, &#34;total_occurrences&#34;: 3 } }, &#34;Front&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 6 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;FrontPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 376.8, &#34;total_occurrences&#34;: 2 } }, &#34;None&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 314, &#34;total_occurrences&#34;: 1 } }, &#34;Rear&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body2&#34;, &#34;volume_mm3&#34;: 8000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 9 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;RearPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 376.8, &#34;total_occurrences&#34;: 2 } } } } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0132 · passed (adopted)
-Source revision: 57159194aee570ea6f36e6012c84c253dca4a8fb
-Original execution: 1a4d4ef0858b4a772b5b69fc0ed038c578006b3a · Adoption evidence.
+Complete published geometry report { &#34;execution_id&#34;: &#34;53f94d77-aa3b-4553-a5b4-8e886d9e95a2&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;rows&#34;: { &#34;Both&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body2&#34;, &#34;volume_mm3&#34;: 8000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 6 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;FrontPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 9 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;RearPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 3, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 439.6, &#34;total_occurrences&#34;: 3 } }, &#34;Front&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 6 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;FrontPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 376.8, &#34;total_occurrences&#34;: 2 } }, &#34;None&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 314, &#34;total_occurrences&#34;: 1 } }, &#34;Rear&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body2&#34;, &#34;volume_mm3&#34;: 8000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 9 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;RearPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 376.8, &#34;total_occurrences&#34;: 2 } } } } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0132 · passed (adopted)
+Source revision: 53cd6b814ff175502c0eef64117025acab0606ea
+Original execution: 11eb2d5afdd702fa338700be8624294dc40e263d · Adoption evidence.
 Related record Overview API Reference configure Attach native configurations to the completed final component.
 component.configure(*, active, columns, rows, drives=None)
 Configure editable parameters and named history features on a completed final component. Parameter columns can change occurrence positions. Linked occurrences share definition history; independent occurrence suppression is not supported. An independent single-Box component may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence record.
@@ -409,318 +409,6 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              Reusable angled sketch support
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-        
-      
-        
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
               SlotArcCenter2D cut in plate
             
           
@@ -1028,6 +716,318 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Raised editable text
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        
+      
+        
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Reusable angled sketch support
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -5049,7 +5049,7 @@ model.configure(
     
     Complete published geometry report
       {
-  &#34;execution_id&#34;: &#34;1ef5ca5b-2c07-42bc-916d-41ce41438c98&#34;,
+  &#34;execution_id&#34;: &#34;53f94d77-aa3b-4553-a5b4-8e886d9e95a2&#34;,
   &#34;result&#34;: &#34;passed&#34;,
   &#34;rows&#34;: {
     &#34;Both&#34;: {
@@ -5390,8 +5390,8 @@ model.configure(
   
   Qualification context
   step0132 · passed (adopted)
-  Source revision: 57159194aee570ea6f36e6012c84c253dca4a8fb
-  Original execution: 1a4d4ef0858b4a772b5b69fc0ed038c578006b3a · Adoption evidence.
+  Source revision: 53cd6b814ff175502c0eef64117025acab0606ea
+  Original execution: 11eb2d5afdd702fa338700be8624294dc40e263d · Adoption evidence.
   
 
 
@@ -6509,16 +6509,16 @@ model.configure(
 
 	<meta itemprop="name" content="Optional front and rear display plates">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/configuration_optional_components/model.py
 from cbpf import Assembly, Box, Component, Material, feature steel = Material(&#34;DisplaySteel&#34;, density_g_cm3=7.85) def plate_geometry(): with feature(&#34;PlateBox&#34;): return Box(80, 2, 50) with Assembly(&#34;Display&#34;) as model: with Component(&#34;Screen&#34;) as screen: Box(80, 10, 50) screen.with_material(steel) with Component(&#34;FrontPlate&#34;) as front: plate_geometry() front.with_material(steel) with Component(&#34;RearPlate&#34;) as rear: plate_geometry() rear.with_material(steel) front.at(y=8) rear.at(y=-8) model.configure( active=&#34;Front&#34;, columns=(front.feature(&#34;PlateBox&#34;), rear.feature(&#34;PlateBox&#34;)), rows={ &#34;Front&#34;: (False, True), &#34;Rear&#34;: (True, False), &#34;Both&#34;: (False, False), &#34;None&#34;: (True, True), }, ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Configurations Active configuration: Front
 Configuration feature:0/1:PlateBox feature:0/2:PlateBox Both false false Front false true None true true Rear true false Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Front&#34;, &#34;columns&#34;: [ &#34;feature:0/1:PlateBox&#34;, &#34;feature:0/2:PlateBox&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Both&#34;: [ false, false ], &#34;Front&#34;: [ false, true ], &#34;None&#34;: [ true, true ], &#34;Rear&#34;: [ true, false ] } }, &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Display&#34;, &#34;objects&#34;: [ { &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 7.85, &#34;name&#34;: &#34;DisplaySteel&#34; }, &#34;name&#34;: &#34;Screen&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 7.85, &#34;name&#34;: &#34;DisplaySteel&#34; }, &#34;name&#34;: &#34;FrontPlate&#34;, &#34;objects&#34;: [ { &#34;feature&#34;: &#34;PlateBox&#34;, &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 2 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 7.85, &#34;name&#34;: &#34;DisplaySteel&#34; }, &#34;name&#34;: &#34;RearPlate&#34;, &#34;objects&#34;: [ { &#34;feature&#34;: &#34;PlateBox&#34;, &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 2 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 0, 8, 0 ] }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 2, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 0, -8, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 No body measurements are available in this report; see the complete report below.
-Complete published geometry report { &#34;execution_id&#34;: &#34;1ef5ca5b-2c07-42bc-916d-41ce41438c98&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;rows&#34;: { &#34;Both&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body2&#34;, &#34;volume_mm3&#34;: 8000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 6 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;FrontPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 9 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;RearPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 3, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 439.6, &#34;total_occurrences&#34;: 3 } }, &#34;Front&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 6 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;FrontPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 376.8, &#34;total_occurrences&#34;: 2 } }, &#34;None&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 314, &#34;total_occurrences&#34;: 1 } }, &#34;Rear&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body2&#34;, &#34;volume_mm3&#34;: 8000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 9 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;RearPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 376.8, &#34;total_occurrences&#34;: 2 } } } } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0132 · passed (adopted)
-Source revision: 57159194aee570ea6f36e6012c84c253dca4a8fb
-Original execution: 1a4d4ef0858b4a772b5b69fc0ed038c578006b3a · Adoption evidence.
+Complete published geometry report { &#34;execution_id&#34;: &#34;53f94d77-aa3b-4553-a5b4-8e886d9e95a2&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;rows&#34;: { &#34;Both&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body2&#34;, &#34;volume_mm3&#34;: 8000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 6 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;FrontPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 9 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;RearPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 3, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 439.6, &#34;total_occurrences&#34;: 3 } }, &#34;Front&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 6 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;FrontPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 376.8, &#34;total_occurrences&#34;: 2 } }, &#34;None&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 314, &#34;total_occurrences&#34;: 1 } }, &#34;Rear&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body2&#34;, &#34;volume_mm3&#34;: 8000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 9 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;RearPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 376.8, &#34;total_occurrences&#34;: 2 } } } } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0132 · passed (adopted)
+Source revision: 53cd6b814ff175502c0eef64117025acab0606ea
+Original execution: 11eb2d5afdd702fa338700be8624294dc40e263d · Adoption evidence.
 Related record Overview API Reference configure Attach native configurations to the completed final component.
 component.configure(*, active, columns, rows, drives=None)
 Configure editable parameters and named history features on a completed final component. Parameter columns can change occurrence positions. Linked occurrences share definition history; independent occurrence suppression is not supported. An independent single-Box component may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence record.
@@ -6538,16 +6538,16 @@ Full specification">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Optional front and rear display plates">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/configuration_optional_components/model.py
 from cbpf import Assembly, Box, Component, Material, feature steel = Material(&#34;DisplaySteel&#34;, density_g_cm3=7.85) def plate_geometry(): with feature(&#34;PlateBox&#34;): return Box(80, 2, 50) with Assembly(&#34;Display&#34;) as model: with Component(&#34;Screen&#34;) as screen: Box(80, 10, 50) screen.with_material(steel) with Component(&#34;FrontPlate&#34;) as front: plate_geometry() front.with_material(steel) with Component(&#34;RearPlate&#34;) as rear: plate_geometry() rear.with_material(steel) front.at(y=8) rear.at(y=-8) model.configure( active=&#34;Front&#34;, columns=(front.feature(&#34;PlateBox&#34;), rear.feature(&#34;PlateBox&#34;)), rows={ &#34;Front&#34;: (False, True), &#34;Rear&#34;: (True, False), &#34;Both&#34;: (False, False), &#34;None&#34;: (True, True), }, ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Configurations Active configuration: Front
 Configuration feature:0/1:PlateBox feature:0/2:PlateBox Both false false Front false true None true true Rear true false Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Front&#34;, &#34;columns&#34;: [ &#34;feature:0/1:PlateBox&#34;, &#34;feature:0/2:PlateBox&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Both&#34;: [ false, false ], &#34;Front&#34;: [ false, true ], &#34;None&#34;: [ true, true ], &#34;Rear&#34;: [ true, false ] } }, &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Display&#34;, &#34;objects&#34;: [ { &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 7.85, &#34;name&#34;: &#34;DisplaySteel&#34; }, &#34;name&#34;: &#34;Screen&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 7.85, &#34;name&#34;: &#34;DisplaySteel&#34; }, &#34;name&#34;: &#34;FrontPlate&#34;, &#34;objects&#34;: [ { &#34;feature&#34;: &#34;PlateBox&#34;, &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 2 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 7.85, &#34;name&#34;: &#34;DisplaySteel&#34; }, &#34;name&#34;: &#34;RearPlate&#34;, &#34;objects&#34;: [ { &#34;feature&#34;: &#34;PlateBox&#34;, &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 2 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 0, 8, 0 ] }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 2, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 0, -8, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 No body measurements are available in this report; see the complete report below.
-Complete published geometry report { &#34;execution_id&#34;: &#34;1ef5ca5b-2c07-42bc-916d-41ce41438c98&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;rows&#34;: { &#34;Both&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body2&#34;, &#34;volume_mm3&#34;: 8000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 6 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;FrontPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 9 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;RearPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 3, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 439.6, &#34;total_occurrences&#34;: 3 } }, &#34;Front&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 6 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;FrontPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 376.8, &#34;total_occurrences&#34;: 2 } }, &#34;None&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 314, &#34;total_occurrences&#34;: 1 } }, &#34;Rear&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body2&#34;, &#34;volume_mm3&#34;: 8000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 9 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;RearPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 376.8, &#34;total_occurrences&#34;: 2 } } } } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0132 · passed (adopted)
-Source revision: 57159194aee570ea6f36e6012c84c253dca4a8fb
-Original execution: 1a4d4ef0858b4a772b5b69fc0ed038c578006b3a · Adoption evidence.
+Complete published geometry report { &#34;execution_id&#34;: &#34;53f94d77-aa3b-4553-a5b4-8e886d9e95a2&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;rows&#34;: { &#34;Both&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body2&#34;, &#34;volume_mm3&#34;: 8000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 6 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;FrontPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 9 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;RearPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 3, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 439.6, &#34;total_occurrences&#34;: 3 } }, &#34;Front&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 6 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;FrontPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 376.8, &#34;total_occurrences&#34;: 2 } }, &#34;None&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 314, &#34;total_occurrences&#34;: 1 } }, &#34;Rear&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body2&#34;, &#34;volume_mm3&#34;: 8000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 } ], &#34;bom&#34;: { &#34;component&#34;: 0, &#34;group_by&#34;: [ &#34;part_number&#34; ], &#34;group_children&#34;: false, &#34;levels&#34;: &#34;flat&#34;, &#34;mass&#34;: true, &#34;numbered&#34;: false, &#34;rows&#34;: [ { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 9 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;RearPlate&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 1, &#34;mass_g&#34;: 62.8, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; }, { &#34;bom_type&#34;: &#34;normal&#34;, &#34;components&#34;: [ 3 ], &#34;count&#34;: 1, &#34;definition&#34;: &#34;Screen&#34;, &#34;description&#34;: &#34;&#34;, &#34;finish&#34;: &#34;&#34;, &#34;item&#34;: 2, &#34;mass_g&#34;: 314, &#34;material&#34;: &#34;DisplaySteel&#34;, &#34;part_number&#34;: &#34;&#34;, &#34;properties&#34;: {}, &#34;revision&#34;: &#34;&#34; } ], &#34;show_purchased_contents&#34;: false, &#34;show_suppressed_parts&#34;: false, &#34;total_mass_g&#34;: 376.8, &#34;total_occurrences&#34;: 2 } } } } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0132 · passed (adopted)
+Source revision: 53cd6b814ff175502c0eef64117025acab0606ea
+Original execution: 11eb2d5afdd702fa338700be8624294dc40e263d · Adoption evidence.
 Related record Overview API Reference configure Attach native configurations to the completed final component.
 component.configure(*, active, columns, rows, drives=None)
 Configure editable parameters and named history features on a completed final component. Parameter columns can change occurrence positions. Linked occurrences share definition history; independent occurrence suppression is not supported. An independent single-Box component may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence record.
@@ -7435,318 +7435,6 @@ Full specification">
           
         </optgroup>
       
-        <optgroup label="Transformations">
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="reusable-construction-plane">Reusable angled sketch support</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-        </optgroup>
-      
         <optgroup label="Sketches and profiles">
           
             
@@ -8069,6 +7757,318 @@ Full specification">
           
             
               <option value="text2d">Raised editable text</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </optgroup>
+      
+        <optgroup label="Transformations">
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -11440,7 +11440,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_optional_components/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_optional_components/preview.png" alt="Native preview of Optional front and rear display plates" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_optional_components/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_optional_components/preview.png" alt="Native preview of Optional front and rear display plates" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11880,7 +11880,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/examples/configuration_optional_components/model.py"><code>examples/configuration_optional_components/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/examples/configuration_optional_components/model.py"><code>examples/configuration_optional_components/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Assembly</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Material</span><span class="p">,</span> <span class="n">feature</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">steel</span> <span class="o">=</span> <span class="n">Material</span><span class="p">(</span><span class="s2">&#34;DisplaySteel&#34;</span><span class="p">,</span> <span class="n">density_g_cm3</span><span class="o">=</span><span class="mf">7.85</span><span class="p">)</span>
@@ -12090,7 +12090,7 @@ Full specification">
     
     <details class="forge-details"><summary>Complete published geometry report</summary>
       <pre>{
-  "execution_id": "1ef5ca5b-2c07-42bc-916d-41ce41438c98",
+  "execution_id": "53f94d77-aa3b-4553-a5b4-8e886d9e95a2",
   "result": "passed",
   "rows": {
     "Both": {
@@ -12427,12 +12427,12 @@ Full specification">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_optional_components/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_optional_components/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_optional_components/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_optional_components/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_optional_components/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_optional_components/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_optional_components/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_optional_components/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_optional_components/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_optional_components/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_optional_components/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_optional_components/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_optional_components/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_optional_components/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0132 · passed (adopted)</p>
-  <p>Source revision: <code>57159194aee570ea6f36e6012c84c253dca4a8fb</code></p>
-  <p>Original execution: <code>1a4d4ef0858b4a772b5b69fc0ed038c578006b3a</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/adoption.json">Adoption evidence</a>.</p>
+  <p>Source revision: <code>53cd6b814ff175502c0eef64117025acab0606ea</code></p>
+  <p>Original execution: <code>11eb2d5afdd702fa338700be8624294dc40e263d</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -13001,10 +13001,10 @@ Full specification">
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-CONFIG-PUBLIC-COMPONENT-BOX</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/57159194aee570ea6f36e6012c84c253dca4a8fb/tests/integration/forge/test_configuration_native.py#L549">Test source</a></p>
-                <code>tests/integration/forge/test_configuration_native.py::test_public_optional_display_components</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-CONFIG-PUBLIC-COMPONENT-BOX</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/53cd6b814ff175502c0eef64117025acab0606ea/tests/integration/forge/test_configuration_native.py#L549">Test source</a></p>
+                <code>tests/integration/forge/test_configuration_native.py::test_public_optional_display_components</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_optional_components/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6262804cc532cfd40dd0d61d08308db5db6e0cce/current/step0132/examples/configuration_optional_components/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_optional_components/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c263d567f3269a343766e1d3527499cefc9584fd/current/step0132/examples/configuration_optional_components/session.json">Wire trace</a>
 
 
               
@@ -13655,7 +13655,7 @@ Full specification">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.a926b65e96b6d84a185ada850d7a65b2fcb675a584c6611cd46d18f321ee098e.js" integrity="sha256-qSa2Xpa22EoYWtqFDXplsvy2daWExmEc1G0Y8yHuCY4="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.e2e82582493aa2e597f8c9dfb677e862e03ba18c755d7e15eed99a7a96a8ce3e.js" integrity="sha256-4uglgkk6ouWX&#43;MnftnfoYuA7oYx1XX4V7tmaepaozj4="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
