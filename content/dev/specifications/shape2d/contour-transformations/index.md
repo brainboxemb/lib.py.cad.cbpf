@@ -27,9 +27,9 @@ with Sketch("Independent contours") as sketch:
 model = sketch
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/contour_copy_mirror/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/contour_copy_mirror/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/contour_copy_mirror/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/contour_copy_mirror/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/contour_copy_mirror/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/contour_copy_mirror/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/contour_copy_mirror/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/contour_copy_mirror/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/contour_copy_mirror/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/contour_copy_mirror/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/contour_copy_mirror/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/contour_copy_mirror/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/contour_copy_mirror/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/contour_copy_mirror/preview.png)
 
 ## Expected behavior
 
@@ -48,7 +48,7 @@ model = sketch
 
 Snapshot: **step0136**
 
-Qualified source: `ee7044f54e3c1cb501d092be7cca1724c8057ec5`
+Qualified source: `2ed01411aa50ae18e21a200828a7fd893809403e`
 
 Qualification: **passed (adopted)**
 
@@ -106,10 +106,10 @@ model = sketch
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/contour_copy_mirror/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/contour_copy_mirror/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/contour_copy_mirror/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/api-examples/shape2d.copy/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/contour_copy_mirror/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/contour_copy_mirror/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/contour_copy_mirror/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/shape2d.copy/1.json)
 
 #### mirror {#shape2d-mirror}
 
@@ -164,10 +164,10 @@ model = sketch
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/contour_copy_mirror/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/contour_copy_mirror/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/examples/contour_copy_mirror/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/api-examples/shape2d.mirror/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/contour_copy_mirror/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/contour_copy_mirror/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/examples/contour_copy_mirror/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/api-examples/shape2d.mirror/1.json)
 
 
 {{< /forge-details >}}
@@ -188,7 +188,7 @@ Realizes: [`SPEC-CMIRROR-INDEPENDENT`](#spec-cmirror-independent), [`SPEC-CMIRRO
 
 Snapshot: **step0136** · Qualification: **passed (adopted)**
 
-Qualified source: `ee7044f54e3c1cb501d092be7cca1724c8057ec5`
+Qualified source: `2ed01411aa50ae18e21a200828a7fd893809403e`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -210,11 +210,11 @@ Verifies: [`SPEC-CMIRROR-INDEPENDENT`](#spec-cmirror-independent), [`SPEC-CMIRRO
 
 Owner: unit.frontend
 
-Test: **[TEST-CMIRROR-OWNED-COPY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee7044f54e3c1cb501d092be7cca1724c8057ec5/tests/unit/frontend/test_contour_transformations.py#L21)**
+Test: **[TEST-CMIRROR-OWNED-COPY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/tests/unit/frontend/test_contour_transformations.py#L21)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_contour_transformations.py::test_independent_owned_copy_and_mirror | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_contour_transformations.py::test_independent_owned_copy_and_mirror | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -232,11 +232,11 @@ Verifies: [`SPEC-CMIRROR-REFLECT`](#spec-cmirror-reflect), [`SPEC-CMIRROR-INDEPE
 
 Owner: unit.frontend
 
-Test: **[TEST-CMIRROR-STANDALONE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee7044f54e3c1cb501d092be7cca1724c8057ec5/tests/unit/frontend/test_contour_transformations.py#L52)**
+Test: **[TEST-CMIRROR-STANDALONE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/tests/unit/frontend/test_contour_transformations.py#L52)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_contour_transformations.py::test_standalone_moved_arc_mirror_preserves_source_and_offset | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_contour_transformations.py::test_standalone_moved_arc_mirror_preserves_source_and_offset | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -254,11 +254,11 @@ Verifies: [`SPEC-CMIRROR-OWNER`](#spec-cmirror-owner)
 
 Owner: unit.frontend
 
-Test: **[TEST-CMIRROR-INVALID-OWNER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee7044f54e3c1cb501d092be7cca1724c8057ec5/tests/unit/frontend/test_contour_transformations.py#L76)**
+Test: **[TEST-CMIRROR-INVALID-OWNER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/tests/unit/frontend/test_contour_transformations.py#L76)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_contour_transformations.py::test_contour_transform_scope_is_explicit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/tests/unit.xml) |
+| tests/unit/frontend/test_contour_transformations.py::test_contour_transform_scope_is_explicit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -276,11 +276,11 @@ Verifies: [`BKS-SC-CMIRROR-CONTOURS`](#bks-sc-cmirror-contours), [`SPEC-CMIRROR-
 
 Owner: native.legacy
 
-Test: **[TEST-SC-CMIRROR-REOPEN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee7044f54e3c1cb501d092be7cca1724c8057ec5/tests/native_legacy/test_contour_transformations_native.py#L18)**
+Test: **[TEST-SC-CMIRROR-REOPEN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2ed01411aa50ae18e21a200828a7fd893809403e/tests/native_legacy/test_contour_transformations_native.py#L18)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_contour_transformations_native.py::test_documented_independent_rounded_contours | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1bf0a8cb4cb476d35d68532c61caecc8b0bb408b/current/step0136/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_contour_transformations_native.py::test_documented_independent_rounded_contours | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c70c3f9eb9a760d5222b2ffd2e31e425bd36b1a4/current/step0136/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
