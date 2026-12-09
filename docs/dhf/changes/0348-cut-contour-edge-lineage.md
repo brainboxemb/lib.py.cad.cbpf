@@ -237,3 +237,37 @@ generic fix. A two-cut alternative using two explicit 0.5 mm
 sketch corner radii with a flat roof also produces valid independent
 geometry, but still has four elliptical junction edges at the
 crossing. It is not equivalent to the preferred mirrored tool.
+
+## Complete exterior blend passed; sketch mirror alternative
+
+Run 48289989086 on 801bd5b6 passed the full grouped-mouth case,
+static and three affected module jobs. Exact command durations
+for +Y, -X, -Y, +X are 0.392, 0.437, 0.556 and 0.581 s:
+1.966 s total, compared with the previous single 24-edge command
+that timed out. The complete model retains four fillets of 7,7,7,8
+edge references, including the seam-split roof, lower chamfer
+intersections and long sides. All four intermediate volumes passed.
+Save/reopen, width and taper edit/restore, closed volume and four
+equal-area lower chamfer faces passed. No new public edge selector
+or product code was used: the mouth commands are a direct
+SolidCraft feasibility probe. The saved model has 18 features.
+Runner 72.6 s, backend 32.8 s, case 31.05 s, two CLI launches,
+31.1 s session wall. Most of the case is saved replay and
+multiple geometry observations, not the four initial fillet calls.
+
+Important correction to the earlier 2D assessment: accepted
+`tests/integration/forge/test_mirrored_corner_radius_native.py`
+already proves a separate supported path using Sketch.mirror,
+four closed touching quadrant curves, and all-profile extrusion
+as one body. General standalone polygon Boolean union remains
+unsupported, but no such union is required. The earlier conclusion
+that 2D reflection needed a new planar Boolean contract was
+incomplete. The preferred construction is now one sketch quarter
+and three constrained sketch mirror operations, one extrusion,
+top fillet and cut. Test it directly; keep the working 3D version
+as comparison. Both candidates also edit and restore the
+independent corner and roof radii against independent values.
+
+The original ArcTo two-cut case remains in a separate draft
+diagnostic module; its failing assertion is not changed. Do not
+repeat that known failure while comparing the two mirror methods.
