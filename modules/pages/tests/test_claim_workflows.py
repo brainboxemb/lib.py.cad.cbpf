@@ -155,8 +155,8 @@ def test_pages_prs_keep_current_checks_without_history():
         for step in jobs["render-lane"]["steps"]
         if step.get("name") == "Render exactly this lane's own document projection"
     )
-    assert 'if [[ "$CURRENT_ONLY" == true ]]' in publish["run"]
-    assert '--lane "$LANE" "${scope[@]}"' in publish["run"]
+    assert publish["run"] == "python -m forge_dev_tools.pages.lane_workflow render"
+    assert publish["env"]["DOC_SHA"] == "${{ needs.publish-documents.outputs.doc_sha }}"
     assert (
         jobs["verify-current-templates"]["if"] == "github.event_name == 'pull_request'"
     )
@@ -207,27 +207,38 @@ def test_permanent_current_scope_is_consistent_and_independent():
         "(inputs.lane == 'main' || inputs.lane == 'dev') }}"
     )
     stages = {
-        "generate-documents": ("prepare_checkout", "doc_projection"),
-        "publish-documents": ("doc_publish",),
-        "render-lane": ("doc_compose", "site_build"),
-        "publish-lane": ("pages.publish",),
+        "generate-documents": "generate",
+        "publish-documents": "publish-documents",
+        "render-lane": "render",
+        "publish-lane": "publish",
     }
-    for name, commands in stages.items():
+    for name, operation in stages.items():
         steps = workflow["jobs"][name]["steps"]
-        scoped = [
-            step["run"]
-            for step in steps
-            if "scope=(--current-only)" in step.get("run", "")
+        commands = [
+            step for step in steps if "lane_workflow" in step.get("run", "")
         ]
-        assert len(scoped) == 1
-        if name == "publish-lane":
-            assert 'case "$RENDER_SCOPE" in' in scoped[0]
-            assert 'test -f "$RUNNER_TEMP/lane-site/history/index.html"' in scoped[0]
-            assert "needs.render-lane.outputs.scope" in str(steps)
-        else:
-            assert 'if [[ "$CURRENT_ONLY" == true ]]' in scoped[0]
-        assert all(command in scoped[0] for command in commands)
-        assert scoped[0].count('"${scope[@]}"') == len(commands)
+        assert len(commands) == 1
+        assert commands[0]["run"] == (
+            f"python -m forge_dev_tools.pages.lane_workflow {operation}"
+        )
+        assert commands[0]["env"]["LANE"] == "${{ inputs.lane }}"
+    assert workflow["jobs"]["publish-documents"]["outputs"] == {
+        "source_sha": "${{ steps.publish.outputs.source_sha }}",
+        "doc_sha": "${{ steps.publish.outputs.doc_sha }}",
+    }
+    assert workflow["jobs"]["render-lane"]["outputs"] == {
+        "expected-refs": "${{ steps.render.outputs.expected-refs }}",
+        "scope": "${{ steps.render.outputs.scope }}",
+    }
+    publish = next(
+        step
+        for step in workflow["jobs"]["publish-lane"]["steps"]
+        if "lane_workflow" in step.get("run", "")
+    )
+    assert publish["env"]["EXPECTED_REFS"] == (
+        "${{ needs.render-lane.outputs.expected-refs }}"
+    )
+    assert publish["env"]["RENDER_SCOPE"] == "${{ needs.render-lane.outputs.scope }}"
 
 
 def test_history_is_independently_dispatched_from_new_acceptance():
