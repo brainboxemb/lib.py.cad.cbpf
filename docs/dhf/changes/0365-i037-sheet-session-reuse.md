@@ -84,3 +84,7 @@ a scale illustration, not a forecast or an eligibility decision:
 public Forge lifecycle, runtime migration and explicit cold-start
 contracts need separate review. Reuse alone has not demonstrated the
 120-second full qualification target.
+
+I034 was merged by policy at 4e0c50f5. The I037 acceptance base is
+refreshed to that DEV revision; the focused evidence above remains
+explicitly associated with its earlier source, not a reuse claim.
