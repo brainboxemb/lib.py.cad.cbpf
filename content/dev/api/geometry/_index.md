@@ -6,9 +6,9 @@ title: "Geometry"
 
 Snapshot: **step0132**
 
-Qualified source: `9bb23bdba99ffe8b459ea0006028aadfc33be7f1`
+Qualified source: `acd3d10e1e5195470d9926b4390b8c465b9dd155`
 
-Qualification: **passed**
+Qualification: **passed (adopted)**
 
 ### Geometry
 

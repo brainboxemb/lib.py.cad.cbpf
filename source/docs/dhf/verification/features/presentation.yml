@@ -85,31 +85,31 @@ verifications:
       - "Planning rejects the root with the single-body roots diagnostic."
   - id: VER-PRES-BODY-NATIVE
     verifies: [SPEC-PRES-BODY, BKS-SC-PRES-ORDER]
-    owner: native.legacy
+    owner: integration.forge
     method: "Execute both annotation orders on a cut body alongside an independent unassigned body."
     criteria:
       - "Analytic cut volume and mass agree; the exact material and RGB are assigned to Part and Other does not share the material."
   - id: VER-PRES-COPY-NATIVE
     verifies: [SPEC-PRES-COPY, BKS-SC-PRES-MATERIAL, BKS-SC-PRES-PERSIST]
-    owner: native.legacy
+    owner: integration.forge
     method: "Create annotated source, differently colored copy and case-insensitive material reuse; reopen and edit height."
     criteria:
       - "Exactly one material creation is issued; initial and reopened mass, material and RGB agree; original and copy volumes change from 2000 to 2400 after the saved edit."
   - id: VER-PRES-BODY-CONFLICT
     verifies: [BKS-SC-PRES-MATERIAL]
-    owner: native.legacy
+    owner: integration.forge
     method: "Execute two body material definitions sharing a case-insensitive name with different densities."
     criteria:
       - "ForgeError names the conflict, measure is empty and no backend geometry command is recorded."
   - id: VER-PRES-BODY-EXAMPLE
     verifies: [SPEC-PRES-BODY, BKS-SC-PRES-ORDER]
-    owner: native.legacy
+    owner: integration.forge
     method: "Execute the canonical body presentation example."
     criteria:
       - "One named Part is created; volume, analytic mass, exact material and RGB agree, and execution evidence is saved."
   - id: VER-PRES-BODY-LINK
     verifies: [SPEC-PRES-OWNERSHIP, BKS-SC-PRES-ROOTS]
-    owner: native.legacy
+    owner: integration.forge
     method: "Execute one explicitly annotated component and two linked copies."
     criteria:
       - "One component and two occurrences are created; three distinct body names retain exact material, color, volume and mass."
