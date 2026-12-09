@@ -21,7 +21,9 @@ from cbpf.shared.diagnostics import ForgeError
         float("inf"),
         10**1000,
         pytest.param(ParameterIR("size_mm", LiteralIR(0), "mm"), id="symbolic-zero"),
-        pytest.param(ParameterIR("size_mm", LiteralIR(-1), "mm"), id="symbolic-negative"),
+        pytest.param(
+            ParameterIR("size_mm", LiteralIR(-1), "mm"), id="symbolic-negative"
+        ),
     ],
 )
 @pytest.mark.verifies("VER-BOX-IR-DIMENSIONS", id="TEST-BOX-IR-DIMENSIONS")
