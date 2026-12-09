@@ -2568,9 +2568,18 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_commands.py",
-    "line": 6,
+    "line": 7,
     "test": "test_native_box_command",
-    "contract": "Serialize a centered box command.\n\nGiven: A 60 x 40 x 10 mm BoxCommand and explicit corner/name.\nWhen: It is converted to the native wire dictionary.\nThen: The command name, dimensions, corner, mode and identity are exact.",
+    "contract": "Serialize a centered box command.\n\nGiven: A 60 x 40 x 10 mm BoxCommand and explicit corner/name.\nWhen: It is converted to the command dictionary.\nThen: The command name, dimensions, corner, mode and identity are exact.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_commands.py",
+    "line": 28,
+    "test": "test_native_alignment_command_uses_structured_exact_frames",
+    "contract": "Serialize an alignment between two observed face identities.\n\nGiven: Child and Target with exact bottom and top face names.\nWhen: Bind the alignment and serialize the command.\nThen: The two structured face frames retain their respective body names.",
     "documentation_status": "documented"
   },
   {
@@ -2828,6 +2837,60 @@
   {
     "owner": "unit.backend",
     "scope": "source",
+    "source": "tests/unit/backend/test_native_edge_adjacency.py",
+    "line": 6,
+    "test": "test_nested_face_history_separator",
+    "contract": "Given: A fillet face whose name contains a history separator.\nWhen: Resolve both orders of the adjacent face names and a repeated seam.\nThen: The observed face identities are preserved without splitting the fillet.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_native_edge_adjacency.py",
+    "line": 23,
+    "test": "test_ambiguous_or_unresolved_names_are_not_guessed",
+    "contract": "Given: A name with two valid splits and a name with an unknown face.\nWhen: Resolve each against the observed face set.\nThen: Neither ambiguous nor missing identities produce a face pair.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_native_edge_adjacency.py",
+    "line": 32,
+    "test": "test_numbered_wall_hook_history_edge",
+    "contract": "Given: The observed wall-hook side and blend face names.\nWhen: Resolve numbered edges in either face order.\nThen: Both edges resolve to the original side and blend identities.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_native_edge_adjacency.py",
+    "line": 44,
+    "test": "test_genuine_face_suffix_is_not_stripped",
+    "contract": "Given: Observed face names that themselves end in a numbered suffix.\nWhen: Resolve exact faces and a numbered edge containing them.\nThen: Genuine suffixes are retained; an unknown face is not fabricated.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_native_edge_adjacency.py",
+    "line": 55,
+    "test": "test_numbered_edge_collision_and_malformed_suffix_fail_closed",
+    "contract": "Given: Ambiguous face splits and six malformed edge suffixes.\nWhen: Resolve each candidate against the observed names.\nThen: No ambiguous or malformed name returns a face pair.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_native_edge_adjacency.py",
+    "line": 66,
+    "test": "test_numbered_seam_preserves_existing_seam_contract",
+    "contract": "Given: One observed cylindrical face and its repeated seam name.\nWhen: Resolve the numbered seam edge.\nThen: The result contains exactly the Cylinder face.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
     "source": "tests/unit/backend/test_native_pattern_feature_response.py",
     "line": 17,
     "test": "test_direct_cut_pattern_uses_native_feature_response",
@@ -3057,6 +3120,33 @@
     "line": 117,
     "test": "test_solidcraft_connector_explicit_host_file_roots",
     "contract": "Given: A default connector and an explicit trusted host path list.\nWhen: Construct the native process command for each setting.\nThen: Grant exactly the workspace and explicitly configured additional roots.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_shared_backend_execution.py",
+    "line": 9,
+    "test": "test_opaque_identity_lifecycle_and_owner_scope",
+    "contract": "Given: Two opaque body identities and one feature identity.\nWhen: Record and consume the bodies, then use an independent ledger.\nThen: Only the surviving body and correct feature remain; owners stay separate.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_shared_backend_execution.py",
+    "line": 31,
+    "test": "test_copy_retains_source_and_split_requires_single_operand",
+    "contract": "Given: One original body, a copy and two results of splitting the copy.\nWhen: Record the split and resolve the surviving roots.\nThen: Original and split parts survive, but the split has no single operand.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_shared_backend_execution.py",
+    "line": 45,
+    "test": "test_reject_stale_duplicate_and_missing_results",
+    "contract": "Given: One live body and three inconsistent transitions.\nWhen: Attempt each transition and request missing final or feature identities.\nThen: All invalid requests raise ForgeError without changing the live body.",
     "documentation_status": "documented"
   },
   {
@@ -3306,7 +3396,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_translation.py",
-    "line": 17,
+    "line": 29,
     "test": "test_box_translation",
     "contract": "Translate a centered primitive independently of public authoring.\n\nGiven: Neutral BoxIR dimensions and their independently calculated corner.\nWhen: The SolidCraft shape translator creates a command plan.\nThen: Both root and shape translation yield the exact expected BoxCommand.",
     "documentation_status": "documented"
@@ -3315,7 +3405,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_translation.py",
-    "line": 33,
+    "line": 45,
     "test": "test_nested_placement",
     "contract": "Keep left- and right-associated union histories distinct.\n\nGiven: Three positioned box intents, two association orders and an X move.\nWhen: Each explicit IR tree is translated.\nThen: The ordered new/join targets, corners and final bound move are exact.",
     "documentation_status": "documented"
@@ -3324,7 +3414,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_translation.py",
-    "line": 71,
+    "line": 83,
     "test": "test_repeated_body_moves_preserve_history",
     "contract": "Retain two sequential feature transformations.\n\nGiven: A union followed by X=2 and Y=3 relative moves.\nWhen: The adapter translates the typed history.\nThen: Two separately bound native moves preserve order and offsets.",
     "documentation_status": "documented"
@@ -3333,7 +3423,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_translation.py",
-    "line": 95,
+    "line": 107,
     "test": "test_two_composite_unions_are_not_flattened",
     "contract": "Preserve two independent material histories before joining them.\n\nGiven: Two nested unions of different box pairs.\nWhen: The backend translates their final union.\nThen: Two new roots and three joins bind the correct target/tool indices.",
     "documentation_status": "documented"
@@ -3342,7 +3432,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_translation.py",
-    "line": 123,
+    "line": 135,
     "test": "test_plan_multiple_objects",
     "contract": "Avoid implicit union between independent roots.\n\nGiven: Two equal box intents in one neutral model.\nWhen: The translator plans the model.\nThen: Two distinct named roots exist without target relationships.",
     "documentation_status": "documented"
@@ -3351,9 +3441,27 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_translation.py",
-    "line": 137,
+    "line": 149,
     "test": "test_composite_tool_is_not_flattened",
     "contract": "Intersect with the composite tool, not its individual operands.\n\nGiven: A target box and a union of two displaced tool boxes.\nWhen: The adapter translates the intersection.\nThen: The final combine intersects A with the observed joined tool B.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_translation.py",
+    "line": 186,
+    "test": "test_specialized_box_coordinate_convention",
+    "contract": "Translate a box positioned away from the origin.\n\nGiven: A 10 x 4 x 2 mm BoxIR centered at (3, 5, 7).\nWhen: Translate the primitive as a new body named Part.\nThen: The solid.box command uses corner (-2, 3, 6) and exact dimensions.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_translation.py",
+    "line": 207,
+    "test": "test_sketch_translation_is_an_ordered_command_list",
+    "contract": "Translate the two sketch entities in their authored order.\n\nGiven: An XY sketch with a circle at (10, 5) and a 60 x 40 mm rectangle.\nWhen: Translate the sketch without running CAD.\nThen: The command list creates the sketch, circle and rectangle, then finishes.",
     "documentation_status": "documented"
   },
   {
@@ -5888,15 +5996,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_attachment.py",
-    "line": 7,
-    "test": "test_attachment_axis_and_native_binding",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_authoring.py",
     "line": 27,
     "test": "test_implicit_roots",
@@ -6018,24 +6117,6 @@
     "line": 177,
     "test": "test_exact_dependent_mirror_remove_observation",
     "contract": "Given: One source, its mirror and a separate live body.\nWhen: Validate removal that reports the surviving mirror changed.\nThen: Accept exactly that dependent and reject unrelated mutations.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_backend_core_contracts.py",
-    "line": 15,
-    "test": "test_backend_contract_identity",
-    "contract": "Given: The public backend facade and generic core contract module.\nWhen: Import contracts and the two concrete adapters.\nThen: Every exported contract is the same class and adapters share the ABC.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_backend_core_contracts.py",
-    "line": 30,
-    "test": "test_backend_service_import_identity",
-    "contract": "Given: Old service paths and explicit core owners.\nWhen: Import shared classes and functions from either path.\nThen: Compatibility aliases expose the original objects, not wrappers.",
     "documentation_status": "legacy-pending"
   },
   {
@@ -7697,78 +7778,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_native_attachment_plan.py",
-    "line": 7,
-    "test": "test_native_attachment_keeps_nonconsuming_support_and_symbolic_offset",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_native_attachment_plan.py",
-    "line": 27,
-    "test": "test_native_alignment_command_uses_structured_exact_frames",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_native_edge_adjacency.py",
-    "line": 6,
-    "test": "test_nested_face_history_separator",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_native_edge_adjacency.py",
-    "line": 19,
-    "test": "test_ambiguous_or_unresolved_names_are_not_guessed",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_native_edge_adjacency.py",
-    "line": 24,
-    "test": "test_numbered_wall_hook_history_edge",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_native_edge_adjacency.py",
-    "line": 32,
-    "test": "test_genuine_face_suffix_is_not_stripped",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_native_edge_adjacency.py",
-    "line": 39,
-    "test": "test_numbered_edge_collision_and_malformed_suffix_fail_closed",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_native_edge_adjacency.py",
-    "line": 46,
-    "test": "test_numbered_seam_preserves_existing_seam_contract",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_nested_components.py",
     "line": 9,
     "test": "test_nested_named_decorator_and_lookup",
@@ -8552,78 +8561,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_shared_backend_execution.py",
-    "line": 7,
-    "test": "test_opaque_identity_lifecycle_and_owner_scope",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_shared_backend_execution.py",
-    "line": 25,
-    "test": "test_copy_retains_source_and_split_requires_single_operand",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_shared_backend_execution.py",
-    "line": 35,
-    "test": "test_reject_stale_duplicate_and_missing_results",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_shared_backend_references.py",
-    "line": 7,
-    "test": "test_planar_policy_has_no_native_handle_assumptions",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_shared_backend_references.py",
-    "line": 25,
-    "test": "test_shared_policy_fails_closed",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_shared_backend_references.py",
-    "line": 35,
-    "test": "test_signed_extrusion_cap_selection_uses_observed_normal",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_shared_backend_references.py",
-    "line": 54,
-    "test": "test_extrusion_cap_fails_closed",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_shared_backend_references.py",
-    "line": 74,
-    "test": "test_non_xy_local_extrusion_remains_unqualified",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_sketch_context.py",
     "line": 10,
     "test": "test_sketch_collects_each_entity_once",
@@ -8718,24 +8655,6 @@
     "line": 139,
     "test": "test_automatic_pattern_binds_exclusive_cut",
     "contract": "Given: One opted-in row with an inline length-driven count.\nWhen: Resolve the final applied cut and lower the pattern.\nThen: Keep the exact expression and driver and derive one switch.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_specialized_translators.py",
-    "line": 8,
-    "test": "test_specialized_box_coordinate_convention",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_specialized_translators.py",
-    "line": 23,
-    "test": "test_sketch_translation_is_an_ordered_command_list",
-    "contract": "",
     "documentation_status": "legacy-pending"
   },
   {
@@ -8836,6 +8755,42 @@
     "test": "test_attached_text_extrusion_rejects_unqualified_extent",
     "contract": "Given: One supported face-attached text entity and an invalid extent.\nWhen: Translate its otherwise valid neutral extrusion intent.\nThen: Retain the explicit native text capability boundary.",
     "documentation_status": "legacy-pending"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_attachment_translation.py",
+    "line": 9,
+    "test": "test_attachment_axis_and_native_binding",
+    "contract": "Bind a cylinder attachment as a directed join.\n\nGiven: A 60 x 40 x 10 mm box and an 8 mm diameter, 20 mm long cylinder.\nWhen: Attach the cylinder bottom to the box right face and translate the join.\nThen: The command starts at (30, 0, 0), points along X and targets Observed.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_attachment_translation.py",
+    "line": 35,
+    "test": "test_native_attachment_keeps_nonconsuming_support_and_symbolic_offset",
+    "contract": "Retain the support and independent attached body.\n\nGiven: Two boxes, an editable support height and editable attachment offset.\nWhen: Place the smaller box on the support and plan the model.\nThen: Both roots survive; alignment refers to the original faces and the\n      offset remains offset_mm.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_backend_core_contracts.py",
+    "line": 15,
+    "test": "test_backend_contract_identity",
+    "contract": "Given: The public backend facade and generic core contract module.\nWhen: Import contracts and the two concrete adapters.\nThen: Every exported contract is the same class and adapters share the ABC.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_backend_core_contracts.py",
+    "line": 30,
+    "test": "test_backend_service_import_identity",
+    "contract": "Given: Old service paths and explicit core owners.\nWhen: Import shared classes and functions from either path.\nThen: Compatibility aliases expose the original objects, not wrappers.",
+    "documentation_status": "documented"
   },
   {
     "owner": "integration.source",
@@ -9339,6 +9294,51 @@
     "line": 22,
     "test": "test_persistent_native_roles_and_failure_cleanup",
     "contract": "Given: A controlled native adapter and worker evidence tree.\nWhen: Reuse build, reopen separately, fail a phase, and request isolation.\nThen: Reset and trace ownership are per case, roles are independent,\n      failures retire the role, and isolated mode always closes.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_shared_backend_references.py",
+    "line": 9,
+    "test": "test_planar_policy_has_no_native_handle_assumptions",
+    "contract": "Given: A public top face and opaque tuple handles for three observations.\nWhen: Resolve the planar reference against the observed faces.\nThen: Select only the face with the positive Z normal.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_shared_backend_references.py",
+    "line": 31,
+    "test": "test_shared_policy_fails_closed",
+    "contract": "Given: Missing, ambiguous or invalid observed normals for a top face.\nWhen: Resolve the public reference.\nThen: Raise the stated diagnostic instead of choosing a fallback.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_shared_backend_references.py",
+    "line": 45,
+    "test": "test_signed_extrusion_cap_selection_uses_observed_normal",
+    "contract": "Given: A signed XY extrusion and a hole attached to its top or bottom.\nWhen: Resolve the retained local face against observed cap normals.\nThen: The chosen handle agrees with the requested physical cap.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_shared_backend_references.py",
+    "line": 68,
+    "test": "test_extrusion_cap_fails_closed",
+    "contract": "Given: A negative extrusion and missing or duplicate matching cap faces.\nWhen: Resolve the hole's retained face reference.\nThen: FACE_NOT_FOUND or AMBIGUOUS_FACE is reported as appropriate.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_shared_backend_references.py",
+    "line": 92,
+    "test": "test_non_xy_local_extrusion_remains_unqualified",
+    "contract": "Given: An XZ extrusion with a local top reference and explicit front face.\nWhen: Resolve each reference against the observed topology.\nThen: The unsupported local reference fails; the explicit front succeeds.",
     "documentation_status": "documented"
   },
   {
