@@ -297,9 +297,7 @@ def _research_native_command_profile(request, monkeypatch):
     finally:
         elapsed = perf_counter_ns() - started
         output = (
-            Path(os.environ["FORGE_EVIDENCE"])
-            / "profiles"
-            / request.node.path.stem
+            Path(os.environ["FORGE_EVIDENCE"]) / "profiles" / request.node.path.stem
         )
         output.mkdir(parents=True, exist_ok=True)
         (output / (request.node.name + ".json")).write_text(
