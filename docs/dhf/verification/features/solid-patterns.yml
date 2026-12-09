@@ -140,9 +140,15 @@ verifications:
   - id: VER-SOLPAT-GENERIC-SOURCE
     verifies: [SPEC-SOLPAT-SOURCE]
     owner: unit.frontend
-    method: "Select an applied additive tool, placed Boss or earlier cut with each public pattern mode."
+    method: "Select an applied additive tool, placed Boss, earlier cut, fillet or chamfer result with each public pattern mode."
     criteria:
       - "The neutral offset identifies the exact applied result; no legacy cut index or label is fabricated."
+  - id: VER-SOLPAT-MODIFIER-SCOPE
+    verifies: [SPEC-SOLPAT-SOURCE]
+    owner: unit.backend
+    method: "Plan an exact applied fillet or chamfer selected in neutral rectangular pattern intent."
+    criteria:
+      - "The selected result identity is exact; unsupported SolidCraft realization raises BACKEND_UNSUPPORTED_OPERATION in backend translation."
   - id: VER-SOLPAT-ADDITIVE-SCOPE
     verifies: [BKS-SC-SOLPAT-ADDITIVE]
     owner: unit.backend

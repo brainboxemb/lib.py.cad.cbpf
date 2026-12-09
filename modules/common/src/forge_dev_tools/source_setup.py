@@ -18,9 +18,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--product", type=Path)
     parser.add_argument("--github-env", type=Path)
+    parser.add_argument(
+        "--test", action="store_true", help="Include declared test extras"
+    )
     parser.add_argument("packages", nargs="+", type=Path)
     args = parser.parse_args()
-    requirements = external_requirements(args.packages)
+    requirements = external_requirements(args.packages, include_tests=args.test)
     if args.product is not None:
         requirements.append(str(args.product.resolve()))
     if requirements:
@@ -43,7 +46,9 @@ def source_path(packages: Sequence[Path]) -> str:
     return os.pathsep.join(str((package / "src").resolve()) for package in packages)
 
 
-def external_requirements(packages: Sequence[Path]) -> list[str]:
+def external_requirements(
+    packages: Sequence[Path], *, include_tests: bool = False
+) -> list[str]:
     """Read declared pins and validate the explicit local dependency closure."""
     projects = [
         tomllib.loads((package / "pyproject.toml").read_text(encoding="utf-8"))[
@@ -56,7 +61,12 @@ def external_requirements(packages: Sequence[Path]) -> list[str]:
         raise ValueError("Duplicate tooling distribution")
     external: set[str] = set()
     for project in projects:
-        for requirement in project.get("dependencies", []):
+        requirements = list(project.get("dependencies", []))
+        if include_tests:
+            requirements.extend(
+                project.get("optional-dependencies", {}).get("test", [])
+            )
+        for requirement in requirements:
             match = re.match(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", requirement)
             if match is None:
                 raise ValueError(f"Invalid requirement: {requirement}")

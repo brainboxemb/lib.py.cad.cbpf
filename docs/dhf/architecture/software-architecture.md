@@ -1,8 +1,9 @@
 # Software architecture
 
-**Review candidate, S135 (#784).** Describes the product source at
-`9a0900da24c7ba1a045ec890f1c3857aa93a5851` (accepted product milestone S133), not proposed feature
-support. See the [S135 design proposal](../../notes/proposals/s135-operation-composition.md)
+**S135 architecture description, updated by Change 0366.** The baseline
+is product source `9a0900da24c7ba1a045ec890f1c3857aa93a5851` (S133).
+The S136 change below concerns neutral source identification, not new
+SolidCraft pattern support. See the [S135 design proposal](../../notes/proposals/s135-operation-composition.md)
 for changes still requiring review. The previous architecture text is
 retained at its exact [source revision](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9a0900da24c7ba1a045ec890f1c3857aa93a5851/docs/dhf/architecture/README.md).
 
@@ -99,11 +100,14 @@ whole-body repetition. It does not search the private history of a tool
 or another component. The history is not proof that a face or edge still
 exists.
 
-The current exact applied-source selector is limited to JOIN/CUT relations.
+Exact operation matching is independent of the requesting use.
 Pattern selection uses either a legacy index/name or a receiver-history
-offset. Naming for configuration, suppression eligibility and named
-topology have their own bounded rules. In particular, a modifier has
-lineage but is not currently an eligible direct pattern seed. See
+offset. Change 0366 adds exact fillet/chamfer result eligibility in neutral
+pattern intent; other MODIFIER relations are not admitted. The same policy
+governs source selection and offset encoding/decoding. Naming for
+configuration, cut suppression and geometric references retain their own
+rules. SolidCraft still rejects modifier repetition until separately
+qualified. See
 [solid patterns](../specifications/features/solid-patterns.yml) and
 [the S135 review](../../notes/proposals/s135-operation-composition.md).
 

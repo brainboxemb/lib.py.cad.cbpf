@@ -12,7 +12,8 @@ from forge_dev_tools.documentation import generate
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
 from forge_dev_tools.modeling_render import render_reference
 from forge_dev_tools.pages import specification_preview
-from forge_dev_tools.pages.generator import SiteGenerator, _modeling_pages
+from forge_dev_tools.pages.api_pages import write_modeling_pages
+from forge_dev_tools.pages.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.specification_preview import render_preview
 from forge_dev_tools.specifications import generate_specifications, load_specifications
@@ -54,7 +55,7 @@ def test_box_combined_page_reuses_actual_api(tmp_path: Path) -> None:
     data["specifications"] = specs
     box = next(op for op in data["operations"] if op["id"] == "primitives3d.box")
     family = tmp_path / "specifications/primitives3d/box/index.md"
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     page = family.read_text(encoding="utf-8")
     assert page.index("## Expected behavior") < page.index("API definition")
     assert page.index("API definition") < page.index("Backend specification")
@@ -73,7 +74,7 @@ def test_box_combined_page_reuses_actual_api(tmp_path: Path) -> None:
     assert "VER-BOX" not in render_reference(data)
     assert "operations" not in specs
     box["syntax"] = "Box(length, width, height, *, anchor=Anchor.BOTTOM)"
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     assert box["syntax"] in family.read_text(encoding="utf-8")
     assert box["syntax"] in api.read_text(encoding="utf-8")
 
@@ -82,7 +83,7 @@ def test_configuration_reader_starts_with_exact_example(
     tmp_path: Path, modeling_data: dict[str, Any]
 ) -> None:
     data = modeling_data
-    assert _modeling_pages(tmp_path, data)
+    assert write_modeling_pages(tmp_path, data)
     guide = (tmp_path / "modeling-guide/index.md").read_text(encoding="utf-8")
     assert "Create two sizes of the same plate" in guide
     assert "../specifications/features/configuration/" in guide
@@ -113,7 +114,7 @@ def test_configuration_reader_starts_with_exact_example(
 def test_shape_composition_reader_shows_modeling_sequence(
     tmp_path: Path, modeling_data: dict[str, Any]
 ) -> None:
-    assert _modeling_pages(tmp_path, modeling_data)
+    assert write_modeling_pages(tmp_path, modeling_data)
     page = (tmp_path / "specifications/features/shape-composition/index.md").read_text(
         encoding="utf-8"
     )
@@ -304,7 +305,7 @@ def test_shell_and_hole_pages_use_existing_api_and_geometry(
     tmp_path: Path, modeling_data: dict[str, Any]
 ) -> None:
     data = modeling_data
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     shell = tmp_path / "specifications/features/shell/index.md"
     hole = tmp_path / "specifications/primitives3d/hole-composition/index.md"
     shell_text = shell.read_text(encoding="utf-8")
@@ -321,7 +322,7 @@ def test_shell_and_hole_pages_use_existing_api_and_geometry(
     assert "SPEC-SHELL" not in (tmp_path / "api/_index.md").read_text()
     faces = next(item for item in data["geometry_types"] if item["name"] == "Faces")
     faces["description"] = "Updated face contract text."
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     assert faces["description"] in shell.read_text(encoding="utf-8")
     assert faces["description"] in (tmp_path / "api/geometry/faces/index.md").read_text(
         encoding="utf-8"
@@ -351,7 +352,7 @@ def test_matrix_distinguishes_unmapped_not_collected_and_observed(
             },
         ],
     }
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     matrix = (tmp_path / "specifications/verification-matrix/index.md").read_text(
         encoding="utf-8"
     )
@@ -375,7 +376,7 @@ def test_matrix_distinguishes_unmapped_not_collected_and_observed(
     assert "1 not collected" in shell
     assert "| Unmapped | — |" in rows["VER-SC-BOX-ANCHOR-EDIT"]
     del data["verification"]
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     unavailable = (tmp_path / "specifications/verification-matrix/index.md").read_text(
         encoding="utf-8"
     )

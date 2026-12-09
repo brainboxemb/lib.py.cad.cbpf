@@ -34,6 +34,7 @@ from cbpf.ir.operations.history import (
     at_history_offset,
     can_name,
     can_suppress,
+    is_pattern_source,
     legacy_pattern_history,
     lineage_of,
 )
@@ -999,7 +1000,9 @@ class BodyPatternIR(SourceOperationIR):
                     "Expected one applied operation selector.",
                     "model_definition",
                 )
-            return at_history_offset(self.source, self.operation_ref)
+            return at_history_offset(
+                self.source, self.operation_ref, eligible=is_pattern_source
+            )
         cuts = self.source.pattern_history()
         if self.source_step is not None:
             if (

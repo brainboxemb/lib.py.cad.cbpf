@@ -4,7 +4,8 @@ import json
 import subprocess
 from pathlib import Path
 
-from forge_dev_tools.pages.generator import SiteGenerator, _modeling_pages
+from forge_dev_tools.pages.api_pages import write_modeling_pages
+from forge_dev_tools.pages.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 
 STEP = "step0087"
@@ -23,7 +24,7 @@ def test_exact_candidate_evidence_renders_combined_page_and_matrix(
         BUILD, STEP, set(artifacts), head=None, candidate=True
     )
     assert data is not None
-    assert not _modeling_pages(tmp_path, data)
+    assert not write_modeling_pages(tmp_path, data)
     assert not (tmp_path / "modeling-guide").exists()
     page = (tmp_path / "specifications/features/shell/index.md").read_text(
         encoding="utf-8"
@@ -77,7 +78,7 @@ def test_missing_old_evidence_and_stale_results_do_not_appear_as_passed(
     )
     assert data is not None
     assert "verification" not in data
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     page = (tmp_path / "specifications/features/shell/index.md").read_text()
     assert "Stale or incompatible test evidence" in page
     assert "Evidence: **Mapping unavailable**." in page
@@ -92,7 +93,7 @@ def test_missing_old_evidence_and_stale_results_do_not_appear_as_passed(
     assert data is not None
     assert "specifications" not in data
     old = tmp_path / "old"
-    _modeling_pages(old, data)
+    write_modeling_pages(old, data)
     assert (old / "api/_index.md").is_file()
     assert not (old / "specifications").exists()
 
@@ -106,7 +107,7 @@ def test_matrix_identifies_retained_stale_source(tmp_path: Path, monkeypatch) ->
     monkeypatch.setattr(generator, "_matches_step", lambda *args: False)
     data = generator._modeling_data(BUILD, STEP, set(artifacts), head="d" * 40)
     assert data is not None
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     matrix = (tmp_path / "specifications/verification-matrix/index.md").read_text()
     assert f"Qualified source: `{SOURCE}`" in matrix
     assert "Qualification: **passed (stale)**" in matrix
@@ -209,7 +210,7 @@ def test_current_catalog_reuses_exact_root_model_reports(
         "first_proof": "S1",
         "criterion": "Run without backend.",
     }
-    _modeling_pages(
+    write_modeling_pages(
         tmp_path,
         data,
         native_specifications=True,
