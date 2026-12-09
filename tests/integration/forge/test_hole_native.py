@@ -53,7 +53,9 @@ def test_native_hole(depth, native_case, native_query):
     "kind", ["simple", "counterbore", "countersink", "threaded", "face"]
 )
 @pytest.mark.verifies("VER-DRILL-VARIANTS", id="TEST-DRILL-VARIANTS")
-def test_native_hole_variants(kind, native_case, snapshot_examples, write_model_evidence):
+def test_native_hole_variants(
+    kind, native_case, snapshot_examples, write_model_evidence
+):
     """Given: Five documented single-hole examples.
     When: Execute each public model and save its SolidCraft model.
     Then: IR matches the example; one closed Plate has its calculated volume.
