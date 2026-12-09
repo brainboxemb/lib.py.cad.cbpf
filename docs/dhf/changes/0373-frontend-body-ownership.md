@@ -57,6 +57,25 @@ module alias. Do not change the public Hole authoring category.
    full exact-head/base Ready qualification and permanent qualification.
    No historical snapshot changes.
 
-This is preparation only. Later responsibility extraction requires
+## Candidate evidence
+
+A02 permanent qualification 48378524715 passed. The entire Shape
+class body is byte-identical to the former location; only concrete
+operand annotation imports moved into TYPE_CHECKING. Thirteen actual
+product callers were updated; Forge had an unused old allowlist entry,
+which was removed. Four existing test consumers and the developer
+context source-path witness now use the actual owner. The old module
+is absent, and the primitive package export retains class identity.
+
+Draft 48380435639 at 50790fae passed 1,696 unit cases, seven architecture
+tests, all source/API gates (21.2 s) and all eight affected tooling
+module jobs. The unit total reflects the independently integrated
+verification ownership changes in #831, not removal of tests in A03a.
+Earlier runs stopped at stale checkout identity, formatting and one
+stale expected implementation path in the verification context test;
+these were corrected without weakening assertions. Full Ready and
+permanent qualification are still required.
+
+Later responsibility extraction requires
 a separate bounded design review using actual dependencies and
 independent behavior preservation evidence.
