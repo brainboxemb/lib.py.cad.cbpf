@@ -42,6 +42,48 @@ predicate or type-list edit can implement the intended system. Reuse
 the existing history, typed command plan, exact feature span, topology
 executor and BodyExecution; change ownership only where demonstrated.
 
+### Eligibility is not a relation category
+
+`SourceOperationIR.lineage()` defaults to the same-receiver MODIFIER
+relation. Shell, edge modifiers and several sheet-forming operations
+inherit it. Adding MODIFIER to the existing shared predicate would
+therefore admit more than chamfer and fillet. It would also affect
+suppression resolution and serialized operation offsets.
+
+In S136 retain one receiver-history traversal. Separate exact
+application lookup from the rules of the requesting use. Extend only
+the reviewed operation kinds for that use; keep the neutral IR free
+of SolidCraft capability checks. Preserve the existing JOIN/CUT
+resolution, legacy indices, suppression rejection stages/diagnostics
+and pre-fold sheet suppression addresses. Verify that shell, sheet
+fold/flange/hem/perforation, transforms, intersection and prior
+patterns do not accidentally become repeatable. Existing shell-face
+survival checks must remain narrower than generic identity lookup.
+
+### Production SCPF comparison
+
+At [production revision 92a32a8](https://github.com/brainboxemb/lib.py.solidcraft.forge/tree/92a32a8d08ae7dd50579a19f72edfaf21c3ce5f9),
+the first positional pattern source already accepts a list or tuple
+of features. The frontend and rectangular/circular pattern IR retain
+multiple feature references. This supports evaluating the same
+source-argument convention in CBPF rather than inventing a feature
+context or another public grouping abstraction.
+
+Do not copy the implementation: its recursive containment search and
+prefix-generated feature names differ from CBPF's exact receiver
+history and observed feature binding. In particular its automatic
+history-name mapping does not include edge modifiers. The production
+syntax alone does not establish a working modifier pattern.
+
+Recommended review choice: retain the existing single-source syntax,
+and consider an explicit ordered collection of exact applied results
+in the same argument for S137. Resolve each application uniquely,
+reject repeated or foreign selections, and use receiver-history order
+for the realized feature span. Do not silently include dependencies,
+guess feature names or introduce separate pattern command ownership.
+The collection syntax, serialization and supported modes still need
+approval.
+
 ## Required design distinctions
 
 The following are proposed functional design rules, not accepted new
@@ -102,7 +144,7 @@ a newly run SolidCraft or CBPF result.
 | Cut and Hole | Existing legacy qualified cases | VER-SOLPAT-NATIVE-DIRECT-HOLE, -VENT, -PLATE; do not assume arbitrary later history |
 | Composed cylinder/cone cutter | One authored source, ordered feature span, rectangular | VER-SOLPAT-NATIVE-COMPOSED |
 | Boolean intersection | Not a direct feature seed | Original DSD exclusion; no new evidence |
-| Chamfer or fillet | Rejected by neutral eligibility | Three CBPF gates; upstream dependent hole+chamfer and groove+fillet witnesses |
+| Chamfer or fillet | Rejected by neutral eligibility | Three CBPF gates; rectangular chamfer-only and hole+chamfer proven at runtime below CBPF; fillet still a separate witness |
 | Shell / plastic | Shell not eligible; placed plastic may resolve but repeat lowering is restricted | Boss command unsupported in recorded 0.54.1 test; reassess current version, not infer from a cylinder join |
 | Prior feature pattern | Not a direct feature seed | Upstream pattern-of-pattern / mirror source witness; dependency semantics require review |
 | Move / rotate / rename | Traversable, not repeat seed | Coordinate and operation ordering need separate evidence |
@@ -125,17 +167,73 @@ Pinned release source `7e2995b7b28dc8bde00ff9159c191839a95634f6`,
 | rectangular_pattern_skips_slots_without_moving_remaining_holes | Selected pattern instances omitted, exact remaining centers and reopen |
 
 Do not extrapolate these tests to arbitrary shapes, modes or saved edits.
-In S137 reproduce bounded SolidCraft 0.57.0 witnesses with the installed
-runtime. In particular, establish whether a chamfer-only repeat onto
-already existing holes and a repeat of hole+chamfer together are both
-supported for the rectangular MFT use case. The latter is not proof of
-the former. A user-approved MFT chamfer dimension and slot interaction
-are still separate catalog design decisions.
+### Executed runtime feasibility — rectangular chamfers
+
+The research-only [PR #789](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/789)
+exercises the installed SolidCraft 0.57.0 runtime directly, below the
+unimplemented public CBPF modifier-pattern interface.
+
+[Run 48327664122](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48327664122),
+research head `ab823bee21feb8941d0c6886f92c644b427609ed`, passed
+both independently constructed 80 × 60 × 8 mm plate cases:
+
+| Construction | Result |
+| --- | --- |
+| Repeat hole and chamfer together | Four bored and beveled stations; saved edits and restoration pass |
+| Pattern the holes first, then repeat only the chamfer | Same four bored and beveled stations; saved edits and restoration pass |
+
+The test checks closed body, independent analytic material volume,
+bore axes, conical face positions and rim circumferences, including
+absence of bottom bevels. After reopening, each case changes both
+pitches, diameter, thickness and setback and restores all five in
+reverse order. The pytest execution was 4.72 s for two cases;
+backend stage 4.9 s, whole focused runner 37.5 s. Static and all
+selected module checks passed. Artifact 16296033788 has digest
+`sha256:63e7f95859f83b644b85842870c437cd2099113a04539b231536551f02d094e0`.
+These are feasibility results, not public API acceptance.
+
+Earlier attempts failed on formatting, a missing test contract,
+overly strict numerical normal equality and a concurrent DEV update.
+Those failures were corrected; they do not establish CAD-operation
+failures. Research inventory and selection are temporary and must not
+be merged.
+
+### MFT composition choice
+
+The [catalog source](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/blob/f362355f2279b42b6f8dca833086135bf0066147/models/components/simple_mft/cbpf/SimpleMFT.py)
+cuts 59 circles from a 9 × 7 grid and then cuts eight slots. Four
+diagonal grid sites are omitted; eight additional circular holes are
+absorbed by the slots. The finished worktop has 51 circular holes.
+
+Preserve the sketch-pattern cut as an option: it is not necessary to
+convert every bore into an independently authored hole just to obtain
+a chamfer pattern. Compare a repeat of the chamfer alone after the
+slot cuts, with twelve omitted stations, against a semantic selection
+of the 51 remaining top hole boundaries. A pre-slot bevel is another
+possible ordering only where the absorbed bore's outer radius remains
+inside the slot end.
+
+For a **research-only** setback of 0.5 mm and nominal radius 10 mm,
+the eight absorbed bevel mouths would have 1.5 mm clearance inside
+the radius-12 slot ends. Independent point-to-segment calculations
+give at least 31.24 mm clearance between remaining bevel mouths and
+slots at 76 mm pitch, and 30.53 mm at 75 mm pitch with unchanged bore
+diameter. The nominal 51 bevels remove 407.228948 mm³. These analytic
+checks establish geometric separation for the tested dimensions, not
+CAD execution, all parameter ranges or approval of a catalog dimension.
+
+A further research probe uses the pinned MFT fixture, a single
+chamfer and one rectangular feature pattern with twelve omissions.
+It checks the original 51 bore and 16 slot-end cylinders, conical
+bevel centers, bounds, volume, saved pitch/setback edits and restore.
+The result must be recorded separately from the small-plate proof.
+The public omission and modifier-source interfaces still need review.
 
 ## Concrete verification design
 
-These are proposed acceptance witnesses, not executed tests or new
-verification IDs. Update the existing specification and verification
+These are proposed product acceptance witnesses, not new verification
+IDs. The direct runtime chamfer feasibility results above are already
+executed; they do not replace the proposed CBPF acceptance tests. Update the existing specification and verification
 records on approval. The dimensions below belong to small independent
 fixtures, not to the catalog products.
 
