@@ -1,4 +1,11 @@
 verifications:
+  - id: VER-DRILL-SIGNED-AXIS
+    verifies: [SPEC-DRILL-DIRECTION]
+    owner: unit.frontend
+    method: Compare all four Hole constructors using each negative principal axis and the corresponding explicit Vector.
+    criteria:
+      - The placed hole direction equals the independently specified negative unit XYZ tuple.
+      - The negative axis and explicit Vector constructors produce equal drilling intent.
   - id: VER-DRILL-PLAN
     verifies: [SPEC-DRILL-APPLY, SPEC-DRILL-EXTENT, BKS-SC-DRILL-WIRE]
     owner: unit.legacy

@@ -1,34 +1,32 @@
-# Step0132 — Direct test selection
+# Step0133 — Signed principal axis directions
 
-Change 0342, issue #734. Approved continuation after S131. Replace
-the active model group file with explicit test paths in the existing
-branch-owned build.yml. Keep the existing qualification inventory,
-runner, test assertions, SolidCraft runtime and publication rules.
-Historical group requests and accepted snapshots remain unchanged.
+Change 0344, issue #741. Approved small public modeling extension.
+Unary minus on the three existing Axis members returns the existing
+negative unit Vector. No geometry, backend or serialization change
+to existing Axis or Vector values.
 
 ## Production comparison
 
-Production SCPF main at 92a32a8d08ae7dd50579a19f72edfaf21c3ce5f9:
-`modules/ci/src/cad_library_ci/config.py` validates `library_tests`
-as all or a nonempty list of paths below cadlib/tests;
-`modules/ci/src/cad_library_ci/runner.py` executes the selected
-unittest files or directories.
+Production SCPF main at 92a32a8d08ae7dd50579a19f72edfaf21c3ce5f9
+defines the positive principal-axis enum in
+`cadlib/src/scpf/frontend/selectors.py`.
 
-| Subject | Preserved concept | CBPF implementation |
+| Subject | Preserved contract | CBPF extension |
 | --- | --- | --- |
-| Test selection | Existing build.yml; actual paths or all | Paths relative to tests/; lists narrow eligible primary SolidCraft cases, not source layers. |
-| Invalid request | Reject unsafe and unavailable paths | Also reject requests with no eligible collected cases and duplicate paths. |
-| Full qualification | Complete independent acceptance | ci.yml governs Ready and permanent qualification. No implicit smoke cases on direct exploratory requests; all existing smoke tests remain in full qualification. |
-| Execution | Existing test runner | Reuse pytest collection, scope and exact node evidence; no new runner. |
+| Axis | X, Y, Z and existing string values | Unary minus returns a negative unit Vector. |
+| Oriented geometry and selection | Existing Axis and explicit Vector paths | Negative-axis shorthand has the same intent as the explicit Vector. |
+| Principal-axis-only selectors | Existing Axis requirements | No implicit expansion to arbitrary vectors. |
+| Direction limits | Existing operation-specific checks | Sketch linear patterns still reject out-of-plane vectors. |
 
-No change to the Python modeling API, geometry, runtime or test
-expectations. No new compatibility break for modeling consumers.
-The active model group configuration is retired; historical snapshots
-retain the loader and original file.
+The only new shared dependency is Axis to Vector; Vector has no
+dependency on Axis. There is no new enum, backend protocol or
+general arithmetic contract. This is a CBPF extension, not a claim
+of additional production parity. Catalog migration is independent.
 
-## Review and acceptance
+## Acceptance
 
-Draft source checks and direct three-case SolidCraft execution passed
-before I014 reconciliation. The corrected performance comparison and
-full qualification remain required. See Change 0342 for actual runs,
-remaining risks and acceptance criteria.
+Source draft 48272103925 passed before the final Edges.parallel
+assertion and milestone preparation. Retain the complete Ready and
+permanent qualification, exact immutable snapshot and retrospective.
+I017 owns its current independent integration boundary. See Change
+0344 for measured costs and known mistakes.
