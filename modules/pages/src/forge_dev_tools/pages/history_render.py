@@ -7,8 +7,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from forge_dev_tools.archive import PARKED_STEPS
-from forge_dev_tools.pages.generator import _page
 from forge_dev_tools.pages.history_projection import append_record
+from forge_dev_tools.pages.markdown import write_page
 from forge_dev_tools.pages.site_build import (
     _hugo,
     _legacy_redirects,
@@ -84,4 +84,4 @@ def _overview(content: Path, lane: str, records: dict[str, dict[str, str]]) -> N
             lines.append(f"| [{step}]({step}/) | {records[step]['row']} |")
         else:
             lines.append(f"| {step} | — | Parked (not accepted) | — | — | — |")
-    _page(content / "_index.md", "Development history", "\n".join(lines))
+    write_page(content / "_index.md", "Development history", "\n".join(lines))
