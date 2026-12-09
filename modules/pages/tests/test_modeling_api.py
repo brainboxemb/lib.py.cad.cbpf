@@ -9,7 +9,7 @@ from forge_dev_tools.documentation import generate
 from forge_dev_tools.layout import step_name
 from forge_dev_tools.modeling_api import _load_yaml, load_contract, validate_bindings
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
-from forge_dev_tools.pages.generator import _modeling_pages
+from forge_dev_tools.pages.api_pages import write_modeling_pages
 from forge_dev_tools.pages.site_data import write_modeling_data
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -69,7 +69,7 @@ def test_s4_contract_outputs(tmp_path: Path) -> None:
     for private in ("BoxIR", "__init__", "__add__", "to_ir", "ForgeError"):
         assert private not in reference + cheatsheet
     assert json.loads(json.dumps(data)) == data
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     for category in ("primitives", "transformations", "booleans"):
         assert (tmp_path / "api" / category / "_index.md").is_file()
     root = (tmp_path / "api/_index.md").read_text(encoding="utf-8")
@@ -162,7 +162,7 @@ def test_s7_geometry_reference(tmp_path: Path) -> None:
     assert vector["constructor"] == "Vector(x: float, y: float, z: float)"
     assert [field["name"] for field in vector["fields"]] == ["x", "y", "z"]
     assert "unit_vector" in {member["name"] for member in vector["members"]}
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     api = tmp_path / "api"
     root = (api / "_index.md").read_text(encoding="utf-8")
     assert "[Geometry](geometry/)" in root
@@ -188,7 +188,7 @@ def test_s8_geometry_reference(tmp_path: Path) -> None:
     anchor = next(item for item in data["geometry_types"] if item["name"] == "Anchor")
     names = {member["name"] for member in anchor["values"]}
     assert {"CENTER", "BOTTOM", "FRONT_BOTTOM_LEFT", "TOP_RIGHT"} <= names
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     api = tmp_path / "api"
     assert (api / "geometry/anchor/index.md").is_file()
     transformations = (api / "transformations/_index.md").read_text(encoding="utf-8")
@@ -207,7 +207,7 @@ def test_rotation_overload_contract_and_pages(tmp_path: Path) -> None:
     )
     signatures = ["shape.rotate(axis, angle)", "shape.rotate(*, x=0, y=0, z=0)"]
     assert rotate["syntax"].splitlines() == signatures
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     overview = (tmp_path / "api/shape/_index.md").read_text(encoding="utf-8")
     assert " / ".join(signatures) in overview
     operations = load_contract(step)
@@ -229,7 +229,7 @@ def test_s44_named_geometry_category(tmp_path: Path) -> None:
         pytest.skip("S44 not present")
     generate(step, tmp_path)
     data = json.loads((tmp_path / "modeling.json").read_text(encoding="utf-8"))
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     api = tmp_path / "api"
     overview = (api / "shape2d/_index.md").read_text(encoding="utf-8")
     named = (api / "shape2d/named-geometry/_index.md").read_text(encoding="utf-8")
@@ -279,8 +279,8 @@ def test_material_features_have_dedicated_current_reader_categories(
     ]
     data = {"operations": operations, "step": "step0113"}
     before = json.dumps(data)
-    _modeling_pages(tmp_path / "current", data, compact_reference=True)
-    _modeling_pages(tmp_path / "history", data)
+    write_modeling_pages(tmp_path / "current", data, compact_reference=True)
+    write_modeling_pages(tmp_path / "history", data)
     assert json.dumps(data) == before
     api = tmp_path / "current/api"
     root = (api / "_index.md").read_text()
@@ -332,8 +332,8 @@ def test_current_reader_distinguishes_creators_and_receivers(tmp_path: Path) -> 
         op["evidence"] = {}
     data = {"operations": operations, "step": step_name(ROOT)}
     before = json.dumps(data)
-    _modeling_pages(tmp_path / "current", data, compact_reference=True)
-    _modeling_pages(tmp_path / "history", data)
+    write_modeling_pages(tmp_path / "current", data, compact_reference=True)
+    write_modeling_pages(tmp_path / "history", data)
     assert json.dumps(data) == before
 
     api = tmp_path / "current/api"
