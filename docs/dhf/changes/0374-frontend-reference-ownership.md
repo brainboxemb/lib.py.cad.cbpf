@@ -1,0 +1,70 @@
+# Change 0374 — Frontend reference ownership
+
+Issue #836, part of #809. Ordinary internal organization; no milestone
+advance or new modeling behavior. Implementation follows permanent
+acceptance of #834 (A03a).
+
+## Owner and design
+
+Place the existing frontend geometric-reference modules under one owner:
+
+| Existing source | Destination under references/ |
+| --- | --- |
+| named_references.py | named.py |
+| provenance.py | provenance.py |
+| construction_plane.py | construction_plane.py |
+| axis_line.py | axis_line.py |
+
+Named collections and authored contour provenance describe references;
+they are not actual SolidCraft topology. The construction plane and
+axis line convert authored scalar coordinates into neutral intent.
+Keep public AxisLine identity through the root export and API inventory.
+Do not move neutral reference semantics or backend observation here.
+
+Move the existing Shape._normalize_edges implementation into the named
+reference owner. Shape still owns operation application, ownership check,
+feature capture and root registration. The helper uses the existing
+owner's vertex/segment properties, with only a type-checking body import.
+Retain lazy collection access for each member: constructing both
+collections eagerly could introduce failures for unused ambiguous names.
+Preserve union order, exact source/index identity, wildcard expansion,
+de-duplication, diagnostic code and unchanged non-named selectors.
+Do not introduce a new selection registry, generic mixin or CAD query.
+
+```mermaid
+flowchart TD
+    Body["Shape modifier request"] --> Owned["Existing ownership check"]
+    Owned --> Named["references/named.py: normalize authored selector"]
+    Named --> Kind{"Selector kind"}
+    Kind -->|Union| Members["Resolve each member in order"]
+    Members --> Named
+    Kind -->|Vertices or profile| Collection["Read requested named collection"]
+    Collection --> Exact["Match name or exact source/index; expand wildcard"]
+    Exact -->|Invalid| Error["INVALID_EDGE_SELECTION"]
+    Exact -->|Valid| Intent["Normalized neutral Edges"]
+    Kind -->|Other| Intent
+    Intent --> Apply["Shape creates EdgeModifierIR and registers result"]
+```
+
+## Verification
+
+1. Confirm A03a permanent qualification and current DEV. Inspect direct
+   consumers and actual documentation bindings; update implementation
+   paths, not public API contracts or historical evidence.
+2. Relocate the four modules and existing edge normalization in a bounded
+   implementation. Compare definitions and algorithm against previous
+   code; verify only intended import paths and method-to-function
+   adaptation differ. No new runtime dependency from references to
+   concrete body/primitive constructors.
+3. Preserve existing named-reference tests (foreign equal contour,
+   wildcard, ordered collections, sketch move, ambiguity), plane and
+   revolution contracts. Add an independent mixed-union selector witness
+   with expected member order, duplicate-name handling and exact source
+   rejection; verify a failed application does not modify authoring roots.
+4. Update existing architecture path/import checks and software
+   architecture owner map and flow. Keep existing API, test identifiers
+   and qualification inventory unchanged. Run focused, full exact-head
+   Ready and permanent qualification. No new historical snapshot.
+
+This is preparation only. Pattern source preparation, sketch/component
+decomposition and neutral IR ownership remain separate bounded changes.
