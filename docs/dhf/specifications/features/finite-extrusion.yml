@@ -2,25 +2,18 @@ title: Finite extrusion of planar sources
 api: [features.extrude, features.extrude-sketch, primitives3d.tapered-box]
 specifications:
   - id: SPEC-EXTRUDE-EXTENT
-    refines: [REQ-002, REQ-010]
     statement: "A finite scalar follows the authored sketch normal; a negative scalar reverses it. Explicit direction uses a positive magnitude, BOTH splits the total thickness, and literal ordered interval bounds span zero. Invalid or ambiguous extents fail."
   - id: SPEC-EXTRUDE-SOURCE
-    refines: [REQ-002, REQ-014]
     statement: "Preserve the exact authored profile or explicit sketch as the neutral source, including the independent Boolean planar intent; do not replace it with a measured solid."
   - id: SPEC-EXTRUDE-EXAMPLES
     statement: "The documented finite rectangle, nested circular tube and supported rectangle/circle Boolean examples realize one closed solid with the expected signed bounds and volume; explicit XZ sketch preserves its plane. General planar regions, attached datums, through-all cuts and grid region selection are not inferred from these examples."
   - id: SPEC-EXTRUDE-DETACHED-CUT
-    refines: [REQ-002, REQ-014]
     statement: "A finite detached explicit standard-plane sketch with multiple closed regions may be subtracted as one unnamed, unshifted, non-copied tool without sketch patterns. Preserve native profile selection, symbolic extent and exact receiver; standalone multiple bodies and split receiver results are not implied."
   - id: SPEC-EXTRUDE-TAPER
-    refines: [REQ-002, REQ-010, REQ-014]
     statement: "Finite single-direction rectangle or circle extrusion accepts a signed angular expression taper_deg. Positive expands from the sketch plane; negative contracts. Literal zero retains the previous straight IR and commands. Symbolic zero remains editable. Unqualified multi-region, patterned, through-all, symmetric and interval taper are rejected."
   - id: SPEC-EXTRUDE-OWNER-LABEL
-    refines: [REQ-014, REQ-016]
     statement: "Independent component definitions may reuse local sketch and named edge operation labels. Authored labels and owner-local semantic identities remain unchanged; linked occurrences share their source definition."
   - id: SPEC-TAPERED-BOX
-    refines: [REQ-002, REQ-010, REQ-014]
     statement: "TaperedBox has a rectangular base up to from_z measured from the bottom and an inward drafted upper section with inset per side. Dimensions and inset are positive; transition lies strictly inside height and inset below half either side. Preserve the selected outer bounds anchor and symbolic height/inset."
   - id: SPEC-LOFT-COMPOSITE-DATUM
-    refines: [REQ-002, REQ-010, REQ-014]
     statement: "A current joined body with Box and finite extrusion or two-section loft operands may use an authored cardinal datum. Loft support is bounded to its two axial caps. Resolve the support from both operands and preserve symbolic extrema, not arbitrary native face selection."

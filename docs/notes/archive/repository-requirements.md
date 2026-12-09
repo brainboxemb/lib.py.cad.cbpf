@@ -1,6 +1,6 @@
-# Requirements and phases
+# Historical repository requirements and phases
 
-Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a promise that later features will be implemented. Each row has an observable acceptance criterion. Design consequences are tracked in [design-impact.md](../risks/design-impact.md).
+Original status: accepted baseline, issue #1. Archived in S131 (Change 0334); these are initial repository development requirements, not current functional library requirements. The original table and phase gates are retained for historical reference. Design consequences are recorded in [design-impact.md](../../dhf/risks/design-impact.md).
 
 | ID | Requirement | First proof | Acceptance criterion |
 | --- | --- | --- | --- |

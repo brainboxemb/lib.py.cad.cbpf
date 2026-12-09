@@ -4,22 +4,18 @@ specifications:
   - id: SPEC-SKPAT-SOURCE
     statement: Use earlier geometry in the same open Sketch. Linear, rectangular and circular pattern handles include the original; a mirror handle identifies reflected copies only.
   - id: SPEC-SKPAT-COUNTS
-    refines: [REQ-013]
     statement: Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.
   - id: SPEC-SKPAT-ALIGNMENT
     statement: Keep the original fixed while distributing copies along local directions using start, center or end alignment and optional reversal. Even centered counts have one extra copy on the authored direction side; reversal changes that side.
   - id: SPEC-SKPAT-CIRCULAR
     statement: Circular patterns distribute around a fixed local center. Full rotations divide the angle by count; partial rotations divide it by count minus one.
   - id: SPEC-SKPAT-MIRROR
-    refines: [REQ-010, REQ-013]
     statement: Reflect across local X or Y and retain distinct source and reflected curves. Chained mirrors operate on the reflected-only handle, not the original again.
   - id: SPEC-SKPAT-SUPPRESSION
     statement: Suppress selected initial generated circles in a rectangular grid, not the seed. Initial zero-based indices follow the authored local directions. Surviving instances retain their suppression across supported edits; recreated instances do not inherit it.
   - id: SPEC-SKPAT-SAVED
-    refines: [REQ-013, REQ-014]
     statement: Supported native patterns and mirrors retain associative geometry across save, reopen and parameter edits. A chained operation binds initial observed curve identities, not an automatically growing set.
   - id: SPEC-SKPAT-AUTO-SUPPRESSION
-    refines: [REQ-013, REQ-014, REQ-017]
     statement: >-
       A linear pattern with explicit auto_suppress=True still requires a valid
       positive original-inclusive initial count. For a final ordinary cut or

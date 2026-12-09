@@ -1,3 +1,9 @@
-# Step0130 — Direct component configuration
+# Step0131 — Functional specifications and verification
 
-The earlier pattern experiment (#704) was rejected. Change 0330 tests direct suppression of two independent component creation features, as offered by the native configuration table. No shared native definition requirement, patterns or new public API methods. Native four-row proof passed in run 48151784444; STEP round trips are historical feasibility evidence, not acceptance criteria. The existing named feature/table contract is extended for independent single-Box component creation; automatic cut switches remain unchanged. Public CBPF and permanent qualification passed in 48157784215 and 48244667195. Accepted source f8c6121c; see the S130 review. Keep the rejected immutable snapshot unchanged; corrected current evidence is separate. S131 is excluded.
+Change 0334, issue #702. The corrected S130 behavior is accepted and remains
+unchanged. Retire the initial repository requirements from current product
+traceability; preserve historical records. The functional specification is
+leading, with existing API, backend specification, verification and test
+links. No new modeling API or framework. Review the Box pilot and actual
+SCPF/CBPF behavior before changing any modeling contract. See the change
+record for the A01–A06 work plan and acceptance checkpoints.

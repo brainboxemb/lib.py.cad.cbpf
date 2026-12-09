@@ -82,3 +82,17 @@ before expanding the pilot into a bulk rewrite.
 Writing: apply AGENTS.md. Refer to a SolidCraft model, drawing, assembly,
 command or measured result as appropriate. Do not use vague qualifiers
 or mechanically rename machine-readable identifiers.
+
+## A01 implementation checkpoint
+
+The active source inventory contains 136 functional clauses in 25 families.
+94 clauses in 22 family files contain a one-line REQ parent list. Remove
+exactly those 94 lines, leaving every clause ID, statement, family API list,
+backend and verification record unchanged. Preserve the historical table
+and phase gates in docs/notes/archive/repository-requirements.md. The
+existing loader already supports absent parent links and an absent
+requirements file; preserve its historical validation instead of creating
+a new reader or schema. Developer context and impact analysis retain
+historical fields for old revisions; current records contain no REQ edges.
+Verify active contracts and historical compatibility in the existing
+source tests before requesting CAD qualification.
