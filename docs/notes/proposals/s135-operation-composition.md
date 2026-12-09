@@ -222,12 +222,28 @@ diameter. The nominal 51 bevels remove 407.228948 mm³. These analytic
 checks establish geometric separation for the tested dimensions, not
 CAD execution, all parameter ranges or approval of a catalog dimension.
 
-A further research probe uses the pinned MFT fixture, a single
-chamfer and one rectangular feature pattern with twelve omissions.
-It checks the original 51 bore and 16 slot-end cylinders, conical
-bevel centers, bounds, volume, saved pitch/setback edits and restore.
-The result must be recorded separately from the small-plate proof.
-The public omission and modifier-source interfaces still need review.
+[Run 48329037662](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48329037662)
+passed the pinned MFT fixture with a single chamfer and one rectangular
+feature pattern with twelve omissions. Research head
+`990ac1c9f476e19a24d5af4d60885a3ac4cca151`, fixture blob
+`da8f0de9b5413107197d27e167bf87f85b044ce9` (import adaptation only).
+It verifies all 51 bore and 16 slot-end cylinders, exact conical
+bevel centers, cylindrical wall areas, outer bounds, analytic volume,
+saved reopen, pitch 76 → 75 mm, setback 0.5 → 0.7 mm and restoration.
+Pytest 27.40 s, backend stage 27.6 s, whole focused runner 58.4 s,
+session wall 25.7 s. Static and selected module checks passed.
+Artifact 16298705084, digest
+`sha256:e98ae54a9e2caeed93143364d165bb4ea23cbcf39c003434d29d9f2c8e680f26`.
+
+The direct SolidCraft command uses the observed component and feature
+identities; the original hole/slot construction is unchanged. The
+research omission indices are original-inclusive, second direction
+varying first. This establishes that the actual MFT construction can
+receive the intended modifier pattern at the CAD boundary. It is not
+a qualified current catalog change or a public CBPF selector: the
+research seed is identified by its expected station and observed
+face adjacency. The public omission, generated-edge selection and
+modifier-source interfaces still need review.
 
 ## Concrete verification design
 
