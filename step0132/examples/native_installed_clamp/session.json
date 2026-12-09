@@ -1,0 +1,962 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.57.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "installed",
+            "expression": "0",
+            "unit": ""
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 0.0,\n  \"name\": \"installed\",\n  \"unit\": \"\",\n  \"value\": 0.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "bore",
+            "expression": "9.6 mm + installed * 0.4 mm",
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 9.6,\n  \"name\": \"bore\",\n  \"unit\": \"mm\",\n  \"value\": 9.6\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "opening",
+            "expression": "90 deg + installed * 9 deg",
+            "unit": "deg"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 90.0,\n  \"name\": \"opening\",\n  \"unit\": \"deg\",\n  \"value\": 90.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "half_open",
+            "expression": "opening / 2",
+            "unit": "deg"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 45.0,\n  \"name\": \"half_open\",\n  \"unit\": \"deg\",\n  \"value\": 45.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "inner_r",
+            "expression": "bore / 2",
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.8,\n  \"name\": \"inner_r\",\n  \"unit\": \"mm\",\n  \"value\": 4.8\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "outer_r",
+            "expression": "inner_r + 2 mm",
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 6.8,\n  \"name\": \"outer_r\",\n  \"unit\": \"mm\",\n  \"value\": 6.8\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "mid_r",
+            "expression": "(inner_r + outer_r) / 2",
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 5.8,\n  \"name\": \"mid_r\",\n  \"unit\": \"mm\",\n  \"value\": 5.8\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "outer_x",
+            "expression": "outer_r * cos(half_open)",
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.80832611207,\n  \"name\": \"outer_x\",\n  \"unit\": \"mm\",\n  \"value\": 4.80832611207\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "outer_y",
+            "expression": "outer_r * sin(half_open)",
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.80832611207,\n  \"name\": \"outer_y\",\n  \"unit\": \"mm\",\n  \"value\": 4.80832611207\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "inner_x",
+            "expression": "inner_r * cos(half_open)",
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 3.3941125497,\n  \"name\": \"inner_x\",\n  \"unit\": \"mm\",\n  \"value\": 3.3941125497\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "inner_y",
+            "expression": "inner_r * sin(half_open)",
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 3.3941125497,\n  \"name\": \"inner_y\",\n  \"unit\": \"mm\",\n  \"value\": 3.3941125497\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "lip_x",
+            "expression": "mid_r * cos(half_open)",
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.10121933088,\n  \"name\": \"lip_x\",\n  \"unit\": \"mm\",\n  \"value\": 4.10121933088\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "lip_y",
+            "expression": "mid_r * sin(half_open)",
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.10121933088,\n  \"name\": \"lip_y\",\n  \"unit\": \"mm\",\n  \"value\": 4.10121933088\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "plane": "XY",
+            "name": "ClampProfile"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"name\": \"ClampProfile\",\n  \"projected\": null,\n  \"sketch\": 1,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.center_point",
+          "params": {
+            "center": [
+              0,
+              0
+            ],
+            "start": [
+              "outer_x",
+              "outer_y"
+            ],
+            "end": [
+              "outer_x",
+              "-outer_y"
+            ],
+            "clockwise": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k1\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k1\"\n    ],\n    \"curves\": [\n      \"a1\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p1\",\n      \"p2\",\n      \"a1.center\"\n    ]\n  },\n  \"curves\": [\n    \"a1\"\n  ],\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.center_point",
+          "params": {
+            "center": [
+              "lip_x",
+              "-lip_y"
+            ],
+            "start": [
+              "outer_x",
+              "-outer_y"
+            ],
+            "end": [
+              "inner_x",
+              "-inner_y"
+            ],
+            "clockwise": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a2\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p3\",\n      \"p4\",\n      \"p5\"\n    ]\n  },\n  \"curves\": [\n    \"a2\"\n  ],\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.center_point",
+          "params": {
+            "center": [
+              0,
+              0
+            ],
+            "start": [
+              "inner_x",
+              "-inner_y"
+            ],
+            "end": [
+              "inner_x",
+              "inner_y"
+            ],
+            "clockwise": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k2\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k2\"\n    ],\n    \"curves\": [\n      \"a3\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p6\",\n      \"p7\",\n      \"a3.center\"\n    ]\n  },\n  \"curves\": [\n    \"a3\"\n  ],\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.center_point",
+          "params": {
+            "center": [
+              "lip_x",
+              "lip_y"
+            ],
+            "start": [
+              "inner_x",
+              "inner_y"
+            ],
+            "end": [
+              "outer_x",
+              "outer_y"
+            ],
+            "clockwise": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a4\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p8\",\n      \"p9\",\n      \"p10\"\n    ]\n  },\n  \"curves\": [\n    \"a4\"\n  ],\n  \"sketch\": {\n    \"dof\": 0,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 1,\n  \"sketch\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.extrude",
+          "params": {
+            "sketch": 1,
+            "distance": 12,
+            "operation": "new",
+            "body_name": "Clamp"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Clamp\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Clamp\"\n  ],\n  \"feature\": 2,\n  \"ms\": 57.60583,\n  \"name\": \"Extrude1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "config.configure",
+          "params": {
+            "params": [
+              "installed"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": \"Default\",\n  \"columns\": [\n    \"param:installed\"\n  ],\n  \"matches\": true,\n  \"rows\": [\n    {\n      \"id\": 3,\n      \"name\": \"Default\",\n      \"values\": {\n        \"param:installed\": \"0\"\n      }\n    }\n  ],\n  \"rules\": [],\n  \"style_error\": null,\n  \"style_status\": [],\n  \"targets\": [\n    {\n      \"key\": \"param:installed\",\n      \"label\": \"param:installed\",\n      \"target\": {\n        \"param\": \"installed\"\n      }\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "config.row",
+          "params": {
+            "name": "Default",
+            "rename": "Normal"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": \"Normal\",\n  \"columns\": [\n    \"param:installed\"\n  ],\n  \"matches\": true,\n  \"rows\": [\n    {\n      \"id\": 3,\n      \"name\": \"Normal\",\n      \"values\": {\n        \"param:installed\": \"0\"\n      }\n    }\n  ],\n  \"rules\": [],\n  \"style_error\": null,\n  \"style_status\": [],\n  \"targets\": [\n    {\n      \"key\": \"param:installed\",\n      \"label\": \"param:installed\",\n      \"target\": {\n        \"param\": \"installed\"\n      }\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "config.row",
+          "params": {
+            "name": "Normal",
+            "values": {
+              "param:installed": "0"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": \"Normal\",\n  \"columns\": [\n    \"param:installed\"\n  ],\n  \"matches\": true,\n  \"rows\": [\n    {\n      \"id\": 3,\n      \"name\": \"Normal\",\n      \"values\": {\n        \"param:installed\": \"0\"\n      }\n    }\n  ],\n  \"rules\": [],\n  \"style_error\": null,\n  \"style_status\": [],\n  \"targets\": [\n    {\n      \"key\": \"param:installed\",\n      \"label\": \"param:installed\",\n      \"target\": {\n        \"param\": \"installed\"\n      }\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "config.rule",
+          "params": {
+            "rule": {
+              "id": "installed_drive",
+              "name": "Installed",
+              "enabled": false,
+              "condition": {
+                "type": "always"
+              },
+              "effect": {
+                "type": "drive_parameter",
+                "parameter": "installed",
+                "expression": "1"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": \"Normal\",\n  \"columns\": [\n    \"param:installed\"\n  ],\n  \"matches\": true,\n  \"rows\": [\n    {\n      \"id\": 3,\n      \"name\": \"Normal\",\n      \"values\": {\n        \"param:installed\": \"0\"\n      }\n    }\n  ],\n  \"rules\": [\n    {\n      \"condition\": {\n        \"type\": \"always\"\n      },\n      \"effect\": {\n        \"expression\": \"1\",\n        \"parameter\": \"installed\",\n        \"type\": \"drive_parameter\"\n      },\n      \"enabled\": false,\n      \"id\": \"installed_drive\",\n      \"length_unit\": \"mm\",\n      \"name\": \"Installed\"\n    }\n  ],\n  \"style_error\": null,\n  \"style_status\": [],\n  \"targets\": [\n    {\n      \"key\": \"param:installed\",\n      \"label\": \"param:installed\",\n      \"target\": {\n        \"param\": \"installed\"\n      }\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "config.activate",
+          "params": {
+            "row": "Normal"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": \"Normal\",\n  \"columns\": [\n    \"param:installed\"\n  ],\n  \"errors\": [],\n  \"matches\": true,\n  \"rows\": [\n    {\n      \"id\": 3,\n      \"name\": \"Normal\",\n      \"values\": {\n        \"param:installed\": \"0\"\n      }\n    }\n  ],\n  \"rules\": [\n    {\n      \"condition\": {\n        \"type\": \"always\"\n      },\n      \"effect\": {\n        \"expression\": \"1\",\n        \"parameter\": \"installed\",\n        \"type\": \"drive_parameter\"\n      },\n      \"enabled\": false,\n      \"id\": \"installed_drive\",\n      \"length_unit\": \"mm\",\n      \"name\": \"Installed\"\n    }\n  ],\n  \"style_error\": null,\n  \"style_status\": [],\n  \"styles\": [],\n  \"targets\": [\n    {\n      \"key\": \"param:installed\",\n      \"label\": \"param:installed\",\n      \"target\": {\n        \"param\": \"installed\"\n      }\n    }\n  ],\n  \"trace\": [\n    {\n      \"effect\": {\n        \"expression\": \"1\",\n        \"parameter\": \"installed\",\n        \"type\": \"drive_parameter\"\n      },\n      \"id\": \"installed_drive\",\n      \"matched\": false,\n      \"name\": \"Installed\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 27,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.101219330881976,\n          6.800000000000001,\n          12.000000000000004\n        ],\n        \"min\": [\n          -6.800000000000001,\n          -6.800000000000001,\n          -5.878304635907296e-16\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Clamp\",\n      \"volume_mm3\": 693.6636579126261\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 693.6636579126261\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0132/native-workers/worker-4/examples/native_installed_clamp/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 28,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 31860,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0132/native-workers/worker-4/examples/native_installed_clamp/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

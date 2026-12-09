@@ -1,0 +1,145 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.57.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0132/native-workers/worker-3/examples/drawing_native/memory.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"artifact\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0132/native-workers/worker-3/examples/drawing_native/memory.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "drawing.open",
+          "params": {
+            "drawing": "088kctd8pzvqk"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"font\": \"\",\n  \"font_fallbacks\": [],\n  \"font_note\": null,\n  \"id\": \"088kctd8pzvqk\",\n  \"language\": \"en\",\n  \"length_format\": \"decimal\",\n  \"line_group\": \"0.5\",\n  \"name\": \"Technical\",\n  \"parts_lists\": [],\n  \"placed_symbols\": [],\n  \"projection\": \"third\",\n  \"properties\": {\n    \"author\": \"CBPF\"\n  },\n  \"revisions\": {\n    \"issued\": [],\n    \"next\": \"1\",\n    \"numbering\": {\n      \"start\": 1\n    },\n    \"rows\": [\n      {\n        \"checker\": \"\",\n        \"date\": \"\",\n        \"description\": \"\",\n        \"designer\": \"\",\n        \"hidden\": true,\n        \"revision\": \"A\",\n        \"row\": \"6bgsw0g2vewke\"\n      }\n    ],\n    \"tags\": []\n  },\n  \"sheets\": [\n    {\n      \"documents\": {\n        \"component\": 1,\n        \"source\": \"4fbdtf686t5yc\"\n      },\n      \"dpi\": 300.0,\n      \"excluded\": {\n        \"count\": false,\n        \"print\": false\n      },\n      \"id\": \"by2kw17z0zcpz\",\n      \"images\": [],\n      \"line_group\": null,\n      \"name\": \"Sheet 1\",\n      \"notes\": [\n        \"2j7wcm7e191zb\"\n      ],\n      \"orientation\": \"landscape\",\n      \"revision_tags\": [],\n      \"size_mm\": [\n        297.0,\n        210.0\n      ],\n      \"tables\": [],\n      \"title_block\": {\n        \"cell_line_mm\": 0.35,\n        \"cells\": [\n          {\n            \"kind\": {\n              \"text\": {\n                \"align\": \"left\",\n                \"cap_mm\": 5.0,\n                \"content\": [\n                  {\n                    \"field\": {\n                      \"format\": {\n                        \"decimals\": null,\n                        \"unit\": null\n                      },\n                      \"key\": \"name\",\n                      \"source\": \"component\"\n                    }\n                  }\n                ],\n                \"fit\": {\n                  \"max_chars\": 25,\n                  \"wide_max_chars\": 30,\n                  \"wrap\": false\n                }\n              }\n            },\n            \"label\": {\n              \"cap_mm\": 2.5,\n              \"text\": \"Title\"\n            },\n            \"name\": \"title\",\n            \"rect_mm\": [\n              -180.0,\n              0.0,\n              -68.0,\n              14.0\n            ]\n          },\n          {\n            \"kind\": {\n              \"text\": {\n                \"align\": \"left\",\n                \"cap_mm\": 5.0,\n                \"content\": [\n                  {\n                    \"field\": {\n                      \"format\": {\n                        \"decimals\": null,\n                        \"unit\": null\n                      },\n                      \"key\": \"number\",\n                      \"source\": \"drawing\"\n                    }\n                  }\n                ],\n                \"fit\": {\n                  \"max_chars\": 16,\n                  \"wide_max_chars\": null,\n                  \"wrap\": false\n                }\n              }\n            },\n            \"label\": {\n              \"cap_mm\": 2.5,\n              \"text\": \"Identification number\"\n            },\n            \"name\": \"identification_number\",\n            \"rect_mm\": [\n              -68.0,\n              0.0,\n              0.0,\n              14.0\n            ]\n          },\n          {\n            \"kind\": {\n              \"text\": {\n                \"align\": \"left\",\n                \"cap_mm\": 3.5,\n                \"content\": [\n                  {\n                    \"field\": {\n                      \"format\": {\n                        \"decimals\": null,\n                        \"unit\": null\n                      },\n                      \"key\": \"designer\",\n                      \"source\": \"revision\"\n                    }\n                  }\n                ],\n                \"fit\": {\n                  \"max_chars\": 20,\n                  \"wide_max_chars\": null,\n                  \"wrap\": false\n                }\n              }\n            },\n            \"label\": {\n              \"cap_mm\": 2.5,\n              \"text\": \"Created by\"\n            },\n            \"name\": \"created_by\",\n            \"rect_mm\": [\n              -180.0,\n              14.0,\n              -121.0,\n              24.0\n            ]\n          },\n          {\n            \"kind\": {\n              \"text\": {\n                \"align\": \"left\",\n                \"cap_mm\": 3.5,\n                \"content\": [\n                  {\n                    \"field\": {\n                      \"format\": {\n                        \"decimals\": null,\n                        \"unit\": null\n                      },\n                      \"key\": \"checker\",\n                      \"source\": \"revision\"\n                    }\n                  }\n                ],\n                \"fit\": {\n                  \"max_chars\": 20,\n                  \"wide_max_chars\": null,\n                  \"wrap\": false\n                }\n              }\n            },\n            \"label\": {\n              \"cap_mm\": 2.5,\n              \"text\": \"Approved by\"\n            },\n            \"name\": \"approved_by\",\n            \"rect_mm\": [\n              -121.0,\n              14.0,\n              -62.0,\n              24.0\n            ]\n          },\n          {\n            \"kind\": {\n              \"text\": {\n                \"align\": \"left\",\n                \"cap_mm\": 3.5,\n                \"content\": [\n                  {\n                    \"field\": {\n                      \"format\": {\n                        \"decimals\": null,\n                        \"unit\": null\n                      },\n                      \"key\": \"date\",\n                      \"source\": \"revision\"\n                    }\n                  }\n                ],\n                \"fit\": {\n                  \"max_chars\": 10,\n                  \"wide_max_chars\": null,\n                  \"wrap\": false\n                }\n              }\n            },\n            \"label\": {\n              \"cap_mm\": 2.5,\n              \"text\": \"Date of issue\"\n            },\n            \"name\": \"date_of_issue\",\n            \"rect_mm\": [\n              -62.0,\n              14.0,\n              -30.0,\n              24.0\n            ]\n          },\n          {\n            \"kind\": {\n              \"text\": {\n                \"align\": \"centre\",\n                \"cap_mm\": 3.5,\n                \"content\": [\n                  {\n                    \"field\": {\n                      \"format\": {\n                        \"decimals\": null,\n                        \"unit\": null\n                      },\n                      \"key\": \"number\",\n                      \"source\": \"sheet\"\n                    }\n                  },\n                  {\n                    \"text\": \"/\"\n                  },\n                  {\n                    \"field\": {\n                      \"format\": {\n                        \"decimals\": null,\n                        \"unit\": null\n                      },\n                      \"key\": \"count\",\n                      \"source\": \"sheet\"\n                    }\n                  }\n                ],\n                \"fit\": {\n                  \"max_chars\": 9,\n                  \"wide_max_chars\": null,\n                  \"wrap\": false\n                }\n              }\n            },\n            \"label\": {\n              \"cap_mm\": 2.5,\n              \"text\": \"Sheet\"\n            },\n            \"name\": \"sheet\",\n            \"rect_mm\": [\n              -30.0,\n              14.0,\n              0.0,\n              24.0\n            ]\n          },\n          {\n            \"kind\": {\n              \"text\": {\n                \"align\": \"left\",\n                \"cap_mm\": 3.5,\n                \"content\": [\n                  {\n                    \"field\": {\n                      \"format\": {\n                        \"decimals\": null,\n                        \"unit\": null\n                      },\n                      \"key\": \"material\",\n                      \"source\": \"component\"\n                    }\n                  }\n                ],\n                \"fit\": {\n                  \"max_chars\": null,\n                  \"wide_max_chars\": null,\n                  \"wrap\": false\n                }\n              }\n            },\n            \"label\": {\n              \"cap_mm\": 2.5,\n              \"text\": \"Material\"\n            },\n            \"name\": \"material\",\n            \"rect_mm\": [\n              -180.0,\n              24.0,\n              -100.0,\n              34.0\n            ]\n          },\n          {\n            \"kind\": {\n              \"text\": {\n                \"align\": \"left\",\n                \"cap_mm\": 3.5,\n                \"content\": [\n                  {\n                    \"field\": {\n                      \"format\": {\n                        \"decimals\": null,\n                        \"unit\": null\n                      },\n                      \"key\": \"finish\",\n                      \"source\": \"component\"\n                    }\n                  }\n                ],\n                \"fit\": {\n                  \"max_chars\": null,\n                  \"wide_max_chars\": null,\n                  \"wrap\": false\n                }\n              }\n            },\n            \"label\": {\n              \"cap_mm\": 2.5,\n              \"text\": \"Finish\"\n            },\n            \"name\": \"finish\",\n            \"rect_mm\": [\n              -100.0,\n              24.0,\n              -30.0,\n              34.0\n            ]\n          },\n          {\n            \"kind\": {\n              \"text\": {\n                \"align\": \"centre\",\n                \"cap_mm\": 3.5,\n                \"content\": [\n                  {\n                    \"field\": {\n                      \"format\": {\n                        \"decimals\": null,\n                        \"unit\": null\n                      },\n                      \"key\": \"mass\",\n                      \"source\": \"component\"\n                    }\n                  }\n                ],\n                \"fit\": {\n                  \"max_chars\": null,\n                  \"wide_max_chars\": null,\n                  \"wrap\": false\n                }\n              }\n            },\n            \"label\": {\n              \"cap_mm\": 2.5,\n              \"text\": \"Mass\"\n            },\n            \"name\": \"mass\",\n            \"rect_mm\": [\n              -30.0,\n              24.0,\n              0.0,\n              34.0\n            ]\n          },\n          {\n            \"kind\": {\n              \"text\": {\n                \"align\": \"left\",\n                \"cap_mm\": 3.5,\n                \"content\": [\n                  {\n                    \"field\": {\n                      \"format\": {\n                        \"decimals\": null,\n                        \"unit\": null\n                      },\n                      \"key\": \"organization\",\n                      \"source\": \"drawing\"\n                    }\n                  }\n                ],\n                \"fit\": {\n                  \"max_chars\": null,\n                  \"wide_max_chars\": null,\n                  \"wrap\": true\n                }\n              }\n            },\n            \"label\": {\n              \"cap_mm\": 2.5,\n              \"text\": \"Legal owner\"\n            },\n            \"name\": \"legal_owner\",\n            \"rect_mm\": [\n              -180.0,\n              34.0,\n              -100.0,\n              49.0\n            ]\n          },\n          {\n            \"kind\": {\n              \"text\": {\n                \"align\": \"left\",\n                \"cap_mm\": 2.5,\n                \"content\": [],\n                \"fit\": {\n                  \"max_chars\": null,\n                  \"wide_max_chars\": null,\n                  \"wrap\": true\n                }\n              }\n            },\n            \"label\": {\n              \"cap_mm\": 2.5,\n              \"text\": \"General tolerances\"\n            },\n            \"name\": \"general_tolerances\",\n            \"rect_mm\": [\n              -100.0,\n              34.0,\n              -30.0,\n              49.0\n            ]\n          },\n          {\n            \"kind\": \"projection_symbol\",\n            \"label\": {\n              \"cap_mm\": 2.5,\n              \"text\": \"Projection\"\n            },\n            \"name\": \"projection\",\n            \"rect_mm\": [\n              -30.0,\n              34.0,\n              0.0,\n              49.0\n            ]\n          }\n        ],\n        \"outline_line_mm\": 0.7,\n        \"size_mm\": [\n          180.0,\n          49.0\n        ]\n      },\n      \"title_block_cells\": [\n        {\n          \"name\": \"title\",\n          \"text\": \"Technical plate\",\n          \"value\": \"Plate\"\n        },\n        {\n          \"name\": \"identification_number\",\n          \"text\": \"Plate\"\n        },\n        {\n          \"name\": \"created_by\",\n          \"text\": \"\"\n        },\n        {\n          \"name\": \"approved_by\",\n          \"text\": \"\"\n        },\n        {\n          \"name\": \"date_of_issue\",\n          \"text\": \"\"\n        },\n        {\n          \"name\": \"sheet\",\n          \"text\": \"1/1\"\n        },\n        {\n          \"name\": \"material\",\n          \"text\": \"Default\"\n        },\n        {\n          \"name\": \"finish\",\n          \"text\": \"\"\n        },\n        {\n          \"name\": \"mass\",\n          \"text\": \"0.04 kg\"\n        },\n        {\n          \"name\": \"legal_owner\",\n          \"text\": \"\"\n        },\n        {\n          \"name\": \"general_tolerances\",\n          \"text\": \"Unless stated: linear \u00b10.2 mm, angles \u00b10.5\u00b0. Break sharp edges 0.2 mm.\",\n          \"value\": \"\"\n        }\n      ],\n      \"title_block_overrides\": {\n        \"general_tolerances\": \"Unless stated: linear \u00b10.2 mm, angles \u00b10.5\u00b0. Break sharp edges 0.2 mm.\",\n        \"title\": \"Technical plate\"\n      },\n      \"views\": [\n        {\n          \"balloons\": [],\n          \"dimensions\": [\n            \"36hgyfv633f6s\"\n          ],\n          \"id\": \"43j7k0mt104sb\",\n          \"kind\": \"base\",\n          \"label\": \"Front\",\n          \"notes\": []\n        },\n        {\n          \"balloons\": [],\n          \"dimensions\": [],\n          \"id\": \"bm7kjfnf502vh\",\n          \"kind\": \"projected\",\n          \"label\": \"Right of Front\",\n          \"notes\": [],\n          \"parent\": \"43j7k0mt104sb\",\n          \"side\": \"right\"\n        },\n        {\n          \"balloons\": [],\n          \"dimensions\": [\n            \"1eg7hxma3c2d9\",\n            \"986yv5k56wj0x\"\n          ],\n          \"id\": \"et9wfay0xrt5x\",\n          \"kind\": \"projected\",\n          \"label\": \"Above Front\",\n          \"notes\": [],\n          \"parent\": \"43j7k0mt104sb\",\n          \"side\": \"above\"\n        },\n        {\n          \"balloons\": [],\n          \"dimensions\": [],\n          \"id\": \"97fh1zzbjtfcw\",\n          \"kind\": \"base\",\n          \"label\": \"Iso front right\",\n          \"notes\": []\n        }\n      ]\n    }\n  ],\n  \"sources\": [\n    {\n      \"id\": \"4fbdtf686t5yc\"\n    }\n  ],\n  \"symbols\": [],\n  \"tangent_edges\": \"hide\",\n  \"units\": \"follow_model\",\n  \"updates\": \"automatic\",\n  \"view_letters\": {\n    \"given\": 2,\n    \"reuse\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "drawing.close",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"closed\": \"088kctd8pzvqk\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
