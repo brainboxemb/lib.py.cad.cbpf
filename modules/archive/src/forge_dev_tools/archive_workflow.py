@@ -146,9 +146,7 @@ def archive_checkout(
         check=True,
     )
     if not prior:
-        # S136 recovery inserts the two actual historical closures before S136.
-        first = "step0134" if recovery and step == "step0136" else step
-        _output(new_step=first)
+        _output(new_step=step)
 
 
 def _output(**values: str) -> None:

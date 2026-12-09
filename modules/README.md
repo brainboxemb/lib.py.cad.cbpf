@@ -17,6 +17,34 @@ without forwarding modules or duplicate files.
 | ci | Software change classification |
 | merge-policy | Owner-authorized integration policy (separate trusted workflow) |
 
+## Module dependencies
+
+The arrows point from a module to the internal packages it imports or
+installs. The declarations in each pyproject.toml are authoritative.
+
+```mermaid
+flowchart TD
+    Build["build: execute qualification"] --> Common["common: shared identity and evidence"]
+    Build --> Verification["verification: test and result relationships"]
+    Build --> Documentation["documentation: API and specification extraction"]
+    Verification --> Common
+    Verification --> Documentation
+    Documentation --> Common
+    Archive["archive: snapshot and maintenance"] --> Common
+    Pages["pages: render qualified evidence"] --> Archive
+    Pages --> Verification
+    Pages --> Documentation
+    Pages --> Common
+    CI["ci: classify changes and dispatch workflows"]
+    Merge["merge-policy: trusted integration"]
+```
+
+CI and merge-policy are standalone distributions. Pages does not import
+the build runner or the product; archive does not execute CAD. The build
+module consumes documentation and verification tools, not publication
+tools. Each owner has one source root, one test root and declared dependencies.
+The archived S83/S84 migration proofs remain data, not active tests.
+
 Current CI runs the qualification tools directly from their four source
 roots. It installs their declared external dependencies, not local wheels.
 The product is still installed in the development and clean environments.
