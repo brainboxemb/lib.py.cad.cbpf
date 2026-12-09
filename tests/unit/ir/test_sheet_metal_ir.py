@@ -16,7 +16,7 @@ from cbpf.ir.sheet_metal import (
     SheetPerforateIR,
     SheetRuleIR,
 )
-from cbpf.ir.sketch import Rectangle2DIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, OpenChainIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Edges, Faces, Plane
 
@@ -234,3 +234,26 @@ def test_sheet_rejects_unqualified_edge_kinds(edges):
     for operation in (SheetEdgeFlangeIR, SheetHemIR):
         with pytest.raises(ForgeError, match="cardinal sheet edge pairs"):
             operation(blank, edges, 12)
+
+
+def test_sheet_path_flange_identity_does_not_imply_pattern_eligibility():
+    """Given: A sheet and a valid open path flange.
+    When: Match its exact operation result.
+    Then: Identify the operation without admitting it as a pattern seed.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    path = SketchIR(
+        "Path",
+        Plane.XZ,
+        (),
+        open_chain=OpenChainIR(((40, 2), (40, 14)), (LineSegmentIR("path1"),)),
+    )
+    flange = ShapeIR(SheetPathFlangeIR(blank, (40, 0, 2), path, 3))
+    (matched,) = operation_matches(flange, flange)
+    assert matched is flange
+    assert not is_pattern_source(flange)

@@ -1,8 +1,9 @@
 # Change 0366 — Operation reference eligibility
 
 Issue #807; architecture proposal #784, integrated by #786.
-Status: proposed functional change; implementation follows permanent
-qualification of internal preparation #800. No change to active_step yet.
+Status: S136 implementation candidate; full Ready and permanent
+qualification and archive pending. The candidate sets active_step to
+step0136; this is not evidence of acceptance.
 
 ## Objective
 
@@ -15,7 +16,9 @@ The behavior-preserving preparation #800 extracted exact matches from
 the existing receiver history. Full Ready run 48338908293 passed
 at adfcdd9e / c0216811 (1684 unit, 164 source integration, 544 SolidCraft
 cases). It integrated through the repository policy at a221c0487.
-Permanent qualification is a separate checkpoint.
+Permanent run 48339997947 validated and adopted the exact Ready evidence;
+Extended 48340391010 passed. Published current/step0133/adoption.json
+binds the tested tree and accepted source. No S133 snapshot was rewritten.
 
 ## Scope and compatibility
 
@@ -81,3 +84,13 @@ Do not claim geometry qualification from an IR-only witness.
 No evidence for the proposed new source behavior is claimed in this
 record. The four research-only modifier-pattern constructions in #789
 prove SolidCraft feasibility, not the public CBPF contract.
+
+## Candidate source feedback
+
+Run 48341011235 on 78545691 passed static, 1699 unit tests and API
+checks (31.8 s focused runner). The fifteen added collected cases
+include eight modifier/mode selections, four invalid frontend cases,
+two explicit backend refusals and one dual-role ambiguity case. Existing
+receiver history and sheet tests gained exact identity/policy assertions.
+The preceding attempt stopped at one Ruff formatting difference; it
+did not execute tests. The full qualification is still required.
