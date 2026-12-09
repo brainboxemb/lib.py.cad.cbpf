@@ -2,11 +2,11 @@
   "id": "primitives3d.tube",
   "name": "Tube",
   "form": "function",
-  "summary": "Create a native round hollow section.",
-  "description": "Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.",
+  "summary": "Create a circular tube with both ends open.",
+  "description": "Create a round hollow section with a constant wall thickness and both ends open. The outer diameter and axial length define the outside of the tube; the wall thickness is measured radially inward.\n\n**Dimensions.** All dimensions are in millimeters and must be positive. The wall thickness must be less than half the outer diameter. For example, an outer diameter of 40 mm and a wall thickness of 2 mm give an inner diameter of 36 mm.\n\n**Axis and origin.** Select Axis.X, Axis.Y or Axis.Z to orient the tube. Anchor selects a point on the outer bounding box as the local origin. The wall is formed inward without changing the outside dimensions or the selected origin.",
   "usage": [
     {
-      "description": "Create a hollow section.",
+      "description": "Create a circular tube with both ends open.",
       "code": "from cbpf import Tube\n\nmodel = Tube(d=40, wall=2, h=30)\n"
     }
   ],
@@ -46,14 +46,14 @@
       "kind": "keyword-only",
       "default": "Anchor.CENTER",
       "default_kind": "symbol",
-      "description": "Outer bounds datum at the authored origin."
+      "description": "Point on the outer bounding box placed at the local origin."
     }
   ],
   "returns": "Shape",
-  "return_description": "One hollow solid with editable native history.",
+  "return_description": "One hollow solid with editable dimensions.",
   "examples": [
     {
-      "name": "Tube example",
+      "name": "Circular tube",
       "file": "examples/tube_round/model.py",
       "expected_file": "examples/tube_round/expected-ir.yml"
     }

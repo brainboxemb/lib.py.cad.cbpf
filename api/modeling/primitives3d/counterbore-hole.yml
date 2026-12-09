@@ -2,11 +2,11 @@
   "id": "primitives3d.counterbore-hole",
   "name": "CounterboreHole",
   "form": "constructor",
-  "summary": "Create a cylindrical head recess above the drill.",
-  "description": "Create a cylindrical head recess above the drill. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.",
+  "summary": "Create a drilled hole with a larger cylindrical head recess.",
+  "description": "Create a drilled hole with a flat-bottomed cylindrical recess for a fastener head.\n\n**Dimensions.** Specify exactly one of d and r for the drill and exactly one of counterbore_d and counterbore_r for the recess. The recess diameter must exceed the drill diameter. The recess depth must be positive and, for a blind hole, less than the drill depth.\n\n**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.\n\n**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.",
   "usage": [
     {
-      "description": "Drill the named plate.",
+      "description": "Create the hole in a 10 mm thick plate.",
       "code": "from cbpf import Box, CounterboreHole, Vector\n\nmodel = Box(60, 40, 10, name=\"Plate\") + CounterboreHole(\n    d=6, counterbore_d=12, counterbore_depth=3, direction=Vector(0, 0, -1)\n).at(0, 0, 5)\n"
     }
   ],
@@ -56,22 +56,22 @@
       "name": "through_all",
       "type": "bool | None",
       "kind": "keyword-only",
-      "description": "True for through-all. Omit both extent arguments for through-all; False requires a positive depth. Do not combine True with depth.",
+      "description": "True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.",
       "default": null
     },
     {
       "name": "direction",
       "type": "Axis | Vector | None",
       "kind": "keyword-only",
-      "description": "Optional drilling direction. If omitted, the receiving surface determines the inward direction at execution.",
+      "description": "Drilling direction. If omitted, the receiving surface determines the inward direction.",
       "default": null
     }
   ],
   "returns": "Hole",
-  "return_description": "A hole operation awaiting placement.",
+  "return_description": "A hole definition that must be positioned before it is applied to a body.",
   "examples": [
     {
-      "name": "hole_counterbore",
+      "name": "Counterbored hole",
       "file": "examples/hole_counterbore/model.py",
       "expected_file": "examples/hole_counterbore/expected-ir.yml"
     }

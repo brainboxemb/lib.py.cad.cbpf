@@ -2,24 +2,36 @@ id: primitives3d.hole-on
 name: 'on'
 form: method
 receiver: hole
-summary: Place a native hole on an actual planar face.
+summary: Position a hole on a planar face.
 description: |
-  Select the exact receiver's Face, or its unambiguous cardinal datum.
-  Offsets x and y are local to the attached native face sketch. By default
-  drill into the face; an explicit direction is passed to the native single
-  hole. The sketch point follows upstream face and parameter changes.
-  A local TOP datum on a composed receiver selects the unique highest
-  outward planar support in its authored local direction, as observed by
-  the backend. Explicit Face selection still requires a unique normal
-  match. Equal-height highest faces, missing support and different
-  receiver snapshots are rejected.
-  Independent sketches on Plane.XY support local top and bottom after
-  positive or negative extrusion. The selected outward cap determines the
-  inward drilling direction, not the sign of the extrusion. A bottom face
-  has reversed local Y relative to XY; use y=-world_y for a matching point
-  on an unshifted XY extrusion. Other extrusion planes and general rotated
-  local references remain unqualified.
-  Keep the placed Hole in a variable to use it directly as a pattern source.
+  Position a hole on a planar face of the body, using a Face or a
+  supported reference such as plate.top. Use x and y to specify
+  offsets in the coordinate system of that face. The default drilling
+  direction is into the face; an explicit direction can be supplied
+  to the hole constructor.
+
+  **Parameter changes.** The hole position follows changes to the
+  supporting face and its position parameters.
+
+  **Face selection.** On a combined body, a local top reference selects
+  the unique highest outward-facing planar surface in the body's local
+  top direction. A Face selector requires a unique face matching its
+  normal. Missing faces, equal-height highest faces and references to
+  a different body version are rejected.
+
+  **Extruded plates.** For independent sketches in Plane.XY, both the
+  top and bottom faces of positive and negative extrusions can be used.
+  The selected face determines the drilling direction. On the bottom
+  face, the local Y direction is reversed relative to the XY plane.
+  For an unshifted extrusion, a hole at XY coordinates (10, 5) therefore
+  uses x=10 and y=-5 on its bottom face.
+
+  Other extrusion planes and general rotated local references have
+  not yet been verified.
+
+  **Repeated holes.** Keep the placed hole in a variable if it will be
+  used as the source of a feature pattern. Apply the hole using + to
+  the same body from which the face was selected.
 usage:
   - description: Drill a plate using a face-relative entry.
     code: |
@@ -39,11 +51,11 @@ usage:
           d=5.5, countersink_d=10.5, countersink_angle=90, through_all=True
       ).on(plate.bottom, x=10, y=-5)
 parameters:
-  - {name: target, type: "Face | Reference", description: Exact receiver face or cardinal datum.}
-  - {name: x, type: Scalar, kind: keyword-only, default: 0, description: Face-local X offset in mm.}
-  - {name: y, type: Scalar, kind: keyword-only, default: 0, description: Face-local Y offset in mm.}
+  - {name: target, type: "Face | Reference", description: Planar face or supported reference of the body being drilled.}
+  - {name: x, type: Scalar, kind: keyword-only, default: 0, description: X offset in the face coordinate system, in mm.}
+  - {name: y, type: Scalar, kind: keyword-only, default: 0, description: Y offset in the face coordinate system, in mm.}
 returns: PlacedHole
-return_description: Placed operation; apply it using + to the exact receiver.
+return_description: A positioned hole to apply with + to the body from which the face was selected.
 examples:
   - name: Face hole
     file: examples/hole_face/model.py

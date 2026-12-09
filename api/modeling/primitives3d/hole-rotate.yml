@@ -3,11 +3,11 @@
   "name": "rotate",
   "form": "method",
   "receiver": "placed_hole",
-  "summary": "Rotate all entries and drill directions about the first entry in XYZ order.",
-  "description": "Rotate all entries and drill directions about the first entry in XYZ order. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.",
+  "summary": "Rotate hole entries and drilling directions around the first entry.",
+  "description": "Rotate a freely placed hole or group about its first entry. The first entry stays fixed, and other entries and all drilling directions rotate with it. When multiple angles are supplied, the rotations are applied in X, Y and Z order in the owning coordinate system. The original hole or group is unchanged.\n\nSpecify either a principal axis and angle or the individual axis angles in degrees. Apply the resulting hole or group to a body using +.\n\n**Limitations.** Holes attached to a particular face cannot be copied, moved, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.",
   "usage": [
     {
-      "description": "Author one reusable pair.",
+      "description": "Position and reuse a pair of holes 10 mm apart.",
       "code": "from cbpf import Box, Hole, Vector\n\nseat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(\n    d=6, direction=Vector(0, 0, -1)\n).at(10, 0, 0)\nmodel = Box(60, 40, 10, name=\"Plate\") + seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)\n"
     }
   ],
@@ -16,38 +16,38 @@
       "name": "axis",
       "type": "Axis | None",
       "default": null,
-      "description": "Principal owner axis."
+      "description": "Principal axis in the owning coordinate system."
     },
     {
       "name": "angle",
       "type": "float | None",
       "default": null,
-      "description": "Fixed degrees with axis."
+      "description": "Fixed rotation angle in degrees about axis."
     },
     {
       "name": "x",
       "type": "float | None",
       "kind": "keyword-only",
       "default": null,
-      "description": "Fixed degrees around owner X."
+      "description": "Fixed rotation angle in degrees about the owning X axis."
     },
     {
       "name": "y",
       "type": "float | None",
       "kind": "keyword-only",
       "default": null,
-      "description": "Fixed degrees around owner Y."
+      "description": "Fixed rotation angle in degrees about the owning Y axis."
     },
     {
       "name": "z",
       "type": "float | None",
       "kind": "keyword-only",
       "default": null,
-      "description": "Fixed degrees around owner Z."
+      "description": "Fixed rotation angle in degrees about the owning Z axis."
     }
   ],
   "returns": "PlacedHole",
-  "return_description": "Independent immutable placed drilling intent with preserved operation order.",
+  "return_description": "A positioned hole or group of holes, to apply to a body using +.",
   "examples": [
     {
       "name": "Copy, rotate and place a hole composition",

@@ -72,3 +72,17 @@ metadata files; 184 remaining files describe operations or geometry
 value types. Seven of those files now have rewritten text in this
 candidate. The other 177 require review; none is declared accepted
 solely on the basis of this inventory.
+
+## Hollow sections, tapered box and drilling operations
+
+Review the remaining fifteen entries in the 3D primitive category
+against tube.py, tapered_box.py, hole.py and neutral hole validation.
+Explain geometric dimensions, wall limits, origin, blind and through
+extent, head recesses, thread options, face and absolute positioning,
+reusable hole groups and their limitations. Correct previously omitted
+bounds that are already enforced in the implementation. Preserve all
+existing signatures, types, defaults, example code and evidence links.
+No code or acceptance criteria changed. All twenty 3D primitive API
+entries and both extrusion entries now have revised reader-facing prose.
+The candidate has 22 revised entries out of 184 non-category YAML files;
+162 remain to review. These are source edits, not final browser acceptance.

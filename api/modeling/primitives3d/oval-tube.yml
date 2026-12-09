@@ -2,11 +2,11 @@
   "id": "primitives3d.oval-tube",
   "name": "OvalTube",
   "form": "function",
-  "summary": "Create a native elliptical hollow section.",
-  "description": "Compose an exact ellipse extrusion with an inward native shell. Width must exceed depth, and wall must be below the minimum radius of curvature. Use Tube for equal diameters.",
+  "summary": "Create an elliptical tube with constant wall thickness.",
+  "description": "Create a hollow section with an elliptical outer cross-section and a constant inward wall thickness. Both ends are open along Z.\n\n**Dimensions.** Width and depth are the full outer dimensions along X and Y. Width must exceed depth; use Tube for a circular section. All dimensions must be positive.\n\nThe wall thickness must be less than the smallest radius of curvature of the outer ellipse, calculated as depth² / (2 × width). This prevents the inward offset from collapsing at the ends of the major axis. The inner boundary is an inward offset of the ellipse, not a smaller ellipse.\n\n**Origin.** Anchor selects a point on the outer bounding box as the local origin.",
   "usage": [
     {
-      "description": "Create a hollow section.",
+      "description": "Create an elliptical tube with constant wall thickness.",
       "code": "from cbpf import OvalTube\n\nmodel = OvalTube(60, 40, 2, 30)\n"
     }
   ],
@@ -41,14 +41,14 @@
       "kind": "keyword-only",
       "default": "Anchor.CENTER",
       "default_kind": "symbol",
-      "description": "Outer bounds datum at the authored origin."
+      "description": "Point on the outer bounding box placed at the local origin."
     }
   ],
   "returns": "Shape",
-  "return_description": "One hollow solid with editable native history.",
+  "return_description": "One hollow solid with editable dimensions.",
   "examples": [
     {
-      "name": "OvalTube example",
+      "name": "Elliptical tube",
       "file": "examples/tube_oval/model.py",
       "expected_file": "examples/tube_oval/expected-ir.yml"
     }

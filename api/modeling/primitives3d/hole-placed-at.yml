@@ -3,11 +3,11 @@
   "name": "at",
   "form": "method",
   "receiver": "placed_hole",
-  "summary": "Place the first entry at an absolute owner-coordinate point.",
-  "description": "Place the first entry at an absolute owner-coordinate point. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.",
+  "summary": "Move the first hole entry to an absolute position.",
+  "description": "Set the first entry of a freely placed hole or group of holes to the specified XYZ coordinates in the owning coordinate system. Other entries retain their positions relative to the first. The original hole or group is unchanged.\n\nThe new hole or group does not remove material until it is added to a receiving body with +.\n\n**Limitations.** Holes attached to a particular face cannot be copied, moved, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.",
   "usage": [
     {
-      "description": "Author one reusable pair.",
+      "description": "Position and reuse a pair of holes 10 mm apart.",
       "code": "from cbpf import Box, Hole, Vector\n\nseat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(\n    d=6, direction=Vector(0, 0, -1)\n).at(10, 0, 0)\nmodel = Box(60, 40, 10, name=\"Plate\") + seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)\n"
     }
   ],
@@ -29,7 +29,7 @@
     }
   ],
   "returns": "PlacedHole",
-  "return_description": "Independent immutable placed drilling intent with preserved operation order.",
+  "return_description": "A positioned hole or group of holes, to apply to a body using +.",
   "examples": [
     {
       "name": "Copy, rotate and place a hole composition",

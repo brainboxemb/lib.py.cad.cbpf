@@ -6,11 +6,11 @@
   "operators": [
     "+"
   ],
-  "summary": "Compose two placed holes into an ordered, reusable drilling intent.",
-  "description": "Compose two placed holes into an ordered, reusable drilling intent. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.",
+  "summary": "Combine placed holes into an ordered group for reuse.",
+  "description": "Use + between two freely placed holes or groups to form one reusable group. Holes retain their order, and the first entry is the reference point for subsequent positioning and rotation. The original operands are unchanged.\n\nUse the resulting group with + on a body to drill the holes in order. The group itself does not create material or remove material before application.\n\n**Limitations.** Holes attached to a particular face cannot be copied, moved, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.",
   "usage": [
     {
-      "description": "Author one reusable pair.",
+      "description": "Position and reuse a pair of holes 10 mm apart.",
       "code": "from cbpf import Axis, Box, Hole\n\nseat = Hole(d=6, direction=-Axis.Z).at(0, 0, 0) + Hole(d=6, direction=-Axis.Z).at(\n    10, 0, 0\n)\nmodel = Box(60, 40, 10, name=\"Plate\") + seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)\n"
     }
   ],
@@ -27,7 +27,7 @@
     }
   ],
   "returns": "PlacedHole",
-  "return_description": "Independent immutable placed drilling intent with preserved operation order.",
+  "return_description": "A positioned hole or group of holes, to apply to a body using +.",
   "examples": [
     {
       "name": "Copy, rotate and place a hole composition",
