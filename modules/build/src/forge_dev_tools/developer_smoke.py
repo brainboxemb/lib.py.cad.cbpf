@@ -161,10 +161,13 @@ def _seed_zero_regression(original: bytes) -> bytes:
 def _expected_zero_failures() -> set[str]:
     """Require every literal and symbolic zero case, for both Box owners."""
     return {
-        f"test_invalid_dimensions[{bad}-{index}-{owner}]"
+        f"{module}::test_invalid_dimensions[{bad}-{index}]"
         for bad in ("0", "symbolic-zero")
         for index in range(3)
-        for owner in ("Box", "BoxIR")
+        for module in (
+            "tests.unit.frontend.test_box",
+            "tests.unit.ir.test_box_dimensions",
+        )
     }
 
 
@@ -230,7 +233,9 @@ def _run_test(
         "errors": sum(len(case.findall("error")) for case in cases),
         "failure_messages": [failure.get("message", "") for failure in failures],
         "failure_cases": [
-            case.get("name", "") for case in cases if case.findall("failure")
+            f"{case.get('classname', '')}::{case.get('name', '')}"
+            for case in cases
+            if case.findall("failure")
         ],
     }
     if not cases or (expected == 0 and (failures or result["errors"])):

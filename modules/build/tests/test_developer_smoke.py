@@ -53,6 +53,45 @@ def test_disposable_route_does_not_inherit_launcher_import_paths(
 def test_expected_regression_cases_cover_literal_and_symbolic_zero():
     cases = developer_smoke._expected_zero_failures()
     assert len(cases) == 12
-    assert "test_invalid_dimensions[0-0-Box]" in cases
-    assert "test_invalid_dimensions[symbolic-zero-2-BoxIR]" in cases
+    assert "tests.unit.frontend.test_box::test_invalid_dimensions[0-0]" in cases
+    assert (
+        "tests.unit.ir.test_box_dimensions::test_invalid_dimensions[symbolic-zero-2]"
+        in cases
+    )
     assert not any("negative" in case for case in cases)
+
+
+def test_junit_failure_cases_include_module_identity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    report = tmp_path / "seeded-regression.xml"
+    report.write_text(
+        '<testsuite tests="2" failures="2">'
+        '<testcase classname="tests.unit.frontend.test_box" '
+        'name="test_invalid_dimensions[0-0]">'
+        '<failure message="DID NOT RAISE"/></testcase>'
+        '<testcase classname="tests.unit.ir.test_box_dimensions" '
+        'name="test_invalid_dimensions[0-0]">'
+        '<failure message="DID NOT RAISE"/></testcase>'
+        "</testsuite>",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(developer_smoke, "_execute", Mock())
+    stages: dict = {"seeded-regression": {}}
+    result = developer_smoke._run_test(
+        tmp_path,
+        tmp_path,
+        tmp_path / "python",
+        ["python", "-m", "pytest"],
+        "seeded-regression",
+        stages,
+        expected=1,
+    )
+    assert result["tests"] == result["failures"] == 2
+    assert result["errors"] == 0
+    assert result["failure_cases"] == [
+        "tests.unit.frontend.test_box::test_invalid_dimensions[0-0]",
+        "tests.unit.ir.test_box_dimensions::test_invalid_dimensions[0-0]",
+    ]
+    assert result["failure_messages"] == ["DID NOT RAISE", "DID NOT RAISE"]
+    assert set(result["failure_cases"]) <= developer_smoke._expected_zero_failures()
