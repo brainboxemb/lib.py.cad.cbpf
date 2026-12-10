@@ -1,9 +1,0 @@
-title: Body mirror
-api: [transformations.mirror]
-specifications:
-  - id: SPEC-BMIRROR-PLANE
-    statement: Reflect one shape across the named XY, XZ or YZ plane through its owning component origin. Do not reflect component or occurrence placements.
-  - id: SPEC-BMIRROR-OWNER
-    statement: The reflected shape replaces the authored root and remains in the same component. Preserve the immutable source intent; reject non-plane and cross-component requests.
-  - id: SPEC-BMIRROR-HISTORY
-    statement: The original shape remains in native feature history but not as an extra final material body. Subsequent supported transformations act on the reflected result.
