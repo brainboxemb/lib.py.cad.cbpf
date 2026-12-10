@@ -7,50 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from forge_dev_tools.pr_output import (
-    PROutput,
-    StaleEvidence,
-    extract_evidence,
-    main,
-    resolve_claim,
-)
+from forge_dev_tools.evidence_archive import StaleEvidence, extract_evidence
+from forge_dev_tools.pr_output import PROutput, main
 
 REPO = "owner/repo"
 SHA = "a" * 40
-
-
-def test_claim_validation() -> None:
-    pr = {
-        "number": 7,
-        "state": "open",
-        "labels": [{"name": "pr-output"}],
-        "head": {"repo": {"full_name": REPO}, "sha": SHA},
-        "base": {"ref": "dev", "sha": SHA},
-    }
-    assert resolve_claim(pr, REPO, SHA)["status"] == "claimed"
-    assert resolve_claim(pr, REPO, "")["status"] == "waiting"
-    pr["head"]["repo"]["full_name"] = "fork/repo"
-    assert resolve_claim(pr, REPO, SHA)["status"] == "ineligible"
-    pr["head"]["repo"]["full_name"] = REPO
-    pr["state"] = "closed"
-    assert resolve_claim(pr, REPO, SHA)["status"] == "ineligible"
-
-
-def test_exclusive_claim(monkeypatch, tmp_path: Path) -> None:
-    publisher = PROutput(REPO, tmp_path)
-    monkeypatch.setattr(publisher, "_api", lambda *a, **k: [[]])
-    assert publisher.claim() == {"status": "unclaimed", "claims": []}
-    monkeypatch.setattr(
-        publisher,
-        "_api",
-        lambda *a, **k: [
-            [
-                {"number": 1, "pull_request": {}},
-                {"number": 2, "pull_request": {}},
-            ]
-        ],
-    )
-    assert publisher.claim() == {"status": "conflict", "claims": [1, 2]}
 
 
 def test_evidence_revision_and_path_validation(tmp_path: Path) -> None:

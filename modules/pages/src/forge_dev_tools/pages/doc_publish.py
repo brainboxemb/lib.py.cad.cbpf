@@ -14,7 +14,7 @@ from forge_dev_tools.pages.git_snapshot import (
     stage,
 )
 from forge_dev_tools.pages.git_source import GitSource
-from forge_dev_tools.pages.lane_identity import PERMANENT_LANES as LANES
+from forge_dev_tools.pages.inputs.lane_identity import PERMANENT_LANES as LANES
 from forge_dev_tools.pages.prepare_checkout import prepare_checkout
 
 INPUTS = tuple(

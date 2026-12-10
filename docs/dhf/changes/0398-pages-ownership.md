@@ -53,3 +53,20 @@ stable build identities, required TEST evidence, all rejection messages
 and the existing per-lane freshness checks. The Git ref write functions
 remain unchanged. Add explicit unit cases and retain every existing
 publisher/checkout test. No new dependency or workflow path.
+
+## Third bounded implementation slice
+
+Create a cohesive `pages/inputs` package for the new pure lane identity
+rules and read-only TEST claim/evidence source. Transfer `claim`,
+`collect`, and their GitHub read helpers and claim validation out of
+`PROutput`; retain the existing legacy command and publication methods
+using the same reader implementation. Current trusted TEST wake/prepare/
+publish call the read-side source directly. Render continues to use the
+selected source and must not require the new trusted-only reader: MAIN
+copies the trusted test_lane.py driver and can execute it with older
+candidate modules. Load the real driver under an import guard in the
+existing candidate rendering proof. Move the two focused claim tests
+with their owner and add matching/stale artifact and waiting tests.
+Keep all legacy publication, evidence validation and security tests,
+workflow command paths, permissions and exact ref guards. No retirement
+of old publication paths in this slice.

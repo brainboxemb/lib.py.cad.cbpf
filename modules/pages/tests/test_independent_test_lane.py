@@ -1,7 +1,9 @@
 """Prove the TEST source boundary with separate repositories and real Git refs."""
 
+import builtins
 import hashlib
 import json
+import runpy
 import shutil
 import subprocess
 from pathlib import Path
@@ -10,7 +12,7 @@ import pytest
 
 from forge_dev_tools.pages import site_build, test_lane
 from forge_dev_tools.pages.git_snapshot import stage
-from forge_dev_tools.pr_output import PROutput
+from forge_dev_tools.pages.inputs.test_evidence import TestEvidenceSource
 
 REPO = "owner/repo"
 
@@ -48,7 +50,7 @@ def slot(tmp_path, monkeypatch):
         "base": "dev",
         "base_sha": main,
     }
-    monkeypatch.setattr(PROutput, "claim", lambda self: dict(claim))
+    monkeypatch.setattr(TestEvidenceSource, "claim", lambda self: dict(claim))
 
     def collect(self, selected, output):
         assert selected == claim
@@ -58,7 +60,7 @@ def slot(tmp_path, monkeypatch):
         )
         return {"status": "published", "run_id": 1, "conclusion": "success"}
 
-    monkeypatch.setattr(PROutput, "collect", collect)
+    monkeypatch.setattr(TestEvidenceSource, "collect", collect)
     published = tmp_path / "published"
     _write(published / "index.html", "stable bytes")
     _write(published / "dev/index.html", "development bytes")
@@ -83,8 +85,22 @@ def test_candidate_produces_its_own_site(slot, tmp_path, monkeypatch, actual_hug
     assert context["trusted"] != context["renderer"]
     assert _git(origin, "show-ref") == before
 
-    # Import the evidence pack into a different checkout with no staged commit.
-    test_lane.render(candidate, REPO, preparation, digest)
+    # The trusted driver runs against the selected source. An older
+    # candidate need not have the new trusted-only claim/evidence reader.
+    real_import = builtins.__import__
+
+    def candidate_import(name, *args, **kwargs):
+        if name in {
+            "forge_dev_tools.pages.inputs.test_evidence",
+            "forge_dev_tools.pr_output",
+        }:
+            raise AssertionError(f"Trusted claim reader imported by renderer: {name}")
+        return real_import(name, *args, **kwargs)
+
+    with monkeypatch.context() as render_only:
+        render_only.setattr(builtins, "__import__", candidate_import)
+        trusted_driver = runpy.run_path(str(Path(test_lane.__file__)))
+        trusted_driver["render"](candidate, REPO, preparation, digest)
     projection = candidate / "build/projection"
     site = candidate / "build/lane/public"
     manifest = json.loads((projection / "manifest.json").read_text())

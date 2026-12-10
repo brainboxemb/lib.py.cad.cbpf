@@ -2,7 +2,7 @@
 
 import pytest
 
-from forge_dev_tools.pages.lane_identity import (
+from forge_dev_tools.pages.inputs.lane_identity import (
     DOCUMENT_REFS,
     SOURCE_REFS,
     validate_lane_refs,

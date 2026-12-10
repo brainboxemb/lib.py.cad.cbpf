@@ -1,5 +1,7 @@
 """Produce and publish TEST without executing candidate code in a write job."""
 
+from __future__ import annotations
+
 import argparse
 import hashlib
 import json
@@ -8,7 +10,7 @@ import re
 import subprocess
 import tempfile
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from forge_dev_tools.pages.git_snapshot import (
     fetch_tips,
@@ -17,7 +19,9 @@ from forge_dev_tools.pages.git_snapshot import (
     stage,
 )
 from forge_dev_tools.pages.git_source import GitSource
-from forge_dev_tools.pr_output import PROutput
+
+if TYPE_CHECKING:
+    from forge_dev_tools.pages.inputs.test_evidence import TestEvidenceSource
 
 _TARGETS = ("refs/heads/build/test", "refs/heads/doc/test")
 
@@ -31,8 +35,10 @@ def main() -> None:
     repository = os.environ["GITHUB_REPOSITORY"]
     temporary = Path(os.environ["RUNNER_TEMP"])
     if args.operation == "wake":
+        from forge_dev_tools.pages.inputs.test_evidence import TestEvidenceSource
+
         event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-        claim = PROutput(repository, root).claim()
+        claim = TestEvidenceSource(repository, root).claim()
         refresh = "true" if should_refresh(event, claim) else "false"
         with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
             output.write(f"refresh={refresh}\n")
@@ -74,8 +80,10 @@ def should_refresh(event: dict[str, Any], claim: dict[str, Any]) -> bool:
 
 def prepare(root: Path, repository: str, output: Path) -> dict[str, Any]:
     """Pin the live claim and stage its evidence, without advancing remote refs."""
-    publisher = PROutput(repository, root)
-    claim = publisher.claim()
+    from forge_dev_tools.pages.inputs.test_evidence import TestEvidenceSource
+
+    evidence_source = TestEvidenceSource(repository, root)
+    claim = evidence_source.claim()
     targets = remote_refs(root, _TARGETS)
     fetch_tips(root, targets)
     trusted = _git(root, "rev-parse", "HEAD")
@@ -84,7 +92,7 @@ def prepare(root: Path, repository: str, output: Path) -> dict[str, Any]:
         evidence = Path(directory)
         owner = dict(claim)
         if claim["status"] == "claimed":
-            owner.update(publisher.collect(claim, evidence))
+            owner.update(evidence_source.collect(claim, evidence))
         (evidence / "owner.json").write_text(
             json.dumps(owner, indent=2) + "\n", encoding="utf-8"
         )
@@ -112,7 +120,7 @@ def prepare(root: Path, repository: str, output: Path) -> dict[str, Any]:
     }
     _pack_evidence(root, build, output / "evidence.pack")
     context["pack_sha256"] = _sha256(output / "evidence.pack")
-    _fresh(publisher, context)
+    _fresh(evidence_source, context)
     (output / "context.json").write_text(
         json.dumps(context, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
@@ -157,13 +165,14 @@ def publish(
     context_sha256: str,
 ) -> None:
     """Accept only the prepared claim's data and publish the static TEST lane."""
+    from forge_dev_tools.pages.inputs.test_evidence import TestEvidenceSource
     from forge_dev_tools.pages.publish import publish_lane
 
     context = _context(preparation, repository, context_sha256)
     if _git(root, "rev-parse", "HEAD") != context["trusted"]:
         raise RuntimeError("TEST publication is not using the prepared trusted source")
-    publisher = PROutput(repository, root)
-    _fresh(publisher, context)
+    evidence_source = TestEvidenceSource(repository, root)
+    _fresh(evidence_source, context)
     _validate_projection(projection, context)
     _safe_tree(site)
     if not (site / "index.html").is_file():
@@ -177,7 +186,7 @@ def publish(
         context["targets"][_TARGETS[1]],
         "docs: refresh shared test output",
     )
-    _fresh(publisher, context)
+    _fresh(evidence_source, context)
     push_snapshots(
         root,
         context["targets"],
@@ -187,7 +196,7 @@ def publish(
     refs.update(
         {ref.removeprefix("refs/heads/"): sha for ref, sha in context["guards"].items()}
     )
-    if publisher.claim() != context["claim"]:
+    if evidence_source.claim() != context["claim"]:
         raise RuntimeError("TEST claim changed before static publication")
     publish_lane(root, site, "test", refs)
 
@@ -264,11 +273,11 @@ def _context(preparation: Path, repository: str, context_sha256: str) -> dict[st
     return context
 
 
-def _fresh(publisher: PROutput, context: dict[str, Any]) -> None:
-    if publisher.claim() != context["claim"]:
+def _fresh(evidence_source: TestEvidenceSource, context: dict[str, Any]) -> None:
+    if evidence_source.claim() != context["claim"]:
         raise RuntimeError("TEST claim changed during publication")
     refs = {**context["targets"], **context["guards"]}
-    if remote_refs(publisher.root, tuple(refs)) != refs:
+    if remote_refs(evidence_source.root, tuple(refs)) != refs:
         raise RuntimeError("TEST target or base moved during publication")
 
 

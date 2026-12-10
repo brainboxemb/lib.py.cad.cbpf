@@ -74,10 +74,21 @@ write job to simplify a refactor.
 
 ## Shared lane identities
 
-The new `lane_identity.py` owns the pure input-name and SHA validation
+The new `inputs/lane_identity.py` owns the pure input-name and SHA validation
 rules shared by composition and publication. The trusted static
 publisher no longer imports the document composer simply to obtain
 its ref list. This does not change any allowed ref set or permission.
+
+## First separated input package
+
+`inputs/test_evidence.py` owns read-only claim resolution and collection of
+exact qualification artifacts. The current TEST workflow uses this reader
+only in trusted wake/prepare/publish operations. `pr_output.py` retains the
+older combined publication command, reusing the same reader methods instead
+of duplicating them. The selected-source render operation does not import
+the trusted claim reader, preserving compatibility with older source trees.
+The existing Git input paths remain in place until their historical and
+trusted-driver consumers can be migrated safely.
 
 ## Organization direction
 
@@ -110,8 +121,8 @@ supported paths. Both checkout preparation and `SiteGenerator` use the
 same archive-owned rule. The current CLI, schema, output, security
 boundaries and historical input handling remain unchanged.
 
-Next, review the shared TEST claim/evidence path and the older
-`PROutput` entrypoint before separating adapters from publication.
+Next, review the remaining older `PROutput` publication entrypoint and
+combined-renderer callers before retiring them.
 Review the mixed selection/content responsibilities in `SiteGenerator`. For each move,
 enumerate imports, workflow commands, tests and trusted cross-revision
 callers first; verify equal generated output and existing failure

@@ -19,7 +19,7 @@ from forge_dev_tools.pages.git_snapshot import (
     remote_refs,
     stage,
 )
-from forge_dev_tools.pages.lane_identity import (
+from forge_dev_tools.pages.inputs.lane_identity import (
     SOURCE_REFS,
     validate_lane_refs,
     validate_publication_refs,
