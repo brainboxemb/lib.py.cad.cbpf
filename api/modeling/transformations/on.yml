@@ -7,7 +7,7 @@ description: |
 
   For example, pin.on(plate.top, x=10, y=5) places the pin on the top of the plate with those face-local offsets. Use + to join it to the plate.
 
-  **Supported targets.** Origin and center references are not accepted. On a combined body, a TOP reference selects the actual top face when SolidCraft evaluates the model. This case supports a Box or Cylinder aligned with the Cartesian axes; the target must be the same receiving body in the same model or component. Other references on combined bodies are not supported by this method.
+  **Supported targets.** Origin and center targets are unsupported. On a combined body, a TOP reference selects the actual top face when SolidCraft evaluates the model. This case supports a Box or Cylinder aligned with the Cartesian axes; the target must be the same receiving body in the same model or component. Other references on combined bodies are not supported by this method.
 
   **Parameter changes.** SolidCraft retains parameter-dependent dimensions and offsets when placing a Box on TOP or BOTTOM of an earlier separate body in the same model or component. Supported placement on a combined body's TOP also retains these dependencies. Other relative placement cases require numeric coordinates.
 usage:
@@ -31,7 +31,7 @@ parameters:
   - {name: x, type: Scalar, kind: keyword-only, default: 0, unit: mm, description: Local X offset.}
   - {name: y, type: Scalar, kind: keyword-only, default: 0, unit: mm, description: Local Y offset.}
 returns: Shape
-return_description: A positioned body without joining or cutting.
+return_description: A positioned body without an implicit Boolean operation.
 examples:
   - name: on top
     file: examples/on_top/model.py

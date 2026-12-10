@@ -154,3 +154,10 @@ material definition from an evaluated solid. Remove obsolete step
 references from public prose. Preserve operation identities, signatures,
 examples and evidence. The candidate now has 100 revised non-category
 API entries; 84 remain. Final qualification and visual review remain.
+
+The parameter and mathematics revision deaa5a02 passed draft
+48493706096. Subsequent Pages checks 48493913515 and 48494200965
+rejected revised Shape.on wording because two existing assertions
+expect literal sentences for an unsupported target and the absence of
+an implicit Boolean operation. Retain the asserted wording, which is
+compatible with the revised explanation; no test change is needed.
