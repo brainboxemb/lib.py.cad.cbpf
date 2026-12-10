@@ -967,7 +967,9 @@ def test_current_adopted_modeling_uses_accepted_source_and_original_observation(
         )
 
 
-def test_current_guidance_does_not_depend_on_agent_evidence_revision(tmp_path: Path):
+def test_current_guidance_does_not_depend_on_agent_evidence_revision(
+    tmp_path: Path,
+) -> None:
     """Read current Markdown after a documentation-only change, retaining evidence."""
 
     def git(*args: str) -> str:
@@ -1033,5 +1035,6 @@ def test_current_guidance_does_not_depend_on_agent_evidence_revision(tmp_path: P
     guide = developer["guides"]["architecture"]
     assert "Current guidance." in guide["markdown"]
     assert "Old guidance." not in guide["markdown"]
-    assert f"/blob/{current}/docs/dhf/architecture/orientation.md" in guide["markdown"]
-    assert f"/blob/{current}/docs/dhf/architecture/orientation.md" in guide["source_link"]
+    source_path = f"/blob/{current}/docs/dhf/architecture/orientation.md"
+    assert source_path in guide["markdown"]
+    assert source_path in guide["source_link"]
