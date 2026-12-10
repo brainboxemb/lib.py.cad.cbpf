@@ -104,3 +104,15 @@ or modeling changes. The historical DHF relocation proposal above is
 superseded by the accepted current architecture in #896; do not execute
 those older moves. Keep this PR draft until fresh checks and browser
 review of its own candidate pass on the current DEV base.
+
+## Release-freeze completion
+
+After the independent API presentation #846 integrates, preserve its full
+reader changes. Reapply only the nonoverlapping route titles and assertions
+in the existing Pages owners. Reuse the candidate artifact and Chromium
+server already used by the API browser review: navigate the exact join-edge
+family and solid-modeling chapter, follow the direct fillet verification
+link, assert that the disclosure opens, inspect the test source link and
+follow the reverse link to the specification. No new workflow, dependency,
+CAD run or preview architecture. Review the current-head checks before
+accepting this existing pilot.
