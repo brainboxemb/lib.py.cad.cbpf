@@ -6,6 +6,7 @@ from forge_dev_tools.pages.reader_audit import (
     _Reader,
     audit_navigation,
     audit_reference,
+    audit_test_readers,
     expected_examples,
     expected_guide,
     expected_matrix,
@@ -97,6 +98,43 @@ def test_reader_parses_exact_cells_and_cards() -> None:
         ("VER-BOX", ("VER-BOX", "Box", "failed: 1"), ("../box/#ver-box",))
     ]
     assert reader.cards == [("../specifications/box/", "Make a box →", "A simple box.")]
+
+
+def test_shared_test_reader_audit_requires_candidate_navigation_and_compact_pages(
+    tmp_path,
+):
+    base = "/cbpf/test/"
+    step = tmp_path / "steps/step0136"
+    landing = tmp_path / "index.html"
+    landing.write_text("<h1>Shared PR preview</h1>")
+    audit_test_readers(tmp_path, base)
+    cards = (
+        '<a class="forge-route" href="steps/step0136/api/">'
+        "<span>API Reference →</span><span>Details.</span></a>"
+        '<a class="forge-route" href="steps/step0136/cheatsheet/">'
+        "<span>Cheatsheet →</span><span>Syntax.</span></a>"
+    )
+    landing.write_text(cards)
+    with pytest.raises(ValueError, match="unavailable candidate documentation"):
+        audit_test_readers(tmp_path, base)
+
+    api = step / "api/index.html"
+    detail = step / "api/primitives3d/index.html"
+    cheat = step / "cheatsheet/index.html"
+    for path in (api, detail, cheat):
+        path.parent.mkdir(parents=True, exist_ok=True)
+    api.write_text('<h1>API Reference</h1><span id="modeling-api"></span>')
+    detail.write_text("<h1>Primitives 3D</h1>")
+    cheat.write_text('<h1>Cheatsheet</h1><span id="modeling-cheatsheet"></span>')
+    audit_test_readers(tmp_path, base)
+
+    detail.write_text("<h1>Primitives 3D</h1><h1>Modeling API</h1>")
+    with pytest.raises(ValueError, match="one TEST API page heading"):
+        audit_test_readers(tmp_path, base)
+    detail.write_text("<h1>Primitives 3D</h1>")
+    landing.write_text(cards.replace("steps/step0136/", "../dev/"))
+    with pytest.raises(ValueError, match="Missing TEST candidate reader navigation"):
+        audit_test_readers(tmp_path, base)
 
 
 def test_rendered_reference_navigation(tmp_path):

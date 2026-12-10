@@ -112,7 +112,11 @@ def render_lane(
 ) -> None:
     """Render lane-local current pages and, by default, history."""
     from forge_dev_tools.pages.chapter_audit import audit_chapters
-    from forge_dev_tools.pages.reader_audit import audit_navigation, audit_readers
+    from forge_dev_tools.pages.reader_audit import (
+        audit_navigation,
+        audit_readers,
+        audit_test_readers,
+    )
 
     if lane not in {"main", "dev", "test"}:
         raise ValueError("Unknown render lane")
@@ -155,8 +159,10 @@ def render_lane(
         _hugo(history, source_history, output / "history", history_base)
         _require_history_pages(output / "history", source_history)
         _legacy_redirects(output, "history")
-    if lane != "test":
-        base_path = urlsplit(base).path
+    base_path = urlsplit(base).path
+    if lane == "test":
+        audit_test_readers(output, base_path)
+    else:
         audit_navigation(output, base_path, lane)
         audit_chapters(
             data,

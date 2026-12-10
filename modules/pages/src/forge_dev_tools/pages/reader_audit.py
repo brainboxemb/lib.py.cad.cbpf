@@ -136,6 +136,46 @@ def audit_reference(public: Path, data: dict[str, Any]) -> None:
     )
 
 
+def audit_test_readers(public: Path, base_path: str) -> None:
+    """Check the rendered shared candidate, including its reader entry points."""
+    landing = _read(public / "index.html")
+    candidates = sorted(public.glob("steps/step[0-9][0-9][0-9][0-9]/api/index.html"))
+    if not candidates:
+        if landing.cards:
+            raise ValueError("TEST advertises unavailable candidate documentation")
+        return
+    latest = candidates[-1].parent.parent.relative_to(public).as_posix()
+    if [(href, title) for href, title, _ in landing.cards[:2]] != [
+        (f"{latest}/api/", "API Reference →"),
+        (f"{latest}/cheatsheet/", "Cheatsheet →"),
+    ]:
+        raise ValueError("Missing TEST candidate reader navigation")
+    for href, _, _ in landing.cards:
+        if (
+            not href.startswith(latest + "/")
+            or not (public / href / "index.html").is_file()
+        ):
+            raise ValueError(f"Invalid TEST reader destination: {href}")
+    for api in candidates:
+        step = api.parent.parent
+        for relative, anchor in (
+            ("api/index.html", "modeling-api"),
+            ("cheatsheet/index.html", "modeling-cheatsheet"),
+        ):
+            reader = _read(step / relative)
+            if reader.h1_count != 1 or reader.pre_count or anchor not in reader.ids:
+                raise ValueError(f"Expected compact TEST reader: {step / relative}")
+        for page in api.parent.rglob("index.html"):
+            if _read(page).h1_count != 1:
+                raise ValueError(f"Expected one TEST API page heading: {page}")
+        for route in ("api", "cheatsheet"):
+            errors = audit_links(
+                public, (step / route).relative_to(public).as_posix(), base_path
+            )
+            if errors:
+                raise ValueError("\n".join(errors))
+
+
 def audit_navigation(public: Path, base_path: str, lane: str) -> None:
     """Check direct menu destinations and the actual document hierarchy."""
     destinations = (
