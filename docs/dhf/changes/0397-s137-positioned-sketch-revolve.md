@@ -67,3 +67,16 @@ no new collection-pattern or configuration behavior is included.
    Do not claim these passed on a minimal library example.
 
 No new behavior is qualified yet.
+
+## Qualification feedback
+
+The first draft gate 48573420843 stopped on one Ruff formatting difference.
+Run 48573575635 exposed the incomplete example test docstring and the explicit
+architecture import allowlist; both were corrected without weakening checks.
+Run 48574950913 passed affected verification, documentation and build modules
+but found the S92 negative test still expected a coplanar revolution on a
+translated XY plane to fail. S137 intentionally supports that case. Preserve
+the test ID and its ten parameter combinations, choosing the noncoplanar
+Axis.Z for the translated XY case and retaining the oblique Axis.X rejection.
+Align the existing sketch-frame specification and verification wording.
+The new positive tests retain exact origin and direction assertions.
