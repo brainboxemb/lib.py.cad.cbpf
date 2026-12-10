@@ -1,30 +1,32 @@
 {{ $data := index hugo.Data.forge.developer .Page.Params.developerLane }}
 <p>Start with the current architecture and development procedure, or look up a feature or test directly. Humans and agents use the same authored guidance.</p>
 <h2 id="architecture">Architecture and development</h2>
+{{ with $data.guides }}
 <nav class="forge-route-grid" aria-label="Architecture and development">
-  {{ with index $data.guides "fundamentals" }}
+  {{ with index . "fundamentals" }}
   <a class="forge-route" href="guides/fundamentals/"><span class="forge-route-title">Modeling fundamentals →</span><span class="forge-route-description">CAD intent, components, parameters and measurements.</span></a>
   {{ end }}
-  {{ with index $data.guides "architecture" }}
+  {{ with index . "architecture" }}
   <a class="forge-route" href="guides/architecture/"><span class="forge-route-title">Repository architecture →</span><span class="forge-route-description">Source layout, module ownership, branches and publication.</span></a>
   {{ end }}
-  {{ with index $data.guides "software" }}
+  {{ with index . "software" }}
   <a class="forge-route" href="guides/software/"><span class="forge-route-title">Software architecture →</span><span class="forge-route-description">Product layers, dependencies, compilation and execution.</span></a>
   {{ end }}
-  {{ with index $data.guides "workflow" }}
+  {{ with index . "workflow" }}
   <a class="forge-route" href="guides/workflow/#continuous-integration-ci"><span class="forge-route-title">CI architecture →</span><span class="forge-route-description">Job flows, code owners, qualification and publication.</span></a>
   <a class="forge-route" href="guides/workflow/"><span class="forge-route-title">Development guide →</span><span class="forge-route-description">Setup, executable feedback, changes and acceptance.</span></a>
   {{ end }}
-  {{ with index $data.guides "documentation" }}
+  {{ with index . "documentation" }}
   <a class="forge-route" href="guides/documentation/"><span class="forge-route-title">Documentation architecture →</span><span class="forge-route-description">Authoritative sources, extraction and website presentation.</span></a>
   {{ end }}
-  {{ with index $data.guides "testing" }}
+  {{ with index . "testing" }}
   <a class="forge-route" href="guides/testing/"><span class="forge-route-title">Test architecture →</span><span class="forge-route-description">Test owners, boundaries and independent acceptance criteria.</span></a>
   {{ end }}
-  {{ with index $data.guides "traceability" }}
+  {{ with index . "traceability" }}
   <a class="forge-route" href="guides/traceability/"><span class="forge-route-title">Traceability →</span><span class="forge-route-description">Connect API, specifications, tests and actual evidence.</span></a>
   {{ end }}
 </nav>
+{{ end }}
 <h2 id="evidence">Feature and test evidence</h2>
 {{ partial "forge/developer-provenance.html" $data }}
 <nav class="forge-route-grid" aria-label="Developer tasks">
