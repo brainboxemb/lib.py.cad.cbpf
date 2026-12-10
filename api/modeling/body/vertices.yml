@@ -1,11 +1,11 @@
 id: body.vertices
 name: vertices
 form: property
-summary: Read authored named vertices without a backend.
+summary: Read the names and references of original profile vertices.
 description: |
-  Ordered read-only mapping. Use .names for the immutable name tuple,
-  or ["name"] for a typed reference. These are authored contour references,
-  not live native topology. A removed edge may no longer be selectable.
+  Read an ordered, read-only collection of the named theoretical vertices in the body's original contour. Use body.vertices.names to list the names, or body.vertices["name"] to obtain a vertex reference for an edge selector.
+
+  The collection describes the original contour before corner rounding and later solid operations, not the current SolidCraft vertex list. An edge generated from a listed vertex may no longer be selectable if later geometry removed it.
 usage:
   - description: Inspect named geometry.
     code: |
@@ -17,7 +17,7 @@ usage:
       model = body
 parameters: []
 returns: "NamedReferences[VertexReference]"
-return_description: Named read-only collection of authored references.
+return_description: A read-only collection of named geometry references.
 examples:
   - name: Named polygon
     file: examples/polygon/model.py

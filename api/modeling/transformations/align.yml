@@ -1,11 +1,13 @@
 id: transformations.align
 name: align
 form: method
-summary: Make two parallel datum planes coincide.
+summary: Translate a body until two parallel reference planes coincide.
 description: |
-  Translate only along the target normal. Retain the child's orientation and tangential coordinates. Parallel and antiparallel normals are supported; nonparallel normals and noncardinal references are rejected. The target need not be realized as a body.
-  Symbolic relative reference coordinates are not yet qualified; the backend
-  reports a placement limitation rather than invalid dimensions.
+  Use align to place a reference plane of one body at the same position along the normal as a reference plane of another body. Only translation perpendicular to the target plane is performed. The body's orientation and position along the plane remain unchanged.
+
+  For example, b.align(a.top, b.top) places the two top planes at the same height without changing the horizontal position of b. It does not join the bodies.
+
+  **Requirements.** The references must be cardinal references of the respective primitives, and the two normals must be parallel or opposite. The child reference must belong to the body on which align is called. The target need not be created as a separate solid. Relative positions driven by parameters have not yet been verified for this method.
 usage:
   - description: Make two parallel datum planes coincide.
     code: |
@@ -16,9 +18,9 @@ usage:
       model = b.align(a.top, b.top)
 parameters:
   - {name: target, type: Reference, description: Cardinal reference on the target primitive.}
-  - {name: child, type: Reference, description: Cardinal reference on this exact child shape.}
+  - {name: child, type: Reference, description: Cardinal reference belonging to this child body.}
 returns: Shape
-return_description: A newly positioned child, without an implicit Boolean.
+return_description: A positioned body without joining or cutting.
 examples:
   - name: align top
     file: examples/align_top/model.py

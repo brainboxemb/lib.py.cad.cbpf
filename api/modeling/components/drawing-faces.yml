@@ -37,7 +37,7 @@
     {
       "name": "override_text",
       "type": "str | None",
-      "description": "Optional displayed text instead of the measured number; the native measurement is still evaluated.",
+      "description": "Optional displayed text instead of the measured number; the CAD measurement is still evaluated.",
       "kind": "keyword-only",
       "default": null
     },
@@ -57,7 +57,7 @@
     }
   ],
   "returns": "DrawingDimension",
-  "description": "Declare a native associative faces dimension from model-space picks.",
+  "description": "Select two parallel planar faces by supplying one XYZ point on each face in model coordinates. Choose the drawing view in which the dimension should appear and use aligned, horizontal or vertical orientation.\n\nThe dimension measures the selected model geometry rather than a distance between paper points. It is associated with the model measurement.\n\n**Drawing layout.** The offset_mm value is a signed distance in paper millimeters. Alternatively, supply line_through_mm to specify a paper XY point through which the dimension line or leader passes; it takes precedence over offset_mm. Decimals sets the displayed precision from 0 to 6. Optional override_text replaces the displayed number, but the CAD measurement is still evaluated.\n\nPass the returned definition to with_drawing(dimensions=...).",
   "return_description": "The DrawingDimension value.",
   "usage": [
     {

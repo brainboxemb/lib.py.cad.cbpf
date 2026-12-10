@@ -1,10 +1,19 @@
 id: primitives2d.path
 name: Path2D
 form: constructor
-summary: Create a closed contour from an ordered list of connected Start, line/arc and Close elements.
-description: Create a closed contour from an ordered list of connected Start, line/arc and Close elements.
+summary: Create a closed profile from connected lines and circular arcs.
+description: |
+  Construct one closed outline from an ordered sequence of path elements. Begin with Start, add line and arc elements, and finish with Close. Each segment starts where the previous segment ends. All points and distances are measured in the local sketch coordinate system.
+
+  **Lines and arcs.** LineTo and ArcTo use absolute XY coordinates. LineBy and ArcBy use offsets from the current point. Right, Left, Up and Down draw along local coordinate axes using positive distances.
+
+  **Corner rounding.** The radius on a line rounds the corner at its start, not its end. Start can specify the radius at the junction between the closing and first segments. Do not specify two radii for the same corner.
+
+  **Closure.** Close adds a straight segment back to the start when needed. If the last segment already ends at the starting point, Close adds no geometry and must not specify a name or radius. Coincident endpoints defined by parameters must use identical expressions.
+
+  **Names.** Give segments meaningful names to select them in later operations. Start can name the initial vertex. Unnamed geometry receives generated names.
 usage:
-  - description: Author a connected contour.
+  - description: Create a closed profile using connected lines and an arc.
     code: |
       from cbpf import ArcBy, Close, Left, Path2D, Right, Start, Up
       
@@ -21,9 +30,9 @@ usage:
 parameters:
   - name: elements
     type: "Sequence[PathElement]"
-    description: Ordered path authoring elements.
+    description: Ordered Start, line or arc elements, and Close.
 returns: Path2D
-return_description: The authored closed contour.
+return_description: A closed planar profile.
 examples:
   - name: Connected profile
     file: examples/path_mixed/model.py

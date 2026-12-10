@@ -2,12 +2,11 @@ id: components.compose
 name: Composition
 form: binary
 operators: ["+"]
-summary: Compose independent sibling occurrences without a Boolean or joint.
+summary: Compose sibling component occurrences without joining their geometry.
 description: |
-  Component, Occurrence and named Assembly members may be composed in their
-  common owner. A chain of unnamed sums stays flat; named assembly boundaries
-  remain nested. Authored copy and placement order is preserved.
-  Raw Shapes use the separate Boolean addition operation.
+  Use + to collect independent Component, Occurrence or named Assembly members within their common owning context. An addition chain of unnamed selections remains flat. Explicitly named assemblies retain their nested hierarchy.
+
+  The operation preserves the defined copy and placement order. It does not join material, create a CAD group for each addition or establish a mechanical joint. Raw Shape operands use the separate Boolean addition operation.
 usage:
   - description: Compose two linked plates.
     code: |
@@ -29,7 +28,7 @@ parameters:
   - {name: a, type: "Component | Occurrence", description: First independent occurrence or composition.}
   - {name: b, type: "Component | Occurrence", description: Another sibling occurrence or composition.}
 returns: Assembly
-return_description: Unnamed assembly selection, not a native group or joint.
+return_description: An unnamed selection of sibling occurrences.
 examples:
   - name: Static assembly decorator
     file: examples/assembly_decorator/model.py

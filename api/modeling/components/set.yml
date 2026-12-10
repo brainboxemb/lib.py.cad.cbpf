@@ -3,11 +3,11 @@
   "name": "set",
   "form": "method",
   "receiver": "component",
-  "summary": "Change existing parameters after native construction.",
-  "description": "Apply one final-model batch after geometry has been constructed. Numeric values use declared units; symbolic values retain native dependencies. The source construction values remain intact.",
+  "summary": "Change existing model parameters after geometry is created.",
+  "description": "Specify new values for existing named parameters as keyword arguments. The changes are applied as one batch to the completed model after its geometry has been constructed.\n\nNumeric values use the declared parameter units. Expressions retain their relationships to other parameters. The original construction values remain intact. This method returns the same completed model and does not rerun Python.",
   "usage": [
     {
-      "description": "Construct at 250 mm, then change the same native input.",
+      "description": "Construct at 250 mm and then change the existing input parameter.",
       "code": "from cbpf import Box, Component\n\nlength_mm = 250\nwith Component(\"Rail\") as model:\n    Box(length_mm, 27, 4)\nmodel.set(length_mm=50)\n"
     }
   ],

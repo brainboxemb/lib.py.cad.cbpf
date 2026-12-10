@@ -1,11 +1,13 @@
 id: primitives2d.line-by
 name: LineBy
 form: constructor
-summary: Draw a straight line by relative displacement.
-description: Draw a straight line by relative displacement.
-  Coordinates, dimensions and corner radii accept symbolic scalars.
+summary: Draw a straight line using relative XY displacements.
+description: |
+  Draw a straight line from the current point by adding dx and dy to its local X and Y coordinates. Both displacements are in millimeters and may be positive or negative. For example, from (10, 20), LineBy(5, -3) ends at (15, 17).
+
+  Use radius to round the corner at the beginning of this line, where it meets the preceding segment. The optional name identifies the line for later geometry selection. Dimensions and radii can be numbers or parameter expressions.
 usage:
-  - description: Author a connected contour.
+  - description: Create a closed profile using connected lines and an arc.
     code: |
       from cbpf import ArcTo, Close, Down, LineBy, LineTo, Path2D, Start
       
@@ -21,22 +23,22 @@ usage:
 parameters:
   - name: dx
     type: "Scalar"
-    description: Relative X displacement.
+    description: Relative X displacement in mm.
   - name: dy
     type: "Scalar"
-    description: Relative Y displacement.
+    description: Relative Y displacement in mm.
   - name: radius
     type: "Scalar | None"
-    description: Optional tangent rounding at the theoretical transition.
+    description: Optional corner radius at the start of this line in mm.
     kind: keyword-only
     default: null
   - name: name
     type: "str | None"
-    description: Optional contour-local semantic name.
+    description: Optional name of the line.
     kind: keyword-only
     default: null
 returns: LineBy
-return_description: The authored path element.
+return_description: A path element for use in Path2D.
 examples:
   - name: Connected profile
     file: examples/path_absolute/model.py
