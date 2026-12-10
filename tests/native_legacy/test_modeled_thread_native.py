@@ -1,8 +1,6 @@
-"""Separate heavier native qualification of physical tapped thread geometry."""
+"""Measure the additional material removed by a modeled tapped thread."""
 
 import math
-
-from test_parameters_native import _runtime
 
 from cbpf import Box, ThreadedHole, Vector
 from cbpf.backend.solidcraft import SolidCraftBackend
@@ -10,8 +8,8 @@ from cbpf.forge import Forge
 from cbpf.ir.model import ModelIR
 
 
-def test_modeled_thread_removes_additional_material():
-    output, command = _runtime("hole_modeled_thread")
+def test_modeled_thread_removes_additional_material(native_case):
+    output, command = native_case("hole_modeled_thread")
     plate = Box(20, 20, 10, name="Plate")
     model = plate + ThreadedHole(
         thread="M6",
