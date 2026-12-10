@@ -10,12 +10,13 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>transformations.plane-rotate – CBPF</title>
   <meta name="description" content="Source-only developer context — 22c1fc70a0be96cfec8b4d45c4ed31a75df539ee (step0137). Declarations are not test results.
+Stale source: the current lane is 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2. Read the current source before making a change.
 Exact documentation projection manifest.
-Published qualification baseline — step0137 · 22c1fc70a0be96cfec8b4d45c4ed31a75df539ee. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
-Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
+Published qualification baseline — step0137 · 22f1ec64df1619f6bebcc53205eb5b417067918c. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification.
 Find a feature · Developer workflow
 Rotate a plane around its own origin.
-plane.rotate(x=0, y=0, z=0) Authoritative public API" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/topics/transformations-plane-rotate/" itemprop="url" />
+plane.rotate(x=0, y=0, z=0) Authoritative public API
+Where to make the change cbpf.Plane.rotate Executable examples Reusable angled sketch support Behavior to preserve or change Functional contracts Signed standard-plane offset follows the right-handed plane normal. Omitting explicit origin and rotation preserves the legacy neutral representation. — SPEC-FRAME-OFFSET An explicit standard-plane origin is an owner-local XYZ length tuple and retains symbolic length dependencies. — SPEC-FRAME-ORIGIN Fixed finite Euler angles rotate the standard-plane basis about its origin in X, Y, Z order. — SPEC-FRAME-ROTATION Explicit origin and rotation require a standard plane and zero offset. Invalid coordinates and non-finite or boolean angles are rejected. — SPEC-FRAME-VALIDATION Finite extrusion follows the authored sketch frame and retains its origin and depth dependencies after supported saved edits. — SPEC-FRAME-EXTRUSION Explicit and reusable frames support revolution around a provably coplanar axis with fixed rotation. Loft and path-pattern limitations remain unchanged. — SPEC-FRAME-LIMITS A standard Plane derives immutable reusable construction-plane values by XYZ owner-axis moves in mm and X then Y then Z right-handed rotations in degrees about the plane&#39;s own origin. Retain all scalar dependencies and ordered rotations. Sketch and Shape.mirror accept the same value; do not combine a transformed plane with legacy explicit sketch frame arguments. — SPEC-FRAME-REUSABLE Reflect an owned body exactly across the translated and rotated plane, preserving the source in history, authored root consumption, copy names, symbolic reflected origin and independent occurrence placements. — SPEC-FRAME-REUSABLE-REFLECTION Backend contracts Use native sketch.create in component frame with the authored origin and basis directions. Preserve symbolic length expressions in the origin. — BKS-SC-FRAME-CREATE Execute an actual oblique extrusion on the native sketch frame without an approximate post-extrusion body move. — BKS-SC-FRAME-EXTRUSION Bind native construction-plane identities within each owner and reuse the final identity across sketches and mirrors. Retain editable origin and angle expressions; do not freeze symbolic direction vectors or approximate reflection with rigid body rotations. Standard plane commands remain unchanged. — BKS-SC-FRAME-REUSABLE How to verify the change Inspect one authored symbolic origin and a 45 degree Y rotation in neutral intent and native command lowering. One length parameter and the authored origin and rotation are retained. Three independent basis directions agree with the expected right-handed frame. The native sketch.create command uses component frame, the symbolic origin and the expected X and Y directions. VER-FRAME-INTENT · unit.legacy" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/topics/transformations-plane-rotate/" itemprop="url" />
 
 <meta property="og:title" content="transformations.plane-rotate">
 <meta
@@ -23,21 +24,33 @@ plane.rotate(x=0, y=0, z=0) Authoritative public API" /><link rel="canonical" hr
   content="
     
       Source-only developer context — 22c1fc70a0be96cfec8b4d45c4ed31a75df539ee (step0137). Declarations are not test results.
-
+Stale source: the current lane is 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2. Read the current source before making a change.
 
 Exact documentation projection manifest.
 
 
-Published qualification baseline — step0137 · 22c1fc70a0be96cfec8b4d45c4ed31a75df539ee.
-Same source revision; individual results still require matching test identity.
-Manifest · Observed verification · Selective test evidence index.
-Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
+Published qualification baseline — step0137 · 22f1ec64df1619f6bebcc53205eb5b417067918c.
+Historical evidence only; not qualification of the developer source above.
+Manifest · Observed verification.
+
 
 
 Find a feature · Developer workflow
 Rotate a plane around its own origin.
 plane.rotate(x=0, y=0, z=0)
 Authoritative public API
+Where to make the change
+cbpf.Plane.rotate
+Executable examplesReusable angled sketch support
+Behavior to preserve or change
+
+Functional contractsSigned standard-plane offset follows the right-handed plane normal. Omitting explicit origin and rotation preserves the legacy neutral representation. — SPEC-FRAME-OFFSETAn explicit standard-plane origin is an owner-local XYZ length tuple and retains symbolic length dependencies. — SPEC-FRAME-ORIGINFixed finite Euler angles rotate the standard-plane basis about its origin in X, Y, Z order. — SPEC-FRAME-ROTATIONExplicit origin and rotation require a standard plane and zero offset. Invalid coordinates and non-finite or boolean angles are rejected. — SPEC-FRAME-VALIDATIONFinite extrusion follows the authored sketch frame and retains its origin and depth dependencies after supported saved edits. — SPEC-FRAME-EXTRUSIONExplicit and reusable frames support revolution around a provably coplanar axis with fixed rotation. Loft and path-pattern limitations remain unchanged. — SPEC-FRAME-LIMITSA standard Plane derives immutable reusable construction-plane values by XYZ owner-axis moves in mm and X then Y then Z right-handed rotations in degrees about the plane&#39;s own origin. Retain all scalar dependencies and ordered rotations. Sketch and Shape.mirror accept the same value; do not combine a transformed plane with legacy explicit sketch frame arguments. — SPEC-FRAME-REUSABLEReflect an owned body exactly across the translated and rotated plane, preserving the source in history, authored root consumption, copy names, symbolic reflected origin and independent occurrence placements. — SPEC-FRAME-REUSABLE-REFLECTION
+Backend contractsUse native sketch.create in component frame with the authored origin and basis directions. Preserve symbolic length expressions in the origin. — BKS-SC-FRAME-CREATEExecute an actual oblique extrusion on the native sketch frame without an approximate post-extrusion body move. — BKS-SC-FRAME-EXTRUSIONBind native construction-plane identities within each owner and reuse the final identity across sketches and mirrors. Retain editable origin and angle expressions; do not freeze symbolic direction vectors or approximate reflection with rigid body rotations. Standard plane commands remain unchanged. — BKS-SC-FRAME-REUSABLE
+How to verify the change
+
+Inspect one authored symbolic origin and a 45 degree Y rotation in neutral intent and native command lowering.
+One length parameter and the authored origin and rotation are retained.Three independent basis directions agree with the expected right-handed frame.The native sketch.create command uses component frame, the symbolic origin and the expected X and Y directions.VER-FRAME-INTENT · unit.legacy
+
     
   ">
 <meta
@@ -52,22 +65,24 @@ Authoritative public API
 
 	<meta itemprop="name" content="transformations.plane-rotate">
 	<meta itemprop="description" content="Source-only developer context — 22c1fc70a0be96cfec8b4d45c4ed31a75df539ee (step0137). Declarations are not test results.
+Stale source: the current lane is 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2. Read the current source before making a change.
 Exact documentation projection manifest.
-Published qualification baseline — step0137 · 22c1fc70a0be96cfec8b4d45c4ed31a75df539ee. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
-Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
+Published qualification baseline — step0137 · 22f1ec64df1619f6bebcc53205eb5b417067918c. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification.
 Find a feature · Developer workflow
 Rotate a plane around its own origin.
-plane.rotate(x=0, y=0, z=0) Authoritative public API">
-	<meta itemprop="wordCount" content="1083">
+plane.rotate(x=0, y=0, z=0) Authoritative public API
+Where to make the change cbpf.Plane.rotate Executable examples Reusable angled sketch support Behavior to preserve or change Functional contracts Signed standard-plane offset follows the right-handed plane normal. Omitting explicit origin and rotation preserves the legacy neutral representation. — SPEC-FRAME-OFFSET An explicit standard-plane origin is an owner-local XYZ length tuple and retains symbolic length dependencies. — SPEC-FRAME-ORIGIN Fixed finite Euler angles rotate the standard-plane basis about its origin in X, Y, Z order. — SPEC-FRAME-ROTATION Explicit origin and rotation require a standard plane and zero offset. Invalid coordinates and non-finite or boolean angles are rejected. — SPEC-FRAME-VALIDATION Finite extrusion follows the authored sketch frame and retains its origin and depth dependencies after supported saved edits. — SPEC-FRAME-EXTRUSION Explicit and reusable frames support revolution around a provably coplanar axis with fixed rotation. Loft and path-pattern limitations remain unchanged. — SPEC-FRAME-LIMITS A standard Plane derives immutable reusable construction-plane values by XYZ owner-axis moves in mm and X then Y then Z right-handed rotations in degrees about the plane&#39;s own origin. Retain all scalar dependencies and ordered rotations. Sketch and Shape.mirror accept the same value; do not combine a transformed plane with legacy explicit sketch frame arguments. — SPEC-FRAME-REUSABLE Reflect an owned body exactly across the translated and rotated plane, preserving the source in history, authored root consumption, copy names, symbolic reflected origin and independent occurrence placements. — SPEC-FRAME-REUSABLE-REFLECTION Backend contracts Use native sketch.create in component frame with the authored origin and basis directions. Preserve symbolic length expressions in the origin. — BKS-SC-FRAME-CREATE Execute an actual oblique extrusion on the native sketch frame without an approximate post-extrusion body move. — BKS-SC-FRAME-EXTRUSION Bind native construction-plane identities within each owner and reuse the final identity across sketches and mirrors. Retain editable origin and angle expressions; do not freeze symbolic direction vectors or approximate reflection with rigid body rotations. Standard plane commands remain unchanged. — BKS-SC-FRAME-REUSABLE How to verify the change Inspect one authored symbolic origin and a 45 degree Y rotation in neutral intent and native command lowering. One length parameter and the authored origin and rotation are retained. Three independent basis directions agree with the expected right-handed frame. The native sketch.create command uses component frame, the symbolic origin and the expected X and Y directions. VER-FRAME-INTENT · unit.legacy">
+	<meta itemprop="wordCount" content="1074">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="transformations.plane-rotate">
 	<meta name="twitter:description" content="Source-only developer context — 22c1fc70a0be96cfec8b4d45c4ed31a75df539ee (step0137). Declarations are not test results.
+Stale source: the current lane is 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2. Read the current source before making a change.
 Exact documentation projection manifest.
-Published qualification baseline — step0137 · 22c1fc70a0be96cfec8b4d45c4ed31a75df539ee. Same source revision; individual results still require matching test identity. Manifest · Observed verification · Selective test evidence index.
-Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
+Published qualification baseline — step0137 · 22f1ec64df1619f6bebcc53205eb5b417067918c. Historical evidence only; not qualification of the developer source above. Manifest · Observed verification.
 Find a feature · Developer workflow
 Rotate a plane around its own origin.
-plane.rotate(x=0, y=0, z=0) Authoritative public API">
+plane.rotate(x=0, y=0, z=0) Authoritative public API
+Where to make the change cbpf.Plane.rotate Executable examples Reusable angled sketch support Behavior to preserve or change Functional contracts Signed standard-plane offset follows the right-handed plane normal. Omitting explicit origin and rotation preserves the legacy neutral representation. — SPEC-FRAME-OFFSET An explicit standard-plane origin is an owner-local XYZ length tuple and retains symbolic length dependencies. — SPEC-FRAME-ORIGIN Fixed finite Euler angles rotate the standard-plane basis about its origin in X, Y, Z order. — SPEC-FRAME-ROTATION Explicit origin and rotation require a standard plane and zero offset. Invalid coordinates and non-finite or boolean angles are rejected. — SPEC-FRAME-VALIDATION Finite extrusion follows the authored sketch frame and retains its origin and depth dependencies after supported saved edits. — SPEC-FRAME-EXTRUSION Explicit and reusable frames support revolution around a provably coplanar axis with fixed rotation. Loft and path-pattern limitations remain unchanged. — SPEC-FRAME-LIMITS A standard Plane derives immutable reusable construction-plane values by XYZ owner-axis moves in mm and X then Y then Z right-handed rotations in degrees about the plane&#39;s own origin. Retain all scalar dependencies and ordered rotations. Sketch and Shape.mirror accept the same value; do not combine a transformed plane with legacy explicit sketch frame arguments. — SPEC-FRAME-REUSABLE Reflect an owned body exactly across the translated and rotated plane, preserving the source in history, authored root consumption, copy names, symbolic reflected origin and independent occurrence placements. — SPEC-FRAME-REUSABLE-REFLECTION Backend contracts Use native sketch.create in component frame with the authored origin and basis directions. Preserve symbolic length expressions in the origin. — BKS-SC-FRAME-CREATE Execute an actual oblique extrusion on the native sketch frame without an approximate post-extrusion body move. — BKS-SC-FRAME-EXTRUSION Bind native construction-plane identities within each owner and reuse the final identity across sketches and mirrors. Retain editable origin and angle expressions; do not freeze symbolic direction vectors or approximate reflection with rigid body rotations. Standard plane commands remain unchanged. — BKS-SC-FRAME-REUSABLE How to verify the change Inspect one authored symbolic origin and a 45 degree Y rotation in neutral intent and native command lowering. One length parameter and the authored origin and rotation are retained. Three independent basis directions agree with the expected right-handed frame. The native sketch.create command uses component frame, the symbolic origin and the expected X and Y directions. VER-FRAME-INTENT · unit.legacy">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
@@ -625,15 +640,15 @@ plane.rotate(x=0, y=0, z=0) Authoritative public API">
           
 
 <p><strong>Source-only developer context</strong> — <code>22c1fc70a0be96cfec8b4d45c4ed31a75df539ee</code> (step0137). Declarations are not test results.</p>
+<p><strong>Stale source:</strong> the current lane is <code>8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2</code>. Read the current source before making a change.</p>
+
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d9842b1f494804c38159de1a362f81713a1ba14/manifest.json">Exact documentation projection manifest</a>.</p>
 
 
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/01b7dd8d6f395b0f5dcdb9225980b9e857471e13/manifest.json">Exact documentation projection manifest</a>.</p>
+<p><strong>Published qualification baseline</strong> — step0137 · <code>22f1ec64df1619f6bebcc53205eb5b417067918c</code>.
+Historical evidence only; not qualification of the developer source above.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9728632e3008e07349dfab71e15207d6cfc69b9/current/step0137/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9728632e3008e07349dfab71e15207d6cfc69b9/current/step0137/tests/verification.json">Observed verification</a>.</p>
 
-
-<p><strong>Published qualification baseline</strong> — step0137 · <code>22c1fc70a0be96cfec8b4d45c4ed31a75df539ee</code>.
-Same source revision; individual results still require matching test identity.
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c993ffd3ad2cf4ad3ba8cb943451980efc0d02b5/current/step0137/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c993ffd3ad2cf4ad3ba8cb943451980efc0d02b5/current/step0137/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/01b7dd8d6f395b0f5dcdb9225980b9e857471e13/agent/evidence/index.json">Selective test evidence index</a>.</p>
-<p>Relative raw paths in the copied evidence records resolve against the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/c993ffd3ad2cf4ad3ba8cb943451980efc0d02b5">exact original build revision</a>, not the documentation branch.</p>
 
 
 <p><a href="../">Find a feature</a> · <a href="../../">Developer workflow</a></p>
@@ -808,7 +823,7 @@ Same source revision; individual results still require matching test identity.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.3c327718dd4869f702e5651383a0d22615debdca6ed04ccbc0374d60e7a376fa.js" integrity="sha256-PDJ3GN1IafcC5WUTg6DSJhXevcpu0EzLwDdNYOejdvo="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.143d56f70c228e9aa8d1b1b388649c0eb01a80ec2cde3d4973759cde8ee07b81.js" integrity="sha256-FD1W9wwijpqo0bGziGScDrAagOws3j1Jc3Wc3o7ge4E="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
