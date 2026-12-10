@@ -1,0 +1,75 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "cut",
+        "left": {
+          "geometry": {
+            "type": "box",
+            "length": 60.0,
+            "width": 40.0,
+            "height": 10.0
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "Plate"
+        },
+        "right": {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "Hole",
+              "plane": {
+                "type": "face",
+                "owner": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 60.0,
+                    "width": 40.0,
+                    "height": 10.0
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "name": "Plate"
+                },
+                "selector": "top"
+              },
+              "entities": [
+                {
+                  "type": "circle2d",
+                  "diameter": 8.0,
+                  "position": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "distance": -5,
+            "direction": null
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Plate"
+    }
+  ]
+}
