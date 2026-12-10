@@ -525,91 +525,94 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Changed:** `Shape.on(target, x=..., y=...)` supports symbolic dimensions and offsets for the qualified same-owner Box TOP/BOTTOM case; other relative placement paths remain numeric-only.
+- **Changed:** `Shape.on(target, x=..., y=...)` supports editable target/child Box dimensions and face-local offsets for same-owner TOP/BOTTOM placement. Saved edits preserve the supported relative position and both body identities. Other reference placement paths remain numeric-only; this is not generalized associative `attach()` or `align()` support.
 
 ## [Step 0054] - 2026-12-02
 
 ### Internal implementation
 
-- **Changed:** Share backend identity handling, execution and planar selection across CAD adapters.
+- **Changed:** Shared ordered body identity/membership and actual planar selection handling across backend adapters without changing the public Forge API, connectors or modeling contract. No new generalized reference-frame or MitCAD support is claimed.
 
 ## [Step 0053] - 2026-12-02
 
 ### Internal implementation
 
-- Reorganized object-oriented frontend and intermediate representation ownership. Historical qualification evidence is unavailable; no new supported behavior claimed.
+- Reorganized frontend and intermediate representation ownership into operation, component and primitive domains; public modeling imports, authored-origin rules and serialized types were intended to remain unchanged. Historical qualification evidence is unavailable; no new supported behavior claimed.
 
 ## [Step 0052] - 2026-12-02
 
 ### Public API and behavior
 
-- **Changed:** Extended `Hole` and deferred face-reference support.
+- **Changed:** **Breaking change:** Apply target-dependent holes using `body + Hole(...)` (including `CounterboreHole`, `CountersinkHole`, `ThreadedHole` and placed variants) instead of `body - Hole(...)`; subtraction of a hole operation is now rejected. Ordinary subtraction of solid cutters is unchanged. The hole operation still removes material; `+` adds the drilling feature to the receiver history.
+- **Added:** Hole constructors support radius/diameter alternatives (`d=` or `r=`, with corresponding recess alternatives), retaining symbolic dimensions. Exact receiver identity and through-all drilling are preserved. Face-relative placement supports bounded frame-preserving history; stepped/multiple faces, generalized rotated/composite frames and broader hole composition remain deferred.
 
 ## [Step 0051] - 2026-12-02
 
 ### Documentation
 
-- **Added:** Flat parametric M8 mounting-rail example.
+- **Added:** A flat parametric M8 mounting-rail example uses `SlotOverall2D`, three associative sketch patterns, a fixed dimensioned pitch and one editable length. No folded sheet-metal geometry or new public API is introduced.
 
 ## [Step 0050] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** `SlotArcCenter2D` and `SlotArcThreePoint2D` define curved slot profiles for the supported cuts.
+- **Added:** `SlotArcCenter2D(center, start, width, *, end=None, sweep=None)` uses center and start to define radius; specify exactly one end direction or positive counterclockwise sweep in degrees. Symbolic radius/sweep are bounded to the qualified fixed-center, positive-X-start case. `SlotArcThreePoint2D(start, through, end, width)` accepts three fixed centerline points, including major and clockwise arcs; width may be symbolic. Width is the full cap diameter. Both support closed profiles for extrusion and cuts.
 
 ## [Step 0049] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** Editable input parameters and derived expressions in model authoring.
+- **Changed:** **Breaking change:** Only direct public numeric assignments automatically declare named input parameters. Assigning a symbolic expression or another `Parameter` now retains the expression/identity without adding a named dependent parameter or alias to the saved table. Use `Parameter("derived_mm", expression)` to preserve an intentionally named dependency. Geometry remains associative.
 
 ## [Step 0048] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** `SlotCenterPoint2D`, `SlotCenterToCenter2D` and `SlotOverall2D` define straight slots using center-point, center-to-center or overall dimensions.
+- **Added:** `SlotCenterPoint2D(center, end, width)` uses the midpoint and one cap center; `SlotCenterToCenter2D(p0, p1, width)` uses both cap centers; `SlotOverall2D(p0, p1, width)` uses overall axial endpoints (distance must exceed width). Width is the full cap diameter in mm. Fixed points may have any direction; symbolic endpoints must lie on a shared horizontal or vertical axis. Saved edits preserve the authored length convention.
 
 ## [Step 0047] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** Dimensioned uppercase constants, for example `PITCH_MM = 100`, can participate in expressions without becoming editable model parameters.
+- **Added:** Direct uppercase numeric module assignments with recognized length or angle suffixes (e.g. `PITCH_MM = 100`) retain units as fixed dimensioned expressions without appearing as editable parameters. Module constants work in function and class model roots. Unsuffixed uppercase values remain plain Python numbers; local/class assignments and nonliteral uppercase assignments are not automatically wrapped.
 
 ## [Step 0046] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** `Cone` and `Torus` primitives and consistent radius/diameter dimensioning.
+- **Added:** `Cone(d=... | r=..., h=..., top_d=... | top_r=..., ...)` creates a cone or frustum; omit both top dimensions for an apex, or supply zero explicitly. Base size and height must be positive. Parameter edits changing an apex into a planar face are not qualified. `Torus(major=..., minor=..., anchor=Anchor.CENTER, name=None)` creates a Z-axis ring torus with radii satisfying `0 < minor < major`. Both retain symbolic anchors; relative datum attachment is deferred.
+- **Added:** `Circle2D` and `Cylinder` accept either `d=` or `r=`. `Sphere` accepts `r=` or `d=` in addition to the existing positional radius or `radius=`. Do not mix alternative size arguments; conversion preserves parameter dependencies. Existing radius/diameter forms remain valid.
 
 ## [Step 0045] - 2026-12-02
 
 ### Public API and behavior
 
-- **Changed:** Extend parametric primitive placement and report invalid geometry through backend diagnostics.
+- **Fixed:** Box, Cylinder and Sphere now preserve any constructor `anchor` when editable dimensions change. Primitive `at(..., anchor=...)` with a different datum and ordered `move()`/`rotate()` retain symbolic origins and dependencies instead of freezing initial coordinates. No signature change. Relative `attach()`/`on()`/`align()` still require numeric reference positions in this checkpoint; unsupported geometry or lowering reports a structured diagnostic.
 
 ## [Step 0044] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** `RoundedRectangle2D`, `Ellipse2D` and `RegularPolygon2D` extend the planar shape constructors.
+- **Added:** `RoundedRectangle2D(length, width, *, radius)` creates a centered rounded rectangle; radius must be positive and below half the shorter side. `Ellipse2D(length, width)` uses local X/Y diameters; edits that swap the major/minor axes or make them equal are not qualified. `RegularPolygon2D(sides=..., across_flats=... | across_corners=...)` requires exactly one size and a fixed even side count from 4 to 200; symbolic center movement is not qualified. All three support existing sketch/extrusion workflows but not named contour references.
+- **Removed:** Frontend `segment_names()` and `vertex_names()` are replaced by `.segments.names` and `.vertices.names` on named profiles. Update existing calls accordingly.
 
 ## [Step 0043] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** `Hole` family for drilling and related hole geometries.
+- **Added:** `Hole(d=..., depth=Depth.THROUGH_ALL, direction=None)` creates a target-dependent drill operation, not a standalone cutter. A positive depth gives a blind hole. `CounterboreHole` adds `counterbore_d` and `counterbore_depth`; `CountersinkHole` adds `countersink_d` and `countersink_angle=90`; `ThreadedHole(thread="M6", ...)` defines a tapped hole, cosmetic unless modeled. Use `hole.at(x,y,z)` with an explicit inward direction and an entry on the actual receiver surface, or `hole.on(target, x=0, y=0)` for face-local placement that follows upstream geometry. Apply using `body - hole` in this snapshot (changed in S0052). Ambiguous faces and mismatched receiver snapshots fail.
 
 ## [Step 0042] - 2026-12-02
 
 ### Public API and behavior
 
-- **Changed:** Linear, rectangular and circular body/sketch patterns support the documented alignment and reversal options; counts include the original and the original stays fixed.
+- **Changed:** **Breaking change:** Linear, rectangular and circular sketch/body/feature patterns replace `alignment="left"`/`"right"` with `"end"`/`"start"`, respectively; `"center"` remains valid. The new default is `"start"`. The original stays fixed and counts include it. `reversed=True` reverses placement and the extra side of an even centered count. Rectangular patterns accept paired values. Path patterns have no alignment argument. General feature mirror and multi-feature groups remain deferred.
 
 ## [Step 0041] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** `Edges.from_vertices()` and `Edges.from_profile()` select surviving extrusion edges by named vertices and profile segments; `body.vertices` and `body.segments` expose named references. Missing or ambiguous references are rejected.
+- **Added:** `body.vertices` and `body.segments` are read-only authored-reference mappings; use `.names` for ordered names and `["name"]` for a typed reference. Planar profiles expose equivalent collections. `Edges.from_vertices()` selects surviving edges at named extrusion vertices; `Edges.from_profile("a", sides="both")` selects the named profile boundary at both ends. Names or typed references can be passed; removed, unknown or ambiguous references fail. Supported history includes bounded rigid transforms, rename and material cuts of a single-contour extrusion, not arbitrary 3D topology remapping.
 
 ## [Step 0040] - 2026-12-02
 
