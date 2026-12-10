@@ -15,3 +15,7 @@ TEST must generate both its documentation projection and its static Hugo site fr
 5. Activate the reviewed trusted orchestration once through the existing MAIN merge policy (no DEV product promotion). After activation, future TEST renderer changes require no MAIN update. Retire the obsolete trusted candidate projection path only as part of the verified cutover. Keep the #846 claim and coordinate its refresh against the current DEV baseline.
 
 Status: approved correction; implementation and qualification pending. The live TEST site still uses the former trusted MAIN rendering path.
+
+## Read-only PR preview isolation
+
+The existing combined PR preview still interprets live DEV evidence with the MAIN renderer (observed `Verification matrix rows differ: dev` on both #872 and #877). The preview must instead fetch only the PR target lane's current source and evidence, render that lane using the proposed source, and retain its complete reader and Chromium checks. The existing candidate specification preview uses its own exact source and optional matching qualification artifact; generate it separately with the existing placeholder fixture for other routes, not other lanes' live evidence. Exercise the TEST homepage with an explicit unclaimed local fixture; actual claimed-candidate publication remains a separate required proof. No audit assertions are removed. A failure in a different lane must not prevent review of the target lane. Use the existing Pages jobs and renderer APIs; no new workflow or permanent refs.
