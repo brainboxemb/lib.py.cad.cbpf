@@ -89,3 +89,21 @@ Acceptance: identical configuration bytes, unchanged primary/Extended/retired
 scope and composition obligations, current and historical layout tests,
 module selection and complete Ready qualification. No new workflow or document
 hierarchy. Preceding permanent qualification must pass before integration.
+
+## API metadata ownership
+
+Complete the root cleanup by moving the existing API bindings and concept
+metadata, byte-for-byte, into api/. Their canonical API owner is unchanged.
+Use the existing documentation module to resolve current and original
+historical source paths, rejecting duplicate authorities. Update all current
+consumers and generated reading links. Preserve historical projection paths
+and qualification signatures. No change to operation IDs, signatures, test
+requirements, generated record formats or runtime behavior.
+
+This independent branch starts from accepted DEV after PR #900. Keep it
+unmerged until the design summary relocation and its permanent qualification
+are complete. Coordinate the non-overlapping edits to documentation.py and
+existing API tests with the API reader PR #846. Preserve that PR's separately
+reviewed presentation and writing requirements; do not merge it here.
+Acceptance: unchanged metadata blobs, current and historical extraction,
+composition validation, projection and exact Ready/Pages qualification.
