@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "step": "step0136",
-  "source_sha": "6240db71afd54439d0c6bcc6f15ad68be698ec8f",
+  "source_sha": "003e37e3e0a56a3ed0efaefa25288b272ac5530d",
   "native_scope": "primary",
   "nodes": [
     {
@@ -660,6 +660,48 @@
       "id": "TEST-SHAPE-REFERENCE-OWNER",
       "verifies": [
         "VER-SHAPE-REFERENCE-OWNER"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[XY-expected0]",
+      "id": "TEST-BMIRROR-INTENT",
+      "verifies": [
+        "VER-BMIRROR-INTENT"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[XZ-expected1]",
+      "id": "TEST-BMIRROR-INTENT",
+      "verifies": [
+        "VER-BMIRROR-INTENT"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[YZ-expected2]",
+      "id": "TEST-BMIRROR-INTENT",
+      "verifies": [
+        "VER-BMIRROR-INTENT"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_body_mirror_intent.py::test_mirror_replaces_root",
+      "id": "TEST-BMIRROR-ROOT",
+      "verifies": [
+        "VER-BMIRROR-ROOT"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_body_mirror_intent.py::test_invalid_mirror_plane",
+      "id": "TEST-BMIRROR-INVALID-PLANE",
+      "verifies": [
+        "VER-BMIRROR-INVALID-PLANE"
+      ]
+    },
+    {
+      "nodeid": "tests/unit/frontend/test_body_mirror_intent.py::test_cross_component_mirror",
+      "id": "TEST-BMIRROR-FOREIGN-OWNER",
+      "verifies": [
+        "VER-BMIRROR-FOREIGN-OWNER"
       ]
     },
     {
@@ -3173,76 +3215,6 @@
       "id": "TEST-LOFT-INVALID",
       "verifies": [
         "VER-LOFT-INVALID"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[XY-expected0]",
-      "id": "TEST-BMIRROR-INTENT",
-      "verifies": [
-        "VER-BMIRROR-INTENT"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[XZ-expected1]",
-      "id": "TEST-BMIRROR-INTENT",
-      "verifies": [
-        "VER-BMIRROR-INTENT"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[YZ-expected2]",
-      "id": "TEST-BMIRROR-INTENT",
-      "verifies": [
-        "VER-BMIRROR-INTENT"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_mirror.py::test_mirror_replaces_root",
-      "id": "TEST-BMIRROR-ROOT",
-      "verifies": [
-        "VER-BMIRROR-ROOT"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_mirror.py::test_invalid_mirror_plane",
-      "id": "TEST-BMIRROR-INVALID-PLANE",
-      "verifies": [
-        "VER-BMIRROR-INVALID-PLANE"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_mirror.py::test_cross_component_mirror",
-      "id": "TEST-BMIRROR-FOREIGN-OWNER",
-      "verifies": [
-        "VER-BMIRROR-FOREIGN-OWNER"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_mirror.py::test_invalid_mirror_results[4-changes0]",
-      "id": "TEST-SC-BMIRROR-INVALID-RESULT",
-      "verifies": [
-        "VER-SC-BMIRROR-INVALID-RESULT"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_mirror.py::test_invalid_mirror_results[4-changes1]",
-      "id": "TEST-SC-BMIRROR-INVALID-RESULT",
-      "verifies": [
-        "VER-SC-BMIRROR-INVALID-RESULT"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_mirror.py::test_invalid_mirror_results[5-changes2]",
-      "id": "TEST-SC-BMIRROR-INVALID-RESULT",
-      "verifies": [
-        "VER-SC-BMIRROR-INVALID-RESULT"
-      ]
-    },
-    {
-      "nodeid": "tests/unit/test_mirror.py::test_invalid_mirror_results[5-changes3]",
-      "id": "TEST-SC-BMIRROR-INVALID-RESULT",
-      "verifies": [
-        "VER-SC-BMIRROR-INVALID-RESULT"
       ]
     },
     {

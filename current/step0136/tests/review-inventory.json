@@ -3764,6 +3764,42 @@
   {
     "owner": "unit.frontend",
     "scope": "source",
+    "source": "tests/unit/frontend/test_body_mirror_intent.py",
+    "line": 15,
+    "test": "test_mirror_origin_and_immutable_source",
+    "contract": "Reflect a translated body across each named plane.\n\nGiven: A box translated to (2, 3, 4).\nWhen: Mirror it across XY, XZ or YZ and move the result.\nThen: The mirror IR, reflected origin, unchanged source and later move agree.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_body_mirror_intent.py",
+    "line": 33,
+    "test": "test_mirror_replaces_root",
+    "contract": "Replace the authored root with its reflection.\n\nGiven: A box in a root collection.\nWhen: Mirror it across YZ.\nThen: Only the reflected root remains.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_body_mirror_intent.py",
+    "line": 47,
+    "test": "test_invalid_mirror_plane",
+    "contract": "Reject a string in place of a named plane.\n\nGiven: A box and the string XY.\nWhen: Request a mirror.\nThen: ForgeError identifies the named Plane requirement.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_body_mirror_intent.py",
+    "line": 59,
+    "test": "test_cross_component_mirror",
+    "contract": "Reject reflection of a body owned by another component.\n\nGiven: A box in the first component and a second active component.\nWhen: Mirror the first box from the second component.\nThen: ForgeError identifies the same-component requirement.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
     "source": "tests/unit/frontend/test_body_name_intent.py",
     "line": 10,
     "test": "test_authored_names_without_backend",
@@ -7229,51 +7265,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_mirror.py",
-    "line": 18,
-    "test": "test_mirror_origin_and_immutable_source",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_mirror.py",
-    "line": 30,
-    "test": "test_mirror_replaces_root",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_mirror.py",
-    "line": 38,
-    "test": "test_invalid_mirror_plane",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_mirror.py",
-    "line": 44,
-    "test": "test_cross_component_mirror",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_mirror.py",
-    "line": 66,
-    "test": "test_invalid_mirror_results",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_mitcad_adapter.py",
     "line": 19,
     "test": "test_preflight_retains_exact_source_chain_and_scalar",
@@ -7859,33 +7850,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_rotate.py",
-    "line": 15,
-    "test": "test_rotate_copy_keeps_source_realization_single",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_rotate.py",
-    "line": 37,
-    "test": "test_invalid_native_rotation_response",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_rotate.py",
-    "line": 53,
-    "test": "test_axis_angle_and_xyz_forms_are_identical",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_rounded_contour.py",
     "line": 7,
     "test": "test_native_fillet_plan_and_names",
@@ -8304,6 +8268,42 @@
     "line": 14,
     "test": "test_native_copy_wire_contract",
     "contract": "Verify body copy through the scripted execution chain.\n\nGiven: The body-copy model, independent IR and connector fixture.\nWhen: Load and execute through Forge and the simulated SolidCraft adapter.\nThen: One primitive and one copy produce the expected named bodies and wire trace.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_body_transformations.py",
+    "line": 27,
+    "test": "test_invalid_mirror_results",
+    "contract": "Reject unexpected body identities in scripted mirror execution.\n\nGiven: The recorded mirror exchanges with one modified body identity list.\nWhen: Load and execute the model through Forge and the scripted adapter.\nThen: ForgeError rejects the modified response.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_body_transformations.py",
+    "line": 45,
+    "test": "test_rotate_copy_keeps_source_realization_single",
+    "contract": "Plan one source body and a transformed copy.\n\nGiven: A named box and a copy rotated about Z and moved along X.\nWhen: Translate both authored roots together.\nThen: One box, copy, rotation and move occur in order with the stated indices.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_body_transformations.py",
+    "line": 73,
+    "test": "test_invalid_native_rotation_response",
+    "contract": "Reject invalid scripted rotation responses.\n\nGiven: The rotation fixture with unexpected body identities or no feature.\nWhen: Execute the authored model through Forge and the scripted adapter.\nThen: ForgeError rejects each modified response.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_body_transformations.py",
+    "line": 95,
+    "test": "test_axis_angle_and_xyz_forms_are_identical",
+    "contract": "Compare public rotation call forms through translation.\n\nGiven: A translated box, each named axis and angles 0, 45 and -90 degrees.\nWhen: Author equivalent positional, named and XYZ rotation calls.\nThen: All three IR values and their translated plans are equal.",
     "documentation_status": "documented"
   },
   {
