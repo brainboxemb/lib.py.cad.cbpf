@@ -9,7 +9,11 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from forge_dev_tools.archive import INVESTIGATIONS, validate_investigation
+from forge_dev_tools.archive import (
+    INVESTIGATIONS,
+    PARKED_STEPS,
+    validate_investigation,
+)
 from forge_dev_tools.pages.git_snapshot import fetch_tips, push_snapshots, remote_refs
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.history_bootstrap import bootstrap_index
@@ -22,9 +26,10 @@ from forge_dev_tools.pages.history_projection import (
 from forge_dev_tools.pages.history_publish import (
     history_identity,
     publish_append,
+    publish_stable_fill,
     read_history_records,
 )
-from forge_dev_tools.pages.history_render import render_append
+from forge_dev_tools.pages.history_render import render_append, render_stable_fill
 from forge_dev_tools.pages.site_build import _tree_digest
 
 _TARGET = "refs/heads/gh-pages"
@@ -52,12 +57,17 @@ def main() -> None:
         parser.error("Prepare and publish require a step and bundle")
     bundle = args.bundle.resolve()
     if args.mode == "prepare":
-        prepare_update(repo, args.repository, args.lane, args.step, bundle)
+        if args.lane == "main":
+            prepare_stable_history(repo, args.repository, args.step, bundle)
+        else:
+            prepare_update(repo, args.repository, args.lane, args.step, bundle)
     else:
-        print(
-            "History changed:",
-            publish_update(repo, args.lane, args.step, bundle),
+        changed = (
+            publish_stable_history(repo, args.step, bundle)
+            if args.lane == "main"
+            else publish_update(repo, args.lane, args.step, bundle)
         )
+        print("History changed:", changed)
 
 
 def resolve_accepted(repo: Path, step: str) -> tuple[str, str, str]:
@@ -275,6 +285,109 @@ def publish_update(repo: Path, lane: str, step: str, bundle: Path) -> bool:
     ):
         raise ValueError("Invalid history bundle lease")
     return publish_append(repo, bundle / "public", lane, record, (lease[0], lease[1]))
+
+
+def missing_stable_steps(step: str, records: dict) -> list[str]:
+    """Derive the entire expected inventory from the qualified stable boundary."""
+    if not _STEP.fullmatch(step) or step in INVESTIGATIONS or step in PARKED_STEPS:
+        raise ValueError("Invalid qualified stable boundary")
+    expected = {
+        f"step{number:04d}" for number in range(int(step[4:]) + 1)
+    } - PARKED_STEPS
+    if set(records) - expected:
+        raise ValueError("Published history exceeds the qualified stable boundary")
+    return sorted(expected - set(records))
+
+
+def prepare_stable_history(
+    repo: Path, repository: str, step: str, bundle: Path
+) -> None:
+    """Project and render all missing Stable pages in one read-only bundle."""
+    if bundle.exists() or bundle.is_symlink():
+        raise ValueError("History bundle destination exists")
+    visibility = stable_visibility(repo, step)
+    _, lease, records = _published(repo, "main")
+    missing = missing_stable_steps(step, records)
+    bundle.mkdir(parents=True)
+    additions = []
+    projection = bundle / "projection"
+    for name in missing:
+        # Investigations use their original DEV closure, never stable qualification.
+        snapshot, source, evidence = resolve_archived(repo, name, "dev")
+        selected = bundle / name
+        if name in INVESTIGATIONS:
+            record = project_investigation_step(
+                repo, repository, name, snapshot, source, evidence, selected
+            )
+        else:
+            prefetch_step_evidence(repo, evidence, name)
+            record = project_accepted_step(
+                repo, repository, name, snapshot, source, evidence, selected
+            )
+        (projection / "content").mkdir(parents=True, exist_ok=True)
+        shutil.move(
+            str(selected / "content" / name), str(projection / "content" / name)
+        )
+        shutil.rmtree(selected)
+        additions.append(record)
+        print(f"Prepared stable history {name}", flush=True)
+    if additions:
+        build = bundle / "build"
+        render_stable_fill(repo / "site", projection, build, records, additions)
+        shutil.move(str(build / "public"), str(bundle / "public"))
+        shutil.rmtree(projection)
+        shutil.rmtree(build)
+    metadata = {
+        "schema": 1,
+        "lane": "main",
+        "step": step,
+        "visibility": visibility,
+        "lease": list(lease),
+        "records": additions,
+        "digest": _tree_digest(bundle / "public") if additions else None,
+    }
+    (bundle / "manifest.json").write_text(
+        json.dumps(metadata, sort_keys=True) + "\n", encoding="utf-8"
+    )
+
+
+def publish_stable_history(repo: Path, step: str, bundle: Path) -> bool:
+    """Validate the entire missing inventory and publish only history trees."""
+    if bundle.is_symlink() or any(
+        path.is_symlink() or path.name.lower() == ".git" for path in bundle.rglob("*")
+    ):
+        raise ValueError("Unsafe history bundle")
+    metadata = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
+    visibility = stable_visibility(repo, step)
+    _, lease, records = _published(repo, "main")
+    missing = missing_stable_steps(step, records)
+    additions = metadata.get("records")
+    if (
+        metadata.get("schema") != 1
+        or metadata.get("lane") != "main"
+        or metadata.get("step") != step
+        or metadata.get("visibility") != visibility
+        or metadata.get("lease") != list(lease)
+        or not isinstance(additions, list)
+        or [record["step"] for record in additions] != missing
+    ):
+        raise ValueError("Stable history bundle inventory or identities differ")
+    if not additions:
+        if {path.name for path in bundle.iterdir()} != {"manifest.json"}:
+            raise ValueError("Unexpected history no-op payload")
+        return False
+    if {path.name for path in bundle.iterdir()} != {
+        "manifest.json",
+        "public",
+    } or metadata.get("digest") != _tree_digest(bundle / "public"):
+        raise ValueError("History bundle output identities differ")
+    for record in additions:
+        identity = resolve_archived(repo, record["step"], "dev")
+        if tuple(record[key] for key in ("snapshot", "source", "evidence")) != identity:
+            raise ValueError("Stable history archive identity differs")
+    if stable_visibility(repo, step) != visibility:
+        raise ValueError("Stable visibility inputs moved")
+    return publish_stable_fill(repo, bundle / "public", additions, lease)
 
 
 def publish_bootstrap(repo: Path, lane: str) -> bool:

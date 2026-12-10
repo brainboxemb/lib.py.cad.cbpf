@@ -232,3 +232,17 @@ def append_record(
         if step != f"step{number:04d}":
             raise ValueError("Development history has a missing accepted step")
     return {**records, step: dict(record)}
+
+
+def fill_records(
+    records: dict[str, dict[str, str]], additions: list[dict[str, str]]
+) -> dict[str, dict[str, str]]:
+    """Fill stable history gaps without changing any published record."""
+    updated = dict(records)
+    for record in additions:
+        append_record({}, record)
+        step = record["step"]
+        if step in updated and updated[step] != record:
+            raise ValueError(f"Existing history identity differs: {step}")
+        updated[step] = dict(record)
+    return records if updated == records else updated
