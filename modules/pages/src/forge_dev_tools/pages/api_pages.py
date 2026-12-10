@@ -163,6 +163,18 @@ def write_modeling_pages(
                     f"Create geometry here. For methods on existing objects, "
                     f"see [{title} operations](../{shared}/).\n\n" + body
                 )
+        if compact_reference and "path-elements" in categories:
+            if key == "primitives2d":
+                body = (
+                    "For Start, line, arc, direction and closure helpers, see "
+                    "[Path elements](../path-elements/).\n\n" + body
+                )
+            elif key == "path-elements":
+                body = (
+                    "These elements describe an ordered path. They do not create "
+                    "independent planar geometry. Use them with "
+                    "[Path2D](../primitives2d/#primitives2d-path).\n\n" + body
+                )
         if key == "primitives2d" and any(
             op["id"] == "primitives2d.move" for op in data["operations"]
         ):
@@ -178,9 +190,10 @@ def write_modeling_pages(
                 "linked Occurrence objects.\n\n" + body
             )
         if key in legacy_links:
-            heading = (
-                "Material-specific features" if key == "features" else "Related API"
-            )
+            heading = {
+                "features": "Material-specific features",
+                "primitives2d": "Path element compatibility links",
+            }.get(key, "Related API")
             body += f"\n\n## {heading}\n\n" + "\n".join(legacy_links[key])
         write_page(folder / "api" / key / "_index.md", titles[key], body)
     for origin, links in legacy_links.items():
@@ -284,9 +297,9 @@ def _api_task_navigation(routes: dict[str, str]) -> str:
             ("components", "drawings", "materials"),
         ),
         (
-            "Define parameters and references",
-            "Dimensions, math, anchors and reference geometry.",
-            ("parameters", "cadmath", "geometry"),
+            "Supporting values and elements",
+            "Dimensions, math, reference geometry and path elements.",
+            ("parameters", "cadmath", "geometry", "path-elements"),
         ),
     )
     remaining = dict(routes)
@@ -500,6 +513,7 @@ def _modeling_presentation(data: dict[str, Any]) -> dict[str, Any]:
 def _reader_category_presentation(data: dict[str, Any]) -> dict[str, Any]:
     """Group current API details by functional domain, preserving canonical IDs."""
     titles = {
+        "path-elements": "Path elements",
         "sheet-metal": "Sheet Metal",
         "plastic": "Plastic",
         "drawings": "Drawing",
@@ -516,6 +530,11 @@ def _reader_category_presentation(data: dict[str, Any]) -> dict[str, Any]:
                     **op,
                     "presentation_id": f"{category}.{op['id'].split('.')[-1]}",
                     "categories": [{"id": category, "title": titles[category]}],
+                    **(
+                        {"reader_kind": "Path element"}
+                        if category == "path-elements"
+                        else {}
+                    ),
                 }
             )
             continue
@@ -529,6 +548,7 @@ def _reader_category_presentation(data: dict[str, Any]) -> dict[str, Any]:
             }
         general.append(op)
     for origin, keys in (
+        ("primitives2d", ("path-elements",)),
         ("features", ("sheet-metal", "plastic")),
         ("components", ("drawings", "materials")),
     ):

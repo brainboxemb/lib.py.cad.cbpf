@@ -7,6 +7,18 @@ from typing import Any
 
 # Reader classification is intentionally independent of canonical operation IDs.
 _READER_CATEGORIES = {
+    "path-elements": (
+        "primitives2d.start",
+        "primitives2d.line-to",
+        "primitives2d.line-by",
+        "primitives2d.arc-to",
+        "primitives2d.arc-by",
+        "primitives2d.right",
+        "primitives2d.left",
+        "primitives2d.up",
+        "primitives2d.down",
+        "primitives2d.close",
+    ),
     "sheet-metal": (
         "features.sheet-metal",
         "features.contour-flange",

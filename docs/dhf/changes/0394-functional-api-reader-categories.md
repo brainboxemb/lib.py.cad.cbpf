@@ -37,3 +37,19 @@ The published reader inventory also exposed a mismatch between the Shape2D
 navigation label and the Shape 2D page title and named-geometry group.
 Align the current labels with the exact public type name, without modifying
 canonical category metadata, URLs, historical pages or operation IDs.
+
+## Supporting path elements
+
+Maintainer correction 2026-12-10: Down is not a planar primitive.
+The same applies to Up, Left, Right, Start, Close, LineTo, LineBy,
+ArcTo and ArcBy. The canonical contracts and bindings establish that
+these are constructors of path element values, not independently
+usable planar geometry. Keep Path2D itself in Primitives 2D because
+it creates a closed profile. Expose the ten helpers in Path elements
+under Supporting values and elements, with an explicit reader role
+and reciprocal links to Path2D. Keep the constructor form, symbols,
+canonical IDs, existing YAML and qualified example evidence unchanged.
+Use the existing reader category mapping for all routes and preserve
+the old Primitives 2D fragments as compatibility links. Verify current
+and TEST parity, the complete index, cheatsheet, specification links
+and unchanged history. No product API or MAIN change.

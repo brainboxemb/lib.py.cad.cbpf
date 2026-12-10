@@ -208,7 +208,9 @@ def operation_label(op: dict[str, Any]) -> str:
 
 
 def operation_kind(op: dict[str, Any]) -> str:
-    """Describe the public calling form, not a guessed geometry type."""
+    """Describe the public calling form or an explicit reader role."""
+    if isinstance(kind := op.get("reader_kind"), str):
+        return kind
     form = op.get("form")
     if not isinstance(form, str):
         return ""

@@ -374,6 +374,8 @@ def test_current_reader_distinguishes_creators_and_receivers(
     root = (api / "_index.md").read_text()
     cheat = (tmp_path / "current/cheatsheet/index.md").read_text()
     primitive = (api / "primitives3d/_index.md").read_text()
+    planar_primitives = (api / "primitives2d/_index.md").read_text()
+    path_elements = (api / "path-elements/_index.md").read_text()
     positioning = (api / "transformations/_index.md").read_text()
     components = (api / "components/_index.md").read_text()
     drawings = (api / "drawings/_index.md").read_text()
@@ -391,6 +393,36 @@ def test_current_reader_distinguishes_creators_and_receivers(
     assert "[Components](components/)" not in root
     assert "[Drawing](drawings/)" in root
     assert "[Material](materials/)" in root
+    assert "[Path elements](path-elements/)" in root
+    assert "[Path2D](../primitives2d/#primitives2d-path)" in path_elements
+    assert "[Path elements](../path-elements/)" in planar_primitives
+    assert "{#primitives2d-path}" in planar_primitives
+    assert "{#primitives2d-path}" not in path_elements
+    assert "[Down](path-elements/#primitives2d-down) — Path element" in root
+    assert "[Down](../api/path-elements/#primitives2d-down) | Path element |" in cheat
+    assert "**Path element** —" in path_elements
+    historical_primitives = (tmp_path / "history/api/primitives2d/_index.md").read_text()
+    assert not (tmp_path / "history/api/path-elements").exists()
+    for name in (
+        "start",
+        "line-to",
+        "line-by",
+        "arc-to",
+        "arc-by",
+        "right",
+        "left",
+        "up",
+        "down",
+        "close",
+    ):
+        anchor = f"primitives2d-{name}"
+        assert f"{{#{anchor}}}" in path_elements
+        assert f"{{#{anchor}}}" not in planar_primitives
+        assert f'forge-anchor "{anchor}"' in planar_primitives
+        assert f"../path-elements/#{anchor}" in planar_primitives
+        assert f"path-elements/#{anchor}" in root
+        assert f"../api/path-elements/#{anchor}" in cheat
+        assert f"{{#{anchor}}}" in historical_primitives
     assert "Component — Standalone calls" in components
     assert "Drawing — Standalone calls" in drawings
     assert "Drawing — Methods and operators" in drawings
