@@ -3,32 +3,32 @@
   "name": "on",
   "form": "method",
   "receiver": "plasticfeature",
-  "summary": "Place a native Boss on the exact shell inner bottom.",
-  "description": "Select the exact receiving shell's Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.",
+  "summary": "Place a screw boss on the inner bottom face of a shell.",
+  "description": "Use the actual Faces.INNER_BOTTOM reference of the receiving shell. The fixed X and Y coordinates in millimeters are measured in the owning component's XY coordinate system, not relative to the center of the face.\n\nSolidCraft determines the height of the inner floor and checks that the point belongs to the selected face. The boss follows the floor when the saved shell wall thickness is edited.\n\nApply the placed boss with + to the same shell from which the face was obtained. Only Boss with its default or positive Z direction is supported here. Other faces, feature types and parameter-dependent placement coordinates are not supported.",
   "parameters": [
     {
       "name": "target",
       "type": "Face",
       "kind": "positional or keyword",
-      "description": "Exact current receiver's inner-bottom Face."
+      "description": "Actual inner-bottom face of the receiving shell."
     },
     {
       "name": "x",
       "type": "float",
       "kind": "keyword-only",
-      "description": "Literal owner X in mm.",
+      "description": "Fixed X coordinate in the owning component in mm.",
       "default": 0
     },
     {
       "name": "y",
       "type": "float",
       "kind": "keyword-only",
-      "description": "Literal owner Y in mm.",
+      "description": "Fixed Y coordinate in the owning component in mm.",
       "default": 0
     }
   ],
   "returns": "PlacedPlasticFeature",
-  "return_description": "Placed Boss; apply with + to its exact receiver.",
+  "return_description": "Placed feature to apply to its receiving body with +.",
   "usage": [
     {
       "description": "Place a screw boss on an enclosure floor.",

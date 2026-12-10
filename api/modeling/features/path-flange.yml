@@ -1,11 +1,13 @@
 id: features.path-flange
 name: path_flange
 form: method
-summary: Add a native flange along a completed straight-segment path.
+summary: Add a sheet flange along a connected straight-segment path.
 description: |
-  Consume the exact completed owned line-only open Sketch chain. The native backend supports 1 to 64 connected straight lines; arcs are not supported. Omitted radius uses the native sheet rule.
+  Select a source sheet edge with a fixed XYZ point. Supply a completed open sketch chain belonging to the same owning context. SolidCraft supports one to 64 connected straight segments in this chain; circular arcs are not supported.
+
+  The optional radius is a positive inside bend radius in millimeters. If omitted, the sheet rule supplies the bend radius. The path is consumed by the operation, which adds the flange to the existing sheet.
 usage:
-  - description: Path flange a native sheet.
+  - description: Add a path flange to a sheet.
     code: |
       from cbpf import Plane, Rectangle2D, Sketch
       
@@ -23,7 +25,7 @@ parameters:
   - {name: path, type: OpenSketchChain, kind: keyword-only, description: "Completed owned line-only chain."}
   - {name: radius, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: "Optional positive bend radius."}
 returns: Shape
-return_description: The sheet with its native path flange history.
+return_description: The sheet with its added path flange.
 examples:
   - name: Path flange
     file: examples/sheet_path_flange/model.py

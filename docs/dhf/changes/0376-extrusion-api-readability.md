@@ -172,3 +172,18 @@ public sketch, contour and pattern validation implementations. Distinguish
 unsupported cases from cases not yet verified. The candidate contains 116
 revised entries of 184 non-category files; 68 remain. All final page and
 qualification checks remain required.
+
+## Solid features, plastic features and sheet metal
+
+Review the remaining 23 feature entries against the public Shape,
+Loft, Feature and plastic-feature implementations and the corresponding
+validation rules. Explain edge selection, wall thickness, profile
+sweeps, operation naming, feature and body patterns, screw bosses,
+snap fits, sheet rules, bend geometry and manufacturing perforations.
+Retain the distinction between supported CAD operations and operations
+that can only be expressed in Python. Add existing dimensional and
+count limits where the source establishes them. No implementation or
+test assertions changed. All feature API entries now have revised prose.
+The candidate has 139 revised entries out of 184 non-category files;
+45 component entries remain. Final qualification and visual review
+remain required.

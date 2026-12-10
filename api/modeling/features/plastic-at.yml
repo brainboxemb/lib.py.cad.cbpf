@@ -3,30 +3,30 @@
   "name": "at",
   "form": "method",
   "receiver": "plasticfeature",
-  "summary": "Place a plastic feature on its receiver.",
-  "description": "Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().",
+  "summary": "Place a plastic feature at a point on the receiving surface.",
+  "description": "Specify a fixed XYZ point in millimeters in the owning component's coordinate system. The point must lie on the actual receiving surface. The returned feature is ready to apply with + to the receiving body; it is not an independent solid.\n\nFeature dimensions may depend on parameters even though the position is fixed. For a screw boss that follows the inner bottom of a shell, use on() instead.",
   "parameters": [
     {
       "name": "x",
       "type": "float",
       "kind": "positional or keyword",
-      "description": "Support X coordinate in mm."
+      "description": "Fixed X coordinate in the owning component in mm."
     },
     {
       "name": "y",
       "type": "float",
       "kind": "positional or keyword",
-      "description": "Support Y coordinate in mm."
+      "description": "Fixed Y coordinate in the owning component in mm."
     },
     {
       "name": "z",
       "type": "float",
       "kind": "positional or keyword",
-      "description": "Support Z coordinate in mm."
+      "description": "Fixed Z coordinate in the owning component in mm."
     }
   ],
   "returns": "PlacedPlasticFeature",
-  "return_description": "Placed feature to apply with +.",
+  "return_description": "Placed feature to apply to its receiving body with +.",
   "usage": [
     {
       "description": "Add a boss.",

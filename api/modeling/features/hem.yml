@@ -1,17 +1,13 @@
 id: features.hem
 name: hem
 form: method
-summary: Fold native sheet edges back through 180 degrees.
+summary: Fold a straight sheet edge back through 180 degrees.
 description: |
-  Use fixed XYZ picks or exact straight cardinal sheet boundary selectors,
-  such as Anchor.TOP + Anchor.RIGHT. Each pair must resolve uniquely on
-  the current sheet; ambiguous or unsupported selections fail.
-  Edges.from_profile with an explicit top or bottom skin selects a
-  surviving straight original named profile boundary.
-  The optional gap is twice the inner bend radius; omitted gap retains
-  the native sheet rule default.
+  Create a hem of positive length in millimeters on the selected straight sheet boundaries. The gap, when supplied, is positive and equals twice the inner bend radius. If omitted, the sheet rule supplies the default. Flip reverses the hem direction.
+
+  **Edge selection.** Use fixed XYZ picks, a cardinal pair such as Anchor.TOP + Anchor.RIGHT, or Edges.from_profile with an explicit top or bottom surface of a surviving straight original sketch segment. Each selection must resolve to one supported edge of the current sheet. Missing or ambiguous edges are rejected.
 usage:
-  - description: Hem a native sheet with fixed XYZ picks.
+  - description: Hem a sheet using fixed XYZ edge picks.
     code: |
       from cbpf import Rectangle2D, Sketch
       
@@ -46,7 +42,7 @@ parameters:
   - {name: gap, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: "Optional positive gap."}
   - {name: flip, type: bool, kind: keyword-only, default: false, description: "Reverse hem direction."}
 returns: Shape
-return_description: The sheet with its native hem history.
+return_description: The sheet with its added hems.
 examples:
   - name: Hem
     file: examples/sheet_hem/model.py

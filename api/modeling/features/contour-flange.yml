@@ -2,9 +2,15 @@ id: features.contour-flange
 name: contour_flange
 form: method
 receiver: contour
-summary: Create a native sheet contour flange.
+summary: Create sheet metal by sweeping an open sketch contour.
 description: |
-  Consume the exact completed open chain after leaving the Sketch context. One standalone sheet root; explicit named rule. No ordinary extrusion fallback.
+  Complete an open sketch chain and leave the Sketch context before applying this operation. The chain defines the contour of the sheet, and distance is the positive sweep length in millimeters.
+
+  **Sheet rule.** Specify positive material thickness and inside bend radius, together with a K-factor strictly between zero and one. The K-factor defines the neutral-axis distance from the inside surface as a fraction of sheet thickness. Supply a rule name.
+
+  **Orientation.** Flip places the material on the other side of the chain; reverse changes the sweep direction.
+
+  The completed chain is used to create one standalone sheet body with its sheet rule. It is not converted into an ordinary solid extrusion.
 usage:
   - description: Create an open contour flange.
     code: |
@@ -31,7 +37,7 @@ parameters:
   - {name: flip, type: bool, kind: keyword-only, default: false, description: Put sheet material on the other side of the chain.}
   - {name: reverse, type: bool, kind: keyword-only, default: false, description: Reverse the sweep direction.}
 returns: Shape
-return_description: The authored Shape result.
+return_description: The formed sheet body.
 examples:
   - name: Contour flange
     file: examples/sheet_contour/model.py
