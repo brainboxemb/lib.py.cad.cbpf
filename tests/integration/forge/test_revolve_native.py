@@ -113,7 +113,10 @@ def _write(output, label, value):
     "VER-SC-REVOLVE-POSITIONED-EXAMPLE", id="TEST-SC-REVOLVE-POSITIONED-EXAMPLE"
 )
 def test_positioned_revolve_documented_example(native_case, snapshot_examples):
-    """Given: A fixed rotated, translated profile; verify exact cylinder bounds."""
+    """Given: A fixed rotated and translated closed profile.
+    When: Execute the documented example and save its model and evidence.
+    Then: The exact cylinder bounds, volume and authored IR agree.
+    """
     output, command = native_case("positioned_revolve")
     folder = snapshot_examples / "positioned_revolve"
     forge = Forge()
