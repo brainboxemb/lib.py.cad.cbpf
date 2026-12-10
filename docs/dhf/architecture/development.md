@@ -613,12 +613,11 @@ tests/backend.xml, runtime.json, the listed trace-index files and their raw
 artifact paths. The
 result remains exploratory even if clean and passed. A dirty checkout
 is allowed but marked; no SolidCraft test pass is claimed without an observed
-CLI launch. This pilot is separate from full qualification.
+CLI launch. This targeted diagnostic is separate from full qualification.
 
 ## Other task entry points
 
-These use the existing authorities; the modify/fix and SolidCraft reproduction routes above are
-the operational pilot. The others are not yet independently demonstrated.
+These entry points use the existing authorities and direct development commands. The SolidCraft reproduction route is a targeted diagnostic, not acceptance qualification.
 
 | Task | Start with | Completion / limit |
 | --- | --- | --- |
