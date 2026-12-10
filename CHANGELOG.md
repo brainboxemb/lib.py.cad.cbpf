@@ -131,26 +131,30 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Changed:** `feature_suppress_when()` supports independent automatic sheet switches and fixed numeric drivers; length changes can restore a suppressed cut in the supported saved model.
+- **Changed:** `feature_suppress_when(source, parameter, *, below)` accepts fixed numeric sheet inputs and independent switches on separate sheet definitions (one per definition). Fixed values choose the nominal cut state without hidden parameters or rules. Editable lengths still suppress below the threshold and restore at or above it; linked occurrences share the switch. Manual/automatic configuration combinations remain unqualified.
+
 
 ## [Step 0118] - 2026-12-07
 
 ### Internal implementation
 
-- **Changed:** Simplified SolidCraft execution ownership and removed backend workarounds.
+- **Changed:** Split SolidCraft execution into session context, sketch, solid, assembly and parameter executors coordinated by the backend. Removed proven redundant observations while retaining identity and transition validation. Public authoring, geometry, ownership and parameter editing remain unchanged.
+
 
 ## [Step 0117] - 2026-12-07
 
 ### Dependencies and compatibility
 
-- **Changed:** Separated host filesystem path permissions from SolidCraft execution. Consumers embedding the library must retain the appropriate host path authorization; no new modeling syntax.
+- **Changed:** Host filesystem permissions are configured explicitly by the SolidCraft connector host. Direct Python consumers relying on implicit environment opt-in must migrate to explicit connector configuration; the standalone CLI retains host environment compatibility and embedded execution does not read it. No modeling API or geometry change.
+
 
 ## [Step 0116] - 2026-12-07
 
 ### Public API and behavior
 
 - **Changed:** Existing `Sketch.linear_pattern()` supports independent rows in a single full-depth cut on flat sheet before folding; counts include the original. Multiple independent sheet bodies and ordinary solids can coexist in one component without implicit fusion.
-- **Changed:** `feature_suppress_when()` supports an initially absent pre-fold cut restored by an editable length. Zero-count patterns and multiple independent automatic switches are not included.
+- **Changed:** `feature_suppress_when(source, parameter, below=...)` supports an ordinary full-depth XY cut on flat stock preceding folds. Declare the switch on the completed sheet, including within a reusable component. Initially absent cuts are recorded suppressed and restored by saved length edits. One switch per document; linked occurrences share it. Keep pattern counts positive. Zero-count patterns and multiple switches are not included.
+
 
 ## [Step 0115] - 2026-12-07
 
@@ -162,78 +166,97 @@ signature-level compatibility audit of those steps is not available.
 
 - **Changed:** Qualified SolidCraft 0.57.0 in place of 0.54.1; the reference runtime container changes from v0.3.11 to v0.3.13.
 
+
 ## [Step 0114] - 2026-12-07
 
 ### Public API and behavior
 
 - **Fixed:** `Shape.linear_pattern()` and `Shape.rectangular_pattern()` accept a count of one, including the original. The editable pattern remains present even when it adds no copies. Counts must be integers from 1 to 500; zero is not supported.
-- **Added:** `model.set()` supports the initial public parameter-editing workflow on an existing SolidCraft model.
+- **Added:** `Shape.set(**changes)` and `Component.set(**changes)` apply a final batch of parameter values after model construction. Numeric values use declared units; symbolic values retain dependencies. Construction values are retained. General configuration combinations, child targeting and verified rollback are not included.
+- **Added:** `feature_suppress_when(source, parameter, *, below)` suppresses the final directly applied ordinary solid cut below an existing editable input threshold, restoring it at or above the threshold. Pass the original cutter or placed Hole; no explicit feature name is required. Construct the nominal cut active and keep pattern counts positive. The cut may not have later dependent operations; saved edits apply without Python replay.
+
 
 ## [Step 0113] - 2026-12-06
 
 ### Public API and behavior
 
-- **Changed:** Ordinary physical cuts and holes can be applied in supported sheet-metal histories.
+- **Changed:** Ordinary `Hole`, `CounterboreHole`, direct `Cylinder` subtraction and finite sketch-extrusion cuts work in the supported sheet histories before or after forming. The sheet rule, ownership, flat-pattern behavior and parameter editing are preserved. No new sheet-specific cut API; the qualified flat through-cut feature-pattern restriction still applies.
+
 
 ## [Step 0112] - 2026-12-06
 
 ### Public API and behavior
 
-- **Changed:** Sheet-metal bodies can be owned by reusable components and their occurrences.
+- **Changed:** Sheet-metal creation and continuation support one linear sheet history per reusable component definition. Linked occurrences share the definition and rule; distinct rules remain separate on name collisions. Mixed raw sheet roots and new configuration combinations are not introduced. Existing public signatures remain unchanged.
+
 
 ## [Step 0111] - 2026-12-06
 
 ### Infrastructure and tooling
 
-- **Changed:** Improved test ownership and verification tooling; no intended modeling API change.
+- **Changed:** Reused shell measurements, clarified reusable Hole test ownership and strengthened saved sketch-pattern center verification. Test-only milestone; public API, modeling implementation and examples are unchanged.
+
 
 ## [Step 0110] - 2026-12-06
 
 ### Public API and behavior
 
-- **Added:** `Forge.set_import_paths()` and `get_import_paths()` configure ordered Python module directories for host model loading. Supports `*` and `**` globs, restores Python paths and module cache after loading, and resolves duplicate names using the first matching directory. An empty list clears the configuration. The CLI accepts repeated `--import-path`. No implicit discovery or embedded filesystem access.
+- **Added:** `Forge.set_import_paths()` and `get_import_paths()` configure ordered Python module directories for host model loading. Supports `*` and `**` globs, restores Python paths and module cache after loading, and resolves duplicate names using the first matching directory. An empty list clears the configuration. The CLI accepts repeated `--import-path`. No implicit discovery, package manager or embedded filesystem access.
+
 
 ## [Step 0109] - 2026-12-06
 
 ### Public API and behavior
 
-- **Changed:** Physical cuts and rectangular feature patterns can be applied to flat sheet stock before folding.
+- **Changed:** Ordinary full-depth physical cuts on flat sheet stock can contain disjoint round and slot profiles in one sketch/extrusion. Repeat that exact applied cut with `rectangular_pattern()` before `fold()`; retain sheet body and rule identity. This is physical geometry, distinct from `perforate()` annotation. General sheet Boolean and assembly compositions are not introduced.
+
 
 ## [Step 0108] - 2026-12-06
 
 ### Public API and behavior
 
-- **Added:** `Component.with_drawing()` declares a drawing with named views, notes, dimensions, sheet settings and revision information. `Forge.export()` provides unified model and drawing export.
+- **Added:** `Component.with_drawing(target=None, *, name=None, template="iso-a4-part", sheet_name="Sheet 1", scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None)` declares drawing presentation on the final occurrence. Drawing values describe views, notes, linear/radial/face dimensions and revisions. The method retains the component; geometry execution does not automatically create drawings.
+- **Added:** `Forge.create_drawing()`, `create_drawings()`, `inspect_drawing()` and `export()` provide explicit drawing creation, inspection and model/drawing export. STEP/STL represent the current design. Use `num()` for explicit initial numeric drawing picks; supported associations survive subsequent edits. Embedded export is host-owned and is not supported by the guest.
+
 
 ## [Step 0107] - 2026-12-06
 
 ### Dependencies and compatibility
 
-- **Changed:** **Breaking change:** the Python distribution, import namespace and CLI change from `forge` to `cbpf`. Update installation dependencies, `from forge import ...` statements and CLI invocations to the corresponding `cbpf` forms.
+- **Changed:** **Breaking change:** the Python distribution changes from `forge-dev` to `cbpf`; the import namespace and CLI change from `forge` to `cbpf`. Update installation dependencies, imports and CLI invocations. The `Forge` engine class name is retained; no old import alias is installed. Historical snapshots retain their original package identities. No new modeling behavior.
+
 
 ## [Step 0106] - 2026-12-06
 
 ### Public API and behavior
 
-- **Added:** `Shape.hem()`, `Shape.path_flange()` and `Shape.perforate()` extend sheet-metal construction. `path_flange()` accepts a completed open sketch chain of 1–64 connected straight segments; arcs are not supported.
+- **Added:** `Shape.hem(edges=..., length=..., gap=None, flip=False)` folds selected edges back through 180 degrees. A supplied positive gap is twice the inner bend radius; omission uses the sheet rule default.
+- **Added:** `Shape.path_flange(edge=..., path=..., radius=None)` consumes an owned completed open chain of 1–64 connected straight segments; arcs are not supported.
+- **Added:** `Shape.perforate(diameter=..., pitch=..., margin=None, pattern="staggered")` creates manufacturing perforation annotations. Pitch must exceed diameter; square and staggered patterns are supported. Annotation affects flat-pattern/DXF and reported net material volume, not the physical 3D boundary representation.
+
 
 ## [Step 0105] - 2026-12-05
 
 ### Public API and behavior
 
-- **Added:** `Shape.fold()` and `Shape.flange()` add bends and edge flanges to sheet material. The initial flange supports fixed XYZ edge picks and positive bend angles.
+- **Added:** `Sketch.line(start=..., end=...)` creates a completed straight open line. `Shape.fold(line=..., angle=90, fixed=None, position="centerline", flip=False)` consumes that line or two fixed points. The signed nonzero bend angle has magnitude below 180 degrees; the exact sheet body and rule are retained.
+- **Added:** `Shape.flange(edges=..., height=..., angle=90, height_from=None, position=None, flip=False)` bends selected sheet edges using fixed XYZ picks and positive height and angle. Semantic edge selection, signed edge angles and general sheet compositions remain outside this initial scope.
+
 
 ## [Step 0104] - 2026-12-05
 
 ### Public API and behavior
 
-- **Added:** `Sketch.sheet_metal(thickness=..., bend_radius=..., k_factor=...)` creates a sheet blank from a closed XY profile. `Sketch.chain()` with `line_to()`, `tangent_arc_to()` and `finish()` defines an open contour for `contour_flange(distance=..., thickness=..., bend_radius=...)`. Initially supports one standalone sheet root.
+- **Added:** `Sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name=...)` creates a sheet body with an explicit editable sheet rule from a completed, unshifted, unrotated standalone XY sketch containing one closed profile. Thickness and inside bend radius must be positive; `0 < k_factor < 1`. The initial implementation supports one standalone sheet root and no sketch patterns.
+- **Added:** `Sketch.chain(start=...)`, `line_to(end)`, `tangent_arc_to(end)` and `finish()` author a connected open chain. Tangent arcs require a preceding straight segment and a fixed endpoint. `contour_flange(distance=..., thickness=..., bend_radius=..., k_factor=0.5, rule_name=..., flip=False, reverse=False)` consumes the completed chain to create sheet material, not an ordinary extrusion. General allowance and optional direction combinations remain unqualified.
+
 
 ## [Step 0103] - 2026-12-05
 
 ### Internal implementation
 
-- **Changed:** Consolidated implementation ownership for remaining modeling families and components.
+- **Changed:** Consolidated remaining Path, text-sketch eligibility, plastic and hole option families, and component/occurrence parameter binding. Public modeling API and existing supported geometry remain unchanged.
+
 
 ## [Step 0102] - 2026-12-05
 
