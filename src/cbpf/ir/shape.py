@@ -1069,7 +1069,7 @@ class Face:
 
 @dataclass(frozen=True)
 class Reference:
-    """An object-owned named datum; its frame follows the owner snapshot."""
+    """A named reference point and orientation on a specific body definition."""
 
     owner: ShapeIR
     name: Literal["origin", "center", "top", "bottom", "left", "right", "front", "back"]
@@ -1100,7 +1100,7 @@ class Reference:
         )
 
     def extrusion_datum(self) -> tuple[ScalarXYZ, Frame]:
-        """Resolve an authored extrusion datum with its scalar dependencies."""
+        """Return the extrusion reference, retaining parameter expressions."""
         if self.name in {"origin", "center"}:
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
@@ -1111,7 +1111,7 @@ class Reference:
         return _extrusion_datum(self.owner, normal)
 
     def orientation_frame(self) -> Frame:
-        """Resolve only the orientation of a named datum."""
+        """Return the orientation of the named reference."""
         if self.is_extrusion_datum:
             return self.extrusion_datum()[1]
         center = self.owner.orientation_frame()
@@ -1120,13 +1120,13 @@ class Reference:
         return center.cardinal(Anchor(self.name).vector)
 
     def primitive_datum(self) -> tuple[ScalarXYZ, Frame] | None:
-        """Resolve a qualified bare primitive's symbolic cardinal support."""
+        """Return the reference coordinates and orientation of a supported primitive."""
         if self.name in {"origin", "center"}:
             return None
         return _primitive_cardinal_datum(self.owner, Anchor(self.name).vector)
 
     def frame(self) -> Frame:
-        """Resolve the point and outward-facing frame from the owner."""
+        """Return the reference point and its outward-facing coordinate system."""
         if self.is_extrusion_datum:
             origin, basis = self.extrusion_datum()
             px, py, pz = (scalar_value(value) for value in origin)
@@ -1161,7 +1161,7 @@ class Reference:
         return center.cardinal(normal).translated(point)
 
     def to_dict(self) -> dict[str, object]:
-        """Serialize the semantic reference and its immutable owner."""
+        """Return the reference name and body definition as a dictionary."""
         return {"owner": self.owner.to_dict(), "name": self.name}
 
 

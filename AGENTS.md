@@ -19,6 +19,9 @@ live issues/PRs; resume only the assigned workstream.
 - For development governance read the applicable
   [development policy](docs/dhf/architecture/development-policy.md), current
   [plan](docs/notes/plan.md), and [handoff](docs/notes/handoff.md) as needed.
+  Follow the current plan's workstream priorities.
+- Before editing public API descriptions, read the
+  [API writing and review standard](docs/dhf/architecture/documentation.md#api-writing-and-review-standard).
 - For a user-visible feature or specific test, use the generated
   [developer context](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/agent/index.json).
   Read the [projection manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/manifest.json)

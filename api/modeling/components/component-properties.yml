@@ -2,8 +2,8 @@
   "id": "components.component-properties",
   "name": "ComponentProperties",
   "form": "constructor",
-  "summary": "Group reusable component authoring properties.",
-  "description": "Immutable complete profile. Declare properties = ComponentProperties() on a decorated model class to opt in. Factory with_properties(profile) replaces all fields; with_material, with_appearance and with_compensation each replace one. Material and appearance retain existing presentation semantics; compensation only affects dimensions explicitly adjusted by the author. No implicit child inheritance or new native parameter.",
+  "summary": "Collect material, appearance and compensation in a reusable profile.",
+  "description": "Create an immutable profile of component properties. Declare properties = ComponentProperties() on a decorated model class to opt in.\n\n**Variants.** Factory with_properties(profile) replaces all fields. with_material, with_appearance and with_compensation each replace only one property and retain the other fields.\n\n**Geometry and appearance.** Material and appearance retain their normal presentation behavior. Compensation is a per-side dimensional correction that affects only dimensions explicitly adjusted in build(). It does not automatically modify geometry, propagate to children or introduce a CAD parameter. Omit compensation for zero correction.",
   "parameters": [
     {
       "name": "material",

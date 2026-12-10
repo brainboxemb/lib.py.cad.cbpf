@@ -1,6 +1,9 @@
 import json
 import os
+import re
 from pathlib import Path
+
+import yaml
 
 
 def test_public_api_source_contract() -> None:
@@ -104,6 +107,20 @@ def test_public_api_source_contract() -> None:
     assert "occurrence.copy(*, name=None)" in reference
 
     geometry = {item["name"]: item for item in data["geometry_types"]}
+    # The canonical geometry descriptions must reach the generated reference,
+    # including dataclasses. Earlier only enum descriptions were projected.
+    source = Path(__file__).resolve().parents[2] / "api/modeling/geometry"
+    for name, item in geometry.items():
+        contract = yaml.safe_load(
+            (source / f"{name.lower()}.yml").read_text(encoding="utf-8")
+        )
+        assert item["description"] == contract["description"], name
+        assert not re.search(r"\bnative\b", item["description"], re.IGNORECASE), name
+        for member in item["members"]:
+            assert not re.search(r"\bnative\b", member["description"], re.IGNORECASE), (
+                name,
+                member["name"],
+            )
     assert [item["name"] for item in geometry["Plane"]["values"]] == ["XY", "XZ", "YZ"]
     cardinals = {"TOP", "BOTTOM", "LEFT", "RIGHT", "FRONT", "BACK"}
     expected_faces = cardinals | {

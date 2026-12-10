@@ -3,11 +3,11 @@
   "name": "set",
   "form": "method",
   "receiver": "shape",
-  "summary": "Change existing parameters after native construction.",
-  "description": "Apply one final-model batch after geometry has been constructed. Numeric values use declared units; symbolic values retain native dependencies. The source construction values remain intact.",
+  "summary": "Change existing model parameters after geometry is created.",
+  "description": "Specify new values for existing named parameters as keyword arguments. The changes are applied as one batch to the completed model after its geometry has been constructed.\n\nNumeric values use the declared unit of the parameter. Expressions retain their relationships to other parameters. The original construction values remain intact; the edits are stored as final model changes.\n\nThis method returns the same completed model. It does not rerun the Python source.",
   "usage": [
     {
-      "description": "Construct at 250 mm, then change the same native input.",
+      "description": "Construct at 250 mm and then change the existing input parameter.",
       "code": "from cbpf import Box\n\nlength_mm = 250\nmodel = Box(length_mm, 27, 4)\nmodel.set(length_mm=50)\n"
     }
   ],
@@ -16,7 +16,7 @@
       "name": "changes",
       "type": "Scalar",
       "kind": "variadic keyword",
-      "description": "Named numeric or symbolic parameter values."
+      "description": "Parameter names and their new values or expressions."
     }
   ],
   "returns": "Shape",

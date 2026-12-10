@@ -2,11 +2,11 @@ id: transformations.construction-plane-rotate
 name: rotate
 form: method
 receiver: construction_plane
-summary: Rotate about the plane's own origin using owner X, Y, Z axes in that order.
+summary: Rotate a plane around its own origin.
 description: |
-  Rotate about the plane's own origin using owner X, Y, Z axes in that order.
-  Return a new immutable construction-plane value. Literal and symbolic inputs
-  are retained; the original plane remains unchanged.
+  Rotate the plane about its current origin using the owning coordinate system's X, Y and Z axes, in that order. Angles are in degrees. The origin remains at the same position; each omitted angle is zero.
+
+  The result is a new construction plane; the original is unchanged. Use numbers or parameter expressions. Successive rotation calls retain their order.
 usage:
   - description: Define a reusable translated and rotated sketch support.
     code: |
@@ -14,11 +14,11 @@ usage:
 
       plane = Plane.XY.move(z=20).rotate(x=30)
 parameters:
-  - {name: x, type: PlaneArgument, default: 0, unit: deg, description: Owner X component.}
-  - {name: y, type: PlaneArgument, default: 0, unit: deg, description: Owner Y component.}
-  - {name: z, type: PlaneArgument, default: 0, unit: deg, description: Owner Z component.}
+  - {name: x, type: PlaneArgument, default: 0, unit: deg, description: Rotation about the owning X axis.}
+  - {name: y, type: PlaneArgument, default: 0, unit: deg, description: Rotation about the owning Y axis.}
+  - {name: z, type: PlaneArgument, default: 0, unit: deg, description: Rotation about the owning Z axis.}
 returns: ConstructionPlane
-return_description: New reusable plane with the authored transform retained.
+return_description: A new reusable construction plane.
 examples:
   - name: Reusable angled sketch support
     file: examples/reusable_construction_plane/model.py

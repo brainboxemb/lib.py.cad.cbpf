@@ -360,6 +360,9 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
     root = (compact / "api/_index.md").read_text()
     cheat = (compact / "cheatsheet/index.md").read_text()
     detail = (compact / "api/primitives/_index.md").read_text()
+    for path in ("api/geometry/axis/index.md", "cheatsheet/index.md"):
+        assert 'type: "docs"\n' in (compact / path).read_text()
+        assert 'type: "docs"\n' not in (tmp_path / path).read_text()
     assert '{{< forge-anchor "primitives-cylinder" "" >}}' in root
     assert "[Cylinder](primitives/#primitives-cylinder)" in root
     assert '{{< forge-anchor "geometry-axis" "" >}}' in root
@@ -370,7 +373,7 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
     assert "```python" not in root and "```python" not in cheat
     assert "#### Cylinder {#primitives-cylinder}" in detail
     assert "Cylinder(axis=Axis.Z)" in detail
-    assert "**Complete examples**" in detail
+    assert '{{< forge-details "Complete examples" >}}' in detail
     assert "## Reference {#modeling-api}" in detail
     assert "# Modeling API\n" not in detail
     assert "# Modeling API\n" in (api / "_index.md").read_text()

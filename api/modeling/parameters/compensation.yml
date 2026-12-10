@@ -2,11 +2,11 @@
   "id": "parameters.compensation",
   "name": "Compensation",
   "form": "constructor",
-  "summary": "Define a reusable signed per-side correction.",
-  "description": "Immutable policy: fixed plus relative times nominal, clamped to optional per-side bounds. Signed values allowed. All policy fields are finite literal numbers; omitted bounds use None. The policy can be called with a scalar nominal to obtain its per-side correction. It does not set a global printer tolerance.",
+  "summary": "Define a reusable dimensional correction per affected side.",
+  "description": "Define a fixed or proportional correction for a manufactured dimension, for example to allow clearance between mating parts.\n\nThe correction per side is fixed + relative × nominal. Optional minimum and maximum values limit the result before it is applied to a dimension. All four settings must be finite numeric constants; negative values are allowed. If both bounds are supplied, the minimum must not exceed the maximum.\n\nFor example, Compensation(fixed=0.1) gives a correction of 0.1 mm per side. Compensation(relative=0.005, minimum=0.15) gives 0.5% of the nominal size, but never less than 0.15 mm per side.\n\nCall the correction directly with a nominal dimension, or use grow and shrink to apply it. The correction does not change global printer settings or automatically modify geometry.",
   "usage": [
     {
-      "description": "Define a reusable signed per-side correction.",
+      "description": "Define a reusable dimensional correction per affected side.",
       "code": "from cbpf import Compensation\n\nPRINT = Compensation(fixed=0.1)\nSLIDE = Compensation(relative=0.005, minimum=0.15)\n"
     }
   ],
@@ -15,7 +15,7 @@
       "name": "fixed",
       "type": "float",
       "default": 0,
-      "description": "Fixed correction in canonical mm per side."
+      "description": "Fixed correction in mm per side."
     },
     {
       "name": "relative",
@@ -37,7 +37,7 @@
     }
   ],
   "returns": "Compensation",
-  "return_description": "Reusable immutable policy.",
+  "return_description": "A reusable correction definition.",
   "examples": [
     {
       "name": "Editable compensated dimensions",

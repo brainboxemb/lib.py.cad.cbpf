@@ -218,7 +218,11 @@ def test_current_catalog_reuses_exact_root_model_reports(
         example_lane="dev",
     )
     api = (tmp_path / "api/features/_index.md").read_text()
-    assert '{{< forge-example-link "dev" "examples/model.py" >}}' in api
+    link = '{{< forge-example-link "dev" "examples/model.py" >}}'
+    examples = api.index('{{< forge-details "Complete examples" >}}')
+    end = api.index("{{< /forge-details >}}", examples)
+    support = api.index('{{< forge-details "Support and verification" >}}')
+    assert end < api.index(link) < support
     historical = generator._modeling_data(
         BUILD, STEP, set(artifacts), head=None, candidate=True
     )

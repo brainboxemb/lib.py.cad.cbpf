@@ -2,21 +2,15 @@ id: features.sheet-metal
 name: sheet_metal
 form: method
 receiver: sketch
-summary: Create native sheet material from one closed blank.
+summary: Create a sheet-metal blank from a closed sketch.
 description: |
-  Create a sheet body with its explicit native sheet rule, not an ordinary
-  solid extrusion. Use a completed unrotated and unshifted XY Sketch
-  with one closed profile and no patterns, as a standalone sheet root
-  or an independent local sheet root of a component. A component may own
-  multiple native sheets and ordinary solids. Thickness and bend radius are positive
-  lengths; K-factor is a unitless ratio strictly between zero and one.
-  Rule dimensions preserve editable parameters. Fold and other continuation
-  features are separate capabilities. Standard Hole and CounterboreHole
-  operations and direct finite sketch and cylinder cuts can be applied
-  in the qualified linear sheet history; the native sheet is retained.
-  Independent linear sketch patterns in full-depth XY cuts on the flat blank
-  use the ordinary cut API; each count includes its original. Final body
-  move/rotate is supported in a component, without further forming.
+  Create sheet material with an explicit sheet rule rather than a solid extrusion. Use a completed, unshifted and unrotated XY sketch containing exactly one closed profile and no sketch patterns.
+
+  **Sheet rule.** Thickness and inside bend radius are positive dimensions in millimeters. The K-factor is the ratio of the neutral-axis distance from the inside surface to the material thickness; it must lie strictly between zero and one. These dimensions and the K-factor may depend on parameters. Give the rule an explicit name.
+
+  **Body ownership.** A sheet can be a standalone body or one of several independent sheet or solid bodies within a component.
+
+  **Subsequent operations.** Standard Hole and CounterboreHole operations and supported direct finite sketch and cylinder cuts retain the sheet body. Full-depth XY cuts on the original flat blank can use independent linear sketch patterns with the original included in each count. Folding and other forming operations are separate methods. A final move or rotation within a component is supported without further forming.
 usage:
   - description: Create a rectangular sheet blank.
     code: |
@@ -32,7 +26,7 @@ parameters:
   - {name: k_factor, type: Scalar, kind: keyword-only, default: 0.5, description: Unitless neutral-axis ratio.}
   - {name: rule_name, type: str, kind: keyword-only, default: Forge Sheet, description: Explicit sheet rule name.}
 returns: Shape
-return_description: The authored sheet blank.
+return_description: The flat sheet body with its sheet rule.
 examples:
   - name: Editable sheet blank
     file: examples/sheet_blank/model.py

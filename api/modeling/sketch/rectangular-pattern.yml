@@ -2,20 +2,19 @@ id: sketch.rectangular-pattern
 name: rectangular_pattern
 form: method
 receiver: sketch
-summary: Create an associative rectangular sketch pattern.
+summary: Repeat sketch geometry in a rectangular grid.
 description: |
-  Alignment is start, center or end; the original stays fixed. Reversal
-  flips placement and the extra side of an even centered count.
-  Count=(nx, ny) follows local X/Y of the existing Sketch plane. Counts
-  include the original and may be symbolic. A scalar spacing uses the
-  same pitch in both directions; spacing=(dx, dy) sets unequal pitches.
-  Alignment and reversal accept a shared value or an X/Y pair.
-  For one direction use linear_pattern. Later operations bind initial curves.
-  suppress omits selected generated circle instances via construction geometry.
-  Initial zero-based indices increase along the authored local directions.
-  Surviving instances retain construction across native edits. Deleted and
-  recreated instances lose suppression. Seed suppression and chaining a
-  suppressed grid are rejected. This is not a dynamic complement.
+  Create a grid of copies of earlier geometry in the same sketch. Count=(nx, ny) gives the number of instances along the sketch's local X and Y directions. Both include the original position, may contain parameter expressions and must initially be positive integers. The total must not exceed 500.
+
+  **Spacing.** A scalar spacing sets the same pitch in both directions. Use spacing=(dx, dy) for different pitches. Pitches are nonzero distances in millimeters.
+
+  **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. Alignment and reversal can each be supplied once for both axes or as an X/Y pair.
+
+  **Omitting instances.** Use suppress with a list of zero-based (i, j) indices to change selected generated circles to construction geometry. Indices refer to the initial grid along the specified directions. The original circle cannot be suppressed, and a suppressed grid cannot be chained into another pattern.
+
+  Surviving instances retain their construction status when parameters change. Deleted and later recreated instances lose that status. Suppression is not a dynamic complement of the selected positions. Later pattern operations refer to the initial set of curves.
+
+  The returned pattern includes the original geometry and its copies.
 usage:
   - description: Create an associative rectangular sketch pattern.
     code: |
@@ -41,13 +40,13 @@ usage:
       model = plate - sketch.extrude(through_all=True)
 parameters:
   - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
-  - {name: count, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Original-inclusive counts along local X and Y.}
+  - {name: count, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Counts along local X and Y including the original.}
   - {name: spacing, type: "Scalar | tuple[Scalar, Scalar]", kind: keyword-only, description: Shared pitch or X/Y pitches in mm.}
   - {name: alignment, type: "str | tuple[str, str]", kind: keyword-only, default: start, description: Shared or X/Y original alignment.}
   - {name: reversed, type: "bool | tuple[bool, bool]", kind: keyword-only, default: false, description: Shared or X/Y reversal.}
   - {name: suppress, type: "list[tuple[int, int]] | None", kind: keyword-only, default: null, description: Initial generated circle positions to suppress.}
 returns: SketchPattern
-return_description: Owner-local source and generated curves for later sketch operations.
+return_description: The original geometry and its copies for subsequent sketch operations.
 examples:
   - name: Create an associative rectangular sketch pattern.
     file: examples/sketch_pattern_rectangular/model.py
