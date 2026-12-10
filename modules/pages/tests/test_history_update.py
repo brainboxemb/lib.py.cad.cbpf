@@ -400,9 +400,7 @@ def test_stable_visibility_uses_current_evidence_after_same_step_update(history_
         "evidence": evidence,
     }
     # Never substitute the accepted snapshot for invalid current evidence.
-    _commit(
-        checkout, "current/step0114/manifest.json", _manifest(identity[1], "main")
-    )
+    _commit(checkout, "current/step0114/manifest.json", _manifest(identity[1], "main"))
     _git(checkout, "push", "origin", "HEAD:build/main")
     with pytest.raises(ValueError, match="not fully qualified"):
         history_update.stable_visibility(checkout, "step0114")
