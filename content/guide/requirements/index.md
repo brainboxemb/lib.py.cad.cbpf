@@ -2,11 +2,11 @@
 title: "Requirements"
 ---
 
-[Controlled source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c1968a4b47a54b82f5958aef9e833c27863e1b60/docs/dhf/requirements/README.md)
+[Controlled source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/docs/dhf/requirements/README.md)
 
 # Requirements and phases
 
-Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a promise that later features will be implemented. Each row has an observable acceptance criterion. Design consequences are tracked in [design-impact.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c1968a4b47a54b82f5958aef9e833c27863e1b60/docs/dhf/risks/design-impact.md).
+Status: accepted baseline, issue #1. IDs are stable; phased allocation is not a promise that later features will be implemented. Each row has an observable acceptance criterion. Design consequences are tracked in [design-impact.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/docs/dhf/risks/design-impact.md).
 
 | ID | Requirement | First proof | Acceptance criterion |
 | --- | --- | --- | --- |
