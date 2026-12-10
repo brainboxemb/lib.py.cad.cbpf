@@ -374,9 +374,7 @@ def _pin_guide_links(
         if "://" in target or target.startswith("#"):
             return match.group(0)
         relative, separator, fragment = target.partition("#")
-        destination = posixpath.normpath(
-            posixpath.join(posixpath.dirname(path), relative)
-        )
+        destination = posixpath.normpath(posixpath.join(posixpath.dirname(path), relative))
         kind = path_kind(destination)
         if kind is None or destination == ".." or destination.startswith(("../", "/")):
             raise ValueError(f"Missing authored guide link: {path} -> {target}")
@@ -432,7 +430,11 @@ def _architecture_links(
     return [
         {"title": guides[key]["title"], "source_link": guides[key]["source_link"]}
         for key in (
-            "architecture", "software", "documentation", "testing", "traceability"
+            "architecture",
+            "software",
+            "documentation",
+            "testing",
+            "traceability",
         )
         if key in guides
     ]
