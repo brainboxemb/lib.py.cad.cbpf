@@ -363,73 +363,82 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Changed:** Cardinal datum references for supported joins and cuts follow the current receiver geometry when dimensions change.
+- **Changed:** `Sketch(plane=body.top)` and other cardinal datums on supported finite standard-plane extrusions retain authored symbolic frames, including XY top/bottom, XZ front/back and YZ right/left. Historical cap datums survive subsequent finite joins/cuts on the same receiver and refer to the original extrusion rather than the current outer face. Simple unpatterned rectangle, rounded rectangle and circle extrusions also support side extrema; fixed rotations carry authored frames, and supported unions with matching normals retain symbolic outer support. Arbitrary contour sides, symbolic angular bases and general cut/intersection extrema are not inferred. Explicit `Shape.face()` selection remains distinct.
+
+### Infrastructure and tooling
+
+- **Changed:** Temporarily exclude Tube-family CAD tests and the ellipse Shell saved-edit test because of performance. Their implementation remains present; this checkpoint does not renew the earlier qualification for those cases.
 
 ## [Step 0081] - 2026-12-04
 
 ### Infrastructure and tooling
 
-- **Changed:** Organized tests by responsibility; no public modeling API change.
+- **Changed:** Adopt the new test architecture while retaining original modeling coverage and public API. The transitional legacy CAD test root remains explicitly reported; no exemption from qualification or new modeling behavior.
 
 ## [Step 0080] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** `Loft([foot, tip], name=None)` joins two ordered closed sketch sections, retaining supported sketch offset dependencies. Arbitrary frame/rail and general multi-section support are not claimed.
+- **Added:** `Loft(sections, *, name=None)` creates one solid from exactly two distinct completed same-owner standalone sketches, each with a single closed region on parallel principal planes at distinct signed normal offsets. Both section order and symbolic offsets are retained. An unnamed untransformed tool can join or cut an exact receiver using `+`/`-`. Rails, open sections, arbitrary frames and additional sections are unsupported.
 
 ## [Step 0079] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** `Sketch.revolve()` creates a solid from a closed sketch profile about a supported coplanar axis; offset dependencies are retained in the qualified cases.
+- **Added:** `Sketch.revolve(*, axis, angle=360, sym=False, name=None)` revolves one closed profile from a completed standalone sketch around a coplanar owner-local axis, with positive sweep up to 360 degrees. `sym=True` divides total sweep equally to both sides. Standard-plane `Sketch(..., offset=0)` accepts a signed symbolic normal displacement; a shifted plane requires matching `AxisLine(direction, origin=...)` with a fixed Axis/Vector direction. Unnamed untransformed revolve tools can be joined/cut using `+`/`-` and used as direct applied pattern sources. Other transformed or attached tool combinations are not included.
 
 ## [Step 0078] - 2026-12-03
 
 ### Public API and behavior
 
-- **Changed:** Compose placed `Hole(...).at(...)` operations with `+` and reuse them through `copy()`, `at()`, `move()` and `rotate()`. Composition and rotation require explicit drilling directions; exact face-attached holes cannot be copied, transformed or composed. Rotation angles must be fixed; hole dimensions remain editable.
+- **Added:** Placed holes support `copy()`, `move()`, `at()` and `rotate()` and ordered composition using `+`. Rotation uses fixed principal-axis/angle or keyword XYZ degrees about the first entry, transforming entry points and drill directions. Composition and rotation require explicit drilling directions. Add the resulting intent to a Shape to execute individual drilling features; the group is not a feature-pattern source. Exact face-attached holes cannot be copied, transformed or composed. Symbolic lengths and hole options remain editable.
 
 ## [Step 0077] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** `Tube`, `RectTube` and `OvalTube` create hollow profiles from exact primitives and Shell.
+- **Added:** `Tube(d=..., wall=..., h=..., axis=Axis.Z, anchor=Anchor.CENTER)` opens both ends of a cylinder with constant inward wall thickness. `RectTube(width, depth, wall, h, *, anchor=Anchor.CENTER)` similarly shells a box. `OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER)` shells an exact ellipse extrusion; width must exceed depth and wall must be below the minimum radius of curvature. Use Tube for equal diameters. Dimensions and anchors remain symbolic; see S0082 for the later performance hold.
 
 ## [Step 0076] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** Independent `copy()` and `mirror()` operations on supported closed planar contours.
+- **Added:** `Polygon2D.copy()` and `Path2D.copy()` create independent contours preserving names, exact arcs, corner radii and symbolic dimensions. Inside an active Sketch each copy is a distinct entity; closed/foreign sketches cannot be modified. `mirror(Axis.X)` reflects Y and `mirror(Axis.Y)` reflects X in local coordinates; inside a sketch it affects only the receiver, outside it returns a new value. Copy first to retain the original. Unlike `Sketch.mirror()`, this creates no associative mirror relationship.
 
 ## [Step 0075] - 2026-12-03
 
 ### Public API and behavior
 
-- **Fixed:** `Edges.between()` preserves exact named face provenance rather than guessing an edge from a nearby coordinate.
+- **Changed:** `Edges.between("bevel", "a")` can select shared surviving edges between a named modifier's generated faces and an original profile segment's side face. Both names must resolve on the same material history; stale, colliding or nonadjacent names fail. Existing profile/profile connectivity remains supported.
+
+### Infrastructure and tooling
+
+- **Changed:** Separate primary, extended and retired test inventories; complete production model comparisons move to extended, with small feature regressions retained in primary. MitCAD runtime tests are retired from active qualification; this does not establish continuing MitCAD compatibility.
 
 ## [Step 0074] - 2026-12-03
 
 ### Public API and behavior
 
-- **Changed:** Support parameter-dependent translation of the qualified fixed diagonal slot geometry.
+- **Added:** `SlotCenterPoint2D`, `SlotCenterToCenter2D` and `SlotOverall2D` support parameter-dependent translation of fixed local diagonal slots. Independent symbolic diagonal endpoints remain unsupported.
+- **Fixed:** `Sketch.mirror(source, axis)` returns a handle containing only the reflected copies, not the original. Chaining mirrors no longer duplicates the first source. Linear, rectangular and circular pattern handles still include their original; chained operations bind initial observed curves, not future added instances.
 
 ## [Step 0073] - 2026-12-03
 
 ### Public API and behavior
 
-- **Changed:** `Sketch.extrude()` supports through-all cuts from same-owner cardinal datum references.
+- **Changed:** `Sketch.extrude(through_all=True)` supports same-owner Box-derived top/bottom cardinal datums as well as existing explicit Face support. Centered datums use actual equivalent face history; supported moved datums retain their authored frame and symbolic support height with an associative construction plane. The tool must still be subtracted from the exact receiver. Arbitrary rotated owners and side datums are not included.
 
 ## [Step 0072] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** `Shape.shell()` creates a hollow solid with inward wall thickness on supported geometry.
+- **Added:** `Shape.shell(thickness, *, open=Faces.TOP)` removes one or more distinct cardinal faces and creates a constant inward wall. `open` accepts one `Faces` value or a list/tuple; openings must resolve to unique planar faces. Thickness is positive in mm. Duplicate or impossible openings/thickness fail. No outward shell or sealed voids.
 
 ## [Step 0071] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** `Text2D` supports editable text in attached sketches.
+- **Added:** `Text2D(text, *, height=6, font="DejaVu Sans Bold")` authors one nonblank printable ASCII single-line text entity in an attached face sketch for finite engraving or raised text. Height is capital height in mm; `move()` offsets the baseline. Material regions retain the holes inside characters. Standalone multi-body text extrusion is deferred.
 
 ## [Step 0070] - 2026-12-03
 
