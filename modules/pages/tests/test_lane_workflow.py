@@ -9,13 +9,14 @@ import pytest
 from forge_dev_tools.pages import (
     doc_compose,
     doc_projection,
-    doc_publish,
     git_source,
     lane_workflow,
     prepare_checkout,
     publish,
     site_build,
 )
+
+from forge_dev_tools.pages.publication import documents
 
 REPOSITORY = "owner/repo"
 SOURCE = "a" * 40
@@ -54,7 +55,7 @@ def test_publish_documents_returns_exact_shas(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     accept = Mock(return_value=(SOURCE, DOCUMENT))
-    monkeypatch.setattr(doc_publish, "accept_projection", accept)
+    monkeypatch.setattr(documents, "accept_projection", accept)
     output = tmp_path / "outputs"
     projection = tmp_path / "lane-documents"
     lane_workflow.publish_documents(

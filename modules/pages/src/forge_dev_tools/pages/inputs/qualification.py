@@ -24,6 +24,16 @@ class LaneInputs:
     manifest: dict[str, Any]
 
 
+@dataclass(frozen=True)
+class StepInputs:
+    """Selected step source, observed manifest and qualification status."""
+
+    manifest: dict[str, Any]
+    status: str
+    source: str | None
+    files: set[str]
+
+
 class QualificationInputs:
     """Read exact historical and current qualification identities."""
 
@@ -77,6 +87,41 @@ class QualificationInputs:
         return LaneInputs(
             head, build, source_files, evidence, steps, latest, current_root, manifest
         )
+
+    def step(
+        self,
+        step: str,
+        head: str | None,
+        build: str | None,
+        evidence: set[str],
+        *,
+        candidate: bool = False,
+    ) -> StepInputs:
+        """Resolve the source and retained qualification for one step."""
+        manifest_path = f"{step}/manifest.json"
+        manifest: dict[str, Any] = {}
+        qualified = None
+        if build and manifest_path in evidence:
+            manifest = json.loads(self._source.read(build, manifest_path))
+            revision = manifest.get("source_sha")
+            if isinstance(revision, str) and re.fullmatch(r"[a-f0-9]{40}", revision):
+                qualified = self._source.revision(revision)
+        gates = manifest.get("gates", {})
+        status = manifest.get("result") or (
+            "passed"
+            if gates and all(v == "passed" for v in gates.values())
+            else "unavailable"
+        )
+        if manifest and not self.matches_step(step, qualified, head, candidate):
+            status = f"{status} (stale)"
+        if candidate:
+            source = qualified if qualified == head else None
+        else:
+            source = qualified or (
+                self.step_source(head, step) if not manifest else None
+            )
+        files = set(self._source.files(source)) if source else set()
+        return StepInputs(manifest, status, source, files)
 
     def matches_step(
         self, step: str, qualified: str | None, head: str | None, candidate: bool

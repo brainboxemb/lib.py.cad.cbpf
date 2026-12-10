@@ -97,7 +97,7 @@ pages/
   inputs/
     lane_identity.py      # shared input names and pure identity checks
     test_evidence.py      # read-only claim and matching evidence retrieval
-    qualification.py      # historical source and current qualification selection
+    qualification.py      # lane and step qualification/source selection
   content/
     generator.py          # SiteGenerator, consumes selected qualification inputs
     api_pages.py          # API and reader navigation
@@ -110,7 +110,9 @@ pages/
   doc_projection.py       # stages content and controlled source
   doc_compose.py          # composes exact published document inputs
   site_build.py           # runs Hugo and validates outputs
-  doc_publish.py          # trusted document publication
+  publication/
+    documents.py          # trusted document artifact acceptance
+  doc_publish.py          # legacy combined refresh and CLI
   publish.py              # trusted static publication
   git_snapshot.py         # Git snapshot staging and ref leases
   history_*.py            # separate incremental history lifecycle
@@ -122,8 +124,8 @@ pages/
   hosting.py              # hosting refresh adapter
 ```
 
-The six content implementation files are now in their own package;
-their code is unchanged apart from imports. No workflow command path
+The six content implementation files are now in their own package.
+The generator consumes selected lane and step qualification inputs. No workflow command path
 has moved. The remaining source access and compatibility helpers still
 use their existing paths. History record rules are now independent of
 projection; history publication does not import the content generator
@@ -159,6 +161,10 @@ The first slice moves the archive-index lookup out of
 supported paths. Both checkout preparation and `SiteGenerator` use the
 same archive-owned rule. The current CLI, schema, output, security
 boundaries and historical input handling remain unchanged.
+
+The independent document publisher accepts producer artifacts without
+importing the content generator. The combined legacy refresh retains its
+existing behavior and command.
 
 Next, review the remaining older `PROutput` publication entrypoint and
 combined-renderer callers before retiring them.

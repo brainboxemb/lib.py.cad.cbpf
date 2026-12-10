@@ -113,3 +113,14 @@ comparison, adoption validation, and all existing rejection behavior.
 Content generation consumes a selected lane record. Retain the existing
 source/evidence and rendered output assertions and add focused input tests.
 No cache, new qualification policy, workflow or public CAD behavior.
+
+## Seventh bounded implementation slice
+
+Move individual step qualification/source selection into the same input
+owner. Preserve the observed manifest, stale status, exact tested-source
+resolution and prohibition on candidate source substitution. Move current
+document artifact acceptance into `publication/documents.py` unchanged;
+the independent workflow uses this owner directly, while the existing
+legacy CLI retains its combined refresh and callable. Test the absence of
+content/legacy imports in the independent publisher. No change to ref
+leases, artifact validation, routes, workflow entrypoints or permissions.

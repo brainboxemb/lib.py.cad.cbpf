@@ -78,7 +78,7 @@ def publish_documents(
     current_only: bool,
 ) -> None:
     """Accept the projection and return validated identities to the workflow."""
-    from forge_dev_tools.pages.doc_publish import accept_projection
+    from forge_dev_tools.pages.publication.documents import accept_projection
 
     source, document = accept_projection(
         root, repository, lane, projection, current_only=current_only

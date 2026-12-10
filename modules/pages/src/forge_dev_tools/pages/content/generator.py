@@ -471,23 +471,11 @@ class SiteGenerator:
         section: str = "steps",
     ) -> str:
         step_folder = folder / section / step
-        manifest_path = f"{step}/manifest.json"
         lines: list[str] = ["[History overview](../)", ""] if not section else []
-        manifest: dict[str, Any] = {}
-        qualified = None
-        if build and manifest_path in evidence:
-            manifest = json.loads(self._source.read(build, manifest_path))
-            revision = manifest.get("source_sha")
-            if isinstance(revision, str) and re.fullmatch(r"[a-f0-9]{40}", revision):
-                qualified = self._source.revision(revision)
+        selected = self._inputs.step(step, head, build, evidence, candidate=candidate)
+        manifest, status = selected.manifest, selected.status
+        source, files = selected.source, selected.files
         gates = manifest.get("gates", {})
-        status = manifest.get("result") or (
-            "passed"
-            if gates and all(v == "passed" for v in gates.values())
-            else "unavailable"
-        )
-        if manifest and not self._inputs.matches_step(step, qualified, head, candidate):
-            status = f"{status} (stale)"
         lines.extend(
             [
                 f"Qualification: **{table_cell(status)}**",
@@ -496,13 +484,6 @@ class SiteGenerator:
                 "",
             ]
         )
-        if candidate:
-            source = qualified if qualified == head else None
-        else:
-            source = qualified or (
-                self._inputs.step_source(head, step) if not manifest else None
-            )
-        files = set(self._source.files(source)) if source else set()
         prefix = _source_prefix(step, files)
         if candidate and head:
             path = prefix.rstrip("/")

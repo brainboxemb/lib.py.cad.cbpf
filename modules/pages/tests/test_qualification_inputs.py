@@ -80,3 +80,38 @@ def test_absent_evidence_and_source_remain_absent(reader) -> None:
     assert selected.steps == []
     assert selected.latest is None and selected.current_root is None
     assert selected.manifest == {}
+
+
+def test_step_rejects_candidate_source_substitution(reader) -> None:
+    inputs, manifests, refs = reader
+    original = "c" * 40
+    refs[original] = original
+    path = f"{ACTIVE}/manifest.json"
+    manifests[path] = {"result": "passed", "source_sha": original}
+    selected = inputs.step(ACTIVE, HEAD, BUILD, {path}, candidate=True)
+    assert selected.status == "passed (stale)"
+    assert selected.source is None
+    assert selected.files == set()
+
+
+def test_step_without_manifest_does_not_claim_qualification(reader, monkeypatch) -> None:
+    inputs, _, _ = reader
+    monkeypatch.setattr(inputs, "step_source", lambda head, step: HEAD)
+    selected = inputs.step(ACTIVE, HEAD, BUILD, set())
+    assert selected.manifest == {}
+    assert selected.status == "unavailable"
+    assert selected.source == HEAD
+
+
+def test_step_with_missing_tested_source_does_not_substitute(reader, monkeypatch) -> None:
+    inputs, manifests, _ = reader
+    path = f"{ACTIVE}/manifest.json"
+    manifests[path] = {"result": "passed", "source_sha": "c" * 40}
+
+    def unexpected(*args):
+        pytest.fail("Missing tested source was substituted")
+
+    monkeypatch.setattr(inputs, "step_source", unexpected)
+    selected = inputs.step(ACTIVE, HEAD, BUILD, {path})
+    assert selected.status == "passed (stale)"
+    assert selected.source is None
