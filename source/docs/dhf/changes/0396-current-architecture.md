@@ -133,3 +133,23 @@ access flow. Keep the existing tool-choice rationale and current limitations.
 No extra document, registry or benchmark.
 Acceptance: unchanged metadata blobs, current and historical extraction,
 composition validation, projection and exact Ready/Pages qualification.
+
+PR #902 passed Ready (48585254472) and Pages (48585254183); integrated
+at 8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90. Permanent qualification
+is required before the next integration.
+
+## Current guide and reference alignment
+
+Remove chronological milestone labels and implementation shorthand from the
+existing model authoring guide without changing executable examples or its
+supported behavior. Keep the older XZ conversion explicitly labeled as
+migration guidance. Correct current root ownership in the README. In the
+existing CI architecture, identify the configuration keys actually shared
+with SCPF and the remaining differences with their existing code owners.
+Do not introduce inert YAML settings, a new policy parser or new branch
+roles. Preserve the trusted MAIN merge authority and existing workflow
+triggers. The actual published authoring page contains two H1 headings;
+remove the repeated leading source title in its existing Pages renderer
+while preserving the source Markdown and all lower headings. Acceptance:
+unchanged fenced Python examples, valid current links, no new source
+documents, targeted renderer verification and exact qualification. Integrate after PR #902 without replacing its API metadata work.

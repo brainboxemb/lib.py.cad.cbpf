@@ -6,7 +6,7 @@ title: "Geometry"
 
 Snapshot: **step0137**
 
-Qualified source: `8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90`
+Qualified source: `bc4ea8fc654f977f5393f0fdd23efb9238926bbb`
 
 Qualification: **passed (adopted)**
 
