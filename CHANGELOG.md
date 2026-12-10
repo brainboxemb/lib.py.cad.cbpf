@@ -3,7 +3,7 @@
 Changes to CAD-Bridge Python Forge (CBPF), newest first.
 
 Step numbers identify development milestones, not Python package releases.
-Each date refers to the original integration or recorded completion of the step,
+Dates are in UTC and refer to the original integration or recorded completion of the step,
 not a later archive or promotion to main. Entries describe the features, fixes,
 compatibility changes and known limits of that step. Research and design steps
 without accepted software changes are marked separately. Historical entries
@@ -484,7 +484,24 @@ test result has been independently verified.
 
 ### Dependencies and compatibility
 
-- **Changed:** **Breaking change:** The Python distribution name changes from `forge-dev` to `cbpf`; the import and CLI names change from `forge` to `cbpf`. Update installation dependencies, imports and command lines. The `Forge` class keeps its name; there is no compatibility alias for `import forge`. Earlier snapshots keep their original package names. Modeling behavior is unchanged.
+- **Changed:** **Breaking change:** The Python distribution name changes
+  from `forge-dev` to `cbpf`; the import and CLI names change from
+  `forge` to `cbpf`.
+
+  ```python
+  # Before S0107
+  from forge import Box
+
+  # From S0107
+  from cbpf import Box
+  ```
+
+  Change the installation dependency from `forge-dev` to `cbpf` and
+  CLI invocations from `python -m forge` to `python -m cbpf`.
+  The Forge class keeps its name. There is no compatibility alias
+  for `import forge`. Earlier snapshots keep their package names;
+  modeling behavior is unchanged.
+
 
 ## [Step 0106] - 2026-12-06
 
@@ -572,13 +589,13 @@ test result has been independently verified.
 
 - **Added:** Select the edge created by joining two named bodies with `Edges.between("Base", "Lip", faces=(Faces.RIGHT, Faces.BACK))`. The first direction refers to the first body, and the second to the second body. The selector supports uninterrupted unions of separately created, named bodies, including tested rigid copies and mirrors. It does not support joins created directly by a primitive or face extrusion, edges split by later operations, cuts or intersections. Ambiguous selections raise an error.
 
-## [Step 0093] - 2026-12-05
+## [Step 0093] - 2026-12-04
 
 ### Public API and behavior
 
 - **Added:** `Material(name, *, density_g_cm3, color=None)` defines a named material for the CAD model, with density in g/cm³ and optional opaque color. Choose a name distinct from built-in CAD materials. Set default material and color on a completed component with `with_material(material)` and `with_appearance(color)` before copying, placing or exposing its definition. Direct single-body components inherit these settings unless the body has its own material or color. Nested component definitions keep their own settings; linked copies share the original definition. Separate material per occurrence and defaults for multi-body patterns are not supported.
 
-## [Step 0092] - 2026-12-05
+## [Step 0092] - 2026-12-04
 
 ### Public API and behavior
 
@@ -753,7 +770,25 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Changed:** **Breaking change:** Standard sketch plane axes are now XY=(+X,+Y), XZ=(+X,+Z) and YZ=(+Y,+Z), with normals +Z, -Y and +X. Previously XZ used -Z as its vertical sketch direction and extruded toward +Y for a positive distance. To keep existing XZ models in the same world coordinates, reverse the affected local vertical coordinates or directions and the sign of extrusion distances. Sketches on faces or named reference planes are unchanged, as are the planes used to mirror solids.
+- **Changed:** **Breaking change:** Standard sketch planes now use
+  the following coordinate directions:
+
+  | Plane | Local X | Local Y | Positive extrusion |
+  | --- | --- | --- | --- |
+  | XY | +X | +Y | +Z |
+  | XZ | +X | +Z | -Y |
+  | YZ | +Y | +Z | +X |
+
+  Previously XZ used -Z as its vertical sketch direction and extruded
+  toward +Y for a positive distance. To keep an existing XZ model in
+  the same world coordinates, reverse its affected local Y coordinates
+  and signed extrusion distances. For example, an XZ rectangle previously
+  moved to local Y=10 mm and extruded by +8 mm must now be moved to
+  Y=-10 mm and extruded by -8 mm. Symmetric extrusions are unaffected by
+  the sign change of the normal. `Up` now points along +Z in XZ.
+  Sketches on faces or named reference planes and solid mirror planes
+  are unchanged.
+
 
 ## [Step 0065] - 2026-12-03
 
@@ -813,9 +848,43 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Changed:** **Breaking change:** Replace `Depth.THROUGH_ALL` with `through_all=True` in hole constructors. `Depth` is no longer exported. Omitting both `depth` and `through_all` still makes a through-hole. A blind hole requires a positive `depth`; `through_all=False` requires a depth, and `through_all=True` cannot be combined with one. When `Hole.at(x,y,z)` omits `direction`, SolidCraft drills inward along the surface normal. The entry point must be inside one planar face, not on an ambiguous edge or corner. This initial surface check is not repeated when the saved CAD parameters are edited.
-- **Added:** `Edges.between("a", "b")` selects the extrusion edge at the common vertex of two named profile segments. Both names must match; a missing or ambiguous edge raises an error.
-- **Fixed:** Embedded command replies with null feature diagnostics no longer lose successful results. Actual errors are still reported.
+- **Changed:** **Breaking change:** Replace `Depth.THROUGH_ALL` with
+  `through_all=True` in hole constructors. The Depth enum is no longer
+  exported.
+
+  ```python
+  # Before S0056
+  Hole(d=6, depth=Depth.THROUGH_ALL)
+
+  # From S0056
+  Hole(d=6, through_all=True)
+  # Or simply:
+  Hole(d=6)
+  ```
+
+  A blind hole requires a positive `depth`; `through_all=False`
+  requires a depth, and `through_all=True` cannot be combined with one.
+
+- **Added:** `Hole.at(x,y,z)` can omit `direction`. For example:
+
+  ```python
+  from forge import Box, Hole
+
+  model = Box(60, 40, 10) + Hole(d=6, depth=3).at(0, 0, 5)
+  ```
+
+  This drills 3 mm into the plate from the top face, along negative Z.
+  The entry must be inside one planar face, not on an ambiguous edge
+  or corner. This initial surface check is not repeated when the saved
+  CAD parameters are edited.
+
+- **Added:** `Edges.between("a", "b")` selects the extrusion edge at the
+  common vertex of two named profile segments. Both names must match;
+  a missing or ambiguous edge raises an error.
+
+- **Fixed:** Embedded command replies with null feature diagnostics no
+  longer lose successful results. Actual errors are still reported.
+
 
 ## [Step 0055] - 2026-12-02
 
@@ -833,14 +902,42 @@ test result has been independently verified.
 
 ### Internal implementation
 
-- Reorganized the Python modeling code and its intermediate representation by operations, components and primitives. Public imports, origin conventions and serialized model data were intended to remain unchanged. Historical test results are unavailable; no new supported behavior is claimed.
+- Reorganized the Python modeling code and its intermediate representation
+  by operations, components and primitives. Public imports, origin
+  conventions and serialized model data were intended to remain unchanged.
+  The original PR passed qualification, but the post-merge qualification
+  failed. No new modeling capability is claimed.
+
 
 ## [Step 0052] - 2026-12-02
 
 ### Public API and behavior
 
-- **Changed:** **Breaking change:** Apply Hole, CounterboreHole, CountersinkHole and ThreadedHole operations with `body + hole` instead of `body - hole`. The plus operator adds a drilling feature to the body; it still removes material. Subtraction of a hole operation is rejected. Ordinary Boolean subtraction of solid cutting tools is unchanged.
-- **Added:** Hole constructors accept `d=` or `r=` and corresponding radius/diameter alternatives for recesses. These dimensions can depend on parameters. Through-all holes and placement on a face of the body being drilled still work. Face placement through supported feature sequences keeps its coordinate system; more general rotated or Boolean-result reference frames, stepped/multiple faces and hole groups are not yet supported.
+- **Changed:** **Breaking change:** Apply `Hole`, `CounterboreHole`,
+  `CountersinkHole` and `ThreadedHole` with `body + hole`, not
+  `body - hole`.
+
+  ```python
+  from forge import Box, Hole, Vector
+
+  plate = Box(60, 40, 10)
+  hole = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 5)
+  model = plate + hole
+  ```
+
+  The result is a 60 × 40 × 10 mm plate with a 6 mm through-hole,
+  drilled from the top. The plus operator adds a drilling feature,
+  which removes material. `plate - hole` is now rejected.
+  Subtracting a solid cutting tool with `-` is unchanged.
+
+- **Added:** Hole constructors accept `d=` or `r=` and corresponding
+  radius/diameter alternatives for recesses. These dimensions can depend
+  on parameters. Through-all holes and placement on a face of the body
+  being drilled still work. Face placement through supported feature
+  sequences keeps its coordinate system; more general rotated or
+  Boolean-result reference frames, stepped/multiple faces and hole
+  groups are not yet supported.
+
 
 ## [Step 0051] - 2026-12-02
 
@@ -858,7 +955,26 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Changed:** **Breaking change:** Only direct public numeric assignments automatically create named input parameters. Assigning an expression or an existing `Parameter` no longer adds a derived parameter or alias to the CAD parameter table. Use `Parameter("derived_mm", expression)` if the calculated value needs its own name in the table. Geometry still follows changes to the input parameters.
+- **Changed:** **Breaking change:** Only direct public numeric assignments
+  automatically create named input parameters. Assigning an expression
+  or an existing Parameter no longer adds a derived parameter or alias
+  to the SolidCraft parameter table.
+
+  ```python
+  from forge import Box, Parameter
+
+  size_mm = 50
+  radius_mm = size_mm / 2
+  model = Box(size_mm, radius_mm, 10)
+  ```
+
+  Only `size_mm` appears in the parameter table. The box width still
+  follows `size_mm / 2`. To publish the calculated width as a named
+  dependent parameter, replace the assignment with
+  `radius_mm = Parameter("radius_mm", size_mm / 2)`.
+  Both parameters will then appear in the table; the width remains
+  dependent on the input.
+
 
 ## [Step 0048] - 2026-12-02
 
@@ -889,8 +1005,29 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** `RoundedRectangle2D(length, width, *, radius)` creates a centered rounded rectangle. The radius must be positive and less than half the shorter side. `Ellipse2D(length, width)` uses local X/Y diameters; edits that swap the major/minor axes or make them equal have not been verified. `RegularPolygon2D(sides=..., across_flats=... | across_corners=...)` requires exactly one size and a fixed even side count from 4 to 200; parameter-driven center movement has not been verified. All three profiles can be used in sketches and extrusions; named contour references are not provided.
-- **Removed:** **Breaking change:** Replace `segment_names()` and `vertex_names()` with `.segments.names` and `.vertices.names` on named profiles.
+- **Added:** `RoundedRectangle2D(length, width, *, radius)` creates a
+  centered rounded rectangle. The radius must be positive and less than
+  half the shorter side. `Ellipse2D(length, width)` uses local X/Y
+  diameters; edits that swap the major/minor axes or make them equal
+  have not been verified. `RegularPolygon2D(sides=..., across_flats=... |
+  across_corners=...)` requires exactly one size and a fixed even side
+  count from 4 to 200; parameter-driven center movement has not been
+  verified. All three profiles can be used in sketches and extrusions;
+  named contour references are not provided.
+
+- **Removed:** **Breaking change:** Replace the old methods on named
+  profiles with properties:
+
+  ```python
+  # Before S0044
+  profile.segment_names()
+  profile.vertex_names()
+
+  # From S0044
+  profile.segments.names
+  profile.vertices.names
+  ```
+
 
 ## [Step 0043] - 2026-12-02
 
@@ -902,7 +1039,28 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Changed:** **Breaking change:** Linear, rectangular and circular sketch, body and feature patterns replace `alignment="left"` and `"right"` with `"start"` and `"end"`. `"center"` is unchanged. The default changes from `"right"` to `"start"`. Review explicit alignment values to place the original at the intended end of the pattern. The original stays fixed and is included in the count. `reversed=True` reverses placement, including the side with the extra copy for even centered counts. Rectangular patterns accept pairs. Path patterns have no alignment argument. General feature mirrors and groups of multiple features are not supported.
+- **Changed:** **Breaking change:** Linear, rectangular and circular sketch,
+  body and feature patterns replace `alignment="left"` and `"right"`
+  with `"start"` and `"end"`. `"center"` is unchanged. The default
+  changes from `"right"` to `"start"`. Review explicit alignment values
+  to place the original at the intended end of the pattern.
+
+  For a linear pattern along positive X with the original at X=0,
+  `count=4` and `spacing=10` mm:
+
+  | alignment | X coordinates in mm |
+  | --- | --- |
+  | `"start"` | 0, 10, 20, 30 |
+  | `"center"` | -10, 0, 10, 20 |
+  | `"end"` | -30, -20, -10, 0 |
+
+  The original stays at X=0 and is included in the count.
+  `reversed=True` reverses placement, including the side with the
+  extra copy for even centered counts. Rectangular patterns accept
+  pairs of alignment values, one for each direction. Path patterns
+  have no alignment argument. General feature mirrors and groups of
+  multiple features are not supported.
+
 
 ## [Step 0041] - 2026-12-02
 
@@ -926,7 +1084,23 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Changed:** **Breaking change:** `Forge.load_model(source, *, filename=None)` now accepts trusted Python source text or bytes, not a file path. Use `Forge.load_file_model(path)` to load a file. `filename` labels error messages (default `<model>`); it does not open a file. There is no automatic path detection or compatibility alias. Both methods compile the same Python model definition.
+- **Changed:** **Breaking change:** `Forge.load_model(source, *, filename=None)`
+  now reads Python source text or bytes instead of a file path.
+
+  ```python
+  # Before S0038
+  ir = forge.load_model("plate.py")
+
+  # From S0038
+  ir = forge.load_file_model("plate.py")
+  # Or supply Python source directly:
+  ir = forge.load_model("from forge import Box\nmodel = Box(60, 40, 10)")
+  ```
+
+  `filename` labels diagnostics (default `<model>`); it does not open a
+  file. There is no automatic path detection or compatibility alias.
+  Both loading methods compile the same Python model definition.
+
 
 ## [Step 0037] - 2026-12-02
 
@@ -969,8 +1143,32 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** With `model = local_function(...)` at module level, numeric arguments and defaults used by geometry become editable parameters. A supplied `Parameter` is reused rather than duplicated. Ordinary helper functions, bare calls, imported or decorated functions and functions with variadic arguments do not use this automatic parameter selection.
-- **Changed:** **Breaking change:** Replace imports and calls to `pv()` with `num()`. It reads the numeric value in mm or degrees without changing the original expression. Assigning its result to a public variable may create another editable parameter; use an underscore-prefixed or uppercase variable when a fixed Python value is needed.
+- **Added:** With `model = local_function(...)` at module level,
+  numeric arguments and defaults used by geometry become editable
+  parameters. A supplied Parameter is reused rather than duplicated.
+  Ordinary helpers, bare calls, imported or decorated functions and
+  functions with variadic arguments do not use this automatic parameter
+  selection.
+
+- **Changed:** **Breaking change:** Replace `pv()` with `num()`.
+  For example:
+
+  ```python
+  # Before S0031
+  from forge import pv
+  _width = pv(width_mm)
+
+  # From S0031
+  from forge import num
+  _width = num(width_mm)
+  ```
+
+  Both read the current numeric value in mm or degrees, not an expression
+  that updates when the parameter changes. There is no `pv` alias.
+  Assigning the result to a public variable can create a separate editable
+  parameter; use an underscore-prefixed or uppercase variable for a fixed
+  Python value.
+
 
 ## [Step 0030] - 2026-12-01
 
@@ -1019,7 +1217,24 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Changed:** **Breaking change:** `Shape`, `Component` and `Occurrence` now accept the same rotation syntax: `rotate(Axis.Z, 45)`, `rotate(axis=Axis.Z, angle=45)` or keyword-only XYZ angles in degrees. Replace positional XYZ component/occurrence calls from S0018–S0022 with `rotate(x=..., y=..., z=...)`. Do not mix the two forms or omit the angle in axis-angle form. Shape rotation returns a new shape; component and occurrence rotation changes the existing occurrence.
+- **Changed:** **Breaking change:** `Shape.rotate()`, `Component.rotate()`
+  and `Occurrence.rotate()` now use the same syntax. Replace positional
+  XYZ angles with keyword arguments:
+
+  ```python
+  # Before S0023
+  part.rotate(0, 0, 45)
+
+  # From S0023
+  part.rotate(z=45)
+  # Alternatively: part.rotate(Axis.Z, 45)
+  ```
+
+  Angles are in degrees. The axis-angle form can also use
+  `axis=Axis.Z, angle=45`. Do not mix axis-angle with XYZ arguments.
+  Shape rotation returns a new shape; component and occurrence rotation
+  changes the existing occurrence's placement.
+
 
 ## [Step 0022] - 2026-12-01
 
