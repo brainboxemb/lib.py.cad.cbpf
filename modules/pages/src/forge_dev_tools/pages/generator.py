@@ -390,7 +390,8 @@ class SiteGenerator:
                     developer["guidance_source_sha"] = head
             write_developer_data(data_root, lane, developer, head=head, build=build)
             lines[0:0] = [
-                "[Developer documentation](developer/) — architecture, development, tests and evidence.",
+                "[Developer documentation](developer/) — architecture, development, "
+                "tests and evidence.",
                 "",
             ]
         if latest is None:
