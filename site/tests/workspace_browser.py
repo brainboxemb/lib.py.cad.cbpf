@@ -190,5 +190,91 @@ def _check_browser(
             browser.close()
 
 
+
+
+def check_api_reader(public: Path, output: Path) -> None:
+    """Review the actual proposed API, not the accepted base-lane inventory."""
+    root = public / "candidate-specification-preview" / "api"
+    assert (root / "index.html").is_file()
+    with tempfile.TemporaryDirectory() as temporary:
+        server_root = Path(temporary)
+        (server_root / "lib.py.cad.cbpf").symlink_to(
+            public.resolve(), target_is_directory=True
+        )
+        handler = functools.partial(
+            http.server.SimpleHTTPRequestHandler, directory=server_root
+        )
+        with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            origin = f"http://127.0.0.1:{server.server_port}"
+            url = f"{origin}/lib.py.cad.cbpf/candidate-specification-preview/api/"
+            try:
+                _check_api_pages(origin, url, output)
+            finally:
+                server.shutdown()
+                thread.join()
+
+
+def _check_api_pages(origin: str, url: str, output: Path) -> None:
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        try:
+            page = browser.new_page()
+            page.route(
+                "**/*",
+                lambda route: (
+                    route.continue_()
+                    if route.request.url.startswith(origin + "/")
+                    else route.abort()
+                ),
+            )
+            for size, width, height in (
+                ("desktop", 1600, 1000),
+                ("mobile", 390, 844),
+            ):
+                page.set_viewport_size({"width": width, "height": height})
+                for theme in ("light", "dark"):
+                    for category in ("", "primitives3d/", "features/", "components/"):
+                        page.goto(url + category, wait_until="load")
+                        page.evaluate(
+                            "(dark) => document.documentElement.classList.toggle('dark', dark)",
+                            theme == "dark",
+                        )
+                        content = page.locator(".content").filter(
+                            has=page.locator("#forge-api-reference-marker")
+                        )
+                        expect(content).to_be_visible()
+                        assert page.locator("h1").count() == 1
+                        assert page.evaluate(
+                            "document.documentElement.scrollWidth <= innerWidth + 1"
+                        ), f"{category} {size} {theme} horizontal overflow"
+                        label = category.rstrip("/") or "index"
+                        if not category:
+                            grid = content.locator("h3 + p + ul").first
+                            expect(grid).to_have_css("display", "grid")
+                            card = grid.locator("li > a").first
+                            expect(card).to_be_visible()
+                            expect(card).to_have_css("display", "block")
+                            assert content.locator("ul li > a[href='primitives3d/']").count() == 1
+                        else:
+                            heading = content.locator("h4").first
+                            expect(heading).to_be_visible()
+                            expect(heading).to_have_css("border-left-width", "3px")
+                            assert content.locator(".hextra-code-block").count() > 0
+                            expect(
+                                content.locator("table").first
+                            ).to_be_visible()
+                            heading.scroll_into_view_if_needed()
+                        page.screenshot(
+                            path=str(output / f"api-{label}-{size}-{theme}.png"),
+                            animations="disabled",
+                        )
+        finally:
+            browser.close()
+
+
 if __name__ == "__main__":
     main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))
+    if len(sys.argv) > 4:
+        check_api_reader(Path(sys.argv[4]), Path(sys.argv[2]))
