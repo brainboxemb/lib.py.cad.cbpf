@@ -1,0 +1,8 @@
+backend: solidcraft
+specifications:
+  - id: BKS-SC-LOFT-NATIVE
+    realizes: [SPEC-LOFT-SECTIONS]
+    statement: Realize two ordered sections with native solid.loft, not sampled extrusions, preserving editable sketch geometry and plane offsets.
+  - id: BKS-SC-LOFT-APPLIED
+    realizes: [SPEC-LOFT-APPLIED]
+    statement: Bind the native loft operation to the exact receiver without a separate solid.combine operation.

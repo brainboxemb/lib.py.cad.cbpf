@@ -1,0 +1,60 @@
+{
+  "id": "components.drawing-revision",
+  "name": "DrawingRevision",
+  "form": "constructor",
+  "summary": "Define one revision row for a drawing.",
+  "parameters": [
+    {
+      "name": "revision",
+      "type": "str | None",
+      "description": "Revision identifier, for example A.",
+      "default": null
+    },
+    {
+      "name": "description",
+      "type": "str | None",
+      "description": "Revision description.",
+      "default": null
+    },
+    {
+      "name": "designer",
+      "type": "str | None",
+      "description": "Designer name.",
+      "default": null
+    },
+    {
+      "name": "checker",
+      "type": "str | None",
+      "description": "Checker name.",
+      "default": null
+    },
+    {
+      "name": "date",
+      "type": "str | None",
+      "description": "Revision date text.",
+      "default": null
+    },
+    {
+      "name": "hidden",
+      "type": "bool",
+      "description": "Hide this revision row on the sheet when True.",
+      "default": false
+    }
+  ],
+  "returns": "DrawingRevision",
+  "description": "Record the revision identifier, description, designer, checker and date as text. Supply at least one nonempty field. Set hidden=True if the row should be retained but not displayed on the sheet.\n\nPass the returned DrawingRevision to with_drawing(revision=...). These values describe drawing revision information, not a change to the part geometry.",
+  "return_description": "The DrawingRevision value.",
+  "usage": [
+    {
+      "description": "Set revision A and hide the revision row on the sheet, as in the technical drawing example. Pass the value through Component.with_drawing(revision=...).",
+      "code": "from cbpf import DrawingRevision\n\nrevision = DrawingRevision(revision=\"A\", hidden=True)\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Technical plate drawing",
+      "file": "examples/technical_drawing/model.py",
+      "expected_file": "examples/technical_drawing/expected-ir.yml"
+    }
+  ]
+}

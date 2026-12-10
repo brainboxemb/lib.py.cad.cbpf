@@ -1,0 +1,29 @@
+id: shape2d.mirror
+name: mirror
+form: method
+receiver: contour
+summary: Reflect a closed contour across a local sketch axis.
+description: |
+  Reflect a Polygon2D or Path2D profile across a line through the local origin. Axis.X reverses the Y coordinates; Axis.Y reverses the X coordinates. Segment names, circular arcs, corner radii and parameter relationships are preserved.
+
+  **Inside a sketch.** The operation changes the selected contour and returns the same entity. Copy the contour first if the original should remain unchanged.
+
+  **Outside a sketch.** The operation returns a new independent planar profile.
+
+  Unlike Sketch.mirror, this method does not create a symmetry-constrained pattern. The reflected contour and the original can be changed independently.
+usage:
+  - description: Keep an independent contour.
+    code: |
+      from cbpf import Axis, Polygon2D, Sketch
+      with Sketch() as sketch:
+          seed = Polygon2D([(10, 5), (22, 5), (10, 13)])
+          seed.copy().mirror(Axis.Y)
+      model = sketch
+parameters:
+  - {name: axis, type: Axis, description: Local X or Y reflection line through the origin.}
+returns: Contour2D
+return_description: The modified sketch entity or a new independent profile.
+examples:
+  - name: Independent rounded contours
+    file: examples/contour_copy_mirror/model.py
+    expected_file: examples/contour_copy_mirror/expected-ir.yml

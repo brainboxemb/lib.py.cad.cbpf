@@ -1,0 +1,28 @@
+id: components.on-occurrence
+name: "on"
+form: method
+receiver: occurrence
+summary: Place an occurrence's bottom datum on another occurrence.
+description: |
+  Position the receiver's bottom datum on the target datum. Optional X and Y offsets are measured in millimeters along the target's local tangent axes.
+
+  For a component with one body, the default child datum is its bottom reference. For a named assembly or a component with several bodies, supply the specific bottom datum using child; a nested member reference can be obtained with child().datum().
+
+  The target must belong to another root in the active owning context. This changes placement only, without creating a mechanical joint or joining material.
+
+  **Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
+usage:
+  - description: Select or position an exact component occurrence datum.
+    code: |
+      linked.on(base.datum(Anchor.TOP), x=8, y=4)
+parameters:
+  - {name: target, type: OccurrenceDatum, description: Datum on another root in the current owner.}
+  - {name: x, type: Scalar, kind: keyword-only, default: 0, description: Offset along target local X.}
+  - {name: y, type: Scalar, kind: keyword-only, default: 0, description: Offset along target local Y.}
+  - {name: child, type: "OccurrenceDatum | None", kind: keyword-only, default: null, description: Explicit receiving bottom datum or default single-body bottom.}
+returns: Occurrence
+return_description: The same occurrence with its updated placement.
+examples:
+  - name: Nested assembly placement
+    file: examples/assembly_alignment/model.py
+    expected_file: examples/assembly_alignment/expected-ir.yml

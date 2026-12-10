@@ -1,0 +1,72 @@
+title: Shape placement and composition
+guide:
+  overview: >-
+    Build a part from separate shapes. Place the upper shape on the lower
+    shape, join them, and use the top of the combined solid for the next operation.
+  example_api: transformations.on
+  example_title: Create a stepped block with a through hole
+  example_intro: >-
+    Start with a 60 by 40 by 10 mm Box with its bottom at Z zero.
+    Place a 20 by 20 by 8 mm Box on its top, then join the boxes.
+  example_result: >-
+    The joined solid is 18 mm high and has volume 27200 mm³ before drilling.
+    The highest top face is at Z 18 mm. A centered 4 mm diameter through hole
+    removes material through the full 18 mm height.
+api:
+  - transformations.on
+  - transformations.attach
+  - booleans.union
+  - booleans.cut
+  - booleans.intersect
+  - geometry.reference
+specifications:
+  - id: SPEC-SHAPE-INDEPENDENT
+    title: Separate shapes remain separate
+    statement: >-
+      Declaring independent shapes without a Boolean operation does not
+      join them. Each standalone Box retains its own solid and position,
+      including when the two solids overlap.
+  - id: SPEC-SHAPE-JOIN
+    title: Join shapes explicitly
+    statement: >-
+      Joining two solid shapes with + or | returns a new Shape and does
+      not modify the operands. Preserve the authored operand order and
+      grouping. A join of two connected rectangular solids produces their
+      geometric union.
+  - id: SPEC-SHAPE-CUT-INTERSECT
+    title: Remove or retain shared material
+    statement: >-
+      Subtraction removes the right shape from the left shape.
+      Intersection retains their shared material. The result is a new
+      Shape. Preserve operand order and grouping in the model definition.
+      Do not assume that one Shape always produces exactly one solid.
+  - id: SPEC-SHAPE-PLACE-ON
+    title: Place a shape on another shape
+    statement: >-
+      The on method returns a positioned child with its local bottom at
+      the target reference, and opposing outward normals. The x and y
+      offsets follow the target reference's tangent axes. The original
+      child is unchanged. Placement alone does not join the shapes.
+  - id: SPEC-SHAPE-REFERENCE-OWNER
+    title: References identify their owning shape
+    statement: >-
+      A named reference belongs to the exact shape from which it was
+      obtained. A reference to an earlier shape does not change when a
+      new moved shape is created. A reference is not a bounds anchor.
+  - id: SPEC-SHAPE-COMPOSITE-TOP
+    title: Continue modeling on the top of a joined solid
+    statement: >-
+      For a supported joined solid, a local top reference selects the
+      outward-facing planar surface at the greatest position along the
+      local top direction. If multiple distinct faces share that greatest
+      position, the reference is ambiguous and must not select one
+      arbitrarily. An explicit directional face selector is not a request
+      to choose the highest of several faces.
+  - id: SPEC-SHAPE-TOP-OFFSET-EDIT
+    title: Change an attached child's offset
+    statement: >-
+      For a supported Box joined to the top of a stepped rectangular
+      solid, an editable tangential offset changes the child position
+      without changing its size or detaching it from the support.
+      This does not establish general persistent constraints or
+      associativity for arbitrary references or topology changes.

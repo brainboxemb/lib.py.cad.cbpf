@@ -1,0 +1,43 @@
+id: booleans.intersect
+name: Intersect
+form: binary
+operators: ["&"]
+summary: Keep only the overlapping material of two solids.
+description: |
+  Use & to retain the volume common to both solid operands. Neither original operand changes. Parentheses control the order when an intersection is combined with joins or cuts.
+
+  **Limitations.** SolidCraft supports intersections producing one closed solid. An empty successful result and arbitrary intersections producing several solids have not been established. The verified disjoint intersection reports an error.
+usage:
+  - description: Keep the overlap of two boxes.
+    code: |
+      from cbpf import Box
+
+      a = Box(60, 40, 10)
+      b = Box(20, 10, 20)
+      model = a & b
+  - description: Intersect with a composite tool.
+    code: |
+      from cbpf import Box
+
+      a = Box(60, 40, 10)
+      b = Box(20, 20, 20).move(x=-5)
+      c = Box(20, 20, 20).move(x=5)
+      model = a & (b + c)
+parameters:
+  - {name: a, type: Shape, description: Left solid shape.}
+  - {name: b, type: Shape, description: Right solid shape.}
+returns: Shape
+return_description: A new shape retaining the order of the operations.
+examples:
+  - name: intersect
+    file: examples/intersect/model.py
+    expected_file: examples/intersect/expected-ir.yml
+  - name: composite intersect
+    file: examples/composite_intersect/model.py
+    expected_file: examples/composite_intersect/expected-ir.yml
+  - name: containing intersect
+    file: examples/containing_intersect/model.py
+    expected_file: examples/containing_intersect/expected-ir.yml
+  - name: curved intersect
+    file: examples/curved_intersect/model.py
+    expected_file: examples/curved_intersect/expected-ir.yml
