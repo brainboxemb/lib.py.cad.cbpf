@@ -88,6 +88,7 @@ def test_removing_legacy_marker_does_not_offer_new_step(tmp_path: Path) -> None:
     assert revision_step(tmp_path, "HEAD") == "step0126"
     assert revision_step(tmp_path, "HEAD^1") == "step0125"
 
+
 def test_runtime_configuration_preserves_historical_roles(tmp_path: Path) -> None:
     legacy = tmp_path / "runtime.yml"
     legacy.write_text(
@@ -110,7 +111,7 @@ def test_runtime_configuration_preserves_historical_roles(tmp_path: Path) -> Non
     ci.write_text(
         "schema: 1\nruntimes:\n"
         '  solidcraft: {image: "example:v1", version: "1.0", '
-        'allowed_paths: [/usr/share/fonts], path_policy: host}\n'
+        "allowed_paths: [/usr/share/fonts], path_policy: host}\n"
         '  mitcad: {image: "example:v2", version: "2.0"}\n'
     )
     with pytest.raises(ValueError, match="Mixed central and legacy"):

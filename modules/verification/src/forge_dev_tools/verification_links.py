@@ -318,8 +318,7 @@ def _runtime(step: Path, output: Path) -> dict[str, Any] | None:
     observed = json.loads(evidence.read_text(encoding="utf-8"))
     if (
         observed.get("image") != expected.get("image")
-        or observed.get("cli_version")
-        != f"solidcraft-cli {expected.get('version')}"
+        or observed.get("cli_version") != f"solidcraft-cli {expected.get('version')}"
         or not observed.get("image_id")
         or not observed.get("repo_digests")
     ):

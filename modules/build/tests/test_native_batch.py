@@ -209,7 +209,9 @@ def test_runtime_owned_allowed_paths(workspace, monkeypatch):
 
 
 @pytest.mark.parametrize("central", [False, True])
-def test_explicit_host_path_policy_uses_native_mcp_argv(workspace, monkeypatch, central):
+def test_explicit_host_path_policy_uses_native_mcp_argv(
+    workspace, monkeypatch, central
+):
     step, output, case = workspace
     key = "CBPF_SOLIDCRAFT_ALLOWED_PATHS"
     monkeypatch.setenv(key, "/ambient")
