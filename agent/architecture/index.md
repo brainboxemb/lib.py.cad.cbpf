@@ -1,8 +1,8 @@
 # Architecture orientation
 
-The [Architecture index](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/62b567d993696c98003d364efe1ae4bcf0d38134/docs/dhf/architecture/README.md) is the reading guide.
-The [Software architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/62b567d993696c98003d364efe1ae4bcf0d38134/docs/dhf/architecture/software-architecture.md) describes the
+The [Architecture index](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/99775985f8754be042507cec09e8d67cbdc43e40/docs/dhf/architecture/README.md) is the reading guide.
+The [Software architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/99775985f8754be042507cec09e8d67cbdc43e40/docs/dhf/architecture/software-architecture.md) describes the
 current product structure, source owners and dependency boundaries.
-Start with [Modeling fundamentals](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/62b567d993696c98003d364efe1ae4bcf0d38134/docs/dhf/architecture/fundamentals.md) if the modeling
-concepts are unfamiliar, or the [developer workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/62b567d993696c98003d364efe1ae4bcf0d38134/docs/dhf/architecture/development.md)
+Start with [Modeling fundamentals](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/99775985f8754be042507cec09e8d67cbdc43e40/docs/dhf/architecture/fundamentals.md) if the modeling
+concepts are unfamiliar, or the [developer workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/99775985f8754be042507cec09e8d67cbdc43e40/docs/dhf/architecture/development.md)
 for a change. This path is retained for existing documentation links.
