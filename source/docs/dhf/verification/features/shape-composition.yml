@@ -1,0 +1,83 @@
+verifications:
+  - id: VER-SHAPE-INDEPENDENT
+    title: Measure separate rectangular solids
+    verifies: [SPEC-SHAPE-INDEPENDENT]
+    owner: native.legacy
+    method: Evaluate two independent Boxes, once separated and once overlapping, then reopen each saved model.
+    criteria:
+      - Exactly two closed solids with volumes 3000 and 24000 mm³.
+      - Both sets of bounds and identities agree with their individual dimensions and placements after reopening.
+  - id: VER-SHAPE-JOIN-INTENT
+    title: Preserve operands and authored join grouping
+    verifies: [SPEC-SHAPE-JOIN]
+    owner: unit.legacy
+    method: Compose three Boxes with both join operators and two grouping orders.
+    criteria:
+      - The original first operand is unchanged.
+      - The new Shape retains the exact authored order and grouping; the two join operators produce equivalent intent.
+  - id: VER-SHAPE-CUT-INTERSECT-INTENT
+    title: Preserve cut and intersection order
+    verifies: [SPEC-SHAPE-CUT-INTERSECT]
+    owner: unit.legacy
+    method: Construct ordered cut and intersection expressions with three Boxes.
+    criteria:
+      - The IR records the respective operators, exact operand order and grouping.
+      - Non-shape operands are rejected.
+  - id: VER-SHAPE-PLACE-ON
+    title: Place the child in the target frame
+    verifies: [SPEC-SHAPE-PLACE-ON]
+    owner: unit.frontend
+    method: Place an 8 mm diameter, 20 mm long cylinder on the right reference of a 60 by 40 by 10 mm plate at offsets 4 and 1 mm.
+    criteria:
+      - The exact target owner and offsets are retained in the attachment.
+      - Child bottom and top points are (30, 4, 1) and (50, 4, 1) mm.
+      - The original child's bottom remains at the origin.
+  - id: VER-SHAPE-REFERENCE-OWNER
+    title: Reject unrelated or stale references
+    verifies: [SPEC-SHAPE-REFERENCE-OWNER]
+    owner: unit.frontend
+    method: Try foreign, stale, self and repeated attachment references on equal independent Boxes and compare the earlier reference with a moved shape.
+    criteria:
+      - Invalid attachments are rejected; the composite top belongs to the exact composite.
+      - Earlier and moved top reference points remain (0, 0, 5) and (0, 0, 25) mm.
+  - id: VER-SHAPE-TOP-PROJECTION
+    title: Distinguish local top and explicit directional face
+    verifies: [SPEC-SHAPE-COMPOSITE-TOP, BKS-SC-SHAPE-TOP-SELECTION]
+    owner: unit.legacy
+    method: Supply a rotated owner's local top with observed matching planes at X 5 and X 12 mm.
+    criteria:
+      - Select the plane at X 12, irrespective of its Z coordinate.
+      - An explicit right-face selector with two matching planes reports AMBIGUOUS_FACE.
+  - id: VER-SHAPE-TOP-AMBIGUITY
+    title: Reject a tied highest top
+    verifies: [SPEC-SHAPE-COMPOSITE-TOP, BKS-SC-SHAPE-TOP-SELECTION]
+    owner: integration.forge
+    method: Join two raised regions at equal height to a rectangular plate and request a hole on the composite top.
+    criteria:
+      - SolidCraft execution reports AMBIGUOUS_FACE rather than placing the hole on an arbitrary region.
+  - id: VER-SHAPE-TOP-STEP
+    title: Place, join and drill a stepped block
+    verifies: [SPEC-SHAPE-JOIN, SPEC-SHAPE-PLACE-ON, SPEC-SHAPE-COMPOSITE-TOP]
+    owner: integration.forge
+    method: Place a 20 by 20 by 8 mm Box on a bottom-anchored 60 by 40 by 10 mm Box using on, join, and drill a centered 4 mm through hole on the resulting top.
+    criteria:
+      - The placed upper Box has bottom and top points (0, 0, 10) and (0, 0, 18) mm before evaluation.
+      - The drilled result is one closed solid with bounds (-30, -20, 0) to (30, 20, 18) mm and volume 27200 minus 72 times pi mm³.
+      - The observed highest planar top is at Z 18 mm with area 400 minus 4 times pi mm².
+      - The centered cylindrical hole has radius 2 mm and cylindrical wall area 72 times pi mm².
+  - id: VER-SHAPE-TOP-OFFSET-EDIT
+    title: Move the attached Box in a saved model
+    verifies: [SPEC-SHAPE-TOP-OFFSET-EDIT, BKS-SC-SHAPE-TOP-ATTACHMENT]
+    owner: integration.forge
+    method: Join an 8 by 6 by 4 mm Box to the top of an 18 mm high stepped solid, save, reopen and change its X offset from 2 to -2 mm.
+    criteria:
+      - One closed solid retains volume 27392 mm³ and maximum bounds (30, 20, 22) mm.
+      - The sole upward planar face at Z 22 has area 48 mm² and centroid (offset, 0, 22) mm before and after the edit.
+  - id: VER-SHAPE-SPLIT-CUT
+    title: Measure both solids after a separating cut
+    verifies: [BKS-SC-SHAPE-SPLIT-CUT]
+    owner: native.legacy
+    method: Subtract a centered 10 by 60 by 20 mm Box from a centered 60 by 40 by 10 mm Box.
+    criteria:
+      - Two closed solids each have volume 10000 mm³.
+      - Bounds are (-30, -20, -5) to (-5, 20, 5) and (5, -20, -5) to (30, 20, 5) mm and persist after reopening.

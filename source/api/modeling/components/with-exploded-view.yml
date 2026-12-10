@@ -1,0 +1,48 @@
+{
+  "id": "components.with-exploded-view",
+  "name": "with_exploded_view",
+  "form": "method",
+  "receiver": "assembly",
+  "summary": "Define a named exploded presentation of a completed assembly.",
+  "parameters": [
+    {
+      "name": "name",
+      "type": "str",
+      "description": "Unique view name."
+    },
+    {
+      "name": "scale",
+      "type": "float | None",
+      "kind": "keyword-only",
+      "default": null,
+      "description": "Positive automatic scale at most 100; omit for the SolidCraft default."
+    },
+    {
+      "name": "moves",
+      "type": "Iterable[tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]] | None",
+      "kind": "keyword-only",
+      "default": null,
+      "description": "Occurrence references and fixed nonzero world-coordinate XYZ displacements in mm; use instead of scale."
+    }
+  ],
+  "returns": "Assembly",
+  "description": "Define a view that separates the displayed positions of assembly members without changing their physical placement. Complete the assembly, including copies, before defining its views. Select the assembly carrying the views as the final model. The assembly must contain at least two occurrences.\n\n**Automatic spacing.** Supply a positive scale not exceeding 100, or omit it to use the SolidCraft default.\n\n**Explicit displacements.** Instead of scale, supply a nonempty moves iterable of exact occurrence references paired with XYZ displacements in millimeters. The displacements are measured in world coordinates relative to the physical positions; they are not absolute replacement positions. Each displacement must be finite and nonzero with magnitude less than 10,000,000 mm. Each occurrence may be displaced once per view, with at most 10,000 moves.\n\nUse exact member references or unambiguous ChildReference paths. A shared nested target that identifies more than one physical occurrence is rejected. Do not move the named document root itself. Each view name must be unique.\n\nUse show_exploded(name) to select a defined view or show_assembled() to display the assembled positions.",
+  "return_description": "The same final assembly.",
+  "usage": [
+    {
+      "description": "After composing the final assembly, define an automatically spaced view. The complete example below also shows exact per-occurrence moves.",
+      "code": "assembly.with_exploded_view(\"Automatic\", scale=1.5)\n"
+    },
+    {
+      "description": "Alternatively, use explicit world XYZ displacements for two exact occurrences from that assembly.",
+      "code": "assembly.with_exploded_view(\n    \"Manual\", moves=[(second, (0, 25, 0)), (third, (0, 50, 10))]\n)\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Three linked cubes with automatic and manual views",
+      "file": "examples/exploded_views/model.py",
+      "expected_file": "examples/exploded_views/expected-ir.yml"
+    }
+  ]
+}

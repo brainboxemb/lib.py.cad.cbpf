@@ -1,0 +1,81 @@
+id: components.decorator
+name: component
+form: decorator
+summary: Turn a class with build() into a reusable component factory.
+description: |
+  Decorate a model class with component. Calling the decorated class creates a fresh component definition. In build(), create local geometry and return None to retain independent roots, or return the single locally authored final Shape.
+
+  **Model parameters.** When a factory call is explicitly selected as the model root, its reachable public numeric constructor arguments or plain class fields become editable inputs. This works for local classes, imported classes, qualified module calls and import aliases. The root binding is retained through supported presentation and property variants. Helper and child calls outside that selected root keep numeric inputs fixed; existing parameter expressions retain their dependencies. Inherited class fields are resolved without modifying the class. Explicit Parameter inputs can expose independent child dimensions.
+
+  **Create-time choices.** Python Enum and IntEnum members retain their identity in defaults, overrides and constructors. Only the chosen branch creates geometry. An enum choice does not create an editable CAD parameter.
+
+  **Names.** The optional decorator name sets the component definition name. The name supplied when calling the factory labels its occurrence.
+
+  **Independent and linked definitions.** Ordinary Part() calls create separate definitions. Use Part.instance() to reuse a compatible definition within one owning context. Repeated compatible instance calls start each occurrence at the origin with no rotation. In contrast, copy() starts at the source occurrence's pose.
+
+  Reuse depends on literal types, defaults, immutable tuples, enums, presentation properties and the identities of parameter bindings. Mutable or custom arguments and variadic constructors are not supported for instance reuse. An explicitly selected model = Part.instance(...) root also retains editable parameter binding, including imported and variant factories. That editable root is independent of earlier fixed instances.
+
+  **Property profiles.** Declare properties = ComponentProperties() on the class to opt in. In build(), read self.properties.compensation and explicitly apply grow or shrink to the dimensions requiring correction. with_properties(profile) replaces the entire profile; with_compensation(policy) changes only the correction. The other with_* methods retain the remaining fields.
+
+  The selected profile is bound after __init__ and before build(). Property variants assigned to model or called as a direct factory chain retain standalone root parameter binding. A class that has not opted in can use grouped presentation but cannot select a nonzero compensation policy. Compensation does not automatically alter geometry, propagate to children or create additional CAD parameters.
+
+  **Presentation variants.** The factory methods with_material(Material) and with_appearance(color) return new callable variants without building geometry or changing the original. Colors accept opaque #RRGGBB and the names Red and Blue without case sensitivity. Distinct presentation variants create distinct definitions. These factory methods do not change the behavior of presentation methods on completed components.
+usage:
+  - description: Declare and author a bracket.
+    code: |
+      from cbpf import Box, component
+
+      @component
+      class Bracket:
+          def build(self):
+              return Box(60, 40, 10)
+
+      Bracket()
+  - description: Reuse an immutable red definition with independent placements.
+    code: |
+      from cbpf import Box, component
+
+      @component
+      class Part:
+          def build(self):
+              return Box(10, 6, 4)
+
+      RedPart = Part.with_appearance("Red")
+      left = RedPart.instance().at(x=-40)
+      right = RedPart.instance().at(x=40)
+parameters:
+  - {name: cls, type: "type | None", default: null, description: Model class with build().}
+  - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional definition name.}
+returns: Component
+return_description: The decorator returns a factory; calling it returns a completed Component.
+examples:
+  - name: Component decorator
+    file: examples/component_decorator/model.py
+    expected_file: examples/component_decorator/expected-ir.yml
+  - name: Editable class-based plate
+    file: examples/component_parameter_model/model.py
+    expected_file: examples/component_parameter_model/expected-ir.yml
+  - name: Explicit fresh instances
+    code: |
+      from cbpf import Box, component
+
+      @component
+      class Part:
+          def build(self):
+              return Box(10, 6, 4)
+
+      RedPart = Part.with_appearance("Red")
+      left = RedPart.instance().at(x=-40)
+      right = RedPart.instance().at(x=40)
+    expected:
+      type: model
+      objects:
+        - type: component
+          name: Part
+          objects:
+            - geometry: {type: box, length: 10, width: 6, height: 4}
+              position: [0, 0, 0]
+          appearance: "#FF0000"
+        - {type: placement, target: 0, operation: at, xyz: [-40, 0, 0]}
+        - {type: occurrence, source: 0, inherit_pose: false}
+        - {type: placement, target: 2, operation: at, xyz: [40, 0, 0]}
