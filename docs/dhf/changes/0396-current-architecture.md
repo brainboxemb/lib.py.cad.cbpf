@@ -90,6 +90,28 @@ scope and composition obligations, current and historical layout tests,
 module selection and complete Ready qualification. No new workflow or document
 hierarchy. Preceding permanent qualification must pass before integration.
 
+PR #900 passed Ready (48580416910) and Pages (48580416785) after
+synchronization with S137; integrated at 6472617111f28d1b7ea42b2caa8f0d01824bbabe.
+S137 permanent qualification and archive completed before that merge.
+
+## Active design record ownership
+
+Move the existing active milestone design log into docs/dhf/design-log.md.
+It remains a concise milestone summary for the historical index, not a
+second architecture description or instructions that readers must reconstruct
+from earlier steps. Controlled changes and current specifications retain
+their respective authority. Update existing policy, document navigation and
+the Pages historical reader. Keep old root and step-local paths for immutable
+snapshots only; reject competing paths. Preserve history titles and source
+links. No new document or configuration type. Do not edit frozen revisions.
+Acceptance: current root has no design log, historical rendering and new-path
+lookup are tested, and exact Ready/Pages qualification passes. The previous
+integration's permanent qualification must finish before merging.
+
+PR #901 passed Ready (48583240035) and Pages (48583239772); integrated
+at 2beec86ae18e2366fc4951c6288e500b930ee86e. Permanent qualification is
+required before the next integration.
+
 ## API metadata ownership
 
 Complete the root cleanup by moving the existing API bindings and concept

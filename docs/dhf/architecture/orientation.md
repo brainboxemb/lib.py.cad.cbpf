@@ -36,8 +36,7 @@ unused keys or invent a second infrastructure design.
 
 CBPF currently keeps its active product, API and tests at the root rather than
 inside SCPF's cadlib owner, as required by the existing snapshot and package
-policy. The active design log still has a root consumer. These are existing
-differences, not a recommended new template. The complete package-owner relocation has not been qualified.
+policy. The package-owner relocation has not been qualified.
 The central runtime mapping already follows SCPF; other differences must be
 resolved against the reference and actual consumers before moving files.
 
@@ -54,7 +53,7 @@ resolved against the reference and actual consumers before moving files.
 | [site](../../../site/) | Hugo presentation and site tests; consumes existing documents and evidence. |
 | [AGENTS.md](../../../AGENTS.md), [README.md](../../../README.md) | Repository entry points. |
 | [Model authoring](../model-authoring.md) | Controlled modeling guidance for users and agents. |
-| [design-log.md](../../../design-log.md) | Active design decisions and deferred questions. |
+| [Milestone design summary](../design-log.md) | Historical index input for the active milestone; not current architecture or agent instructions. |
 
 Root configuration controls existing owners rather than creating a second
 implementation:
