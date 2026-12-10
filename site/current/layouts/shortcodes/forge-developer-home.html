@@ -1,21 +1,38 @@
 {{ $data := index hugo.Data.forge.developer .Page.Params.developerLane }}
-{{ partial "forge/developer-provenance.html" $data }}
-<p>New to Forge? Learn the domain and architecture first. Returning developers can start with the task. This view uses the same authored guidance and structured reference as agents.</p>
-<nav class="forge-route-grid" aria-label="Developer tasks">
-  {{ with $data.guides }}
-  <a class="forge-route" href="guides/fundamentals/"><span class="forge-route-title">1. Understand Forge →</span><span class="forge-route-description">CAD intent, components, parameters and measurements.</span></a>
-  <a class="forge-route" href="guides/architecture/"><span class="forge-route-title">2. Understand the architecture →</span><span class="forge-route-description">Owners, boundaries, entry points and tests.</span></a>
-  <a class="forge-route" href="guides/workflow/"><span class="forge-route-title">3. Develop, test and verify →</span><span class="forge-route-description">Setup, executable feedback, a concrete change route and completion rules.</span></a>
+<p>Start with the current architecture and development procedure, or look up a feature or test directly. Humans and agents use the same authored guidance.</p>
+<h2 id="architecture">Architecture and development</h2>
+<nav class="forge-route-grid" aria-label="Architecture and development">
+  {{ with index $data.guides "fundamentals" }}
+  <a class="forge-route" href="guides/fundamentals/"><span class="forge-route-title">Modeling fundamentals →</span><span class="forge-route-description">CAD intent, components, parameters and measurements.</span></a>
   {{ end }}
-  <a class="forge-route" href="topics/"><span class="forge-route-title">Find a feature reference →</span><span class="forge-route-description">Find the affected feature, contracts, implementation and tests.</span></a>
-  <a class="forge-route" href="topics/"><span class="forge-route-title">Understand a feature →</span><span class="forge-route-description">Read the expected behavior and independent acceptance criteria.</span></a>
+  {{ with index $data.guides "architecture" }}
+  <a class="forge-route" href="guides/architecture/"><span class="forge-route-title">Repository architecture →</span><span class="forge-route-description">Source layout, module ownership, branches and publication.</span></a>
+  {{ end }}
+  {{ with index $data.guides "software" }}
+  <a class="forge-route" href="guides/software/"><span class="forge-route-title">Software architecture →</span><span class="forge-route-description">Product layers, dependencies, compilation and execution.</span></a>
+  {{ end }}
+  {{ with index $data.guides "workflow" }}
+  <a class="forge-route" href="guides/workflow/#continuous-integration-ci"><span class="forge-route-title">CI architecture →</span><span class="forge-route-description">Job flows, code owners, qualification and publication.</span></a>
+  <a class="forge-route" href="guides/workflow/"><span class="forge-route-title">Development guide →</span><span class="forge-route-description">Setup, executable feedback, changes and acceptance.</span></a>
+  {{ end }}
+  {{ with index $data.guides "documentation" }}
+  <a class="forge-route" href="guides/documentation/"><span class="forge-route-title">Documentation architecture →</span><span class="forge-route-description">Authoritative sources, extraction and website presentation.</span></a>
+  {{ end }}
+  {{ with index $data.guides "testing" }}
+  <a class="forge-route" href="guides/testing/"><span class="forge-route-title">Test architecture →</span><span class="forge-route-description">Test owners, boundaries and independent acceptance criteria.</span></a>
+  {{ end }}
+  {{ with index $data.guides "traceability" }}
+  <a class="forge-route" href="guides/traceability/"><span class="forge-route-title">Traceability →</span><span class="forge-route-description">Connect API, specifications, tests and actual evidence.</span></a>
+  {{ end }}
+</nav>
+<h2 id="evidence">Feature and test evidence</h2>
+{{ partial "forge/developer-provenance.html" $data }}
+<nav class="forge-route-grid" aria-label="Developer tasks">
+  <a class="forge-route" href="topics/"><span class="forge-route-title">Find a feature →</span><span class="forge-route-description">Find its API, implementation, specifications and tests.</span></a>
   <a class="forge-route" href="#review"><span class="forge-route-title">Review a change →</span><span class="forge-route-description">Compare the approved change, actual diff and observed evidence.</span></a>
-  <a class="forge-route" href="tests/"><span class="forge-route-title">Investigate a failure →</span><span class="forge-route-description">Find the test declaration, source, related features and available reports.</span></a>
-  <a class="forge-route" href="#architecture"><span class="forge-route-title">Architecture and design →</span><span class="forge-route-description">Find the controlling architecture and design decisions.</span></a>
+  <a class="forge-route" href="tests/"><span class="forge-route-title">Investigate a test →</span><span class="forge-route-description">Find the test declaration, source, related features and available reports.</span></a>
 </nav>
 <h2 id="review">Review a change</h2>
-<p>Read the approved numbered change and actual source diff. Use the feature page to identify obligations, then inspect the exact candidate run. Historical evidence is not proof of the current revision.</p>
+<p>Read the approved change and actual source diff. Use the feature page to identify obligations, then inspect the exact candidate run. Historical evidence is not proof of the current revision.</p>
 {{ with index hugo.Data.forge.modeling .Page.Params.developerLane }}{{ if .specifications }}<p><a href="../specifications/verification-matrix/">Open the verification matrix</a> (its own qualification revision is shown there).</p>{{ end }}{{ end }}
-<h2 id="architecture">Architecture and design decisions</h2>
-<ul>{{ range $data.architecture }}<li><a href="{{ .source_link }}">{{ .title }}</a></li>{{ end }}</ul>
-{{ with $data.bundle_link }}<p><a href="{{ . }}">Open the agent reading surface</a>.</p>{{ end }}
+{{ with $data.bundle_link }}<p><a href="{{ . }}">Open the selective agent records</a>. Their source identity is shown above.</p>{{ end }}
