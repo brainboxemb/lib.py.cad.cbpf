@@ -224,3 +224,18 @@ projection manifest's agent.build_sha; no schema or locator changes.
 Replace the ambiguous descriptive runtime terminology in the same entry.
 Extend the existing publication test to verify both path bases and keep
 the unavailable-baseline behavior. No new workflow or qualification rule.
+
+## Reader-facing changelog
+
+Maintainer request 2026-12-10: add a concise root CHANGELOG.md following
+SCPF, with step-based headings for notable accepted changes and links to
+the existing immutable snapshots and historical reviews. Distinguish
+accepted DEV milestones from stable promotion, investigation/design
+closures and package releases. Start with the latest stable baseline and
+its subsequent DEV history; older details remain in the existing history.
+Link the changelog from README and the repository orientation. No new
+release registry, version bump, qualification policy or historical edits.
+The current step remains authoritative in ci.yml. Change 0319 deliberately
+removed the duplicate step.txt; do not silently restore a second editable
+milestone identifier. A separate marker decision must address all existing
+readers and the archive trigger before implementation.
