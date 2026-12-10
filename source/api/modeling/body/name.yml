@@ -1,0 +1,22 @@
+id: body.name
+name: name
+form: property
+summary: Read the explicitly assigned body name.
+description: |
+  Return the body name specified in the constructor or assigned through rename. If no name was provided, return None.
+
+  This property does not query SolidCraft. Names generated automatically by the CAD system are not returned here.
+usage:
+  - description: Read a body name.
+    code: |
+      from cbpf import Box
+
+      plate = Box(60, 40, 10, name="BasePlate")
+      assert plate.name == "BasePlate"
+parameters: []
+returns: str | None
+return_description: The assigned name or None.
+examples:
+  - name: Independent named copy
+    file: examples/body_copy/model.py
+    expected_file: examples/body_copy/expected-ir.yml

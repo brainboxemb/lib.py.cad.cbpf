@@ -1,0 +1,14 @@
+backend: solidcraft
+specifications:
+  - id: BKS-SC-DRAWING-OCCURRENCE
+    title: Observe drawing and occurrence identity
+    realizes: [SPEC-DRAWING-FINAL-TARGET, SPEC-DRAWING-EXPLICIT]
+    statement: >-
+      Bind observed native component, occurrence, sheet and view identities
+      in the current persistent session. Reject mismatched or stale handles.
+  - id: BKS-SC-DRAWING-DIMENSIONS
+    title: Preserve native sheet and dimensions
+    realizes: [SPEC-DRAWING-ASSOCIATIVE, SPEC-DRAWING-EXPLICIT]
+    statement: >-
+      Create native standard views and associative dimensions. Save and reopen
+      native drawings; export PDF and PNG in the same active native session.
