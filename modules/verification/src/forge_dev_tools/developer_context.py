@@ -16,6 +16,7 @@ import yaml
 from forge_dev_tools.evidence import adopted_qualification
 from forge_dev_tools.layout import documentation_root, package_name, step_name
 from forge_dev_tools.modeling_api import (
+    api_metadata_path,
     load_contract,
     load_geometry_contract,
     specification_api_ids,
@@ -427,7 +428,8 @@ def _api_records(
         allow_inspection=False,
         resolve_aliases=True,
     )
-    bindings = yaml.safe_load((root / "api-bindings.yml").read_text(encoding="utf-8"))
+    bindings_path = api_metadata_path(root, "api-bindings.yml")
+    bindings = yaml.safe_load(bindings_path.read_text(encoding="utf-8"))
     rows = []
     for op in operations:
         identifier = op["id"]
@@ -544,7 +546,10 @@ def _reading(root: Path) -> list[dict[str, str]]:
     docs = documentation_root(root)
     entries = [
         (root / "AGENTS.md", "Development and approval rules"),
-        (root / "api-bindings.yml", "Canonical API-to-public-symbol bindings"),
+        (
+            api_metadata_path(root, "api-bindings.yml"),
+            "Canonical API-to-public-symbol bindings",
+        ),
         (docs / "architecture/README.md", "Architecture and ownership boundaries"),
         (docs / "architecture/testing.md", "Test ownership and independent proof"),
         (

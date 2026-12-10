@@ -21,6 +21,9 @@ def test_dhf_is_the_single_current_authority(tmp_path: Path) -> None:
     docs = ROOT / "docs"
     assert {path.name for path in docs.iterdir()} == {"README.md", "dhf", "notes"}
     assert (ROOT / "api").is_dir()
+    for name in ("api-bindings.yml", "api-concepts.yml"):
+        assert (ROOT / "api" / name).is_file()
+        assert not (ROOT / name).exists()
     assert (docs / "dhf/model-authoring.md").is_file()
     assert not (ROOT / "model-authoring.md").exists()
     assert (docs / "dhf/design-log.md").is_file()
