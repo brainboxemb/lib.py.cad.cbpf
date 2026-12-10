@@ -37,7 +37,7 @@ def write_modeling_pages(
     if compact_reference:
         # Capture the original routes before applying reader-only categories.
         for op in data["operations"]:
-            if category := reader_api_category(op["id"]):
+            if reader_category := reader_api_category(op["id"]):
                 source = op["categories"][-1]
                 origin = source["id"]
                 legacy_titles[origin] = (
@@ -45,7 +45,7 @@ def write_modeling_pages(
                 )
                 anchor = operation_anchor(op["id"])
                 marker = f'{{{{< forge-anchor "{anchor}" "" >}}}}'
-                target = f"../{category}/#{anchor}"
+                target = f"../{reader_category}/#{anchor}"
                 label = table_cell(operation_label(op))
                 legacy_links.setdefault(origin, []).append(
                     f"- {marker} [{label}]({target})"
@@ -484,8 +484,8 @@ def _reader_category_presentation(data: dict[str, Any]) -> dict[str, Any]:
     titles = {
         "sheet-metal": "Sheet Metal",
         "plastic": "Plastic",
-        "drawings": "Drawings",
-        "materials": "Materials",
+        "drawings": "Drawing",
+        "materials": "Material",
     }
     groups: dict[str, list[dict[str, Any]]] = {key: [] for key in titles}
     general = []

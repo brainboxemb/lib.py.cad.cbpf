@@ -381,11 +381,11 @@ def test_current_reader_distinguishes_creators_and_receivers(
     body = (api / "body/_index.md").read_text()
     assert "[Component](components/)" in root
     assert "[Components](components/)" not in root
-    assert "[Drawings](drawings/)" in root
-    assert "[Materials](materials/)" in root
+    assert "[Drawing](drawings/)" in root
+    assert "[Material](materials/)" in root
     assert "Component — Standalone calls" in components
-    assert "Drawings — Standalone calls" in drawings
-    assert "Drawings — Methods and operators" in drawings
+    assert "Drawing — Standalone calls" in drawings
+    assert "Drawing — Methods and operators" in drawings
     assert root.index("### Create geometry") < root.index(
         "### Work with existing geometry"
     )
@@ -470,14 +470,12 @@ def test_current_reader_distinguishes_creators_and_receivers(
     assert "#### DrawingDimension.linear {#components-drawing-linear}" in drawings
     assert not (tmp_path / "history/api/drawings").exists()
     assert not (tmp_path / "history/api/materials").exists()
-    historical_components = (
-        tmp_path / "history/api/components/_index.md"
-    ).read_text()
+    historical_components = (tmp_path / "history/api/components/_index.md").read_text()
     assert "{{< forge-anchor" not in historical_components
     assert "{#components-drawing-dimension}" in historical_components
-    assert "[Components](components/)" in (
-        tmp_path / "history/api/_index.md"
-    ).read_text()
+    assert (
+        "[Components](components/)" in (tmp_path / "history/api/_index.md").read_text()
+    )
 
     history = (tmp_path / "history/api/transformations/_index.md").read_text()
     assert "### on {#transformations-on}" in history
