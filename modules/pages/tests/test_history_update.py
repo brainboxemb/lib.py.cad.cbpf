@@ -381,3 +381,28 @@ def test_stable_gap_bundle_rechecks_exact_inventory(tmp_path, monkeypatch):
     history_update.prepare_stable_history(tmp_path, "owner/repo", "step0137", noop)
     assert {path.name for path in noop.iterdir()} == {"manifest.json"}
     assert not history_update.publish_stable_history(tmp_path, "step0137", noop)
+
+
+def test_stable_visibility_uses_current_evidence_after_same_step_update(history_origin):
+    origin, checkout, identity, stable = history_origin
+    _git(checkout, "config", "user.name", "Test")
+    _git(checkout, "config", "user.email", "test@example.invalid")
+    source = _commit(checkout, "release-note.txt", "same step update")
+    _git(checkout, "push", "origin", "HEAD:main")
+    _git(checkout, "fetch", "origin", "build/main")
+    _git(checkout, "switch", "--detach", stable)
+    evidence = _commit(
+        checkout, "current/step0114/manifest.json", _manifest(source, "main")
+    )
+    _git(checkout, "push", "origin", "HEAD:build/main")
+    assert history_update.stable_visibility(checkout, "step0114") == {
+        "source": source,
+        "evidence": evidence,
+    }
+    # Never substitute the accepted snapshot for invalid current evidence.
+    _commit(
+        checkout, "current/step0114/manifest.json", _manifest(identity[1], "main")
+    )
+    _git(checkout, "push", "origin", "HEAD:build/main")
+    with pytest.raises(ValueError, match="not fully qualified"):
+        history_update.stable_visibility(checkout, "step0114")
