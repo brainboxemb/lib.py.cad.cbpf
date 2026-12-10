@@ -4835,6 +4835,33 @@
   {
     "owner": "unit.frontend",
     "scope": "source",
+    "source": "tests/unit/frontend/test_planar_primitives.py",
+    "line": 60,
+    "test": "test_bad_radius",
+    "contract": "Reject invalid polygon corner radii.\n\nGiven: A triangular polygon with a zero, negative or infinite corner radius.\nWhen: Construct the polygon.\nThen: ForgeError rejects the radius.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_planar_primitives.py",
+    "line": 71,
+    "test": "test_generated_label_collision",
+    "contract": "Reject a user name that collides with a generated fillet label.\n\nGiven: A polygon with the explicit label fillet_vertex2 and a rounded vertex.\nWhen: Construct the polygon.\nThen: ForgeError reports the name collision.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_planar_primitives.py",
+    "line": 82,
+    "test": "test_mixed_inline_names_and_radii",
+    "contract": "Retain explicit names and generate names for unnamed rounded corners.\n\nGiven: A four-vertex polygon with mixed explicit names and radii.\nWhen: Construct the polygon and inspect its references.\nThen: Vertex and segment names match the expected ordered lists.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
     "source": "tests/unit/frontend/test_plastic.py",
     "line": 26,
     "test": "test_placed_plastic_retains_receiver",
@@ -5226,6 +5253,60 @@
     "line": 145,
     "test": "test_automatic_pattern_rejects_unsupported_context",
     "contract": "Given: An opted-in row without exclusive cut ownership.\nWhen: Resolve the final model.\nThen: Reject the unsupported use before execution.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_slot_intent.py",
+    "line": 16,
+    "test": "test_invalid_sweep",
+    "contract": "Reject invalid curved-slot sweeps.\n\nGiven: A center-defined slot with a sweep of 0, 360 or 359 degrees.\nWhen: Construct the profile.\nThen: ForgeError rejects the sweep.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_slot_intent.py",
+    "line": 27,
+    "test": "test_collinear_points",
+    "contract": "Reject a three-point slot without a curved centerline.\n\nGiven: Three collinear points and a slot width of 6 mm.\nWhen: Construct a three-point arc slot.\nThen: ForgeError rejects the geometry.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_slot_intent.py",
+    "line": 38,
+    "test": "test_end_direction",
+    "contract": "Derive the sweep from the end direction.\n\nGiven: A 20 mm start radius along X and an end direction along Y.\nWhen: Construct the center-defined slot and read its arc geometry.\nThen: Radius is 20 mm and sweep is 90 degrees.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_slot_intent.py",
+    "line": 49,
+    "test": "test_major_clockwise_arc",
+    "contract": "Retain the major arc selected by its through point.\n\nGiven: Three points on a 20 mm radius selecting a 270-degree arc.\nWhen: Construct the slot and inspect its arc geometry.\nThen: Radius and sweep are 20 mm and 270 degrees.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_slot_intent.py",
+    "line": 60,
+    "test": "test_width_cannot_collapse_inner_radius",
+    "contract": "Reject a slot width that collapses the inner arc.\n\nGiven: A 20 mm centerline radius and 40 mm slot width.\nWhen: Construct a quarter-circle slot.\nThen: ForgeError rejects the collapsed inner radius.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_slot_intent.py",
+    "line": 79,
+    "test": "test_degenerate_slots",
+    "contract": "Reject collapsed or zero-width straight slots.\n\nGiven: An overall length equal to width, coincident centers, or zero width.\nWhen: Construct the selected slot profile.\nThen: ForgeError rejects each invalid profile.",
     "documentation_status": "documented"
   },
   {
@@ -6554,69 +6635,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_curved_slots.py",
-    "line": 10,
-    "test": "test_symbolic_radius_and_sweep",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_curved_slots.py",
-    "line": 24,
-    "test": "test_invalid_sweep",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_curved_slots.py",
-    "line": 29,
-    "test": "test_collinear_points",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_curved_slots.py",
-    "line": 34,
-    "test": "test_end_direction",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_curved_slots.py",
-    "line": 39,
-    "test": "test_symbolic_through_point_is_not_silently_baked",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_curved_slots.py",
-    "line": 46,
-    "test": "test_major_clockwise_arc",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_curved_slots.py",
-    "line": 51,
-    "test": "test_width_cannot_collapse_inner_radius",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_direct_pattern_sources.py",
     "line": 11,
     "test": "test_exact_hole_not_geometrically_equal_new_operand",
@@ -7661,42 +7679,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_rounded_contour.py",
-    "line": 7,
-    "test": "test_native_fillet_plan_and_names",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_rounded_contour.py",
-    "line": 29,
-    "test": "test_bad_radius",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_rounded_contour.py",
-    "line": 34,
-    "test": "test_generated_label_collision",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_rounded_contour.py",
-    "line": 39,
-    "test": "test_mixed_inline_names_and_radii",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_shape_patterns.py",
     "line": 10,
     "test": "test_grid_plane_and_count",
@@ -7836,51 +7818,6 @@
     "line": 139,
     "test": "test_automatic_pattern_binds_exclusive_cut",
     "contract": "Given: One opted-in row with an inline length-driven count.\nWhen: Resolve the final applied cut and lower the pattern.\nThen: Keep the exact expression and driver and derive one switch.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_straight_slots.py",
-    "line": 25,
-    "test": "test_slot_measurement_roles",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_straight_slots.py",
-    "line": 33,
-    "test": "test_symbolic_straight_slot_keeps_endpoint_and_width_dependencies",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_straight_slots.py",
-    "line": 48,
-    "test": "test_symbolic_diagonal_slot_fails_as_backend_limit",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_straight_slots.py",
-    "line": 63,
-    "test": "test_degenerate_slots",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_straight_slots.py",
-    "line": 69,
-    "test": "test_fixed_diagonal_symbolic_translation_preserves_native_dimensions",
-    "contract": "",
     "documentation_status": "legacy-pending"
   },
   {
@@ -9291,7 +9228,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_primitive_translation.py",
-    "line": 51,
+    "line": 53,
     "test": "test_native_command_contract",
     "contract": "Translate authored planar profiles to SolidCraft sketch commands.\n\nGiven: Four profiles and their independently specified command parameters.\nWhen: Translate an extrusion and its sketch.\nThen: The second sketch command has the exact name and parameter values.",
     "documentation_status": "documented"
@@ -9300,7 +9237,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_primitive_translation.py",
-    "line": 65,
+    "line": 67,
     "test": "test_oriented_cone_bounds",
     "contract": "Verify cone anchor bounds and symbolic command dimensions.\n\nGiven: A diagonal cone with named diameter and height parameters, each anchor,\n       and four top diameters.\nWhen: Calculate the independent bounds and translate the authored cone.\nThen: The center, parameter identities and SolidCraft command dimensions agree.",
     "documentation_status": "documented"
@@ -9309,7 +9246,7 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_primitive_translation.py",
-    "line": 98,
+    "line": 100,
     "test": "test_torus_bottom_symbolic_native_center",
     "contract": "Translate a bottom-anchored torus with a symbolic minor radius.\n\nGiven: A major radius of 30 and named minor radius with default 5.\nWhen: Translate the bottom-anchored torus.\nThen: The command retains the minor parameter and symbolic center expression.",
     "documentation_status": "documented"
@@ -9318,9 +9255,18 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_primitive_translation.py",
-    "line": 114,
+    "line": 116,
     "test": "test_frustum_axis_x_center",
     "contract": "Translate a centered X-axis frustum.\n\nGiven: Base diameter 40, top diameter 60 and height 30 along X.\nWhen: Translate the authored cone.\nThen: The command base lies at (-15, 0, 0).",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_primitive_translation.py",
+    "line": 128,
+    "test": "test_native_fillet_plan_and_names",
+    "contract": "Bind named rounded polygon corners to SolidCraft fillet commands.\n\nGiven: A named polygon with two 5 mm corner radii.\nWhen: Collect its sketch, translate and bind the segment names.\nThen: Named vertices and segments agree, and both fillet commands use\n      the expected curve IDs and radii.",
     "documentation_status": "documented"
   },
   {
@@ -9465,6 +9411,60 @@
     "line": 68,
     "test": "test_actual_bracket_executes_scripted_native",
     "contract": "Given: The retained source and independent fixed-pick native observations.\nWhen: Execute the fixed and equivalent semantic source through StubConnector.\nThen: The commands agree, with topology reads only for semantic input.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_slot_translation.py",
+    "line": 24,
+    "test": "test_symbolic_radius_and_sweep",
+    "contract": "Retain symbolic curved-slot dimensions.\n\nGiven: A center-defined arc slot with named radius, width and sweep.\nWhen: Build an extrusion model and translate the slot.\nThen: All three parameters are published and the command keeps the\n      radius and sweep parameter names.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_slot_translation.py",
+    "line": 44,
+    "test": "test_symbolic_through_point_is_not_silently_baked",
+    "contract": "Reject a symbolic three-point arc that cannot be translated.\n\nGiven: A three-point slot with a named through-point height.\nWhen: Translate the profile to a SolidCraft command.\nThen: ForgeError identifies the backend translation phase.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_slot_translation.py",
+    "line": 61,
+    "test": "test_slot_measurement_roles",
+    "contract": "Translate the length convention of each straight-slot constructor.\n\nGiven: Three slot constructors with endpoints 20 mm apart and width 8.\nWhen: Translate the profile to a SolidCraft sketch command.\nThen: The dimensioned draw command has the expected length and locate flag.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_slot_translation.py",
+    "line": 75,
+    "test": "test_symbolic_straight_slot_keeps_endpoint_and_width_dependencies",
+    "contract": "Retain the endpoint, height and width parameters of a straight slot.\n\nGiven: An overall-length slot with three named dimension parameters.\nWhen: Build an extrusion model and translate its slot.\nThen: Parameter publication, horizontal axis, width and midpoint expressions agree.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_slot_translation.py",
+    "line": 96,
+    "test": "test_symbolic_diagonal_slot_fails_as_backend_limit",
+    "contract": "Reject unsupported symbolic diagonal slot translation.\n\nGiven: A diagonal slot with a named endpoint X coordinate.\nWhen: Translate the profile.\nThen: ForgeError identifies the backend translation phase.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_slot_translation.py",
+    "line": 110,
+    "test": "test_fixed_diagonal_symbolic_translation_preserves_native_dimensions",
+    "contract": "Translate diagonal slots with symbolic placement.\n\nGiven: An 80 mm centerline at 30, 45 or 135 degrees and named X/Y offsets.\nWhen: Collect and translate the slot and bind its finishing constraints.\nThen: The original endpoints, length, angle, width, offset expressions\n      and angle/horizontal/vertical constraints agree.",
     "documentation_status": "documented"
   },
   {
