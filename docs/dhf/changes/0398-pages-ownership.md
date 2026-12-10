@@ -212,3 +212,22 @@ The first draft qualification after c446f4d0 stopped before software
 checks: checkout parents differed from event base/head in both the
 software-change check and module selection (run 48641722091). Preserve
 these freshness checks; obtain a new current-base/current-head run.
+
+## Fourteenth bounded implementation slice — declared example artifact identity
+
+The root example is explicitly linked to its historical artifact directory
+in the existing API concept inventory (api/api-concepts.yml, projected to
+qualified docs/api.json). Verified that build/dev step0001, step0005,
+step0137 and current/step0137 contain this declaration. The current source
+inventory has 56 distinct example identities and no conflicting artifact
+mapping; only the root source differs from its evidence directory.
+
+Use the exact qualification's existing API inventory for declared example
+artifact directory identities; use source-directory convention otherwise.
+Never infer an alias from a model name or unrelated evidence. Preserve the
+root-first display rule by source location, not by an artifact case name.
+For historical or unqualified inputs without a declaration, present root
+source independently instead of guessing its association. Keep existing
+artifact paths and published example routes; do not rewrite evidence,
+change the producer schema or add an example registry. Cover arbitrary
+aliases, missing declarations and ambiguous mapping in focused tests.
