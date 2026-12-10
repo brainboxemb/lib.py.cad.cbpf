@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "backend": "solidcraft",
+  "ir_object_index": 0,
+  "execution_id": "954c9d59-5ef6-4942-9911-af35a1a136e8",
+  "simulated": false,
+  "translated_commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 10.0,
+        "width": 20.0,
+        "height": 30.0,
+        "operation": "new",
+        "corner": [
+          7.0,
+          8.0,
+          5.0
+        ],
+        "body_name": "Box"
+      }
+    },
+    {
+      "command": "solid.mirror",
+      "params": {
+        "bodies": [
+          "Box"
+        ],
+        "plane": "XZ",
+        "combine": false
+      }
+    },
+    {
+      "command": "solid.remove",
+      "params": {
+        "bodies": [
+          "Box"
+        ]
+      }
+    }
+  ],
+  "command_types": [
+    "BoxCommand",
+    "MirrorCommand",
+    "RemoveCommand"
+  ],
+  "session_evidence": "session.json"
+}
