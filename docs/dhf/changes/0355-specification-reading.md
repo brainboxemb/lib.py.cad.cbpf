@@ -85,3 +85,22 @@ installation; no extra CAD or Hugo invocation. Check actual
 SPEC-to-VER navigation, opening the verification, link to test source
 and back, on the family and chapter pages. The rendered source-only
 preview must not claim observed success.
+
+## Backlog reconciliation (2026-12-10)
+
+The maintainer identified the same unreadable Intent/Compat labels on the
+published DEV family. Reuse this existing approved draft rather than
+opening another issue or replacing its work. Its original five authored
+and template files are unchanged on DEV; the Pages generator has since
+been separated into existing api_pages and specification_pages owners.
+Move only the approved reader-route and forward-link edits into those
+owners, retaining the current reverse-link, source identity and evidence
+behavior. Correct the earlier mypy failure (the local list of navigation
+links was reused as a string); use distinct text variables. Adapt the
+existing test to write_modeling_pages. Keep the existing Box pilot #567
+separate, and coordinate the nonoverlapping hunks in api_pages.py and
+test_pages.py with the in-flight API review #846. No new document hierarchy
+or modeling changes. The historical DHF relocation proposal above is
+superseded by the accepted current architecture in #896; do not execute
+those older moves. Keep this PR draft until fresh checks and browser
+review of its own candidate pass on the current DEV base.
