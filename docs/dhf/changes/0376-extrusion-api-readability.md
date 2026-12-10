@@ -355,3 +355,18 @@ Review the exact candidate HTML and screenshots in both themes and at
 desktop and mobile widths; check navigation, visible provenance,
 operation anchors, support links and historical isolation. Publish
 through the existing independent TEST lane for maintainer review.
+
+### Landing feedback and corrective layout
+
+The maintainer rejected the first landing redesign after viewing actual
+TEST: three simultaneous navigation columns, large individual link cards,
+and repeated headings made the reference harder to scan. The second
+candidate 5acc0ffc passed primary 48543449948 and Pages 48543449975.
+That is not visual acceptance. Use one compact panel per task group,
+plain links inside the panel, and no right-hand TOC on the API landing.
+Keep the left navigation and theme switch available and preserve the
+detail-page TOC. Reuse the existing Markdown headings and links, with
+Hugo owning the group wrappers and CSS owning the layout. The complete
+operation index and all its legacy anchors remain below the task grid.
+Check that all five task groups fit in the first desktop viewport and
+that mobile groups stack, without changing categories or API behavior.

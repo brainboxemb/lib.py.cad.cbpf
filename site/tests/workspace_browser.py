@@ -249,11 +249,13 @@ def _check_api_pages(origin: str, url: str, output: Path) -> None:
                         ), f"{category} {size} {theme} horizontal overflow"
                         label = category.rstrip("/") or "index"
                         if not category:
-                            grid = content.locator("h3 + p + ul").first
+                            grid = content.locator(".forge-api-categories")
                             expect(grid).to_have_css("display", "grid")
+                            groups = grid.locator(".forge-api-category")
+                            assert groups.count() == 5
                             card = grid.locator("li > a").first
                             expect(card).to_be_visible()
-                            expect(card).to_have_css("display", "flex")
+                            expect(card).to_have_css("display", "block")
                             index_link = content.get_by_role(
                                 "link", name="Complete operation index", exact=True
                             )
@@ -263,10 +265,19 @@ def _check_api_pages(origin: str, url: str, output: Path) -> None:
                             ).count() == 1
                             if size == "desktop":
                                 expect(page.locator(".hextra-toc")).not_to_be_visible()
+                                expect(page.locator(".hextra-sidebar-container")).to_be_visible()
+                                panel = grid.bounding_box()
+                                assert panel is not None
+                                assert panel["y"] + panel["height"] < height
                                 entries = content.locator(
                                     "ul:has(> li > .forge-contract-anchor)"
                                 ).first
                                 expect(entries).to_have_css("column-count", "2")
+                            else:
+                                first = groups.nth(0).bounding_box()
+                                second = groups.nth(1).bounding_box()
+                                assert first is not None and second is not None
+                                assert second["y"] >= first["y"] + first["height"]
                         else:
                             heading = content.locator("h4").first
                             expect(heading).to_be_visible()

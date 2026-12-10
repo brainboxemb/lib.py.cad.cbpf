@@ -598,18 +598,76 @@ body:has(.forge-home) .hextra-hamburger-menu {
   margin: .65rem 0 1.2rem;
   font-size: .88rem;
 }
-/* Root navigation uses the existing home palette and compact cards.
- * The operation index and every old anchor stay directly accessible.
- */
-.content:has(> h2 #categories):has(> #forge-api-reference-marker) > p:has(> a[href="#modeling-api"]) {
+/* API landing: one panel per modeling task rather than one card per link.
+ * Keep the standard left navigation and theme switch; omit the redundant
+ * right-hand TOC on this index only. */
+.content > .forge-api-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: .6rem 0 1.4rem;
+}
+.content .forge-api-category {
+  min-width: 0;
+  padding: .8rem 1rem;
+  border: 1px solid var(--cad-line);
+  border-radius: 10px;
+  background: var(--cad-card);
+}
+.content .forge-api-category h3 {
+  margin: 0 0 .25rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.04rem;
+  line-height: 1.4;
+  font-weight: 650;
+}
+.content .forge-api-category p {
+  margin: .2rem 0 .5rem;
+  font-size: .86rem;
+  line-height: 1.4;
+  color: var(--cad-muted);
+}
+.content .forge-api-category ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .12rem .8rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.content .forge-api-category li {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.content .forge-api-category a:not(.subheading-anchor) {
+  display: block;
+  padding: .2rem 0;
+  color: var(--cad-accent-strong);
+  font-size: .92rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.content .forge-api-category a:not(.subheading-anchor):is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.content:has(> .forge-api-categories) > h2:has(#categories) {
+  font-size: 1.25rem;
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+}
+.content:has(> .forge-api-categories) > p:has(> a[href="#modeling-api"]) {
   display: flex;
   flex-wrap: wrap;
   gap: .55rem;
   align-items: center;
   font-size: .9rem;
-  margin-bottom: 1rem;
+  margin-bottom: .85rem;
 }
-.content:has(> h2 #categories):has(> #forge-api-reference-marker) > p:has(> a[href="#modeling-api"]) > a {
+.content:has(> .forge-api-categories) > p:has(> a[href="#modeling-api"]) > a {
   display: inline-block;
   padding: .35rem .65rem;
   border: 1px solid var(--cad-line-strong);
@@ -619,53 +677,24 @@ body:has(.forge-home) .hextra-hamburger-menu {
   font-weight: 600;
   text-decoration: none;
 }
-.content:has(> h2 #categories):has(> #forge-api-reference-marker) > h3:has(+ p + ul) {
-  margin: 1rem 0 .25rem;
-  padding: 0;
-  border: 0;
-  font-size: 1.07rem;
-}
-.content:has(> h2 #categories):has(> #forge-api-reference-marker) > h3:has(+ p + ul) + p {
-  font-size: .86rem;
-  color: var(--cad-muted);
-  margin: .25rem 0 .45rem;
-}
-.content:has(> h2 #categories):has(> #forge-api-reference-marker) > h3:has(+ p + ul) + p + ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: .45rem;
-  padding: 0;
-  margin: .45rem 0 .85rem;
-  list-style: none;
-}
-.content:has(> h2 #categories):has(> #forge-api-reference-marker) > h3:has(+ p + ul) + p + ul > li {
-  margin: 0;
-  padding: 0;
-}
-.content:has(> h2 #categories):has(> #forge-api-reference-marker) > h3:has(+ p + ul) + p + ul > li > a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem;
-  height: 100%;
-  padding: .65rem .8rem;
-  border: 1px solid var(--cad-line);
-  border-radius: 8px;
-  background: var(--cad-card);
-  color: var(--cad-accent-strong);
-  font-size: .92rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.content:has(> h2 #categories):has(> #forge-api-reference-marker) > h3:has(+ p + ul) + p + ul > li > a::after {
-  content: "→";
-  color: var(--cad-muted);
-  flex-shrink: 0;
-}
-.content:has(> h2 #categories):has(> #forge-api-reference-marker) > h3:has(+ p + ul) + p + ul > li > a:is(:hover, :focus-visible),
-.content:has(> h2 #categories):has(> #forge-api-reference-marker) > p:has(> a[href="#modeling-api"]) > a:is(:hover, :focus-visible) {
+.content:has(> .forge-api-categories) > p:has(> a[href="#modeling-api"]) > a:is(:hover, :focus-visible) {
   border-color: var(--cad-accent);
   background: var(--cad-soft);
+}
+@media (min-width: 1280px) {
+  .content > .forge-api-categories:has(> .forge-api-category:nth-child(5):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .content > .forge-api-categories:has(> .forge-api-category:nth-child(5):last-child) > .forge-api-category {
+    grid-column: span 2;
+  }
+  .content > .forge-api-categories:has(> .forge-api-category:nth-child(5):last-child) > .forge-api-category:nth-child(-n+2) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 680px) {
+  .content > .forge-api-categories { grid-template-columns: 1fr; }
+  .content .forge-api-category { padding: .7rem .8rem; }
 }
 .content:has(> #forge-api-reference-marker) > ul:has(> li > .forge-contract-anchor) {
   list-style: none;
@@ -694,10 +723,10 @@ body:has(.forge-home) .hextra-hamburger-menu {
 @media (min-width: 1280px) {
   /* The category sidebar and explicit index link already serve navigation
    * on the landing. Detailed reference pages keep their operation TOC. */
-  .hextra-max-page-width:has(.content > h2 #categories):has(.content > #forge-api-reference-marker) > .hextra-toc {
+  .hextra-max-page-width:has(.forge-api-categories) > .hextra-toc {
     display: none !important;
   }
-  main:has(.content > h2 #categories):has(.content > #forge-api-reference-marker) {
+  main:has(.forge-api-categories) {
     max-width: 68rem;
   }
 }

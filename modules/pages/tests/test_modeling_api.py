@@ -402,6 +402,10 @@ def test_current_reader_distinguishes_creators_and_receivers(
     assert "[Shape.on](transformations/#transformations-on) — Method" in root
     assert "[Component.on](components/#components-on-component) — Method" in root
     assert "[Occurrence.on](components/#components-on-occurrence) — Method" in root
+    assert root.count("{{< forge-api-categories >}}") == 1
+    assert root.count("{{< /forge-api-categories >}}") == 1
+    assert root.count("{{< forge-api-category >}}") == 5
+    assert root.count("{{< /forge-api-category >}}") == 5
     assert "[Complete operation index](#modeling-api)" in root
     assert "[Cheatsheet](../cheatsheet/)" in root
     assert "[Shape operations](../shape/)" in primitive

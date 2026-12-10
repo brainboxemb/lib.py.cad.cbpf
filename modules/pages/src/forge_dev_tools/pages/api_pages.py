@@ -265,39 +265,39 @@ def _api_task_navigation(routes: dict[str, str]) -> str:
     groups = (
         (
             "Create geometry",
-            "Start with a constructor or factory, or draw a profile in a sketch.",
+            "Create solid and planar geometry or draw a sketch.",
             ("primitives", "primitives2d", "primitives3d", "sketch"),
         ),
         (
             "Work with existing geometry",
-            "Use methods on a Shape or Shape2D to position, modify or repeat it. "
-            "Use operators to combine solid shapes.",
+            "Position, modify, combine and repeat geometry.",
             ("shape", "shape2d", "transformations", "features", "booleans", "body"),
         ),
         (
             "Model specialized parts",
-            "Use material-specific modeling operations.",
+            "Sheet metal and plastic features.",
             ("sheet-metal", "plastic"),
         ),
         (
             "Assemble and present",
-            "Keep component placement, mechanical joints and presentation distinct.",
+            "Components, joints, drawings and material properties.",
             ("components", "drawings", "materials"),
         ),
         (
             "Define parameters and references",
-            "Use dimensions, math, anchors, axes and other supporting values.",
+            "Dimensions, math, anchors and reference geometry.",
             ("parameters", "cadmath", "geometry"),
         ),
     )
     remaining = dict(routes)
     lines = [
-        "Find the constructors, functions and methods for a modeling task. "
-        "Use the complete index to look up an exact API name.",
+        "Find constructors, functions and methods by modeling task.",
         "",
-        "[Complete operation index](#modeling-api) · [Cheatsheet](../cheatsheet/)",
+        "[Complete operation index](#modeling-api) [Cheatsheet](../cheatsheet/)",
         "",
         "## Categories",
+        "",
+        "{{< forge-api-categories >}}",
         "",
     ]
     for title, description, keys in groups:
@@ -307,13 +307,27 @@ def _api_task_navigation(routes: dict[str, str]) -> str:
             if key in remaining
         ]
         if links:
-            lines.extend([f"### {title}", "", description, "", *links, ""])
+            lines.extend(
+                [
+                    "{{< forge-api-category >}}",
+                    "",
+                    f"### {title}",
+                    "",
+                    description,
+                    "",
+                    *links,
+                    "",
+                    "{{< /forge-api-category >}}",
+                    "",
+                ]
+            )
     if remaining:
-        lines.extend(["### Other categories", ""])
+        lines.extend(["{{< forge-api-category >}}", "", "### Other categories", ""])
         lines.extend(
             f"- [{table_cell(title)}]({key}/)" for key, title in remaining.items()
         )
-        lines.append("")
+        lines.extend(["", "{{< /forge-api-category >}}", ""])
+    lines.extend(["{{< /forge-api-categories >}}", ""])
     return "\n".join(lines)
 
 
