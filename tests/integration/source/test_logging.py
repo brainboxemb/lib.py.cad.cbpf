@@ -1,3 +1,5 @@
+"""Forge session logging, diagnostics and recorded connector evidence."""
+
 import json
 import logging
 from concurrent.futures import ThreadPoolExecutor
@@ -11,10 +13,15 @@ from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
 from cbpf.forge import Forge
 from cbpf.ir import ModelIR
 
-STEP = Path(__file__).resolve().parents[2]
+STEP = Path(__file__).resolve().parents[3]
 
 
 def test_opt_in_and_collision(tmp_path, monkeypatch):
+    """Given: Two Forge sessions configured at the same fixed clock time.
+    When: Configure logging concurrently and load a model in one session.
+    Then: Directories are unique, logs are isolated and root handlers are unchanged.
+    """
+
     class FixedClock:
         @staticmethod
         def now():
@@ -40,6 +47,10 @@ def test_opt_in_and_collision(tmp_path, monkeypatch):
 
 
 def test_load_failure_keeps_diagnostic(tmp_path):
+    """Given: A session at warning level and an unsupported Shell model.
+    When: Attempt to load the model.
+    Then: Diagnostics record the error and the log excludes informational messages.
+    """
     forge = Forge()
     forge.configure_logging(tmp_path, level="WARNING")
     with pytest.raises(ForgeError) as caught:
@@ -55,6 +66,10 @@ def test_load_failure_keeps_diagnostic(tmp_path):
 
 @pytest.mark.parametrize("reject", [False, True])
 def test_native_protocol_evidence_from_scripted_connector(tmp_path, reject):
+    """Given: Recorded SolidCraft replies that either succeed or reject the command.
+    When: Execute a box through the scripted connector and close the session.
+    Then: Trace, backend metadata and diagnostics match the observed response.
+    """
     exchanges = json.loads((STEP / "examples/connector-fixture.json").read_text())
     if reject:
         exchanges[-1]["response"]["result"] = {
@@ -86,6 +101,10 @@ def test_native_protocol_evidence_from_scripted_connector(tmp_path, reject):
 
 
 def test_repeated_sessions_and_invalid_level(tmp_path):
+    """Given: An unconfigured Forge session and an invalid log level.
+    When: Reject the level, then open and close two valid sessions.
+    Then: No invalid directory is created and each valid session closes once.
+    """
     forge = Forge()
     with pytest.raises(ForgeError, match="bad"):
         forge.configure_logging(tmp_path, level="bad")
@@ -102,6 +121,10 @@ def test_repeated_sessions_and_invalid_level(tmp_path):
 
 
 def test_malformed_response_and_cleanup_preserve_primary_error(tmp_path):
+    """Given: A malformed recorded response and an unused fixture reply.
+    When: Execute a box and close the failing session.
+    Then: The primary invalid-response diagnostic and malformed trace are retained.
+    """
     exchanges = json.loads((STEP / "examples/connector-fixture.json").read_text())
     exchanges[-1]["response"] = "not JSON"
     exchanges.append(exchanges[-2])
@@ -123,6 +146,10 @@ def test_malformed_response_and_cleanup_preserve_primary_error(tmp_path):
 
 
 def test_failed_native_session_cannot_continue(tmp_path):
+    """Given: A recorded SolidCraft command rejection.
+    When: Execute the box twice in the same session.
+    Then: The second call reports a failed session without adding a trace entry.
+    """
     exchanges = json.loads((STEP / "examples/connector-fixture.json").read_text())
     exchanges[-1]["response"]["result"] = {
         "isError": True,
