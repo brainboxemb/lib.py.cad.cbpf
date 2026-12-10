@@ -6,15 +6,26 @@ summary: Extrude a planar profile to create a solid.
 description: |
   Create a solid directly from an independent planar profile.
 
-  **Distance and direction.** A positive distance follows the profile
-  normal; a negative distance reverses it. Direction.BOTH divides the
-  total thickness equally on either side. Alternatively, specify two
-  signed extent bounds spanning zero. A scalar distance may be parametric;
-  tuple bounds must currently be literal values.
+  **Distance and direction.** Measure the extrusion along the positive
+  normal of the XY plane. The distance is in millimeters and must be
+  finite and nonzero. A positive value extends along +Z; a negative
+  value extends along -Z. If you specify dir, the distance must be
+  positive.
 
-  **Plane and profile selection.** Independent profiles use XY. An explicit
-  Sketch preserves its authored plane. This overload does not provide
-  public coordinate-based region selection.
+  For example, extrude(10) extends from Z=0 to Z=10, extrude(-10)
+  from Z=-10 to Z=0, and extrude(10, dir=Direction.BOTH) from Z=-5
+  to Z=5. Direction.BOTH uses the total thickness, not the thickness
+  on each side.
+
+  **Extent bounds.** Instead of a single distance, use a tuple
+  (lower, upper) with lower <= 0 <= upper and lower < upper.
+  For example, extrude((-2, 8)) extends from Z=-2 to Z=8.
+  Do not combine a tuple with dir. The scalar distance may contain
+  parameter expressions; tuple bounds must be fixed numbers.
+
+  **Plane and profile selection.** Independent profiles use Plane.XY.
+  Use Sketch.extrude for a sketch on another plane or when selecting
+  particular closed regions by points inside them.
 
   **Supported regions.** SolidCraft extrusion is verified for simple
   closed sketch regions and strictly nested pairs of rectangles or
@@ -24,7 +35,8 @@ description: |
   one-sided rectangle or circle. Positive angles expand the extrusion;
   negative angles contract it. Zero produces a straight extrusion.
   Taper currently excludes through-all, symmetric or interval extents,
-  explicit region selection and patterned taper.
+  explicit region selection and patterned taper. A parameter-driven
+  signed distance must initially be positive when taper is used.
 usage:
   - description: Extrude a 60 × 40 mm rectangle by 40 mm.
     code: |

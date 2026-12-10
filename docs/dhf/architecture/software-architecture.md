@@ -128,7 +128,7 @@ The public interface must reference the same class and function objects,
 not parallel implementations or forwarding functions. The static
 architecture inventory enforces actual file paths and allowed imports;
 the export identity test in
-[tests/unit/test_cadmath.py](../../../tests/unit/test_cadmath.py)
+[tests/unit/frontend/test_cadmath.py](../../../tests/unit/frontend/test_cadmath.py)
 checks the facade against the owning implementation.
 
 ### 2.2 Compilation flow (Change 0372)

@@ -266,3 +266,24 @@ revision guard before tests due to that base advance. Draft 48502756515
 then passed revision validation and lint but failed Ruff formatting of
 one new assertion; apply the exact reported format without changing its
 meaning or reducing coverage.
+
+Draft 48503217989 passed the focused qualification and the independent
+Documentation, Verification and Build checks. Pages failed on an
+existing relative link in software-architecture.md to test_cadmath.py,
+which I043 moved to tests/unit/frontend/. Correct that documentation
+link without changing architecture or test ownership. The separate
+Pages workflow 48503217997 passed all checks, including Chromium
+workspace verification, but that browser test does not visually
+review the API reference itself.
+
+Complete the extrusion pilot's second content pass against
+ExtrudeIR and the two public methods: document the exact nonzero
+scalar domain, positive magnitude with dir, ordered interval bounds
+including zero endpoints, examples of the resulting extents, the
+independent XY profile versus Sketch entry point, and the support
+requirements for through-all cuts. Retain the existing taper sign
+and state the restricted parameter-driven signed extent. Clarify that
+at and move are both unavailable for face-attached hole groups.
+The changes are documentation only, except the already recorded
+generator repair and added source-contract assertions. No tests
+are weakened.

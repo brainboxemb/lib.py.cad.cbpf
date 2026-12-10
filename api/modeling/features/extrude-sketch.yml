@@ -8,11 +8,21 @@ description: |
   solid on its own, add it to another body with +, or subtract it with -.
   A through-all extrusion is a cutting tool, not a standalone solid.
 
-  **Distance and direction.** A positive distance follows the sketch normal;
-  a negative distance reverses it. Direction.BOTH divides the total
-  thickness equally on either side of the sketch. Alternatively, specify
-  two signed extent bounds spanning zero. A scalar distance may be
-  parametric; tuple bounds must currently be literal values.
+  **Distance and direction.** Measure the extrusion along the positive
+  normal of the sketch plane. The distance is in millimeters and must be
+  finite and nonzero. A positive value follows the normal; a negative
+  value reverses it. If you specify dir, the distance must be positive.
+
+  Measured along the sketch normal, extrude(10) spans 0 to 10 mm,
+  extrude(-10) spans -10 to 0 mm, and extrude(10, dir=Direction.BOTH)
+  spans -5 to 5 mm. Direction.BOTH uses the total thickness, not the
+  thickness on each side.
+
+  **Extent bounds.** Instead of a single distance, use a tuple
+  (lower, upper) with lower <= 0 <= upper and lower < upper.
+  For example, extrude((-2, 8)) spans -2 to 8 mm along the normal.
+  Do not combine a tuple with dir. The scalar distance may contain
+  parameter expressions; tuple bounds must be fixed numbers.
 
   **Profile selection.** Use local XY points to select the closed material
   regions to extrude. Each point identifies a region, not a radius or
@@ -26,15 +36,17 @@ description: |
   from that pattern. The selection refers to positions in the original
   grid. It does not suppress or remove curves from the sketch.
 
-  **Through-all cuts.** Set through_all=True and subtract the resulting
-  tool from its exact support body. This creates a through cut, not an
+  **Through-all cuts.** Define the sketch on an actual Face or a
+  supported cardinal body reference such as plate.top, not the
+  origin or center reference. Set through_all=True and subtract the
+  resulting tool from that same support body. This creates a through cut, not an
   independent infinite solid. To repeat the cut with a body pattern,
   retain the extrusion in a variable and pass that exact variable as
   the pattern source after subtraction. Omit distance, dir and name
   when using through_all=True.
 
   **Sketch plane and attached geometry.** An explicit Sketch retains
-  its plane; independent profiles use XY. A sketch defined on a Face
+  its defined plane. A sketch defined on a Face
   remains attached to that face. A sketch on a supported top, bottom,
   front, back, left or right datum retains the coordinate system of
   that datum. SolidCraft uses the corresponding face or a construction
@@ -65,7 +77,8 @@ description: |
   one-sided rectangle or circle. Positive angles expand the extrusion;
   negative angles contract it. Zero produces a straight extrusion.
   Taper currently excludes through-all, symmetric or interval extents,
-  explicit region selection and patterned taper.
+  explicit region selection and patterned taper. A parameter-driven
+  signed distance must initially be positive when taper is used.
 usage:
   - description: Extrude an annular sketch into a 40 mm long tube.
     code: |
