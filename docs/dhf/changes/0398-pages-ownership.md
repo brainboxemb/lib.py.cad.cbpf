@@ -124,3 +124,9 @@ the independent workflow uses this owner directly, while the existing
 legacy CLI retains its combined refresh and callable. Test the absence of
 content/legacy imports in the independent publisher. No change to ref
 leases, artifact validation, routes, workflow entrypoints or permissions.
+
+The independent publisher proof uses a prepared Markdown artifact and
+a real temporary Git origin without the producer packages. It checks
+idempotency, exact lane ownership, unsafe artifacts and stale inputs.
+Run it and the import-isolation assertion in the existing lightweight
+publisher job (Common and Pages only). No new job or permission.

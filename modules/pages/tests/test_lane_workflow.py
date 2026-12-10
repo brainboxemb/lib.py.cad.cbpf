@@ -15,7 +15,6 @@ from forge_dev_tools.pages import (
     publish,
     site_build,
 )
-
 from forge_dev_tools.pages.publication import documents
 
 REPOSITORY = "owner/repo"

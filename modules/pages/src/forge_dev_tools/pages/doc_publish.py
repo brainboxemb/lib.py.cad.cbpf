@@ -15,7 +15,7 @@ from forge_dev_tools.pages.git_snapshot import (
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.inputs.lane_identity import PERMANENT_LANES as LANES
 from forge_dev_tools.pages.prepare_checkout import prepare_checkout
-from forge_dev_tools.pages.publication.documents import accept_projection as accept_projection
+from forge_dev_tools.pages.publication.documents import accept_projection
 
 INPUTS = tuple(
     f"refs/heads/{name}" for name in ("main", "dev", "build/main", "build/dev")
