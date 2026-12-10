@@ -447,3 +447,44 @@ def test_agent_preview_reuses_the_written_bundle(tmp_path, monkeypatch):
     )
     specification_preview.main()
     assert calls == ["bundle", "website"]
+
+
+def test_candidate_captures_follow_arbitrary_family_and_source(tmp_path: Path) -> None:
+    evidence = tmp_path / "evidence"
+    output = tmp_path / "preview"
+    source = evidence / "examples/other_model"
+    source.mkdir(parents=True)
+    (source / "preview-larger.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    (source / "preview-smaller.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    (source / "preview.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    (source / "preview-invalid.png").write_bytes(b"invalid")
+    (source / "nested").mkdir()
+    (source / "nested/preview-other.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    filename = "examples/other_model/model.py"
+    first: dict[str, Any] = {"file": filename}
+    duplicate: dict[str, Any] = {"file": filename}
+    unrelated: dict[str, Any] = {"file": "examples/unrelated/model.py"}
+    data = {
+        "operations": [
+            {"id": "test.first", "examples": [unrelated]},
+            {"id": "test.second", "examples": [first]},
+            {"id": "test.third", "examples": [duplicate]},
+        ],
+        "specifications": {
+            "families": [
+                {
+                    "key": "other-family/size",
+                    "api": ["test.first", "test.second"],
+                    "guide": {"example_api": "test.second"},
+                }
+            ]
+        },
+    }
+    specification_preview._copy_example_previews(data, evidence, output)
+    bundle = "specifications/other-family/size"
+    expected = ["preview-larger.png", "preview-smaller.png"]
+    assert sorted(path.name for path in (output / bundle).iterdir()) == expected
+    for example in (first, duplicate):
+        assert example["variant_previews"] == expected
+        assert example["variant_preview_bundle"] == bundle
+    assert "variant_previews" not in unrelated

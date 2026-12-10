@@ -98,6 +98,8 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
         assert "Max: [30,20,40]" in html
         assert "Published technical drawing of Demo Box" in html
         assert "SamplePlate.pdf" in html
+        for variant in ("Alpha", "Bravo", "Charlie"):
+            assert f"{variant} — SolidCraft capture" in html
         assert "Declared parameters from the expected model IR" in html
         assert "width_mm" in html and "floor((width_mm / 2 mm))" in html
         assert "Active configuration:" in html and "Medium" in html
@@ -134,6 +136,11 @@ def _payload() -> dict:
         "name": "Demo Box",
         "code": "Box(1, 2, 3)",
         "artifacts": {"Native model": ARTIFACT},
+        "variant_previews": [
+            "https://example.invalid/build/preview-alpha.png",
+            "https://example.invalid/build/preview-bravo.png",
+            "https://example.invalid/build/preview-charlie.png",
+        ],
         "drawing_exports": [
             {
                 "name": "SamplePlate",
