@@ -1,6 +1,7 @@
 """Produce and publish TEST without executing candidate code in a write job."""
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -36,11 +37,18 @@ def main() -> None:
         with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
             output.write(f"refresh={refresh}\n")
     elif args.operation == "prepare":
-        context = prepare(root, repository, temporary / "test-preparation")
+        preparation = temporary / "test-preparation"
+        context = prepare(root, repository, preparation)
         with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
             output.write(f"renderer_sha={context['renderer']}\n")
+            output.write(f"context_sha256={_sha256(preparation / 'context.json')}\n")
     elif args.operation == "render":
-        render(root, repository, temporary / "test-preparation")
+        render(
+            root,
+            repository,
+            temporary / "test-preparation",
+            os.environ["TEST_CONTEXT_SHA256"],
+        )
     else:
         publish(
             root,
@@ -48,6 +56,7 @@ def main() -> None:
             temporary / "test-preparation",
             temporary / "test-documents",
             temporary / "lane-site",
+            os.environ["TEST_CONTEXT_SHA256"],
         )
 
 
@@ -102,6 +111,7 @@ def prepare(root: Path, repository: str, output: Path) -> dict[str, Any]:
         "guards": guards,
     }
     _pack_evidence(root, build, output / "evidence.pack")
+    context["pack_sha256"] = _sha256(output / "evidence.pack")
     _fresh(publisher, context)
     (output / "context.json").write_text(
         json.dumps(context, indent=2, sort_keys=True) + "\n", encoding="utf-8"
@@ -109,13 +119,15 @@ def prepare(root: Path, repository: str, output: Path) -> dict[str, Any]:
     return context
 
 
-def render(root: Path, repository: str, preparation: Path) -> None:
+def render(
+    root: Path, repository: str, preparation: Path, context_sha256: str
+) -> None:
     """Generate documents and HTML with the selected read-only checkout."""
     # These imports resolve to the selected source's installed modules.
     from forge_dev_tools.pages.doc_projection import project_test
     from forge_dev_tools.pages.site_build import render_lane
 
-    context = _context(preparation, repository)
+    context = _context(preparation, repository, context_sha256)
     if _git(root, "rev-parse", "HEAD") != context["renderer"]:
         raise RuntimeError("TEST checkout differs from the prepared renderer")
     _import_evidence(root, preparation, context)
@@ -139,12 +151,17 @@ def render(root: Path, repository: str, preparation: Path) -> None:
 
 
 def publish(
-    root: Path, repository: str, preparation: Path, projection: Path, site: Path
+    root: Path,
+    repository: str,
+    preparation: Path,
+    projection: Path,
+    site: Path,
+    context_sha256: str,
 ) -> None:
     """Accept only the prepared claim's data and publish the static TEST lane."""
     from forge_dev_tools.pages.publish import publish_lane
 
-    context = _context(preparation, repository)
+    context = _context(preparation, repository, context_sha256)
     if _git(root, "rev-parse", "HEAD") != context["trusted"]:
         raise RuntimeError("TEST publication is not using the prepared trusted source")
     publisher = PROutput(repository, root)
@@ -164,7 +181,9 @@ def publish(
     )
     _fresh(publisher, context)
     push_snapshots(
-        root, context["targets"], dict(zip(_TARGETS, (context["build"], document)))
+        root,
+        context["targets"],
+        {_TARGETS[0]: context["build"], _TARGETS[1]: document},
     )
     refs = {"build/test": context["build"], "doc/test": document}
     refs.update(
@@ -205,8 +224,15 @@ def _import_evidence(root: Path, preparation: Path, context: dict[str, Any]) -> 
         raise RuntimeError("Prepared TEST evidence identity differs")
 
 
-def _context(preparation: Path, repository: str) -> dict[str, Any]:
-    context = json.loads((preparation / "context.json").read_text(encoding="utf-8"))
+def _context(
+    preparation: Path, repository: str, context_sha256: str
+) -> dict[str, Any]:
+    manifest = preparation / "context.json"
+    if _sha256(manifest) != context_sha256:
+        raise ValueError("Trusted TEST preparation digest differs")
+    context = json.loads(manifest.read_text(encoding="utf-8"))
+    if _sha256(preparation / "evidence.pack") != context["pack_sha256"]:
+        raise ValueError("Trusted TEST evidence pack digest differs")
     owner = context["owner"]
     if (
         context["repository"] != repository
@@ -288,6 +314,11 @@ def _safe_tree(root: Path) -> None:
         for path in root.rglob("*")
     ):
         raise ValueError("Unsafe TEST publication input")
+
+
+def _sha256(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def _git(root: Path, *args: str) -> str:

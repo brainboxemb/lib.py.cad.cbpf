@@ -417,7 +417,8 @@ def test_test_lane_uses_exact_candidate_in_read_only_job() -> None:
     }
     assert prepare["steps"][0]["with"]["ref"] == "${{ github.sha }}"
     assert prepare["outputs"] == {
-        "renderer_sha": "${{ steps.prepare.outputs.renderer_sha }}"
+        "renderer_sha": "${{ steps.prepare.outputs.renderer_sha }}",
+        "context_sha256": "${{ steps.prepare.outputs.context_sha256 }}",
     }
     assert render["needs"] == "prepare-test"
     assert render["permissions"] == {"contents": "read"}
@@ -443,6 +444,11 @@ def test_test_lane_uses_exact_candidate_in_read_only_job() -> None:
         if step.get("uses", "").startswith("actions/download-artifact@")
     ] == ["test-preparation", "test-documents", "lane-site"]
     assert not any("candidate-source" in str(step) for step in publish["steps"])
+    for job in (render, publish):
+        step = next(s for s in job["steps"] if "TEST_CONTEXT_SHA256" in s.get("env", {}))
+        assert step["env"]["TEST_CONTEXT_SHA256"] == (
+            "${{ needs.prepare-test.outputs.context_sha256 }}"
+        )
     for name in ("prepare-test", "render-test", "publish-test"):
         assert "github.ref_name == 'main'" in jobs[name]["if"]
         assert "inputs.lane == 'test'" in jobs[name]["if"]

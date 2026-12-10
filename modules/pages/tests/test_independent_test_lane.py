@@ -1,5 +1,6 @@
 """Prove the TEST source boundary with separate repositories and real Git refs."""
 
+import hashlib
 import json
 import shutil
 import subprocess
@@ -77,12 +78,13 @@ def test_candidate_produces_its_own_site(slot, tmp_path, monkeypatch, actual_hug
     preparation = tmp_path / "preparation"
     before = _git(origin, "show-ref")
     context = test_lane.prepare(trusted, REPO, preparation)
+    digest = hashlib.sha256((preparation / "context.json").read_bytes()).hexdigest()
     assert context["renderer"] == claim["merge_sha"]
     assert context["trusted"] != context["renderer"]
     assert _git(origin, "show-ref") == before
 
     # Import the evidence pack into a different checkout with no staged commit.
-    test_lane.render(candidate, REPO, preparation)
+    test_lane.render(candidate, REPO, preparation, digest)
     projection = candidate / "build/projection"
     site = candidate / "build/lane/public"
     manifest = json.loads((projection / "manifest.json").read_text())
@@ -99,7 +101,7 @@ def test_candidate_produces_its_own_site(slot, tmp_path, monkeypatch, actual_hug
 
     main_blob = _git(origin, "rev-parse", "gh-pages:index.html")
     dev_tree = _git(origin, "rev-parse", "gh-pages:dev")
-    test_lane.publish(trusted, REPO, preparation, projection, site)
+    test_lane.publish(trusted, REPO, preparation, projection, site, digest)
     assert _git(origin, "rev-parse", "build/test") == context["build"]
     assert json.loads(_git(origin, "show", "doc/test:manifest.json")) == manifest
     assert "candidate-only-template" in _git(origin, "show", "gh-pages:test/index.html")
@@ -114,9 +116,18 @@ def test_rejects_moved_claim_and_mismatched_data(slot, tmp_path, monkeypatch):
     monkeypatch.setattr(site_build, "render_lane", _render_fixture)
     preparation = tmp_path / "preparation"
     context = test_lane.prepare(trusted, REPO, preparation)
+    digest = hashlib.sha256((preparation / "context.json").read_bytes()).hexdigest()
+    with pytest.raises(ValueError, match="preparation digest differs"):
+        test_lane.render(candidate, REPO, preparation, "0" * 64)
+    pack = preparation / "evidence.pack"
+    contents = pack.read_bytes()
+    pack.write_bytes(contents + b"changed")
+    with pytest.raises(ValueError, match="pack digest differs"):
+        test_lane.render(candidate, REPO, preparation, digest)
+    pack.write_bytes(contents)
     with pytest.raises(RuntimeError, match="checkout differs"):
-        test_lane.render(trusted, REPO, preparation)
-    test_lane.render(candidate, REPO, preparation)
+        test_lane.render(trusted, REPO, preparation, digest)
+    test_lane.render(candidate, REPO, preparation, digest)
     projection = candidate / "build/projection"
     site = candidate / "build/lane/public"
     path = projection / "manifest.json"
@@ -126,26 +137,26 @@ def test_rejects_moved_claim_and_mismatched_data(slot, tmp_path, monkeypatch):
     path.write_text(json.dumps(manifest))
     before = _git(origin, "show-ref")
     with pytest.raises(ValueError, match="projection differs"):
-        test_lane.publish(trusted, REPO, preparation, projection, site)
+        test_lane.publish(trusted, REPO, preparation, projection, site, digest)
     path.write_text(original)
     (site / ".gitmodules").write_text("unsafe")
     with pytest.raises(ValueError, match="Unsafe TEST"):
-        test_lane.publish(trusted, REPO, preparation, projection, site)
+        test_lane.publish(trusted, REPO, preparation, projection, site, digest)
     (site / ".gitmodules").unlink()
     assert _git(origin, "show-ref") == before
 
     # Moving the base or either target rejects the complete publication.
     _git(candidate, "push", "origin", "HEAD:dev")
     with pytest.raises(RuntimeError, match="target or base moved"):
-        test_lane.publish(trusted, REPO, preparation, projection, site)
+        test_lane.publish(trusted, REPO, preparation, projection, site, digest)
     _git(origin, "update-ref", "refs/heads/dev", claim["base_sha"])
     _git(origin, "update-ref", "refs/heads/doc/test", context["trusted"])
     with pytest.raises(RuntimeError, match="target or base moved"):
-        test_lane.publish(trusted, REPO, preparation, projection, site)
+        test_lane.publish(trusted, REPO, preparation, projection, site, digest)
     _git(origin, "update-ref", "-d", "refs/heads/doc/test")
     claim["head_sha"] = "b" * 40
     with pytest.raises(RuntimeError, match="claim changed"):
-        test_lane.publish(trusted, REPO, preparation, projection, site)
+        test_lane.publish(trusted, REPO, preparation, projection, site, digest)
     assert _git(origin, "show-ref") == before
 
 
@@ -156,15 +167,16 @@ def test_unclaimed_slot_uses_status_only_source(slot, tmp_path, monkeypatch):
     monkeypatch.setattr(site_build, "render_lane", _render_fixture)
     preparation = tmp_path / "preparation"
     context = test_lane.prepare(trusted, REPO, preparation)
+    digest = hashlib.sha256((preparation / "context.json").read_bytes()).hexdigest()
     assert context["renderer"] == context["trusted"]
-    test_lane.render(trusted, REPO, preparation)
+    test_lane.render(trusted, REPO, preparation, digest)
     projection = trusted / "build/projection"
     manifest = json.loads((projection / "manifest.json").read_text())
     assert manifest["source_available"] is False
     assert not (projection / "source").exists()
     assert "unclaimed" in (projection / "content/test/_index.md").read_text()
     test_lane.publish(
-        trusted, REPO, preparation, projection, trusted / "build/lane/public"
+        trusted, REPO, preparation, projection, trusted / "build/lane/public", digest
     )
     assert _git(origin, "ls-tree", "--name-only", "build/test") == "owner.json"
     assert "trusted-template" in _git(origin, "show", "gh-pages:test/index.html")
