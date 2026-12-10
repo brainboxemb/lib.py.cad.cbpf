@@ -122,8 +122,9 @@ pages/
   workflow/
     lanes.py              # current lane operation adapter
     preview.py            # read-only PR preview adapter
+    test_slot.py          # trusted TEST preparation and publication
   lane_workflow.py        # stable selected-source/trusted CLI
-  test_lane.py            # stable cross-revision TEST driver
+  test_lane.py            # stable read-only TEST driver and CLI
   preview_workflow.py     # stable PR preview CLI
   claim_notification.py  # Actions event adapter
   hosting.py              # hosting refresh adapter
@@ -169,9 +170,10 @@ boundaries and historical input handling remain unchanged.
 
 The ordinary workflow adapters now have their own package. The original
 command modules are retained as entrypoints for trusted MAIN and older
-selected source revisions. The separately copied TEST driver and the
-standalone notification/hosting scripts retain their existing paths and
-implementation until their execution interfaces can be reviewed together.
+selected source revisions. The copied TEST driver retains only rendering and shared artifact
+validation. Trusted TEST preparation and publication are in the workflow
+package and imported only by the trusted operations. The standalone
+notification/hosting scripts retain their original direct-call paths.
 The renderer delegates search-output verification to its own package.
 The independent document publisher accepts producer artifacts without
 importing the content generator. The combined legacy refresh retains its

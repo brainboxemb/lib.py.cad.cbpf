@@ -162,3 +162,15 @@ only manifest-bearing step IDs. The generator retains its reader text
 and links. The separate project_test validation remains unchanged. Add
 focused absent, waiting, published and stale cases, including unavailable
 exact tested source. No candidate substitution, publication or CI change.
+
+## Eleventh bounded implementation slice
+
+Separate the trusted TEST slot operations from the single-file candidate
+renderer. Move the existing preparation, publication, wake selection,
+packing and freshness checks into `workflow/test_slot.py`. Preserve the
+original command and copied driver path; the driver retains read-only
+render and shared exact artifact/digest validation. Trusted operations
+import the adapter lazily. The real candidate-render proof denies the
+new trusted adapter and Git write module imports in addition to the claim
+reader. Keep all Git-origin tests, artifact protocol, authority, job
+commands and freshness checks. No change to the publication sequence.
