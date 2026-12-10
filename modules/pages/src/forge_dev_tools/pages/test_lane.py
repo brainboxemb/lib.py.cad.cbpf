@@ -21,7 +21,7 @@ from forge_dev_tools.pages.git_snapshot import (
 from forge_dev_tools.pages.git_source import GitSource
 
 if TYPE_CHECKING:
-    from forge_dev_tools.pages.inputs.test_evidence import TestEvidenceSource
+    from forge_dev_tools.pages.inputs.test_evidence import ClaimEvidenceSource
 
 _TARGETS = ("refs/heads/build/test", "refs/heads/doc/test")
 
@@ -35,10 +35,10 @@ def main() -> None:
     repository = os.environ["GITHUB_REPOSITORY"]
     temporary = Path(os.environ["RUNNER_TEMP"])
     if args.operation == "wake":
-        from forge_dev_tools.pages.inputs.test_evidence import TestEvidenceSource
+        from forge_dev_tools.pages.inputs.test_evidence import ClaimEvidenceSource
 
         event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-        claim = TestEvidenceSource(repository, root).claim()
+        claim = ClaimEvidenceSource(repository, root).claim()
         refresh = "true" if should_refresh(event, claim) else "false"
         with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
             output.write(f"refresh={refresh}\n")
@@ -80,9 +80,9 @@ def should_refresh(event: dict[str, Any], claim: dict[str, Any]) -> bool:
 
 def prepare(root: Path, repository: str, output: Path) -> dict[str, Any]:
     """Pin the live claim and stage its evidence, without advancing remote refs."""
-    from forge_dev_tools.pages.inputs.test_evidence import TestEvidenceSource
+    from forge_dev_tools.pages.inputs.test_evidence import ClaimEvidenceSource
 
-    evidence_source = TestEvidenceSource(repository, root)
+    evidence_source = ClaimEvidenceSource(repository, root)
     claim = evidence_source.claim()
     targets = remote_refs(root, _TARGETS)
     fetch_tips(root, targets)
@@ -165,13 +165,13 @@ def publish(
     context_sha256: str,
 ) -> None:
     """Accept only the prepared claim's data and publish the static TEST lane."""
-    from forge_dev_tools.pages.inputs.test_evidence import TestEvidenceSource
+    from forge_dev_tools.pages.inputs.test_evidence import ClaimEvidenceSource
     from forge_dev_tools.pages.publish import publish_lane
 
     context = _context(preparation, repository, context_sha256)
     if _git(root, "rev-parse", "HEAD") != context["trusted"]:
         raise RuntimeError("TEST publication is not using the prepared trusted source")
-    evidence_source = TestEvidenceSource(repository, root)
+    evidence_source = ClaimEvidenceSource(repository, root)
     _fresh(evidence_source, context)
     _validate_projection(projection, context)
     _safe_tree(site)
@@ -273,7 +273,7 @@ def _context(preparation: Path, repository: str, context_sha256: str) -> dict[st
     return context
 
 
-def _fresh(evidence_source: TestEvidenceSource, context: dict[str, Any]) -> None:
+def _fresh(evidence_source: ClaimEvidenceSource, context: dict[str, Any]) -> None:
     if evidence_source.claim() != context["claim"]:
         raise RuntimeError("TEST claim changed during publication")
     refs = {**context["targets"], **context["guards"]}

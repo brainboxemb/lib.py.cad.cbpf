@@ -70,3 +70,10 @@ with their owner and add matching/stale artifact and waiting tests.
 Keep all legacy publication, evidence validation and security tests,
 workflow command paths, permissions and exact ref guards. No retirement
 of old publication paths in this slice.
+
+Draft 62ac9592 passed the independent Pages module (301 passed,
+13 skipped) and archive module. The primary static gate rejected the
+formatting of the new evidence-source test; apply the exact reported
+Ruff formatting. Rename the new reader class to ClaimEvidenceSource
+before acceptance to avoid pytest treating the imported class as a test
+class (two collection warnings). No assertion or scope change.

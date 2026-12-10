@@ -6,7 +6,7 @@ import subprocess
 import zipfile
 from pathlib import Path
 
-from forge_dev_tools.pages.inputs.test_evidence import TestEvidenceSource, resolve_claim
+from forge_dev_tools.pages.inputs.test_evidence import ClaimEvidenceSource, resolve_claim
 
 REPO = "owner/repo"
 SHA = "a" * 40
@@ -30,7 +30,7 @@ def test_claim_validation() -> None:
 
 
 def test_exclusive_claim(monkeypatch, tmp_path: Path) -> None:
-    source = TestEvidenceSource(REPO, tmp_path)
+    source = ClaimEvidenceSource(REPO, tmp_path)
     monkeypatch.setattr(source, "_api", lambda *a, **k: [[]])
     assert source.claim() == {"status": "unclaimed", "claims": []}
     monkeypatch.setattr(
@@ -48,7 +48,7 @@ def test_exclusive_claim(monkeypatch, tmp_path: Path) -> None:
 
 def test_collect_uses_matching_completed_evidence(monkeypatch, tmp_path: Path) -> None:
     claim = {"pr": 7, "head_sha": SHA, "merge_sha": SHA}
-    source = TestEvidenceSource(REPO, tmp_path)
+    source = ClaimEvidenceSource(REPO, tmp_path)
 
     def run(number, conclusion="success"):
         return {
@@ -68,13 +68,23 @@ def test_collect_uses_matching_completed_evidence(monkeypatch, tmp_path: Path) -
         if path.endswith("/runs/2/artifacts"):
             return {
                 "artifacts": [
-                    {"id": 20, "name": "step-evidence", "expired": False, "size_in_bytes": 100}
+                    {
+                        "id": 20,
+                        "name": "step-evidence",
+                        "expired": False,
+                        "size_in_bytes": 100,
+                    }
                 ]
             }
         assert path.endswith("/runs/1/artifacts")
         return {
             "artifacts": [
-                {"id": 10, "name": "step-evidence", "expired": False, "size_in_bytes": 100}
+                {
+                    "id": 10,
+                    "name": "step-evidence",
+                    "expired": False,
+                    "size_in_bytes": 100,
+                }
             ]
         }
 
@@ -111,10 +121,13 @@ def test_collect_uses_matching_completed_evidence(monkeypatch, tmp_path: Path) -
     }
 
 
-def test_collect_returns_waiting_without_matching_run(monkeypatch, tmp_path: Path) -> None:
-    source = TestEvidenceSource(REPO, tmp_path)
+def test_collect_returns_waiting_without_matching_run(
+    monkeypatch, tmp_path: Path
+) -> None:
+    source = ClaimEvidenceSource(REPO, tmp_path)
     monkeypatch.setattr(source, "_api", lambda path: {"workflow_runs": []})
-    assert source.collect(
-        {"pr": 7, "head_sha": SHA, "merge_sha": SHA}, tmp_path
-    ) == {"status": "waiting", "conclusion": "unavailable"}
+    assert source.collect({"pr": 7, "head_sha": SHA, "merge_sha": SHA}, tmp_path) == {
+        "status": "waiting",
+        "conclusion": "unavailable",
+    }
     assert not list(tmp_path.iterdir())

@@ -36,7 +36,7 @@ that already exist. Names in the table are relative to
 | Package and legacy CLI | `__init__.py`, `__main__.py` | Package identity and the combined generator entrypoint. |
 
 Several files span the boundaries in this table. In particular,
-`generator.py` (1,208 lines) selects source/evidence, interprets
+`generator.py` (about 1,200 lines) selects source/evidence, interprets
 qualification and builds content; it is not just a page writer.
 `test_lane.py` contains both the read-only producer and the trusted
 publisher. `pr_output.py` contains shared claim/evidence operations and

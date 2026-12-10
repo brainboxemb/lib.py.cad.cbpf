@@ -10,7 +10,7 @@ from forge_dev_tools.evidence_archive import MAX_BYTES, StaleEvidence, extract_e
 LABEL = "pr-output"
 
 
-class TestEvidenceSource:
+class ClaimEvidenceSource:
     """Read trusted GitHub claim metadata and qualification artifacts."""
 
     def __init__(self, repository: str, root: Path) -> None:

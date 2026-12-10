@@ -17,13 +17,13 @@ from forge_dev_tools.pages.git_snapshot import (
     stage,
 )
 from forge_dev_tools.pages.inputs.test_evidence import LABEL as LABEL
-from forge_dev_tools.pages.inputs.test_evidence import TestEvidenceSource
+from forge_dev_tools.pages.inputs.test_evidence import ClaimEvidenceSource
 from forge_dev_tools.pages.inputs.test_evidence import resolve_claim as resolve_claim
 
 BRANCH = "build/test"
 
 
-class PROutput(TestEvidenceSource):
+class PROutput(ClaimEvidenceSource):
     """Retain the original combined TEST publication entrypoint."""
 
     def publish(self) -> bool:

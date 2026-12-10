@@ -12,7 +12,7 @@ import pytest
 
 from forge_dev_tools.pages import site_build, test_lane
 from forge_dev_tools.pages.git_snapshot import stage
-from forge_dev_tools.pages.inputs.test_evidence import TestEvidenceSource
+from forge_dev_tools.pages.inputs.test_evidence import ClaimEvidenceSource
 
 REPO = "owner/repo"
 
@@ -50,7 +50,7 @@ def slot(tmp_path, monkeypatch):
         "base": "dev",
         "base_sha": main,
     }
-    monkeypatch.setattr(TestEvidenceSource, "claim", lambda self: dict(claim))
+    monkeypatch.setattr(ClaimEvidenceSource, "claim", lambda self: dict(claim))
 
     def collect(self, selected, output):
         assert selected == claim
@@ -60,7 +60,7 @@ def slot(tmp_path, monkeypatch):
         )
         return {"status": "published", "run_id": 1, "conclusion": "success"}
 
-    monkeypatch.setattr(TestEvidenceSource, "collect", collect)
+    monkeypatch.setattr(ClaimEvidenceSource, "collect", collect)
     published = tmp_path / "published"
     _write(published / "index.html", "stable bytes")
     _write(published / "dev/index.html", "development bytes")
