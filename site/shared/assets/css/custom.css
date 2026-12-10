@@ -746,14 +746,11 @@ body:has(.forge-home) .hextra-hamburger-menu {
     column-gap: 1.3rem;
   }
 }
-@media (min-width: 1280px) {
-  /* The category sidebar and explicit index link already serve navigation
-   * on the landing. Detailed reference pages keep their operation TOC. */
+@media screen and (min-width: 1280px) {
+  /* Reserve the same desktop TOC column and reading width on the API
+   * landing as on its detail pages, without showing redundant navigation. */
   .hextra-max-page-width:has(.forge-api-categories) > .hextra-toc {
-    display: none !important;
-  }
-  main:has(.forge-api-categories) {
-    max-width: 68rem;
+    visibility: hidden;
   }
 }
 @media (min-width: 681px) {

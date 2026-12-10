@@ -463,3 +463,19 @@ example file/code keys; this is a patch inspection, not proof of all
 semantic equivalence. The four product source files change docstrings
 only. The exact current revision must pass existing gates and receive
 maintainer acceptance before integration.
+
+### Stable reading column when the right-hand navigation appears
+
+Maintainer feedback on the published TEST reader, 2026-12-10: navigating
+from the API landing to Body operations changes the position and width
+of the reading column. Reproduce in Chromium using the published HTML
+and compiled stylesheet: at a 1600 px viewport the landing has content
+x=432 px and width=992 px; Body operations has x=384 px and width=832 px.
+The landing removes the desktop TOC from flex layout and overrides the
+standard content maximum. Keep the existing desktop TOC slot in layout
+with visibility:hidden, and remove that landing-specific width override.
+The existing Hextra breakpoint still hides the TOC on narrow screens.
+Do not introduce a new layout, show redundant navigation, or change
+homepage or historical pages. Add an exact reading-column alignment
+assertion at mobile, breakpoint and desktop widths to the existing
+Chromium test. Compare the rendered result before claiming acceptance.
