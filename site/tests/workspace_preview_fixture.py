@@ -9,14 +9,17 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 
-def main(public: Path, output: Path, repository: str) -> None:
+def main(public: Path, output: Path, repository: str, lane: str = "dev") -> None:
     """Bind the browser fixture to one rendered example and exact PNG blob."""
     allowed = re.compile(
         r"https://raw\.githubusercontent\.com/" + re.escape(repository)
         + r"/([a-f0-9]{40})/((?:current/)?step[0-9]{4}/examples/[a-zA-Z0-9_/-]+/preview\.png)"
     )
+    if lane not in {"main", "dev"}:
+        raise ValueError("Invalid workspace preview lane")
+    workspace = public / ("workspace" if lane == "main" else "dev/workspace")
     candidates = []
-    for path in sorted((public / "dev/workspace").glob("*/index.html")):
+    for path in sorted(workspace.glob("*/index.html")):
         reader = _Example()
         reader.feed(path.read_text(encoding="utf-8"))
         match = allowed.fullmatch(reader.preview)
@@ -59,4 +62,7 @@ class _Example(HTMLParser):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])
+    main(
+        Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3],
+        sys.argv[4] if len(sys.argv) > 4 else "dev",
+    )
