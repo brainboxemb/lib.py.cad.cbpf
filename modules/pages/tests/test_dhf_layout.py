@@ -23,6 +23,8 @@ def test_dhf_is_the_single_current_authority(tmp_path: Path) -> None:
     assert (ROOT / "api").is_dir()
     assert (docs / "dhf/model-authoring.md").is_file()
     assert not (ROOT / "model-authoring.md").exists()
+    assert (docs / "dhf/design-log.md").is_file()
+    assert not (ROOT / "design-log.md").exists()
     for name in ("qualification.yml", "composition.yml"):
         assert (ROOT / "tests" / name).is_file()
         assert not (ROOT / name).exists()
@@ -139,7 +141,7 @@ def test_active_documentation_map_has_resolvable_relative_links() -> None:
     paths = [
         ROOT / "AGENTS.md",
         ROOT / "README.md",
-        ROOT / "design-log.md",
+        dhf / "design-log.md",
         dhf / "model-authoring.md",
         docs / "notes/archive/infrastructure/test-migration.md",
         docs / "README.md",

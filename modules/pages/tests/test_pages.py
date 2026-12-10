@@ -192,16 +192,19 @@ def test_candidate_model_results_use_candidate_evidence(tmp_path: Path) -> None:
     assert "[Model source]" not in text
 
 
+@pytest.mark.parametrize("historical", [True, False])
 def test_candidate_model_source_matches_tested_merge(
-    tmp_path: Path, monkeypatch
+    tmp_path: Path, monkeypatch, historical: bool
 ) -> None:
     step = "step0006"
     merge = "a" * 40
     build = "b" * 40
     prefix = f"{step}/examples/"
+    source_model = f"{prefix if historical else 'examples/'}cut/model.py"
+    design_log = f"{step}/design-log.md" if historical else "docs/dhf/design-log.md"
     models = {
-        f"{prefix}cut/model.py": "from forge import Box\nmodel = Box(60, 40, 10) - Box(20, 10, 20)",
-        f"{step}/design-log.md": "# Design log",
+        source_model: "from forge import Box\nmodel = Box(60, 40, 10) - Box(20, 10, 20)",
+        design_log: "# Step0006 — Model scope",
     }
     manifest_path = f"{step}/manifest.json"
     artifacts = {
@@ -219,8 +222,13 @@ def test_candidate_model_source_matches_tested_merge(
     generator._step(step, merge, build, set(), set(artifacts), tmp_path, candidate=True)
     page = page_path.read_text(encoding="utf-8")
     assert page.index("preview.png") < page.index("model = Box(60, 40, 10)")
-    assert f"/{merge}/{prefix}cut/model.py" in page
-    assert f"/{merge}/{step}/design-log.md" in page
+    assert f"/{merge}/{source_model}" in page
+    assert f"/{merge}/{design_log}" in page
+    source_prefix = f"{step}/" if historical else ""
+    assert generator._history_scope(step, merge, set(models), source_prefix) == "Model scope"
+    if not historical:
+        with pytest.raises(ValueError, match="Mixed current and historical"):
+            generator._history_scope(step, merge, {*models, "design-log.md"}, "")
     generator._step(
         step, "c" * 40, build, set(), set(artifacts), tmp_path, candidate=True
     )
