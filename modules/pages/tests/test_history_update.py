@@ -294,3 +294,90 @@ def test_investigation_history_uses_exact_evidence_without_qualification(
         history_update.prepare_update(
             checkout, "owner/repo", "main", step, tmp_path / "stable"
         )
+
+
+def test_stable_history_inventory_includes_gaps_and_investigations():
+    existing = {
+        f"step{number:04d}": {}
+        for number in range(138)
+        if number not in (83, 91, 126, 134, 135)
+    }
+    assert history_update.missing_stable_steps("step0137", existing) == [
+        "step0083",
+        "step0126",
+        "step0134",
+        "step0135",
+    ]
+    with pytest.raises(ValueError, match="exceeds"):
+        history_update.missing_stable_steps("step0136", existing)
+    with pytest.raises(ValueError, match="Invalid qualified"):
+        history_update.missing_stable_steps("step0134", existing)
+
+
+def test_stable_gap_bundle_rechecks_exact_inventory(tmp_path, monkeypatch):
+    from unittest.mock import Mock
+
+    records = {
+        f"step{number:04d}": {}
+        for number in range(138)
+        if number not in (91, 126, 134)
+    }
+    lease = ("a" * 40, "b" * 40)
+    visibility = {"source": "c" * 40, "evidence": "d" * 40}
+    identity = ("e" * 40, "f" * 40, "0" * 40)
+    monkeypatch.setattr(history_update, "_published", lambda *_: ("tip", lease, records))
+    monkeypatch.setattr(history_update, "stable_visibility", lambda *_: visibility)
+    resolve = Mock(return_value=identity)
+    monkeypatch.setattr(history_update, "resolve_archived", resolve)
+    monkeypatch.setattr(history_update, "prefetch_step_evidence", Mock())
+
+    def project(repo, repository, step, snapshot, source, evidence, output):
+        page = output / "content" / step / "_index.md"
+        page.parent.mkdir(parents=True)
+        page.write_text(step)
+        return {
+            "step": step,
+            "snapshot": snapshot,
+            "source": source,
+            "evidence": evidence,
+            "row": "test row",
+        }
+
+    monkeypatch.setattr(history_update, "project_accepted_step", project)
+    monkeypatch.setattr(history_update, "project_investigation_step", project)
+
+    def render(site, projection, build, old, additions):
+        assert old == records
+        assert {p.name for p in (projection / "content").iterdir()} == {
+            "step0126",
+            "step0134",
+        }
+        public = build / "public"
+        public.mkdir(parents=True)
+        (public / "page.html").write_text("rendered")
+
+    monkeypatch.setattr(history_update, "render_stable_fill", render)
+    publish = Mock(return_value=True)
+    monkeypatch.setattr(history_update, "publish_stable_fill", publish)
+    bundle = tmp_path / "bundle"
+    history_update.prepare_stable_history(tmp_path, "owner/repo", "step0137", bundle)
+    manifest_path = bundle / "manifest.json"
+    original = manifest_path.read_text()
+    metadata = json.loads(original)
+    assert [row["step"] for row in metadata["records"]] == ["step0126", "step0134"]
+    assert resolve.call_count == 2
+
+    metadata["records"].pop()
+    manifest_path.write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match="inventory"):
+        history_update.publish_stable_history(tmp_path, "step0137", bundle)
+    publish.assert_not_called()
+    manifest_path.write_text(original)
+    assert history_update.publish_stable_history(tmp_path, "step0137", bundle)
+    assert resolve.call_count == 4
+    publish.assert_called_once()
+    records.update({name: {} for name in ("step0126", "step0134")})
+    noop = tmp_path / "noop"
+    history_update.prepare_stable_history(tmp_path, "owner/repo", "step0137", noop)
+    assert {path.name for path in noop.iterdir()} == {"manifest.json"}
+    assert not history_update.publish_stable_history(tmp_path, "step0137", noop)

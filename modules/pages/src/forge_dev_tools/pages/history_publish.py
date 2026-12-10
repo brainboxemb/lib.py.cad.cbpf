@@ -43,7 +43,9 @@ def publish_append(
     overview. A changed history requires recomposition, but a disjoint
     current publication can be retried against the new Pages parent.
     """
-    return _publish_records(repo, rendered, lane, [record], expected_history, fill=False)
+    return _publish_records(
+        repo, rendered, lane, [record], expected_history, fill=False
+    )
 
 
 def publish_stable_fill(
@@ -53,10 +55,13 @@ def publish_stable_fill(
     expected_history: tuple[str, str],
 ) -> bool:
     """Publish a complete Stable gap repair under the existing history lease."""
-    return _publish_records(repo, rendered, "main", additions, expected_history, fill=True)
+    return _publish_records(
+        repo, rendered, "main", additions, expected_history, fill=True
+    )
 
 
 def _publish_records(repo, rendered, lane, additions, expected_history, *, fill):
+    """Publish only history changes against the captured lease."""
     if lane not in {"main", "dev"} or not additions or (fill and lane != "main"):
         raise ValueError("Invalid history lane or additions")
     for record in additions:
@@ -162,6 +167,7 @@ def compose_stable_fill(
 
 
 def _compose_records(repo, parent, lane, delta, additions, *, fill):
+    """Share tree composition for ordinary append and stable backfill."""
     if lane not in {"main", "dev"} or not additions or (fill and lane != "main"):
         raise ValueError("Invalid history lane or additions")
     previous = _tree_entries(repo, parent)
@@ -190,7 +196,7 @@ def _compose_records(repo, parent, lane, delta, additions, *, fill):
         or _OVERVIEW not in old
         or _OVERVIEW not in old_alias
     ):
-        raise ValueError("Expected one new step, overview and compatibility aliases")
+        raise ValueError("Expected new steps, overview and compatibility aliases")
     # Ensure both rendered step trees exist, rather than accepting arbitrary blobs.
     for step in steps:
         for entry in (new[step], new_alias[step]):

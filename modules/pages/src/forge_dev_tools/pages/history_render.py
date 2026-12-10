@@ -55,6 +55,7 @@ def render_stable_fill(
 
 
 def _render_steps(site, projection, build, lane, updated, steps):
+    """Render selected pages and their complete overview."""
     source = projection / "content"
     if (
         {path.name for path in source.iterdir()} != steps

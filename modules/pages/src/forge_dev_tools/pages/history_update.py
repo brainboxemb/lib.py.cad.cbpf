@@ -9,7 +9,11 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from forge_dev_tools.archive import INVESTIGATIONS, PARKED_STEPS, validate_investigation
+from forge_dev_tools.archive import (
+    INVESTIGATIONS,
+    PARKED_STEPS,
+    validate_investigation,
+)
 from forge_dev_tools.pages.git_snapshot import fetch_tips, push_snapshots, remote_refs
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.history_bootstrap import bootstrap_index
@@ -295,7 +299,9 @@ def missing_stable_steps(step: str, records: dict) -> list[str]:
     return sorted(expected - set(records))
 
 
-def prepare_stable_history(repo: Path, repository: str, step: str, bundle: Path) -> None:
+def prepare_stable_history(
+    repo: Path, repository: str, step: str, bundle: Path
+) -> None:
     """Project and render all missing Stable pages in one read-only bundle."""
     if bundle.exists() or bundle.is_symlink():
         raise ValueError("History bundle destination exists")
@@ -319,7 +325,9 @@ def prepare_stable_history(repo: Path, repository: str, step: str, bundle: Path)
                 repo, repository, name, snapshot, source, evidence, selected
             )
         (projection / "content").mkdir(parents=True, exist_ok=True)
-        shutil.move(str(selected / "content" / name), str(projection / "content" / name))
+        shutil.move(
+            str(selected / "content" / name), str(projection / "content" / name)
+        )
         shutil.rmtree(selected)
         additions.append(record)
         print(f"Prepared stable history {name}", flush=True)
@@ -339,7 +347,7 @@ def prepare_stable_history(repo: Path, repository: str, step: str, bundle: Path)
         "digest": _tree_digest(bundle / "public") if additions else None,
     }
     (bundle / "manifest.json").write_text(
-        json.dumps(metadata, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(metadata, sort_keys=True) + "\n", encoding="utf-8"
     )
 
 
