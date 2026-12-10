@@ -387,7 +387,7 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Changed:** `Hole.copy()`, `move()` and `rotate()` and placed-hole composition extend reuse of hole definitions.
+- **Changed:** Compose placed `Hole(...).at(...)` operations with `+` and reuse them through `copy()`, `at()`, `move()` and `rotate()`. Composition and rotation require explicit drilling directions; exact face-attached holes cannot be copied, transformed or composed. Rotation angles must be fixed; hole dimensions remain editable.
 
 ## [Step 0077] - 2026-12-03
 
