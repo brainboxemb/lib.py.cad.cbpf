@@ -17,6 +17,17 @@ from forge_dev_tools.modeling_render import (
 from forge_dev_tools.specifications import generate_specifications
 
 
+def api_metadata_path(step: Path, name: str) -> Path:
+    """Resolve API-owned metadata or its original immutable snapshot path."""
+    current = step / "api" / name
+    legacy = step / name
+    if legacy.is_file():
+        if current.exists():
+            raise ValueError(f"Mixed current and historical API metadata: {name}")
+        return legacy
+    return current
+
+
 def load_contract(step: Path) -> list[dict[str, Any]]:
     """Discover categorized operations, independently of implementation."""
     root = step / "api/modeling"
@@ -128,7 +139,7 @@ def validate_bindings(
 ) -> dict[str, Any]:
     """Check declared operations against actual source signatures."""
     namespace = package_name(step)
-    config = _load_yaml(step / "api-bindings.yml")
+    config = _load_yaml(api_metadata_path(step, "api-bindings.yml"))
     bindings = config["operations"]
     if set(bindings) != {op["id"] for op in operations}:
         raise ValueError("Public operations and implementation bindings differ")
@@ -386,7 +397,7 @@ def generate_modeling(
             for symbol in binding["symbols"]
         ]
     data = {"schema": 1, "step": step_name(step), "operations": operations}
-    config = _load_yaml(step / "api-bindings.yml")
+    config = _load_yaml(api_metadata_path(step, "api-bindings.yml"))
     auxiliary = set(config.get("auxiliary_types", []))
     types = [entry for entry in inventory if "value_type" in entry]
     if {entry["symbol"] for entry in types} != auxiliary:

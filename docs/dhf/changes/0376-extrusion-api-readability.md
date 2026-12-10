@@ -425,3 +425,15 @@ labels; no public contract, canonical API records, example links,
 qualification provenance, homepage or CSS changes. Assert both the
 shortened headings and unchanged root/historical headings in the existing
 current reader test. Fresh Pages and primary checks remain required.
+
+### Synchronize the current DEV documentation architecture
+
+DEV advanced to 8a2337a3 during the reader work. Integrate its two accepted
+architecture changes, including the design-log and API metadata relocations.
+Retain the complete current DEV documentation architecture and insert the
+approved API writing standard and exact-source publication rule. Preserve
+both the older-snapshot geometry-description fallback and new metadata
+resolver, the current reader assertions and relocated metadata path, and
+both the design-log fixture coverage and example disclosure assertion.
+Require fresh checks of this combined revision; earlier evidence does not
+qualify the new tree.

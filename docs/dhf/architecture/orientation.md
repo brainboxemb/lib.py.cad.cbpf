@@ -36,15 +36,14 @@ unused keys or invent a second infrastructure design.
 
 CBPF currently keeps its active product, API and tests at the root rather than
 inside SCPF's cadlib owner, as required by the existing snapshot and package
-policy. API metadata and the active design log still have root consumers. These are existing differences, not a recommended
-new template. The complete package-owner relocation has not been qualified.
+policy. The package-owner relocation has not been qualified.
 The central runtime mapping already follows SCPF; other differences must be
 resolved against the reference and actual consumers before moving files.
 
 | Location | Responsibility |
 | --- | --- |
 | [src/cbpf](../../../src/cbpf/) | The active Python product: frontend, neutral IR, compilation, execution and backend adapters. |
-| [api](../../../api/) and [api-bindings.yml](../../../api-bindings.yml) | Public modeling interface, usage and links to implementation. |
+| [api](../../../api/) | Public modeling interface and usage, including [bindings](../../../api/api-bindings.yml) and [concepts](../../../api/api-concepts.yml). |
 | [tests](../../../tests/) | Product verification, including the [qualification inventory](../../../tests/qualification.yml) and [composition criteria](../../../tests/composition.yml). |
 | [examples](../../../examples/) | Executable models and independent expected results; not a second API definition. |
 | [docs/dhf](../) | Controlled engineering documents, requirements, specifications, verification criteria and retained change records. |
@@ -54,7 +53,7 @@ resolved against the reference and actual consumers before moving files.
 | [site](../../../site/) | Hugo presentation and site tests; consumes existing documents and evidence. |
 | [AGENTS.md](../../../AGENTS.md), [README.md](../../../README.md) | Repository entry points. |
 | [Model authoring](../model-authoring.md) | Controlled modeling guidance for users and agents. |
-| [design-log.md](../../../design-log.md) | Active design decisions and deferred questions. |
+| [Milestone design summary](../design-log.md) | Historical index input for the active milestone; not current architecture or agent instructions. |
 
 Root configuration controls existing owners rather than creating a second
 implementation:
@@ -64,7 +63,6 @@ implementation:
 | [pyproject.toml](../../../pyproject.toml) | Product packaging and development tool configuration. |
 | [ci.yml](../../../ci.yml) | Permanent configuration: active milestone, qualification layers, independent check order and pinned runtime roles. |
 | [build.yml](../../../build.yml) | SCPF-style branch-local selection override; not permanent acceptance. |
-| [api-concepts.yml](../../../api-concepts.yml) | Public API concept hierarchy. |
 
 This separation keeps the runtime package small, lets tests and documentation
 operate at the cheapest reliable boundary, and lets infrastructure owners

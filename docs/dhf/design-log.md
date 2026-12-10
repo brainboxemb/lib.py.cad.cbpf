@@ -1,6 +1,6 @@
 # Step0137 — Positioned sketch revolution
 
-Change 0397, issue #840. Approved consumer priority: Corner Bracket
+[Change 0397](changes/0397-s137-positioned-sketch-revolve.md), issue #840. Approved consumer priority: Corner Bracket
 (catalog #331). The accepted S136 snapshot 889dc2fc remains immutable.
 
 ## Design
@@ -28,5 +28,7 @@ execution order.
 
 ## Qualification
 
-Candidate only. See Change 0397 for independent analytic, saved-edit,
-direct feature history and catalog acceptance checkpoints.
+Library S137 accepted; immutable snapshot a85f37be, permanent qualification
+run 48580297262. See the controlled change for the library evidence and
+separate catalog acceptance checkpoints. This does not claim that the
+catalog migration has passed.
