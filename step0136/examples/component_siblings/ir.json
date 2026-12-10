@@ -1,0 +1,75 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "Plate",
+      "objects": [
+        {
+          "geometry": {
+            "type": "boolean",
+            "operation": "cut",
+            "left": {
+              "geometry": {
+                "type": "box",
+                "length": 40.0,
+                "width": 20.0,
+                "height": 10.0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "right": {
+              "geometry": {
+                "type": "cylinder",
+                "diameter": 10.0,
+                "height": 20.0,
+                "axis": "Z"
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "component",
+      "name": "Pad",
+      "objects": [
+        {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "rectangle2d",
+              "length": 10.0,
+              "width": 10.0,
+              "position": [
+                0,
+                0
+              ]
+            },
+            "distance": 6,
+            "direction": null
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

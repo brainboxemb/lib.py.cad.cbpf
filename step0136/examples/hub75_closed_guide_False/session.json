@@ -1,0 +1,786 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nPlan: work the numbers out first (the parameters, the expected volume and bounding box after each stage, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `measure {}` after each stage and compare volume and bbox with your numbers; `ok: true` alone proves nothing: a cut that leaves the volume unchanged has missed, a join that adds a body did not touch. Positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius), not from the volume or the centre of mass of a symmetric part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.57.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.create",
+          "params": {
+            "name": "Guide quadrants",
+            "plane": {
+              "origin": [
+                0,
+                -0.0,
+                0
+              ],
+              "x_dir": [
+                1,
+                0,
+                0
+              ],
+              "y_dir": [
+                0,
+                0,
+                1
+              ]
+            },
+            "frame": "component"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"attachment\": \"fixed\",\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"frame\": \"component\",\n  \"name\": \"Guide quadrants\",\n  \"projected\": null,\n  \"sketch\": 1,\n  \"sketching_view\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              -36.82842712474619,
+              -10.240937500000001
+            ],
+            "end": [
+              -37.77123616632825,
+              -12.907604166666658
+            ],
+            "through": [
+              -38.24264068711929,
+              -11.240937500000001
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a1\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a1.center\",\n      \"a1.start\",\n      \"a1.end\"\n    ]\n  },\n  \"curves\": [\n    \"a1\"\n  ],\n  \"sketch\": {\n    \"dof\": 5,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              -37.77123616632825,
+              -12.907604166666658
+            ],
+            "end": [
+              -34,
+              -14.240937500000001
+            ],
+            "through": [
+              -36,
+              -13.89779174949237
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a2\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a2.center\",\n      \"a2.end\"\n    ]\n  },\n  \"curves\": [\n    \"a2\"\n  ],\n  \"sketch\": {\n    \"dof\": 8,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                -34,
+                -14.240937500000001
+              ],
+              [
+                -26.8765625,
+                -14.240937500000001
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l1\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l1.end\"\n    ]\n  },\n  \"curves\": [\n    \"l1\"\n  ],\n  \"sketch\": {\n    \"dof\": 10,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              -26.8765625,
+              -14.240937500000001
+            ],
+            "end": [
+              -16.8765625,
+              -24.2409375
+            ],
+            "through": [
+              -19.805494688134523,
+              -17.169869688134526
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a3\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a3.center\",\n      \"a3.start\"\n    ]\n  },\n  \"curves\": [\n    \"a3\"\n  ],\n  \"sketch\": {\n    \"dof\": 13,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                -16.8765625,
+                -24.2409375
+              ],
+              [
+                -16.8765625,
+                -34
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l2\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l2.end\"\n    ]\n  },\n  \"curves\": [\n    \"l2\"\n  ],\n  \"sketch\": {\n    \"dof\": 15,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              -16.8765625,
+              -34
+            ],
+            "end": [
+              -15.543229166666666,
+              -37.77123616632825
+            ],
+            "through": [
+              -16.53341674949238,
+              -36
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a4\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a4.center\",\n      \"a4.end\"\n    ]\n  },\n  \"curves\": [\n    \"a4\"\n  ],\n  \"sketch\": {\n    \"dof\": 18,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              -15.543229166666666,
+              -37.77123616632825
+            ],
+            "end": [
+              -12.8765625,
+              -36.828427124746185
+            ],
+            "through": [
+              -13.876562500000004,
+              -38.24264068711929
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a5\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a5.center\",\n      \"a5.end\"\n    ]\n  },\n  \"curves\": [\n    \"a5\"\n  ],\n  \"sketch\": {\n    \"dof\": 21,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                -12.8765625,
+                -36.828427124746185
+              ],
+              [
+                -12.8765625,
+                -14.981562499999995
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l3\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"l3.end\"\n    ]\n  },\n  \"curves\": [\n    \"l3\"\n  ],\n  \"sketch\": {\n    \"dof\": 23,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.arc.three_point",
+          "params": {
+            "start": [
+              -12.8765625,
+              -14.981562499999995
+            ],
+            "end": [
+              -17.6171875,
+              -10.240937500000001
+            ],
+            "through": [
+              -14.265059415437523,
+              -11.629434415437515
+            ],
+            "connect": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"a6\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"a6.center\",\n      \"a6.end\"\n    ]\n  },\n  \"curves\": [\n    \"a6\"\n  ],\n  \"sketch\": {\n    \"dof\": 26,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.line",
+          "params": {
+            "points": [
+              [
+                -17.6171875,
+                -10.240937500000001
+              ],
+              [
+                -36.82842712474619,
+                -10.240937500000001
+              ]
+            ],
+            "closed": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [],\n  \"created\": {\n    \"constraints\": [],\n    \"curves\": [\n      \"l4\"\n    ],\n    \"dimensions\": [],\n    \"points\": []\n  },\n  \"curves\": [\n    \"l4\"\n  ],\n  \"sketch\": {\n    \"dof\": 26,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.mirror",
+          "params": {
+            "entities": [
+              "a1",
+              "a2",
+              "l1",
+              "a3",
+              "l2",
+              "a4",
+              "a5",
+              "l3",
+              "a6",
+              "l4"
+            ],
+            "line": "y"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k1\",\n    \"k2\",\n    \"k3\",\n    \"k4\",\n    \"k5\",\n    \"k6\",\n    \"k7\",\n    \"k8\",\n    \"k9\",\n    \"k10\",\n    \"k11\",\n    \"k12\",\n    \"k13\",\n    \"k14\",\n    \"k15\",\n    \"k16\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k1\",\n      \"k2\",\n      \"k3\",\n      \"k4\",\n      \"k5\",\n      \"k6\",\n      \"k7\",\n      \"k8\",\n      \"k9\",\n      \"k10\",\n      \"k11\",\n      \"k12\",\n      \"k13\",\n      \"k14\",\n      \"k15\",\n      \"k16\"\n    ],\n    \"curves\": [\n      \"l5\",\n      \"a7\",\n      \"a8\",\n      \"l6\",\n      \"a9\",\n      \"l7\",\n      \"a10\",\n      \"a11\",\n      \"l8\",\n      \"a12\",\n      \"l9\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p1\",\n      \"p2\",\n      \"p3\",\n      \"p4\",\n      \"p5\",\n      \"p6\",\n      \"p7\",\n      \"p8\",\n      \"p9\",\n      \"p10\",\n      \"p11\",\n      \"p12\",\n      \"p13\",\n      \"p14\",\n      \"p15\",\n      \"p16\",\n      \"p17\",\n      \"p18\"\n    ]\n  },\n  \"curves\": [\n    \"a7\",\n    \"a8\",\n    \"l6\",\n    \"a9\",\n    \"l7\",\n    \"a10\",\n    \"a11\",\n    \"l8\",\n    \"a12\",\n    \"l9\"\n  ],\n  \"sketch\": {\n    \"dof\": 26,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.mirror",
+          "params": {
+            "entities": [
+              "a1",
+              "a2",
+              "l1",
+              "a3",
+              "l2",
+              "a4",
+              "a5",
+              "l3",
+              "a6",
+              "l4"
+            ],
+            "line": "x"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k17\",\n    \"k18\",\n    \"k19\",\n    \"k20\",\n    \"k21\",\n    \"k22\",\n    \"k23\",\n    \"k24\",\n    \"k25\",\n    \"k26\",\n    \"k27\",\n    \"k28\",\n    \"k29\",\n    \"k30\",\n    \"k31\",\n    \"k32\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k17\",\n      \"k18\",\n      \"k19\",\n      \"k20\",\n      \"k21\",\n      \"k22\",\n      \"k23\",\n      \"k24\",\n      \"k25\",\n      \"k26\",\n      \"k27\",\n      \"k28\",\n      \"k29\",\n      \"k30\",\n      \"k31\",\n      \"k32\"\n    ],\n    \"curves\": [\n      \"l10\",\n      \"a13\",\n      \"a14\",\n      \"l11\",\n      \"a15\",\n      \"l12\",\n      \"a16\",\n      \"a17\",\n      \"l13\",\n      \"a18\",\n      \"l14\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p19\",\n      \"p20\",\n      \"p21\",\n      \"p22\",\n      \"p23\",\n      \"p24\",\n      \"p25\",\n      \"p26\",\n      \"p27\",\n      \"p28\",\n      \"p29\",\n      \"p30\",\n      \"p31\",\n      \"p32\",\n      \"p33\",\n      \"p34\",\n      \"p35\",\n      \"p36\"\n    ]\n  },\n  \"curves\": [\n    \"a13\",\n    \"a14\",\n    \"l11\",\n    \"a15\",\n    \"l12\",\n    \"a16\",\n    \"a17\",\n    \"l13\",\n    \"a18\",\n    \"l14\"\n  ],\n  \"sketch\": {\n    \"dof\": 26,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.mirror",
+          "params": {
+            "entities": [
+              "a7",
+              "a8",
+              "l6",
+              "a9",
+              "l7",
+              "a10",
+              "a11",
+              "l8",
+              "a12",
+              "l9"
+            ],
+            "line": "x"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    \"k33\",\n    \"k34\",\n    \"k35\",\n    \"k36\",\n    \"k37\",\n    \"k38\",\n    \"k39\",\n    \"k40\",\n    \"k41\",\n    \"k42\",\n    \"k43\",\n    \"k44\",\n    \"k45\",\n    \"k46\",\n    \"k47\",\n    \"k48\"\n  ],\n  \"created\": {\n    \"constraints\": [\n      \"k33\",\n      \"k34\",\n      \"k35\",\n      \"k36\",\n      \"k37\",\n      \"k38\",\n      \"k39\",\n      \"k40\",\n      \"k41\",\n      \"k42\",\n      \"k43\",\n      \"k44\",\n      \"k45\",\n      \"k46\",\n      \"k47\",\n      \"k48\"\n    ],\n    \"curves\": [\n      \"a19\",\n      \"a20\",\n      \"l15\",\n      \"a21\",\n      \"l16\",\n      \"a22\",\n      \"a23\",\n      \"l17\",\n      \"a24\",\n      \"l18\"\n    ],\n    \"dimensions\": [],\n    \"points\": [\n      \"p37\",\n      \"p38\",\n      \"p39\",\n      \"p40\",\n      \"p41\",\n      \"p42\",\n      \"p43\",\n      \"p44\",\n      \"p45\",\n      \"p46\",\n      \"p47\",\n      \"p48\",\n      \"p49\",\n      \"p50\",\n      \"p51\",\n      \"p52\"\n    ]\n  },\n  \"curves\": [\n    \"a19\",\n    \"a20\",\n    \"l15\",\n    \"a21\",\n    \"l16\",\n    \"a22\",\n    \"a23\",\n    \"l17\",\n    \"a24\",\n    \"l18\"\n  ],\n  \"sketch\": {\n    \"dof\": 26,\n    \"solved\": true\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.finish",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"profiles\": 4,\n  \"sketch\": 1\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"id\": \"k1\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 1,\n      \"q\": 19,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k2\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 2,\n      \"q\": 20,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k3\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 3,\n      \"q\": 21,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k4\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 4,\n      \"q\": 22,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k5\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 5,\n      \"q\": 23,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k6\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 6,\n      \"q\": 24,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k7\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 7,\n      \"q\": 25,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k8\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 8,\n      \"q\": 26,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k9\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 9,\n      \"q\": 27,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k10\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 10,\n      \"q\": 28,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k11\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 11,\n      \"q\": 29,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k12\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 12,\n      \"q\": 30,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k13\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 13,\n      \"q\": 31,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k14\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 14,\n      \"q\": 32,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k15\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 15,\n      \"q\": 33,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k16\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 16,\n      \"q\": 34,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k17\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 1,\n      \"q\": 37,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k18\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 2,\n      \"q\": 38,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k19\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 3,\n      \"q\": 39,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k20\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 4,\n      \"q\": 40,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k21\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 5,\n      \"q\": 41,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k22\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 6,\n      \"q\": 42,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k23\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 7,\n      \"q\": 43,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k24\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 8,\n      \"q\": 44,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k25\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 9,\n      \"q\": 45,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k26\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 10,\n      \"q\": 46,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k27\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 11,\n      \"q\": 47,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k28\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 12,\n      \"q\": 48,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k29\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 13,\n      \"q\": 49,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k30\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 14,\n      \"q\": 50,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k31\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 15,\n      \"q\": 51,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k32\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 16,\n      \"q\": 52,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k33\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 19,\n      \"q\": 53,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k34\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 21,\n      \"q\": 54,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k35\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 20,\n      \"q\": 55,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k36\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 22,\n      \"q\": 56,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k37\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 23,\n      \"q\": 57,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k38\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 24,\n      \"q\": 58,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k39\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 25,\n      \"q\": 59,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k40\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 26,\n      \"q\": 60,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k41\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 27,\n      \"q\": 61,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k42\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 28,\n      \"q\": 62,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k43\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 29,\n      \"q\": 63,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k44\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 30,\n      \"q\": 64,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k45\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 31,\n      \"q\": 65,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k46\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 32,\n      \"q\": 66,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k47\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 33,\n      \"q\": 67,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k48\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 34,\n      \"q\": 68,\n      \"type\": \"symmetric\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"center\": \"a1.center\",\n      \"center_at\": [\n        -36.82842712474612,\n        -11.740937500000058\n      ],\n      \"construction\": false,\n      \"end\": \"a1.end\",\n      \"end_at\": [\n        -37.77123616632829,\n        -12.90760416666671\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1\",\n      \"radius\": 1.5000000000000568,\n      \"start\": \"a1.start\",\n      \"start_at\": [\n        -36.82842712474619,\n        -10.240937500000001\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"a2.center\",\n      \"center_at\": [\n        -34.00000000000002,\n        -8.240937499999927\n      ],\n      \"construction\": false,\n      \"end\": \"a2.end\",\n      \"end_at\": [\n        -34.0,\n        -14.240937499999962\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2\",\n      \"radius\": 6.000000000000102,\n      \"start\": \"a1.end\",\n      \"start_at\": [\n        -37.77123616632829,\n        -12.90760416666671\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        -26.8765625,\n        -14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1\",\n      \"start\": \"a2.end\",\n      \"start_at\": [\n        -34.0,\n        -14.240937499999962\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a3.center\",\n      \"center_at\": [\n        -26.87656250000001,\n        -24.240937500000015\n      ],\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        -26.8765625,\n        -14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3\",\n      \"radius\": 10.00000000000001,\n      \"start\": \"a3.start\",\n      \"start_at\": [\n        -16.8765625,\n        -24.2409375\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l2.end\",\n      \"end_at\": [\n        -16.8765625,\n        -34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2\",\n      \"start\": \"a3.start\",\n      \"start_at\": [\n        -16.8765625,\n        -24.2409375\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a4.center\",\n      \"center_at\": [\n        -10.876562499999979,\n        -34.00000000000003\n      ],\n      \"construction\": false,\n      \"end\": \"a4.end\",\n      \"end_at\": [\n        -15.543229166666684,\n        -37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a4\",\n      \"radius\": 6.0000000000000195,\n      \"start\": \"l2.end\",\n      \"start_at\": [\n        -16.8765625,\n        -34.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"a5.center\",\n      \"center_at\": [\n        -14.376562500000022,\n        -36.82842712474635\n      ],\n      \"construction\": false,\n      \"end\": \"a5.end\",\n      \"end_at\": [\n        -12.876562500000139,\n        -36.828427124746185\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a5\",\n      \"radius\": 1.4999999999999047,\n      \"start\": \"a4.end\",\n      \"start_at\": [\n        -15.543229166666684,\n        -37.771236166328265\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l3.end\",\n      \"end_at\": [\n        -12.8765625,\n        -14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3\",\n      \"start\": \"a5.end\",\n      \"start_at\": [\n        -12.876562500000139,\n        -36.828427124746185\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a6.center\",\n      \"center_at\": [\n        -17.61718749999999,\n        -14.981562500000004\n      ],\n      \"construction\": false,\n      \"end\": \"a6.end\",\n      \"end_at\": [\n        -17.6171875,\n        -10.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a6\",\n      \"radius\": 4.740624999999989,\n      \"start\": \"l3.end\",\n      \"start_at\": [\n        -12.8765625,\n        -14.981562499999995\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"a1.start\",\n      \"end_at\": [\n        -36.82842712474619,\n        -10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l4\",\n      \"start\": \"a6.end\",\n      \"start_at\": [\n        -17.6171875,\n        -10.240937500000015\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": true,\n      \"end\": \"p2\",\n      \"end_at\": [\n        0.0,\n        100.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"l5\",\n      \"link\": \"j1\",\n      \"start\": \"p1\",\n      \"start_at\": [\n        0.0,\n        -100.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p3\",\n      \"center_at\": [\n        36.82842712474612,\n        -11.740937500000058\n      ],\n      \"construction\": false,\n      \"end\": \"p4\",\n      \"end_at\": [\n        36.82842712474619,\n        -10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a7\",\n      \"radius\": 1.5000000000000655,\n      \"start\": \"p5\",\n      \"start_at\": [\n        37.77123616632829,\n        -12.90760416666672\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p6\",\n      \"center_at\": [\n        34.00000000000002,\n        -8.240937499999934\n      ],\n      \"construction\": false,\n      \"end\": \"p5\",\n      \"end_at\": [\n        37.77123616632829,\n        -12.90760416666672\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a8\",\n      \"radius\": 6.000000000000021,\n      \"start\": \"p7\",\n      \"start_at\": [\n        34.0,\n        -14.240937499999955\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p8\",\n      \"end_at\": [\n        26.8765625,\n        -14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l6\",\n      \"start\": \"p7\",\n      \"start_at\": [\n        34.0,\n        -14.240937499999955\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p9\",\n      \"center_at\": [\n        26.87656250000001,\n        -24.240937500000015\n      ],\n      \"construction\": false,\n      \"end\": \"p10\",\n      \"end_at\": [\n        16.8765625,\n        -24.2409375\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a9\",\n      \"radius\": 10.000000000000014,\n      \"start\": \"p8\",\n      \"start_at\": [\n        26.8765625,\n        -14.240937500000001\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p11\",\n      \"end_at\": [\n        16.8765625,\n        -34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l7\",\n      \"start\": \"p10\",\n      \"start_at\": [\n        16.8765625,\n        -24.2409375\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p12\",\n      \"center_at\": [\n        10.876562499999979,\n        -34.00000000000003\n      ],\n      \"construction\": false,\n      \"end\": \"p11\",\n      \"end_at\": [\n        16.8765625,\n        -34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a10\",\n      \"radius\": 6.0000000000000195,\n      \"start\": \"p13\",\n      \"start_at\": [\n        15.543229166666684,\n        -37.771236166328265\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p14\",\n      \"center_at\": [\n        14.376562500000022,\n        -36.82842712474635\n      ],\n      \"construction\": false,\n      \"end\": \"p13\",\n      \"end_at\": [\n        15.543229166666684,\n        -37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a11\",\n      \"radius\": 1.4999999999998828,\n      \"start\": \"p15\",\n      \"start_at\": [\n        12.876562500000139,\n        -36.828427124746185\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p16\",\n      \"end_at\": [\n        12.8765625,\n        -14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l8\",\n      \"start\": \"p15\",\n      \"start_at\": [\n        12.876562500000139,\n        -36.828427124746185\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p17\",\n      \"center_at\": [\n        17.61718749999999,\n        -14.981562500000015\n      ],\n      \"construction\": false,\n      \"end\": \"p16\",\n      \"end_at\": [\n        12.8765625,\n        -14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a12\",\n      \"radius\": 4.740625,\n      \"start\": \"p18\",\n      \"start_at\": [\n        17.6171875,\n        -10.240937500000015\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p4\",\n      \"end_at\": [\n        36.82842712474619,\n        -10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l9\",\n      \"start\": \"p18\",\n      \"start_at\": [\n        17.6171875,\n        -10.240937500000015\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": true,\n      \"end\": \"p20\",\n      \"end_at\": [\n        100.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"l10\",\n      \"link\": \"j2\",\n      \"start\": \"p19\",\n      \"start_at\": [\n        -100.0,\n        0.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p21\",\n      \"center_at\": [\n        -36.82842712474612,\n        11.740937500000058\n      ],\n      \"construction\": false,\n      \"end\": \"p22\",\n      \"end_at\": [\n        -36.82842712474619,\n        10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a13\",\n      \"radius\": 1.5000000000000573,\n      \"start\": \"p23\",\n      \"start_at\": [\n        -37.77123616632829,\n        12.90760416666671\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p24\",\n      \"center_at\": [\n        -34.000000000000036,\n        8.240937499999927\n      ],\n      \"construction\": false,\n      \"end\": \"p23\",\n      \"end_at\": [\n        -37.77123616632829,\n        12.90760416666671\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a14\",\n      \"radius\": 6.0000000000000355,\n      \"start\": \"p25\",\n      \"start_at\": [\n        -34.0,\n        14.240937499999962\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p26\",\n      \"end_at\": [\n        -26.876562500000013,\n        14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l11\",\n      \"start\": \"p25\",\n      \"start_at\": [\n        -34.0,\n        14.240937499999962\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p27\",\n      \"center_at\": [\n        -26.876562500000002,\n        24.240937500000015\n      ],\n      \"construction\": false,\n      \"end\": \"p28\",\n      \"end_at\": [\n        -16.876562500000013,\n        24.2409375\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a15\",\n      \"radius\": 10.000000000000014,\n      \"start\": \"p26\",\n      \"start_at\": [\n        -26.876562500000013,\n        14.240937500000001\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p29\",\n      \"end_at\": [\n        -16.876562500000013,\n        34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l12\",\n      \"start\": \"p28\",\n      \"start_at\": [\n        -16.876562500000013,\n        24.2409375\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p30\",\n      \"center_at\": [\n        -10.876562499999975,\n        34.00000000000003\n      ],\n      \"construction\": false,\n      \"end\": \"p29\",\n      \"end_at\": [\n        -16.876562500000013,\n        34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a16\",\n      \"radius\": 6.000000000000033,\n      \"start\": \"p31\",\n      \"start_at\": [\n        -15.543229166666698,\n        37.771236166328265\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p32\",\n      \"center_at\": [\n        -14.376562500000018,\n        36.82842712474635\n      ],\n      \"construction\": false,\n      \"end\": \"p31\",\n      \"end_at\": [\n        -15.543229166666698,\n        37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a17\",\n      \"radius\": 1.4999999999998899,\n      \"start\": \"p33\",\n      \"start_at\": [\n        -12.876562500000128,\n        36.828427124746185\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p34\",\n      \"end_at\": [\n        -12.876562500000011,\n        14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l13\",\n      \"start\": \"p33\",\n      \"start_at\": [\n        -12.876562500000128,\n        36.828427124746185\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p35\",\n      \"center_at\": [\n        -17.617187499999982,\n        14.981562500000004\n      ],\n      \"construction\": false,\n      \"end\": \"p34\",\n      \"end_at\": [\n        -12.876562500000011,\n        14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a18\",\n      \"radius\": 4.740624999999989,\n      \"start\": \"p36\",\n      \"start_at\": [\n        -17.6171875,\n        10.240937500000015\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p22\",\n      \"end_at\": [\n        -36.82842712474619,\n        10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l14\",\n      \"start\": \"p36\",\n      \"start_at\": [\n        -17.6171875,\n        10.240937500000015\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p37\",\n      \"center_at\": [\n        36.828427124746135,\n        11.740937500000058\n      ],\n      \"construction\": false,\n      \"end\": \"p38\",\n      \"end_at\": [\n        37.77123616632829,\n        12.90760416666672\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a19\",\n      \"radius\": 1.5000000000000568,\n      \"start\": \"p39\",\n      \"start_at\": [\n        36.82842712474618,\n        10.240937500000001\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p40\",\n      \"center_at\": [\n        34.000000000000036,\n        8.240937499999934\n      ],\n      \"construction\": false,\n      \"end\": \"p41\",\n      \"end_at\": [\n        34.0,\n        14.240937499999955\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a20\",\n      \"radius\": 6.000000000000096,\n      \"start\": \"p38\",\n      \"start_at\": [\n        37.77123616632829,\n        12.90760416666672\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p42\",\n      \"end_at\": [\n        26.876562500000013,\n        14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l15\",\n      \"start\": \"p41\",\n      \"start_at\": [\n        34.0,\n        14.240937499999955\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p43\",\n      \"center_at\": [\n        26.876562500000002,\n        24.240937500000015\n      ],\n      \"construction\": false,\n      \"end\": \"p42\",\n      \"end_at\": [\n        26.876562500000013,\n        14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a21\",\n      \"radius\": 9.99999999999999,\n      \"start\": \"p44\",\n      \"start_at\": [\n        16.876562500000013,\n        24.2409375\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p45\",\n      \"end_at\": [\n        16.876562500000013,\n        34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l16\",\n      \"start\": \"p44\",\n      \"start_at\": [\n        16.876562500000013,\n        24.2409375\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p46\",\n      \"center_at\": [\n        10.876562499999975,\n        34.00000000000003\n      ],\n      \"construction\": false,\n      \"end\": \"p47\",\n      \"end_at\": [\n        15.543229166666698,\n        37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a22\",\n      \"radius\": 6.000000000000037,\n      \"start\": \"p45\",\n      \"start_at\": [\n        16.876562500000013,\n        34.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p48\",\n      \"center_at\": [\n        14.376562500000018,\n        36.82842712474635\n      ],\n      \"construction\": false,\n      \"end\": \"p49\",\n      \"end_at\": [\n        12.876562500000128,\n        36.828427124746185\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a23\",\n      \"radius\": 1.4999999999999185,\n      \"start\": \"p47\",\n      \"start_at\": [\n        15.543229166666698,\n        37.771236166328265\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p50\",\n      \"end_at\": [\n        12.876562500000011,\n        14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l17\",\n      \"start\": \"p49\",\n      \"start_at\": [\n        12.876562500000128,\n        36.828427124746185\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p51\",\n      \"center_at\": [\n        17.617187499999982,\n        14.981562500000015\n      ],\n      \"construction\": false,\n      \"end\": \"p52\",\n      \"end_at\": [\n        17.6171875,\n        10.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a24\",\n      \"radius\": 4.740624999999971,\n      \"start\": \"p50\",\n      \"start_at\": [\n        12.876562500000011,\n        14.981562499999995\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p39\",\n      \"end_at\": [\n        36.82842712474618,\n        10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l18\",\n      \"start\": \"p52\",\n      \"start_at\": [\n        17.6171875,\n        10.240937500000015\n      ],\n      \"type\": \"line\"\n    }\n  ],\n  \"dof\": 26,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 1,\n  \"links\": [\n    {\n      \"id\": \"j1\",\n      \"kind\": \"project\",\n      \"source\": {\n        \"name\": \"y\",\n        \"type\": \"sketch_axis\"\n      }\n    },\n    {\n      \"id\": \"j2\",\n      \"kind\": \"project\",\n      \"source\": {\n        \"name\": \"x\",\n        \"type\": \"sketch_axis\"\n      }\n    }\n  ],\n  \"name\": \"Guide quadrants\",\n  \"planar_dof\": 26,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      -0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -36.82842712474612,\n        -11.740937500000058\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.center\",\n      \"link\": null,\n      \"world\": [\n        -36.82842712474612,\n        -0.0,\n        -11.740937500000058\n      ]\n    },\n    {\n      \"at\": [\n        -36.82842712474619,\n        -10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.start\",\n      \"link\": null,\n      \"world\": [\n        -36.82842712474619,\n        -0.0,\n        -10.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        -37.77123616632829,\n        -12.90760416666671\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.end\",\n      \"link\": null,\n      \"world\": [\n        -37.77123616632829,\n        -0.0,\n        -12.90760416666671\n      ]\n    },\n    {\n      \"at\": [\n        -34.00000000000002,\n        -8.240937499999927\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2.center\",\n      \"link\": null,\n      \"world\": [\n        -34.00000000000002,\n        -0.0,\n        -8.240937499999927\n      ]\n    },\n    {\n      \"at\": [\n        -34.0,\n        -14.240937499999962\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2.end\",\n      \"link\": null,\n      \"world\": [\n        -34.0,\n        -0.0,\n        -14.240937499999962\n      ]\n    },\n    {\n      \"at\": [\n        -26.8765625,\n        -14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.end\",\n      \"link\": null,\n      \"world\": [\n        -26.8765625,\n        -0.0,\n        -14.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        -26.87656250000001,\n        -24.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3.center\",\n      \"link\": null,\n      \"world\": [\n        -26.87656250000001,\n        -0.0,\n        -24.240937500000015\n      ]\n    },\n    {\n      \"at\": [\n        -16.8765625,\n        -24.2409375\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3.start\",\n      \"link\": null,\n      \"world\": [\n        -16.8765625,\n        -0.0,\n        -24.2409375\n      ]\n    },\n    {\n      \"at\": [\n        -16.8765625,\n        -34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2.end\",\n      \"link\": null,\n      \"world\": [\n        -16.8765625,\n        -0.0,\n        -34.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.876562499999979,\n        -34.00000000000003\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a4.center\",\n      \"link\": null,\n      \"world\": [\n        -10.876562499999979,\n        -0.0,\n        -34.00000000000003\n      ]\n    },\n    {\n      \"at\": [\n        -15.543229166666684,\n        -37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a4.end\",\n      \"link\": null,\n      \"world\": [\n        -15.543229166666684,\n        -0.0,\n        -37.771236166328265\n      ]\n    },\n    {\n      \"at\": [\n        -14.376562500000022,\n        -36.82842712474635\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a5.center\",\n      \"link\": null,\n      \"world\": [\n        -14.376562500000022,\n        -0.0,\n        -36.82842712474635\n      ]\n    },\n    {\n      \"at\": [\n        -12.876562500000139,\n        -36.828427124746185\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a5.end\",\n      \"link\": null,\n      \"world\": [\n        -12.876562500000139,\n        -0.0,\n        -36.828427124746185\n      ]\n    },\n    {\n      \"at\": [\n        -12.8765625,\n        -14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3.end\",\n      \"link\": null,\n      \"world\": [\n        -12.8765625,\n        -0.0,\n        -14.981562499999995\n      ]\n    },\n    {\n      \"at\": [\n        -17.61718749999999,\n        -14.981562500000004\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a6.center\",\n      \"link\": null,\n      \"world\": [\n        -17.61718749999999,\n        -0.0,\n        -14.981562500000004\n      ]\n    },\n    {\n      \"at\": [\n        -17.6171875,\n        -10.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a6.end\",\n      \"link\": null,\n      \"world\": [\n        -17.6171875,\n        -0.0,\n        -10.240937500000015\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        -100.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p1\",\n      \"link\": \"j1\",\n      \"world\": [\n        0.0,\n        0.0,\n        -100.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        100.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p2\",\n      \"link\": \"j1\",\n      \"world\": [\n        0.0,\n        0.0,\n        100.0\n      ]\n    },\n    {\n      \"at\": [\n        36.82842712474612,\n        -11.740937500000058\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p3\",\n      \"link\": null,\n      \"world\": [\n        36.82842712474612,\n        0.0,\n        -11.740937500000058\n      ]\n    },\n    {\n      \"at\": [\n        36.82842712474619,\n        -10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p4\",\n      \"link\": null,\n      \"world\": [\n        36.82842712474619,\n        0.0,\n        -10.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        37.77123616632829,\n        -12.90760416666672\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p5\",\n      \"link\": null,\n      \"world\": [\n        37.77123616632829,\n        0.0,\n        -12.90760416666672\n      ]\n    },\n    {\n      \"at\": [\n        34.00000000000002,\n        -8.240937499999934\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p6\",\n      \"link\": null,\n      \"world\": [\n        34.00000000000002,\n        0.0,\n        -8.240937499999934\n      ]\n    },\n    {\n      \"at\": [\n        34.0,\n        -14.240937499999955\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p7\",\n      \"link\": null,\n      \"world\": [\n        34.0,\n        0.0,\n        -14.240937499999955\n      ]\n    },\n    {\n      \"at\": [\n        26.8765625,\n        -14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p8\",\n      \"link\": null,\n      \"world\": [\n        26.8765625,\n        0.0,\n        -14.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        26.87656250000001,\n        -24.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p9\",\n      \"link\": null,\n      \"world\": [\n        26.87656250000001,\n        0.0,\n        -24.240937500000015\n      ]\n    },\n    {\n      \"at\": [\n        16.8765625,\n        -24.2409375\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p10\",\n      \"link\": null,\n      \"world\": [\n        16.8765625,\n        0.0,\n        -24.2409375\n      ]\n    },\n    {\n      \"at\": [\n        16.8765625,\n        -34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p11\",\n      \"link\": null,\n      \"world\": [\n        16.8765625,\n        0.0,\n        -34.0\n      ]\n    },\n    {\n      \"at\": [\n        10.876562499999979,\n        -34.00000000000003\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p12\",\n      \"link\": null,\n      \"world\": [\n        10.876562499999979,\n        0.0,\n        -34.00000000000003\n      ]\n    },\n    {\n      \"at\": [\n        15.543229166666684,\n        -37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p13\",\n      \"link\": null,\n      \"world\": [\n        15.543229166666684,\n        0.0,\n        -37.771236166328265\n      ]\n    },\n    {\n      \"at\": [\n        14.376562500000022,\n        -36.82842712474635\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p14\",\n      \"link\": null,\n      \"world\": [\n        14.376562500000022,\n        0.0,\n        -36.82842712474635\n      ]\n    },\n    {\n      \"at\": [\n        12.876562500000139,\n        -36.828427124746185\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p15\",\n      \"link\": null,\n      \"world\": [\n        12.876562500000139,\n        0.0,\n        -36.828427124746185\n      ]\n    },\n    {\n      \"at\": [\n        12.8765625,\n        -14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p16\",\n      \"link\": null,\n      \"world\": [\n        12.8765625,\n        0.0,\n        -14.981562499999995\n      ]\n    },\n    {\n      \"at\": [\n        17.61718749999999,\n        -14.981562500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p17\",\n      \"link\": null,\n      \"world\": [\n        17.61718749999999,\n        0.0,\n        -14.981562500000015\n      ]\n    },\n    {\n      \"at\": [\n        17.6171875,\n        -10.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p18\",\n      \"link\": null,\n      \"world\": [\n        17.6171875,\n        0.0,\n        -10.240937500000015\n      ]\n    },\n    {\n      \"at\": [\n        -100.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p19\",\n      \"link\": \"j2\",\n      \"world\": [\n        -100.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        100.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p20\",\n      \"link\": \"j2\",\n      \"world\": [\n        100.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -36.82842712474612,\n        11.740937500000058\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p21\",\n      \"link\": null,\n      \"world\": [\n        -36.82842712474612,\n        0.0,\n        11.740937500000058\n      ]\n    },\n    {\n      \"at\": [\n        -36.82842712474619,\n        10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p22\",\n      \"link\": null,\n      \"world\": [\n        -36.82842712474619,\n        0.0,\n        10.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        -37.77123616632829,\n        12.90760416666671\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p23\",\n      \"link\": null,\n      \"world\": [\n        -37.77123616632829,\n        0.0,\n        12.90760416666671\n      ]\n    },\n    {\n      \"at\": [\n        -34.000000000000036,\n        8.240937499999927\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p24\",\n      \"link\": null,\n      \"world\": [\n        -34.000000000000036,\n        0.0,\n        8.240937499999927\n      ]\n    },\n    {\n      \"at\": [\n        -34.0,\n        14.240937499999962\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p25\",\n      \"link\": null,\n      \"world\": [\n        -34.0,\n        0.0,\n        14.240937499999962\n      ]\n    },\n    {\n      \"at\": [\n        -26.876562500000013,\n        14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p26\",\n      \"link\": null,\n      \"world\": [\n        -26.876562500000013,\n        0.0,\n        14.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        -26.876562500000002,\n        24.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p27\",\n      \"link\": null,\n      \"world\": [\n        -26.876562500000002,\n        0.0,\n        24.240937500000015\n      ]\n    },\n    {\n      \"at\": [\n        -16.876562500000013,\n        24.2409375\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p28\",\n      \"link\": null,\n      \"world\": [\n        -16.876562500000013,\n        0.0,\n        24.2409375\n      ]\n    },\n    {\n      \"at\": [\n        -16.876562500000013,\n        34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p29\",\n      \"link\": null,\n      \"world\": [\n        -16.876562500000013,\n        0.0,\n        34.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.876562499999975,\n        34.00000000000003\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p30\",\n      \"link\": null,\n      \"world\": [\n        -10.876562499999975,\n        0.0,\n        34.00000000000003\n      ]\n    },\n    {\n      \"at\": [\n        -15.543229166666698,\n        37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p31\",\n      \"link\": null,\n      \"world\": [\n        -15.543229166666698,\n        0.0,\n        37.771236166328265\n      ]\n    },\n    {\n      \"at\": [\n        -14.376562500000018,\n        36.82842712474635\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p32\",\n      \"link\": null,\n      \"world\": [\n        -14.376562500000018,\n        0.0,\n        36.82842712474635\n      ]\n    },\n    {\n      \"at\": [\n        -12.876562500000128,\n        36.828427124746185\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p33\",\n      \"link\": null,\n      \"world\": [\n        -12.876562500000128,\n        0.0,\n        36.828427124746185\n      ]\n    },\n    {\n      \"at\": [\n        -12.876562500000011,\n        14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p34\",\n      \"link\": null,\n      \"world\": [\n        -12.876562500000011,\n        0.0,\n        14.981562499999995\n      ]\n    },\n    {\n      \"at\": [\n        -17.617187499999982,\n        14.981562500000004\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p35\",\n      \"link\": null,\n      \"world\": [\n        -17.617187499999982,\n        0.0,\n        14.981562500000004\n      ]\n    },\n    {\n      \"at\": [\n        -17.6171875,\n        10.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p36\",\n      \"link\": null,\n      \"world\": [\n        -17.6171875,\n        0.0,\n        10.240937500000015\n      ]\n    },\n    {\n      \"at\": [\n        36.828427124746135,\n        11.740937500000058\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p37\",\n      \"link\": null,\n      \"world\": [\n        36.828427124746135,\n        0.0,\n        11.740937500000058\n      ]\n    },\n    {\n      \"at\": [\n        37.77123616632829,\n        12.90760416666672\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p38\",\n      \"link\": null,\n      \"world\": [\n        37.77123616632829,\n        0.0,\n        12.90760416666672\n      ]\n    },\n    {\n      \"at\": [\n        36.82842712474618,\n        10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p39\",\n      \"link\": null,\n      \"world\": [\n        36.82842712474618,\n        0.0,\n        10.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        34.000000000000036,\n        8.240937499999934\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p40\",\n      \"link\": null,\n      \"world\": [\n        34.000000000000036,\n        0.0,\n        8.240937499999934\n      ]\n    },\n    {\n      \"at\": [\n        34.0,\n        14.240937499999955\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p41\",\n      \"link\": null,\n      \"world\": [\n        34.0,\n        0.0,\n        14.240937499999955\n      ]\n    },\n    {\n      \"at\": [\n        26.876562500000013,\n        14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p42\",\n      \"link\": null,\n      \"world\": [\n        26.876562500000013,\n        0.0,\n        14.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        26.876562500000002,\n        24.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p43\",\n      \"link\": null,\n      \"world\": [\n        26.876562500000002,\n        0.0,\n        24.240937500000015\n      ]\n    },\n    {\n      \"at\": [\n        16.876562500000013,\n        24.2409375\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p44\",\n      \"link\": null,\n      \"world\": [\n        16.876562500000013,\n        0.0,\n        24.2409375\n      ]\n    },\n    {\n      \"at\": [\n        16.876562500000013,\n        34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p45\",\n      \"link\": null,\n      \"world\": [\n        16.876562500000013,\n        0.0,\n        34.0\n      ]\n    },\n    {\n      \"at\": [\n        10.876562499999975,\n        34.00000000000003\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p46\",\n      \"link\": null,\n      \"world\": [\n        10.876562499999975,\n        0.0,\n        34.00000000000003\n      ]\n    },\n    {\n      \"at\": [\n        15.543229166666698,\n        37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p47\",\n      \"link\": null,\n      \"world\": [\n        15.543229166666698,\n        0.0,\n        37.771236166328265\n      ]\n    },\n    {\n      \"at\": [\n        14.376562500000018,\n        36.82842712474635\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p48\",\n      \"link\": null,\n      \"world\": [\n        14.376562500000018,\n        0.0,\n        36.82842712474635\n      ]\n    },\n    {\n      \"at\": [\n        12.876562500000128,\n        36.828427124746185\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p49\",\n      \"link\": null,\n      \"world\": [\n        12.876562500000128,\n        0.0,\n        36.828427124746185\n      ]\n    },\n    {\n      \"at\": [\n        12.876562500000011,\n        14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p50\",\n      \"link\": null,\n      \"world\": [\n        12.876562500000011,\n        0.0,\n        14.981562499999995\n      ]\n    },\n    {\n      \"at\": [\n        17.617187499999982,\n        14.981562500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p51\",\n      \"link\": null,\n      \"world\": [\n        17.617187499999982,\n        0.0,\n        14.981562500000015\n      ]\n    },\n    {\n      \"at\": [\n        17.6171875,\n        10.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p52\",\n      \"link\": null,\n      \"world\": [\n        17.6171875,\n        0.0,\n        10.240937500000015\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 208.7606851328501,\n      \"centroid_sketch\": [\n        -20.224879933842836,\n        -18.80200630727441\n      ],\n      \"curves\": [\n        \"a1\",\n        \"a2\",\n        \"l1\",\n        \"a3\",\n        \"l2\",\n        \"a4\",\n        \"a5\",\n        \"l3\",\n        \"a6\",\n        \"l4\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    },\n    {\n      \"area_mm2\": 208.76068513284903,\n      \"centroid_sketch\": [\n        20.224879933842807,\n        -18.802006307274382\n      ],\n      \"curves\": [\n        \"a7\",\n        \"l9\",\n        \"a12\",\n        \"l8\",\n        \"a11\",\n        \"a10\",\n        \"l7\",\n        \"a9\",\n        \"l6\",\n        \"a8\"\n      ],\n      \"holes\": [],\n      \"index\": 1\n    },\n    {\n      \"area_mm2\": 208.76068513284883,\n      \"centroid_sketch\": [\n        -20.224879933842825,\n        18.802006307274414\n      ],\n      \"curves\": [\n        \"a13\",\n        \"l14\",\n        \"a18\",\n        \"l13\",\n        \"a17\",\n        \"a16\",\n        \"l12\",\n        \"a15\",\n        \"l11\",\n        \"a14\"\n      ],\n      \"holes\": [],\n      \"index\": 2\n    },\n    {\n      \"area_mm2\": 208.76068513285065,\n      \"centroid_sketch\": [\n        20.224879933842846,\n        18.80200630727441\n      ],\n      \"curves\": [\n        \"a19\",\n        \"a20\",\n        \"l15\",\n        \"a21\",\n        \"l16\",\n        \"a22\",\n        \"a23\",\n        \"l17\",\n        \"a24\",\n        \"l18\"\n      ],\n      \"holes\": [],\n      \"index\": 3\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      -0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"id\": \"k1\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 1,\n      \"q\": 19,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k2\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 2,\n      \"q\": 20,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k3\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 3,\n      \"q\": 21,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k4\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 4,\n      \"q\": 22,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k5\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 5,\n      \"q\": 23,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k6\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 6,\n      \"q\": 24,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k7\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 7,\n      \"q\": 25,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k8\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 8,\n      \"q\": 26,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k9\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 9,\n      \"q\": 27,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k10\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 10,\n      \"q\": 28,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k11\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 11,\n      \"q\": 29,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k12\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 12,\n      \"q\": 30,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k13\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 13,\n      \"q\": 31,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k14\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 14,\n      \"q\": 32,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k15\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 15,\n      \"q\": 33,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k16\",\n      \"l\": 10,\n      \"name\": \"Symmetry\",\n      \"p\": 16,\n      \"q\": 34,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k17\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 1,\n      \"q\": 37,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k18\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 2,\n      \"q\": 38,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k19\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 3,\n      \"q\": 39,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k20\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 4,\n      \"q\": 40,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k21\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 5,\n      \"q\": 41,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k22\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 6,\n      \"q\": 42,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k23\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 7,\n      \"q\": 43,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k24\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 8,\n      \"q\": 44,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k25\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 9,\n      \"q\": 45,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k26\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 10,\n      \"q\": 46,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k27\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 11,\n      \"q\": 47,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k28\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 12,\n      \"q\": 48,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k29\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 13,\n      \"q\": 49,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k30\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 14,\n      \"q\": 50,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k31\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 15,\n      \"q\": 51,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k32\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 16,\n      \"q\": 52,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k33\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 19,\n      \"q\": 53,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k34\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 21,\n      \"q\": 54,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k35\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 20,\n      \"q\": 55,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k36\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 22,\n      \"q\": 56,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k37\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 23,\n      \"q\": 57,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k38\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 24,\n      \"q\": 58,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k39\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 25,\n      \"q\": 59,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k40\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 26,\n      \"q\": 60,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k41\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 27,\n      \"q\": 61,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k42\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 28,\n      \"q\": 62,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k43\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 29,\n      \"q\": 63,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k44\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 30,\n      \"q\": 64,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k45\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 31,\n      \"q\": 65,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k46\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 32,\n      \"q\": 66,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k47\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 33,\n      \"q\": 67,\n      \"type\": \"symmetric\"\n    },\n    {\n      \"id\": \"k48\",\n      \"l\": 21,\n      \"name\": \"Symmetry\",\n      \"p\": 34,\n      \"q\": 68,\n      \"type\": \"symmetric\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"center\": \"a1.center\",\n      \"center_at\": [\n        -36.82842712474612,\n        -11.740937500000058\n      ],\n      \"construction\": false,\n      \"end\": \"a1.end\",\n      \"end_at\": [\n        -37.77123616632829,\n        -12.90760416666671\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1\",\n      \"radius\": 1.5000000000000568,\n      \"start\": \"a1.start\",\n      \"start_at\": [\n        -36.82842712474619,\n        -10.240937500000001\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"a2.center\",\n      \"center_at\": [\n        -34.00000000000002,\n        -8.240937499999927\n      ],\n      \"construction\": false,\n      \"end\": \"a2.end\",\n      \"end_at\": [\n        -34.0,\n        -14.240937499999962\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2\",\n      \"radius\": 6.000000000000102,\n      \"start\": \"a1.end\",\n      \"start_at\": [\n        -37.77123616632829,\n        -12.90760416666671\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        -26.8765625,\n        -14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1\",\n      \"start\": \"a2.end\",\n      \"start_at\": [\n        -34.0,\n        -14.240937499999962\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a3.center\",\n      \"center_at\": [\n        -26.87656250000001,\n        -24.240937500000015\n      ],\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        -26.8765625,\n        -14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3\",\n      \"radius\": 10.00000000000001,\n      \"start\": \"a3.start\",\n      \"start_at\": [\n        -16.8765625,\n        -24.2409375\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l2.end\",\n      \"end_at\": [\n        -16.8765625,\n        -34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2\",\n      \"start\": \"a3.start\",\n      \"start_at\": [\n        -16.8765625,\n        -24.2409375\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a4.center\",\n      \"center_at\": [\n        -10.876562499999979,\n        -34.00000000000003\n      ],\n      \"construction\": false,\n      \"end\": \"a4.end\",\n      \"end_at\": [\n        -15.543229166666684,\n        -37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a4\",\n      \"radius\": 6.0000000000000195,\n      \"start\": \"l2.end\",\n      \"start_at\": [\n        -16.8765625,\n        -34.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"a5.center\",\n      \"center_at\": [\n        -14.376562500000022,\n        -36.82842712474635\n      ],\n      \"construction\": false,\n      \"end\": \"a5.end\",\n      \"end_at\": [\n        -12.876562500000139,\n        -36.828427124746185\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a5\",\n      \"radius\": 1.4999999999999047,\n      \"start\": \"a4.end\",\n      \"start_at\": [\n        -15.543229166666684,\n        -37.771236166328265\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"l3.end\",\n      \"end_at\": [\n        -12.8765625,\n        -14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3\",\n      \"start\": \"a5.end\",\n      \"start_at\": [\n        -12.876562500000139,\n        -36.828427124746185\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a6.center\",\n      \"center_at\": [\n        -17.61718749999999,\n        -14.981562500000004\n      ],\n      \"construction\": false,\n      \"end\": \"a6.end\",\n      \"end_at\": [\n        -17.6171875,\n        -10.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a6\",\n      \"radius\": 4.740624999999989,\n      \"start\": \"l3.end\",\n      \"start_at\": [\n        -12.8765625,\n        -14.981562499999995\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"a1.start\",\n      \"end_at\": [\n        -36.82842712474619,\n        -10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l4\",\n      \"start\": \"a6.end\",\n      \"start_at\": [\n        -17.6171875,\n        -10.240937500000015\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": true,\n      \"end\": \"p2\",\n      \"end_at\": [\n        0.0,\n        100.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"l5\",\n      \"link\": \"j1\",\n      \"start\": \"p1\",\n      \"start_at\": [\n        0.0,\n        -100.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p3\",\n      \"center_at\": [\n        36.82842712474612,\n        -11.740937500000058\n      ],\n      \"construction\": false,\n      \"end\": \"p4\",\n      \"end_at\": [\n        36.82842712474619,\n        -10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a7\",\n      \"radius\": 1.5000000000000655,\n      \"start\": \"p5\",\n      \"start_at\": [\n        37.77123616632829,\n        -12.90760416666672\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p6\",\n      \"center_at\": [\n        34.00000000000002,\n        -8.240937499999934\n      ],\n      \"construction\": false,\n      \"end\": \"p5\",\n      \"end_at\": [\n        37.77123616632829,\n        -12.90760416666672\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a8\",\n      \"radius\": 6.000000000000021,\n      \"start\": \"p7\",\n      \"start_at\": [\n        34.0,\n        -14.240937499999955\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p8\",\n      \"end_at\": [\n        26.8765625,\n        -14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l6\",\n      \"start\": \"p7\",\n      \"start_at\": [\n        34.0,\n        -14.240937499999955\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p9\",\n      \"center_at\": [\n        26.87656250000001,\n        -24.240937500000015\n      ],\n      \"construction\": false,\n      \"end\": \"p10\",\n      \"end_at\": [\n        16.8765625,\n        -24.2409375\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a9\",\n      \"radius\": 10.000000000000014,\n      \"start\": \"p8\",\n      \"start_at\": [\n        26.8765625,\n        -14.240937500000001\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p11\",\n      \"end_at\": [\n        16.8765625,\n        -34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l7\",\n      \"start\": \"p10\",\n      \"start_at\": [\n        16.8765625,\n        -24.2409375\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p12\",\n      \"center_at\": [\n        10.876562499999979,\n        -34.00000000000003\n      ],\n      \"construction\": false,\n      \"end\": \"p11\",\n      \"end_at\": [\n        16.8765625,\n        -34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a10\",\n      \"radius\": 6.0000000000000195,\n      \"start\": \"p13\",\n      \"start_at\": [\n        15.543229166666684,\n        -37.771236166328265\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p14\",\n      \"center_at\": [\n        14.376562500000022,\n        -36.82842712474635\n      ],\n      \"construction\": false,\n      \"end\": \"p13\",\n      \"end_at\": [\n        15.543229166666684,\n        -37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a11\",\n      \"radius\": 1.4999999999998828,\n      \"start\": \"p15\",\n      \"start_at\": [\n        12.876562500000139,\n        -36.828427124746185\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p16\",\n      \"end_at\": [\n        12.8765625,\n        -14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l8\",\n      \"start\": \"p15\",\n      \"start_at\": [\n        12.876562500000139,\n        -36.828427124746185\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p17\",\n      \"center_at\": [\n        17.61718749999999,\n        -14.981562500000015\n      ],\n      \"construction\": false,\n      \"end\": \"p16\",\n      \"end_at\": [\n        12.8765625,\n        -14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a12\",\n      \"radius\": 4.740625,\n      \"start\": \"p18\",\n      \"start_at\": [\n        17.6171875,\n        -10.240937500000015\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p4\",\n      \"end_at\": [\n        36.82842712474619,\n        -10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l9\",\n      \"start\": \"p18\",\n      \"start_at\": [\n        17.6171875,\n        -10.240937500000015\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": true,\n      \"end\": \"p20\",\n      \"end_at\": [\n        100.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"l10\",\n      \"link\": \"j2\",\n      \"start\": \"p19\",\n      \"start_at\": [\n        -100.0,\n        0.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p21\",\n      \"center_at\": [\n        -36.82842712474612,\n        11.740937500000058\n      ],\n      \"construction\": false,\n      \"end\": \"p22\",\n      \"end_at\": [\n        -36.82842712474619,\n        10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a13\",\n      \"radius\": 1.5000000000000573,\n      \"start\": \"p23\",\n      \"start_at\": [\n        -37.77123616632829,\n        12.90760416666671\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p24\",\n      \"center_at\": [\n        -34.000000000000036,\n        8.240937499999927\n      ],\n      \"construction\": false,\n      \"end\": \"p23\",\n      \"end_at\": [\n        -37.77123616632829,\n        12.90760416666671\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a14\",\n      \"radius\": 6.0000000000000355,\n      \"start\": \"p25\",\n      \"start_at\": [\n        -34.0,\n        14.240937499999962\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p26\",\n      \"end_at\": [\n        -26.876562500000013,\n        14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l11\",\n      \"start\": \"p25\",\n      \"start_at\": [\n        -34.0,\n        14.240937499999962\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p27\",\n      \"center_at\": [\n        -26.876562500000002,\n        24.240937500000015\n      ],\n      \"construction\": false,\n      \"end\": \"p28\",\n      \"end_at\": [\n        -16.876562500000013,\n        24.2409375\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a15\",\n      \"radius\": 10.000000000000014,\n      \"start\": \"p26\",\n      \"start_at\": [\n        -26.876562500000013,\n        14.240937500000001\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p29\",\n      \"end_at\": [\n        -16.876562500000013,\n        34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l12\",\n      \"start\": \"p28\",\n      \"start_at\": [\n        -16.876562500000013,\n        24.2409375\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p30\",\n      \"center_at\": [\n        -10.876562499999975,\n        34.00000000000003\n      ],\n      \"construction\": false,\n      \"end\": \"p29\",\n      \"end_at\": [\n        -16.876562500000013,\n        34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a16\",\n      \"radius\": 6.000000000000033,\n      \"start\": \"p31\",\n      \"start_at\": [\n        -15.543229166666698,\n        37.771236166328265\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p32\",\n      \"center_at\": [\n        -14.376562500000018,\n        36.82842712474635\n      ],\n      \"construction\": false,\n      \"end\": \"p31\",\n      \"end_at\": [\n        -15.543229166666698,\n        37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a17\",\n      \"radius\": 1.4999999999998899,\n      \"start\": \"p33\",\n      \"start_at\": [\n        -12.876562500000128,\n        36.828427124746185\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p34\",\n      \"end_at\": [\n        -12.876562500000011,\n        14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l13\",\n      \"start\": \"p33\",\n      \"start_at\": [\n        -12.876562500000128,\n        36.828427124746185\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p35\",\n      \"center_at\": [\n        -17.617187499999982,\n        14.981562500000004\n      ],\n      \"construction\": false,\n      \"end\": \"p34\",\n      \"end_at\": [\n        -12.876562500000011,\n        14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a18\",\n      \"radius\": 4.740624999999989,\n      \"start\": \"p36\",\n      \"start_at\": [\n        -17.6171875,\n        10.240937500000015\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p22\",\n      \"end_at\": [\n        -36.82842712474619,\n        10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l14\",\n      \"start\": \"p36\",\n      \"start_at\": [\n        -17.6171875,\n        10.240937500000015\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p37\",\n      \"center_at\": [\n        36.828427124746135,\n        11.740937500000058\n      ],\n      \"construction\": false,\n      \"end\": \"p38\",\n      \"end_at\": [\n        37.77123616632829,\n        12.90760416666672\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a19\",\n      \"radius\": 1.5000000000000568,\n      \"start\": \"p39\",\n      \"start_at\": [\n        36.82842712474618,\n        10.240937500000001\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p40\",\n      \"center_at\": [\n        34.000000000000036,\n        8.240937499999934\n      ],\n      \"construction\": false,\n      \"end\": \"p41\",\n      \"end_at\": [\n        34.0,\n        14.240937499999955\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a20\",\n      \"radius\": 6.000000000000096,\n      \"start\": \"p38\",\n      \"start_at\": [\n        37.77123616632829,\n        12.90760416666672\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p42\",\n      \"end_at\": [\n        26.876562500000013,\n        14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l15\",\n      \"start\": \"p41\",\n      \"start_at\": [\n        34.0,\n        14.240937499999955\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p43\",\n      \"center_at\": [\n        26.876562500000002,\n        24.240937500000015\n      ],\n      \"construction\": false,\n      \"end\": \"p42\",\n      \"end_at\": [\n        26.876562500000013,\n        14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a21\",\n      \"radius\": 9.99999999999999,\n      \"start\": \"p44\",\n      \"start_at\": [\n        16.876562500000013,\n        24.2409375\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p45\",\n      \"end_at\": [\n        16.876562500000013,\n        34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l16\",\n      \"start\": \"p44\",\n      \"start_at\": [\n        16.876562500000013,\n        24.2409375\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p46\",\n      \"center_at\": [\n        10.876562499999975,\n        34.00000000000003\n      ],\n      \"construction\": false,\n      \"end\": \"p47\",\n      \"end_at\": [\n        15.543229166666698,\n        37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a22\",\n      \"radius\": 6.000000000000037,\n      \"start\": \"p45\",\n      \"start_at\": [\n        16.876562500000013,\n        34.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p48\",\n      \"center_at\": [\n        14.376562500000018,\n        36.82842712474635\n      ],\n      \"construction\": false,\n      \"end\": \"p49\",\n      \"end_at\": [\n        12.876562500000128,\n        36.828427124746185\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a23\",\n      \"radius\": 1.4999999999999185,\n      \"start\": \"p47\",\n      \"start_at\": [\n        15.543229166666698,\n        37.771236166328265\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p50\",\n      \"end_at\": [\n        12.876562500000011,\n        14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l17\",\n      \"start\": \"p49\",\n      \"start_at\": [\n        12.876562500000128,\n        36.828427124746185\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"p51\",\n      \"center_at\": [\n        17.617187499999982,\n        14.981562500000015\n      ],\n      \"construction\": false,\n      \"end\": \"p52\",\n      \"end_at\": [\n        17.6171875,\n        10.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a24\",\n      \"radius\": 4.740624999999971,\n      \"start\": \"p50\",\n      \"start_at\": [\n        12.876562500000011,\n        14.981562499999995\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": false,\n      \"end\": \"p39\",\n      \"end_at\": [\n        36.82842712474618,\n        10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l18\",\n      \"start\": \"p52\",\n      \"start_at\": [\n        17.6171875,\n        10.240937500000015\n      ],\n      \"type\": \"line\"\n    }\n  ],\n  \"dof\": 26,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 1,\n  \"links\": [\n    {\n      \"id\": \"j1\",\n      \"kind\": \"project\",\n      \"source\": {\n        \"name\": \"y\",\n        \"type\": \"sketch_axis\"\n      }\n    },\n    {\n      \"id\": \"j2\",\n      \"kind\": \"project\",\n      \"source\": {\n        \"name\": \"x\",\n        \"type\": \"sketch_axis\"\n      }\n    }\n  ],\n  \"name\": \"Guide quadrants\",\n  \"planar_dof\": 26,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      -0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -36.82842712474612,\n        -11.740937500000058\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.center\",\n      \"link\": null,\n      \"world\": [\n        -36.82842712474612,\n        -0.0,\n        -11.740937500000058\n      ]\n    },\n    {\n      \"at\": [\n        -36.82842712474619,\n        -10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.start\",\n      \"link\": null,\n      \"world\": [\n        -36.82842712474619,\n        -0.0,\n        -10.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        -37.77123616632829,\n        -12.90760416666671\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.end\",\n      \"link\": null,\n      \"world\": [\n        -37.77123616632829,\n        -0.0,\n        -12.90760416666671\n      ]\n    },\n    {\n      \"at\": [\n        -34.00000000000002,\n        -8.240937499999927\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2.center\",\n      \"link\": null,\n      \"world\": [\n        -34.00000000000002,\n        -0.0,\n        -8.240937499999927\n      ]\n    },\n    {\n      \"at\": [\n        -34.0,\n        -14.240937499999962\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a2.end\",\n      \"link\": null,\n      \"world\": [\n        -34.0,\n        -0.0,\n        -14.240937499999962\n      ]\n    },\n    {\n      \"at\": [\n        -26.8765625,\n        -14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.end\",\n      \"link\": null,\n      \"world\": [\n        -26.8765625,\n        -0.0,\n        -14.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        -26.87656250000001,\n        -24.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3.center\",\n      \"link\": null,\n      \"world\": [\n        -26.87656250000001,\n        -0.0,\n        -24.240937500000015\n      ]\n    },\n    {\n      \"at\": [\n        -16.8765625,\n        -24.2409375\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a3.start\",\n      \"link\": null,\n      \"world\": [\n        -16.8765625,\n        -0.0,\n        -24.2409375\n      ]\n    },\n    {\n      \"at\": [\n        -16.8765625,\n        -34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l2.end\",\n      \"link\": null,\n      \"world\": [\n        -16.8765625,\n        -0.0,\n        -34.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.876562499999979,\n        -34.00000000000003\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a4.center\",\n      \"link\": null,\n      \"world\": [\n        -10.876562499999979,\n        -0.0,\n        -34.00000000000003\n      ]\n    },\n    {\n      \"at\": [\n        -15.543229166666684,\n        -37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a4.end\",\n      \"link\": null,\n      \"world\": [\n        -15.543229166666684,\n        -0.0,\n        -37.771236166328265\n      ]\n    },\n    {\n      \"at\": [\n        -14.376562500000022,\n        -36.82842712474635\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a5.center\",\n      \"link\": null,\n      \"world\": [\n        -14.376562500000022,\n        -0.0,\n        -36.82842712474635\n      ]\n    },\n    {\n      \"at\": [\n        -12.876562500000139,\n        -36.828427124746185\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a5.end\",\n      \"link\": null,\n      \"world\": [\n        -12.876562500000139,\n        -0.0,\n        -36.828427124746185\n      ]\n    },\n    {\n      \"at\": [\n        -12.8765625,\n        -14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l3.end\",\n      \"link\": null,\n      \"world\": [\n        -12.8765625,\n        -0.0,\n        -14.981562499999995\n      ]\n    },\n    {\n      \"at\": [\n        -17.61718749999999,\n        -14.981562500000004\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a6.center\",\n      \"link\": null,\n      \"world\": [\n        -17.61718749999999,\n        -0.0,\n        -14.981562500000004\n      ]\n    },\n    {\n      \"at\": [\n        -17.6171875,\n        -10.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a6.end\",\n      \"link\": null,\n      \"world\": [\n        -17.6171875,\n        -0.0,\n        -10.240937500000015\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        -100.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p1\",\n      \"link\": \"j1\",\n      \"world\": [\n        0.0,\n        0.0,\n        -100.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        100.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p2\",\n      \"link\": \"j1\",\n      \"world\": [\n        0.0,\n        0.0,\n        100.0\n      ]\n    },\n    {\n      \"at\": [\n        36.82842712474612,\n        -11.740937500000058\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p3\",\n      \"link\": null,\n      \"world\": [\n        36.82842712474612,\n        0.0,\n        -11.740937500000058\n      ]\n    },\n    {\n      \"at\": [\n        36.82842712474619,\n        -10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p4\",\n      \"link\": null,\n      \"world\": [\n        36.82842712474619,\n        0.0,\n        -10.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        37.77123616632829,\n        -12.90760416666672\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p5\",\n      \"link\": null,\n      \"world\": [\n        37.77123616632829,\n        0.0,\n        -12.90760416666672\n      ]\n    },\n    {\n      \"at\": [\n        34.00000000000002,\n        -8.240937499999934\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p6\",\n      \"link\": null,\n      \"world\": [\n        34.00000000000002,\n        0.0,\n        -8.240937499999934\n      ]\n    },\n    {\n      \"at\": [\n        34.0,\n        -14.240937499999955\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p7\",\n      \"link\": null,\n      \"world\": [\n        34.0,\n        0.0,\n        -14.240937499999955\n      ]\n    },\n    {\n      \"at\": [\n        26.8765625,\n        -14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p8\",\n      \"link\": null,\n      \"world\": [\n        26.8765625,\n        0.0,\n        -14.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        26.87656250000001,\n        -24.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p9\",\n      \"link\": null,\n      \"world\": [\n        26.87656250000001,\n        0.0,\n        -24.240937500000015\n      ]\n    },\n    {\n      \"at\": [\n        16.8765625,\n        -24.2409375\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p10\",\n      \"link\": null,\n      \"world\": [\n        16.8765625,\n        0.0,\n        -24.2409375\n      ]\n    },\n    {\n      \"at\": [\n        16.8765625,\n        -34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p11\",\n      \"link\": null,\n      \"world\": [\n        16.8765625,\n        0.0,\n        -34.0\n      ]\n    },\n    {\n      \"at\": [\n        10.876562499999979,\n        -34.00000000000003\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p12\",\n      \"link\": null,\n      \"world\": [\n        10.876562499999979,\n        0.0,\n        -34.00000000000003\n      ]\n    },\n    {\n      \"at\": [\n        15.543229166666684,\n        -37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p13\",\n      \"link\": null,\n      \"world\": [\n        15.543229166666684,\n        0.0,\n        -37.771236166328265\n      ]\n    },\n    {\n      \"at\": [\n        14.376562500000022,\n        -36.82842712474635\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p14\",\n      \"link\": null,\n      \"world\": [\n        14.376562500000022,\n        0.0,\n        -36.82842712474635\n      ]\n    },\n    {\n      \"at\": [\n        12.876562500000139,\n        -36.828427124746185\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p15\",\n      \"link\": null,\n      \"world\": [\n        12.876562500000139,\n        0.0,\n        -36.828427124746185\n      ]\n    },\n    {\n      \"at\": [\n        12.8765625,\n        -14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p16\",\n      \"link\": null,\n      \"world\": [\n        12.8765625,\n        0.0,\n        -14.981562499999995\n      ]\n    },\n    {\n      \"at\": [\n        17.61718749999999,\n        -14.981562500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p17\",\n      \"link\": null,\n      \"world\": [\n        17.61718749999999,\n        0.0,\n        -14.981562500000015\n      ]\n    },\n    {\n      \"at\": [\n        17.6171875,\n        -10.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p18\",\n      \"link\": null,\n      \"world\": [\n        17.6171875,\n        0.0,\n        -10.240937500000015\n      ]\n    },\n    {\n      \"at\": [\n        -100.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p19\",\n      \"link\": \"j2\",\n      \"world\": [\n        -100.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        100.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p20\",\n      \"link\": \"j2\",\n      \"world\": [\n        100.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -36.82842712474612,\n        11.740937500000058\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p21\",\n      \"link\": null,\n      \"world\": [\n        -36.82842712474612,\n        0.0,\n        11.740937500000058\n      ]\n    },\n    {\n      \"at\": [\n        -36.82842712474619,\n        10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p22\",\n      \"link\": null,\n      \"world\": [\n        -36.82842712474619,\n        0.0,\n        10.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        -37.77123616632829,\n        12.90760416666671\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p23\",\n      \"link\": null,\n      \"world\": [\n        -37.77123616632829,\n        0.0,\n        12.90760416666671\n      ]\n    },\n    {\n      \"at\": [\n        -34.000000000000036,\n        8.240937499999927\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p24\",\n      \"link\": null,\n      \"world\": [\n        -34.000000000000036,\n        0.0,\n        8.240937499999927\n      ]\n    },\n    {\n      \"at\": [\n        -34.0,\n        14.240937499999962\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p25\",\n      \"link\": null,\n      \"world\": [\n        -34.0,\n        0.0,\n        14.240937499999962\n      ]\n    },\n    {\n      \"at\": [\n        -26.876562500000013,\n        14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p26\",\n      \"link\": null,\n      \"world\": [\n        -26.876562500000013,\n        0.0,\n        14.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        -26.876562500000002,\n        24.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p27\",\n      \"link\": null,\n      \"world\": [\n        -26.876562500000002,\n        0.0,\n        24.240937500000015\n      ]\n    },\n    {\n      \"at\": [\n        -16.876562500000013,\n        24.2409375\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p28\",\n      \"link\": null,\n      \"world\": [\n        -16.876562500000013,\n        0.0,\n        24.2409375\n      ]\n    },\n    {\n      \"at\": [\n        -16.876562500000013,\n        34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p29\",\n      \"link\": null,\n      \"world\": [\n        -16.876562500000013,\n        0.0,\n        34.0\n      ]\n    },\n    {\n      \"at\": [\n        -10.876562499999975,\n        34.00000000000003\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p30\",\n      \"link\": null,\n      \"world\": [\n        -10.876562499999975,\n        0.0,\n        34.00000000000003\n      ]\n    },\n    {\n      \"at\": [\n        -15.543229166666698,\n        37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p31\",\n      \"link\": null,\n      \"world\": [\n        -15.543229166666698,\n        0.0,\n        37.771236166328265\n      ]\n    },\n    {\n      \"at\": [\n        -14.376562500000018,\n        36.82842712474635\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p32\",\n      \"link\": null,\n      \"world\": [\n        -14.376562500000018,\n        0.0,\n        36.82842712474635\n      ]\n    },\n    {\n      \"at\": [\n        -12.876562500000128,\n        36.828427124746185\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p33\",\n      \"link\": null,\n      \"world\": [\n        -12.876562500000128,\n        0.0,\n        36.828427124746185\n      ]\n    },\n    {\n      \"at\": [\n        -12.876562500000011,\n        14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p34\",\n      \"link\": null,\n      \"world\": [\n        -12.876562500000011,\n        0.0,\n        14.981562499999995\n      ]\n    },\n    {\n      \"at\": [\n        -17.617187499999982,\n        14.981562500000004\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p35\",\n      \"link\": null,\n      \"world\": [\n        -17.617187499999982,\n        0.0,\n        14.981562500000004\n      ]\n    },\n    {\n      \"at\": [\n        -17.6171875,\n        10.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p36\",\n      \"link\": null,\n      \"world\": [\n        -17.6171875,\n        0.0,\n        10.240937500000015\n      ]\n    },\n    {\n      \"at\": [\n        36.828427124746135,\n        11.740937500000058\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p37\",\n      \"link\": null,\n      \"world\": [\n        36.828427124746135,\n        0.0,\n        11.740937500000058\n      ]\n    },\n    {\n      \"at\": [\n        37.77123616632829,\n        12.90760416666672\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p38\",\n      \"link\": null,\n      \"world\": [\n        37.77123616632829,\n        0.0,\n        12.90760416666672\n      ]\n    },\n    {\n      \"at\": [\n        36.82842712474618,\n        10.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p39\",\n      \"link\": null,\n      \"world\": [\n        36.82842712474618,\n        0.0,\n        10.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        34.000000000000036,\n        8.240937499999934\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p40\",\n      \"link\": null,\n      \"world\": [\n        34.000000000000036,\n        0.0,\n        8.240937499999934\n      ]\n    },\n    {\n      \"at\": [\n        34.0,\n        14.240937499999955\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p41\",\n      \"link\": null,\n      \"world\": [\n        34.0,\n        0.0,\n        14.240937499999955\n      ]\n    },\n    {\n      \"at\": [\n        26.876562500000013,\n        14.240937500000001\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p42\",\n      \"link\": null,\n      \"world\": [\n        26.876562500000013,\n        0.0,\n        14.240937500000001\n      ]\n    },\n    {\n      \"at\": [\n        26.876562500000002,\n        24.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p43\",\n      \"link\": null,\n      \"world\": [\n        26.876562500000002,\n        0.0,\n        24.240937500000015\n      ]\n    },\n    {\n      \"at\": [\n        16.876562500000013,\n        24.2409375\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p44\",\n      \"link\": null,\n      \"world\": [\n        16.876562500000013,\n        0.0,\n        24.2409375\n      ]\n    },\n    {\n      \"at\": [\n        16.876562500000013,\n        34.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p45\",\n      \"link\": null,\n      \"world\": [\n        16.876562500000013,\n        0.0,\n        34.0\n      ]\n    },\n    {\n      \"at\": [\n        10.876562499999975,\n        34.00000000000003\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p46\",\n      \"link\": null,\n      \"world\": [\n        10.876562499999975,\n        0.0,\n        34.00000000000003\n      ]\n    },\n    {\n      \"at\": [\n        15.543229166666698,\n        37.771236166328265\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p47\",\n      \"link\": null,\n      \"world\": [\n        15.543229166666698,\n        0.0,\n        37.771236166328265\n      ]\n    },\n    {\n      \"at\": [\n        14.376562500000018,\n        36.82842712474635\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p48\",\n      \"link\": null,\n      \"world\": [\n        14.376562500000018,\n        0.0,\n        36.82842712474635\n      ]\n    },\n    {\n      \"at\": [\n        12.876562500000128,\n        36.828427124746185\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p49\",\n      \"link\": null,\n      \"world\": [\n        12.876562500000128,\n        0.0,\n        36.828427124746185\n      ]\n    },\n    {\n      \"at\": [\n        12.876562500000011,\n        14.981562499999995\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p50\",\n      \"link\": null,\n      \"world\": [\n        12.876562500000011,\n        0.0,\n        14.981562499999995\n      ]\n    },\n    {\n      \"at\": [\n        17.617187499999982,\n        14.981562500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p51\",\n      \"link\": null,\n      \"world\": [\n        17.617187499999982,\n        0.0,\n        14.981562500000015\n      ]\n    },\n    {\n      \"at\": [\n        17.6171875,\n        10.240937500000015\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"p52\",\n      \"link\": null,\n      \"world\": [\n        17.6171875,\n        0.0,\n        10.240937500000015\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 208.7606851328501,\n      \"centroid_sketch\": [\n        -20.224879933842836,\n        -18.80200630727441\n      ],\n      \"curves\": [\n        \"a1\",\n        \"a2\",\n        \"l1\",\n        \"a3\",\n        \"l2\",\n        \"a4\",\n        \"a5\",\n        \"l3\",\n        \"a6\",\n        \"l4\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    },\n    {\n      \"area_mm2\": 208.76068513284903,\n      \"centroid_sketch\": [\n        20.224879933842807,\n        -18.802006307274382\n      ],\n      \"curves\": [\n        \"a7\",\n        \"l9\",\n        \"a12\",\n        \"l8\",\n        \"a11\",\n        \"a10\",\n        \"l7\",\n        \"a9\",\n        \"l6\",\n        \"a8\"\n      ],\n      \"holes\": [],\n      \"index\": 1\n    },\n    {\n      \"area_mm2\": 208.76068513284883,\n      \"centroid_sketch\": [\n        -20.224879933842825,\n        18.802006307274414\n      ],\n      \"curves\": [\n        \"a13\",\n        \"l14\",\n        \"a18\",\n        \"l13\",\n        \"a17\",\n        \"a16\",\n        \"l12\",\n        \"a15\",\n        \"l11\",\n        \"a14\"\n      ],\n      \"holes\": [],\n      \"index\": 2\n    },\n    {\n      \"area_mm2\": 208.76068513285065,\n      \"centroid_sketch\": [\n        20.224879933842846,\n        18.80200630727441\n      ],\n      \"curves\": [\n        \"a19\",\n        \"a20\",\n        \"l15\",\n        \"a21\",\n        \"l16\",\n        \"a22\",\n        \"a23\",\n        \"l17\",\n        \"a24\",\n        \"l18\"\n      ],\n      \"holes\": [],\n      \"index\": 3\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      -0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/native-workers/worker-3/examples/hub75_closed_guide_False/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 20052,\n  \"cache_not_saved\": \"Model cache not saved: there are no evaluated bodies to cache; opening this design will rebuild its model.\",\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/native-workers/worker-3/examples/hub75_closed_guide_False/model.sc\",\n  \"warnings\": [\n    \"Model cache not saved: there are no evaluated bodies to cache; opening this design will rebuild its model.\"\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,224 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "fit_mm",
+      "expression": 0.25,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "wall_mm",
+      "expression": 4.0,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "size_mm",
+      "expression": 80.0,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "base_depth_mm",
+      "expression": 3.0,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "name": "Rounded cross base",
+      "plane": {
+        "origin": [
+          0,
+          -0.0,
+          0
+        ],
+        "x_dir": [
+          1,
+          0,
+          0
+        ],
+        "y_dir": [
+          0,
+          0,
+          1
+        ]
+      },
+      "frame": "component"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "(-((12.6265625 mm + fit_mm) + wall_mm))",
+          "(size_mm / 2)"
+        ],
+        [
+          "((12.6265625 mm + fit_mm) + wall_mm)",
+          "(size_mm / 2)"
+        ],
+        [
+          "((12.6265625 mm + fit_mm) + wall_mm)",
+          "((9.9909375 mm + fit_mm) + wall_mm)"
+        ],
+        [
+          "(size_mm / 2)",
+          "((9.9909375 mm + fit_mm) + wall_mm)"
+        ],
+        [
+          "(size_mm / 2)",
+          "(-((9.9909375 mm + fit_mm) + wall_mm))"
+        ],
+        [
+          "((12.6265625 mm + fit_mm) + wall_mm)",
+          "(-((9.9909375 mm + fit_mm) + wall_mm))"
+        ],
+        [
+          "((12.6265625 mm + fit_mm) + wall_mm)",
+          "(-(size_mm / 2))"
+        ],
+        [
+          "(-((12.6265625 mm + fit_mm) + wall_mm))",
+          "(-(size_mm / 2))"
+        ],
+        [
+          "(-((12.6265625 mm + fit_mm) + wall_mm))",
+          "(-((9.9909375 mm + fit_mm) + wall_mm))"
+        ],
+        [
+          "(-(size_mm / 2))",
+          "(-((9.9909375 mm + fit_mm) + wall_mm))"
+        ],
+        [
+          "(-(size_mm / 2))",
+          "((9.9909375 mm + fit_mm) + wall_mm)"
+        ],
+        [
+          "(-((12.6265625 mm + fit_mm) + wall_mm))",
+          "((9.9909375 mm + fit_mm) + wall_mm)"
+        ]
+      ],
+      "closed": true
+    }
+  },
+  {
+    "command": "sketch.fillet",
+    "params": {
+      "a": "l12",
+      "b": "l1",
+      "radius": "min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))"
+    }
+  },
+  {
+    "command": "sketch.fillet",
+    "params": {
+      "a": "l1",
+      "b": "l2",
+      "radius": "min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))"
+    }
+  },
+  {
+    "command": "sketch.fillet",
+    "params": {
+      "a": "l2",
+      "b": "l3",
+      "radius": "min(10 mm, ((((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) - 0.25 mm))"
+    }
+  },
+  {
+    "command": "sketch.fillet",
+    "params": {
+      "a": "l3",
+      "b": "l4",
+      "radius": "min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))"
+    }
+  },
+  {
+    "command": "sketch.fillet",
+    "params": {
+      "a": "l4",
+      "b": "l5",
+      "radius": "min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))"
+    }
+  },
+  {
+    "command": "sketch.fillet",
+    "params": {
+      "a": "l5",
+      "b": "l6",
+      "radius": "min(10 mm, ((((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) - 0.25 mm))"
+    }
+  },
+  {
+    "command": "sketch.fillet",
+    "params": {
+      "a": "l6",
+      "b": "l7",
+      "radius": "min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))"
+    }
+  },
+  {
+    "command": "sketch.fillet",
+    "params": {
+      "a": "l7",
+      "b": "l8",
+      "radius": "min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))"
+    }
+  },
+  {
+    "command": "sketch.fillet",
+    "params": {
+      "a": "l8",
+      "b": "l9",
+      "radius": "min(10 mm, ((((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) - 0.25 mm))"
+    }
+  },
+  {
+    "command": "sketch.fillet",
+    "params": {
+      "a": "l9",
+      "b": "l10",
+      "radius": "min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))"
+    }
+  },
+  {
+    "command": "sketch.fillet",
+    "params": {
+      "a": "l10",
+      "b": "l11",
+      "radius": "min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))"
+    }
+  },
+  {
+    "command": "sketch.fillet",
+    "params": {
+      "a": "l11",
+      "b": "l12",
+      "radius": "min(10 mm, ((((size_mm / 2) - max(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm))) - min(6 mm, (min(((12.6265625 mm + fit_mm) + wall_mm), ((9.9909375 mm + fit_mm) + wall_mm)) - 0.01 mm))) - 0.25 mm))"
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": 1,
+      "direction": "positive",
+      "operation": "new",
+      "distance": "base_depth_mm",
+      "body_name": "Center"
+    }
+  }
+]
