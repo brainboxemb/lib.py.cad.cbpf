@@ -1,40 +1,43 @@
-('/tmp/forge-step-6hdng5hh/dev/bin/python', '-m', 'pytest', '-p', 'forge_dev_tools.verification_collection', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration/backend/solidcraft', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration/forge', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration/extended', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration/retired', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/native_legacy', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration/test_docs.py', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration/test_docs_contract.py', '--junitxml=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/tests/integration.xml')
+('/tmp/forge-step-yezcco4i/dev/bin/python', '-m', 'pytest', '-p', 'forge_dev_tools.verification_collection', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration/backend/solidcraft', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration/forge', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration/extended', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration/retired', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/native_legacy', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration/test_docs.py', '--ignore=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration/test_docs_contract.py', '--junitxml=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/tests/integration.xml')
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0
 rootdir: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf
 configfile: pyproject.toml
 plugins: cov-6.1.1
-collected 218 items
+collected 266 items
 
 tests/integration/source/test_attachment_translation.py ..               [  0%]
 tests/integration/source/test_backend_core_contracts.py ..               [  1%]
-tests/integration/source/test_body_copy.py .                             [  2%]
+tests/integration/source/test_body_copy.py .                             [  1%]
 tests/integration/source/test_compensation_source.py .                   [  2%]
-tests/integration/source/test_component_properties_source.py .........   [  6%]
-tests/integration/source/test_composed_cut_pattern.py ...                [  8%]
-tests/integration/source/test_configuration_source.py .................. [ 16%]
-...................                                                      [ 25%]
-tests/integration/source/test_drawing_source.py ...                      [ 26%]
-tests/integration/source/test_fixed_rail_source.py .                     [ 27%]
-tests/integration/source/test_fixed_sheet_stub.py .                      [ 27%]
-tests/integration/source/test_forge_session_fixture.py ..                [ 28%]
-tests/integration/source/test_function_root.py .                         [ 28%]
-tests/integration/source/test_hinge_source.py ...................        [ 37%]
-tests/integration/source/test_hinge_stub.py ......                       [ 40%]
-tests/integration/source/test_hole_translation.py ........               [ 44%]
-tests/integration/source/test_imported_constants.py ..                   [ 44%]
-tests/integration/source/test_model_set.py ....................          [ 54%]
-tests/integration/source/test_parameter_publication.py ......            [ 56%]
-tests/integration/source/test_parameter_translation.py ..........        [ 61%]
-tests/integration/source/test_persistent_native_fixture.py .             [ 61%]
-tests/integration/source/test_root_parameter_binding.py .............    [ 67%]
-tests/integration/source/test_shared_backend_references.py ............. [ 73%]
-                                                                         [ 73%]
-tests/integration/source/test_sheet_bracket_selection_source.py .....    [ 76%]
-tests/integration/source/test_source_only.py ..                          [ 77%]
-tests/integration/test_example.py ...................................... [ 94%]
+tests/integration/source/test_component_properties_source.py .........   [  5%]
+tests/integration/source/test_composed_cut_pattern.py ...                [  6%]
+tests/integration/source/test_configuration_source.py .................. [ 13%]
+...................                                                      [ 20%]
+tests/integration/source/test_drawing_source.py ...                      [ 21%]
+tests/integration/source/test_fixed_rail_source.py .                     [ 22%]
+tests/integration/source/test_fixed_sheet_stub.py .                      [ 22%]
+tests/integration/source/test_forge_session_fixture.py ..                [ 23%]
+tests/integration/source/test_function_root.py .                         [ 23%]
+tests/integration/source/test_hinge_source.py ...................        [ 30%]
+tests/integration/source/test_hinge_stub.py ......                       [ 33%]
+tests/integration/source/test_hole_translation.py ........               [ 36%]
+tests/integration/source/test_imported_constants.py ..                   [ 36%]
+tests/integration/source/test_loader.py .....................            [ 44%]
+tests/integration/source/test_memory_compiler.py ....................... [ 53%]
+....                                                                     [ 54%]
+tests/integration/source/test_model_set.py ....................          [ 62%]
+tests/integration/source/test_parameter_publication.py ......            [ 64%]
+tests/integration/source/test_parameter_translation.py ..........        [ 68%]
+tests/integration/source/test_persistent_native_fixture.py .             [ 68%]
+tests/integration/source/test_root_parameter_binding.py .............    [ 73%]
+tests/integration/source/test_shared_backend_references.py ............. [ 78%]
+                                                                         [ 78%]
+tests/integration/source/test_sheet_bracket_selection_source.py .....    [ 80%]
+tests/integration/source/test_source_only.py ..                          [ 81%]
+tests/integration/test_example.py ...................................... [ 95%]
 .........                                                                [ 98%]
 tests/integration/test_face_extrusion.py ...                             [100%]
 
 - generated xml file: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/tests/integration.xml -
-============================= 218 passed in 2.08s ==============================
+============================= 266 passed in 3.28s ==============================

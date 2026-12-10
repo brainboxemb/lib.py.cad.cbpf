@@ -7355,114 +7355,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_loader.py",
-    "line": 12,
-    "test": "test_load_user_dimensions",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_loader.py",
-    "line": 34,
-    "test": "test_invalid_result",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_loader.py",
-    "line": 44,
-    "test": "test_missing_file",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_loader.py",
-    "line": 51,
-    "test": "test_shape_substitution",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_loader.py",
-    "line": 73,
-    "test": "test_loader_preserves_helpers_and_python_control_flow",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_loader.py",
-    "line": 94,
-    "test": "test_loader_rejects_parameter_reassignment",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_loader.py",
-    "line": 106,
-    "test": "test_num_diagnostics_and_dependency",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_loader.py",
-    "line": 124,
-    "test": "test_import_paths_nested_catalog",
-    "contract": "Given: Flat reusable files in the actual catalog's nested cbpf layout.\nWhen: Configure explicit, single-level and recursive patterns and load\na module-qualified component through the ordinary Python import.\nThen: The exact component parameters and dependent helper are available.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_loader.py",
-    "line": 172,
-    "test": "test_import_paths_isolate_same_module_name",
-    "contract": "Given: Two projects and a pre-existing module of the same name.\nWhen: Load models in both projects and change lookup precedence.\nThen: Each load uses its own source and restores the caller's cache.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_loader.py",
-    "line": 201,
-    "test": "test_import_paths_cleanup_on_model_failure",
-    "contract": "Given: A configured module and pre-existing same-name caller module.\nWhen: A model imports it and raises an exception.\nThen: Restore both the search path and caller module identity.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_loader.py",
-    "line": 223,
-    "test": "test_import_paths_validation_is_atomic",
-    "contract": "Given: One valid configured directory.\nWhen: An unmatched glob or file is configured instead.\nThen: Reject with a structured error without losing the previous paths.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_loader.py",
-    "line": 241,
-    "test": "test_import_paths_refuse_core_module_shadowing",
-    "contract": "Given: A configured flat file named cbpf.py.\nWhen: Load trusted model source.\nThen: Reject before replacing the library's own module.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_loft.py",
     "line": 14,
     "test": "test_loft_consumes_both_roots_and_preserves_symbolic_sections",
@@ -7538,96 +7430,6 @@
     "source": "tests/unit/test_logging.py",
     "line": 125,
     "test": "test_failed_native_session_cannot_continue",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_memory_compiler.py",
-    "line": 35,
-    "test": "test_file_and_memory_sources_match",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_memory_compiler.py",
-    "line": 43,
-    "test": "test_logical_source_name_and_encoding",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_memory_compiler.py",
-    "line": 54,
-    "test": "test_memory_parameter_diagnostic_preserves_source_name",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_memory_compiler.py",
-    "line": 67,
-    "test": "test_memory_warnings_use_injected_logger",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_memory_compiler.py",
-    "line": 84,
-    "test": "test_memory_errors_have_logical_location",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_memory_compiler.py",
-    "line": 92,
-    "test": "test_memory_compile_needs_no_application_io",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_memory_compiler.py",
-    "line": 113,
-    "test": "test_minimal_warning_sink",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_memory_compiler.py",
-    "line": 130,
-    "test": "test_public_source_loader_text_and_bytes",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_memory_compiler.py",
-    "line": 139,
-    "test": "test_source_string_is_never_a_path",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_memory_compiler.py",
-    "line": 154,
-    "test": "test_public_source_api_without_standalone_imports",
     "contract": "",
     "documentation_status": "legacy-pending"
   },
@@ -9015,6 +8817,204 @@
     "line": 13,
     "test": "test_imported_component_fixed_constants",
     "contract": "Given: A normal imported geometry class with plain fixed constants.\nWhen: Load either selected local component root.\nThen: Only the two inputs are editable and derived geometry stays symbolic.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_loader.py",
+    "line": 14,
+    "test": "test_load_user_dimensions",
+    "contract": "Given: A file declaring a box with a calculated length.\nWhen: Load the file through Forge.\nThen: Return the neutral box geometry of 14 by 4 by 3 mm.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_loader.py",
+    "line": 40,
+    "test": "test_invalid_result",
+    "contract": "Given: Eight model sources with missing or invalid roots, imports or dimensions.\nWhen: Load each source from a file.\nThen: Report the expected error code and the actual source path.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_loader.py",
+    "line": 54,
+    "test": "test_missing_file",
+    "contract": "Given: A path to an absent model file.\nWhen: Load that file through Forge.\nThen: Report MODEL_FILE_NOT_FOUND with a FileNotFoundError cause.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_loader.py",
+    "line": 65,
+    "test": "test_shape_substitution",
+    "contract": "Given: A model defining a subclass of the public shape representation.\nWhen: Load the subclass instance from a file.\nThen: Return the specified 2 by 3 by 4 mm box at the origin.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_loader.py",
+    "line": 91,
+    "test": "test_loader_preserves_helpers_and_python_control_flow",
+    "contract": "Given: A script using a local helper, a loop and an editable width.\nWhen: Load and evaluate the model.\nThen: Return the specified 62 by 4 by 3 mm box.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_loader.py",
+    "line": 116,
+    "test": "test_loader_rejects_parameter_reassignment",
+    "contract": "Given: An editable width followed by one of three assignments.\nWhen: Load each modified script.\nThen: Reject reassignment and report line 3.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_loader.py",
+    "line": 132,
+    "test": "test_num_diagnostics_and_dependency",
+    "contract": "Given: Two editable dimensions used through symbolic and numeric access.\nWhen: Load the box and capture diagnostic messages.\nThen: Publish only width_mm and report partial and absent dependencies.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_loader.py",
+    "line": 154,
+    "test": "test_import_paths_nested_catalog",
+    "contract": "Given: Flat reusable files in the actual catalog's nested cbpf layout.\nWhen: Configure explicit, single-level and recursive patterns and load\na module-qualified component through the ordinary Python import.\nThen: The exact component parameters and dependent helper are available.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_loader.py",
+    "line": 202,
+    "test": "test_import_paths_isolate_same_module_name",
+    "contract": "Given: Two projects and a pre-existing module of the same name.\nWhen: Load models in both projects and change lookup precedence.\nThen: Each load uses its own source and restores the caller's cache.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_loader.py",
+    "line": 231,
+    "test": "test_import_paths_cleanup_on_model_failure",
+    "contract": "Given: A configured module and pre-existing same-name caller module.\nWhen: A model imports it and raises an exception.\nThen: Restore both the search path and caller module identity.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_loader.py",
+    "line": 253,
+    "test": "test_import_paths_validation_is_atomic",
+    "contract": "Given: One valid configured directory.\nWhen: An unmatched glob or file is configured instead.\nThen: Reject with a structured error without losing the previous paths.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_loader.py",
+    "line": 271,
+    "test": "test_import_paths_refuse_core_module_shadowing",
+    "contract": "Given: A configured flat file named cbpf.py.\nWhen: Load trusted model source.\nThen: Reject before replacing the library's own module.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_memory_compiler.py",
+    "line": 35,
+    "test": "test_file_and_memory_sources_match",
+    "contract": "Given: Fifteen example models and their checked-in expected IR.\nWhen: Load each model from disk and from its bytes.\nThen: Both results equal the independent expected IR.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_memory_compiler.py",
+    "line": 47,
+    "test": "test_logical_source_name_and_encoding",
+    "contract": "Given: Latin-1 source bytes with an explicit logical filename.\nWhen: Compile directly from the bytes.\nThen: Preserve the logical filename and decode the name caf\u00e9.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_memory_compiler.py",
+    "line": 62,
+    "test": "test_memory_parameter_diagnostic_preserves_source_name",
+    "contract": "Given: Memory source with a reassigned editable width on line 3.\nWhen: Compile it using a logical filename.\nThen: Report PARAMETER_REASSIGNMENT at that filename and line.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_memory_compiler.py",
+    "line": 79,
+    "test": "test_memory_warnings_use_injected_logger",
+    "contract": "Given: Memory source with an unused editable width and an injected logger.\nWhen: Compile the source and capture log messages.\nThen: Report the unused parameter through the logger.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_memory_compiler.py",
+    "line": 100,
+    "test": "test_memory_errors_have_logical_location",
+    "contract": "Given: Four invalid memory sources and their expected error locations.\nWhen: Compile each with a document URI.\nThen: Report the expected diagnostic code, URI and line.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_memory_compiler.py",
+    "line": 112,
+    "test": "test_memory_compile_needs_no_application_io",
+    "contract": "Given: A self-contained model and guards against file and process access.\nWhen: Compile the model from bytes.\nThen: Return the expected box length without invoking application I/O.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_memory_compiler.py",
+    "line": 137,
+    "test": "test_minimal_warning_sink",
+    "contract": "Given: A minimal warning sink and a model with an unused parameter.\nWhen: Compile the model using that sink.\nThen: Record the single expected warning.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_memory_compiler.py",
+    "line": 159,
+    "test": "test_public_source_loader_text_and_bytes",
+    "contract": "Given: Equivalent model source as text and bytes.\nWhen: Load both through the public Forge API.\nThen: Return identical neutral model representations.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_memory_compiler.py",
+    "line": 172,
+    "test": "test_source_string_is_never_a_path",
+    "contract": "Given: A model file and its path represented as text and as a Path.\nWhen: Pass both paths to the public source loader, then load actual source.\nThen: Reject path inputs and produce equal IR for valid file and text loads.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_memory_compiler.py",
+    "line": 191,
+    "test": "test_public_source_api_without_standalone_imports",
+    "contract": "Given: A fresh Python process that disallows logging and pathlib imports.\nWhen: Load a box through the public source API.\nThen: The subprocess succeeds and checks the expected box length.",
     "documentation_status": "documented"
   },
   {
