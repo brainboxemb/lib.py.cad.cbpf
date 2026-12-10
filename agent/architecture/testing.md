@@ -6,9 +6,9 @@ the required behavior. A test is useful only when its input, action,
 independent expectation and result can be understood.
 
 For CI execution, selection and publication, see the
-[development workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/docs/dhf/architecture/development.md#continuous-integration-ci).
+[development workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/development.md#continuous-integration-ci).
 For the relationship between specifications, tests and observed results,
-see [traceability](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/docs/dhf/architecture/traceability.md).
+see [traceability](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/traceability.md).
 
 ## 1. Test boundaries
 
@@ -96,7 +96,7 @@ tests/
   tube_geometry.py              Independent volume calculation for retired Tube tests
 ```
 
-The [qualification inventory](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/qualification.yml) assigns every
+The [qualification inventory](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/tests/qualification.yml) assigns every
 CAD module to exactly one scope: primary, Extended or retired. The legacy
 list identifies modules whose ownership has not yet been reviewed. Legacy
 does not mean disabled; primary legacy cases still execute. Module
@@ -107,25 +107,25 @@ are selected separately by the documentation qualification stages; they are
 not part of ordinary source integration. Their fixed paths are part of the
 current runner contract.
 
-The shared [pytest fixtures](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/tests/conftest.py) own model workspaces,
+The shared [pytest fixtures](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/tests/conftest.py) own model workspaces,
 SolidCraft session lifetimes, explicit command queries and evidence writing.
 Source-only tests do not request the runtime batch. A CAD test requesting a
 workspace activates the worker's runtime batch; each ordinary session opens
 and closes its own adapter and writes its observed trace. Only tests that
 explicitly request a persistent build or verify role share a session, and
 that session must pass the existing empty-model reset before use. The
-[fixture inputs](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6327d9855773593886a6780d7fa180ab93bd1bbd/tests/fixtures) are not executable test modules.
-The [Tube volume calculation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/tests/tube_geometry.py) remains an
+[fixture inputs](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/tests/fixtures) are not executable test modules.
+The [Tube volume calculation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/tests/tube_geometry.py) remains an
 independent expectation for the preserved retired Tube tests, not an active
 primary test or a product geometry implementation.
 
 | Authority | Question it answers |
 | --- | --- |
 | Test source and pytest collection | Which concrete cases exist? |
-| [ci.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/ci.yml) | Which layers must pass? |
-| [qualification.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/qualification.yml) | Which CAD cases belong to each scope? |
-| [build.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/build.yml) | Which cases are requested for temporary feedback? |
-| [Verification criteria](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/docs/dhf/verification/authoring.md) and `pytest.mark.verifies` | What does this test claim to prove? |
+| [ci.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/ci.yml) | Which layers must pass? |
+| [qualification.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/tests/qualification.yml) | Which CAD cases belong to each scope? |
+| [build.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/build.yml) | Which cases are requested for temporary feedback? |
+| [Verification criteria](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/verification/authoring.md) and `pytest.mark.verifies` | What does this test claim to prove? |
 | Qualification manifest and JUnit | What actually ran and what happened? |
 
 ## 4. Write a readable test
@@ -146,9 +146,9 @@ a second implementation of the operation under test. Prefer direct
 expressions over generic test frameworks. Parameterize genuinely identical
 behavior with distinct inputs; give ambiguous cases readable IDs.
 
-The actual [Box geometry test](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/tests/integration/backend/solidcraft/test_adapter_box.py)
+The actual [Box geometry test](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/tests/integration/backend/solidcraft/test_adapter_box.py)
 demonstrates the adapter boundary. Its criterion is
-[VER-BOX-NATIVE-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/docs/dhf/verification/primitives3d/box.yml).
+[VER-BOX-NATIVE-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/verification/primitives3d/box.yml).
 
 ```python
 @pytest.mark.verifies("VER-BOX-NATIVE-GEOMETRY", id="TEST-BOX-NATIVE-GEOMETRY")
@@ -199,7 +199,7 @@ second test registry.
 | Hole | Size, options, entry validation, exact receiver and serialized command | Blind/through removal, actual face entry, named patterns, receiver isolation and persisted edits |
 | Shell | Opening/thickness validation, command binding and face identity | Annular volume, impossible wall rejection, saved wall/height edits and actual shell-relative attachment/rim geometry |
 
-The [verification sources](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6327d9855773593886a6780d7fa180ab93bd1bbd/docs/dhf/verification) own detailed methods and
+The [verification sources](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/verification) own detailed methods and
 acceptance values. A test without a declared relationship is not proof of
 an identified VER merely because it passed. A test with a relationship
 still needs review of its assertions. Never add links just to increase
@@ -225,7 +225,7 @@ executed lines are correct.
 
 The static review validates module responsibility, ordered Given/When/Then
 descriptions and direct import boundaries in owned test directories.
-The [test layout implementation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/modules/verification/src/forge_dev_tools/test_layout.py)
+The [test layout implementation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/modules/verification/src/forge_dev_tools/test_layout.py)
 writes `tests/review-inventory.json` with source location, owner, scope,
 function description and documentation status. Legacy files remain visible.
 
@@ -233,4 +233,4 @@ This check cannot establish whether the description is meaningful, the
 assertion is independent, or a test is redundant. Those are engineering
 review questions. The relationship validator checks explicit IDs and
 joins the actual collection and JUnit records to the exact source SHA.
-See [traceability](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/docs/dhf/architecture/traceability.md) for what the published evidence means.
+See [traceability](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/traceability.md) for what the published evidence means.
