@@ -15,9 +15,9 @@ Model source examples/component_parameter_model/model.py
 from cbpf import Box, component @component class Plate: width_mm = 60 depth_mm = 40 height_mm = 10 def build(self): return Box(self.width_mm, self.depth_mm, self.height_mm) model = Plate(width_mm=80) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 80 mm depth_mm 40 mm height_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Plate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 40 }, &#34;name&#34;: &#34;depth_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 40 }, &#34;name&#34;: &#34;depth_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 32000 Min: [-40,-20,-5]
-Max: [40,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 5 ], &#34;minimum&#34;: [ -40, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 32000 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 20, 5 ], &#34;minimum&#34;: [ -50, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 39999.99999999999 } ], &#34;execution_id&#34;: &#34;7201fafa-0ea3-4c3e-9236-d2c11b0e6c41&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
-Source revision: 0f5cc57ea2c74ef18685284f07952404f7eb1595
-Original execution: 3ef77197f8120485c744ef0f6cd4c51e842e302d · Adoption evidence." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/component-parameter-model/" itemprop="url" />
+Max: [40,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 5 ], &#34;minimum&#34;: [ -40, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 32000 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 20, 5 ], &#34;minimum&#34;: [ -50, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 39999.99999999999 } ], &#34;execution_id&#34;: &#34;ed30edb3-3e87-4c27-8202-65da4f9eb34a&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
+Source revision: 6327d9855773593886a6780d7fa180ab93bd1bbd
+Original execution: 95a65ed31e8e61020e85e3ebc6528e119d164d13 · Adoption evidence." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/component-parameter-model/" itemprop="url" />
 
 <meta property="og:title" content="Editable class-based plate">
 <meta
@@ -658,7 +658,7 @@ model = Plate(width_mm=80)
       &#34;volume_mm3&#34;: 39999.99999999999
     }
   ],
-  &#34;execution_id&#34;: &#34;7201fafa-0ea3-4c3e-9236-d2c11b0e6c41&#34;,
+  &#34;execution_id&#34;: &#34;ed30edb3-3e87-4c27-8202-65da4f9eb34a&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -669,8 +669,8 @@ model = Plate(width_mm=80)
   
   Qualification context
   step0136 · passed (adopted)
-  Source revision: 0f5cc57ea2c74ef18685284f07952404f7eb1595
-  Original execution: 3ef77197f8120485c744ef0f6cd4c51e842e302d · Adoption evidence.
+  Source revision: 6327d9855773593886a6780d7fa180ab93bd1bbd
+  Original execution: 95a65ed31e8e61020e85e3ebc6528e119d164d13 · Adoption evidence.
   
 
     
@@ -692,9 +692,9 @@ Model source examples/component_parameter_model/model.py
 from cbpf import Box, component @component class Plate: width_mm = 60 depth_mm = 40 height_mm = 10 def build(self): return Box(self.width_mm, self.depth_mm, self.height_mm) model = Plate(width_mm=80) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 80 mm depth_mm 40 mm height_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Plate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 40 }, &#34;name&#34;: &#34;depth_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 40 }, &#34;name&#34;: &#34;depth_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 32000 Min: [-40,-20,-5]
-Max: [40,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 5 ], &#34;minimum&#34;: [ -40, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 32000 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 20, 5 ], &#34;minimum&#34;: [ -50, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 39999.99999999999 } ], &#34;execution_id&#34;: &#34;7201fafa-0ea3-4c3e-9236-d2c11b0e6c41&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
-Source revision: 0f5cc57ea2c74ef18685284f07952404f7eb1595
-Original execution: 3ef77197f8120485c744ef0f6cd4c51e842e302d · Adoption evidence.">
+Max: [40,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 5 ], &#34;minimum&#34;: [ -40, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 32000 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 20, 5 ], &#34;minimum&#34;: [ -50, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 39999.99999999999 } ], &#34;execution_id&#34;: &#34;ed30edb3-3e87-4c27-8202-65da4f9eb34a&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
+Source revision: 6327d9855773593886a6780d7fa180ab93bd1bbd
+Original execution: 95a65ed31e8e61020e85e3ebc6528e119d164d13 · Adoption evidence.">
 	<meta itemprop="wordCount" content="765">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Editable class-based plate">
@@ -704,9 +704,9 @@ Model source examples/component_parameter_model/model.py
 from cbpf import Box, component @component class Plate: width_mm = 60 depth_mm = 40 height_mm = 10 def build(self): return Box(self.width_mm, self.depth_mm, self.height_mm) model = Plate(width_mm=80) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 80 mm depth_mm 40 mm height_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Plate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 40 }, &#34;name&#34;: &#34;depth_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 80 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 40 }, &#34;name&#34;: &#34;depth_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 32000 Min: [-40,-20,-5]
-Max: [40,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 5 ], &#34;minimum&#34;: [ -40, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 32000 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 20, 5 ], &#34;minimum&#34;: [ -50, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 39999.99999999999 } ], &#34;execution_id&#34;: &#34;7201fafa-0ea3-4c3e-9236-d2c11b0e6c41&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
-Source revision: 0f5cc57ea2c74ef18685284f07952404f7eb1595
-Original execution: 3ef77197f8120485c744ef0f6cd4c51e842e302d · Adoption evidence.">
+Max: [40,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 5 ], &#34;minimum&#34;: [ -40, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 32000 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 20, 5 ], &#34;minimum&#34;: [ -50, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 39999.99999999999 } ], &#34;execution_id&#34;: &#34;ed30edb3-3e87-4c27-8202-65da4f9eb34a&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0136 · passed (adopted)
+Source revision: 6327d9855773593886a6780d7fa180ab93bd1bbd
+Original execution: 95a65ed31e8e61020e85e3ebc6528e119d164d13 · Adoption evidence.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
@@ -1235,7 +1235,7 @@ Original execution: 3ef77197f8120485c744ef0f6cd4c51e842e302d · Adoption evidenc
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/34f6bc4635a8a6184eccc71ac233a13d5e337672/current/step0136/examples/component_parameter_model/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/34f6bc4635a8a6184eccc71ac233a13d5e337672/current/step0136/examples/component_parameter_model/preview.png" alt="Native preview of Editable class-based plate" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/83c8df2e0120916a37d58598d18e41f655245e3d/current/step0136/examples/component_parameter_model/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/83c8df2e0120916a37d58598d18e41f655245e3d/current/step0136/examples/component_parameter_model/preview.png" alt="Native preview of Editable class-based plate" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1677,7 +1677,7 @@ Original execution: 3ef77197f8120485c744ef0f6cd4c51e842e302d · Adoption evidenc
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/examples/component_parameter_model/model.py"><code>examples/component_parameter_model/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/examples/component_parameter_model/model.py"><code>examples/component_parameter_model/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">component</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
@@ -1860,19 +1860,19 @@ Original execution: 3ef77197f8120485c744ef0f6cd4c51e842e302d · Adoption evidenc
       "volume_mm3": 39999.99999999999
     }
   ],
-  "execution_id": "7201fafa-0ea3-4c3e-9236-d2c11b0e6c41",
+  "execution_id": "ed30edb3-3e87-4c27-8202-65da4f9eb34a",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/34f6bc4635a8a6184eccc71ac233a13d5e337672/current/step0136/examples/component_parameter_model/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/34f6bc4635a8a6184eccc71ac233a13d5e337672/current/step0136/examples/component_parameter_model/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/34f6bc4635a8a6184eccc71ac233a13d5e337672/current/step0136/examples/component_parameter_model/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/34f6bc4635a8a6184eccc71ac233a13d5e337672/current/step0136/examples/component_parameter_model/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/34f6bc4635a8a6184eccc71ac233a13d5e337672/current/step0136/examples/component_parameter_model/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/34f6bc4635a8a6184eccc71ac233a13d5e337672/current/step0136/examples/component_parameter_model/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/83c8df2e0120916a37d58598d18e41f655245e3d/current/step0136/examples/component_parameter_model/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/83c8df2e0120916a37d58598d18e41f655245e3d/current/step0136/examples/component_parameter_model/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/83c8df2e0120916a37d58598d18e41f655245e3d/current/step0136/examples/component_parameter_model/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/83c8df2e0120916a37d58598d18e41f655245e3d/current/step0136/examples/component_parameter_model/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/83c8df2e0120916a37d58598d18e41f655245e3d/current/step0136/examples/component_parameter_model/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/83c8df2e0120916a37d58598d18e41f655245e3d/current/step0136/examples/component_parameter_model/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0136 · passed (adopted)</p>
-  <p>Source revision: <code>0f5cc57ea2c74ef18685284f07952404f7eb1595</code></p>
-  <p>Original execution: <code>3ef77197f8120485c744ef0f6cd4c51e842e302d</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/34f6bc4635a8a6184eccc71ac233a13d5e337672/current/step0136/adoption.json">Adoption evidence</a>.</p>
+  <p>Source revision: <code>6327d9855773593886a6780d7fa180ab93bd1bbd</code></p>
+  <p>Original execution: <code>95a65ed31e8e61020e85e3ebc6528e119d164d13</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/83c8df2e0120916a37d58598d18e41f655245e3d/current/step0136/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 
@@ -2064,7 +2064,7 @@ pre-exposure behavior. Separate presentation variants are separate definitions.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.11b0cb51e604dd7e3f1ac9b3c5d4a9fa9d13a49020784113947a06c79d530d7d.js" integrity="sha256-EbDLUeYE3X4/GsmzxdSp&#43;p0TpJAgeEETlHoGx51TDX0="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.65df11954a99053aae9dec725b580e1ff55441ab20859b762214420ba3746fbe.js" integrity="sha256-Zd8RlUqZBTqunexyW1gOH/VUQasghZt2IhRCC6N0b74="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
