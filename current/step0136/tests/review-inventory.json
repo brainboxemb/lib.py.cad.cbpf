@@ -6050,24 +6050,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_authoring.py",
-    "line": 27,
-    "test": "test_implicit_roots",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_authoring.py",
-    "line": 33,
-    "test": "test_collection_resets_on_error",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_backend.py",
     "line": 14,
     "test": "test_composite_binds_observed_target",
@@ -6369,15 +6351,6 @@
     "line": 63,
     "test": "test_common_body_identity_in_fresh_process",
     "contract": "Given: The normal public modeling import in a new Python process.\nWhen: Construct and combine two primitive bodies.\nThen: The common body facade and the existing package export are identical.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_cli_native_host.py",
-    "line": 15,
-    "test": "test_cli_captures_host_paths_before_model_execution",
-    "contract": "Given: Trusted environment roots and model code that changes the environment.\nWhen: The CLI executes with a recorded connector instead of a native process.\nThen: Only the original trusted roots are passed to native connector startup.",
     "documentation_status": "legacy-pending"
   },
   {
@@ -6791,51 +6764,6 @@
     "source": "tests/unit/test_curved_slots.py",
     "line": 51,
     "test": "test_width_cannot_collapse_inner_radius",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_dimensioned_constants.py",
-    "line": 12,
-    "test": "test_dimensioned_constant_pattern_count",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_dimensioned_constants.py",
-    "line": 40,
-    "test": "test_module_constant_canonical_number",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_dimensioned_constants.py",
-    "line": 52,
-    "test": "test_constant_parameter_display_units_are_not_double_scaled",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_dimensioned_constants.py",
-    "line": 65,
-    "test": "test_incompatible_dimensioned_constant_rejected",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_dimensioned_constants.py",
-    "line": 72,
-    "test": "test_global_constant_usable_in_function_root",
     "contract": "",
     "documentation_status": "legacy-pending"
   },
@@ -7376,60 +7304,6 @@
     "source": "tests/unit/test_loft.py",
     "line": 61,
     "test": "test_loft_rejects_ambiguous_sections",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_logging.py",
-    "line": 17,
-    "test": "test_opt_in_and_collision",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_logging.py",
-    "line": 42,
-    "test": "test_load_failure_keeps_diagnostic",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_logging.py",
-    "line": 57,
-    "test": "test_native_protocol_evidence_from_scripted_connector",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_logging.py",
-    "line": 88,
-    "test": "test_repeated_sessions_and_invalid_level",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_logging.py",
-    "line": 104,
-    "test": "test_malformed_response_and_cleanup_preserve_primary_error",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_logging.py",
-    "line": 125,
-    "test": "test_failed_native_session_cannot_continue",
     "contract": "",
     "documentation_status": "legacy-pending"
   },
@@ -8390,6 +8264,24 @@
   {
     "owner": "integration.source",
     "scope": "source",
+    "source": "tests/integration/source/test_authoring.py",
+    "line": 29,
+    "test": "test_implicit_roots",
+    "contract": "Given: A model file with the stated authoring operations.\nWhen: Load the file through Forge.\nThen: The number of root objects matches the expected count.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_authoring.py",
+    "line": 39,
+    "test": "test_collection_resets_on_error",
+    "contract": "Given: A model file that creates a box before raising an error.\nWhen: Load the failing file, then load a new one-box model.\nThen: The first load raises ForgeError and the new model contains one root.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
     "source": "tests/integration/source/test_backend_core_contracts.py",
     "line": 15,
     "test": "test_backend_contract_identity",
@@ -8412,6 +8304,15 @@
     "line": 14,
     "test": "test_native_copy_wire_contract",
     "contract": "Verify body copy through the scripted execution chain.\n\nGiven: The body-copy model, independent IR and connector fixture.\nWhen: Load and execute through Forge and the simulated SolidCraft adapter.\nThen: One primitive and one copy produce the expected named bodies and wire trace.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_cli_native_host.py",
+    "line": 15,
+    "test": "test_cli_captures_host_paths_before_model_execution",
+    "contract": "Given: Trusted environment roots and model code that changes the environment.\nWhen: The CLI executes with a recorded connector instead of a CAD process.\nThen: Only the original trusted roots are passed to SolidCraft connector startup.",
     "documentation_status": "documented"
   },
   {
@@ -8646,6 +8547,51 @@
     "line": 467,
     "test": "test_creation_feature_rejects_unqualified_targets",
     "contract": "Given: A Box outside the qualified direct component scope.\nWhen: Configure it or request initial suppression.\nThen: Reject unsupported behavior before native execution.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_dimensioned_constants.py",
+    "line": 12,
+    "test": "test_dimensioned_constant_pattern_count",
+    "contract": "Given: A fixed 100 mm pitch and an editable 250 mm length.\nWhen: Load a box pattern and translate its parameters.\nThen: Only length and count are editable; count is two and its expression\n      retains the pitch.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_dimensioned_constants.py",
+    "line": 45,
+    "test": "test_module_constant_canonical_number",
+    "contract": "Given: A module constant in a declared length or angle unit.\nWhen: Load a model that checks its canonical value and ordinary integer constants.\nThen: The source assertions pass and no editable parameter is created.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_dimensioned_constants.py",
+    "line": 61,
+    "test": "test_constant_parameter_display_units_are_not_double_scaled",
+    "contract": "Given: A fixed 10 cm pitch used as an editable width.\nWhen: Load the box model and translate its parameter.\nThen: The width evaluates to 100 mm and the command expression remains 10 cm.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_dimensioned_constants.py",
+    "line": 78,
+    "test": "test_incompatible_dimensioned_constant_rejected",
+    "contract": "Given: An angle constant supplied as a box dimension.\nWhen: Load the model.\nThen: Forge reports a parameter unit mismatch during model definition.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_dimensioned_constants.py",
+    "line": 89,
+    "test": "test_global_constant_usable_in_function_root",
+    "contract": "Given: A fixed 10 cm pitch and a function root with a 250 mm default length.\nWhen: Load the function-root model.\nThen: Length is the only editable parameter and the box length is 150 mm.",
     "documentation_status": "documented"
   },
   {
@@ -8925,6 +8871,60 @@
     "line": 271,
     "test": "test_import_paths_refuse_core_module_shadowing",
     "contract": "Given: A configured flat file named cbpf.py.\nWhen: Load trusted model source.\nThen: Reject before replacing the library's own module.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_logging.py",
+    "line": 19,
+    "test": "test_opt_in_and_collision",
+    "contract": "Given: Two Forge sessions configured at the same fixed clock time.\nWhen: Configure logging concurrently and load a model in one session.\nThen: Directories are unique, logs are isolated and root handlers are unchanged.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_logging.py",
+    "line": 49,
+    "test": "test_load_failure_keeps_diagnostic",
+    "contract": "Given: A session at warning level and an unsupported Shell model.\nWhen: Attempt to load the model.\nThen: Diagnostics record the error and the log excludes informational messages.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_logging.py",
+    "line": 68,
+    "test": "test_native_protocol_evidence_from_scripted_connector",
+    "contract": "Given: Recorded SolidCraft replies that either succeed or reject the command.\nWhen: Execute a box through the scripted connector and close the session.\nThen: Trace, backend metadata and diagnostics match the observed response.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_logging.py",
+    "line": 103,
+    "test": "test_repeated_sessions_and_invalid_level",
+    "contract": "Given: An unconfigured Forge session and an invalid log level.\nWhen: Reject the level, then open and close two valid sessions.\nThen: No invalid directory is created and each valid session closes once.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_logging.py",
+    "line": 123,
+    "test": "test_malformed_response_and_cleanup_preserve_primary_error",
+    "contract": "Given: A malformed recorded response and an unused fixture reply.\nWhen: Execute a box and close the failing session.\nThen: The primary invalid-response diagnostic and malformed trace are retained.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_logging.py",
+    "line": 148,
+    "test": "test_failed_native_session_cannot_continue",
+    "contract": "Given: A recorded SolidCraft command rejection.\nWhen: Execute the box twice in the same session.\nThen: The second call reports a failed session without adding a trace entry.",
     "documentation_status": "documented"
   },
   {
