@@ -12,7 +12,7 @@ specifications:
   - id: SPEC-FRAME-EXTRUSION
     statement: Finite extrusion follows the authored sketch frame and retains its origin and depth dependencies after supported saved edits.
   - id: SPEC-FRAME-LIMITS
-    statement: Explicit frames do not extend the current supported revolve, loft or path-pattern contracts. The reusable-plane extension does not alter those operation-specific limits.
+    statement: Explicit and reusable frames support revolution around a provably coplanar axis with fixed rotation. Loft and path-pattern limitations remain unchanged.
   - id: SPEC-FRAME-REUSABLE
     statement: >-
       A standard Plane derives immutable reusable construction-plane values by XYZ
