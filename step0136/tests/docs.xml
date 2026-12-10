@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.061" timestamp="2026-12-10T11:32:43.335412+00:00" hostname="runnervm5g69j"><testcase classname="tests.integration.test_docs" name="test_public_api_and_qualified_evidence" time="0.014"><failure message="AssertionError: assert 'not verified' == 'observed'&#10;  &#10;  - observed&#10;  + not verified">def test_public_api_and_qualified_evidence() -&gt; None:
+        docs = Path(os.environ["FORGE_EVIDENCE"]) / "docs"
+        data = json.loads((docs / "modeling.json").read_text(encoding="utf-8"))
+        for item in data["operations"]:
+            assert item["support"]["Stub"] in {"simulated", "not verified"}
+            assert item["support"]["SolidCraft"] in {"observed", "not verified"}
+            for path in item["evidence"].values():
+                assert (docs / path).is_file()
+        for item in data["operations"]:
+            if item["id"].startswith("cadmath."):
+&gt;               assert item["support"]["SolidCraft"] == "observed"
+E               AssertionError: assert 'not verified' == 'observed'
+E                 
+E                 - observed
+E                 + not verified
+
+tests/integration/test_docs.py:16: AssertionError</failure></testcase></testsuite></testsuites>

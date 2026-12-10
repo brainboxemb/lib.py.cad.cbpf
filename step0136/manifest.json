@@ -1,0 +1,801 @@
+{
+  "step": "step0136",
+  "source_sha": "befc83777e481a24f903b184719e8a91ca69ffdd",
+  "branch": "issue/845-extrude-api-readability",
+  "exploratory": false,
+  "run_strategy": "continue-on-error",
+  "strategy_source": "ci.yml",
+  "result": "failed",
+  "gates": {
+    "static": "failed",
+    "unit": "passed",
+    "docs": "failed",
+    "integration": "passed",
+    "backend": "blocked"
+  },
+  "layer_status": {
+    "static": "failed",
+    "unit": "passed",
+    "integration": "passed",
+    "docs": "failed",
+    "backend": "blocked"
+  },
+  "checks": {
+    "lint": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 0.13349162299999762
+    },
+    "format": {
+      "status": "failed",
+      "reason": "Exit status 1",
+      "duration_seconds": 0.18122209599999906
+    },
+    "dev_env": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 2.510185874000001
+    },
+    "clean_env": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 2.433307554999999
+    },
+    "dev_install": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 6.1331195260000015
+    },
+    "versions": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 0.2503419000000022
+    },
+    "clean_install": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 2.8994507529999964
+    },
+    "types": {
+      "status": "failed",
+      "reason": "Exit status 1",
+      "duration_seconds": 13.668317706000003
+    },
+    "architecture": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 1.7915697560000012
+    },
+    "tooling_tests": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 34.796475488000006
+    },
+    "active_api_contract": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 1.2134208270000002
+    },
+    "composition_contract": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 0.899496027000005
+    },
+    "test_contracts": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 0.775441549
+    },
+    "unit": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 9.315389749999994
+    },
+    "api_preflight": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 1.6271512980000011
+    },
+    "api_contract": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 0.3513730199999969
+    },
+    "integration": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 4.006001116999997
+    },
+    "api_examples": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 0.8502519039999896
+    },
+    "runtime_health": {
+      "status": "blocked",
+      "reason": "Prerequisites: format, types",
+      "duration_seconds": 0.0
+    },
+    "backend": {
+      "status": "blocked",
+      "reason": "Prerequisites: runtime_health",
+      "duration_seconds": 0.0
+    },
+    "composition_evidence": {
+      "status": "blocked",
+      "reason": "Prerequisites: runtime_health",
+      "duration_seconds": 0.0
+    },
+    "api_generate": {
+      "status": "passed",
+      "reason": "",
+      "duration_seconds": 1.597223291000006
+    },
+    "api_validate": {
+      "status": "failed",
+      "reason": "Exit status 1",
+      "duration_seconds": 0.30183816000000263
+    }
+  },
+  "check_plan": {
+    "lint": {
+      "layer": "static",
+      "needs": [],
+      "overlap": false
+    },
+    "format": {
+      "layer": "static",
+      "needs": [],
+      "overlap": false
+    },
+    "dev_env": {
+      "layer": "setup",
+      "needs": [],
+      "overlap": false
+    },
+    "clean_env": {
+      "layer": "setup",
+      "needs": [],
+      "overlap": true
+    },
+    "dev_install": {
+      "layer": "setup",
+      "needs": [
+        "dev_env"
+      ],
+      "overlap": false
+    },
+    "versions": {
+      "layer": "setup",
+      "needs": [
+        "dev_install"
+      ],
+      "overlap": false
+    },
+    "clean_install": {
+      "layer": "setup",
+      "needs": [
+        "clean_env",
+        "dev_install"
+      ],
+      "overlap": true
+    },
+    "types": {
+      "layer": "static",
+      "needs": [
+        "dev_install"
+      ],
+      "overlap": false
+    },
+    "architecture": {
+      "layer": "static",
+      "needs": [],
+      "overlap": false
+    },
+    "tooling_tests": {
+      "layer": "static",
+      "needs": [],
+      "overlap": true
+    },
+    "active_api_contract": {
+      "layer": "static",
+      "needs": [],
+      "overlap": false
+    },
+    "composition_contract": {
+      "layer": "static",
+      "needs": [],
+      "overlap": false
+    },
+    "test_contracts": {
+      "layer": "static",
+      "needs": [],
+      "overlap": false
+    },
+    "unit": {
+      "layer": "unit",
+      "needs": [
+        "dev_install"
+      ],
+      "overlap": false
+    },
+    "api_preflight": {
+      "layer": "docs",
+      "needs": [],
+      "overlap": false
+    },
+    "api_contract": {
+      "layer": "docs",
+      "needs": [
+        "api_preflight"
+      ],
+      "overlap": false
+    },
+    "integration": {
+      "layer": "integration",
+      "needs": [
+        "dev_install",
+        "clean_install"
+      ],
+      "overlap": false
+    },
+    "api_examples": {
+      "layer": "integration",
+      "needs": [
+        "clean_install"
+      ],
+      "overlap": false
+    },
+    "runtime_health": {
+      "layer": "setup",
+      "needs": [
+        "lint",
+        "format",
+        "api_preflight",
+        "api_contract",
+        "dev_install",
+        "types",
+        "architecture",
+        "tooling_tests",
+        "active_api_contract",
+        "composition_contract",
+        "unit",
+        "test_contracts",
+        "integration",
+        "api_examples"
+      ],
+      "overlap": false
+    },
+    "backend": {
+      "layer": "backend",
+      "needs": [
+        "dev_install",
+        "runtime_health"
+      ],
+      "overlap": false
+    },
+    "composition_evidence": {
+      "layer": "backend",
+      "needs": [
+        "runtime_health"
+      ],
+      "overlap": false
+    },
+    "api_generate": {
+      "layer": "docs",
+      "needs": [
+        "api_preflight"
+      ],
+      "overlap": false
+    },
+    "api_validate": {
+      "layer": "docs",
+      "needs": [
+        "api_generate"
+      ],
+      "overlap": false
+    }
+  },
+  "python": "3.12.16",
+  "dependencies": [
+    "cbpf @ file:///home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf",
+    "colorama==0.4.6",
+    "coverage==7.18.0",
+    "griffe==1.7.3",
+    "iniconfig==2.3.1",
+    "mypy==1.15.0",
+    "mypy_extensions==1.2.0",
+    "packaging==26.4",
+    "pluggy==1.7.0",
+    "pytest==8.3.5",
+    "pytest-cov==6.1.1",
+    "PyYAML==6.0.2",
+    "ruff==0.11.13",
+    "types-PyYAML==6.0.12.20250516",
+    "typing_extensions==4.16.0"
+  ],
+  "model_collections": {
+    "requested": [],
+    "effective": [],
+    "reason": "Complete backend qualification",
+    "escalation": "",
+    "feedback_only": false
+  },
+  "docs_scope": "evidence",
+  "contract_scope": "active",
+  "native_scope": "primary",
+  "native_execution_plan": {
+    "workers": 4,
+    "reason": "Full primary inventory"
+  },
+  "source_feedback": false,
+  "aggregate_tooling": true,
+  "extended_status": "pending",
+  "duration_seconds": 62.953515826,
+  "slowest_tests": [
+    {
+      "layer": "tooling",
+      "test": "modules.verification.tests.test_agent_bundle::test_real_bundle_from_current_source",
+      "duration_seconds": 7.251
+    },
+    {
+      "layer": "tooling",
+      "test": "modules.verification.tests.test_developer_context::test_current_checkout_pilot[primitives3d.box-primitives3d/box-counts0-src/cbpf/frontend/primitives3d/box.py]",
+      "duration_seconds": 4.431
+    },
+    {
+      "layer": "tooling",
+      "test": "modules.verification.tests.test_developer_context::test_unmapped_operation_and_unknown_target_are_not_no_impact",
+      "duration_seconds": 2.245
+    },
+    {
+      "layer": "tooling",
+      "test": "modules.build.tests.test_publish_evidence::test_ordinary_integration_preserves_accepted_step",
+      "duration_seconds": 1.011
+    },
+    {
+      "layer": "api-active",
+      "test": "modules.documentation.tests.test_api_contracts::test_real_contracts_and_bindings[step0136]",
+      "duration_seconds": 0.835
+    },
+    {
+      "layer": "tooling",
+      "test": "modules.verification.tests.test_developer_context::test_unmarked_native_diagnostic_has_source_without_invented_contract",
+      "duration_seconds": 0.736
+    },
+    {
+      "layer": "tooling",
+      "test": "modules.build.tests.test_model_probe::test_source_probe_matches_authored_intent",
+      "duration_seconds": 0.65
+    },
+    {
+      "layer": "unit",
+      "test": "tests.unit.test_embedded_connector::test_embedded_backend_import_and_execute_without_os_adapters",
+      "duration_seconds": 0.558
+    },
+    {
+      "layer": "tooling",
+      "test": "modules.verification.tests.test_test_collection::test_inventory_records_source_and_dirty_state",
+      "duration_seconds": 0.5
+    },
+    {
+      "layer": "tooling",
+      "test": "modules.build.tests.test_native_case::test_exact_parameter_case_collection",
+      "duration_seconds": 0.482
+    },
+    {
+      "layer": "unit",
+      "test": "tests.unit.test_boolean::test_common_body_identity_in_fresh_process",
+      "duration_seconds": 0.427
+    },
+    {
+      "layer": "static",
+      "test": "tests.static.test_architecture::test_package_dependency_boundaries",
+      "duration_seconds": 0.411
+    },
+    {
+      "layer": "static",
+      "test": "tests.static.test_architecture::test_layer_dependencies",
+      "duration_seconds": 0.392
+    },
+    {
+      "layer": "integration",
+      "test": "tests.integration.source.test_installed_cli::test_unsupported_shell",
+      "duration_seconds": 0.343
+    },
+    {
+      "layer": "tooling",
+      "test": "modules.build.tests.test_model_probe::test_invalid_model_does_not_start_native_runtime",
+      "duration_seconds": 0.323
+    },
+    {
+      "layer": "tooling",
+      "test": "modules.verification.tests.test_test_collection::test_collection_error_does_not_publish_inventory",
+      "duration_seconds": 0.313
+    },
+    {
+      "layer": "tooling",
+      "test": "modules.build.tests.test_publish_evidence::test_adoption_publishes_only_current_and_preserves_original_execution",
+      "duration_seconds": 0.305
+    },
+    {
+      "layer": "tooling",
+      "test": "modules.build.tests.test_native_parallel::test_real_pytest_stop_preserves_teardown_and_does_not_run_next_case[False]",
+      "duration_seconds": 0.293
+    },
+    {
+      "layer": "tooling",
+      "test": "modules.build.tests.test_publish_evidence::test_main_ordinary_integration_preserves_historical_evidence",
+      "duration_seconds": 0.291
+    },
+    {
+      "layer": "integration",
+      "test": "tests.integration.source.test_installed_cli::test_connector_cli_uses_same_backend",
+      "duration_seconds": 0.29
+    }
+  ],
+  "native_batch": {},
+  "artifacts": [
+    "api-examples/body.configure/1.json",
+    "api-examples/body.copy/1.json",
+    "api-examples/body.face/1.json",
+    "api-examples/body.face/2.json",
+    "api-examples/body.feature-suppress-when/1.json",
+    "api-examples/body.name/1.json",
+    "api-examples/body.rename/1.json",
+    "api-examples/body.segments/1.json",
+    "api-examples/body.set/1.json",
+    "api-examples/body.vertices/1.json",
+    "api-examples/body.with-appearance/1.json",
+    "api-examples/body.with-material/1.json",
+    "api-examples/booleans.add/1.json",
+    "api-examples/booleans.add/2.json",
+    "api-examples/booleans.cut/1.json",
+    "api-examples/booleans.cut/2.json",
+    "api-examples/booleans.cut/3.json",
+    "api-examples/booleans.cut/4.json",
+    "api-examples/booleans.cut/5.json",
+    "api-examples/booleans.cut2d/1.json",
+    "api-examples/booleans.intersect/1.json",
+    "api-examples/booleans.intersect/2.json",
+    "api-examples/booleans.intersect/3.json",
+    "api-examples/booleans.intersect/4.json",
+    "api-examples/booleans.intersect2d/1.json",
+    "api-examples/booleans.union/1.json",
+    "api-examples/booleans.union/2.json",
+    "api-examples/booleans.union/3.json",
+    "api-examples/booleans.union/4.json",
+    "api-examples/booleans.union/5.json",
+    "api-examples/booleans.union2d/1.json",
+    "api-examples/cadmath.abs/1.json",
+    "api-examples/cadmath.atan/1.json",
+    "api-examples/cadmath.floor/1.json",
+    "api-examples/cadmath.max/1.json",
+    "api-examples/cadmath.min/1.json",
+    "api-examples/cadmath.round/1.json",
+    "api-examples/cadmath.sqrt/1.json",
+    "api-examples/components.align-component/1.json",
+    "api-examples/components.align-occurrence/1.json",
+    "api-examples/components.assembly-decorator/1.json",
+    "api-examples/components.assembly/1.json",
+    "api-examples/components.at-component/1.json",
+    "api-examples/components.at-occurrence/1.json",
+    "api-examples/components.attach-component/1.json",
+    "api-examples/components.attach-occurrence/1.json",
+    "api-examples/components.child-component/1.json",
+    "api-examples/components.child-occurrence/1.json",
+    "api-examples/components.child-reference/1.json",
+    "api-examples/components.component-properties/1.json",
+    "api-examples/components.component/1.json",
+    "api-examples/components.compose/1.json",
+    "api-examples/components.configure/1.json",
+    "api-examples/components.configure/2.json",
+    "api-examples/components.configure/3.json",
+    "api-examples/components.copy-occurrence/1.json",
+    "api-examples/components.copy/1.json",
+    "api-examples/components.datum-child/1.json",
+    "api-examples/components.datum-component/1.json",
+    "api-examples/components.datum-occurrence/1.json",
+    "api-examples/components.decorator/1.json",
+    "api-examples/components.decorator/2.json",
+    "api-examples/components.decorator/3.json",
+    "api-examples/components.drawing-dimension/1.json",
+    "api-examples/components.drawing-faces/1.json",
+    "api-examples/components.drawing-linear/1.json",
+    "api-examples/components.drawing-note/1.json",
+    "api-examples/components.drawing-radial/1.json",
+    "api-examples/components.drawing-revision/1.json",
+    "api-examples/components.drawing-view/1.json",
+    "api-examples/components.feature-component/1.json",
+    "api-examples/components.feature-occurrence/1.json",
+    "api-examples/components.feature-reference/1.json",
+    "api-examples/components.material/1.json",
+    "api-examples/components.move-component/1.json",
+    "api-examples/components.move-occurrence/1.json",
+    "api-examples/components.on-component/1.json",
+    "api-examples/components.on-occurrence/1.json",
+    "api-examples/components.rotate-component/1.json",
+    "api-examples/components.rotate-occurrence/1.json",
+    "api-examples/components.set/1.json",
+    "api-examples/components.show-assembled/1.json",
+    "api-examples/components.show-exploded/1.json",
+    "api-examples/components.with-appearance/1.json",
+    "api-examples/components.with-drawing/1.json",
+    "api-examples/components.with-exploded-view/1.json",
+    "api-examples/components.with-material/1.json",
+    "api-examples/features.boss/1.json",
+    "api-examples/features.chamfer/1.json",
+    "api-examples/features.chamfer/2.json",
+    "api-examples/features.contour-flange/1.json",
+    "api-examples/features.extrude-sketch/1.json",
+    "api-examples/features.extrude-sketch/2.json",
+    "api-examples/features.extrude-sketch/3.json",
+    "api-examples/features.extrude-sketch/4.json",
+    "api-examples/features.extrude-sketch/5.json",
+    "api-examples/features.extrude-sketch/6.json",
+    "api-examples/features.extrude-sketch/7.json",
+    "api-examples/features.extrude/1.json",
+    "api-examples/features.extrude/2.json",
+    "api-examples/features.extrude/3.json",
+    "api-examples/features.extrude/4.json",
+    "api-examples/features.extrude/5.json",
+    "api-examples/features.extrude/6.json",
+    "api-examples/features.extrude/7.json",
+    "api-examples/features.extrude/8.json",
+    "api-examples/features.feature/1.json",
+    "api-examples/features.fillet/1.json",
+    "api-examples/features.fillet/2.json",
+    "api-examples/features.fillet/3.json",
+    "api-examples/features.flange/1.json",
+    "api-examples/features.fold/1.json",
+    "api-examples/features.hem/1.json",
+    "api-examples/features.lip/1.json",
+    "api-examples/features.loft/1.json",
+    "api-examples/features.path-flange/1.json",
+    "api-examples/features.perforate/1.json",
+    "api-examples/features.plastic-at/1.json",
+    "api-examples/features.plastic-on/1.json",
+    "api-examples/features.rest/1.json",
+    "api-examples/features.revolve/1.json",
+    "api-examples/features.shape-circular-pattern/1.json",
+    "api-examples/features.shape-linear-pattern/1.json",
+    "api-examples/features.shape-linear-pattern/2.json",
+    "api-examples/features.shape-path-pattern/1.json",
+    "api-examples/features.shape-rectangular-pattern/1.json",
+    "api-examples/features.shape-rectangular-pattern/2.json",
+    "api-examples/features.sheet-metal/1.json",
+    "api-examples/features.shell/1.json",
+    "api-examples/features.snap-fit/1.json",
+    "api-examples/parameters.compensation/1.json",
+    "api-examples/parameters.grow/1.json",
+    "api-examples/parameters.half/1.json",
+    "api-examples/parameters.midpoint/1.json",
+    "api-examples/parameters.num/1.json",
+    "api-examples/parameters.parameter/1.json",
+    "api-examples/parameters.parameter/2.json",
+    "api-examples/parameters.parameter/3.json",
+    "api-examples/parameters.shrink/1.json",
+    "api-examples/primitives2d.arc-by/1.json",
+    "api-examples/primitives2d.arc-to/1.json",
+    "api-examples/primitives2d.circle/1.json",
+    "api-examples/primitives2d.circle/2.json",
+    "api-examples/primitives2d.circle/3.json",
+    "api-examples/primitives2d.close/1.json",
+    "api-examples/primitives2d.down/1.json",
+    "api-examples/primitives2d.ellipse/1.json",
+    "api-examples/primitives2d.left/1.json",
+    "api-examples/primitives2d.line-by/1.json",
+    "api-examples/primitives2d.line-to/1.json",
+    "api-examples/primitives2d.path/1.json",
+    "api-examples/primitives2d.path/2.json",
+    "api-examples/primitives2d.polygon/1.json",
+    "api-examples/primitives2d.polygon/2.json",
+    "api-examples/primitives2d.polygon/3.json",
+    "api-examples/primitives2d.rectangle/1.json",
+    "api-examples/primitives2d.rectangle/2.json",
+    "api-examples/primitives2d.regular-polygon/1.json",
+    "api-examples/primitives2d.right/1.json",
+    "api-examples/primitives2d.rounded-rectangle/1.json",
+    "api-examples/primitives2d.slot-arc-center/1.json",
+    "api-examples/primitives2d.slot-arc-three-point/1.json",
+    "api-examples/primitives2d.slot-center-point/1.json",
+    "api-examples/primitives2d.slot-center-to-center/1.json",
+    "api-examples/primitives2d.slot-overall/1.json",
+    "api-examples/primitives2d.start/1.json",
+    "api-examples/primitives2d.text/1.json",
+    "api-examples/primitives2d.up/1.json",
+    "api-examples/primitives3d.box/1.json",
+    "api-examples/primitives3d.box/2.json",
+    "api-examples/primitives3d.box/3.json",
+    "api-examples/primitives3d.cone/1.json",
+    "api-examples/primitives3d.cone/2.json",
+    "api-examples/primitives3d.counterbore-hole/1.json",
+    "api-examples/primitives3d.countersink-hole/1.json",
+    "api-examples/primitives3d.cylinder/1.json",
+    "api-examples/primitives3d.cylinder/2.json",
+    "api-examples/primitives3d.cylinder/3.json",
+    "api-examples/primitives3d.cylinder/4.json",
+    "api-examples/primitives3d.cylinder/5.json",
+    "api-examples/primitives3d.cylinder/6.json",
+    "api-examples/primitives3d.cylinder/7.json",
+    "api-examples/primitives3d.cylinder/8.json",
+    "api-examples/primitives3d.cylinder/9.json",
+    "api-examples/primitives3d.hole-at/1.json",
+    "api-examples/primitives3d.hole-compose/1.json",
+    "api-examples/primitives3d.hole-copy/1.json",
+    "api-examples/primitives3d.hole-move/1.json",
+    "api-examples/primitives3d.hole-on/1.json",
+    "api-examples/primitives3d.hole-on/2.json",
+    "api-examples/primitives3d.hole-placed-at/1.json",
+    "api-examples/primitives3d.hole-rotate/1.json",
+    "api-examples/primitives3d.hole/1.json",
+    "api-examples/primitives3d.oval-tube/1.json",
+    "api-examples/primitives3d.rect-tube/1.json",
+    "api-examples/primitives3d.sphere/1.json",
+    "api-examples/primitives3d.sphere/2.json",
+    "api-examples/primitives3d.sphere/3.json",
+    "api-examples/primitives3d.sphere/4.json",
+    "api-examples/primitives3d.tapered-box/1.json",
+    "api-examples/primitives3d.threaded-hole/1.json",
+    "api-examples/primitives3d.torus/1.json",
+    "api-examples/primitives3d.tube/1.json",
+    "api-examples/shape2d.copy/1.json",
+    "api-examples/shape2d.mirror/1.json",
+    "api-examples/shape2d.named-geometry.segments/1.json",
+    "api-examples/shape2d.named-geometry.vertices/1.json",
+    "api-examples/sketch.chain-finish/1.json",
+    "api-examples/sketch.chain-line-to/1.json",
+    "api-examples/sketch.chain-tangent-arc-to/1.json",
+    "api-examples/sketch.chain/1.json",
+    "api-examples/sketch.circular-pattern/1.json",
+    "api-examples/sketch.exclude/1.json",
+    "api-examples/sketch.line/1.json",
+    "api-examples/sketch.linear-pattern/1.json",
+    "api-examples/sketch.mirror/1.json",
+    "api-examples/sketch.rectangular-pattern/1.json",
+    "api-examples/sketch.select/1.json",
+    "api-examples/sketch.sketch/1.json",
+    "api-examples/sketch.sketch/2.json",
+    "api-examples/sketch.sketch/3.json",
+    "api-examples/transformations.align/1.json",
+    "api-examples/transformations.at/1.json",
+    "api-examples/transformations.at/2.json",
+    "api-examples/transformations.at/3.json",
+    "api-examples/transformations.attach/1.json",
+    "api-examples/transformations.attach/2.json",
+    "api-examples/transformations.attach/3.json",
+    "api-examples/transformations.construction-plane-move/1.json",
+    "api-examples/transformations.construction-plane-rotate/1.json",
+    "api-examples/transformations.mirror/1.json",
+    "api-examples/transformations.move/1.json",
+    "api-examples/transformations.move/2.json",
+    "api-examples/transformations.move/3.json",
+    "api-examples/transformations.move/4.json",
+    "api-examples/transformations.move2d/1.json",
+    "api-examples/transformations.move2d/2.json",
+    "api-examples/transformations.on/1.json",
+    "api-examples/transformations.on/2.json",
+    "api-examples/transformations.on/3.json",
+    "api-examples/transformations.plane-move/1.json",
+    "api-examples/transformations.plane-rotate/1.json",
+    "api-examples/transformations.rotate/1.json",
+    "api-examples/transformations.rotate/2.json",
+    "docs/api.json",
+    "docs/cheatsheet.md",
+    "docs/concepts.md",
+    "docs/modeling.json",
+    "docs/modeling.md",
+    "docs/reference.md",
+    "docs/specifications.json",
+    "examples/component_context/ir.json",
+    "examples/component_decorator/ir.json",
+    "examples/invalid_anchor/diagnostic.json",
+    "examples/invalid_anchor/exit_status.json",
+    "examples/linked_copy/ir.json",
+    "examples/nested_components/ir.json",
+    "examples/occurrence_placement/ir.json",
+    "examples/single_box/ir.json",
+    "examples/stub_absolute_box/execution.json",
+    "examples/stub_absolute_composite/execution.json",
+    "examples/stub_absolute_sphere/execution.json",
+    "examples/stub_align_top/execution.json",
+    "examples/stub_anchor_corner/execution.json",
+    "examples/stub_anchored_cylinder/execution.json",
+    "examples/stub_attach_cut/execution.json",
+    "examples/stub_attach_side/execution.json",
+    "examples/stub_attach_top/execution.json",
+    "examples/stub_body_copy/execution.json",
+    "examples/stub_component_context/execution.json",
+    "examples/stub_component_decorator/execution.json",
+    "examples/stub_composite_intersect/execution.json",
+    "examples/stub_containing_intersect/execution.json",
+    "examples/stub_curved_intersect/execution.json",
+    "examples/stub_cut/execution.json",
+    "examples/stub_cylinder_arbitrary/execution.json",
+    "examples/stub_cylinder_diagonal/execution.json",
+    "examples/stub_cylinder_negative/execution.json",
+    "examples/stub_cylinder_scaled/execution.json",
+    "examples/stub_cylinder_x/execution.json",
+    "examples/stub_cylinder_y/execution.json",
+    "examples/stub_cylinder_z/execution.json",
+    "examples/stub_extrude_cut/execution.json",
+    "examples/stub_extrude_intersection/execution.json",
+    "examples/stub_extrude_interval/execution.json",
+    "examples/stub_extrude_negative/execution.json",
+    "examples/stub_extrude_positive/execution.json",
+    "examples/stub_extrude_symmetric/execution.json",
+    "examples/stub_extrude_tube/execution.json",
+    "examples/stub_extrude_union/execution.json",
+    "examples/stub_extrude_xz/execution.json",
+    "examples/stub_face_through/execution.json",
+    "examples/stub_face_through/session.json",
+    "examples/stub_hinge/execution.json",
+    "examples/stub_hinge_linked/execution.json",
+    "examples/stub_independent_bodies/execution.json",
+    "examples/stub_independent_bodies/session.json",
+    "examples/stub_intersect/execution.json",
+    "examples/stub_join/execution.json",
+    "examples/stub_linked_copy/execution.json",
+    "examples/stub_mirror_shape/execution.json",
+    "examples/stub_move/execution.json",
+    "examples/stub_move_cut_move/execution.json",
+    "examples/stub_moved_composite_tool/execution.json",
+    "examples/stub_moved_cut/execution.json",
+    "examples/stub_moved_join/execution.json",
+    "examples/stub_moved_sphere/execution.json",
+    "examples/stub_nested_components/execution.json",
+    "examples/stub_nested_cut/execution.json",
+    "examples/stub_occurrence_placement/execution.json",
+    "examples/stub_on_center/execution.json",
+    "examples/stub_on_side/execution.json",
+    "examples/stub_on_top/execution.json",
+    "examples/stub_overlapping_join/execution.json",
+    "examples/stub_parameter_box/execution.json",
+    "examples/stub_parameter_box/ir.json",
+    "examples/stub_parameter_box/session.json",
+    "examples/stub_path_mixed/execution.json",
+    "examples/stub_polygon/execution.json",
+    "examples/stub_rotate_shape/execution.json",
+    "examples/stub_round_boss/execution.json",
+    "examples/stub_round_through_hole/execution.json",
+    "examples/stub_single_box/execution.json",
+    "examples/stub_sketch_plate/execution.json",
+    "examples/stub_sphere/execution.json",
+    "examples/stub_triple_join/execution.json",
+    "examples/stub_unchanged_cut/execution.json",
+    "examples/unsupported_shell/diagnostic.json",
+    "examples/unsupported_shell/exit_status.json",
+    "logs/active_api_contract.log",
+    "logs/api_contract.log",
+    "logs/api_examples.log",
+    "logs/api_generate.log",
+    "logs/api_preflight.log",
+    "logs/api_validate.log",
+    "logs/architecture.log",
+    "logs/clean_env.log",
+    "logs/clean_install.log",
+    "logs/composition_contract.log",
+    "logs/dev_env.log",
+    "logs/dev_install.log",
+    "logs/format.log",
+    "logs/integration.log",
+    "logs/lint.log",
+    "logs/test_contracts.log",
+    "logs/tooling_tests.log",
+    "logs/types.log",
+    "logs/unit.log",
+    "logs/versions.log",
+    "tests/api-active.xml",
+    "tests/coverage.xml",
+    "tests/docs-contract.xml",
+    "tests/docs.xml",
+    "tests/integration.verification-collection.json",
+    "tests/integration.xml",
+    "tests/review-inventory.json",
+    "tests/static.xml",
+    "tests/tooling.xml",
+    "tests/unit.verification-collection.json",
+    "tests/unit.xml",
+    "tests/verification.json"
+  ]
+}

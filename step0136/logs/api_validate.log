@@ -1,0 +1,37 @@
+('/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-m', 'pytest', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/tests/integration/test_docs.py', '--junitxml=/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/tests/docs.xml')
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0
+rootdir: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf
+configfile: pyproject.toml
+plugins: cov-6.1.1
+collected 1 item
+
+tests/integration/test_docs.py F                                         [100%]
+
+=================================== FAILURES ===================================
+____________________ test_public_api_and_qualified_evidence ____________________
+
+    def test_public_api_and_qualified_evidence() -> None:
+        docs = Path(os.environ["FORGE_EVIDENCE"]) / "docs"
+        data = json.loads((docs / "modeling.json").read_text(encoding="utf-8"))
+        for item in data["operations"]:
+            assert item["support"]["Stub"] in {"simulated", "not verified"}
+            assert item["support"]["SolidCraft"] in {"observed", "not verified"}
+            for path in item["evidence"].values():
+                assert (docs / path).is_file()
+        for item in data["operations"]:
+            if item["id"].startswith("cadmath."):
+>               assert item["support"]["SolidCraft"] == "observed"
+E               AssertionError: assert 'not verified' == 'observed'
+E                 
+E                 - observed
+E                 + not verified
+
+tests/integration/test_docs.py:16: AssertionError
+- generated xml file: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/tests/docs.xml -
+=========================== short test summary info ============================
+FAILED tests/integration/test_docs.py::test_public_api_and_qualified_evidence - AssertionError: assert 'not verified' == 'observed'
+  
+  - observed
+  + not verified
+============================== 1 failed in 0.06s ===============================
