@@ -213,3 +213,16 @@ not overlap the API readability changes. Preserve both parent commits.
 The workflow for the previous full-prose revision 48496000248 checked
 out a merge against the newer DEV while its event still identified the
 older base; its revision guard rejected that mismatch before tests.
+
+## Category introductions and first complete qualification
+
+The synchronized 184-entry candidate 4c42a189 passed the
+read-only qualification and all four selected module jobs (verification,
+documentation, Pages and build) in run 48496167958. Review the 13
+category metadata descriptions separately, removing implementation
+terminology and describing the operations readers can find in each
+category. Retain the category titles and order. The source prose pass
+now covers all 197 API YAML files. No API identifier, parameter type,
+default, unit, category order or example code is intentionally changed.
+The final category revision still requires its own qualification and
+rendered-page review.
