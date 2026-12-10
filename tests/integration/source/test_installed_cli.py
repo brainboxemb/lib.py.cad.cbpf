@@ -42,7 +42,7 @@ def test_real_user_script() -> None:
 
 
 def test_frontend_import_is_independent() -> None:
-    """Given: A clean interpreter with the installed package and no declared dependencies.
+    """Given: An isolated interpreter with a dependency-free CBPF installation.
     When: Import the public modeling API and construct a box and cylinder.
     Then: The geometry is correct and neither the engine nor backend is imported.
     """
