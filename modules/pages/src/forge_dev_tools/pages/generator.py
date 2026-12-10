@@ -138,6 +138,7 @@ class SiteGenerator:
                     ]
                 )
                 self._source.candidate_revision(int(owner["pr"]), owner["merge_sha"])
+                candidate_folder = None
                 for step in sorted(
                     {
                         path.split("/")[0]
@@ -155,6 +156,24 @@ class SiteGenerator:
                         candidate=True,
                     )
                     lines.append(f"| [{step}](steps/{step}/) | {result} |")
+                    step_folder = folder / "steps" / step
+                    if (step_folder / "api/_index.md").is_file():
+                        candidate_folder = step_folder
+                if candidate_folder is not None:
+                    lines[0:0] = reader_routes(
+                        walkthroughs=(
+                            candidate_folder / "modeling-guide/index.md"
+                        ).is_file(),
+                        authoring=False,
+                        specifications=(
+                            candidate_folder / "specifications/_index.md"
+                        ).is_file(),
+                        verification=(
+                            candidate_folder
+                            / "specifications/verification-matrix/index.md"
+                        ).is_file(),
+                        prefix=candidate_folder.relative_to(folder).as_posix() + "/",
+                    )
             else:
                 lines.extend(
                     [
@@ -536,7 +555,9 @@ class SiteGenerator:
                 build, step, evidence, head=head, candidate=candidate
             )
             if data is not None:
-                walkthroughs = write_modeling_pages(step_folder, data)
+                walkthroughs = write_modeling_pages(
+                    step_folder, data, compact_reference=candidate
+                )
                 if walkthroughs:
                     lines.append("- [Modeling Guide](modeling-guide/)")
                 if not candidate and self._authoring_page(step_folder, step, source):

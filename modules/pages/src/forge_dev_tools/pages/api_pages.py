@@ -184,6 +184,8 @@ def reader_routes(
     authoring: bool,
     specifications: bool,
     examples: bool = False,
+    verification: bool = True,
+    prefix: str = "",
 ) -> list[str]:
     """Expose the reference and cheatsheet before optional documentation."""
     routes = [
@@ -206,20 +208,21 @@ def reader_routes(
             )
         )
     if specifications:
-        routes.extend(
-            [
-                (
-                    "specifications/",
-                    "Understand expected behavior",
-                    "Read the modeling contracts and their limitations.",
-                ),
+        routes.append(
+            (
+                "specifications/",
+                "Understand expected behavior",
+                "Read the modeling contracts and their limitations.",
+            )
+        )
+        if verification:
+            routes.append(
                 (
                     "specifications/verification-matrix/",
                     "Inspect verification",
                     "Find observed test outcomes and trace their source.",
-                ),
-            ]
-        )
+                )
+            )
     if authoring:
         routes.append(
             (
@@ -230,7 +233,8 @@ def reader_routes(
         )
     lines = ["## Documentation", "", "{{< forge-routes >}}", ""]
     for route in routes:
-        args = " ".join(json.dumps(value, ensure_ascii=False) for value in route)
+        values = (prefix + route[0], *route[1:])
+        args = " ".join(json.dumps(value, ensure_ascii=False) for value in values)
         lines.extend([f"{{{{< forge-route {args} >}}}}", ""])
     lines.extend(["{{< /forge-routes >}}", ""])
     return lines
