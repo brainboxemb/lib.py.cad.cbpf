@@ -143,7 +143,8 @@ def render_bundle(
         {
             **manifest,
             "instructions": [
-                "Paths are relative to agent/ unless identified as source paths.",
+                "Generated record paths are relative to agent/; source and raw "
+                "evidence paths use their stated base.",
                 "Check source_sha against the active checkout before editing.",
                 "If new to Forge, read fundamentals then architecture orientation.",
                 "Select the development workflow before looking up reference records.",
