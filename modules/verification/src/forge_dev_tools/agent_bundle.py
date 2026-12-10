@@ -165,9 +165,10 @@ def render_bundle(
             "guides": {key: guide["record"] for key, guide in guides.items()},
             "qualification": {
                 "branch": "build/dev",
-                "manifest": f"{identity['step']}/manifest.json",
-                "verification": f"{identity['step']}/tests/verification.json",
-                "rule": "Require matching source_sha and source_clean; otherwise historical only.",
+                "rule": (
+                    "Source-only context has no observed results. Use a separately "
+                    "published baseline and compare source and execution identities."
+                ),
             },
         }
     )
