@@ -401,7 +401,9 @@ def test_current_reader_distinguishes_creators_and_receivers(
     assert "[Down](path-elements/#primitives2d-down) — Path element" in root
     assert "[Down](../api/path-elements/#primitives2d-down) | Path element |" in cheat
     assert "**Path element** —" in path_elements
-    historical_primitives = (tmp_path / "history/api/primitives2d/_index.md").read_text()
+    historical_primitives = (
+        tmp_path / "history/api/primitives2d/_index.md"
+    ).read_text()
     assert not (tmp_path / "history/api/path-elements").exists()
     for name in (
         "start",
