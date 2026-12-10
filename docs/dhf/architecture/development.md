@@ -287,7 +287,7 @@ The separation is intentional:
 flowchart TD
     Q["Permanent qualification or validated adoption"] --> E["Publish evidence to build lane"]
     E --> X["Request Extended independently"]
-    E --> A{"New accepted DEV milestone?"}
+    E -->|DEV| A{"New accepted milestone?"}
     A -->|Yes| H["Archive verified source and request history append"]
     A -->|No| R["Keep existing archive"]
     H --> B["Refresh DEV agent records"]
