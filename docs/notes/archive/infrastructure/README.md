@@ -10,3 +10,4 @@ controlled change records.
 - [staged-development-tests.md](staged-development-tests.md)
 - [testing.md](testing.md)
 - [test-migration.md](test-migration.md) — historical test ownership migration inventory
+- [S0137 MAIN promotion, 2026-12-10](s0137-main-promotion-20261210.md) — release evidence and execution retrospective
