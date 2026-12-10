@@ -10,6 +10,7 @@ from forge_dev_tools.layout import (
     revision_step,
     runtime_config,
     step_name,
+    test_config_path as resolve_test_config_path,
 )
 
 
@@ -127,3 +128,18 @@ def test_missing_runtime_pin_is_not_inferred(tmp_path: Path) -> None:
     (tmp_path / "ci.yml").write_text("schema: 1\n")
     with pytest.raises(FileNotFoundError):
         runtime_config(tmp_path)
+
+
+@pytest.mark.parametrize("name", ["qualification.yml", "composition.yml"])
+def test_test_configuration_has_one_authority(tmp_path: Path, name: str) -> None:
+    current = tmp_path / "tests" / name
+    legacy = tmp_path / name
+    assert resolve_test_config_path(tmp_path, name) == current
+    legacy.write_text("schema: 1\n")
+    assert resolve_test_config_path(tmp_path, name) == legacy
+    current.parent.mkdir()
+    current.write_bytes(legacy.read_bytes())
+    with pytest.raises(ValueError, match="Mixed current and historical"):
+        resolve_test_config_path(tmp_path, name)
+    legacy.unlink()
+    assert resolve_test_config_path(tmp_path, name) == current
