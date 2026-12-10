@@ -1,0 +1,81 @@
+{
+  "id": "features.plastic-at",
+  "name": "at",
+  "form": "method",
+  "receiver": "plasticfeature",
+  "summary": "Place a plastic feature at a point on the receiving surface.",
+  "description": "Specify a fixed XYZ point in millimeters in the owning component's coordinate system. The point must lie on the actual receiving surface. The returned feature is ready to apply with + to the receiving body; it is not an independent solid.\n\nFeature dimensions may depend on parameters even though the position is fixed. For a screw boss that follows the inner bottom of a shell, use on() instead.",
+  "parameters": [
+    {
+      "name": "x",
+      "type": "float",
+      "kind": "positional or keyword",
+      "description": "Fixed X coordinate in the owning component in mm."
+    },
+    {
+      "name": "y",
+      "type": "float",
+      "kind": "positional or keyword",
+      "description": "Fixed Y coordinate in the owning component in mm."
+    },
+    {
+      "name": "z",
+      "type": "float",
+      "kind": "positional or keyword",
+      "description": "Fixed Z coordinate in the owning component in mm."
+    }
+  ],
+  "returns": "PlacedPlasticFeature",
+  "return_description": "Placed feature to apply to its receiving body with +.",
+  "usage": [
+    {
+      "description": "Add a boss.",
+      "code": "from cbpf import BOTTOM, Boss, Box\nmodel = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Add a boss.",
+      "code": "from cbpf import BOTTOM, Boss, Box\nmodel = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)\n",
+      "expected": {
+        "type": "model",
+        "objects": [
+          {
+            "geometry": {
+              "type": "plastic",
+              "source": {
+                "geometry": {
+                  "type": "box",
+                  "length": 50,
+                  "width": 40,
+                  "height": 8
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "anchor": "bottom"
+              },
+              "kind": "boss",
+              "feature": {
+                "diameter": 10,
+                "height": 8
+              },
+              "position": [
+                0,
+                0,
+                8
+              ]
+            },
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

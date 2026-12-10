@@ -1,0 +1,40 @@
+{
+  "id": "primitives2d.slot-overall",
+  "name": "SlotOverall2D",
+  "form": "constructor",
+  "summary": "Create a straight slot between its outermost endpoints.",
+  "description": "Define a straight slot by the two outermost points along its longitudinal axis. The distance between these points is the overall length, including both semicircular ends, and must exceed the slot width.\n\n**Dimensions.** Width is the full diameter of each semicircular end, in millimeters. The defining points are expressed in local sketch coordinates and must be distinct.\n\n**Parameter changes.** Fixed points can define a slot in any direction. Points driven by parameters must lie on the same horizontal or vertical axis. The sketch retains the specified length, position and width when these parameters change.\n\n**Equivalent definitions.** For a slot 28 mm long and 8 mm wide, the end radii are 4 mm, the semicircle centers are (-10, 0) and (10, 0), and the outermost points are (-14, 0) and (14, 0). The following three calls produce the same outline:\n\n- SlotCenterPoint2D((0, 0), (10, 0), 8)\n- SlotCenterToCenter2D((-10, 0), (10, 0), 8)\n- SlotOverall2D((-14, 0), (14, 0), 8)",
+  "usage": [
+    {
+      "description": "Cut a slot through a plate.",
+      "code": "from cbpf import Box, Faces, Sketch, SlotOverall2D\n\nplate = Box(80, 80, 5)\nwith Sketch(\"Slots\", plane=plate.face(Faces.TOP)) as sketch:\n    SlotOverall2D((-15, 0), (15, 0), 8)\n\nmodel = plate - sketch.extrude(through_all=True)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "p0",
+      "type": "tuple[Scalar, Scalar]",
+      "description": "First outermost axial endpoint, including the cap radius."
+    },
+    {
+      "name": "p1",
+      "type": "tuple[Scalar, Scalar]",
+      "description": "Second outermost axial endpoint, including the cap radius."
+    },
+    {
+      "name": "width",
+      "type": "Scalar",
+      "unit": "mm",
+      "description": "Positive full slot width in mm."
+    }
+  ],
+  "returns": "SlotOverall2D",
+  "return_description": "One closed planar slot profile.",
+  "examples": [
+    {
+      "name": "SlotOverall2D cut in plate",
+      "file": "examples/overall_slot/model.py",
+      "expected_file": "examples/overall_slot/expected-ir.yml"
+    }
+  ]
+}
