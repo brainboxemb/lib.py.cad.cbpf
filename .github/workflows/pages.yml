@@ -59,7 +59,7 @@ jobs:
       - name: Install external Pages dependencies
         run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
       - name: Verify exact and stale reader evidence rendering (no CAD)
-        run: python -m pytest -q modules/pages/tests/test_developer_evidence_render.py modules/pages/tests/test_examples_render.py modules/pages/tests/test_homepage_render.py
+        run: python -m pytest -q modules/pages/tests/test_developer_evidence_render.py modules/pages/tests/test_examples_render.py modules/pages/tests/test_homepage_render.py modules/pages/tests/test_independent_test_lane.py
       - name: Build current templates from source only (no history or CAD)
         run: python -m forge_dev_tools.pages.preview_workflow templates
       - name: Compare legacy and native family routes using the same source
