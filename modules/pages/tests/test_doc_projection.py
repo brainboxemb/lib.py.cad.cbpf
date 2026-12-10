@@ -11,7 +11,9 @@ from forge_dev_tools.pages.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 
 
-@pytest.mark.parametrize("guide_path", ["model-authoring.md", "docs/dhf/model-authoring.md"])
+@pytest.mark.parametrize(
+    "guide_path", ["model-authoring.md", "docs/dhf/model-authoring.md"]
+)
 def test_dev_projection_preserves_pages_and_separates_stale_agent(
     tmp_path: Path, guide_path: str
 ):
