@@ -439,9 +439,41 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Fixed:** `Shape.linear_pattern()` and `Shape.rectangular_pattern()` accept a count of one. The count includes the original, so the editable pattern remains in the model without creating copies. Counts must be integers from 1 to 500; zero is not supported.
-- **Added:** `Shape.set(**changes)` and `Component.set(**changes)` change parameter values in a final batch after the model has been constructed. Numeric values use the declared units; expressions remain dependent on their parameters. The original construction values are retained. General combinations with configurations, targeting child components and verified rollback are not included.
-- **Added:** `feature_suppress_when(source, parameter, *, below)` suppresses the final cut of an ordinary solid when an existing editable parameter falls below a threshold, and restores it at or above the threshold. Pass the original cutting tool or placed Hole; a named feature is not needed. Create the nominal cut in its active state and use positive pattern counts. No later operation may depend on that cut. Editing the saved model does not rerun Python.
+- **Fixed:** `Shape.linear_pattern()` and `Shape.rectangular_pattern()`
+  accept a count of one. The count includes the original, so the editable
+  pattern remains in the model without creating copies.
+  Counts must be integers from 1 to 500; zero is not supported.
+
+- **Added:** `Shape.set(**changes)` and `Component.set(**changes)`
+  change parameter values after model construction. Numeric values
+  use declared units; expressions remain dependent on their parameters.
+  The original construction values are retained. General combinations
+  with configurations, targeting child components and verified rollback
+  are not included.
+
+- **Added:** `Shape.feature_suppress_when(source, parameter, *, below)`
+  suppresses the final cut of an ordinary solid when an editable input
+  falls below a threshold and restores it at or above the threshold.
+
+  ```python
+  from cbpf import Box, Cylinder
+
+  size_mm = 80
+  body = Box(size_mm, 20, 4)
+  cutter = Cylinder(d=5, h=20)
+  model = body - cutter
+
+  model.feature_suppress_when(cutter, size_mm, below=60)
+  model.set(size_mm=50)
+  ```
+
+  Build an 80 mm plate with a 5 mm hole, then set the final length to
+  50 mm. The cut is suppressed in the saved model. At 60 mm or more
+  it is restored without rerunning Python. Pass the original cutter
+  or placed Hole; a named feature is not needed. Create the nominal
+  cut active and use positive pattern counts. No later operation may
+  depend on the cut.
+
 
 ## [Step 0113] - 2026-12-06
 
@@ -477,8 +509,48 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** `Component.with_drawing(target=None, *, name=None, template="iso-a4-part", sheet_name="Sheet 1", scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None)` defines a drawing for a component occurrence, including views, notes, linear/radial/face dimensions and revision information. It returns the component; generating geometry alone does not create drawings.
-- **Added:** Use `Forge.create_drawing()`, `create_drawings()`, `inspect_drawing()` and `export()` to create, inspect and export drawings and models. STEP/STL exports represent the current design. Use `num()` for numeric coordinates when initially selecting drawing geometry; supported associative dimensions follow later model edits. In embedded use, the host application is responsible for export.
+- **Added:** `Component.with_drawing(target=None, ...)` defines a
+  technical drawing of a component occurrence. Defaults are
+  `template="iso-a4-part"`, `sheet_name="Sheet 1"` and `gap_mm=20`
+  (mm). Optional settings include `name`, `scale`, `views`,
+  `properties`, `title_block`, `title_block_style`, `revision`,
+  `notes` and `dimensions`.
+
+  ```python
+  from cbpf import Box, Component, DrawingNote, DrawingView
+
+  with Component("SamplePlate") as model:
+      Box(80, 50, 8, name="Plate")
+
+  model.with_drawing(
+      name="SamplePlate",
+      scale="1:1",
+      views={
+          "front": DrawingView(at=(65, 110)),
+          "top": DrawingView(at=(65, 165)),
+          "right": DrawingView(at=(140, 110)),
+          "iso": DrawingView(at=(220, 150), visual_style="shaded"),
+      },
+      notes=(DrawingNote("All dimensions in mm", (20, 25)),),
+  )
+  ```
+
+  This declares four views and a note on a 1:1 drawing of the plate.
+  View and note locations are paper coordinates in mm.
+  `DrawingRevision` defines revision information.
+  `DrawingDimension.linear()`, `radial()` and `faces()` define
+  dimensions associated with model geometry. Use model-space coordinates
+  for geometry selection and mm for paper offsets. Use `num()` when
+  initial selection coordinates must be read from parameters.
+
+- **Added:** `Forge.create_drawing()`, `create_drawings()`,
+  `inspect_drawing()` and `export()` create, inspect and export
+  drawings and models. Generate the geometry first and explicitly call
+  drawing creation; `with_drawing()` alone does not create a sheet.
+  Supported associative dimensions follow later model edits.
+  STEP/STL represent the current design. In embedded use, the host
+  application is responsible for export.
+
 
 ## [Step 0107] - 2026-12-06
 
@@ -507,23 +579,117 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** `Shape.hem(edges=..., length=..., gap=None, flip=False)` folds sheet edges back through 180°. A supplied positive gap is twice the inside bend radius; otherwise the sheet-metal rule supplies the radius.
-- **Added:** `Shape.path_flange(edge=..., path=..., radius=None)` forms a flange along a completed open chain of 1–64 connected straight segments belonging to the sketch. Arcs are not supported.
-- **Added:** `Shape.perforate(diameter=..., pitch=..., margin=None, pattern="staggered")` adds perforation information for manufacturing. Pitch must exceed diameter; square and staggered patterns are supported. Perforations affect the flat pattern, DXF and reported net material volume, but do not cut holes in the physical 3D geometry.
+- **Added:** `Shape.hem(edges=..., length=..., gap=None, flip=False)`
+  folds selected sheet edges back through 180 degrees.
+  A supplied positive gap is twice the inside bend radius; otherwise
+  the sheet-metal rule supplies the radius.
+
+- **Added:** `Shape.path_flange(edge=..., path=..., radius=None)`
+  forms a flange along a completed open chain of 1–64 connected straight
+  segments belonging to the sketch. Arcs are not supported.
+
+- **Added:** `Shape.perforate(diameter=..., pitch=..., margin=None,
+  pattern="staggered")` defines manufacturing perforations.
+
+  ```python
+  from forge import Rectangle2D, Sketch
+
+  with Sketch("Blank") as blank:
+      Rectangle2D(60, 40)
+  sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+  model = sheet.perforate(diameter=5, pitch=10, margin=5, pattern="square")
+  ```
+
+  This defines 5 mm perforations on a 10 mm square grid, with a
+  5 mm margin. Pitch must exceed diameter. Square and staggered
+  patterns are supported. Perforations affect the flat pattern, DXF
+  and reported net material volume, but do not cut physical holes in
+  the 3D geometry.
+
 
 ## [Step 0105] - 2026-12-05
 
 ### Public API and behavior
 
-- **Added:** `Sketch.line(start=..., end=...)` creates a straight open line. `Shape.fold(line=..., angle=90, fixed=None, position="centerline", flip=False)` bends an existing sheet along that line or a line defined by two fixed points. The signed angle must be nonzero and less than 180° in magnitude. The sheet-metal body and its rule are retained.
-- **Added:** `Shape.flange(edges=..., height=..., angle=90, height_from=None, position=None, flip=False)` bends a flange along selected sheet edges. Select edges using fixed XYZ points; height and angle must be positive. Named edge selectors, signed edge angles and general combinations of sheet-metal operations are not yet supported.
+- **Added:** `Sketch.line(start=..., end=...)` defines a fold line.
+  `Shape.fold(line=..., angle=90, fixed=None, position="centerline",
+  flip=False)` bends a sheet along that line or a line defined by two
+  fixed points.
+
+  ```python
+  from forge import Rectangle2D, Sketch
+
+  with Sketch("Blank") as blank:
+      Rectangle2D(80, 40)
+  sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+  with Sketch("Fold line") as sketch:
+      line = sketch.line(start=(20, -20), end=(20, 20))
+  model = sheet.fold(line=line, angle=90, fixed=(-30, 0, 0))
+  ```
+
+  Bend the blank by 90 degrees about the line at X=20 mm, keeping the
+  side containing (-30, 0, 0) fixed. The signed angle must be nonzero
+  and less than 180 degrees in magnitude. The sheet rule is retained.
+
+- **Added:** `Shape.flange(edges=..., height=..., angle=90,
+  height_from=None, position=None, flip=False)` adds a flange along
+  existing sheet edges. For example, on the same flat blank use
+  `sheet.flange(edges=[(40, 0, 2)], height=20)` to form a 20 mm flange
+  on the right edge. Select edges with fixed XYZ points; height and
+  angle must be positive. Named edge selectors, signed edge angles
+  and general combinations of sheet-metal operations are not yet supported.
+
 
 ## [Step 0104] - 2026-12-05
 
 ### Public API and behavior
 
-- **Added:** `Sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name=...)` creates a sheet-metal body and an editable sheet-metal rule. Use one closed profile in a completed standalone XY sketch without translation, rotation or sketch patterns. Sheet thickness and inside bend radius must be positive; `0 < k_factor < 1`. Only one standalone sheet-metal body is supported initially.
-- **Added:** Create a connected open contour with `Sketch.chain(start=...)`, `line_to(end)`, `tangent_arc_to(end)` and `finish()`. A tangent arc requires a preceding straight segment and a fixed endpoint. `contour_flange(distance=..., thickness=..., bend_radius=..., k_factor=0.5, rule_name=..., flip=False, reverse=False)` forms sheet metal along the completed contour, rather than producing a solid extrusion. General bend-allowance and direction-option combinations have not been verified.
+- **Added:** `Sketch.sheet_metal(*, thickness, bend_radius,
+  k_factor=0.5, rule_name="Forge Sheet")` makes a sheet-metal body with
+  an editable sheet-metal rule, rather than a solid extrusion.
+
+  ```python
+  from forge import Rectangle2D, Sketch
+
+  thickness_mm = 2
+  with Sketch("Blank") as blank:
+      Rectangle2D(80, 40)
+  model = blank.sheet_metal(
+      thickness=thickness_mm, bend_radius=2, k_factor=0.44
+  )
+  ```
+
+  This creates an 80 × 40 × 2 mm blank, with a default inside bend
+  radius of 2 mm and K-factor 0.44. The initial operation requires one
+  closed profile in a completed standalone XY sketch without translation,
+  rotation or patterns. Thickness and bend radius must be positive;
+  `0 < k_factor < 1`. Only one standalone sheet body is supported.
+
+- **Added:** Define an open cross-section with `Sketch.chain(start=...)`,
+  `line_to(end)`, `tangent_arc_to(end)` and `finish()`, and form
+  sheet metal with `contour_flange(distance=..., thickness=...,
+  bend_radius=..., k_factor=0.5, rule_name=..., flip=False, reverse=False)`.
+
+  ```python
+  from forge import Plane, Sketch
+
+  end_height_mm = 30
+  with Sketch("Contour", plane=Plane.XZ) as sketch:
+      chain = sketch.chain(start=(0, 0))
+      chain.line_to((35, 0))
+      chain.tangent_arc_to((40, 5))
+      chain.line_to((40, end_height_mm))
+      contour = chain.finish()
+  model = contour.contour_flange(
+      distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+  )
+  ```
+
+  This forms a 50 mm wide sheet along a rounded L-shaped cross-section.
+  A tangent arc requires a preceding straight segment and a fixed
+  endpoint. General bend-allowance and direction-option combinations
+  have not been verified.
+
 
 ## [Step 0103] - 2026-12-05
 
@@ -547,8 +713,38 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** Decorated `@component` and `@assembly` classes provide `instance()`, `with_material(Material)` and `with_appearance(color)`. Calls to `instance()` in the same containing component reuse a definition when the class, argument values, parameter references and presentation settings match. Each new occurrence starts at the origin without rotation. In contrast, `copy()` uses the source occurrence's position and orientation, and an ordinary class call creates an independent definition. Mutable or custom arguments and variadic instance inputs are rejected. Material and appearance methods return a new configured factory without changing the original or building geometry. Different colors use different definitions. Colors accept opaque `#RRGGBB`, Red and Blue. An instance selected as the explicit model still exposes editable parameters.
-- **Changed:** Shell face selection can be used after supported patterns of added material, provided the selected face can still be identified. Ambiguous faces are rejected.
+- **Added:** Decorated `@component` and `@assembly` factories expose
+  `instance()`, `with_material(Material)` and `with_appearance(color)`.
+
+  ```python
+  from forge import Box, component
+
+  @component
+  class Part:
+      def build(self):
+          return Box(10, 6, 4)
+
+  RedPart = Part.with_appearance("Red")
+  left = RedPart.instance().at(x=-40)
+  right = RedPart.instance().at(x=40)
+  ```
+
+  The two red parts share one definition and have independent positions.
+  Each fresh instance starts at the origin without rotation; `copy()`
+  instead uses the source occurrence's position and orientation.
+  Ordinary class calls create independent definitions. Reuse requires
+  matching factory, arguments, parameter references and presentation
+  settings in the same containing component. Mutable/custom arguments
+  and variadic instance inputs are rejected. Material and appearance
+  methods return new factories without modifying or building the
+  original. Different colors use different definitions. Colors accept
+  opaque `#RRGGBB` or Red/Blue. An explicit `model = Part.instance(...)`
+  still exposes editable parameters.
+
+- **Changed:** Shell face selection can be used after supported patterns
+  of added material, provided the selected face can still be identified.
+  Ambiguous faces are rejected.
+
 
 ## [Step 0099] - 2026-12-05
 
@@ -560,13 +756,58 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Changed:** `Shape.rectangular_pattern(source, ...)` can repeat material added by a cylinder union or an extrusion from a sketch attached to a face, immediately after the union. One body and one repeated CAD feature are created. Pass the original tool or operation result; a named `feature()` is not required. Existing patterns of cuts, holes and revolutions still work. Repeating other operations, selecting a feature after intervening modifiers or using a whole-body pattern in further modeling operations has not been verified. SolidCraft 0.54.1 does not support Boss patterns; Forge does not substitute other geometry.
+- **Changed:** `Shape.rectangular_pattern(source, ...)` can repeat
+  material added by a cylinder union or an extrusion from a sketch
+  attached to a face, immediately after the union.
+
+  ```python
+  from forge import Anchor, Box, Circle2D, Faces, Sketch
+
+  plate = Box(100, 60, 2, anchor=Anchor.BOTTOM)
+  with Sketch("Post", plane=plate.face(Faces.TOP)) as sketch:
+      Circle2D(d=6).move(x=-20, y=-10)
+      Circle2D(d=2.5).move(x=-20, y=-10)
+  post = sketch.extrude(4)
+  plate = plate + post
+  model = plate.rectangular_pattern(post, count=(2, 2), spacing=(40, 20))
+  ```
+
+  This creates four hollow posts, each 4 mm high, on one plate.
+  The original body remains a single solid; SolidCraft repeats the
+  added feature instead of copying the plate. Pass the original tool
+  or operation result; `feature()` is not required.
+  Existing patterns of cuts, holes and revolutions still work.
+  Other additive pattern modes, intervening modifiers and using a
+  whole-body pattern in further modeling operations have not been
+  verified. SolidCraft 0.54.1 does not support Boss patterns; Forge
+  does not substitute other geometry.
+
 
 ## [Step 0097] - 2026-12-05
 
 ### Public API and behavior
 
-- **Added:** `Assembly(name, *, occurrence_name=None)` and `@assembly` create reusable named groups of component occurrences and nested assemblies. Use `a + b` to place components together in one assembly without joining their solids or creating a mechanical joint. An unnamed sum does not add an extra group to the assembly tree. Name the group before moving or copying it as a unit. Existing component placement, linked copies and automatic parameters from the explicit model assignment apply. Placement is joint-free; no general assembly solver or public Placement class is included.
+- **Added:** `Assembly(name, *, occurrence_name=None)` and `@assembly`
+  create named groups of component occurrences and nested assemblies.
+
+  ```python
+  from forge import Assembly, Box, Component
+
+  with Assembly("Frame") as model:
+      with Component("Board") as board:
+          Box(60, 40, 10)
+      other = board.copy(name="Second")
+      other.at(x=80)
+  ```
+
+  Frame contains two occurrences of the same Board definition, 80 mm
+  apart along X. Use `a + b` to group components without joining
+  their solids. An unnamed sum does not add an extra assembly-tree
+  node. Name a group before moving or copying it as a unit. Existing
+  component placement, linked copies and automatic parameters from
+  the explicit model assignment apply. Placement is joint-free;
+  no general assembly solver or public Placement class is included.
+
 
 ## [Step 0096] - 2026-12-05
 
@@ -587,7 +828,29 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** Select the edge created by joining two named bodies with `Edges.between("Base", "Lip", faces=(Faces.RIGHT, Faces.BACK))`. The first direction refers to the first body, and the second to the second body. The selector supports uninterrupted unions of separately created, named bodies, including tested rigid copies and mirrors. It does not support joins created directly by a primitive or face extrusion, edges split by later operations, cuts or intersections. Ambiguous selections raise an error.
+- **Added:** `Edges.between(body1_name, body2_name, faces=...)`
+  selects an edge created by joining two independently created,
+  named bodies.
+
+  ```python
+  from forge import Edges, Faces, Rectangle2D
+
+  base = Rectangle2D(10, 10).move(-5, -5).extrude(20, name="Base")
+  lip = Rectangle2D(6, 3).move(2, -6.5).extrude(16, name="Lip").move(z=2)
+  model = (base + lip).fillet(
+      0.8, edges=Edges.between("Base", "Lip", faces=(Faces.RIGHT, Faces.BACK))
+  )
+  ```
+
+  This rounds the new join edge between the original right face of
+  Base and the back face of Lip. The directions are in component
+  coordinates and their order matches the two names, not the combined
+  body's outside faces. The selector supports uninterrupted unions
+  of separately created, named bodies, including tested rigid copies
+  and mirrors. It does not support joins created directly by a primitive
+  or face extrusion, intervening modifiers, split edges, cuts or
+  intersections. Ambiguous selections raise an error.
+
 
 ## [Step 0093] - 2026-12-04
 
@@ -611,8 +874,36 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** `Shape.configure(*, active, columns, rows, drives=None)` and `Component.configure()` create a configuration table in a saved SolidCraft model. Columns contain editable parameters and named features; each named row supplies their values. Numeric values use the declared parameter units; SolidCraft checks expression strings. A `True` cell suppresses a feature. Named `drives` provide independent parameter overrides through checkboxes. The selected row is applied after the initial geometry is built.
-- **Added:** Use `feature(name, *, suppressed=False)` to name a cut and optionally start it suppressed. It remains in the feature history so a later configuration can restore it. Completed components and occurrences provide `feature(name)` to select named features, including supported nested component paths. Linked occurrences share the feature history and cannot be suppressed independently. Arbitrary groups of CAD commands and joint-drive configurations are not supported.
+- **Added:** `Shape.configure(*, active, columns, rows, drives=None)`
+  and `Component.configure()` create a configuration table in a saved
+  SolidCraft model.
+
+  ```python
+  from forge import Box, Parameter
+
+  size_mm = Parameter("size_mm", 80)
+  model = Box(size_mm, 20, 4)
+  model.configure(
+      active="Medium", columns=(size_mm,),
+      rows={"Medium": (80,), "Small": (60,)},
+  )
+  ```
+
+  Select Medium for an 80 mm long box or Small for 60 mm, without
+  rerunning Python. Columns can contain editable parameters and named
+  features; a boolean True suppresses a feature. Numeric cells use the
+  declared parameter units; SolidCraft checks expression strings.
+  Named `drives` provide independent parameter overrides through
+  checkboxes. The selected row is applied after initial geometry creation.
+
+- **Added:** `feature(name, *, suppressed=False)` names a cut and can
+  start it suppressed. It remains in the feature history so a later
+  configuration can restore it. Completed components and occurrences
+  provide `feature(name)` to select named features, including supported
+  nested component paths. Linked occurrences share the feature history
+  and cannot be suppressed independently. Arbitrary groups of CAD
+  commands and joint-drive configurations are not supported.
+
 
 ## [Step 0089] - 2026-12-04
 
@@ -711,11 +1002,34 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Changed:** `Edges.between("bevel", "a")` can select an edge shared by a face generated by the named feature `bevel` and the remaining side face of the original profile segment `a`. Both names must refer to the feature history of the same body. Missing, duplicate or nonadjacent names raise an error. Selection between two original profile segments still works.
+- **Changed:** `Edges.between()` can select an edge between a named
+  fillet/chamfer face and the side face of an original named profile
+  segment.
+
+  ```python
+  from forge import Edges, Polygon2D
+
+  body = Polygon2D([
+      ("a", (0, 0)), ("b", (60, 0)),
+      ("c", (60, 40)), ("d", (0, 40)),
+  ]).extrude(15)
+  body = body.chamfer(2, edges=Edges.between("a", "b"), name="bevel")
+  model = body.chamfer(0.5, edges=Edges.between("bevel", "a"))
+  ```
+
+  This adds a second bevel at the edge shared by the first bevel and
+  the remaining side of profile segment a. Both names must refer to
+  the same body. Missing, duplicate or nonadjacent names raise an error.
+  Selection between two original profile segments still works.
 
 ### Infrastructure and tooling
 
-- **Changed:** Move complete comparisons against production CAD models to the extended test suite; keep small feature regression tests in the primary suite. MitCAD runtime tests are removed from regular qualification. Continued MitCAD compatibility is not verified by these tests.
+- **Changed:** Move complete comparisons against production CAD models
+  to the extended test suite; keep small feature regression tests in
+  the primary suite. MitCAD runtime tests are removed from regular
+  qualification. Continued MitCAD compatibility is not verified by
+  these tests.
+
 
 ## [Step 0074] - 2026-12-03
 
@@ -758,7 +1072,28 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** Give a fillet or chamfer a separate feature name with `Shape.fillet(..., name=None)` or `Shape.chamfer(..., name=None)`. Use `Edges.from_operation("outer_corner", faces=(Faces.TOP,))` to select the remaining edges between the named feature's generated faces and the top face. This is separate from the body name. Selection fails if the required faces are missing. Renamed or split faces, copy/join sequences and arbitrary generated faces have not been verified.
+- **Added:** `Shape.fillet(..., name=None)` and
+  `Shape.chamfer(..., name=None)` can name the feature separately from
+  the body. `Edges.from_operation(name, faces=...)` selects edges
+  created by the named feature.
+
+  ```python
+  from forge import Box, Edges, Faces, FRONT, RIGHT
+
+  body = Box(60, 40, 24).chamfer(
+      4, edges=FRONT + RIGHT, name="outer_corner"
+  )
+  model = body.chamfer(
+      0.5, edges=Edges.from_operation("outer_corner", faces=(Faces.TOP,))
+  )
+  ```
+
+  First bevel the front-right vertical corner by 4 mm, then add a
+  0.5 mm bevel to the edge where the first bevel meets the top face.
+  Selection fails if required faces are missing. Renamed or split
+  faces, copy/join sequences and arbitrary generated faces have
+  not been verified.
+
 
 ## [Step 0067] - 2026-12-03
 
@@ -794,7 +1129,29 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** `Edges.at_start("segment")` and `Edges.at_end("segment")` select the extrusion edge at the start or end of a named profile segment. `Edges.between("a", "b")` selects the edge at their common vertex, in either argument order. Use `+` to combine selectors in a single fillet or chamfer; an edge selected more than once is processed only once. Fixed XYZ pick lists cannot be combined with these selectors. Invalid names or edges removed by earlier features raise an error.
+- **Added:** `Edges.at_start("segment")` and `Edges.at_end("segment")`
+  select the extrusion edge at the start or end of a named profile segment.
+  Use `+` to combine selectors in one fillet or chamfer.
+
+  ```python
+  from forge import Edges, Polygon2D
+
+  body = Polygon2D([
+      ("a", (0, 0)), ("b", (60, 0)),
+      ("c", (60, 40)), ("d", (0, 40)),
+  ]).extrude(15)
+  model = body.fillet(
+      2, edges=Edges.at_start("a") + Edges.at_end("b")
+  )
+  ```
+
+  This rounds the two opposite vertical corners at (0, 0) and (60, 40)
+  with a 2 mm radius. `Edges.between("a", "b")` selects the vertical edge
+  at their common vertex, in either argument order.
+  An edge selected twice is processed only once. Fixed XYZ pick lists
+  cannot be combined with these selectors. Invalid names or edges
+  removed by earlier features raise an error.
+
 
 ## [Step 0064] - 2026-12-03
 
@@ -836,7 +1193,28 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** `Shape.linear_pattern(source=None, *, count=..., spacing=..., ...)` and the rectangular, circular and path variants accept the previously applied Hole, cutting tool or cut result directly. For a through-all sketch cut, keep the extrusion in a variable, subtract it from the body and pass that variable to the pattern. Omit `source` to pattern the entire body. The earlier `feature=` argument remains available but cannot be combined with `source`. Repeating arbitrary modifiers, cuts on copied bodies, multiple separately selected features and suppressing individual instances have not been verified.
+- **Added:** `Shape.linear_pattern(source=None, *, count=..., spacing=...,
+  ...)` and the rectangular, circular and path variants can repeat a
+  previously applied Hole or cut without naming it with `feature()`.
+
+  ```python
+  from forge import Box, Cylinder
+
+  plate = Box(200, 80, 10)
+  cutter = Cylinder(d=8, h=20).move(x=-60)
+  plate = plate - cutter
+  model = plate.linear_pattern(cutter, count=4, spacing=30)
+  ```
+
+  This produces four 8 mm holes in one plate, at X=-60, -30, 0 and
+  30 mm. Keep the original cutting tool in a variable and pass it
+  to the pattern after applying the cut. For a through-all sketch cut,
+  retain and pass the extrusion tool in the same way.
+  Omitting `source` instead copies the whole body. The earlier
+  `feature=` argument still works but cannot be combined with `source`.
+  Repeating arbitrary modifiers, cuts on copied bodies, multiple separately
+  selected features and suppressing individual instances have not been verified.
+
 
 ## [Step 0057] - 2026-12-03
 
