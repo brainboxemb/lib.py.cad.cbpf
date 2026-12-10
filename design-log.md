@@ -1,41 +1,32 @@
-# Step0136 — Operation identity and pattern eligibility
+# Step0137 — Positioned sketch revolution
 
-Change 0366, issue #807. Candidate following the S134 investigation
-and S135 architecture review; S134 and S135 did not create accepted
-software snapshots. The internal identity extraction #800 is integrated
-and qualified at a221c0487 under the unchanged S133 product milestone.
+Change 0397, issue #840. Approved consumer priority: Corner Bracket
+(catalog #331). The accepted S136 snapshot 889dc2fc remains immutable.
 
 ## Design
 
-A previously applied fillet or chamfer result is identifiable using the
-existing single-source pattern argument. The same neutral applicability
-rule governs source binding and full receiver-spine offset encoding
-and decoding. It does not assert SolidCraft support for repetition.
-
-Keep exact object identity, one receiver spine, legacy source_step and
-named selectors, operation_ref serialization and independent owner
-boundaries. Retain the previous material-only policy for suppression.
-Do not treat every MODIFIER relation as a pattern source. Keep conservative
-ambiguity rejection for a result that is also reused as an operand.
+For a reusable positioned plane or explicit sketch frame, resolve Axis
+as the owner-local Cartesian direction through the authored sketch origin.
+Keep standard-plane Axis and legacy offset/AxisLine behavior. Validate
+coplanarity in neutral IR; retain symbolic origin coordinates and fixed
+rotation. Reuse the current sketch and revolve translators and direct
+cut/pattern ownership. No new public signature or IR field.
 
 ## Production comparison
 
-Pinned SCPF 92a32a8d08ae7dd50579a19f72edfaf21c3ce5f9,
-cadlib/src/scpf/frontend/shape.py and patterns.py:
+Pinned SCPF 92a32a8d08ae7dd50579a19f72edfaf21c3ce5f9 supports the unrotated
+closed profile, explicit coplanar axis line, partial/symmetric sweep and
+direct cut. The positioned-frame extension is new, not qualified parity.
 
-| Subject | Preserved / extended CBPF contract | Deferred |
-| --- | --- | --- |
-| Source argument | Existing exact applied Shape or placed operation; neutral modifier result selection | Multiple explicitly selected applied operations |
-| History | Existing receiver-only object identity and ownership | No recursive tool lookup or generated feature-name guessing |
-| Pattern modes | Existing four neutral modes and serialized single-source selector | Actual new SolidCraft modifier repetition |
-| Suppression | Existing material cut eligibility and positive initial pattern count | No new suppression or count behavior |
+## Limits and deferred work
 
-Production collection syntax is a comparison, not qualified CBPF parity.
-No new public class, field, backend command or CAD capability.
+Editable rotations are not yet supported for revolve. Face/datum support,
+open chains, patterned/multiple profiles and text remain excluded.
+Feature-pattern expansion and source-ownership architecture remain
+separate workstreams; the consumer priority supersedes their previous
+execution order.
 
 ## Qualification
 
-Draft run 48341011235 passed 1699 unit tests and static/API checks.
-The complete exact-head/current-base Ready gate, permanent qualification
-and immutable snapshot remain mandatory. No accepted S136 snapshot
-is claimed. S137 may begin only after this step is accepted.
+Candidate only. See Change 0397 for independent analytic, saved-edit,
+direct feature history and catalog acceptance checkpoints.

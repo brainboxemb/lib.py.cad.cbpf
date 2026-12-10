@@ -2,7 +2,17 @@
 
 import pytest
 
-from cbpf import Axis, AxisLine, Box, ForgeError, Parameter, Plane, Rectangle2D, Sketch
+from cbpf import (
+    Axis,
+    AxisLine,
+    Box,
+    ForgeError,
+    Parameter,
+    Plane,
+    Rectangle2D,
+    Sketch,
+    Vector,
+)
 from cbpf.backend.solidcraft.commands.revolve import RevolveCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.frontend.authoring import collect_roots
@@ -97,3 +107,61 @@ def test_legacy_revolve_history_indices_follow_cuts_before_joins():
         assert pattern.source_step == expected
         assert pattern.feature_source() is target.to_ir()
         assert "operation_ref" not in pattern.to_dict()
+
+
+@pytest.mark.parametrize("rotated", [False, True])
+@pytest.mark.verifies("VER-REVOLVE-POSITIONED-INTENT", id="TEST-REVOLVE-POSITIONED")
+def test_positioned_principal_axis_retains_symbolic_origin(rotated):
+    """The axis follows authored coordinates rather than the owner origin."""
+    station = Parameter("station_mm", 8)
+    lateral = Parameter("lateral_mm", 4)
+    if rotated:
+        plane = Plane.XZ.rotate(y=-90).move(x=3, y=lateral, z=station)
+        axis = Axis.X
+        expected = [3, "lateral_mm", "station_mm"]
+    else:
+        plane = Plane.XZ.move(x=station, y=lateral, z=3)
+        axis = Axis.Z
+        expected = ["station_mm", "lateral_mm", 3]
+    with Sketch("Section", plane=plane) as profile:
+        Rectangle2D(4, 10).move(x=2, y=5)
+    body = profile.revolve(axis=axis)
+    intent = body.to_ir().geometry
+    assert isinstance(intent, RevolveIR)
+    assert intent.axis.origin == intent.source.standard_origin()
+    assert intent.axis.direction == axis.unit_vector()
+    plan = ShapeTranslator().translate(ModelIR((body.to_ir(),)))
+    assert plan[0].revolution is not None
+    command = plan[0].revolution.command.bind_sketch(7).to_dict()
+    assert command["params"]["axis"] == {
+        "origin": expected,
+        "dir": list(axis.unit_vector()),
+    }
+    with pytest.raises(ForgeError, match="direction"):
+        profile.revolve(axis=Axis.Y)
+
+
+@pytest.mark.verifies(
+    "VER-REVOLVE-POSITIONED-INTENT", id="TEST-REVOLVE-POSITIONED-EXPLICIT"
+)
+def test_positioned_explicit_lines_and_unproven_axes():
+    """Retain intentionally displaced lines and reject unproven coplanarity."""
+    lateral = Parameter("lateral_mm", 4)
+    other = Parameter("other_mm", 4)
+    with Sketch(plane=Plane.XZ, origin=(3, lateral, 8)) as profile:
+        Rectangle2D(4, 10).move(x=2, y=5)
+    principal = profile.revolve(axis=Axis.Z).to_ir().geometry
+    assert isinstance(principal, RevolveIR)
+    assert principal.axis.origin == principal.source.standard_origin()
+    explicit = profile.revolve(
+        axis=AxisLine(Vector(1, 0, 1), origin=(7, lateral, 9))
+    ).to_ir().geometry
+    assert isinstance(explicit, RevolveIR)
+    assert explicit.axis.origin != principal.axis.origin
+    with pytest.raises(ForgeError, match="origin"):
+        profile.revolve(axis=AxisLine(Axis.Z, origin=(3, other, 8)))
+    angle = Parameter("tilt_deg", 0)
+    with Sketch(plane=Plane.XZ.rotate(x=angle)) as tilted:
+        Rectangle2D(4, 10).move(x=2, y=5)
+    with pytest.raises(ForgeError, match="fixed sketch rotation"):
+        tilted.revolve(axis=Axis.Z)

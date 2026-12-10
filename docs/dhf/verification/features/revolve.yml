@@ -40,3 +40,23 @@ verifications:
     criteria:
       - One native revolve targets Base with the expected cut or join and no solid.combine.
       - Independent bounds, analytic volume and observed cylinder centers match throughout the edit sequence.
+  - id: VER-REVOLVE-POSITIONED-INTENT
+    verifies: [SPEC-REVOLVE-POSITIONED, SPEC-REVOLVE-INVALID]
+    owner: unit.legacy
+    method: Inspect translated and rotated sketch intent, direct axis expressions, and invalid axes.
+    criteria:
+      - Principal axes retain the exact authored origin and owner-local direction.
+      - Explicit coplanar lines remain valid; noncoplanar and unproven symbolic coordinates or rotations are rejected.
+  - id: VER-SC-REVOLVE-POSITIONED-EXAMPLE
+    verifies: [SPEC-REVOLVE-POSITIONED, BKS-SC-REVOLVE-NATIVE]
+    owner: integration.forge
+    method: Execute the positioned cylinder example and compare independent analytic geometry.
+    criteria:
+      - Expected IR, closed body, volume and world bounds match.
+  - id: VER-SC-REVOLVE-POSITIONED-PATTERN
+    verifies: [SPEC-REVOLVE-POSITIONED, SPEC-REVOLVE-APPLIED, BKS-SC-REVOLVE-APPLIED]
+    owner: integration.forge
+    method: Execute orthogonal positioned cuts and repeat each applied feature, then save, reopen and edit station and lateral coordinates.
+    criteria:
+      - Exactly one direct revolve cut and one feature pattern per orientation, with no separate combine.
+      - One closed receiver, analytic volume and both cylinder centers agree after each edit.
