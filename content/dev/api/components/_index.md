@@ -1,23 +1,23 @@
 ---
-title: "Components"
+title: "Component"
 ---
+
+Define a Component, combine parts in an Assembly and work with linked Occurrence objects.
 
 
 ## Reference {#modeling-api}
 
-Snapshot: **step0137**
+Step: **step0137** · Qualification: **passed**
 
-Qualified source: `77af543129a3efc9949cc60c45f479effea1b7b6`
-
-Qualification: **passed**
+Source revision: `7b1ae1c46c48829c379f2718815296f3645fbb0c`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
-### Components — Standalone calls
+### Standalone calls {#component--standalone-calls}
 
 #### Assembly {#components-assembly}
 
-**Constructor** — Author a named assembly of independent component occurrences.
+**Constructor** — Define a named assembly of component occurrences.
 
 **Usage**
 
@@ -43,13 +43,17 @@ Assembly(name, *, occurrence_name=None)
 | name | str | — | Required | User-facing assembly definition name.  |
 | occurrence_name | str &#124; None | — | None | Optional first occurrence label.  |
 
-**Returns:** Assembly. Named assembly owner.
+**Returns:** Assembly. The named assembly definition.
 
 **Behavior and limitations**
 
-Collect only component occurrences and nested assemblies in a named owner. No implicit material union or mechanical joint is created. Named assemblies use existing component placement and linked-copy behavior. Adding sibling components or assemblies produces an unnamed selection; addition chains do not introduce a native folder for each operator. Name a reusable assembly through an explicit scope or the assembly decorator before moving or copying the whole group.
+Use an Assembly context to collect component occurrences and nested assemblies under one name. Their geometry remains separate; neither Boolean union nor mechanical joints are created automatically.
 
-**Complete examples**
+**Hierarchy.** Adding sibling components or assemblies creates an unnamed selection. A chain of additions remains flat rather than creating a separate assembly for each +. Named assemblies preserve their hierarchy.
+
+To move or copy a group as one reusable unit, define a named assembly with a context or the assembly decorator. Named assemblies support the same placement and linked-copy operations as components.
+
+{{< forge-details "Complete examples" >}}
 
 **Static assembly context**
 
@@ -63,7 +67,11 @@ with Assembly("Frame") as model:
     other.at(x=80)
 ```
 
-{{< forge-example-link "dev" "examples/assembly_context/model.py" >}}
+{{< /forge-details >}}
+
+**Static assembly context:** {{< forge-example-link "dev" "examples/assembly_context/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -73,14 +81,16 @@ with Assembly("Frame") as model:
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_context/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_context/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_context/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.assembly/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_context/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_context/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_context/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.assembly/1.json)
+
+{{< /forge-details >}}
 
 #### assembly {#components-assembly-decorator}
 
-**Decorator** — Declare a reusable named assembly factory.
+**Decorator** — Turn a class with build() into a named assembly factory.
 
 **Usage**
 
@@ -118,9 +128,13 @@ assembly(cls=None, *, name=None)
 
 **Behavior and limitations**
 
-Decorate a class with build() that authors local component occurrences. Return None, a single local member, or the complete local composition. The named assembly is a reusable hierarchy boundary. It can contain other named assemblies, and it does not create mechanical joints automatically. Explicit selected local and imported factories share component parameter binding; child defaults stay fixed unless explicitly published. The callable factory also exposes instance() for reusable definitions and immutable with_material()/with_appearance() variants. Each instance starts at identity; copy() retains its source pose. Reuse is local to the authored owner. Presentation defaults do not override independently owned child geometry.
+Decorate a class whose build() creates local component occurrences. Return None to retain the local members, return one local member, or return their complete local composition. The resulting named assembly is a reusable hierarchy that may contain other named assemblies. It does not create mechanical joints automatically.
 
-**Complete examples**
+**Parameters.** Explicitly selected local and imported factories use the component root parameter binding. Child defaults remain fixed unless explicitly published.
+
+**Reuse and variants.** The callable factory also exposes instance(), with_material() and with_appearance(). Reuse compatible definitions within the same owning context with instance(); each occurrence starts at the origin without rotation. Use copy() to inherit an existing occurrence's pose. Presentation variants are separate callable factories, and their defaults do not override independently owned child geometry.
+
+{{< forge-details "Complete examples" >}}
 
 **Static assembly decorator**
 
@@ -145,7 +159,11 @@ class Frame:
 model = Frame()
 ```
 
-{{< forge-example-link "dev" "examples/assembly_decorator/model.py" >}}
+{{< /forge-details >}}
+
+**Static assembly decorator:** {{< forge-example-link "dev" "examples/assembly_decorator/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -155,14 +173,16 @@ model = Frame()
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_decorator/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_decorator/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_decorator/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.assembly-decorator/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_decorator/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_decorator/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_decorator/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.assembly-decorator/1.json)
+
+{{< /forge-details >}}
 
 #### Component {#components-component}
 
-**Constructor** — Author independent solids in a named component.
+**Constructor** — Define a named component containing separate bodies.
 
 **Usage**
 
@@ -186,16 +206,22 @@ Component(name, *, occurrence_name=None, material=None, appearance=None)
 | --- | --- | --- | --- | --- |
 | name | str | — | Required | User-facing component name.  |
 | occurrence_name | str &#124; None | — | None | Optional first occurrence label.  |
-| material | MaterialIR &#124; None | — | None | Optional immutable Material value.  |
-| appearance | str &#124; None | — | None | Optional explicit RGB default.  |
+| material | MaterialIR &#124; None | — | None | Optional default physical material.  |
+| appearance | str &#124; None | — | None | Optional default RGB appearance.  |
 
-**Returns:** Component. The authored component definition.
+**Returns:** Component. The completed component definition.
 
 **Behavior and limitations**
 
-Collect local solids and child components without implicit Boolean union. Independent native sheet roots may coexist with ordinary solids in one component; each sheet retains its own rule, history and flat pattern. One initial occurrence is created at identity placement. The optional occurrence_name is a semantic label; grounding is deferred. Optional material and appearance are defaults for directly owned final bodies.
+Use a Component context to collect solids and child components in its local coordinate system. Bodies remain independent unless you explicitly join them with a Boolean operation.
 
-**Complete examples**
+A component may contain multiple sheet-metal and solid bodies. Each sheet retains its own sheet rule, operation history and flat pattern.
+
+**Placement.** The first occurrence starts at the origin with no rotation. Use occurrence_name to give it a distinct label. Grounding is not supported by this constructor.
+
+**Properties.** Optional material and appearance supply defaults for directly owned final bodies. They do not automatically change independently owned child geometry.
+
+{{< forge-details "Complete examples" >}}
 
 **Component context**
 
@@ -209,7 +235,11 @@ with Component("Bracket"):
 Box(10, 10, 10).move(x=-50)
 ```
 
-{{< forge-example-link "dev" "examples/component_context/model.py" >}}
+{{< /forge-details >}}
+
+**Component context:** {{< forge-example-link "dev" "examples/component_context/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -219,15 +249,17 @@ Box(10, 10, 10).move(x=-50)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_context/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_context/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_context/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_component_context/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/component_context/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/component_context/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/component_context/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_component_context/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.component/1.json)
+
+{{< /forge-details >}}
 
 #### ComponentProperties {#components-component-properties}
 
-**Constructor** — Group reusable component authoring properties.
+**Constructor** — Collect material, appearance and compensation in a reusable profile.
 
 **Usage**
 
@@ -260,9 +292,13 @@ ComponentProperties(*, material=None, appearance=None, compensation=None)
 
 **Behavior and limitations**
 
-Immutable complete profile. Declare properties = ComponentProperties() on a decorated model class to opt in. Factory with_properties(profile) replaces all fields; with_material, with_appearance and with_compensation each replace one. Material and appearance retain existing presentation semantics; compensation only affects dimensions explicitly adjusted by the author. No implicit child inheritance or new native parameter.
+Create an immutable profile of component properties. Declare properties = ComponentProperties() on a decorated model class to opt in.
 
-**Complete examples**
+**Variants.** Factory with_properties(profile) replaces all fields. with_material, with_appearance and with_compensation each replace only one property and retain the other fields.
+
+**Geometry and appearance.** Material and appearance retain their normal presentation behavior. Compensation is a per-side dimensional correction that affects only dimensions explicitly adjusted in build(). It does not automatically modify geometry, propagate to children or introduce a CAD parameter. Omit compensation for zero correction.
+
+{{< forge-details "Complete examples" >}}
 
 **Component profile and explicit compensated width**
 
@@ -288,7 +324,11 @@ PrintedPin = Pin.with_properties(PRINT)
 model = PrintedPin()
 ```
 
-{{< forge-example-link "dev" "examples/component_properties/model.py" >}}
+{{< /forge-details >}}
+
+**Component profile and explicit compensated width:** {{< forge-example-link "dev" "examples/component_properties/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -298,14 +338,16 @@ model = PrintedPin()
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_properties/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_properties/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_properties/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.component-properties/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/component_properties/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/component_properties/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/component_properties/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.component-properties/1.json)
+
+{{< /forge-details >}}
 
 #### component {#components-decorator}
 
-**Decorator** — Declare a class as a component factory.
+**Decorator** — Turn a class with build() into a reusable component factory.
 
 **Usage**
 
@@ -352,9 +394,25 @@ component(cls=None, *, name=None)
 
 **Behavior and limitations**
 
-Decorate a class with build(). Calling the decorated class authors a fresh Component. Return None for independent roots or the single locally authored final Shape. An explicitly selected model = Plate(...) root exposes reachable public numeric constructor arguments or plain class fields, including when Plate is imported using from module import Plate or import module followed by model = module.Plate() (including import aliases). The same root binding applies through with_material and with_appearance chains. Helper and child calls outside the selected root keep numeric inputs fixed; existing symbolic inputs stay symbolic. Inherited class fields are resolved without changing the class. Explicit Parameter inputs can publish independent child dimensions. Ordinary Python Enum members are create-time choices, including IntEnum. Defaults, overrides and constructors preserve member identity. Only the selected branch authors features; no native enum parameter is created. Optional decorator name sets the definition name; invocation name sets the occurrence label. The decorated callable also exposes instance(), with_material(Material), and with_appearance(color). Repeated instance() calls with compatible arguments and presentation in one authoring owner share one definition; every fresh occurrence starts at identity. copy() instead inherits the source pose. Ordinary Part() calls remain independent definitions. Literal types, defaults, immutable tuples, enums and symbolic binding identities are significant; mutable/custom arguments and variadic constructors are not reusable instance inputs. Explicit model = Part.instance(...) (also imported or variant roots) retains editable parameter binding. A selected standalone editable root is authored independently of any earlier fixed instance. Declare properties = ComponentProperties() on a model class to opt in to reusable property profiles. Read self.properties.compensation in build() and explicitly apply grow or shrink. Factory with_properties(profile) replaces the entire profile; with_compensation(policy) changes only the correction. Other with_* methods preserve remaining fields. No implicit geometry changes, child inheritance or additional native parameter. The selected profile is bound after __init__ and before build(). A local property variant assigned to model or called as a direct factory chain retains standalone root parameter binding. A non-opted-in model may use grouped presentation but cannot select a nonzero compensation policy. Factory presentation methods return new callable variants without building geometry or mutating the original. Factory colors accept opaque #RRGGBB and Red/Blue (case-insensitive). Completed Component methods retain their original pre-exposure behavior. Separate presentation variants are separate definitions.
+Decorate a model class with component. Calling the decorated class creates a fresh component definition. In build(), create local geometry and return None to retain independent roots, or return the single locally authored final Shape.
 
-**Complete examples**
+**Model parameters.** When a factory call is explicitly selected as the model root, its reachable public numeric constructor arguments or plain class fields become editable inputs. This works for local classes, imported classes, qualified module calls and import aliases. The root binding is retained through supported presentation and property variants. Helper and child calls outside that selected root keep numeric inputs fixed; existing parameter expressions retain their dependencies. Inherited class fields are resolved without modifying the class. Explicit Parameter inputs can expose independent child dimensions.
+
+**Create-time choices.** Python Enum and IntEnum members retain their identity in defaults, overrides and constructors. Only the chosen branch creates geometry. An enum choice does not create an editable CAD parameter.
+
+**Names.** The optional decorator name sets the component definition name. The name supplied when calling the factory labels its occurrence.
+
+**Independent and linked definitions.** Ordinary Part() calls create separate definitions. Use Part.instance() to reuse a compatible definition within one owning context. Repeated compatible instance calls start each occurrence at the origin with no rotation. In contrast, copy() starts at the source occurrence's pose.
+
+Reuse depends on literal types, defaults, immutable tuples, enums, presentation properties and the identities of parameter bindings. Mutable or custom arguments and variadic constructors are not supported for instance reuse. An explicitly selected model = Part.instance(...) root also retains editable parameter binding, including imported and variant factories. That editable root is independent of earlier fixed instances.
+
+**Property profiles.** Declare properties = ComponentProperties() on the class to opt in. In build(), read self.properties.compensation and explicitly apply grow or shrink to the dimensions requiring correction. with_properties(profile) replaces the entire profile; with_compensation(policy) changes only the correction. The other with_* methods retain the remaining fields.
+
+The selected profile is bound after __init__ and before build(). Property variants assigned to model or called as a direct factory chain retain standalone root parameter binding. A class that has not opted in can use grouped presentation but cannot select a nonzero compensation policy. Compensation does not automatically alter geometry, propagate to children or create additional CAD parameters.
+
+**Presentation variants.** The factory methods with_material(Material) and with_appearance(color) return new callable variants without building geometry or changing the original. Colors accept opaque #RRGGBB and the names Red and Blue without case sensitivity. Distinct presentation variants create distinct definitions. These factory methods do not change the behavior of presentation methods on completed components.
+
+{{< forge-details "Complete examples" >}}
 
 **Component decorator**
 
@@ -372,8 +430,6 @@ class Bracket:
 Bracket()
 Box(10, 10, 10).move(x=-50)
 ```
-
-{{< forge-example-link "dev" "examples/component_decorator/model.py" >}}
 
 **Editable class-based plate**
 
@@ -394,8 +450,6 @@ class Plate:
 model = Plate(width_mm=80)
 ```
 
-{{< forge-example-link "dev" "examples/component_parameter_model/model.py" >}}
-
 **Explicit fresh instances**
 
 ```python
@@ -411,6 +465,14 @@ left = RedPart.instance().at(x=-40)
 right = RedPart.instance().at(x=40)
 ```
 
+{{< /forge-details >}}
+
+**Component decorator:** {{< forge-example-link "dev" "examples/component_decorator/model.py" >}}
+
+**Editable class-based plate:** {{< forge-example-link "dev" "examples/component_parameter_model/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
+
 **Support**
 
 | Layer | Status |
@@ -419,478 +481,21 @@ right = RedPart.instance().at(x=40)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_decorator/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_decorator/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_decorator/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_component_decorator/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.decorator/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.decorator/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.decorator/3.json)
-
-#### DrawingDimension {#components-drawing-dimension}
-
-**Constructor** — Describe a dimension on a drawing without changing the model.
-
-**Usage**
-
-For an 80 mm wide centered plate, select its two parallel side faces. Pass the value through Component.with_drawing(dimensions=...). The faces, linear and radial factories below are shorter ways to express a particular kind.
-
-```python
-from cbpf import DrawingDimension
-
-width = DrawingDimension(
-    "front", "faces", (-40, 0, 0), (40, 0, 0),
-    direction="horizontal",
-)
-```
-
-**Syntax**
-
-```python
-DrawingDimension(view, kind, a=None, b=None, edge=None, direction='aligned', diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| view | str | — | Required | Standard drawing view: front, top, right or iso.  |
-| kind | str | — | Required | Dimension kind: linear, faces or radial. Linear/faces require a and b; radial requires edge.  |
-| a | XYZ &#124; None | — | None | First model-space XYZ pick for a linear or face dimension.  |
-| b | XYZ &#124; None | — | None | Second model-space XYZ pick for a linear or face dimension.  |
-| edge | XYZ &#124; None | — | None | Model-space XYZ pick on a circular edge for a radial dimension.  |
-| direction | str | — | aligned | Dimension orientation: aligned, horizontal or vertical (linear and face dimensions).  |
-| diameter | bool &#124; None | — | None | For a radial dimension: request diameter (True), radius (False), or leave the native choice (None).  |
-| offset_mm | float | — | 10 | Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.  |
-| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the native measurement is still evaluated.  |
-| decimals | int | — | 2 | Number of decimal places, 0 to 6.  |
-| line_through_mm | XY &#124; None | — | None | Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.  |
-
-**Returns:** DrawingDimension. The DrawingDimension value.
-
-**Behavior and limitations**
-
-Construct an immutable drawing dimension presentation value.
-
-**Complete examples**
-
-**Technical plate drawing**
-
-```python
-from cbpf import (
-    Box,
-    Component,
-    DrawingDimension,
-    DrawingNote,
-    DrawingRevision,
-    DrawingView,
-    Parameter,
-    num,
-)
-
-width_mm = Parameter("width_mm", 80)
-
-with Component("SamplePlate") as model:
-    Box(width_mm, 50, 8, name="Plate")
-
-model.with_drawing(
-    name="SamplePlate",
-    scale="1:1",
-    views={
-        "front": DrawingView(at=(65, 110)),
-        "top": DrawingView(at=(65, 165)),
-        "right": DrawingView(at=(140, 110)),
-        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
-    },
-    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
-    revision=DrawingRevision(revision="A", hidden=True),
-    dimensions=(
-        DrawingDimension.faces(
-            "front",
-            (-num(width_mm) / 2, 0, 0),
-            (num(width_mm) / 2, 0, 0),
-            direction="horizontal",
-        ),
-    ),
-)
-```
-
-{{< forge-example-link "dev" "examples/technical_drawing/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.drawing-dimension/1.json)
-
-#### DrawingNote {#components-drawing-note}
-
-**Constructor** — Place text on a drawing sheet.
-
-**Usage**
-
-Create a note at a paper coordinate, then pass it to Component.with_drawing(notes=...).
-
-```python
-from cbpf import DrawingNote
-
-note = DrawingNote("All dimensions in mm", (20, 25))
-```
-
-**Syntax**
-
-```python
-DrawingNote(content, at, cap_mm=3.5, align='left')
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| content | str | — | Required | Text to display on the sheet.  |
-| at | XY | — | Required | Note position as paper XY coordinates in mm.  |
-| cap_mm | float | — | 3.5 | Height of capital letters on paper in mm, from 0.5 to 100.  |
-| align | str | — | left | Text alignment relative to at: left, centre or right.  |
-
-**Returns:** DrawingNote. The DrawingNote value.
-
-**Behavior and limitations**
-
-Construct an immutable drawing note presentation value.
-
-**Complete examples**
-
-**Technical plate drawing**
-
-```python
-from cbpf import (
-    Box,
-    Component,
-    DrawingDimension,
-    DrawingNote,
-    DrawingRevision,
-    DrawingView,
-    Parameter,
-    num,
-)
-
-width_mm = Parameter("width_mm", 80)
-
-with Component("SamplePlate") as model:
-    Box(width_mm, 50, 8, name="Plate")
-
-model.with_drawing(
-    name="SamplePlate",
-    scale="1:1",
-    views={
-        "front": DrawingView(at=(65, 110)),
-        "top": DrawingView(at=(65, 165)),
-        "right": DrawingView(at=(140, 110)),
-        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
-    },
-    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
-    revision=DrawingRevision(revision="A", hidden=True),
-    dimensions=(
-        DrawingDimension.faces(
-            "front",
-            (-num(width_mm) / 2, 0, 0),
-            (num(width_mm) / 2, 0, 0),
-            direction="horizontal",
-        ),
-    ),
-)
-```
-
-{{< forge-example-link "dev" "examples/technical_drawing/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.drawing-note/1.json)
-
-#### DrawingRevision {#components-drawing-revision}
-
-**Constructor** — Describe a revision row for a drawing.
-
-**Usage**
-
-Set revision A and hide the revision row on the sheet, as in the technical drawing example. Pass the value through Component.with_drawing(revision=...).
-
-```python
-from cbpf import DrawingRevision
-
-revision = DrawingRevision(revision="A", hidden=True)
-```
-
-**Syntax**
-
-```python
-DrawingRevision(revision=None, description=None, designer=None, checker=None, date=None, hidden=False)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| revision | str &#124; None | — | None | Revision identifier, for example A.  |
-| description | str &#124; None | — | None | Revision description.  |
-| designer | str &#124; None | — | None | Designer name.  |
-| checker | str &#124; None | — | None | Checker name.  |
-| date | str &#124; None | — | None | Revision date text.  |
-| hidden | bool | — | False | Hide this revision row on the sheet when True.  |
-
-**Returns:** DrawingRevision. The DrawingRevision value.
-
-**Behavior and limitations**
-
-Construct an immutable drawing revision presentation value.
-
-**Complete examples**
-
-**Technical plate drawing**
-
-```python
-from cbpf import (
-    Box,
-    Component,
-    DrawingDimension,
-    DrawingNote,
-    DrawingRevision,
-    DrawingView,
-    Parameter,
-    num,
-)
-
-width_mm = Parameter("width_mm", 80)
-
-with Component("SamplePlate") as model:
-    Box(width_mm, 50, 8, name="Plate")
-
-model.with_drawing(
-    name="SamplePlate",
-    scale="1:1",
-    views={
-        "front": DrawingView(at=(65, 110)),
-        "top": DrawingView(at=(65, 165)),
-        "right": DrawingView(at=(140, 110)),
-        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
-    },
-    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
-    revision=DrawingRevision(revision="A", hidden=True),
-    dimensions=(
-        DrawingDimension.faces(
-            "front",
-            (-num(width_mm) / 2, 0, 0),
-            (num(width_mm) / 2, 0, 0),
-            direction="horizontal",
-        ),
-    ),
-)
-```
-
-{{< forge-example-link "dev" "examples/technical_drawing/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.drawing-revision/1.json)
-
-#### DrawingView {#components-drawing-view}
-
-**Constructor** — Set the position, scale and appearance of a drawing view.
-
-**Usage**
-
-Set the front view at a paper coordinate and make the isometric view shaded. Pass the values through Component.with_drawing(views=...).
-
-```python
-from cbpf import DrawingView
-
-views = {
-    "front": DrawingView(at=(65, 110)),
-    "iso": DrawingView(at=(220, 150), visual_style="shaded"),
-}
-```
-
-**Syntax**
-
-```python
-DrawingView(at=None, scale=None, visual_style=None, tangent_edges=None)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| at | XY &#124; None | — | None | View position as paper XY coordinates in mm; None leaves automatic placement.  |
-| scale | str &#124; None | — | None | Paper-to-model scale, for example 1:1; None inherits the drawing setting.  |
-| visual_style | str &#124; None | — | None | Use shaded for an explicit shaded view; None retains the inherited style.  |
-| tangent_edges | bool &#124; None | — | None | Show or hide tangent edges for this view; None preserves inherited settings.  |
-
-**Returns:** DrawingView. The DrawingView value.
-
-**Behavior and limitations**
-
-Construct an immutable drawing view presentation value.
-
-**Complete examples**
-
-**Technical plate drawing**
-
-```python
-from cbpf import (
-    Box,
-    Component,
-    DrawingDimension,
-    DrawingNote,
-    DrawingRevision,
-    DrawingView,
-    Parameter,
-    num,
-)
-
-width_mm = Parameter("width_mm", 80)
-
-with Component("SamplePlate") as model:
-    Box(width_mm, 50, 8, name="Plate")
-
-model.with_drawing(
-    name="SamplePlate",
-    scale="1:1",
-    views={
-        "front": DrawingView(at=(65, 110)),
-        "top": DrawingView(at=(65, 165)),
-        "right": DrawingView(at=(140, 110)),
-        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
-    },
-    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
-    revision=DrawingRevision(revision="A", hidden=True),
-    dimensions=(
-        DrawingDimension.faces(
-            "front",
-            (-num(width_mm) / 2, 0, 0),
-            (num(width_mm) / 2, 0, 0),
-            direction="horizontal",
-        ),
-    ),
-)
-```
-
-{{< forge-example-link "dev" "examples/technical_drawing/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.drawing-view/1.json)
-
-#### Material {#components-material}
-
-**Function** — Create an immutable physical material definition.
-
-**Usage**
-
-Define a reusable physical material.
-
-```python
-from cbpf import Box, Component, Material
-
-petg = Material("PETG", density_g_cm3=1.27, color="#30343B")
-with Component("Bracket", material=petg):
-    Box(10, 10, 5)
-```
-
-**Syntax**
-
-```python
-Material(name, *, density_g_cm3, color=None)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| name | str | — | Required | Design-owned material name.  |
-| density_g_cm3 | float | — | Required | Density in g/cm³.  |
-| color | str &#124; None | — | None | Optional opaque RGB default.  |
-
-**Returns:** MaterialIR. Immutable material value for reuse by component definitions.
-
-**Behavior and limitations**
-
-Create a reusable design-owned material value without publishing a CAD parameter or creating native geometry. Use a distinct authored name, not the name of a built-in native material.
-
-**Complete examples**
-
-**Component material and appearance**
-
-```python
-from cbpf import Box, Component, Material, Parameter
-
-PETG = Material("PETG prototype", density_g_cm3=1.27, color="#30343B")
-WOOD = Material("Wood prototype", density_g_cm3=0.7, color="#B08040")
-ALUMINUM = Material("Aluminum prototype", density_g_cm3=2.7, color="#AABBCC")
-height_mm = Parameter("height_mm", 5)
-
-with Component("Assembly") as model:
-    with Component("Bracket") as bracket:
-        Box(10, 10, height_mm, name="Default")
-        Box(10, 10, 6, name="Metal").move(x=20).with_material(
-            "Aluminum prototype", density_g_cm3=2.7, color="#AABBCC"
-        )
-        with Component("Child", material=WOOD):
-            Box(10, 10, 8, name="Wood").move(x=30)
-        Box(10, 10, 7, name="Colored").move(x=40).with_appearance("#FF8000")
-
-    bracket.with_material(PETG).with_appearance("#202020")
-    bracket.copy(name="Linked").at(x=100)
-
-    with Component("Independent", material=ALUMINUM):
-        Box(10, 10, 9, name="IndependentBody").move(x=200)
-
-model.with_material(Material("Unused", density_g_cm3=1.0))
-```
-
-{{< forge-example-link "dev" "examples/component_presentation/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | observed |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.material/1.json)
-
-### Components — Methods and operators
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/component_decorator/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/component_decorator/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/component_decorator/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_component_decorator/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.decorator/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.decorator/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.decorator/3.json)
+
+{{< /forge-details >}}
+
+### Methods and operators {#component--methods-and-operators}
 
 #### Component.align {#components-align-component}
 
-**Method** — Align parallel occurrence datums without a joint.
+**Method** — Align two parallel occurrence datum planes without a joint.
 
 **Usage**
 
@@ -911,13 +516,19 @@ component.align(target, child)
 | target | OccurrenceDatum | — | Required | Datum on another root in the current owner.  |
 | child | OccurrenceDatum | — | Required | Exact datum belonging to the receiver.  |
 
-**Returns:** Component. The same placed occurrence handle.
+**Returns:** Component. The same occurrence with its updated placement.
 
 **Behavior and limitations**
 
-Translate the receiving occurrence only along the target normal. Retain its orientation and tangential coordinates. The child datum must belong to this exact receiving root, and the support must be another root in the active owner. A nested named group can expose a member datum using child().datum(). Editable translation uses the bounded first-placement contract.
+Translate the receiving occurrence along the target datum's normal until the two parallel datum planes coincide. Its orientation and coordinates within the plane remain unchanged.
 
-**Complete examples**
+The child datum must belong to the receiving occurrence; the target must belong to another occurrence in the same active owner. A named nested assembly can expose a member datum using child().datum().
+
+This changes placement only; it creates no material union or mechanical joint.
+
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
+
+{{< forge-details "Complete examples" >}}
 
 **Nested assembly placement**
 
@@ -936,7 +547,11 @@ with Assembly("Fixture") as model:
     linked.align(base.datum(Anchor.BOTTOM), linked.datum(Anchor.TOP))
 ```
 
-{{< forge-example-link "dev" "examples/assembly_alignment/model.py" >}}
+{{< /forge-details >}}
+
+**Nested assembly placement:** {{< forge-example-link "dev" "examples/assembly_alignment/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -946,14 +561,16 @@ with Assembly("Fixture") as model:
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.align-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.align-component/1.json)
+
+{{< /forge-details >}}
 
 #### Occurrence.align {#components-align-occurrence}
 
-**Method** — Align parallel occurrence datums without a joint.
+**Method** — Align two parallel occurrence datum planes without a joint.
 
 **Usage**
 
@@ -974,13 +591,19 @@ occurrence.align(target, child)
 | target | OccurrenceDatum | — | Required | Datum on another root in the current owner.  |
 | child | OccurrenceDatum | — | Required | Exact datum belonging to the receiver.  |
 
-**Returns:** Occurrence. The same placed occurrence handle.
+**Returns:** Occurrence. The same occurrence with its updated placement.
 
 **Behavior and limitations**
 
-Translate the receiving occurrence only along the target normal. Retain its orientation and tangential coordinates. The child datum must belong to this exact receiving root, and the support must be another root in the active owner. A nested named group can expose a member datum using child().datum(). Editable translation uses the bounded first-placement contract.
+Translate the receiving occurrence along the target datum's normal until the two parallel datum planes coincide. Its orientation and coordinates within the plane remain unchanged.
 
-**Complete examples**
+The child datum must belong to the receiving occurrence; the target must belong to another occurrence in the same active owner. A named nested assembly can expose a member datum using child().datum().
+
+This changes placement only; it creates no material union or mechanical joint.
+
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
+
+{{< forge-details "Complete examples" >}}
 
 **Nested assembly placement**
 
@@ -999,7 +622,11 @@ with Assembly("Fixture") as model:
     linked.align(base.datum(Anchor.BOTTOM), linked.datum(Anchor.TOP))
 ```
 
-{{< forge-example-link "dev" "examples/assembly_alignment/model.py" >}}
+{{< /forge-details >}}
+
+**Nested assembly placement:** {{< forge-example-link "dev" "examples/assembly_alignment/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1009,14 +636,16 @@ with Assembly("Fixture") as model:
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.align-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.align-occurrence/1.json)
+
+{{< /forge-details >}}
 
 #### Component.at {#components-at-component}
 
-**Method** — Set the absolute origin; preserve orientation unless explicitly supplied.
+**Method** — Set an occurrence's absolute position in its parent.
 
 **Usage**
 
@@ -1045,18 +674,22 @@ component.at(x=0, y=0, z=0, *, rotation=None)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | Scalar | mm | 0 | X coordinate.  |
-| y | Scalar | mm | 0 | Y coordinate.  |
-| z | Scalar | mm | 0 | Z coordinate.  |
+| x | Scalar | mm | 0 | Absolute X coordinate.  |
+| y | Scalar | mm | 0 | Absolute Y coordinate.  |
+| z | Scalar | mm | 0 | Absolute Z coordinate.  |
 | rotation | tuple&#91;float, float, float&#93; &#124; None | — | None | Absolute XYZ degrees or preserve orientation.  |
 
-**Returns:** Component. The same placement handle.
+**Returns:** Component. The same occurrence with its updated placement.
 
 **Behavior and limitations**
 
-Set the absolute origin; preserve orientation unless explicitly supplied. The component definition remains unchanged; returns the same handle. Editable length expressions require the first placement of an identity occurrence. Fixed dimensioned constants are also accepted; later symbolic composition is deferred.
+Set the occurrence origin to the specified XYZ coordinates in millimeters, measured in the parent coordinate system. Omitted coordinates are zero. Without rotation, preserve the current orientation. Otherwise supply an absolute XYZ rotation tuple in degrees.
 
-**Complete examples**
+The method changes the occurrence placement, not the shared component definition, and returns the same occurrence.
+
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
+
+{{< forge-details "Complete examples" >}}
 
 **Ordered occurrence placement**
 
@@ -1075,7 +708,11 @@ right.at(x=120, rotation=(0, 0, 0))
 bracket.at(x=-120)
 ```
 
-{{< forge-example-link "dev" "examples/occurrence_placement/model.py" >}}
+{{< /forge-details >}}
+
+**Ordered occurrence placement:** {{< forge-example-link "dev" "examples/occurrence_placement/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1085,15 +722,17 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.at-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.at-component/1.json)
+
+{{< /forge-details >}}
 
 #### Occurrence.at {#components-at-occurrence}
 
-**Method** — Set the absolute origin; preserve orientation unless explicitly supplied.
+**Method** — Set an occurrence's absolute position in its parent.
 
 **Usage**
 
@@ -1122,18 +761,22 @@ occurrence.at(x=0, y=0, z=0, *, rotation=None)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | Scalar | mm | 0 | X coordinate.  |
-| y | Scalar | mm | 0 | Y coordinate.  |
-| z | Scalar | mm | 0 | Z coordinate.  |
+| x | Scalar | mm | 0 | Absolute X coordinate.  |
+| y | Scalar | mm | 0 | Absolute Y coordinate.  |
+| z | Scalar | mm | 0 | Absolute Z coordinate.  |
 | rotation | tuple&#91;float, float, float&#93; &#124; None | — | None | Absolute XYZ degrees or preserve orientation.  |
 
-**Returns:** Occurrence. The same placement handle.
+**Returns:** Occurrence. The same occurrence with its updated placement.
 
 **Behavior and limitations**
 
-Set the absolute origin; preserve orientation unless explicitly supplied. The component definition remains unchanged; returns the same handle. Editable length expressions require the first placement of an identity occurrence. Fixed dimensioned constants are also accepted; later symbolic composition is deferred.
+Set the occurrence origin to the specified XYZ coordinates in millimeters, measured in the parent coordinate system. Omitted coordinates are zero. Without rotation, preserve the current orientation. Otherwise supply an absolute XYZ rotation tuple in degrees.
 
-**Complete examples**
+The method changes the occurrence placement, not the shared component definition, and returns the same occurrence.
+
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
+
+{{< forge-details "Complete examples" >}}
 
 **Ordered occurrence placement**
 
@@ -1152,7 +795,11 @@ right.at(x=120, rotation=(0, 0, 0))
 bracket.at(x=-120)
 ```
 
-{{< forge-example-link "dev" "examples/occurrence_placement/model.py" >}}
+{{< /forge-details >}}
+
+**Ordered occurrence placement:** {{< forge-example-link "dev" "examples/occurrence_placement/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1162,11 +809,13 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.at-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.at-occurrence/1.json)
+
+{{< /forge-details >}}
 
 #### Component.attach {#components-attach-component}
 
@@ -1174,7 +823,7 @@ bracket.at(x=-120)
 
 **Usage**
 
-Create the original native hinge relationship.
+Create a hinge with a revolute joint.
 
 ```python
 moving.attach(
@@ -1194,21 +843,27 @@ component.attach(target, *, parent, child, kind, value=0, limits=None, flip=Fals
 | target | Component &#124; Occurrence | — | Required | Stationary sibling occurrence.  |
 | parent | str &#124; [AnchorFrame](../geometry/#geometry-anchorframe) | — | Required | Target component-local frame.  |
 | child | str &#124; [AnchorFrame](../geometry/#geometry-anchorframe) | — | Required | Moving component-local frame.  |
-| kind | str | — | Required | Explicit revolute kind.  |
+| kind | str | — | Required | Joint type; use revolute.  |
 | value | float | — | 0 | Initial angle in degrees.  |
-| limits | tuple&#91;float, float&#93; &#124; None | — | None | Optional ordered angular limits.  |
-| flip | bool | — | False | Override native mating orientation.  |
+| limits | tuple&#91;float, float&#93; &#124; None | — | None | Optional minimum and maximum angles in degrees.  |
+| flip | bool | — | False | Reverse the mating orientation.  |
 | name | str | — | Revolute | Unique joint name.  |
 
-**Returns:** Component. The same moving occurrence handle.
+**Returns:** Component. The same moving occurrence with its joint.
 
 **Behavior and limitations**
 
-Use fixed local AnchorFrame values or named frames supplied by a component's anchors() method. The parent stays fixed; the receiver moves natively. Currently only explicit kind="revolute" is supported. Joint chains, copying attached assemblies, symbolic frames, topology references and explicit child placements are deferred. align and on remain geometric placement.
+Create a mechanical joint between two completed sibling occurrences. The target stays stationary during attachment and the receiving occurrence is the moving member. Specify kind="revolute" explicitly; this is the only supported joint type.
 
-**Complete examples**
+**Joint frames.** Supply fixed AnchorFrame values in the local coordinate systems of the two components, or names of frames provided by their anchors() methods. Parent identifies the stationary frame; child identifies the moving frame.
 
-**Native Hinge**
+**Angle and limits.** Value is the initial angle in degrees. Optional limits specify the minimum and maximum permitted angles. Flip reverses the mating orientation. The joint name must be unique within its owner.
+
+Unlike align and on, attach creates a persistent revolute joint in SolidCraft. Joint chains, copying attached assemblies, parameter-dependent frames, topology references and explicitly placed moving members are not supported.
+
+{{< forge-details "Complete examples" >}}
+
+**Hinge with revolute joint**
 
 ```python
 from cbpf import Anchor, AnchorFrame, Axis, Box, Cylinder, component
@@ -1256,7 +911,11 @@ leaf_b = HingeLeaf(name="LeafB").attach(
 model = leaf_a + leaf_b
 ```
 
-{{< forge-example-link "dev" "examples/hinge/model.py" >}}
+{{< /forge-details >}}
+
+**Hinge with revolute joint:** {{< forge-example-link "dev" "examples/hinge/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1266,11 +925,13 @@ model = leaf_a + leaf_b
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/hinge/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/hinge/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/hinge/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_hinge/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.attach-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/hinge/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/hinge/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/hinge/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_hinge/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.attach-component/1.json)
+
+{{< /forge-details >}}
 
 #### Occurrence.attach {#components-attach-occurrence}
 
@@ -1278,7 +939,7 @@ model = leaf_a + leaf_b
 
 **Usage**
 
-Create the original native hinge relationship.
+Create a hinge with a revolute joint.
 
 ```python
 moving.attach(
@@ -1298,21 +959,27 @@ occurrence.attach(target, *, parent, child, kind, value=0, limits=None, flip=Fal
 | target | Component &#124; Occurrence | — | Required | Stationary sibling occurrence.  |
 | parent | str &#124; [AnchorFrame](../geometry/#geometry-anchorframe) | — | Required | Target component-local frame.  |
 | child | str &#124; [AnchorFrame](../geometry/#geometry-anchorframe) | — | Required | Moving component-local frame.  |
-| kind | str | — | Required | Explicit revolute kind.  |
+| kind | str | — | Required | Joint type; use revolute.  |
 | value | float | — | 0 | Initial angle in degrees.  |
-| limits | tuple&#91;float, float&#93; &#124; None | — | None | Optional ordered angular limits.  |
-| flip | bool | — | False | Override native mating orientation.  |
+| limits | tuple&#91;float, float&#93; &#124; None | — | None | Optional minimum and maximum angles in degrees.  |
+| flip | bool | — | False | Reverse the mating orientation.  |
 | name | str | — | Revolute | Unique joint name.  |
 
-**Returns:** Occurrence. The same moving occurrence handle.
+**Returns:** Occurrence. The same moving occurrence with its joint.
 
 **Behavior and limitations**
 
-Use fixed local AnchorFrame values or named frames supplied by a component's anchors() method. The parent stays fixed; the receiver moves natively. Currently only explicit kind="revolute" is supported. Joint chains, copying attached assemblies, symbolic frames, topology references and explicit child placements are deferred. align and on remain geometric placement.
+Create a mechanical joint between two completed sibling occurrences. The target stays stationary during attachment and the receiving occurrence is the moving member. Specify kind="revolute" explicitly; this is the only supported joint type.
 
-**Complete examples**
+**Joint frames.** Supply fixed AnchorFrame values in the local coordinate systems of the two components, or names of frames provided by their anchors() methods. Parent identifies the stationary frame; child identifies the moving frame.
 
-**Linked native Hinge**
+**Angle and limits.** Value is the initial angle in degrees. Optional limits specify the minimum and maximum permitted angles. Flip reverses the mating orientation. The joint name must be unique within its owner.
+
+Unlike align and on, attach creates a persistent revolute joint in SolidCraft. Joint chains, copying attached assemblies, parameter-dependent frames, topology references and explicitly placed moving members are not supported.
+
+{{< forge-details "Complete examples" >}}
+
+**Linked hinge with revolute joint**
 
 ```python
 from cbpf import Anchor, AnchorFrame, Axis, Box, Cylinder, component
@@ -1360,7 +1027,11 @@ leaf_b = HingeLeaf.instance(name="LeafB").attach(
 model = leaf_a + leaf_b
 ```
 
-{{< forge-example-link "dev" "examples/hinge_linked/model.py" >}}
+{{< /forge-details >}}
+
+**Linked hinge with revolute joint:** {{< forge-example-link "dev" "examples/hinge_linked/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1370,15 +1041,17 @@ model = leaf_a + leaf_b
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/hinge_linked/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/hinge_linked/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/hinge_linked/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_hinge_linked/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.attach-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/hinge_linked/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/hinge_linked/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/hinge_linked/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_hinge_linked/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.attach-occurrence/1.json)
+
+{{< /forge-details >}}
 
 #### Component.child {#components-child-component}
 
-**Method** — Select one direct child occurrence by semantic name.
+**Method** — Select a direct child occurrence of a component.
 
 **Usage**
 
@@ -1425,9 +1098,11 @@ component.child(name)
 
 **Behavior and limitations**
 
-Return a read-only child path reference. Ambiguous or absent names fail. Native names and IDs are not used; no model mutation is performed.
+Find one direct child occurrence by its explicit occurrence label or, if unnamed, its unique definition name. Missing and ambiguous names are rejected.
 
-**Complete examples**
+The returned ChildReference is a read-only reference to the selected occurrence within the hierarchy. Use child() again to descend through nested assemblies, or select a datum or named feature. The lookup does not modify the model and does not rely on automatically generated CAD names or identifiers.
+
+{{< forge-details "Complete examples" >}}
 
 **Nested named components**
 
@@ -1458,7 +1133,11 @@ assert frame.child("Left").name == "Left"
 assert second.child("Right").name == "Right"
 ```
 
-{{< forge-example-link "dev" "examples/nested_components/model.py" >}}
+{{< /forge-details >}}
+
+**Nested named components:** {{< forge-example-link "dev" "examples/nested_components/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1468,15 +1147,17 @@ assert second.child("Right").name == "Right"
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/nested_components/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/nested_components/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/nested_components/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_nested_components/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.child-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/nested_components/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/nested_components/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/nested_components/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_nested_components/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.child-component/1.json)
+
+{{< /forge-details >}}
 
 #### Occurrence.child {#components-child-occurrence}
 
-**Method** — Select one direct child occurrence by semantic name.
+**Method** — Select a direct child of an occurrence.
 
 **Usage**
 
@@ -1523,9 +1204,11 @@ occurrence.child(name)
 
 **Behavior and limitations**
 
-Return a read-only child path reference. Ambiguous or absent names fail. Native names and IDs are not used; no model mutation is performed.
+Find one direct child occurrence by its explicit occurrence label or, if unnamed, its unique definition name. Missing and ambiguous names are rejected.
 
-**Complete examples**
+The returned ChildReference is a read-only reference to the selected occurrence within the hierarchy. Use child() again to descend through nested assemblies, or select a datum or named feature. The lookup does not modify the model and does not rely on automatically generated CAD names or identifiers.
+
+{{< forge-details "Complete examples" >}}
 
 **Nested named components**
 
@@ -1556,7 +1239,11 @@ assert frame.child("Left").name == "Left"
 assert second.child("Right").name == "Right"
 ```
 
-{{< forge-example-link "dev" "examples/nested_components/model.py" >}}
+{{< /forge-details >}}
+
+**Nested named components:** {{< forge-example-link "dev" "examples/nested_components/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1566,15 +1253,17 @@ assert second.child("Right").name == "Right"
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/nested_components/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/nested_components/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/nested_components/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_nested_components/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.child-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/nested_components/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/nested_components/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/nested_components/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_nested_components/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.child-occurrence/1.json)
+
+{{< /forge-details >}}
 
 #### ChildReference.child {#components-child-reference}
 
-**Method** — Select one direct child occurrence by semantic name.
+**Method** — Select a direct child within an existing child reference.
 
 **Usage**
 
@@ -1621,9 +1310,11 @@ child_reference.child(name)
 
 **Behavior and limitations**
 
-Return a read-only child path reference. Ambiguous or absent names fail. Native names and IDs are not used; no model mutation is performed.
+Find one direct child occurrence by its explicit occurrence label or, if unnamed, its unique definition name. Missing and ambiguous names are rejected.
 
-**Complete examples**
+The returned ChildReference is a read-only reference to the selected occurrence within the hierarchy. Use child() again to descend through nested assemblies, or select a datum or named feature. The lookup does not modify the model and does not rely on automatically generated CAD names or identifiers.
+
+{{< forge-details "Complete examples" >}}
 
 **Nested named components**
 
@@ -1654,7 +1345,11 @@ assert frame.child("Left").name == "Left"
 assert second.child("Right").name == "Right"
 ```
 
-{{< forge-example-link "dev" "examples/nested_components/model.py" >}}
+{{< /forge-details >}}
+
+**Nested named components:** {{< forge-example-link "dev" "examples/nested_components/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1664,15 +1359,17 @@ assert second.child("Right").name == "Right"
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/nested_components/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/nested_components/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/nested_components/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_nested_components/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.child-reference/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/nested_components/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/nested_components/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/nested_components/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_nested_components/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.child-reference/1.json)
+
+{{< /forge-details >}}
 
 #### Composition {#components-compose}
 
-**Operator** — Compose independent sibling occurrences without a Boolean or joint.
+**Operator** — Compose sibling component occurrences without joining their geometry.
 
 **Usage**
 
@@ -1706,13 +1403,15 @@ a + b
 | a | Component &#124; Occurrence | — | Required | First independent occurrence or composition.  |
 | b | Component &#124; Occurrence | — | Required | Another sibling occurrence or composition.  |
 
-**Returns:** Assembly. Unnamed assembly selection, not a native group or joint.
+**Returns:** Assembly. An unnamed selection of sibling occurrences.
 
 **Behavior and limitations**
 
-Component, Occurrence and named Assembly members may be composed in their common owner. A chain of unnamed sums stays flat; named assembly boundaries remain nested. Authored copy and placement order is preserved. Raw Shapes use the separate Boolean addition operation.
+Use + to collect independent Component, Occurrence or named Assembly members within their common owning context. An addition chain of unnamed selections remains flat. Explicitly named assemblies retain their nested hierarchy.
 
-**Complete examples**
+The operation preserves the defined copy and placement order. It does not join material, create a CAD group for each addition or establish a mechanical joint. Raw Shape operands use the separate Boolean addition operation.
+
+{{< forge-details "Complete examples" >}}
 
 **Static assembly decorator**
 
@@ -1737,7 +1436,11 @@ class Frame:
 model = Frame()
 ```
 
-{{< forge-example-link "dev" "examples/assembly_decorator/model.py" >}}
+{{< /forge-details >}}
+
+**Static assembly decorator:** {{< forge-example-link "dev" "examples/assembly_decorator/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1747,14 +1450,16 @@ model = Frame()
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_decorator/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_decorator/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_decorator/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.compose/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_decorator/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_decorator/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_decorator/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.compose/1.json)
+
+{{< /forge-details >}}
 
 #### Component.configure {#components-configure}
 
-**Method** — Attach native configurations to the completed final component.
+**Method** — Define configurations for a completed final component.
 
 **Usage**
 
@@ -1789,17 +1494,23 @@ component.configure(*, active, columns, rows, drives=None)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | active | str | — | Required | Default named row.  |
-| columns | tuple&#91;Parameter &#124; Feature, ...&#93; | — | Required | Exact parameter and feature handles.  |
-| rows | dict&#91;str, tuple&#91;Cell, ...&#93;&#93; | — | Required | Ordered row values.  |
-| drives | dict&#91;str, tuple&#91;Parameter, Cell&#93;&#93; &#124; None | — | None | Independent checkbox overrides.  |
+| columns | tuple&#91;Parameter &#124; Feature, ...&#93; | — | Required | Editable parameters and completed named features, in column order.  |
+| rows | dict&#91;str, tuple&#91;Cell, ...&#93;&#93; | — | Required | Named rows with one value per column.  |
+| drives | dict&#91;str, tuple&#91;Parameter, Cell&#93;&#93; &#124; None | — | None | Independent checkbox controls for parameter overrides.  |
 
 **Returns:** Component. Same completed component.
 
 **Behavior and limitations**
 
-Configure editable parameters and named history features on a completed final component. Parameter columns can change occurrence positions. Linked occurrences share definition history; independent occurrence suppression is not supported. An independent single-Box component may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence record.
+Define named configuration rows that set editable parameters and suppress or restore named modeling features. Supply the actual Parameter and Feature references as columns, and provide row values in the same order. The active row selects the initial configuration.
 
-**Complete examples**
+Use drives to define independent checkbox overrides of configured parameters. Parameter columns can also change occurrence positions.
+
+**Shared definitions.** Linked occurrences share the feature history of their component definition; suppressing each occurrence independently is not supported. An independent component consisting of one Box may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence itself.
+
+Apply the configuration to the completed final component. Only one configuration is attached to that component.
+
+{{< forge-details "Complete examples" >}}
 
 **Configured child definition**
 
@@ -1825,8 +1536,6 @@ model.configure(
     rows={"Small": (60, True), "Medium": (80, True), "Large": (100, False)},
 )
 ```
-
-{{< forge-example-link "dev" "examples/configured_component/model.py" >}}
 
 **Display plate positions**
 
@@ -1854,8 +1563,6 @@ model.configure(
     },
 )
 ```
-
-{{< forge-example-link "dev" "examples/configuration_position/model.py" >}}
 
 **Optional front and rear display plates**
 
@@ -1898,7 +1605,15 @@ model.configure(
 )
 ```
 
-{{< forge-example-link "dev" "examples/configuration_optional_components/model.py" >}}
+{{< /forge-details >}}
+
+**Configured child definition:** {{< forge-example-link "dev" "examples/configured_component/model.py" >}}
+
+**Display plate positions:** {{< forge-example-link "dev" "examples/configuration_position/model.py" >}}
+
+**Optional front and rear display plates:** {{< forge-example-link "dev" "examples/configuration_optional_components/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1908,16 +1623,18 @@ model.configure(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/configured_component/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/configured_component/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/configured_component/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.configure/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.configure/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.configure/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/configured_component/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/configured_component/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/configured_component/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.configure/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.configure/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.configure/3.json)
+
+{{< /forge-details >}}
 
 #### Component.copy {#components-copy}
 
-**Method** — Create a linked occurrence of the same definition.
+**Method** — Create a linked occurrence of the same component definition.
 
 **Usage**
 
@@ -1941,15 +1658,17 @@ component.copy(*, name=None)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str &#124; None | — | None | Optional unique semantic occurrence name.  |
+| name | str &#124; None | — | None | Optional unique occurrence label.  |
 
 **Returns:** Occurrence. The new linked placement.
 
 **Behavior and limitations**
 
-Create a separate placement sharing the existing component definition. The source occurrence pose is inherited; no geometry is rebuilt. Subsequent placement changes are independent. The label is not a native rename.
+Create a new occurrence that refers to the same component definition as the source. It starts at the source's current position and orientation; geometry is not rebuilt.
 
-**Complete examples**
+Subsequent placement changes affect only the selected occurrence. Geometry edits to the shared definition affect its linked occurrences. An optional unique name identifies the occurrence in its owner without renaming the CAD component definition.
+
+{{< forge-details "Complete examples" >}}
 
 **Linked component copy**
 
@@ -1963,7 +1682,11 @@ second = plate.copy()
 third = second.copy()
 ```
 
-{{< forge-example-link "dev" "examples/linked_copy/model.py" >}}
+{{< /forge-details >}}
+
+**Linked component copy:** {{< forge-example-link "dev" "examples/linked_copy/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1973,15 +1696,17 @@ third = second.copy()
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/linked_copy/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/linked_copy/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/linked_copy/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_linked_copy/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.copy/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/linked_copy/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/linked_copy/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/linked_copy/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_linked_copy/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.copy/1.json)
+
+{{< /forge-details >}}
 
 #### Occurrence.copy {#components-copy-occurrence}
 
-**Method** — Create a linked occurrence of the same definition.
+**Method** — Create another linked occurrence of the same definition.
 
 **Usage**
 
@@ -2005,15 +1730,17 @@ occurrence.copy(*, name=None)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str &#124; None | — | None | Optional unique semantic occurrence name.  |
+| name | str &#124; None | — | None | Optional unique occurrence label.  |
 
 **Returns:** Occurrence. The new linked placement.
 
 **Behavior and limitations**
 
-Create a separate placement sharing the existing component definition. The source occurrence pose is inherited; no geometry is rebuilt. Subsequent placement changes are independent. The label is not a native rename.
+Create a new occurrence that refers to the same component definition as the source. It starts at the source's current position and orientation; geometry is not rebuilt.
 
-**Complete examples**
+Subsequent placement changes affect only the selected occurrence. Geometry edits to the shared definition affect its linked occurrences. An optional unique name identifies the occurrence in its owner without renaming the CAD component definition.
+
+{{< forge-details "Complete examples" >}}
 
 **Linked component copy**
 
@@ -2027,7 +1754,11 @@ second = plate.copy()
 third = second.copy()
 ```
 
-{{< forge-example-link "dev" "examples/linked_copy/model.py" >}}
+{{< /forge-details >}}
+
+**Linked component copy:** {{< forge-example-link "dev" "examples/linked_copy/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -2037,15 +1768,17 @@ third = second.copy()
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/linked_copy/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/linked_copy/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/linked_copy/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_linked_copy/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.copy-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/linked_copy/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/linked_copy/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/linked_copy/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_linked_copy/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.copy-occurrence/1.json)
+
+{{< /forge-details >}}
 
 #### ChildReference.datum {#components-datum-child}
 
-**Method** — Select a cardinal datum on one exact final body.
+**Method** — Select a cardinal datum on a specific final body.
 
 **Usage**
 
@@ -2063,16 +1796,18 @@ child.datum(anchor, *, body=None)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| anchor | [Anchor](../geometry/#geometry-anchor) | — | Required | Cardinal selector on the authored body.  |
-| body | str &#124; None | — | None | Exact local body name when needed.  |
+| anchor | [Anchor](../geometry/#geometry-anchor) | — | Required | Cardinal reference direction on the selected body.  |
+| body | str &#124; None | — | None | Unique final body name if more than one body exists.  |
 
-**Returns:** OccurrenceDatum. Exact authored datum with semantic occurrence path.
+**Returns:** OccurrenceDatum. A datum reference to the selected body and occurrence path.
 
 **Behavior and limitations**
 
-Select an authored cardinal reference using Anchor.TOP, BOTTOM, LEFT, RIGHT, FRONT or BACK. A single final body is unambiguous; body= names a final local body when there is more than one. The reference preserves the exact occurrence path, not a native body name or guessed bounding box.
+Choose one of Anchor.TOP, BOTTOM, LEFT, RIGHT, FRONT or BACK to identify a reference on the final body. If the component contains one final body, no body name is needed. Otherwise supply the unique local body name.
 
-**Complete examples**
+The returned OccurrenceDatum identifies the exact body and occurrence path, including any nested assembly members. It does not depend on automatically generated CAD names or a guessed assembly bounding box. Use this reference for geometric placement with align or on.
+
+{{< forge-details "Complete examples" >}}
 
 **Nested assembly placement**
 
@@ -2091,7 +1826,11 @@ with Assembly("Fixture") as model:
     linked.align(base.datum(Anchor.BOTTOM), linked.datum(Anchor.TOP))
 ```
 
-{{< forge-example-link "dev" "examples/assembly_alignment/model.py" >}}
+{{< /forge-details >}}
+
+**Nested assembly placement:** {{< forge-example-link "dev" "examples/assembly_alignment/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -2101,14 +1840,16 @@ with Assembly("Fixture") as model:
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.datum-child/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.datum-child/1.json)
+
+{{< /forge-details >}}
 
 #### Component.datum {#components-datum-component}
 
-**Method** — Select a cardinal datum on one exact final body.
+**Method** — Select a cardinal datum on a specific final body.
 
 **Usage**
 
@@ -2126,16 +1867,18 @@ component.datum(anchor, *, body=None)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| anchor | [Anchor](../geometry/#geometry-anchor) | — | Required | Cardinal selector on the authored body.  |
-| body | str &#124; None | — | None | Exact local body name when needed.  |
+| anchor | [Anchor](../geometry/#geometry-anchor) | — | Required | Cardinal reference direction on the selected body.  |
+| body | str &#124; None | — | None | Unique final body name if more than one body exists.  |
 
-**Returns:** OccurrenceDatum. Exact authored datum with semantic occurrence path.
+**Returns:** OccurrenceDatum. A datum reference to the selected body and occurrence path.
 
 **Behavior and limitations**
 
-Select an authored cardinal reference using Anchor.TOP, BOTTOM, LEFT, RIGHT, FRONT or BACK. A single final body is unambiguous; body= names a final local body when there is more than one. The reference preserves the exact occurrence path, not a native body name or guessed bounding box.
+Choose one of Anchor.TOP, BOTTOM, LEFT, RIGHT, FRONT or BACK to identify a reference on the final body. If the component contains one final body, no body name is needed. Otherwise supply the unique local body name.
 
-**Complete examples**
+The returned OccurrenceDatum identifies the exact body and occurrence path, including any nested assembly members. It does not depend on automatically generated CAD names or a guessed assembly bounding box. Use this reference for geometric placement with align or on.
+
+{{< forge-details "Complete examples" >}}
 
 **Nested assembly placement**
 
@@ -2154,7 +1897,11 @@ with Assembly("Fixture") as model:
     linked.align(base.datum(Anchor.BOTTOM), linked.datum(Anchor.TOP))
 ```
 
-{{< forge-example-link "dev" "examples/assembly_alignment/model.py" >}}
+{{< /forge-details >}}
+
+**Nested assembly placement:** {{< forge-example-link "dev" "examples/assembly_alignment/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -2164,14 +1911,16 @@ with Assembly("Fixture") as model:
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.datum-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.datum-component/1.json)
+
+{{< /forge-details >}}
 
 #### Occurrence.datum {#components-datum-occurrence}
 
-**Method** — Select a cardinal datum on one exact final body.
+**Method** — Select a cardinal datum on a specific final body.
 
 **Usage**
 
@@ -2189,16 +1938,18 @@ occurrence.datum(anchor, *, body=None)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| anchor | [Anchor](../geometry/#geometry-anchor) | — | Required | Cardinal selector on the authored body.  |
-| body | str &#124; None | — | None | Exact local body name when needed.  |
+| anchor | [Anchor](../geometry/#geometry-anchor) | — | Required | Cardinal reference direction on the selected body.  |
+| body | str &#124; None | — | None | Unique final body name if more than one body exists.  |
 
-**Returns:** OccurrenceDatum. Exact authored datum with semantic occurrence path.
+**Returns:** OccurrenceDatum. A datum reference to the selected body and occurrence path.
 
 **Behavior and limitations**
 
-Select an authored cardinal reference using Anchor.TOP, BOTTOM, LEFT, RIGHT, FRONT or BACK. A single final body is unambiguous; body= names a final local body when there is more than one. The reference preserves the exact occurrence path, not a native body name or guessed bounding box.
+Choose one of Anchor.TOP, BOTTOM, LEFT, RIGHT, FRONT or BACK to identify a reference on the final body. If the component contains one final body, no body name is needed. Otherwise supply the unique local body name.
 
-**Complete examples**
+The returned OccurrenceDatum identifies the exact body and occurrence path, including any nested assembly members. It does not depend on automatically generated CAD names or a guessed assembly bounding box. Use this reference for geometric placement with align or on.
+
+{{< forge-details "Complete examples" >}}
 
 **Nested assembly placement**
 
@@ -2217,7 +1968,11 @@ with Assembly("Fixture") as model:
     linked.align(base.datum(Anchor.BOTTOM), linked.datum(Anchor.TOP))
 ```
 
-{{< forge-example-link "dev" "examples/assembly_alignment/model.py" >}}
+{{< /forge-details >}}
+
+**Nested assembly placement:** {{< forge-example-link "dev" "examples/assembly_alignment/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -2227,307 +1982,16 @@ with Assembly("Fixture") as model:
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.datum-occurrence/1.json)
-
-#### DrawingDimension.faces {#components-drawing-faces}
-
-**Method** — Dimension the separation between two parallel planar faces.
-
-**Usage**
-
-Measure the width between the side faces of a centered 80 mm wide plate in the front view.
-
-```python
-from cbpf import DrawingDimension
-
-width = DrawingDimension.faces(
-    "front", (-40, 0, 0), (40, 0, 0),
-    direction="horizontal",
-)
-```
-
-**Syntax**
-
-```python
-DrawingDimension.faces(view, a, b, *, direction='aligned', offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| view | str | — | Required | Standard drawing view: front, top, right or iso.  |
-| a | XYZ | — | Required | Model-space XYZ point on the first planar face.  |
-| b | XYZ | — | Required | Model-space XYZ point on the second parallel planar face.  |
-| direction | str | — | aligned | Dimension orientation: aligned, horizontal or vertical.  |
-| offset_mm | float | — | 10 | Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.  |
-| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the native measurement is still evaluated.  |
-| decimals | int | — | 2 | Number of decimal places, 0 to 6.  |
-| line_through_mm | XY &#124; None | — | None | Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.  |
-
-**Returns:** DrawingDimension. The DrawingDimension value.
-
-**Behavior and limitations**
-
-Declare a native associative faces dimension from model-space picks.
-
-**Complete examples**
-
-**Technical plate drawing**
-
-```python
-from cbpf import (
-    Box,
-    Component,
-    DrawingDimension,
-    DrawingNote,
-    DrawingRevision,
-    DrawingView,
-    Parameter,
-    num,
-)
-
-width_mm = Parameter("width_mm", 80)
-
-with Component("SamplePlate") as model:
-    Box(width_mm, 50, 8, name="Plate")
-
-model.with_drawing(
-    name="SamplePlate",
-    scale="1:1",
-    views={
-        "front": DrawingView(at=(65, 110)),
-        "top": DrawingView(at=(65, 165)),
-        "right": DrawingView(at=(140, 110)),
-        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
-    },
-    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
-    revision=DrawingRevision(revision="A", hidden=True),
-    dimensions=(
-        DrawingDimension.faces(
-            "front",
-            (-num(width_mm) / 2, 0, 0),
-            (num(width_mm) / 2, 0, 0),
-            direction="horizontal",
-        ),
-    ),
-)
-```
-
-{{< forge-example-link "dev" "examples/technical_drawing/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.drawing-faces/1.json)
-
-#### DrawingDimension.linear {#components-drawing-linear}
-
-**Method** — Dimension the distance between two model points.
-
-**Usage**
-
-For a centered 80 × 50 × 8 mm plate, pick the two corners of its top front edge. The picks are model coordinates, not paper coordinates.
-
-```python
-from cbpf import DrawingDimension
-
-width = DrawingDimension.linear(
-    "top", (-40, -25, 4), (40, -25, 4),
-    direction="horizontal",
-)
-```
-
-**Syntax**
-
-```python
-DrawingDimension.linear(view, a, b, *, direction='aligned', offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| view | str | — | Required | Standard drawing view: front, top, right or iso.  |
-| a | XYZ | — | Required | First model-space XYZ point.  |
-| b | XYZ | — | Required | Second model-space XYZ point.  |
-| direction | str | — | aligned | Dimension orientation: aligned, horizontal or vertical.  |
-| offset_mm | float | — | 10 | Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.  |
-| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the native measurement is still evaluated.  |
-| decimals | int | — | 2 | Number of decimal places, 0 to 6.  |
-| line_through_mm | XY &#124; None | — | None | Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.  |
-
-**Returns:** DrawingDimension. The DrawingDimension value.
-
-**Behavior and limitations**
-
-Declare a native associative linear dimension from model-space picks.
-
-**Complete examples**
-
-**Technical plate drawing**
-
-```python
-from cbpf import (
-    Box,
-    Component,
-    DrawingDimension,
-    DrawingNote,
-    DrawingRevision,
-    DrawingView,
-    Parameter,
-    num,
-)
-
-width_mm = Parameter("width_mm", 80)
-
-with Component("SamplePlate") as model:
-    Box(width_mm, 50, 8, name="Plate")
-
-model.with_drawing(
-    name="SamplePlate",
-    scale="1:1",
-    views={
-        "front": DrawingView(at=(65, 110)),
-        "top": DrawingView(at=(65, 165)),
-        "right": DrawingView(at=(140, 110)),
-        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
-    },
-    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
-    revision=DrawingRevision(revision="A", hidden=True),
-    dimensions=(
-        DrawingDimension.faces(
-            "front",
-            (-num(width_mm) / 2, 0, 0),
-            (num(width_mm) / 2, 0, 0),
-            direction="horizontal",
-        ),
-    ),
-)
-```
-
-{{< forge-example-link "dev" "examples/technical_drawing/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.drawing-linear/1.json)
-
-#### DrawingDimension.radial {#components-drawing-radial}
-
-**Method** — Add a radius or diameter dimension to a circular edge.
-
-**Usage**
-
-For a centered 10 mm bore in an 8 mm thick plate, pick a point on the top circular edge. The top view must see the edge face-on.
-
-```python
-from cbpf import DrawingDimension
-
-bore = DrawingDimension.radial(
-    "top", (3, 4, 4), diameter=True,
-    line_through_mm=(115, 165),
-)
-```
-
-**Syntax**
-
-```python
-DrawingDimension.radial(view, edge, *, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| view | str | — | Required | Standard drawing view: front, top, right or iso.  |
-| edge | XYZ | — | Required | Model-space XYZ point on a circular edge seen face-on in the selected view.  |
-| diameter | bool &#124; None | — | None | For a radial dimension: request diameter (True), radius (False), or leave the native choice (None).  |
-| offset_mm | float | — | 10 | Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.  |
-| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the native measurement is still evaluated.  |
-| decimals | int | — | 2 | Number of decimal places, 0 to 6.  |
-| line_through_mm | XY &#124; None | — | None | Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.  |
-
-**Returns:** DrawingDimension. The DrawingDimension value.
-
-**Behavior and limitations**
-
-Declare a native associative radial dimension from model-space picks.
-
-**Complete examples**
-
-**Technical plate drawing**
-
-```python
-from cbpf import (
-    Box,
-    Component,
-    DrawingDimension,
-    DrawingNote,
-    DrawingRevision,
-    DrawingView,
-    Parameter,
-    num,
-)
-
-width_mm = Parameter("width_mm", 80)
-
-with Component("SamplePlate") as model:
-    Box(width_mm, 50, 8, name="Plate")
-
-model.with_drawing(
-    name="SamplePlate",
-    scale="1:1",
-    views={
-        "front": DrawingView(at=(65, 110)),
-        "top": DrawingView(at=(65, 165)),
-        "right": DrawingView(at=(140, 110)),
-        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
-    },
-    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
-    revision=DrawingRevision(revision="A", hidden=True),
-    dimensions=(
-        DrawingDimension.faces(
-            "front",
-            (-num(width_mm) / 2, 0, 0),
-            (num(width_mm) / 2, 0, 0),
-            direction="horizontal",
-        ),
-    ),
-)
-```
-
-{{< forge-example-link "dev" "examples/technical_drawing/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.drawing-radial/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.datum-occurrence/1.json)
+
+{{< /forge-details >}}
 
 #### Component.feature {#components-feature-component}
 
-**Method** — Resolve one exact named cut in the component definition.
+**Method** — Find a named feature in a component definition.
 
 **Usage**
 
@@ -2561,15 +2025,17 @@ component.feature(name)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str | — | Required | Exact local authored feature name.  |
+| name | str | — | Required | Exact feature name in the component definition.  |
 
-**Returns:** Feature. Exact named history reference.
+**Returns:** Feature. A reference to the named modeling feature.
 
 **Behavior and limitations**
 
-Read-only semantic reference to an exact local history cut. Linked occurrences share the same definition feature.
+Find a named local modeling feature in the referenced component definition. Use the exact name assigned when defining the operation. Missing or ambiguous feature names are rejected.
 
-**Complete examples**
+The returned Feature is a read-only reference, suitable for configuration columns. Linked occurrences refer to the same definition feature; this does not select independent geometry for each occurrence.
+
+{{< forge-details "Complete examples" >}}
 
 **Configured child definition**
 
@@ -2596,7 +2062,11 @@ model.configure(
 )
 ```
 
-{{< forge-example-link "dev" "examples/configured_component/model.py" >}}
+{{< /forge-details >}}
+
+**Configured child definition:** {{< forge-example-link "dev" "examples/configured_component/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -2606,14 +2076,16 @@ model.configure(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/configured_component/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/configured_component/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/configured_component/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.feature-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/configured_component/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/configured_component/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/configured_component/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.feature-component/1.json)
+
+{{< /forge-details >}}
 
 #### Occurrence.feature {#components-feature-occurrence}
 
-**Method** — Resolve one exact named cut in the component definition.
+**Method** — Find a named feature in the occurrence's shared definition.
 
 **Usage**
 
@@ -2647,15 +2119,17 @@ occurrence.feature(name)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str | — | Required | Exact local authored feature name.  |
+| name | str | — | Required | Exact feature name in the component definition.  |
 
-**Returns:** Feature. Exact named history reference.
+**Returns:** Feature. A reference to the named modeling feature.
 
 **Behavior and limitations**
 
-Read-only semantic reference to an exact local history cut. Linked occurrences share the same definition feature.
+Find a named local modeling feature in the referenced component definition. Use the exact name assigned when defining the operation. Missing or ambiguous feature names are rejected.
 
-**Complete examples**
+The returned Feature is a read-only reference, suitable for configuration columns. Linked occurrences refer to the same definition feature; this does not select independent geometry for each occurrence.
+
+{{< forge-details "Complete examples" >}}
 
 **Configured child definition**
 
@@ -2682,7 +2156,11 @@ model.configure(
 )
 ```
 
-{{< forge-example-link "dev" "examples/configured_component/model.py" >}}
+{{< /forge-details >}}
+
+**Configured child definition:** {{< forge-example-link "dev" "examples/configured_component/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -2692,14 +2170,16 @@ model.configure(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/configured_component/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/configured_component/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/configured_component/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.feature-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/configured_component/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/configured_component/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/configured_component/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.feature-occurrence/1.json)
+
+{{< /forge-details >}}
 
 #### ChildReference.feature {#components-feature-reference}
 
-**Method** — Resolve one exact named cut in the component definition.
+**Method** — Find a named feature in the referenced child's definition.
 
 **Usage**
 
@@ -2733,15 +2213,17 @@ child_reference.feature(name)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str | — | Required | Exact local authored feature name.  |
+| name | str | — | Required | Exact feature name in the component definition.  |
 
-**Returns:** Feature. Exact named history reference.
+**Returns:** Feature. A reference to the named modeling feature.
 
 **Behavior and limitations**
 
-Read-only semantic reference to an exact local history cut. Linked occurrences share the same definition feature.
+Find a named local modeling feature in the referenced component definition. Use the exact name assigned when defining the operation. Missing or ambiguous feature names are rejected.
 
-**Complete examples**
+The returned Feature is a read-only reference, suitable for configuration columns. Linked occurrences refer to the same definition feature; this does not select independent geometry for each occurrence.
+
+{{< forge-details "Complete examples" >}}
 
 **Configured child definition**
 
@@ -2768,7 +2250,11 @@ model.configure(
 )
 ```
 
-{{< forge-example-link "dev" "examples/configured_component/model.py" >}}
+{{< /forge-details >}}
+
+**Configured child definition:** {{< forge-example-link "dev" "examples/configured_component/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -2778,14 +2264,16 @@ model.configure(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/configured_component/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/configured_component/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/configured_component/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.feature-reference/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/configured_component/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/configured_component/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/configured_component/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.feature-reference/1.json)
+
+{{< /forge-details >}}
 
 #### Component.move {#components-move-component}
 
-**Method** — Translate the same occurrence in parent axes, in mm.
+**Method** — Translate an occurrence relative to its current position.
 
 **Usage**
 
@@ -2814,17 +2302,19 @@ component.move(x=0, y=0, z=0)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | Scalar | mm | 0 | X coordinate.  |
-| y | Scalar | mm | 0 | Y coordinate.  |
-| z | Scalar | mm | 0 | Z coordinate.  |
+| x | Scalar | mm | 0 | Relative X displacement.  |
+| y | Scalar | mm | 0 | Relative Y displacement.  |
+| z | Scalar | mm | 0 | Relative Z displacement.  |
 
-**Returns:** Component. The same placement handle.
+**Returns:** Component. The same occurrence with its updated placement.
 
 **Behavior and limitations**
 
-Translate the same occurrence in parent axes, in mm. The component definition remains unchanged; returns the same handle. Editable length expressions require the first placement of an identity occurrence. Fixed dimensioned constants are also accepted; later symbolic composition is deferred.
+Move the occurrence by the specified XYZ displacements in millimeters along its parent coordinate axes. Omitted displacements are zero. The orientation and shared component definition remain unchanged. The method returns the same occurrence with its updated placement.
 
-**Complete examples**
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
+
+{{< forge-details "Complete examples" >}}
 
 **Ordered occurrence placement**
 
@@ -2843,7 +2333,11 @@ right.at(x=120, rotation=(0, 0, 0))
 bracket.at(x=-120)
 ```
 
-{{< forge-example-link "dev" "examples/occurrence_placement/model.py" >}}
+{{< /forge-details >}}
+
+**Ordered occurrence placement:** {{< forge-example-link "dev" "examples/occurrence_placement/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -2853,15 +2347,17 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.move-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.move-component/1.json)
+
+{{< /forge-details >}}
 
 #### Occurrence.move {#components-move-occurrence}
 
-**Method** — Translate the same occurrence in parent axes, in mm.
+**Method** — Translate an occurrence relative to its current position.
 
 **Usage**
 
@@ -2890,17 +2386,19 @@ occurrence.move(x=0, y=0, z=0)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | Scalar | mm | 0 | X coordinate.  |
-| y | Scalar | mm | 0 | Y coordinate.  |
-| z | Scalar | mm | 0 | Z coordinate.  |
+| x | Scalar | mm | 0 | Relative X displacement.  |
+| y | Scalar | mm | 0 | Relative Y displacement.  |
+| z | Scalar | mm | 0 | Relative Z displacement.  |
 
-**Returns:** Occurrence. The same placement handle.
+**Returns:** Occurrence. The same occurrence with its updated placement.
 
 **Behavior and limitations**
 
-Translate the same occurrence in parent axes, in mm. The component definition remains unchanged; returns the same handle. Editable length expressions require the first placement of an identity occurrence. Fixed dimensioned constants are also accepted; later symbolic composition is deferred.
+Move the occurrence by the specified XYZ displacements in millimeters along its parent coordinate axes. Omitted displacements are zero. The orientation and shared component definition remain unchanged. The method returns the same occurrence with its updated placement.
 
-**Complete examples**
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
+
+{{< forge-details "Complete examples" >}}
 
 **Ordered occurrence placement**
 
@@ -2919,7 +2417,11 @@ right.at(x=120, rotation=(0, 0, 0))
 bracket.at(x=-120)
 ```
 
-{{< forge-example-link "dev" "examples/occurrence_placement/model.py" >}}
+{{< /forge-details >}}
+
+**Ordered occurrence placement:** {{< forge-example-link "dev" "examples/occurrence_placement/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -2929,15 +2431,17 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.move-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.move-occurrence/1.json)
+
+{{< /forge-details >}}
 
 #### Component.on {#components-on-component}
 
-**Method** — Mate a local bottom datum geometrically without a joint.
+**Method** — Place an occurrence's bottom datum on another occurrence.
 
 **Usage**
 
@@ -2960,13 +2464,19 @@ component.on(target, *, x=0, y=0, child=None)
 | y | Scalar | — | 0 | Offset along target local Y.  |
 | child | OccurrenceDatum &#124; None | — | None | Explicit receiving bottom datum or default single-body bottom.  |
 
-**Returns:** Component. The same placed occurrence handle.
+**Returns:** Component. The same occurrence with its updated placement.
 
 **Behavior and limitations**
 
-Place the receiver's local bottom on the target datum, with optional offsets in the target tangent plane. A named assembly may supply an explicit member bottom datum using child=. The operation changes placement only; no native joint or material union is created. Editable translation uses the bounded first-placement contract.
+Position the receiver's bottom datum on the target datum. Optional X and Y offsets are measured in millimeters along the target's local tangent axes.
 
-**Complete examples**
+For a component with one body, the default child datum is its bottom reference. For a named assembly or a component with several bodies, supply the specific bottom datum using child; a nested member reference can be obtained with child().datum().
+
+The target must belong to another root in the active owning context. This changes placement only, without creating a mechanical joint or joining material.
+
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
+
+{{< forge-details "Complete examples" >}}
 
 **Nested assembly placement**
 
@@ -2985,7 +2495,11 @@ with Assembly("Fixture") as model:
     linked.align(base.datum(Anchor.BOTTOM), linked.datum(Anchor.TOP))
 ```
 
-{{< forge-example-link "dev" "examples/assembly_alignment/model.py" >}}
+{{< /forge-details >}}
+
+**Nested assembly placement:** {{< forge-example-link "dev" "examples/assembly_alignment/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -2995,14 +2509,16 @@ with Assembly("Fixture") as model:
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.on-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.on-component/1.json)
+
+{{< /forge-details >}}
 
 #### Occurrence.on {#components-on-occurrence}
 
-**Method** — Mate a local bottom datum geometrically without a joint.
+**Method** — Place an occurrence's bottom datum on another occurrence.
 
 **Usage**
 
@@ -3025,13 +2541,19 @@ occurrence.on(target, *, x=0, y=0, child=None)
 | y | Scalar | — | 0 | Offset along target local Y.  |
 | child | OccurrenceDatum &#124; None | — | None | Explicit receiving bottom datum or default single-body bottom.  |
 
-**Returns:** Occurrence. The same placed occurrence handle.
+**Returns:** Occurrence. The same occurrence with its updated placement.
 
 **Behavior and limitations**
 
-Place the receiver's local bottom on the target datum, with optional offsets in the target tangent plane. A named assembly may supply an explicit member bottom datum using child=. The operation changes placement only; no native joint or material union is created. Editable translation uses the bounded first-placement contract.
+Position the receiver's bottom datum on the target datum. Optional X and Y offsets are measured in millimeters along the target's local tangent axes.
 
-**Complete examples**
+For a component with one body, the default child datum is its bottom reference. For a named assembly or a component with several bodies, supply the specific bottom datum using child; a nested member reference can be obtained with child().datum().
+
+The target must belong to another root in the active owning context. This changes placement only, without creating a mechanical joint or joining material.
+
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
+
+{{< forge-details "Complete examples" >}}
 
 **Nested assembly placement**
 
@@ -3050,7 +2572,11 @@ with Assembly("Fixture") as model:
     linked.align(base.datum(Anchor.BOTTOM), linked.datum(Anchor.TOP))
 ```
 
-{{< forge-example-link "dev" "examples/assembly_alignment/model.py" >}}
+{{< /forge-details >}}
+
+**Nested assembly placement:** {{< forge-example-link "dev" "examples/assembly_alignment/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -3060,14 +2586,16 @@ with Assembly("Fixture") as model:
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/assembly_alignment/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.on-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/assembly_alignment/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.on-occurrence/1.json)
+
+{{< /forge-details >}}
 
 #### Component.rotate {#components-rotate-component}
 
-**Method** — Rotate about its own origin in parent X, Y, Z order, in degrees.
+**Method** — Rotate an occurrence about its own origin.
 
 **Usage**
 
@@ -3103,13 +2631,17 @@ component.rotate(*, x=0, y=0, z=0)
 | y | float &#124; None | degrees | None | Rotation about parent Y; omitted means zero.  |
 | z | float &#124; None | degrees | None | Rotation about parent Z; omitted means zero.  |
 
-**Returns:** Component. The same placement handle.
+**Returns:** Component. The same occurrence with its updated orientation.
 
 **Behavior and limitations**
 
-Rotate about its own origin in parent X, Y, Z order, in degrees. Use either a principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. The component definition remains unchanged; returns the same handle. Unlike Shape.rotate, this changes placement, not body geometry.
+Rotate the occurrence about its own origin, using the axes of its parent coordinate system. Angles are in degrees. For multiple angles in one call, apply rotations about X, Y and Z in that order.
 
-**Complete examples**
+Use either rotate(Axis.Z, 90) for a principal-axis rotation or rotate(z=90) for the corresponding keyword form. Do not mix the two forms.
+
+The origin position and the shared component definition remain unchanged. Unlike Shape.rotate, this changes occurrence placement rather than body geometry.
+
+{{< forge-details "Complete examples" >}}
 
 **Ordered occurrence placement**
 
@@ -3128,7 +2660,11 @@ right.at(x=120, rotation=(0, 0, 0))
 bracket.at(x=-120)
 ```
 
-{{< forge-example-link "dev" "examples/occurrence_placement/model.py" >}}
+{{< /forge-details >}}
+
+**Ordered occurrence placement:** {{< forge-example-link "dev" "examples/occurrence_placement/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -3138,15 +2674,17 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.rotate-component/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.rotate-component/1.json)
+
+{{< /forge-details >}}
 
 #### Occurrence.rotate {#components-rotate-occurrence}
 
-**Method** — Rotate about its own origin in parent X, Y, Z order, in degrees.
+**Method** — Rotate an occurrence about its own origin.
 
 **Usage**
 
@@ -3182,13 +2720,17 @@ occurrence.rotate(*, x=0, y=0, z=0)
 | y | float &#124; None | degrees | None | Rotation about parent Y; omitted means zero.  |
 | z | float &#124; None | degrees | None | Rotation about parent Z; omitted means zero.  |
 
-**Returns:** Occurrence. The same placement handle.
+**Returns:** Occurrence. The same occurrence with its updated orientation.
 
 **Behavior and limitations**
 
-Rotate about its own origin in parent X, Y, Z order, in degrees. Use either a principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. The component definition remains unchanged; returns the same handle. Unlike Shape.rotate, this changes placement, not body geometry.
+Rotate the occurrence about its own origin, using the axes of its parent coordinate system. Angles are in degrees. For multiple angles in one call, apply rotations about X, Y and Z in that order.
 
-**Complete examples**
+Use either rotate(Axis.Z, 90) for a principal-axis rotation or rotate(z=90) for the corresponding keyword form. Do not mix the two forms.
+
+The origin position and the shared component definition remain unchanged. Unlike Shape.rotate, this changes occurrence placement rather than body geometry.
+
+{{< forge-details "Complete examples" >}}
 
 **Ordered occurrence placement**
 
@@ -3207,7 +2749,11 @@ right.at(x=120, rotation=(0, 0, 0))
 bracket.at(x=-120)
 ```
 
-{{< forge-example-link "dev" "examples/occurrence_placement/model.py" >}}
+{{< /forge-details >}}
+
+**Ordered occurrence placement:** {{< forge-example-link "dev" "examples/occurrence_placement/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -3217,19 +2763,21 @@ bracket.at(x=-120)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/occurrence_placement/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_occurrence_placement/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.rotate-occurrence/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/occurrence_placement/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_occurrence_placement/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.rotate-occurrence/1.json)
+
+{{< /forge-details >}}
 
 #### Component.set {#components-set}
 
-**Method** — Change existing parameters after native construction.
+**Method** — Change existing model parameters after geometry is created.
 
 **Usage**
 
-Construct at 250 mm, then change the same native input.
+Construct at 250 mm and then change the existing input parameter.
 
 ```python
 from cbpf import Box, Component
@@ -3254,9 +2802,11 @@ component.set(**changes)
 
 **Behavior and limitations**
 
-Apply one final-model batch after geometry has been constructed. Numeric values use declared units; symbolic values retain native dependencies. The source construction values remain intact.
+Specify new values for existing named parameters as keyword arguments. The changes are applied as one batch to the completed model after its geometry has been constructed.
 
-**Complete examples**
+Numeric values use the declared parameter units. Expressions retain their relationships to other parameters. The original construction values remain intact. This method returns the same completed model and does not rerun Python.
+
+{{< forge-details "Complete examples" >}}
 
 **Post-construction length**
 
@@ -3270,7 +2820,11 @@ with Component("Rail") as model:
 model.set(length_mm=50, width_mm=30)
 ```
 
-{{< forge-example-link "dev" "examples/model_set_component/model.py" >}}
+{{< /forge-details >}}
+
+**Post-construction length:** {{< forge-example-link "dev" "examples/model_set_component/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -3280,14 +2834,16 @@ model.set(length_mm=50, width_mm=30)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/model_set_component/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/model_set_component/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/model_set_component/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.set/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/model_set_component/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/model_set_component/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/model_set_component/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.set/1.json)
+
+{{< /forge-details >}}
 
 #### Assembly.show_assembled {#components-show-assembled}
 
-**Method** — Display the physical assembled positions again.
+**Method** — Display the physical assembled positions.
 
 **Usage**
 
@@ -3306,13 +2862,15 @@ assembly.show_assembled()
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** Assembly. The same final Assembly handle.
+**Returns:** Assembly. The same final assembly.
 
 **Behavior and limitations**
 
-Select assembled presentation without removing named view definitions.
+Select the original physical assembly placement for display. Previously defined exploded views are retained and can be selected again by name.
 
-**Complete examples**
+This changes presentation only; the geometry, occurrence placements and mechanical joints are not changed.
+
+{{< forge-details "Complete examples" >}}
 
 **Three linked cubes with automatic and manual views**
 
@@ -3332,7 +2890,11 @@ assembly.show_assembled()
 model = assembly.show_exploded("Manual")
 ```
 
-{{< forge-example-link "dev" "examples/exploded_views/model.py" >}}
+{{< /forge-details >}}
+
+**Three linked cubes with automatic and manual views:** {{< forge-example-link "dev" "examples/exploded_views/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -3342,10 +2904,12 @@ model = assembly.show_exploded("Manual")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/exploded_views/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/exploded_views/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/exploded_views/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.show-assembled/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/exploded_views/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/exploded_views/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/exploded_views/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.show-assembled/1.json)
+
+{{< /forge-details >}}
 
 #### Assembly.show_exploded {#components-show-exploded}
 
@@ -3369,13 +2933,15 @@ assembly.show_exploded(name)
 | --- | --- | --- | --- | --- |
 | name | str | — | Required | Previously declared exploded view name.  |
 
-**Returns:** Assembly. The same final Assembly handle.
+**Returns:** Assembly. The same final assembly.
 
 **Behavior and limitations**
 
-Select one declared view as the final displayed presentation. Physical assembly placements are unchanged.
+Select a previously declared exploded view by its exact name. The final model is displayed with that view's presentation displacements.
 
-**Complete examples**
+The original physical assembly placements are unchanged. Use show_assembled() to return to the assembled presentation without removing the view definitions.
+
+{{< forge-details "Complete examples" >}}
 
 **Three linked cubes with automatic and manual views**
 
@@ -3395,7 +2961,11 @@ assembly.show_assembled()
 model = assembly.show_exploded("Manual")
 ```
 
-{{< forge-example-link "dev" "examples/exploded_views/model.py" >}}
+{{< /forge-details >}}
+
+**Three linked cubes with automatic and manual views:** {{< forge-example-link "dev" "examples/exploded_views/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -3405,14 +2975,16 @@ model = assembly.show_exploded("Manual")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/exploded_views/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/exploded_views/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/exploded_views/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.show-exploded/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/exploded_views/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/exploded_views/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/exploded_views/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.show-exploded/1.json)
+
+{{< /forge-details >}}
 
 #### Component.with_appearance {#components-with-appearance}
 
-**Method** — Assign an explicit display color default independently of material.
+**Method** — Assign a default display color independently of physical material.
 
 **Usage**
 
@@ -3436,13 +3008,15 @@ component.with_appearance(color)
 | --- | --- | --- | --- | --- |
 | color | str | — | Required | Opaque hex RGB display color.  |
 
-**Returns:** Component. The same component handle.
+**Returns:** Component. The same completed component.
 
 **Behavior and limitations**
 
-Set before exposing the definition. Explicit body appearance overrides the default color. Density and mass remain unchanged.
+Set an opaque hexadecimal RGB display color, such as "#336699", on a completed component before exposing its definition.
 
-**Complete examples**
+A body's explicit appearance takes precedence over this default. The operation changes display color only; density, mass and geometry remain unchanged. The method returns the same component.
+
+{{< forge-details "Complete examples" >}}
 
 **Component material and appearance**
 
@@ -3473,7 +3047,11 @@ with Component("Assembly") as model:
 model.with_material(Material("Unused", density_g_cm3=1.0))
 ```
 
-{{< forge-example-link "dev" "examples/component_presentation/model.py" >}}
+{{< /forge-details >}}
+
+**Component material and appearance:** {{< forge-example-link "dev" "examples/component_presentation/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -3483,118 +3061,12 @@ model.with_material(Material("Unused", density_g_cm3=1.0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.with-appearance/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/component_presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/component_presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/component_presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.with-appearance/1.json)
 
-#### Component.with_drawing {#components-with-drawing}
-
-**Method** — Declare a technical drawing of a completed component or selected occurrence.
-
-**Usage**
-
-Build the part first, then declare its sheet and views. This records drawing intent; actual sheet creation and export are separate Forge operations.
-
-```python
-from cbpf import Box, Component, DrawingView
-
-with Component("SamplePlate") as model:
-    Box(80, 50, 8, name="Plate")
-
-model.with_drawing(
-    name="SamplePlate", scale="1:1",
-    views={"front": DrawingView(at=(65, 110))},
-)
-```
-
-**Syntax**
-
-```python
-component.with_drawing(target=None, *, name=None, template='iso-a4-part', sheet_name='Sheet 1', scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| target | Component &#124; Occurrence &#124; None | — | None | Exact final root occurrence; omit for a standalone component.  |
-| name | str &#124; None | — | None | Drawing name, used to identify the drawing and derive its artifact filename.  |
-| template | str | — | iso-a4-part | Native sheet template identifier.  |
-| sheet_name | str | — | Sheet 1 | Name of the drawing sheet.  |
-| scale | str &#124; None | — | None | Default paper-to-model scale, for example 1:1.  |
-| gap_mm | float | — | 20 | Gap for automatic view placement, in paper mm (0 to 1000).  |
-| views | dict&#91;str, DrawingView&#93; &#124; None | — | None | Standard view names mapped to DrawingView settings.  |
-| properties | dict&#91;str, str&#93; &#124; None | — | None | Drawing properties, such as project, part_number, revision or author.  |
-| title_block | dict&#91;str, str &#124; None&#93; &#124; None | — | None | Title block cells mapped to text or None.  |
-| title_block_style | str &#124; None | — | None | Native title block style: built-in, compact or None for the template setting.  |
-| revision | DrawingRevision &#124; None | — | None | Optional DrawingRevision value.  |
-| notes | Iterable&#91;DrawingNote&#93; &#124; None | — | None | DrawingNote values to place on the sheet.  |
-| dimensions | Iterable&#91;DrawingDimension&#93; &#124; None | — | None | DrawingDimension values identifying native model measurements.  |
-| tangent_edges | bool &#124; None | — | None | Show or hide tangent edges for the drawing; None preserves the template setting.  |
-
-**Returns:** Component. The Component value.
-
-**Behavior and limitations**
-
-Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model).
-
-**Complete examples**
-
-**Technical plate drawing**
-
-```python
-from cbpf import (
-    Box,
-    Component,
-    DrawingDimension,
-    DrawingNote,
-    DrawingRevision,
-    DrawingView,
-    Parameter,
-    num,
-)
-
-width_mm = Parameter("width_mm", 80)
-
-with Component("SamplePlate") as model:
-    Box(width_mm, 50, 8, name="Plate")
-
-model.with_drawing(
-    name="SamplePlate",
-    scale="1:1",
-    views={
-        "front": DrawingView(at=(65, 110)),
-        "top": DrawingView(at=(65, 165)),
-        "right": DrawingView(at=(140, 110)),
-        "iso": DrawingView(at=(220, 150), visual_style="shaded"),
-    },
-    notes=(DrawingNote("All dimensions in mm", (20, 25)),),
-    revision=DrawingRevision(revision="A", hidden=True),
-    dimensions=(
-        DrawingDimension.faces(
-            "front",
-            (-num(width_mm) / 2, 0, 0),
-            (num(width_mm) / 2, 0, 0),
-            direction="horizontal",
-        ),
-    ),
-)
-```
-
-{{< forge-example-link "dev" "examples/technical_drawing/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | not verified |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_context/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_context/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_context/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_component_context/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.with-drawing/1.json)
+{{< /forge-details >}}
 
 #### Assembly.with_exploded_view {#components-with-exploded-view}
 
@@ -3625,16 +3097,24 @@ assembly.with_exploded_view(name, *, scale=None, moves=None)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | name | str | — | Required | Unique view name.  |
-| scale | float &#124; None | — | None | Positive automatic scale, at most 100. Omit for native default.  |
-| moves | Iterable&#91;tuple&#91;Component &#124; Occurrence &#124; ChildReference, tuple&#91;float, float, float&#93;&#93;&#93; &#124; None | — | None | Exact occurrences and nonzero fixed world XYZ offsets in mm, instead of automatic scale.  |
+| scale | float &#124; None | — | None | Positive automatic scale at most 100; omit for the SolidCraft default.  |
+| moves | Iterable&#91;tuple&#91;Component &#124; Occurrence &#124; ChildReference, tuple&#91;float, float, float&#93;&#93;&#93; &#124; None | — | None | Occurrence references and fixed nonzero world-coordinate XYZ displacements in mm; use instead of scale.  |
 
-**Returns:** Assembly. The same final Assembly handle.
+**Returns:** Assembly. The same final assembly.
 
 **Behavior and limitations**
 
-Declare a native presentation view on the final assembly. Compose and copy before declaring views. Explicit moves are absolute world-space displacements relative to physical positions, not replacement transforms. Select the view-bearing assembly as model. Shared nested occurrence targets are ambiguous and rejected.
+Define a view that separates the displayed positions of assembly members without changing their physical placement. Complete the assembly, including copies, before defining its views. Select the assembly carrying the views as the final model. The assembly must contain at least two occurrences.
 
-**Complete examples**
+**Automatic spacing.** Supply a positive scale not exceeding 100, or omit it to use the SolidCraft default.
+
+**Explicit displacements.** Instead of scale, supply a nonempty moves iterable of exact occurrence references paired with XYZ displacements in millimeters. The displacements are measured in world coordinates relative to the physical positions; they are not absolute replacement positions. Each displacement must be finite and nonzero with magnitude less than 10,000,000 mm. Each occurrence may be displaced once per view, with at most 10,000 moves.
+
+Use exact member references or unambiguous ChildReference paths. A shared nested target that identifies more than one physical occurrence is rejected. Do not move the named document root itself. Each view name must be unique.
+
+Use show_exploded(name) to select a defined view or show_assembled() to display the assembled positions.
+
+{{< forge-details "Complete examples" >}}
 
 **Three linked cubes with automatic and manual views**
 
@@ -3654,7 +3134,11 @@ assembly.show_assembled()
 model = assembly.show_exploded("Manual")
 ```
 
-{{< forge-example-link "dev" "examples/exploded_views/model.py" >}}
+{{< /forge-details >}}
+
+**Three linked cubes with automatic and manual views:** {{< forge-example-link "dev" "examples/exploded_views/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -3664,86 +3148,23 @@ model = assembly.show_exploded("Manual")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/exploded_views/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/exploded_views/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/exploded_views/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.with-exploded-view/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/exploded_views/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/exploded_views/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/exploded_views/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/components.with-exploded-view/1.json)
 
-#### Component.with_material {#components-with-material}
+{{< /forge-details >}}
 
-**Method** — Assign the physical material default for directly owned final bodies.
 
-**Usage**
+## Related API
 
-Set the material of a completed component.
-
-```python
-from cbpf import Box, Component, Material
-
-with Component("Bracket") as bracket:
-    Box(10, 10, 5)
-bracket.with_material(Material("PETG", density_g_cm3=1.27))
-```
-
-**Syntax**
-
-```python
-component.with_material(material)
-```
-
-| Parameter | Type | Unit | Default | Description |
-| --- | --- | --- | --- | --- |
-| material | MaterialIR | — | Required | Immutable Material value.  |
-
-**Returns:** Component. The same component handle.
-
-**Behavior and limitations**
-
-Set after build and before copying, placing or exposing the component. Explicit body material takes precedence. Nested definitions remain independent.
-
-**Complete examples**
-
-**Component material and appearance**
-
-```python
-from cbpf import Box, Component, Material, Parameter
-
-PETG = Material("PETG prototype", density_g_cm3=1.27, color="#30343B")
-WOOD = Material("Wood prototype", density_g_cm3=0.7, color="#B08040")
-ALUMINUM = Material("Aluminum prototype", density_g_cm3=2.7, color="#AABBCC")
-height_mm = Parameter("height_mm", 5)
-
-with Component("Assembly") as model:
-    with Component("Bracket") as bracket:
-        Box(10, 10, height_mm, name="Default")
-        Box(10, 10, 6, name="Metal").move(x=20).with_material(
-            "Aluminum prototype", density_g_cm3=2.7, color="#AABBCC"
-        )
-        with Component("Child", material=WOOD):
-            Box(10, 10, 8, name="Wood").move(x=30)
-        Box(10, 10, 7, name="Colored").move(x=40).with_appearance("#FF8000")
-
-    bracket.with_material(PETG).with_appearance("#202020")
-    bracket.copy(name="Linked").at(x=100)
-
-    with Component("Independent", material=ALUMINUM):
-        Box(10, 10, 9, name="IndependentBody").move(x=200)
-
-model.with_material(Material("Unused", density_g_cm3=1.0))
-```
-
-{{< forge-example-link "dev" "examples/component_presentation/model.py" >}}
-
-**Support**
-
-| Layer | Status |
-| --- | --- |
-| Frontend | available |
-| SolidCraft | observed |
-| Stub | not verified |
-
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/component_presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/components.with-material/1.json)
-
+- {{< forge-anchor "components-drawing-dimension" "" >}} [DrawingDimension](../drawings/#components-drawing-dimension)
+- {{< forge-anchor "components-drawing-faces" "" >}} [DrawingDimension.faces](../drawings/#components-drawing-faces)
+- {{< forge-anchor "components-drawing-linear" "" >}} [DrawingDimension.linear](../drawings/#components-drawing-linear)
+- {{< forge-anchor "components-drawing-note" "" >}} [DrawingNote](../drawings/#components-drawing-note)
+- {{< forge-anchor "components-drawing-radial" "" >}} [DrawingDimension.radial](../drawings/#components-drawing-radial)
+- {{< forge-anchor "components-drawing-revision" "" >}} [DrawingRevision](../drawings/#components-drawing-revision)
+- {{< forge-anchor "components-drawing-view" "" >}} [DrawingView](../drawings/#components-drawing-view)
+- {{< forge-anchor "components-material" "" >}} [Material](../materials/#components-material)
+- {{< forge-anchor "components-with-drawing" "" >}} [Component.with_drawing](../drawings/#components-with-drawing)
+- {{< forge-anchor "components-with-material" "" >}} [Component.with_material](../materials/#components-with-material)

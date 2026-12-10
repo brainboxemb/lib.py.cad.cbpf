@@ -5,7 +5,7 @@ sidebar:
 excludeSearch: true
 ---
 
-Create an associative row of sketch geometry.
+Repeat sketch geometry along a straight row.
 
 Snapshot **step0137** · passed
 
@@ -33,9 +33,9 @@ with Sketch("Linear holes", plane=plate.face(Faces.TOP)) as sketch:
 model = plate - sketch.extrude(through_all=True)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_linear/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_linear/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_linear/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_linear/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_linear/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_linear/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_linear/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_linear/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_linear/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_linear/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_linear/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_linear/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_linear/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_linear/preview.png)
 
 ## Expected behavior
 
@@ -58,7 +58,7 @@ model = plate - sketch.extrude(through_all=True)
 
 Snapshot: **step0137**
 
-Qualified source: `77af543129a3efc9949cc60c45f479effea1b7b6`
+Qualified source: `7b1ae1c46c48829c379f2718815296f3645fbb0c`
 
 Qualification: **passed**
 
@@ -66,7 +66,15 @@ Qualification: **passed**
 
 #### linear_pattern {#sketch-linear-pattern}
 
-Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Count includes the original. Count and pitch may be symbolic. Direction is local to the sketch, independent of its world plane. Axis.X and Axis.Y are principal directions; Vector(x, y, 0) permits arbitrary nonzero in-plane directions. Alignment locates the original. For a two-direction grid use rectangular_pattern instead. With auto_suppress=True, a later zero count suppresses the exclusive applied cut and a positive count restores it. Initial count must be positive. Supports a final ordinary cut or an eligible pre-fold sheet cut only; mixed sketches, chained patterns and explicit profile selections are rejected.
+Create a row of equally spaced copies of earlier geometry in the same sketch. Count includes the original and must initially evaluate to an integer from 1 to 500. Spacing is the nonzero pitch between adjacent instances, in millimeters. Both count and pitch may contain parameter expressions.
+
+**Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions.
+
+**Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
+
+**Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression.
+
+The returned pattern includes the original geometry and its copies.
 
 
 ```python
@@ -117,14 +125,14 @@ model = plate - sketch.extrude(through_all=True)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
-| count | Scalar | — | Required | Original-inclusive number of instances.  |
+| count | Scalar | — | Required | Number of instances including the original.  |
 | spacing | Scalar | — | Required | Pitch in mm.  |
 | direction | [Axis](../../../api/geometry/#geometry-axis) &#124; [Vector](../../../api/geometry/#geometry-vector) | — | Axis.X | Local in-plane direction.  |
 | alignment | str | — | start | Start (default), center or end position of the original.  |
 | reversed | bool | — | False | Reverse the row direction.  |
 | auto_suppress | bool | — | False | Suppress the exclusive applied cut when a later count becomes zero.  |
 
-**Returns:** SketchPattern. Owner-local source and generated curves for later sketch operations.
+**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
 
 **Complete examples**
 
@@ -158,14 +166,24 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_linear/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_linear/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_linear/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.linear-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_linear/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_linear/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_linear/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.linear-pattern/1.json)
 
 #### rectangular_pattern {#sketch-rectangular-pattern}
 
-Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Count=(nx, ny) follows local X/Y of the existing Sketch plane. Counts include the original and may be symbolic. A scalar spacing uses the same pitch in both directions; spacing=(dx, dy) sets unequal pitches. Alignment and reversal accept a shared value or an X/Y pair. For one direction use linear_pattern. Later operations bind initial curves. suppress omits selected generated circle instances via construction geometry. Initial zero-based indices increase along the authored local directions. Surviving instances retain construction across native edits. Deleted and recreated instances lose suppression. Seed suppression and chaining a suppressed grid are rejected. This is not a dynamic complement.
+Create a grid of copies of earlier geometry in the same sketch. Count=(nx, ny) gives the number of instances along the sketch's local X and Y directions. Both include the original position, may contain parameter expressions and must initially be positive integers. The total must not exceed 500.
+
+**Spacing.** A scalar spacing sets the same pitch in both directions. Use spacing=(dx, dy) for different pitches. Pitches are nonzero distances in millimeters.
+
+**Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. Alignment and reversal can each be supplied once for both axes or as an X/Y pair.
+
+**Omitting instances.** Use suppress with a list of zero-based (i, j) indices to change selected generated circles to construction geometry. Indices refer to the initial grid along the specified directions. The original circle cannot be suppressed, and a suppressed grid cannot be chained into another pattern.
+
+Surviving instances retain their construction status when parameters change. Deleted and later recreated instances lose that status. Suppression is not a dynamic complement of the selected positions. Later pattern operations refer to the initial set of curves.
+
+The returned pattern includes the original geometry and its copies.
 
 
 ```python
@@ -202,13 +220,13 @@ model = plate - sketch.extrude(through_all=True)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
-| count | tuple&#91;Scalar, Scalar&#93; | — | Required | Original-inclusive counts along local X and Y.  |
+| count | tuple&#91;Scalar, Scalar&#93; | — | Required | Counts along local X and Y including the original.  |
 | spacing | Scalar &#124; tuple&#91;Scalar, Scalar&#93; | — | Required | Shared pitch or X/Y pitches in mm.  |
 | alignment | str &#124; tuple&#91;str, str&#93; | — | start | Shared or X/Y original alignment.  |
 | reversed | bool &#124; tuple&#91;bool, bool&#93; | — | False | Shared or X/Y reversal.  |
 | suppress | list&#91;tuple&#91;int, int&#93;&#93; &#124; None | — | None | Initial generated circle positions to suppress.  |
 
-**Returns:** SketchPattern. Owner-local source and generated curves for later sketch operations.
+**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
 
 **Complete examples**
 
@@ -245,14 +263,20 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_rectangular/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_rectangular/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_rectangular/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.rectangular-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_rectangular/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_rectangular/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_rectangular/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.rectangular-pattern/1.json)
 
 #### circular_pattern {#sketch-circular-pattern}
 
-Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. The original is included. Full rotations divide the angle by count; partial rotations divide it by count minus one. Center is fixed XY.
+Create a circular pattern of earlier geometry in the same sketch. Count includes the original and must evaluate to an integer from 2 to 500. The center is a fixed local XY point; by default it is the sketch origin.
+
+**Angle.** Specify a nonzero signed angular extent in degrees, with magnitude at most 360. For a full circle, the angle between copies is 360 degrees divided by count. For a partial circle, divide the specified extent by count minus one, so the first and last instances span the full extent. For example, four instances over 360 degrees are spaced 90 degrees apart; four over 180 degrees are spaced 60 degrees apart.
+
+**Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
+
+The returned pattern includes the original geometry and its copies.
 
 
 ```python
@@ -281,13 +305,13 @@ model = plate - sketch.extrude(through_all=True)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
-| count | Scalar | — | Required | Original-inclusive count.  |
+| count | Scalar | — | Required | Number of instances including the original.  |
 | center | tuple&#91;float, float&#93; &#124; None | — | None | Fixed local center; omitted means origin.  |
 | angle | Scalar | — | 360 | Signed angular extent in degrees.  |
 | alignment | str | — | start | Source alignment.  |
 | reversed | bool | — | False | Reverse direction.  |
 
-**Returns:** SketchPattern. Owner-local source and generated curves for later sketch operations.
+**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
 
 **Complete examples**
 
@@ -316,14 +340,18 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_circular/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_circular/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_circular/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.circular-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_circular/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_circular/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_circular/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.circular-pattern/1.json)
 
 #### mirror {#sketch-mirror}
 
-Creates constrained copies across local Axis.X or Axis.Y. Source geometry and generated curves remain distinct. The returned handle refers only to the reflected copies; a linear, rectangular or circular pattern handle includes its original source. Mirroring an earlier mirror therefore does not mirror the earlier original again. Native chained operations bind initial observed curve identities; newly added instances after count edits are not implied.
+Reflect earlier geometry in the same sketch across its local X or Y axis. The reflected curves are linked to the source by symmetry constraints, and the original curves remain in the sketch.
+
+The returned pattern refers only to the reflected copies. Unlike a linear, rectangular or circular pattern, it excludes the original source. Mirroring the result of an earlier mirror therefore does not mirror that earlier original again.
+
+**Parameter changes.** When a mirror or another pattern uses an earlier pattern, it refers to that pattern's initial set of curves. Curves newly created by a later count change are not automatically included.
 
 
 ```python
@@ -332,7 +360,7 @@ sketch.mirror(source, axis)
 
 **Usage**
 
-Mirror sketch curves with native symmetry constraints.
+Create linked reflected sketch curves.
 
 ```python
 from cbpf import Axis, Box, Circle2D, Faces, Sketch
@@ -353,11 +381,11 @@ model = plate - sketch.extrude(through_all=True)
 | source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
 | axis | [Axis](../../../api/geometry/#geometry-axis) | — | Required | Local X or Y axis.  |
 
-**Returns:** SketchPattern. Owner-local reflected copies for later sketch operations.
+**Returns:** SketchPattern. The reflected curves for subsequent sketch operations.
 
 **Complete examples**
 
-**Mirror sketch curves with native symmetry constraints.**
+**Create linked reflected sketch curves.**
 
 ```python
 from cbpf import Axis, Box, Circle2D, Faces, Sketch
@@ -381,10 +409,10 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.mirror/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.mirror/1.json)
 
 
 {{< /forge-details >}}
@@ -423,7 +451,7 @@ Realizes: [`SPEC-SKPAT-AUTO-SUPPRESSION`](#spec-skpat-auto-suppression)
 
 Snapshot: **step0137** · Qualification: **passed**
 
-Qualified source: `77af543129a3efc9949cc60c45f479effea1b7b6`
+Qualified source: `7b1ae1c46c48829c379f2718815296f3645fbb0c`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -445,11 +473,11 @@ Verifies: [`SPEC-SKPAT-COUNTS`](#spec-skpat-counts), [`BKS-SC-SKPAT-COPIES`](#bk
 
 Owner: unit.legacy
 
-Test: **[TEST-SKPAT-GRID-COUNT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/test_sketch_patterns.py#L21)**
+Test: **[TEST-SKPAT-GRID-COUNT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/test_sketch_patterns.py#L21)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_sketch_patterns.py::test_typed_grid_and_derived_count | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/test_sketch_patterns.py::test_typed_grid_and_derived_count | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -467,11 +495,11 @@ Verifies: [`SPEC-SKPAT-SOURCE`](#spec-skpat-source), [`BKS-SC-SKPAT-COPIES`](#bk
 
 Owner: unit.legacy
 
-Test: **[TEST-SKPAT-CHAIN-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/test_sketch_patterns.py#L48)**
+Test: **[TEST-SKPAT-CHAIN-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/test_sketch_patterns.py#L48)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_sketch_patterns.py::test_circular_and_mirror_chain_retains_source | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/test_sketch_patterns.py::test_circular_and_mirror_chain_retains_source | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -489,15 +517,15 @@ Verifies: [`SPEC-SKPAT-COUNTS`](#spec-skpat-counts)
 
 Owner: unit.frontend
 
-Test: **[TEST-SKPAT-INVALID-COUNT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/frontend/test_sketch_pattern_validation.py#L11)**
+Test: **[TEST-SKPAT-INVALID-COUNT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/frontend/test_sketch_pattern_validation.py#L11)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_count&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_count&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_count&#91;2.5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_count&#91;501&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_count&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_count&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_count&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_count&#91;2.5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_count&#91;501&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_count&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -515,11 +543,11 @@ Verifies: [`SPEC-SKPAT-SOURCE`](#spec-skpat-source)
 
 Owner: unit.frontend
 
-Test: **[TEST-SKPAT-INVALID-OWNER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/frontend/test_sketch_pattern_validation.py#L23)**
+Test: **[TEST-SKPAT-INVALID-OWNER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/frontend/test_sketch_pattern_validation.py#L23)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_wrong_owner_and_closed_scope | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_wrong_owner_and_closed_scope | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -537,11 +565,11 @@ Verifies: [`SPEC-SKPAT-COUNTS`](#spec-skpat-counts)
 
 Owner: unit.frontend
 
-Test: **[TEST-SKPAT-INVALID-COUNT-UNIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/frontend/test_sketch_pattern_validation.py#L40)**
+Test: **[TEST-SKPAT-INVALID-COUNT-UNIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/frontend/test_sketch_pattern_validation.py#L40)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_dimension_mismatch_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_dimension_mismatch_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -559,11 +587,11 @@ Verifies: [`SPEC-SKPAT-COUNTS`](#spec-skpat-counts)
 
 Owner: unit.frontend
 
-Test: **[TEST-SKPAT-INVALID-COUNT-RATIO](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/frontend/test_sketch_pattern_validation.py#L55)**
+Test: **[TEST-SKPAT-INVALID-COUNT-RATIO](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/frontend/test_sketch_pattern_validation.py#L55)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_incompatible_ratio_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_incompatible_ratio_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -581,11 +609,11 @@ Verifies: [`BKS-SC-SKPAT-SUPPRESSION`](#bks-sc-skpat-suppression)
 
 Owner: unit.legacy
 
-Test: **[TEST-SKPAT-GRID-BINDING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/test_sketch_patterns.py#L63)**
+Test: **[TEST-SKPAT-GRID-BINDING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/test_sketch_patterns.py#L63)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_sketch_patterns.py::test_grid_binding_uses_observed_positions_not_return_order | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/test_sketch_patterns.py::test_grid_binding_uses_observed_positions_not_return_order | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -603,14 +631,14 @@ Verifies: [`SPEC-SKPAT-SUPPRESSION`](#spec-skpat-suppression)
 
 Owner: unit.frontend
 
-Test: **[TEST-SKPAT-INVALID-SUPPRESSION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/frontend/test_sketch_pattern_validation.py#L75)**
+Test: **[TEST-SKPAT-INVALID-SUPPRESSION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/frontend/test_sketch_pattern_validation.py#L75)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_suppression&#91;indices0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_suppression&#91;indices1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_suppression&#91;indices2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_suppression&#91;indices3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_suppression&#91;indices0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_suppression&#91;indices1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_suppression&#91;indices2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_suppression&#91;indices3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -628,11 +656,11 @@ Verifies: [`SPEC-SKPAT-COUNTS`](#spec-skpat-counts), [`BKS-SC-SKPAT-ALIGNMENT`](
 
 Owner: unit.legacy
 
-Test: **[TEST-SKPAT-GRID-PAIRS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/test_sketch_patterns.py#L89)**
+Test: **[TEST-SKPAT-GRID-PAIRS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/test_sketch_patterns.py#L89)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_sketch_patterns.py::test_rectangular_pairs_and_shared_spacing | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/test_sketch_patterns.py::test_rectangular_pairs_and_shared_spacing | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -650,11 +678,11 @@ Verifies: [`SPEC-SKPAT-ALIGNMENT`](#spec-skpat-alignment), [`BKS-SC-SKPAT-ALIGNM
 
 Owner: unit.legacy
 
-Test: **[TEST-SKPAT-LINEAR-VECTOR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/test_sketch_patterns.py#L111)**
+Test: **[TEST-SKPAT-LINEAR-VECTOR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/test_sketch_patterns.py#L111)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_sketch_patterns.py::test_linear_vector_and_local_direction | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/test_sketch_patterns.py::test_linear_vector_and_local_direction | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -672,13 +700,13 @@ Verifies: [`SPEC-SKPAT-ALIGNMENT`](#spec-skpat-alignment)
 
 Owner: unit.frontend
 
-Test: **[TEST-SKPAT-INVALID-DIRECTION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/frontend/test_sketch_pattern_validation.py#L94)**
+Test: **[TEST-SKPAT-INVALID-DIRECTION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/frontend/test_sketch_pattern_validation.py#L94)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_linear_direction&#91;Z&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_linear_direction&#91;direction1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_linear_direction&#91;direction2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_linear_direction&#91;Z&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_linear_direction&#91;direction1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_invalid_linear_direction&#91;direction2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -696,11 +724,11 @@ Verifies: [`SPEC-SKPAT-COUNTS`](#spec-skpat-counts)
 
 Owner: unit.frontend
 
-Test: **[TEST-SKPAT-GRID-COUNT-PAIR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/frontend/test_sketch_pattern_validation.py#L106)**
+Test: **[TEST-SKPAT-GRID-COUNT-PAIR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/frontend/test_sketch_pattern_validation.py#L106)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_rectangular_requires_two_counts | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_rectangular_requires_two_counts | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -718,13 +746,13 @@ Verifies: [`BKS-SC-SKPAT-ALIGNMENT`](#bks-sc-skpat-alignment)
 
 Owner: unit.legacy
 
-Test: **[TEST-SKPAT-ALIGNMENT-LOWERING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/test_sketch_patterns.py#L128)**
+Test: **[TEST-SKPAT-ALIGNMENT-LOWERING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/test_sketch_patterns.py#L128)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_sketch_patterns.py::test_alignment_is_neutral_until_native_lowering&#91;center-center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/test_sketch_patterns.py::test_alignment_is_neutral_until_native_lowering&#91;end-left&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/test_sketch_patterns.py::test_alignment_is_neutral_until_native_lowering&#91;start-right&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/test_sketch_patterns.py::test_alignment_is_neutral_until_native_lowering&#91;center-center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/test_sketch_patterns.py::test_alignment_is_neutral_until_native_lowering&#91;end-left&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/test_sketch_patterns.py::test_alignment_is_neutral_until_native_lowering&#91;start-right&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -742,13 +770,13 @@ Verifies: [`SPEC-SKPAT-ALIGNMENT`](#spec-skpat-alignment)
 
 Owner: unit.frontend
 
-Test: **[TEST-SKPAT-INVALID-ALIGNMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/frontend/test_sketch_pattern_validation.py#L119)**
+Test: **[TEST-SKPAT-INVALID-ALIGNMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/frontend/test_sketch_pattern_validation.py#L119)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_old_public_alignment_is_rejected&#91;invalid&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_old_public_alignment_is_rejected&#91;left&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_old_public_alignment_is_rejected&#91;right&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_old_public_alignment_is_rejected&#91;invalid&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_old_public_alignment_is_rejected&#91;left&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_old_public_alignment_is_rejected&#91;right&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -768,14 +796,14 @@ Verifies: [`SPEC-SKPAT-COUNTS`](#spec-skpat-counts), [`SPEC-SKPAT-MIRROR`](#spec
 
 Owner: integration.forge
 
-Test: **[TEST-SKPAT-NATIVE-SAVED-EXAMPLES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/integration/forge/test_sketch_patterns_native.py#L27)**
+Test: **[TEST-SKPAT-NATIVE-SAVED-EXAMPLES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/integration/forge/test_sketch_patterns_native.py#L27)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern&#91;circular-4-8-144000-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern&#91;linear-5-8-240000-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern&#91;mirror-2-8-80000-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern&#91;rectangular-63-20-5670000-15&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern&#91;circular-4-8-144000-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern&#91;linear-5-8-240000-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern&#91;mirror-2-8-80000-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern&#91;rectangular-63-20-5670000-15&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -793,11 +821,11 @@ Verifies: [`SPEC-SKPAT-SUPPRESSION`](#spec-skpat-suppression), [`BKS-SC-SKPAT-SU
 
 Owner: integration.forge
 
-Test: **[TEST-SKPAT-NATIVE-SUPPRESSION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/integration/forge/test_sketch_patterns_native.py#L142)**
+Test: **[TEST-SKPAT-NATIVE-SUPPRESSION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/integration/forge/test_sketch_patterns_native.py#L142)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_sketch_patterns_native.py::test_native_rectangular_suppression | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_sketch_patterns_native.py::test_native_rectangular_suppression | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -815,11 +843,11 @@ Verifies: [`SPEC-SKPAT-COUNTS`](#spec-skpat-counts), [`SPEC-SKPAT-ALIGNMENT`](#s
 
 Owner: integration.forge
 
-Test: **[TEST-SKPAT-NATIVE-UNEQUAL-PITCH](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/integration/forge/test_sketch_patterns_native.py#L202)**
+Test: **[TEST-SKPAT-NATIVE-UNEQUAL-PITCH](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/integration/forge/test_sketch_patterns_native.py#L202)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_sketch_patterns_native.py::test_native_rectangular_unequal_pitches | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_sketch_patterns_native.py::test_native_rectangular_unequal_pitches | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -837,11 +865,11 @@ Verifies: [`SPEC-SKPAT-MIRROR`](#spec-skpat-mirror), [`SPEC-SKPAT-SAVED`](#spec-
 
 Owner: integration.forge
 
-Test: **[TEST-SKPAT-NATIVE-QUADRANTS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/integration/forge/test_sketch_patterns_native.py#L232)**
+Test: **[TEST-SKPAT-NATIVE-QUADRANTS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/integration/forge/test_sketch_patterns_native.py#L232)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_sketch_patterns_native.py::test_mirror_result_contains_only_reflected_copies | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_sketch_patterns_native.py::test_mirror_result_contains_only_reflected_copies | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -859,11 +887,11 @@ Verifies: [`SPEC-SKPAT-ALIGNMENT`](#spec-skpat-alignment), [`BKS-SC-SKPAT-ALIGNM
 
 Owner: native.legacy
 
-Test: **[TEST-SKPAT-NATIVE-LINEAR-ALIGNMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/native_legacy/test_pattern_alignment_native.py#L19)**
+Test: **[TEST-SKPAT-NATIVE-LINEAR-ALIGNMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/native_legacy/test_pattern_alignment_native.py#L19)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_pattern_alignment_native.py::test_sketch_linear_alignment_and_source_identity | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/native_legacy/test_pattern_alignment_native.py::test_sketch_linear_alignment_and_source_identity | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -881,11 +909,11 @@ Verifies: [`SPEC-SKPAT-ALIGNMENT`](#spec-skpat-alignment), [`SPEC-SKPAT-CIRCULAR
 
 Owner: native.legacy
 
-Test: **[TEST-SKPAT-NATIVE-ANGULAR-GRID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/native_legacy/test_pattern_alignment_native.py#L71)**
+Test: **[TEST-SKPAT-NATIVE-ANGULAR-GRID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/native_legacy/test_pattern_alignment_native.py#L71)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_pattern_alignment_native.py::test_sketch_circular_and_rectangular_alignment | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/native_legacy/test_pattern_alignment_native.py::test_sketch_circular_and_rectangular_alignment | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -903,11 +931,11 @@ Verifies: [`SPEC-SKPAT-MIRROR`](#spec-skpat-mirror), [`SPEC-SKPAT-SOURCE`](#spec
 
 Owner: native.legacy
 
-Test: **[TEST-SKPAT-NATIVE-MIXED-MIRROR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/native_legacy/test_pattern_alignment_native.py#L142)**
+Test: **[TEST-SKPAT-NATIVE-MIXED-MIRROR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/native_legacy/test_pattern_alignment_native.py#L142)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_pattern_alignment_native.py::test_mixed_patterns_and_double_mirror | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/native_legacy/test_pattern_alignment_native.py::test_mixed_patterns_and_double_mirror | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -925,11 +953,11 @@ Verifies: [`SPEC-SKPAT-AUTO-SUPPRESSION`](#spec-skpat-auto-suppression), [`BKS-S
 
 Owner: unit.legacy
 
-Test: **[TEST-SKPAT-AUTO-IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/test_sketch_patterns.py#L139)**
+Test: **[TEST-SKPAT-AUTO-IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/test_sketch_patterns.py#L139)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_sketch_patterns.py::test_automatic_pattern_binds_exclusive_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/test_sketch_patterns.py::test_automatic_pattern_binds_exclusive_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -947,24 +975,24 @@ Verifies: [`SPEC-SKPAT-AUTO-SUPPRESSION`](#spec-skpat-auto-suppression)
 
 Owner: unit.frontend
 
-Test: **[TEST-SKPAT-AUTO-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/frontend/test_sketch_pattern_validation.py#L132)**
+Test: **[TEST-SKPAT-AUTO-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/frontend/test_sketch_pattern_validation.py#L132)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_invalid_initial_count&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_invalid_initial_count&#91;0.5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_invalid_initial_count&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_invalid_initial_count&#91;2.5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_invalid_initial_count&#91;501&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_invalid_initial_count&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_invalid_initial_count&#91;0.5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_invalid_initial_count&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_invalid_initial_count&#91;2.5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_invalid_initial_count&#91;501&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
-Test: **[TEST-SKPAT-AUTO-CONTEXT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/frontend/test_sketch_pattern_validation.py#L145)**
+Test: **[TEST-SKPAT-AUTO-CONTEXT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/frontend/test_sketch_pattern_validation.py#L145)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_unsupported_context&#91;join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_unsupported_context&#91;mixed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_unsupported_context&#91;selection&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_unsupported_context&#91;unapplied&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_unsupported_context&#91;join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_unsupported_context&#91;mixed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_unsupported_context&#91;selection&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_sketch_pattern_validation.py::test_automatic_pattern_rejects_unsupported_context&#91;unapplied&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -983,11 +1011,11 @@ Verifies: [`SPEC-SKPAT-AUTO-SUPPRESSION`](#spec-skpat-auto-suppression), [`BKS-S
 
 Owner: integration.forge
 
-Test: **[TEST-SKPAT-AUTO-SAVED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/integration/forge/test_automatic_pattern_native.py#L11)**
+Test: **[TEST-SKPAT-AUTO-SAVED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/integration/forge/test_automatic_pattern_native.py#L11)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_saved_native_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_saved_native_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1006,12 +1034,12 @@ Verifies: [`SPEC-SKPAT-AUTO-SUPPRESSION`](#spec-skpat-auto-suppression), [`BKS-S
 
 Owner: integration.forge
 
-Test: **[TEST-SKPAT-AUTO-EDIT-DOMAIN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/integration/forge/test_automatic_pattern_native.py#L94)**
+Test: **[TEST-SKPAT-AUTO-EDIT-DOMAIN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/integration/forge/test_automatic_pattern_native.py#L94)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_count_domain&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_count_domain&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_count_domain&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_count_domain&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1030,11 +1058,11 @@ Verifies: [`SPEC-SKPAT-AUTO-SUPPRESSION`](#spec-skpat-auto-suppression), [`BKS-S
 
 Owner: integration.forge
 
-Test: **[TEST-SKPAT-AUTO-SHEET](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/integration/forge/test_automatic_pattern_native.py#L176)**
+Test: **[TEST-SKPAT-AUTO-SHEET](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/integration/forge/test_automatic_pattern_native.py#L176)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_independent_sheet_definitions | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_independent_sheet_definitions | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 

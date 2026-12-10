@@ -1,12 +1,21 @@
 ---
 title: "ConstructionPlane"
+type: "docs"
 ---
+
+{{< forge-anchor "forge-api-reference-marker" "" >}}
 
 ### ConstructionPlane {#geometry-constructionplane}
 
 **Type:** Value object
 
-Immutable authoring value; scalar inputs are normalized by the frontend.
+Define a reusable plane by translating or rotating one of the standard planes. Create it using Plane.move or Plane.rotate.
+
+**Translation.** Move offsets are measured in millimeters along the owning coordinate system's X, Y and Z axes, not along the rotated plane axes. Successive translations are added.
+
+**Rotation.** Angles are in degrees. Each rotate call applies X, then Y, then Z rotation about the plane's own origin. Successive calls retain their order.
+
+Coordinates and angles may contain parameter expressions. Each call returns a new plane without changing the original, so the same plane definition can be reused for sketches and supported body operations.
 
 ```python
 ConstructionPlane(base: Plane, moves: tuple[tuple[PlaneArgument, PlaneArgument, PlaneArgument], ...], rotations: tuple[tuple[PlaneArgument, PlaneArgument, PlaneArgument], ...])
@@ -22,7 +31,7 @@ ConstructionPlane(base: Plane, moves: tuple[tuple[PlaneArgument, PlaneArgument, 
 ConstructionPlane.move(x: PlaneArgument, y: PlaneArgument, z: PlaneArgument) -> ConstructionPlane
 ```
 
-Translate along owner-local axes without rotating the basis.
+Return a translated plane without changing its orientation.
 
 ```python
 ConstructionPlane.rotate(x: PlaneArgument, y: PlaneArgument, z: PlaneArgument) -> ConstructionPlane

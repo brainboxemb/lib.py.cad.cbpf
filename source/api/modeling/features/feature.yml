@@ -1,16 +1,15 @@
 id: features.feature
 name: feature
 form: function
-summary: Explicitly name one supported authored history operation.
+summary: Name one modeling operation for later reference.
 description: |
-  A Feature is an optional semantic history label, not a body or a requirement for patterns.
-  Prefer direct applied Hole/cutter references for patterns. This context retains
-  explicit naming for configuration columns. A cut may start suppressed via
-  suppressed=True; native history remains available to restore it. Completed
-  component definitions expose exact named features with feature(name). A named
-  Box can be an explicit configuration column when it is the sole direct body
-  of a component. Initial suppression remains cut-only. Exactly one supported
-  operation is permitted.
+  Use feature as a context manager to assign a name to exactly one supported operation, such as a Box, cut or revolve join. It returns a Feature reference, not a separate body. Contexts cannot be nested or reused.
+
+  **Configurations.** Use the completed Feature as a configuration column. A named Box may be used when it is the component's sole direct body. A completed component also exposes its named features through feature(name).
+
+  **Initial state.** Set suppressed=True for a cut that should initially be inactive. Its operation remains in the model so it can be restored. Initial suppression is available only for cuts.
+
+  For feature patterns, prefer passing the original applied hole or cutter directly rather than introducing a name solely for repetition.
 usage:
   - description: Give one applied cut a stable authored history label.
     code: |
@@ -22,9 +21,9 @@ usage:
           body = body - cutter
 parameters:
   - {name: name, type: str, description: Owner-local feature label.}
-  - {name: suppressed, type: bool, kind: keyword-only, default: false, description: Initial native suppression state for cuts.}
+  - {name: suppressed, type: bool, kind: keyword-only, default: false, description: Initial suppression state for cuts.}
 returns: Feature
-return_description: Named history context.
+return_description: A reference to the named modeling operation.
 examples:
   - name: Legacy named cut pattern
     file: examples/shape_pattern_feature/model.py

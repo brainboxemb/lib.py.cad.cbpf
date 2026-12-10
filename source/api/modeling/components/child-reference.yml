@@ -2,10 +2,11 @@ id: components.child-reference
 name: child
 form: method
 receiver: child_reference
-summary: Select one direct child occurrence by semantic name.
+summary: Select a direct child within an existing child reference.
 description: |
-  Return a read-only child path reference. Ambiguous or absent names fail.
-  Native names and IDs are not used; no model mutation is performed.
+  Find one direct child occurrence by its explicit occurrence label or, if unnamed, its unique definition name. Missing and ambiguous names are rejected.
+
+  The returned ChildReference is a read-only reference to the selected occurrence within the hierarchy. Use child() again to descend through nested assemblies, or select a datum or named feature. The lookup does not modify the model and does not rely on automatically generated CAD names or identifiers.
 usage:
   - description: Find a child in a named parent.
     code: |

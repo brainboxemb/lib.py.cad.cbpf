@@ -1,12 +1,17 @@
 ---
 title: "Axis"
+type: "docs"
 ---
+
+{{< forge-anchor "forge-api-reference-marker" "" >}}
 
 ### Axis {#geometry-axis}
 
 **Type:** Enum
 
-Select a positive Cartesian direction in the applicable frame. Unary minus returns the opposite unit Vector for operations accepting Vector. Operations requiring Axis alone retain their existing contract.
+Select one of the positive Cartesian directions in the coordinate system of the operation. Axis.X, Axis.Y and Axis.Z are unit directions.
+
+Use a leading minus sign, such as -Axis.Z, to obtain a Vector pointing in the opposite direction. This is valid for operations accepting Vector. Operations accepting only Axis require one of the three positive directions.
 
 | Member | Value | Meaning |
 | --- | --- | --- |

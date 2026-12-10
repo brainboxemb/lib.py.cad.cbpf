@@ -1,12 +1,21 @@
 ---
 title: "Reference"
+type: "docs"
 ---
+
+{{< forge-anchor "forge-api-reference-marker" "" >}}
 
 ### Reference {#geometry-reference}
 
 **Type:** Value object
 
-An object-owned named datum; its frame follows the owner snapshot.
+Use a named point and orientation belonging to a particular body definition. Obtain references from the body, such as box.right or cylinder.bottom, rather than constructing them manually.
+
+**Placement.** References can position or orient another shape relative to the source body. Supported references retain the relationship to the source geometry.
+
+**Sketch support.** A reference can also define the coordinate system of a sketch. The selected reference belongs to the particular body version from which it was obtained. A supported historical reference can therefore remain useful after a later Boolean operation; the examples below distinguish an earlier extrusion reference from a reference on the current combined body.
+
+Not all shapes and resulting surfaces support all reference operations. Use the supported cases described by the receiving operation.
 
 ```python
 Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)
@@ -22,33 +31,33 @@ Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'le
 Reference.extrusion_datum() -> tuple[ScalarXYZ, Frame]
 ```
 
-Resolve an authored extrusion datum with its scalar dependencies.
+Return the extrusion reference, retaining parameter expressions.
 
 ```python
 Reference.orientation_frame() -> Frame
 ```
 
-Resolve only the orientation of a named datum.
+Return the orientation of the named reference.
 
 ```python
 Reference.primitive_datum() -> tuple[ScalarXYZ, Frame] | None
 ```
 
-Resolve a qualified bare primitive's symbolic cardinal support.
+Return the reference coordinates and orientation of a supported primitive.
 
 ```python
 Reference.frame() -> Frame
 ```
 
-Resolve the point and outward-facing frame from the owner.
+Return the reference point and its outward-facing coordinate system.
 
 ```python
 Reference.to_dict() -> dict[str, object]
 ```
 
-Serialize the semantic reference and its immutable owner.
+Return the reference name and body definition as a dictionary.
 
-Use object-owned named references without manually constructing them.
+Attach a cylinder using named references on both bodies.
 
 ```python
 from cbpf import Box, Cylinder
@@ -58,7 +67,7 @@ cyl = Cylinder(d=8, h=20)
 model = box + cyl.attach(box.right, cyl.bottom)
 ```
 
-Keep a historical base cap for a finite cut after a later join.
+Use an earlier extrusion's face reference for a finite cut after joining another body.
 
 ```python
 from cbpf import Circle2D, Direction, Plane, Rectangle2D, Sketch

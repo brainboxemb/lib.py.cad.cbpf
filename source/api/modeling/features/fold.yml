@@ -1,13 +1,13 @@
 id: features.fold
 name: fold
 form: method
-summary: Fold existing sheet material along a straight line.
+summary: Bend a sheet along a straight fold line.
 description: |
-  Consume a completed standalone Sketch.line or two fixed XY/XYZ points.
-  Retain the native sheet rule and exact source body; angle is editable.
-  Each sheet retains its own linear history, including direct flat cuts with
-  independent linear sketch patterns or the existing rectangular feature
-  pattern. General Boolean combinations of sheet bodies remain deferred.
+  Supply a completed standalone Sketch.line or two distinct fixed XY or XYZ points to define the fold line. The sheet retains its original sheet rule and operation history. Angle is a signed, nonzero bend angle in degrees with magnitude less than 180; it may depend on parameters.
+
+  **Fixed side.** Supply a fixed XY or XYZ point on the side that should remain in place. Position selects the bend-zone reference: centerline, start, end or mould. Flip reverses the bend direction.
+
+  **Supported history.** Each sheet retains its own sequence of cuts and forming operations, including supported direct flat cuts with independent linear sketch patterns or a rectangular feature pattern. General Boolean combinations of sheet bodies are not supported.
 usage:
   - description: Fold a rectangular sheet.
     code: |
@@ -29,8 +29,8 @@ parameters:
   - {name: position, type: str, kind: keyword-only, default: centerline, description: "Centerline, start, end or mould."}
   - {name: flip, type: bool, kind: keyword-only, default: false, description: "Reverse bend direction."}
 returns: Shape
-return_description: The sheet with its native fold history.
+return_description: The sheet with its added bend.
 examples:
-  - name: Native fold
+  - name: Sheet-metal fold
     file: examples/sheet_fold/model.py
     expected_file: examples/sheet_fold/expected-ir.yml

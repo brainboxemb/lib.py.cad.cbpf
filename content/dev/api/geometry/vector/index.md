@@ -1,14 +1,17 @@
 ---
 title: "Vector"
+type: "docs"
 ---
+
+{{< forge-anchor "forge-api-reference-marker" "" >}}
 
 ### Vector {#geometry-vector}
 
 **Type:** Value object
 
-A finite Cartesian vector retaining its original magnitude.
+Represent a Cartesian vector using three finite numeric components X, Y and Z. The components are not angles.
 
-Components are not angles. A zero vector is valid, but not a direction.
+For example, Vector(1, 1, 0) points diagonally in the XY plane. The vector retains its magnitude, but operations that require only a direction normalize it to unit length. Vector(2, 2, 0) therefore specifies the same direction. A zero vector is valid as a value but cannot specify a direction.
 
 ```python
 Vector(x: float, y: float, z: float)

@@ -2,13 +2,13 @@ id: components.rotate-occurrence
 name: rotate
 form: method
 receiver: occurrence
-summary: Rotate about its own origin in parent X, Y, Z order, in degrees.
+summary: Rotate an occurrence about its own origin.
 description: |
-  Rotate about its own origin in parent X, Y, Z order, in degrees.
-  Use either a principal Axis and its angle, or keyword-only XYZ degrees.
-  The two forms are equivalent; do not combine them.
-  The component definition remains unchanged; returns the same handle.
-  Unlike Shape.rotate, this changes placement, not body geometry.
+  Rotate the occurrence about its own origin, using the axes of its parent coordinate system. Angles are in degrees. For multiple angles in one call, apply rotations about X, Y and Z in that order.
+
+  Use either rotate(Axis.Z, 90) for a principal-axis rotation or rotate(z=90) for the corresponding keyword form. Do not mix the two forms.
+
+  The origin position and the shared component definition remain unchanged. Unlike Shape.rotate, this changes occurrence placement rather than body geometry.
 usage:
   - description: Place linked occurrences independently.
     code: |
@@ -37,7 +37,7 @@ overloads:
     - {name: y, type: float, kind: keyword-only, default: 0}
     - {name: z, type: float, kind: keyword-only, default: 0}
 returns: Occurrence
-return_description: The same placement handle.
+return_description: The same occurrence with its updated orientation.
 examples:
   - name: Ordered occurrence placement
     file: examples/occurrence_placement/model.py

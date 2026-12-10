@@ -1,12 +1,17 @@
 ---
 title: "Direction"
+type: "docs"
 ---
+
+{{< forge-anchor "forge-api-reference-marker" "" >}}
 
 ### Direction {#geometry-direction}
 
 **Type:** Enum
 
-Direction of an extrusion relative to the authored sketch normal.
+Choose the direction of an extrusion relative to the normal of its sketch plane. POSITIVE follows that normal; NEGATIVE extends in the opposite direction. BOTH divides the specified total thickness equally between the two sides.
+
+For example, a 40 mm extrusion with Direction.BOTH extends 20 mm on each side of the sketch.
 
 | Member | Value | Meaning |
 | --- | --- | --- |

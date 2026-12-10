@@ -1,12 +1,17 @@
 ---
 title: "Faces"
+type: "docs"
 ---
+
+{{< forge-anchor "forge-api-reference-marker" "" >}}
 
 ### Faces {#geometry-faces}
 
 **Type:** Enum
 
-Select a planar cardinal surface or an explicit source-face lineage after native Shell.
+Select a planar face by its outward direction, or identify a surface produced by a shell operation. The six standard directions refer to the coordinate system used by the operation.
+
+After shelling, INNER identifies the inward-offset surface of an original face, OUTER identifies its surviving exterior surface, and RIM identifies the rim created where an original face was removed. These selectors refer to the original face, not just to the direction of the resulting surface.
 
 | Member | Value | Meaning |
 | --- | --- | --- |

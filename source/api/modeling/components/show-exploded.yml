@@ -12,8 +12,8 @@
     }
   ],
   "returns": "Assembly",
-  "description": "Select one declared view as the final displayed presentation. Physical assembly placements are unchanged.",
-  "return_description": "The same final Assembly handle.",
+  "description": "Select a previously declared exploded view by its exact name. The final model is displayed with that view's presentation displacements.\n\nThe original physical assembly placements are unchanged. Use show_assembled() to return to the assembled presentation without removing the view definitions.",
+  "return_description": "The same final assembly.",
   "usage": [
     {
       "description": "After declaring the named Manual view on the final assembly, select it as the displayed model. Physical placements stay unchanged.",

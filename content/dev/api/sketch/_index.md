@@ -5,23 +5,21 @@ title: "Sketch"
 
 ## Reference {#modeling-api}
 
-Snapshot: **step0137**
+Step: **step0137** · Qualification: **passed**
 
-Qualified source: `77af543129a3efc9949cc60c45f479effea1b7b6`
-
-Qualification: **passed**
+Source revision: `7b1ae1c46c48829c379f2718815296f3645fbb0c`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
-### Sketch — Standalone calls
+### Standalone calls {#sketch--standalone-calls}
 
 #### Sketch {#sketch-sketch}
 
-**Constructor** — Collect ordered 2D geometry on a plane, datum or native face.
+**Constructor** — Define planar geometry on a sketch plane or body reference.
 
 **Usage**
 
-Author one plate sketch.
+Draw a rectangular plate with two circular holes.
 
 ```python
 from cbpf import Circle2D, Plane, Rectangle2D, Sketch
@@ -43,18 +41,30 @@ Sketch(name='Sketch', plane=Plane.XY, *, offset=0, origin=None, rotation=None)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | name | str | — | Sketch | User-facing name.  |
-| plane | [Plane](../geometry/#geometry-plane) &#124; [ConstructionPlane](../geometry/#geometry-constructionplane) &#124; [Reference](../geometry/#geometry-reference) &#124; Face | — | Plane.XY | Named plane, datum or native face reference.  |
+| plane | [Plane](../geometry/#geometry-plane) &#124; [ConstructionPlane](../geometry/#geometry-constructionplane) &#124; [Reference](../geometry/#geometry-reference) &#124; Face | — | Plane.XY | Standard plane, construction plane, body reference or planar face.  |
 | offset | Scalar | mm | 0 | Signed standard-plane normal displacement.  |
-| origin | tuple&#91;Scalar, Scalar, Scalar&#93; &#124; None | mm | None | Explicit owner-local XYZ coordinates.  |
-| rotation | tuple&#91;float, float, float&#93; &#124; None | deg | None | Fixed owner-axis XYZ rotation.  |
+| origin | tuple&#91;Scalar, Scalar, Scalar&#93; &#124; None | mm | None | Explicit XYZ coordinates in the owning coordinate system.  |
+| rotation | tuple&#91;float, float, float&#93; &#124; None | deg | None | Fixed XYZ angles about the owning axes.  |
 
-**Returns:** Sketch. The authored object.
+**Returns:** Sketch. A completed planar sketch.
 
 **Behavior and limitations**
 
-Collect ordered 2D geometry on a named plane. Sketch coordinates are local to the selected plane. A cardinal Shape datum supplies a construction frame; Shape.face(Faces.TOP) supplies an actual native support. Face sketch coordinates use the native attachment frame. No implicit modification or Boolean. For finite standard-plane extrusions, the normal-axis cap datums retain the authored scalar extent: XY top/bottom, XZ front/back, YZ right/left. A historical cap remains owned by the original extrusion when a later finite join or cut modifies the exact same material history. It does not select a current outer face. Single unpatterned rectangle, rounded rectangle and circle extrusions also retain exact side extrema. Literal rigid rotation carries the authored cardinal frame with the body. For extrusion-derived unions of supported operands with matching support normals, the current datum uses the exact symbolic outer support of both operands. Arbitrary contour sides, symbolic angular bases and general cut extrema remain unsupported. Entities can be changed only inside their active owner; the sketch freezes on exit. No solid is produced. Standard-plane offset follows the right-handed normal (XZ normal is -Y). Reusable transformed Plane values retain authored XYZ moves and rotation dependencies; do not combine them with the legacy offset, origin or rotation keywords. Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degree tuple applied X then Y then Z about that origin. Both require a standard plane and zero offset. Explicit frames support sketch, finite extrusion and revolution with fixed rotation and a coplanar axis. Loft and path patterns are deferred.
+Use Sketch with a Python with statement to collect planar curves in a local coordinate system. The sketch may contain profiles, lines or supported pattern operations. It does not create a solid or modify another body until a modeling operation is applied.
 
-**Complete examples**
+**Sketch lifetime.** Create and change the entities inside the with block. Leaving the block successfully completes the sketch. A completed sketch cannot be modified or opened again. Do not nest sketch contexts.
+
+**Plane.** Use Plane.XY, Plane.XZ or Plane.YZ, a ConstructionPlane, a named body reference or a Face. All curve coordinates are local to the selected plane. A standard-plane offset moves the sketch along its positive normal; for XZ this is the negative Y direction. A body reference supplies its coordinate system, whereas a Face attaches the sketch to an actual planar face in SolidCraft.
+
+**Extruded body references.** For finite standard-plane extrusions, the original extent determines the cap references: top and bottom for XY, front and back for XZ, and right and left for YZ. A reference taken from an earlier extrusion retains its original extent and orientation after a later finite join or cut on the same body. It does not automatically select a new exterior face.
+
+Single unpatterned rectangle, rounded rectangle and circle extrusions also support exact side references. Fixed rotations carry the reference coordinate system with the body. For supported joined extrusions with matching support normals, the current outer reference follows the outer extent of both operands. Arbitrary contour-side references, parameter-dependent angular reference frames and general extreme points after cuts are not supported.
+
+**Custom planes.** A reusable ConstructionPlane retains its translations and rotations, including parameter dependencies. Do not combine it with offset, origin or rotation. Alternatively, specify an explicit origin in owning XYZ coordinates and a fixed rotation tuple in degrees, applied X then Y then Z about that origin. These keywords require a standard plane and zero offset.
+
+Explicit coordinate systems support sketching, finite extrusion and revolution around a coplanar axis with fixed rotation. Loft and path patterns remain outside this supported scope.
+
+{{< forge-details "Complete examples" >}}
 
 **Face-attached through cut**
 
@@ -67,8 +77,6 @@ with Sketch(plane=plate.face(Faces.TOP)) as sketch:
 
 model = plate - sketch.extrude(through_all=True)
 ```
-
-{{< forge-example-link "dev" "examples/face_through/model.py" >}}
 
 **Plate sketch**
 
@@ -83,8 +91,6 @@ with Sketch(name="Plate", plane=Plane.XY) as sketch:
 model = sketch
 ```
 
-{{< forge-example-link "dev" "examples/sketch_plate/model.py" >}}
-
 **Explicit oblique sketch frame**
 
 ```python
@@ -96,7 +102,15 @@ with Sketch("Tilted", plane=Plane.XY, origin=(2, 3, 8), rotation=(0, 45, 0)) as 
 model = sketch.extrude(4, name="Prism")
 ```
 
-{{< forge-example-link "dev" "examples/construction_plane/model.py" >}}
+{{< /forge-details >}}
+
+**Face-attached through cut:** {{< forge-example-link "dev" "examples/face_through/model.py" >}}
+
+**Plate sketch:** {{< forge-example-link "dev" "examples/sketch_plate/model.py" >}}
+
+**Explicit oblique sketch frame:** {{< forge-example-link "dev" "examples/construction_plane/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -106,19 +120,21 @@ model = sketch.extrude(4, name="Prism")
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_plate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_plate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_plate/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/stub_sketch_plate/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.sketch/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.sketch/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.sketch/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_plate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_plate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_plate/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/stub_sketch_plate/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.sketch/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.sketch/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.sketch/3.json)
 
-### Sketch — Methods and operators
+{{< /forge-details >}}
+
+### Methods and operators {#sketch--methods-and-operators}
 
 #### Sketch.chain {#sketch-chain}
 
-**Method** — Start an open connected sketch chain.
+**Method** — Start an open sequence of connected sketch segments.
 
 **Usage**
 
@@ -151,13 +167,15 @@ sketch.chain(*, start)
 | --- | --- | --- | --- | --- |
 | start | tuple&#91;Scalar, Scalar&#93; | — | Required | Initial local XY point in mm.  |
 
-**Returns:** SketchChain. The authored SketchChain result.
+**Returns:** SketchChain. The active chain for appending more segments.
 
 **Behavior and limitations**
 
-Only one standalone unmixed sketch chain; no explicit origin or rotation. Start inside the Sketch context.
+Start an open chain at the specified local XY coordinates in millimeters, inside an active, empty standalone sketch.
 
-**Complete examples**
+Append connected straight lines and supported tangent arcs using line_to and tangent_arc_to. Call finish before leaving the with block. The sketch may contain only one open chain; it cannot contain other curves or patterns. Use a standard plane without explicit origin or rotation.
+
+{{< forge-details "Complete examples" >}}
 
 **Contour flange**
 
@@ -178,7 +196,11 @@ model = contour.contour_flange(
 )
 ```
 
-{{< forge-example-link "dev" "examples/sheet_contour/model.py" >}}
+{{< /forge-details >}}
+
+**Contour flange:** {{< forge-example-link "dev" "examples/sheet_contour/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -188,14 +210,16 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.chain/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.chain/1.json)
+
+{{< /forge-details >}}
 
 #### SketchChain.finish {#sketch-chain-finish}
 
-**Method** — Complete the open connected chain.
+**Method** — Complete an open sequence of connected segments.
 
 **Usage**
 
@@ -227,13 +251,15 @@ chain.finish()
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** OpenSketchChain. The authored OpenSketchChain result.
+**Returns:** OpenSketchChain. The completed open chain.
 
 **Behavior and limitations**
 
-Complete inside the active Sketch context. The first and last points must differ; no closing segment is inserted.
+Complete the chain while its sketch is active. The starting and ending points must be different. No line is added to close the contour.
 
-**Complete examples**
+The resulting OpenSketchChain can be used after the sketch is completed, for example to define a sheet-metal contour flange.
+
+{{< forge-details "Complete examples" >}}
 
 **Contour flange**
 
@@ -254,7 +280,11 @@ model = contour.contour_flange(
 )
 ```
 
-{{< forge-example-link "dev" "examples/sheet_contour/model.py" >}}
+{{< /forge-details >}}
+
+**Contour flange:** {{< forge-example-link "dev" "examples/sheet_contour/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -264,14 +294,16 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.chain-finish/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.chain-finish/1.json)
+
+{{< /forge-details >}}
 
 #### SketchChain.line_to {#sketch-chain-line-to}
 
-**Method** — Append a connected straight segment.
+**Method** — Append a straight segment to an open chain.
 
 **Usage**
 
@@ -304,13 +336,15 @@ chain.line_to(end)
 | --- | --- | --- | --- | --- |
 | end | tuple&#91;Scalar, Scalar&#93; | — | Required | Absolute local XY endpoint in mm.  |
 
-**Returns:** SketchChain. The authored SketchChain result.
+**Returns:** SketchChain. The active chain for appending more segments.
 
 **Behavior and limitations**
 
-Preserve the authored absolute endpoint. The segment begins at the preceding endpoint.
+Draw a straight segment from the current endpoint to the specified absolute local XY endpoint in millimeters. The segment must have nonzero length. Endpoint coordinates can contain parameter expressions.
 
-**Complete examples**
+The returned chain is the same chain, ready for another segment or finish.
+
+{{< forge-details "Complete examples" >}}
 
 **Contour flange**
 
@@ -331,7 +365,11 @@ model = contour.contour_flange(
 )
 ```
 
-{{< forge-example-link "dev" "examples/sheet_contour/model.py" >}}
+{{< /forge-details >}}
+
+**Contour flange:** {{< forge-example-link "dev" "examples/sheet_contour/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -341,14 +379,16 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.chain-line-to/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.chain-line-to/1.json)
+
+{{< /forge-details >}}
 
 #### SketchChain.tangent_arc_to {#sketch-chain-tangent-arc-to}
 
-**Method** — Append a tangent arc after a line.
+**Method** — Append a circular arc tangent to the preceding line.
 
 **Usage**
 
@@ -381,13 +421,15 @@ chain.tangent_arc_to(end)
 | --- | --- | --- | --- | --- |
 | end | tuple&#91;Scalar, Scalar&#93; | — | Required | Fixed local XY endpoint in mm.  |
 
-**Returns:** SketchChain. The authored SketchChain result.
+**Returns:** SketchChain. The active chain for appending more segments.
 
 **Behavior and limitations**
 
-The preceding segment must be straight. The endpoint must be fixed numeric geometry; the arc starts at the preceding line endpoint.
+Draw a circular arc beginning at the current endpoint, tangent to the preceding straight line, and ending at the specified absolute local XY point in millimeters.
 
-**Complete examples**
+The preceding segment must be a line. The new endpoint must be fixed numeric coordinates and must differ from the arc start. Return the same chain for further segments or finish.
+
+{{< forge-details "Complete examples" >}}
 
 **Contour flange**
 
@@ -408,7 +450,11 @@ model = contour.contour_flange(
 )
 ```
 
-{{< forge-example-link "dev" "examples/sheet_contour/model.py" >}}
+{{< /forge-details >}}
+
+**Contour flange:** {{< forge-example-link "dev" "examples/sheet_contour/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -418,16 +464,20 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.chain-tangent-arc-to/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.chain-tangent-arc-to/1.json)
+
+{{< /forge-details >}}
 
 #### Sketch.circular_pattern {#sketch-circular-pattern}
 
-**Method** — Create an associative circular sketch pattern.
+**Method** — Repeat sketch geometry around a center.
 
 **Usage**
+
+Create an associative circular sketch pattern.
 
 ```python
 from cbpf import Box, Circle2D, Faces, Sketch
@@ -453,19 +503,25 @@ sketch.circular_pattern(source, *, count, center=None, angle=360, alignment='sta
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
-| count | Scalar | — | Required | Original-inclusive count.  |
+| count | Scalar | — | Required | Number of instances including the original.  |
 | center | tuple&#91;float, float&#93; &#124; None | — | None | Fixed local center; omitted means origin.  |
 | angle | Scalar | — | 360 | Signed angular extent in degrees.  |
 | alignment | str | — | start | Source alignment.  |
 | reversed | bool | — | False | Reverse direction.  |
 
-**Returns:** SketchPattern. Owner-local source and generated curves for later sketch operations.
+**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
 
 **Behavior and limitations**
 
-Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. The original is included. Full rotations divide the angle by count; partial rotations divide it by count minus one. Center is fixed XY.
+Create a circular pattern of earlier geometry in the same sketch. Count includes the original and must evaluate to an integer from 2 to 500. The center is a fixed local XY point; by default it is the sketch origin.
 
-**Complete examples**
+**Angle.** Specify a nonzero signed angular extent in degrees, with magnitude at most 360. For a full circle, the angle between copies is 360 degrees divided by count. For a partial circle, divide the specified extent by count minus one, so the first and last instances span the full extent. For example, four instances over 360 degrees are spaced 90 degrees apart; four over 180 degrees are spaced 60 degrees apart.
+
+**Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
+
+The returned pattern includes the original geometry and its copies.
+
+{{< forge-details "Complete examples" >}}
 
 **Create an associative circular sketch pattern.**
 
@@ -484,7 +540,11 @@ with Sketch("Circular holes", plane=plate.face(Faces.TOP)) as sketch:
 model = plate - sketch.extrude(through_all=True)
 ```
 
-{{< forge-example-link "dev" "examples/sketch_pattern_circular/model.py" >}}
+{{< /forge-details >}}
+
+**Create an associative circular sketch pattern.:** {{< forge-example-link "dev" "examples/sketch_pattern_circular/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -494,14 +554,16 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_circular/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_circular/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_circular/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.circular-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_circular/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_circular/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_circular/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.circular-pattern/1.json)
+
+{{< /forge-details >}}
 
 #### SketchPattern.exclude {#sketch-exclude}
 
-**Method** — Select the complement of initial grid positions.
+**Method** — Select the initial grid regions except those specified.
 
 **Usage**
 
@@ -540,15 +602,21 @@ grid.exclude(indices)
 | --- | --- | --- | --- | --- |
 | indices | list&#91;tuple&#91;int, int&#93;&#93; | — | Required | Initial grid positions.  |
 
-**Returns:** SketchProfileSelection. Owner-local profile selection for Sketch.extrude.
+**Returns:** SketchProfileSelection. Selected regions for Sketch.extrude in the same sketch.
 
 **Behavior and limitations**
 
-Select exact normal disk regions from a rectangular single-circle grid. Indices are zero-based in the initial grid along authored directions. This selects fixed native curve identities, not pattern suppression. Newly generated positions are not added after edits. Deleting selected curves can invalidate the extrusion.
+Choose every circular region in the initial grid except the positions listed in indices.
 
-**Complete examples**
+The grid must be a rectangular pattern of one circle. Indices (i, j) are zero-based positions in the original grid, along the specified local pattern directions.
 
-**profile_grid_exclude**
+The selection identifies the circular regions to extrude. It does not remove or suppress curves in the sketch. Pass the result to the profiles argument of Sketch.extrude.
+
+**Parameter changes.** The selected regions are fixed to the initial set of curves. New grid positions created by a count change are not automatically included. Deleting a selected curve can invalidate the extrusion.
+
+{{< forge-details "Complete examples" >}}
+
+**Cut the grid except selected circular regions**
 
 ```python
 from cbpf import Box, Circle2D, Faces, Sketch, cadmath
@@ -575,7 +643,11 @@ model = plate - sketch.extrude(
 )
 ```
 
-{{< forge-example-link "dev" "examples/profile_grid_exclude/model.py" >}}
+{{< /forge-details >}}
+
+**Cut the grid except selected circular regions:** {{< forge-example-link "dev" "examples/profile_grid_exclude/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -585,14 +657,16 @@ model = plate - sketch.extrude(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/profile_grid_exclude/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/profile_grid_exclude/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/profile_grid_exclude/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.exclude/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/profile_grid_exclude/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/profile_grid_exclude/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/profile_grid_exclude/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.exclude/1.json)
+
+{{< /forge-details >}}
 
 #### Sketch.line {#sketch-line}
 
-**Method** — Create a finished straight open sketch line.
+**Method** — Define a single open line in a sketch.
 
 **Usage**
 
@@ -623,15 +697,17 @@ sketch.line(*, start, end)
 | start | tuple&#91;Scalar, Scalar&#93; | — | Required | Initial local XY point in mm.  |
 | end | tuple&#91;Scalar, Scalar&#93; | — | Required | Final local XY point in mm.  |
 
-**Returns:** OpenSketchChain. The exact finished owner-local line.
+**Returns:** OpenSketchChain. The completed open line.
 
 **Behavior and limitations**
 
-Reuse the open chain lifecycle. Finish inside the standalone Sketch context and consume the exact completed sketch in a native fold.
+Create an open chain consisting of one straight segment from start to end. Both points are absolute local XY coordinates in millimeters and must differ.
 
-**Complete examples**
+This is equivalent to starting a chain, appending one line and finishing it. Complete the standalone Sketch before using the returned line as the fold line of a sheet-metal body.
 
-**Native fold**
+{{< forge-details "Complete examples" >}}
+
+**Sheet-metal fold**
 
 ```python
 from cbpf import Rectangle2D, Sketch
@@ -647,7 +723,11 @@ with Sketch("Fold line") as sketch:
 model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 ```
 
-{{< forge-example-link "dev" "examples/sheet_fold/model.py" >}}
+{{< /forge-details >}}
+
+**Sheet-metal fold:** {{< forge-example-link "dev" "examples/sheet_fold/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -657,14 +737,16 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_fold/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_fold/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sheet_fold/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.line/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_fold/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_fold/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sheet_fold/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.line/1.json)
+
+{{< /forge-details >}}
 
 #### Sketch.linear_pattern {#sketch-linear-pattern}
 
-**Method** — Create an associative row of sketch geometry.
+**Method** — Repeat sketch geometry along a straight row.
 
 **Usage**
 
@@ -716,20 +798,28 @@ sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment='st
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
-| count | Scalar | — | Required | Original-inclusive number of instances.  |
+| count | Scalar | — | Required | Number of instances including the original.  |
 | spacing | Scalar | — | Required | Pitch in mm.  |
 | direction | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) | — | Axis.X | Local in-plane direction.  |
 | alignment | str | — | start | Start (default), center or end position of the original.  |
 | reversed | bool | — | False | Reverse the row direction.  |
 | auto_suppress | bool | — | False | Suppress the exclusive applied cut when a later count becomes zero.  |
 
-**Returns:** SketchPattern. Owner-local source and generated curves for later sketch operations.
+**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
 
 **Behavior and limitations**
 
-Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Count includes the original. Count and pitch may be symbolic. Direction is local to the sketch, independent of its world plane. Axis.X and Axis.Y are principal directions; Vector(x, y, 0) permits arbitrary nonzero in-plane directions. Alignment locates the original. For a two-direction grid use rectangular_pattern instead. With auto_suppress=True, a later zero count suppresses the exclusive applied cut and a positive count restores it. Initial count must be positive. Supports a final ordinary cut or an eligible pre-fold sheet cut only; mixed sketches, chained patterns and explicit profile selections are rejected.
+Create a row of equally spaced copies of earlier geometry in the same sketch. Count includes the original and must initially evaluate to an integer from 1 to 500. Spacing is the nonzero pitch between adjacent instances, in millimeters. Both count and pitch may contain parameter expressions.
 
-**Complete examples**
+**Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions.
+
+**Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
+
+**Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression.
+
+The returned pattern includes the original geometry and its copies.
+
+{{< forge-details "Complete examples" >}}
 
 **Linear holes**
 
@@ -753,7 +843,11 @@ with Sketch("Linear holes", plane=plate.face(Faces.TOP)) as sketch:
 model = plate - sketch.extrude(through_all=True)
 ```
 
-{{< forge-example-link "dev" "examples/sketch_pattern_linear/model.py" >}}
+{{< /forge-details >}}
+
+**Linear holes:** {{< forge-example-link "dev" "examples/sketch_pattern_linear/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -763,16 +857,20 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_linear/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_linear/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_linear/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.linear-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_linear/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_linear/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_linear/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.linear-pattern/1.json)
+
+{{< /forge-details >}}
 
 #### Sketch.mirror {#sketch-mirror}
 
-**Method** — Mirror sketch curves with native symmetry constraints.
+**Method** — Create linked reflected copies of sketch geometry.
 
 **Usage**
+
+Create linked reflected sketch curves.
 
 ```python
 from cbpf import Axis, Box, Circle2D, Faces, Sketch
@@ -799,15 +897,19 @@ sketch.mirror(source, axis)
 | source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
 | axis | [Axis](../geometry/#geometry-axis) | — | Required | Local X or Y axis.  |
 
-**Returns:** SketchPattern. Owner-local reflected copies for later sketch operations.
+**Returns:** SketchPattern. The reflected curves for subsequent sketch operations.
 
 **Behavior and limitations**
 
-Creates constrained copies across local Axis.X or Axis.Y. Source geometry and generated curves remain distinct. The returned handle refers only to the reflected copies; a linear, rectangular or circular pattern handle includes its original source. Mirroring an earlier mirror therefore does not mirror the earlier original again. Native chained operations bind initial observed curve identities; newly added instances after count edits are not implied.
+Reflect earlier geometry in the same sketch across its local X or Y axis. The reflected curves are linked to the source by symmetry constraints, and the original curves remain in the sketch.
 
-**Complete examples**
+The returned pattern refers only to the reflected copies. Unlike a linear, rectangular or circular pattern, it excludes the original source. Mirroring the result of an earlier mirror therefore does not mirror that earlier original again.
 
-**Mirror sketch curves with native symmetry constraints.**
+**Parameter changes.** When a mirror or another pattern uses an earlier pattern, it refers to that pattern's initial set of curves. Curves newly created by a later count change are not automatically included.
+
+{{< forge-details "Complete examples" >}}
+
+**Create linked reflected sketch curves.**
 
 ```python
 from cbpf import Axis, Box, Circle2D, Faces, Sketch
@@ -823,7 +925,11 @@ with Sketch("Mirrored holes", plane=plate.face(Faces.TOP)) as sketch:
 model = plate - sketch.extrude(through_all=True)
 ```
 
-{{< forge-example-link "dev" "examples/sketch_pattern_mirror/model.py" >}}
+{{< /forge-details >}}
+
+**Create linked reflected sketch curves.:** {{< forge-example-link "dev" "examples/sketch_pattern_mirror/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -833,16 +939,20 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.mirror/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.mirror/1.json)
+
+{{< /forge-details >}}
 
 #### Sketch.rectangular_pattern {#sketch-rectangular-pattern}
 
-**Method** — Create an associative rectangular sketch pattern.
+**Method** — Repeat sketch geometry in a rectangular grid.
 
 **Usage**
+
+Create an associative rectangular sketch pattern.
 
 ```python
 from cbpf import Box, Circle2D, Faces, Sketch, cadmath
@@ -876,19 +986,29 @@ sketch.rectangular_pattern(source, *, count, spacing, alignment='start', reverse
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
-| count | tuple&#91;Scalar, Scalar&#93; | — | Required | Original-inclusive counts along local X and Y.  |
+| count | tuple&#91;Scalar, Scalar&#93; | — | Required | Counts along local X and Y including the original.  |
 | spacing | Scalar &#124; tuple&#91;Scalar, Scalar&#93; | — | Required | Shared pitch or X/Y pitches in mm.  |
 | alignment | str &#124; tuple&#91;str, str&#93; | — | start | Shared or X/Y original alignment.  |
 | reversed | bool &#124; tuple&#91;bool, bool&#93; | — | False | Shared or X/Y reversal.  |
 | suppress | list&#91;tuple&#91;int, int&#93;&#93; &#124; None | — | None | Initial generated circle positions to suppress.  |
 
-**Returns:** SketchPattern. Owner-local source and generated curves for later sketch operations.
+**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
 
 **Behavior and limitations**
 
-Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Count=(nx, ny) follows local X/Y of the existing Sketch plane. Counts include the original and may be symbolic. A scalar spacing uses the same pitch in both directions; spacing=(dx, dy) sets unequal pitches. Alignment and reversal accept a shared value or an X/Y pair. For one direction use linear_pattern. Later operations bind initial curves. suppress omits selected generated circle instances via construction geometry. Initial zero-based indices increase along the authored local directions. Surviving instances retain construction across native edits. Deleted and recreated instances lose suppression. Seed suppression and chaining a suppressed grid are rejected. This is not a dynamic complement.
+Create a grid of copies of earlier geometry in the same sketch. Count=(nx, ny) gives the number of instances along the sketch's local X and Y directions. Both include the original position, may contain parameter expressions and must initially be positive integers. The total must not exceed 500.
 
-**Complete examples**
+**Spacing.** A scalar spacing sets the same pitch in both directions. Use spacing=(dx, dy) for different pitches. Pitches are nonzero distances in millimeters.
+
+**Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. Alignment and reversal can each be supplied once for both axes or as an X/Y pair.
+
+**Omitting instances.** Use suppress with a list of zero-based (i, j) indices to change selected generated circles to construction geometry. Indices refer to the initial grid along the specified directions. The original circle cannot be suppressed, and a suppressed grid cannot be chained into another pattern.
+
+Surviving instances retain their construction status when parameters change. Deleted and later recreated instances lose that status. Suppression is not a dynamic complement of the selected positions. Later pattern operations refer to the initial set of curves.
+
+The returned pattern includes the original geometry and its copies.
+
+{{< forge-details "Complete examples" >}}
 
 **Create an associative rectangular sketch pattern.**
 
@@ -915,7 +1035,11 @@ with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
 model = plate - sketch.extrude(through_all=True)
 ```
 
-{{< forge-example-link "dev" "examples/sketch_pattern_rectangular/model.py" >}}
+{{< /forge-details >}}
+
+**Create an associative rectangular sketch pattern.:** {{< forge-example-link "dev" "examples/sketch_pattern_rectangular/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -925,14 +1049,16 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_rectangular/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_rectangular/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_rectangular/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.rectangular-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_rectangular/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_rectangular/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_rectangular/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.rectangular-pattern/1.json)
+
+{{< /forge-details >}}
 
 #### SketchPattern.select {#sketch-select}
 
-**Method** — Select initial grid positions.
+**Method** — Select specified regions from the initial grid.
 
 **Usage**
 
@@ -971,15 +1097,21 @@ grid.select(indices)
 | --- | --- | --- | --- | --- |
 | indices | list&#91;tuple&#91;int, int&#93;&#93; | — | Required | Initial grid positions.  |
 
-**Returns:** SketchProfileSelection. Owner-local profile selection for Sketch.extrude.
+**Returns:** SketchProfileSelection. Selected regions for Sketch.extrude in the same sketch.
 
 **Behavior and limitations**
 
-Select exact normal disk regions from a rectangular single-circle grid. Indices are zero-based in the initial grid along authored directions. This selects fixed native curve identities, not pattern suppression. Newly generated positions are not added after edits. Deleting selected curves can invalidate the extrusion.
+Choose the circular regions at the specified initial grid indices. Other regions are not selected.
 
-**Complete examples**
+The grid must be a rectangular pattern of one circle. Indices (i, j) are zero-based positions in the original grid, along the specified local pattern directions.
 
-**profile_grid_select**
+The selection identifies the circular regions to extrude. It does not remove or suppress curves in the sketch. Pass the result to the profiles argument of Sketch.extrude.
+
+**Parameter changes.** The selected regions are fixed to the initial set of curves. New grid positions created by a count change are not automatically included. Deleting a selected curve can invalidate the extrusion.
+
+{{< forge-details "Complete examples" >}}
+
+**Cut only two selected circular regions**
 
 ```python
 from cbpf import Box, Circle2D, Faces, Sketch, cadmath
@@ -1004,7 +1136,11 @@ with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
 model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (8, 6)]))
 ```
 
-{{< forge-example-link "dev" "examples/profile_grid_select/model.py" >}}
+{{< /forge-details >}}
+
+**Cut only two selected circular regions:** {{< forge-example-link "dev" "examples/profile_grid_select/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1014,8 +1150,10 @@ model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/profile_grid_select/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/profile_grid_select/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/profile_grid_select/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/sketch.select/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/profile_grid_select/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/profile_grid_select/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/profile_grid_select/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/sketch.select/1.json)
+
+{{< /forge-details >}}
 

@@ -2,8 +2,8 @@
   "id": "primitives2d.text",
   "name": "Text2D",
   "form": "constructor",
-  "summary": "Create editable native text in an attached sketch.",
-  "description": "Use one text entity in an attached face sketch for finite engraving or raised text. Height is capital height in mm and move offsets the baseline. Preserves native counters. Standalone multi-body extrusion is deferred (#298).",
+  "summary": "Create editable lettering in a sketch attached to a face.",
+  "description": "Create a single line of text in a sketch attached to a planar face. Use one text entity for finite engraving or raised lettering. The enclosed openings in letters such as O are retained when the text is extruded.\n\n**Size and position.** Height is the capital-letter height in millimeters, not the overall font size. The move method offsets the text baseline. Choose a font family installed in the CAD execution environment.\n\n**Limitations.** Text must contain 1 to 1000 printable ASCII characters and must not consist only of spaces. Height must be greater than 0.000001 mm and less than 100000 mm. Standalone extrusion into multiple separate text bodies has not yet been verified.",
   "usage": [
     {
       "description": "Raise text on a plate.",
@@ -28,11 +28,11 @@
       "type": "str",
       "kind": "keyword-only",
       "default": "DejaVu Sans Bold",
-      "description": "Installed native font family."
+      "description": "Font family installed in the CAD execution environment."
     }
   ],
   "returns": "Text2D",
-  "return_description": "The authored sketch entity.",
+  "return_description": "A text entity in the active sketch.",
   "examples": [
     {
       "name": "Raised editable text",

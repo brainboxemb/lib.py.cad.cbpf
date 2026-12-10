@@ -2,8 +2,8 @@
   "id": "primitives2d.regular-polygon",
   "name": "RegularPolygon2D",
   "form": "constructor",
-  "summary": "Create a centered regular polygon from exactly one opposing flats or corners dimension.",
-  "description": "Create a centered regular polygon from exactly one opposing flats or corners dimension. Use independently or inside Sketch; move and extrude follow Shape2D semantics. No named contour references are promised for these new primitives. The first side midpoint points along +Y. Across corners is converted to the native associative apothem dimension. Side count is a literal even integer; symbolic center movement is not qualified.",
+  "summary": "Create a regular polygon from a flat-to-flat or corner-to-corner dimension.",
+  "description": "Create a centered polygon with equal side lengths and equal angles. Specify an even number of sides from 4 to 200. The midpoint of the first side lies along positive Y.\n\n**Size.** Supply exactly one positive dimension: across_flats is the distance between opposite parallel sides; across_corners is the distance between opposite vertices. For example, a six-sided profile with across_flats=13 has a 13 mm distance between opposite flats. The selected size remains an editable dimension, including when a corner-to-corner size is converted to the distance from the center to a side.\n\n**Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid.\n\n**Limitations.** The side count must be a fixed integer. Position changes driven by parameters have not yet been verified. Named contour references are not supported by this definition.",
   "usage": [
     {
       "description": "Create a 10 mm extrusion.",
@@ -14,7 +14,7 @@
     {
       "name": "sides",
       "type": "int",
-      "description": "Even side count, 4 to 200; fixed topology.",
+      "description": "Fixed even integer from 4 to 200.",
       "kind": "keyword-only"
     },
     {
@@ -33,7 +33,7 @@
     }
   ],
   "returns": "RegularPolygon2D",
-  "return_description": "The authored planar primitive.",
+  "return_description": "A planar profile that can be used in a sketch or extruded.",
   "examples": [
     {
       "name": "RegularPolygon2D",

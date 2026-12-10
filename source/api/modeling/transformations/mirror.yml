@@ -1,11 +1,13 @@
 id: transformations.mirror
 name: mirror
 form: method
-summary: Reflect a shape across a standard or transformed plane.
+summary: Reflect a body across a plane.
 description: |
-  Reflect one body across a plane in its owning component's coordinates.
-  The source remains in native feature history but not in final geometry.
-  Component and occurrence placements are not reflected.
+  Reflect one solid across a standard Plane or a ConstructionPlane. The reflection plane is defined in the body's owning component coordinate system. For example, Plane.YZ reflects the X coordinate while leaving Y and Z unchanged.
+
+  The reflected solid replaces the source in the final model. The source remains in the SolidCraft feature history. To retain both solids, copy the source before reflecting it.
+
+  The operation reflects body geometry, not the placement of a component or occurrence.
 usage:
   - description: Reflect an asymmetric shape across YZ.
     code: |
@@ -20,7 +22,7 @@ usage:
       diagonal = Plane.XZ.rotate(z=45)
       model = seed.copy(name="Reflected").mirror(diagonal)
 parameters:
-  - {name: plane, type: "Plane | ConstructionPlane", description: Owner-local reflection plane., constraint: Standard or transformed Plane.}
+  - {name: plane, type: "Plane | ConstructionPlane", description: Reflection plane in the owning coordinate system., constraint: Standard or transformed Plane.}
 returns: Shape
 return_description: The reflected shape with source history preserved.
 examples:

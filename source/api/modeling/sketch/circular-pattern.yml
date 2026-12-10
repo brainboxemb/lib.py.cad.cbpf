@@ -2,12 +2,15 @@ id: sketch.circular-pattern
 name: circular_pattern
 form: method
 receiver: sketch
-summary: Create an associative circular sketch pattern.
+summary: Repeat sketch geometry around a center.
 description: |
-  Alignment is start, center or end; the original stays fixed. Reversal
-  flips placement and the extra side of an even centered count.
-  The original is included. Full rotations divide the angle by count;
-  partial rotations divide it by count minus one. Center is fixed XY.
+  Create a circular pattern of earlier geometry in the same sketch. Count includes the original and must evaluate to an integer from 2 to 500. The center is a fixed local XY point; by default it is the sketch origin.
+
+  **Angle.** Specify a nonzero signed angular extent in degrees, with magnitude at most 360. For a full circle, the angle between copies is 360 degrees divided by count. For a partial circle, divide the specified extent by count minus one, so the first and last instances span the full extent. For example, four instances over 360 degrees are spaced 90 degrees apart; four over 180 degrees are spaced 60 degrees apart.
+
+  **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
+
+  The returned pattern includes the original geometry and its copies.
 usage:
   - description: Create an associative circular sketch pattern.
     code: |
@@ -25,13 +28,13 @@ usage:
       model = plate - sketch.extrude(through_all=True)
 parameters:
   - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
-  - {name: count, type: "Scalar", kind: keyword-only, description: Original-inclusive count.}
+  - {name: count, type: "Scalar", kind: keyword-only, description: Number of instances including the original.}
   - {name: center, type: "tuple[float, float] | None", kind: keyword-only, default: null, description: Fixed local center; omitted means origin.}
   - {name: angle, type: "Scalar", kind: keyword-only, default: 360, description: Signed angular extent in degrees.}
   - {name: alignment, type: "str", kind: keyword-only, default: start, description: Source alignment.}
   - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse direction.}
 returns: SketchPattern
-return_description: Owner-local source and generated curves for later sketch operations.
+return_description: The original geometry and its copies for subsequent sketch operations.
 examples:
   - name: Create an associative circular sketch pattern.
     file: examples/sketch_pattern_circular/model.py
