@@ -479,3 +479,22 @@ Do not introduce a new layout, show redundant navigation, or change
 homepage or historical pages. Add an exact reading-column alignment
 assertion at mobile, breakpoint and desktop widths to the existing
 Chromium test. Compare the rendered result before claiming acceptance.
+
+### Consistent navigation on individual geometry and Cheatsheet pages
+
+The compiled candidate 606bd85a passed Pages/Chromium 48594839975.
+An expanded offline Chromium audit of artifact 16429875126 measured
+32 pages at eight widths and in both themes (512 combinations). All
+category pages match the landing and all pages match at desktop widths
+from 1280 px. No overflow or extra page headings were observed.
+Individual geometry value pages and the Cheatsheet still use Hextra's
+ordinary single-page layout; it removes the left sidebar at tablet
+widths. At 1024 px the landing starts at x=304 with width 672, while
+those pages start at x=48 with width 928. Use Hextra v0.13.0's existing
+Docs single-page template through standard Hugo type front matter on
+these current-reader routes. Do not copy a theme layout or add another
+CSS override. Keep legacy URLs and historical Markdown generation.
+Extend the existing navigation alignment check across these routes and
+intermediate widths. The subsequent synchronized Pages run 48595460862
+failed before candidate rendering on a FlexSearch CDN TLS timeout in the
+DEV render; retain the exact checks and retry on the corrected revision.

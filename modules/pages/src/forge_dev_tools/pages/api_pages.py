@@ -98,7 +98,12 @@ def write_modeling_pages(
             body = render_geometry(entry)
             if compact_reference:
                 body = f"{API_REFERENCE_MARKER}\n\n{body}"
-            write_page(folder / "api" / "geometry" / slug / "index.md", name, body)
+            write_page(
+                folder / "api" / "geometry" / slug / "index.md",
+                name,
+                body,
+                page_type="docs" if compact_reference else None,
+            )
         write_page(
             folder / "api/geometry/_index.md",
             "Geometry",
@@ -212,6 +217,7 @@ def write_modeling_pages(
         folder / "cheatsheet/index.md",
         "Cheatsheet",
         render_cheatsheet(data, "../api/", compact_destinations=destinations),
+        page_type="docs" if compact_reference else None,
     )
     return walkthroughs
 

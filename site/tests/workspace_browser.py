@@ -216,25 +216,30 @@ def check_api_reader(public: Path, output: Path) -> None:
 
 def _check_api_navigation_alignment(page, url: str) -> None:
     """The desktop TOC must not move or resize the reading column."""
-    for width in (390, 1279, 1280, 1440, 1600, 1920):
+    for width in (390, 768, 1024, 1279, 1280, 1440, 1600, 1920):
         page.set_viewport_size({"width": width, "height": 1000})
         positions = []
-        for category in ("", "body/"):
+        for category in ("", "body/", "geometry/axis/", "../cheatsheet/"):
             page.goto(url + category, wait_until="load")
             positions.append(
                 page.locator("main .content").evaluate(
                     """element => {
                         const rect = element.getBoundingClientRect();
                         const toc = document.querySelector(".hextra-toc");
-                        return [rect.x, rect.width, toc.getBoundingClientRect().width];
+                        const sidebar = document.querySelector(".hextra-sidebar-container");
+                        return [
+                            rect.x, rect.width, toc.getBoundingClientRect().width,
+                            sidebar.getBoundingClientRect().width,
+                        ];
                     }"""
                 )
             )
-        landing, detail = positions
-        assert all(abs(a - b) <= 1 for a, b in zip(landing, detail)), (
-            f"API navigation shifts the reading column at {width}px: "
-            f"{landing} versus {detail}"
-        )
+        landing, *details = positions
+        for detail in details:
+            assert all(abs(a - b) <= 1 for a, b in zip(landing, detail)), (
+                f"API navigation shifts the reading column at {width}px: "
+                f"{landing} versus {detail}"
+            )
         assert (landing[2] > 0) == (width >= 1280)
 
 
