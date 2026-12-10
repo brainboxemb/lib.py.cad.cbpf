@@ -24,9 +24,14 @@ test result has been independently verified.
 
 ## [Step 0136] - 2026-12-09
 
-### Public API and behavior
+### Internal implementation
 
-- **Changed:** `Shape.linear_pattern()`, `rectangular_pattern()`, `circular_pattern()` and `path_pattern()` accept the original result of a fillet or chamfer as a single `source` in Python. The feature must belong to the sequence of operations on the patterned body, rather than to one of its cutting or joining tools. SolidCraft still rejects repetition of these features. This step does not enable generation of fillet or chamfer patterns. Cut suppression, pattern counts and signatures are unchanged.
+- **Changed:** Prepare support for repeating fillets and chamfers in a feature
+  pattern. CBPF can now select an existing fillet or chamfer as the feature to
+  repeat in a linear, rectangular, circular or path pattern.
+  However, CBPF still rejects these patterns before sending CAD commands to
+  SolidCraft. Fillet and chamfer patterns cannot yet be used to generate CAD
+  models. Existing supported patterns are unchanged.
 
 ## [Step 0135] - 2026-12-09
 
