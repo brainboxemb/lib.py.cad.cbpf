@@ -22,8 +22,8 @@ flowchart TD
     Evidence --> Agent["Agent: selective file access"]
 ```
 
-The [software architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/software-architecture.md) describes the product
-layers and their dependency rules in detail. [Modeling fundamentals](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/fundamentals.md)
+The [software architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/software-architecture.md) describes the product
+layers and their dependency rules in detail. [Modeling fundamentals](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/fundamentals.md)
 introduces the domain vocabulary.
 
 ## Source layout and ownership
@@ -36,35 +36,33 @@ unused keys or invent a second infrastructure design.
 
 CBPF currently keeps its active product, API and tests at the root rather than
 inside SCPF's cadlib owner, as required by the existing snapshot and package
-policy. API metadata and the active design log still have root consumers. These are existing differences, not a recommended
-new template. The complete package-owner relocation has not been qualified.
+policy. The package-owner relocation has not been qualified.
 The central runtime mapping already follows SCPF; other differences must be
 resolved against the reference and actual consumers before moving files.
 
 | Location | Responsibility |
 | --- | --- |
-| [src/cbpf](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/src/cbpf) | The active Python product: frontend, neutral IR, compilation, execution and backend adapters. |
-| [api](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/api) and [api-bindings.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/api-bindings.yml) | Public modeling interface, usage and links to implementation. |
-| [tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/tests) | Product verification, including the [qualification inventory](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/tests/qualification.yml) and [composition criteria](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/tests/composition.yml). |
-| [examples](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/examples) | Executable models and independent expected results; not a second API definition. |
-| [docs/dhf](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf) | Controlled engineering documents, requirements, specifications, verification criteria and retained change records. |
-| [docs/notes](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/notes) | Current planning, proposals, handoff and research; not accepted product behavior. |
-| [modules](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/modules) | Independently owned development and publication tools, each with its own code, tests and dependency declarations. |
-| [.github](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/.github) | Workflow triggers, job permissions and orchestration. Python modules perform the work. |
-| [site](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/site) | Hugo presentation and site tests; consumes existing documents and evidence. |
-| [AGENTS.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/AGENTS.md), [README.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/README.md) | Repository entry points. |
-| [Model authoring](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/model-authoring.md) | Controlled modeling guidance for users and agents. |
-| [design-log.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/design-log.md) | Active design decisions and deferred questions. |
+| [src/cbpf](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/src/cbpf) | The active Python product: frontend, neutral IR, compilation, execution and backend adapters. |
+| [api](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/api) | Public modeling interface and usage, including [bindings](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/api/api-bindings.yml) and [concepts](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/api/api-concepts.yml). |
+| [tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/tests) | Product verification, including the [qualification inventory](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/tests/qualification.yml) and [composition criteria](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/tests/composition.yml). |
+| [examples](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/examples) | Executable models and independent expected results; not a second API definition. |
+| [docs/dhf](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf) | Controlled engineering documents, requirements, specifications, verification criteria and retained change records. |
+| [docs/notes](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/notes) | Current planning, proposals, handoff and research; not accepted product behavior. |
+| [modules](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules) | Independently owned development and publication tools, each with its own code, tests and dependency declarations. |
+| [.github](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/.github) | Workflow triggers, job permissions and orchestration. Python modules perform the work. |
+| [site](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/site) | Hugo presentation and site tests; consumes existing documents and evidence. |
+| [AGENTS.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/AGENTS.md), [README.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/README.md) | Repository entry points. |
+| [Model authoring](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/model-authoring.md) | Controlled modeling guidance for users and agents. |
+| [Milestone design summary](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/design-log.md) | Historical index input for the active milestone; not current architecture or agent instructions. |
 
 Root configuration controls existing owners rather than creating a second
 implementation:
 
 | File | Responsibility |
 | --- | --- |
-| [pyproject.toml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/pyproject.toml) | Product packaging and development tool configuration. |
-| [ci.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/ci.yml) | Permanent configuration: active milestone, qualification layers, independent check order and pinned runtime roles. |
-| [build.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/build.yml) | SCPF-style branch-local selection override; not permanent acceptance. |
-| [api-concepts.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/api-concepts.yml) | Public API concept hierarchy. |
+| [pyproject.toml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/pyproject.toml) | Product packaging and development tool configuration. |
+| [ci.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/ci.yml) | Permanent configuration: active milestone, qualification layers, independent check order and pinned runtime roles. |
+| [build.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/build.yml) | SCPF-style branch-local selection override; not permanent acceptance. |
 
 This separation keeps the runtime package small, lets tests and documentation
 operate at the cheapest reliable boundary, and lets infrastructure owners
@@ -84,13 +82,13 @@ directory merely to provide a different reading view.
 | ci | Software-change classification, affected-module selection and workflow dispatch. |
 | merge-policy | Trusted owner authorization and exact qualification validation. |
 
-The [module instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/modules/README.md) own the detailed
+The [module instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/README.md) own the detailed
 dependency graph and independent installation/test commands. Qualification
 uses the common, verification, documentation and build tools. Pages consumes
 common, verification, documentation and archive tools, not the build runner or
 a CAD session. CI classification and the merge policy remain standalone.
 
-The [CI architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/development.md#continuous-integration-ci) explains job
+The [CI architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/development.md#continuous-integration-ci) explains job
 flows, code ownership and why candidate execution, acceptance and publication
 are separated.
 
@@ -120,12 +118,12 @@ and build identities before using evidence to support a decision.
 
 | Question | Authoritative document |
 | --- | --- |
-| How is product code organized? | [Software architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/software-architecture.md) |
-| How does CI select, execute and accept work? | [CI architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/development.md#continuous-integration-ci) |
-| How is the documentation generated and published? | [Documentation architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/documentation.md) and [site instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/site/README.md) |
-| What proves a feature works? | [Test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/testing.md), [traceability](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/traceability.md) and [verification authoring](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/verification/authoring.md) |
-| How do I make a change? | [Development workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/development.md) and [development policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/development-policy.md) |
-| How do I find the code and tests for an API? | [Feature discovery](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/development.md#discover-a-feature-before-installing-development-tools) |
+| How is product code organized? | [Software architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/software-architecture.md) |
+| How does CI select, execute and accept work? | [CI architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/development.md#continuous-integration-ci) |
+| How is the documentation generated and published? | [Documentation architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/documentation.md) and [site instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/site/README.md) |
+| What proves a feature works? | [Test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/testing.md), [traceability](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/traceability.md) and [verification authoring](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/verification/authoring.md) |
+| How do I make a change? | [Development workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/development.md) and [development policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/development-policy.md) |
+| How do I find the code and tests for an API? | [Feature discovery](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/development.md#discover-a-feature-before-installing-development-tools) |
 
 Humans and agents use the same source documents. Start with the question,
 read the responsible document, and follow only the relevant source and test
@@ -133,5 +131,5 @@ links. Use the generated feature records for selective lookup, not as a
 replacement for the source or a complete dependency analysis.
 
 Current architecture, specifications and policy explain the implemented
-system. [Changes](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/changes) and [history](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/history) explain how it
+system. [Changes](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/changes) and [history](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/history) explain how it
 evolved; they are not prerequisites for understanding the current system.
