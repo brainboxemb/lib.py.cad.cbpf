@@ -10,6 +10,8 @@ from forge_dev_tools.layout import step_name
 from forge_dev_tools.modeling_api import _load_yaml, load_contract, validate_bindings
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 from forge_dev_tools.pages.api_pages import write_modeling_pages
+from forge_dev_tools.pages.generator import SiteGenerator
+from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.site_data import write_modeling_data
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -318,7 +320,9 @@ def test_material_features_have_dedicated_current_reader_categories(
     }
 
 
-def test_current_reader_distinguishes_creators_and_receivers(tmp_path: Path) -> None:
+def test_current_reader_distinguishes_creators_and_receivers(
+    tmp_path: Path, monkeypatch
+) -> None:
     """Use actual canonical records and bindings; keep historical labels and IDs."""
     operations = load_contract(ROOT)
     bindings = _load_yaml(ROOT / "api-bindings.yml")["operations"]
@@ -334,6 +338,36 @@ def test_current_reader_distinguishes_creators_and_receivers(tmp_path: Path) -> 
     before = json.dumps(data)
     write_modeling_pages(tmp_path / "current", data, compact_reference=True)
     write_modeling_pages(tmp_path / "history", data)
+
+    # Exercise the actual shared TEST step path, not the source-only preview.
+    reader = GitSource(tmp_path)
+    source, build = "a" * 40, "b" * 40
+    step = data["step"]
+    manifest = f"{step}/manifest.json"
+    monkeypatch.setattr(reader, "revision", lambda ref: ref)
+    monkeypatch.setattr(reader, "files", lambda ref: [])
+    monkeypatch.setattr(
+        reader,
+        "read",
+        lambda ref, path: json.dumps({"source_sha": source, "result": "passed"}),
+    )
+    generator = SiteGenerator(reader, "owner/repo")
+    monkeypatch.setattr(generator, "_modeling_data", lambda *args, **kwargs: data)
+    generator._step(
+        step, source, build, set(), {manifest}, tmp_path / "test", candidate=True
+    )
+    candidate = tmp_path / "test/steps" / step
+    current = tmp_path / "current"
+    for folder in ("api", "cheatsheet"):
+        expected = {
+            path.relative_to(current): path.read_text()
+            for path in (current / folder).rglob("*.md")
+        }
+        actual = {
+            path.relative_to(candidate): path.read_text()
+            for path in (candidate / folder).rglob("*.md")
+        }
+        assert actual == expected
     assert json.dumps(data) == before
 
     api = tmp_path / "current/api"

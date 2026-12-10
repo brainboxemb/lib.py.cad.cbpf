@@ -15,3 +15,7 @@ The flat planar and solid primitive modules combine public constructor rejection
 5. Record observed acceptance in the existing plan. No product, CAD selection, runtime, qualification gate, active milestone or accepted snapshot changes. No performance improvement is claimed.
 
 I050 is an independent draft from the same accepted baseline as I049; the two changes share no modified files. Reconcile against the accepted DEV revision before readiness and do not assume the earlier candidate has integrated.
+
+## Draft checkpoint
+
+I048 accepted JUnit confirms 9 cases in basic_2d and 117 in basic_3d. Draft 48520254796 passed on the original baseline: 1,447 unit cases collected and passed. DEV subsequently integrated the reader update #869 and I049 #875, neither of which changes these five test paths. Synchronize the issue branch to the accepted DEV revision `003e37e3` before Ready. The intended full counts after both ownership packages are 1,430 unit and 438 source integration, with no case removed. Await I049 permanent evidence before acceptance.
