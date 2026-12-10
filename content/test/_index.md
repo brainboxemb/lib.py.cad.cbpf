@@ -6,26 +6,16 @@ title: "PR preview"
 
 Claim this single slot using the pr-output label on an open PR.
 
-Claim status: **published**
+Claim status: **waiting**
 
-Evidence revision: `12106a90c60a74077eb80e5ace0de90ff2742dad`
+Evidence revision: `94fb5387d5dfc20c2fea73767182b0a41601a0b9`
 
 Owner: [PR #846](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/846)
 
-Head: `ca6a5aa5fcd2d9e4e2b64693ac2588b12373b5cc`
+Head: `0bcf5ad40b4d5c2b05aa3a7f58e79697d50d5592`
 
-Tested merge revision: `ef7b730aebac3fc3cd804ab2b0b5d355924ce8ab`
+Tested merge revision: `9acf686f7c8663f28fd60d230f525f4cd8e6274d`
 
-**Stale: the target branch has changed.**
-
-Qualification: **success**
-
-[Actions run 48522716946](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48522716946)
-
-Candidate evidence only; not a qualified main/dev release.
+No current candidate evidence is published.
 
 {{< /forge-home-info >}}
-
-| Step | Qualification | Passed | Failed/errors | Skipped |
-| --- | --- | ---: | ---: | ---: |
-| [step0136](steps/step0136/) | passed | 2934 | 0 | 0 |
