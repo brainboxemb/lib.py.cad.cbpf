@@ -14,4 +14,14 @@ Make the existing repository orientation and CI explanation self-contained and r
 4. Check the existing website guide mechanism and reader navigation. Use existing source/projection/rendering paths. Verify rendered pages and links where possible; distinguish a candidate from published DEV.
 5. Check the agent entry route and record remaining gaps in #896. No new cross-agent benchmark. Review the exact PR diff and required checks before owner integration.
 
-Status: approved scope; implementation and acceptance pending.
+Implementation: current root layout now lives in the existing orientation;
+software architecture describes current behavior and limitations without a
+change chronology. CI guide maps jobs to code and explains trust, scheduling
+and independent publication. Existing agent guide projection is reused by
+Pages for current authored text, with its own source identity; retained test
+context and observed evidence keep their original identities. The developer
+landing links to rendered current guides instead of listing the architecture
+directory. Added checks cover pinned guide links, stale agent data and actual
+rendered guide content. No extra source documents or new workflow.
+
+Status: candidate implementation; qualification and rendered verification pending.
