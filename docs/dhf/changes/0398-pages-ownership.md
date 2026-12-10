@@ -90,3 +90,15 @@ The remaining selection logic in SiteGenerator is a later responsibility
 split, not part of this move. Coordinate the rename with independent
 specification-reading PR #774 before integration; keep promotion #909
 unchanged.
+
+## Fifth bounded implementation slice
+
+Separate the pure history record rules from history projection. Both
+history rendering and publication currently import the projection
+module only to append a record; this loads the entire content generator.
+Move `investigation_row` and `append_record` into `history/records.py`.
+Preserve schema, ordering, idempotency, accepted-step and investigation
+checks, and all existing assertions. Move the pure contiguous-step
+test to its new owner and prove that importing the history publisher
+no longer loads SiteGenerator. Add the package to the existing history
+workflow path filter; do not change commands, jobs or permissions.

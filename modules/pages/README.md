@@ -104,6 +104,8 @@ pages/
     markdown.py
     site_data.py
     test_reports.py
+  history/
+    records.py            # immutable record rules shared by render/publish
   doc_projection.py       # stages content and controlled source
   doc_compose.py          # composes exact published document inputs
   site_build.py           # runs Hugo and validates outputs
@@ -122,7 +124,9 @@ pages/
 The six content implementation files are now in their own package;
 their code is unchanged apart from imports. No workflow command path
 has moved. The remaining source access and compatibility helpers still
-use their existing paths.
+use their existing paths. History record rules are now independent of
+projection; history publication does not import the content generator
+merely to append or validate a record.
 
 ## Organization direction
 
