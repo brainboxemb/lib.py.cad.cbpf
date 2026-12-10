@@ -2,24 +2,13 @@ id: booleans.union
 name: Union
 form: binary
 operators: ["|"]
-summary: Join two solid shapes.
+summary: Join two solids into one part.
 description: |
-  Use | between two Shapes to form a Boolean union. The result is a new
-  composite Shape; neither original operand is changed. The + operator
-  also joins two Shapes, and additionally applies placed hole primitives.
-  The | operator accepts solid operands only.
+  Use | or + between two solid Shapes to combine their material. Neither original operand changes. Only + also accepts placed features, such as a positioned hole; | requires two solids.
 
-  Chain multiple unions to build one part. Parentheses specify
-  the composition order. The result can be moved like a primitive.
+  **Operation order.** Use parentheses to control which bodies are joined first. For a + b + c, the first two bodies are joined before adding c. For a + (b + c), b and c are joined first. SolidCraft uses that completed right-hand union as the target of the final join, while Forge retains the written operand order. The result can be positioned like a primitive.
 
-  Composite operands retain their Boolean relationships in the SolidCraft command plan.
-  For a + b + c, create a, then join b, then c. For a + (b + c),
-  create b, join c, then join a. The completed right union is the SolidCraft
-  target in the latter case; the IR retains the authored operand order.
-
-  Connected unions producing one solid are supported. A union is not a
-  group of independent objects or an assembly. Do not assume arbitrary
-  disconnected unions are supported.
+  **Limitations.** Connected unions producing one solid are supported. Joining bodies is different from grouping independent bodies in a component or assembly. Arbitrary disconnected unions have not been established.
 usage:
   - description: Combine two overlapping boxes.
     code: |
@@ -42,10 +31,10 @@ usage:
       c = Box(10, 10, 5).move(z=13)
       model = a + b + c
 parameters:
-  - {name: a, type: Shape, description: Left geometry operand.}
-  - {name: b, type: Shape, description: Right geometry operand.}
+  - {name: a, type: Shape, description: Left solid shape.}
+  - {name: b, type: Shape, description: Right solid shape.}
 returns: Shape
-return_description: A new joined shape preserving operand order and nesting.
+return_description: A joined shape retaining the order of the operations.
 examples:
   - name: Stack two boxes
     file: examples/join/model.py

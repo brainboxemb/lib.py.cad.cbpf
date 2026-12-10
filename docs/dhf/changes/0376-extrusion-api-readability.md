@@ -142,3 +142,15 @@ anchor, plane-local and owning-coordinate distances, geometry rotation
 and component placement, and reference-based positioning. Preserve the
 qualified scope for combined bodies and parameter-dependent placement.
 The candidate now has 82 revised non-category API entries; 102 remain.
+
+## Body properties and Boolean operations
+
+Review all eleven body entries and seven Boolean entries against the
+existing implementation and API limits. Explain independent copies,
+face selection, original contour references, final-model edits,
+configuration tables, automatic suppression and physical material.
+Distinguish a solid union from placed-feature application and a planar
+material definition from an evaluated solid. Remove obsolete step
+references from public prose. Preserve operation identities, signatures,
+examples and evidence. The candidate now has 100 revised non-category
+API entries; 84 remain. Final qualification and visual review remain.

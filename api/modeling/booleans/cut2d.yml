@@ -2,14 +2,13 @@ id: booleans.cut2d
 name: Cut 2D
 form: binary
 operators: ["-"]
-summary: Remove the right planar material from the left.
+summary: Subtract one planar region from another.
 description: |
-  Remove the right planar material from the left.
-  Use independent 2D values, not an active Sketch context.
-  The operands remain unchanged. S11 preserves the authored Boolean tree;
-  native material realization is deferred to S12 extrusion.
+  Use - to remove the area of the right planar profile from the left profile. For example, subtracting a centered 20 mm diameter circle from a 60 × 40 mm rectangle defines a rectangular region with a circular opening.
+
+  Use independent profiles rather than entities inside an active Sketch. The operands remain unchanged. The result describes the planar material relationship, which is evaluated when extruded within the supported profile cases.
 usage:
-  - description: Compose independent planar material.
+  - description: Combine independent planar profiles.
     code: |
       from cbpf import Circle2D, Rectangle2D
 
@@ -20,7 +19,7 @@ parameters:
   - {name: a, type: Shape2D, description: Left planar operand.}
   - {name: b, type: Shape2D, description: Right planar operand.}
 returns: Shape2D
-return_description: An independent planar material expression.
+return_description: An independent planar region definition.
 examples:
   - name: Cut 2D
     file: examples/cut2d/model.py
