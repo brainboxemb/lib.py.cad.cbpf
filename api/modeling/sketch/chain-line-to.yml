@@ -2,9 +2,11 @@ id: sketch.chain-line-to
 name: line_to
 form: method
 receiver: chain
-summary: Append a connected straight segment.
+summary: Append a straight segment to an open chain.
 description: |
-  Preserve the authored absolute endpoint. The segment begins at the preceding endpoint.
+  Draw a straight segment from the current endpoint to the specified absolute local XY endpoint in millimeters. The segment must have nonzero length. Endpoint coordinates can contain parameter expressions.
+
+  The returned chain is the same chain, ready for another segment or finish.
 usage:
   - description: Create an open contour flange.
     code: |
@@ -25,7 +27,7 @@ usage:
 parameters:
   - {name: end, type: "tuple[Scalar, Scalar]", description: Absolute local XY endpoint in mm.}
 returns: SketchChain
-return_description: The authored SketchChain result.
+return_description: The active chain for appending more segments.
 examples:
   - name: Contour flange
     file: examples/sheet_contour/model.py

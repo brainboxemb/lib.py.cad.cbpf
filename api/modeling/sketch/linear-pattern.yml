@@ -2,19 +2,17 @@ id: sketch.linear-pattern
 name: linear_pattern
 form: method
 receiver: sketch
-summary: Create an associative row of sketch geometry.
+summary: Repeat sketch geometry along a straight row.
 description: |
-  Alignment is start, center or end; the original stays fixed. Reversal
-  flips placement and the extra side of an even centered count.
-  Count includes the original. Count and pitch may be symbolic.
-  Direction is local to the sketch, independent of its world plane.
-  Axis.X and Axis.Y are principal directions; Vector(x, y, 0) permits
-  arbitrary nonzero in-plane directions. Alignment locates the original.
-  For a two-direction grid use rectangular_pattern instead.
-  With auto_suppress=True, a later zero count suppresses the exclusive applied
-  cut and a positive count restores it. Initial count must be positive.
-  Supports a final ordinary cut or an eligible pre-fold sheet cut only;
-  mixed sketches, chained patterns and explicit profile selections are rejected.
+  Create a row of equally spaced copies of earlier geometry in the same sketch. Count includes the original and must initially evaluate to an integer from 1 to 500. Spacing is the nonzero pitch between adjacent instances, in millimeters. Both count and pitch may contain parameter expressions.
+
+  **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions.
+
+  **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
+
+  **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression.
+
+  The returned pattern includes the original geometry and its copies.
 usage:
   - description: Create one row of editable holes.
     code: |
@@ -51,14 +49,14 @@ usage:
       model = plate - sketch.extrude(through_all=True)
 parameters:
   - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
-  - {name: count, type: Scalar, kind: keyword-only, description: Original-inclusive number of instances.}
+  - {name: count, type: Scalar, kind: keyword-only, description: Number of instances including the original.}
   - {name: spacing, type: Scalar, kind: keyword-only, description: Pitch in mm.}
   - {name: direction, type: "Axis | Vector", kind: keyword-only, default: Axis.X, default_kind: symbol, description: Local in-plane direction.}
   - {name: alignment, type: str, kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: bool, kind: keyword-only, default: false, description: Reverse the row direction.}
   - {name: auto_suppress, type: bool, kind: keyword-only, default: false, description: Suppress the exclusive applied cut when a later count becomes zero.}
 returns: SketchPattern
-return_description: Owner-local source and generated curves for later sketch operations.
+return_description: The original geometry and its copies for subsequent sketch operations.
 examples:
   - name: Linear holes
     file: examples/sketch_pattern_linear/model.py

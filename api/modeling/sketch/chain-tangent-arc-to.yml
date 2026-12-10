@@ -2,9 +2,11 @@ id: sketch.chain-tangent-arc-to
 name: tangent_arc_to
 form: method
 receiver: chain
-summary: Append a tangent arc after a line.
+summary: Append a circular arc tangent to the preceding line.
 description: |
-  The preceding segment must be straight. The endpoint must be fixed numeric geometry; the arc starts at the preceding line endpoint.
+  Draw a circular arc beginning at the current endpoint, tangent to the preceding straight line, and ending at the specified absolute local XY point in millimeters.
+
+  The preceding segment must be a line. The new endpoint must be fixed numeric coordinates and must differ from the arc start. Return the same chain for further segments or finish.
 usage:
   - description: Create an open contour flange.
     code: |
@@ -25,7 +27,7 @@ usage:
 parameters:
   - {name: end, type: "tuple[Scalar, Scalar]", description: Fixed local XY endpoint in mm.}
 returns: SketchChain
-return_description: The authored SketchChain result.
+return_description: The active chain for appending more segments.
 examples:
   - name: Contour flange
     file: examples/sheet_contour/model.py

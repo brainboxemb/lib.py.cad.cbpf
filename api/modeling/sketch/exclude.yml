@@ -2,13 +2,15 @@ id: sketch.exclude
 name: exclude
 form: method
 receiver: grid
-summary: Select the complement of initial grid positions.
+summary: Select the initial grid regions except those specified.
 description: |
-  Select exact normal disk regions from a rectangular single-circle grid.
-  Indices are zero-based in the initial grid along authored directions.
-  This selects fixed native curve identities, not pattern suppression.
-  Newly generated positions are not added after edits. Deleting selected
-  curves can invalidate the extrusion.
+  Choose every circular region in the initial grid except the positions listed in indices.
+
+  The grid must be a rectangular pattern of one circle. Indices (i, j) are zero-based positions in the original grid, along the specified local pattern directions.
+
+  The selection identifies the circular regions to extrude. It does not remove or suppress curves in the sketch. Pass the result to the profiles argument of Sketch.extrude.
+
+  **Parameter changes.** The selected regions are fixed to the initial set of curves. New grid positions created by a count change are not automatically included. Deleting a selected curve can invalidate the extrusion.
 usage:
   - description: Omit two holes from the extrusion.
     code: |
@@ -35,7 +37,7 @@ usage:
 parameters:
   - {name: indices, type: "list[tuple[int, int]]", description: Initial grid positions.}
 returns: SketchProfileSelection
-return_description: Owner-local profile selection for Sketch.extrude.
+return_description: Selected regions for Sketch.extrude in the same sketch.
 examples:
   - name: profile_grid_exclude
     file: examples/profile_grid_exclude/model.py

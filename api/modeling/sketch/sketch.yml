@@ -1,29 +1,23 @@
 id: sketch.sketch
 name: Sketch
 form: constructor
-summary: Collect ordered 2D geometry on a plane, datum or native face.
+summary: Define planar geometry on a sketch plane or body reference.
 description: |
-  Collect ordered 2D geometry on a named plane. Sketch coordinates are local to the selected plane.
-  A cardinal Shape datum supplies a construction frame; Shape.face(Faces.TOP)
-  supplies an actual native support. Face sketch coordinates use the native
-  attachment frame. No implicit modification or Boolean.
-  For finite standard-plane extrusions, the normal-axis cap datums retain the
-  authored scalar extent: XY top/bottom, XZ front/back, YZ right/left.
-  A historical cap remains owned by the original extrusion when a later
-  finite join or cut modifies the exact same material history. It does not
-  select a current outer face. Single unpatterned rectangle, rounded rectangle
-  and circle extrusions also retain exact side extrema. Literal rigid rotation
-  carries the authored cardinal frame with the body. For extrusion-derived
-  unions of supported operands with matching support normals, the current
-  datum uses the exact symbolic outer support of both operands. Arbitrary
-  contour sides, symbolic angular bases and general cut extrema remain unsupported.
-  Entities can be changed only inside their active owner; the sketch freezes on exit.
-  No solid is produced. Standard-plane offset follows the right-handed normal (XZ normal is -Y).
-  Reusable transformed Plane values retain authored XYZ moves and rotation dependencies;
-  do not combine them with the legacy offset, origin or rotation keywords.
-  Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degree tuple applied X then Y then Z about that origin. Both require a standard plane and zero offset. Explicit frames are supported for sketch and finite extrusion; revolve, loft and path patterns are deferred.
+  Use Sketch with a Python with statement to collect planar curves in a local coordinate system. The sketch may contain profiles, lines or supported pattern operations. It does not create a solid or modify another body until a modeling operation is applied.
+
+  **Sketch lifetime.** Create and change the entities inside the with block. Leaving the block successfully completes the sketch. A completed sketch cannot be modified or opened again. Do not nest sketch contexts.
+
+  **Plane.** Use Plane.XY, Plane.XZ or Plane.YZ, a ConstructionPlane, a named body reference or a Face. All curve coordinates are local to the selected plane. A standard-plane offset moves the sketch along its positive normal; for XZ this is the negative Y direction. A body reference supplies its coordinate system, whereas a Face attaches the sketch to an actual planar face in SolidCraft.
+
+  **Extruded body references.** For finite standard-plane extrusions, the original extent determines the cap references: top and bottom for XY, front and back for XZ, and right and left for YZ. A reference taken from an earlier extrusion retains its original extent and orientation after a later finite join or cut on the same body. It does not automatically select a new exterior face.
+
+  Single unpatterned rectangle, rounded rectangle and circle extrusions also support exact side references. Fixed rotations carry the reference coordinate system with the body. For supported joined extrusions with matching support normals, the current outer reference follows the outer extent of both operands. Arbitrary contour-side references, parameter-dependent angular reference frames and general extreme points after cuts are not supported.
+
+  **Custom planes.** A reusable ConstructionPlane retains its translations and rotations, including parameter dependencies. Do not combine it with offset, origin or rotation. Alternatively, specify an explicit origin in owning XYZ coordinates and a fixed rotation tuple in degrees, applied X then Y then Z about that origin. These keywords require a standard plane and zero offset.
+
+  Explicit coordinate systems are supported for sketching and finite extrusion. Their use for revolve, loft and path patterns has not yet been verified.
 usage:
-  - description: Author one plate sketch.
+  - description: Draw a rectangular plate with two circular holes.
     code: |
       from cbpf import Circle2D, Plane, Rectangle2D, Sketch
       
@@ -35,12 +29,12 @@ usage:
       model = sketch
 parameters:
   - {name: name, type: str, default: Sketch, description: User-facing name.}
-  - {name: plane, type: "Plane | ConstructionPlane | Reference | Face", default: Plane.XY, default_kind: symbol, description: "Named plane, datum or native face reference."}
+  - {name: plane, type: "Plane | ConstructionPlane | Reference | Face", default: Plane.XY, default_kind: symbol, description: "Standard plane, construction plane, body reference or planar face."}
   - {name: offset, type: Scalar, kind: keyword-only, default: 0, unit: mm, description: Signed standard-plane normal displacement.}
-  - {name: origin, type: "tuple[Scalar, Scalar, Scalar] | None", kind: keyword-only, default: null, unit: mm, description: "Explicit owner-local XYZ coordinates."}
-  - {name: rotation, type: "tuple[float, float, float] | None", kind: keyword-only, default: null, unit: deg, description: "Fixed owner-axis XYZ rotation."}
+  - {name: origin, type: "tuple[Scalar, Scalar, Scalar] | None", kind: keyword-only, default: null, unit: mm, description: "Explicit XYZ coordinates in the owning coordinate system."}
+  - {name: rotation, type: "tuple[float, float, float] | None", kind: keyword-only, default: null, unit: deg, description: "Fixed XYZ angles about the owning axes."}
 returns: Sketch
-return_description: The authored object.
+return_description: A completed planar sketch.
 examples:
   - name: Face-attached through cut
     file: examples/face_through/model.py
