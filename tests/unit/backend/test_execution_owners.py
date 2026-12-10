@@ -403,42 +403,6 @@ def test_reused_prior_faces_reject_foreign_receiver():
         context.session.close()
 
 
-def _exchange(identity, command, params, response):
-    return {
-        "request": {
-            "jsonrpc": "2.0",
-            "id": identity,
-            "method": "tools/call",
-            "params": {
-                "name": "execute",
-                "arguments": {"command": command, "params": params},
-            },
-        },
-        "response": {
-            "jsonrpc": "2.0",
-            "id": identity,
-            "result": {"content": [{"type": "text", "text": json.dumps(response)}]},
-        },
-    }
-
-
-def _fixture(case=""):
-    return json.loads((EXAMPLES / case / "connector-fixture.json").read_text())
-
-
-def _context(exchanges):
-    logger = get_logger(__name__)
-    session = SolidCraftSession(StubConnector(exchanges), logger)
-    session.open()
-    return ExecutionContext(session, logger)
-
-
-def _assert_commands(context, exchanges):
-    assert [command.to_dict() for command in context.commands] == [
-        item["request"]["params"]["arguments"] for item in exchanges[2:]
-    ]
-
-
 def test_component_rename_reserves_free_physical_name():
     """Allocate a free physical name for a component body.
 
@@ -491,3 +455,39 @@ def test_component_fallback_checks_exact_native_owner():
     for owner, body in [(1, "Body8"), (2, "Corner"), (2, "Missing")]:
         with pytest.raises(ForgeError, match="does not belong"):
             executor._verify_native_body_owner(owner, body)
+
+
+def _exchange(identity, command, params, response):
+    return {
+        "request": {
+            "jsonrpc": "2.0",
+            "id": identity,
+            "method": "tools/call",
+            "params": {
+                "name": "execute",
+                "arguments": {"command": command, "params": params},
+            },
+        },
+        "response": {
+            "jsonrpc": "2.0",
+            "id": identity,
+            "result": {"content": [{"type": "text", "text": json.dumps(response)}]},
+        },
+    }
+
+
+def _fixture(case=""):
+    return json.loads((EXAMPLES / case / "connector-fixture.json").read_text())
+
+
+def _context(exchanges):
+    logger = get_logger(__name__)
+    session = SolidCraftSession(StubConnector(exchanges), logger)
+    session.open()
+    return ExecutionContext(session, logger)
+
+
+def _assert_commands(context, exchanges):
+    assert [command.to_dict() for command in context.commands] == [
+        item["request"]["params"]["arguments"] for item in exchanges[2:]
+    ]
