@@ -117,9 +117,10 @@ def test_public_api_source_contract() -> None:
         assert item["description"] == contract["description"], name
         assert not re.search(r"\bnative\b", item["description"], re.IGNORECASE), name
         for member in item["members"]:
-            assert not re.search(
-                r"\bnative\b", member["description"], re.IGNORECASE
-            ), (name, member["name"])
+            assert not re.search(r"\bnative\b", member["description"], re.IGNORECASE), (
+                name,
+                member["name"],
+            )
     assert [item["name"] for item in geometry["Plane"]["values"]] == ["XY", "XZ", "YZ"]
     cardinals = {"TOP", "BOTTOM", "LEFT", "RIGHT", "FRONT", "BACK"}
     expected_faces = cardinals | {

@@ -259,3 +259,10 @@ Browser screenshots are unavailable in this session: GitHub's published
 HTML can be read through the repository connector, but the live Pages
 host cannot be resolved from the local browser environment. The HTML
 content audit is not visual acceptance of the live website.
+
+Synchronize the intervening independent I044 changes at dcd862e5
+without overlapping source edits. Draft 48502534092 was rejected by the
+revision guard before tests due to that base advance. Draft 48502756515
+then passed revision validation and lint but failed Ruff formatting of
+one new assertion; apply the exact reported format without changing its
+meaning or reducing coverage.
