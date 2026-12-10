@@ -1079,3 +1079,52 @@ def test_current_guidance_does_not_depend_on_agent_evidence_revision(
     source_path = f"/blob/{current}/docs/dhf/architecture/orientation.md"
     assert source_path in guide["markdown"]
     assert source_path in guide["source_link"]
+
+
+@pytest.mark.parametrize(
+    "names",
+    [(), ("preview-zeta.png",), ("preview-zeta.png", "preview-alpha.png")],
+)
+def test_example_variants_follow_exact_build_inventory(
+    tmp_path: Path, monkeypatch, names: tuple[str, ...]
+) -> None:
+    step = "step0125"
+    source, build = "a" * 40, "b" * 40
+    root = f"current/{step}"
+    prefix = f"{root}/examples/arbitrary_model/"
+    artifacts = {
+        f"{root}/manifest.json": json.dumps(
+            {"source_sha": source, "step": step, "result": "passed"}
+        ),
+        f"{root}/docs/modeling.json": json.dumps(
+            {
+                "schema": 1,
+                "step": step,
+                "operations": [
+                    {
+                        "evidence": {},
+                        "examples": [{"file": "examples/arbitrary_model/model.py"}],
+                    }
+                ],
+            }
+        ),
+        prefix + "preview.png": "",
+        prefix + "nested/preview-other.png": "",
+        prefix + "preview-other.pdf": "",
+        f"{root}/examples/unrelated/preview-other.png": "",
+        **{prefix + name: "" for name in names},
+    }
+    reader = GitSource(tmp_path)
+    monkeypatch.setattr(reader, "revision", lambda ref: ref)
+    monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
+    generator = SiteGenerator(reader, "owner/repo")
+    data = generator._modeling_data(
+        build, step, set(artifacts), head=source, evidence_root=root
+    )
+    assert data is not None
+    example = data["operations"][0]["examples"][0]
+    raw = f"https://raw.githubusercontent.com/owner/repo/{build}/{prefix}"
+    assert example["preview"] == raw + "preview.png"
+    assert example.get("variant_previews", []) == [
+        raw + name for name in sorted(names)
+    ]

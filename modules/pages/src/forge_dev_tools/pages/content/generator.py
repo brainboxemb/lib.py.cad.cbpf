@@ -934,13 +934,17 @@ class SiteGenerator:
                             drawing_exports.append(exports)
                     if drawing_exports:
                         example["drawing_exports"] = drawing_exports
-                variants = ("preview-medium.png", "preview-small.png")
-                if filename == "examples/configured_body/model.py" and all(
-                    prefix + name in evidence for name in variants
-                ):
+                variants = sorted(
+                    path
+                    for path in evidence
+                    if path.startswith(prefix)
+                    and re.fullmatch(
+                        r"preview-[^/]+\.png", path.removeprefix(prefix)
+                    )
+                )
+                if variants:
                     example["variant_previews"] = [
-                        f"{raw}/{build}/{quote(prefix + name, safe='/')}"
-                        for name in variants
+                        f"{raw}/{build}/{quote(path, safe='/')}" for path in variants
                     ]
         return data
 
