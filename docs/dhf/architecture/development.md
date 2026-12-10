@@ -271,7 +271,7 @@ differences.
 | `qualification.pull_requests.docs_only` | SCPF uses configured documentation prefixes; CBPF deliberately classifies Markdown-only diffs, because YAML specifications and verification definitions under docs/ are executable qualification inputs. The [classifier](../../../modules/ci/src/forge_dev_ci/classify.py) verifies the actual comparison before deciding. |
 | `qualification.permanent.reuse_pr_qualification` | SCPF selects reuse branches in configuration. CBPF reuses exact Ready evidence on DEV only through trusted merge-policy binding and permanent validation. A configuration flag alone must not permit reuse. |
 | `roots` | SCPF declares owner roots and output. CBPF has fixed product/module roots and a fixed build output; the current consumers include [module selection](../../../modules/ci/src/forge_dev_ci/module_selection.py), [selection](../../../modules/build/src/forge_dev_tools/selection.py) and [Pages source lookup](../../../modules/pages/src/forge_dev_tools/pages/git_source.py). |
-| `layers`, `run_strategy` | CBPF-specific qualification selection and ordering, read by the existing build owner. The active root milestone comes from step.txt; historical ci.yml step maps remain readable. |
+| `active_step`, `steps`, `run_strategy` | CBPF-specific qualification selection and ordering, read by the existing build owner. |
 
 The branch, publication and root configuration migration is not complete.
 A further alignment must update the existing consumers together, preserve
@@ -379,8 +379,7 @@ parallel with primary feedback, not in place of it.
 
 | Input | Meaning |
 | --- | --- |
-| [step.txt](../../../step.txt) | Active milestone identifier |
-| [ci.yml](../../../ci.yml) | Required layers, execution priority and pinned runtime roles |
+| [ci.yml](../../../ci.yml) | Active milestone, required layers, execution priority and pinned runtime roles |
 | [build.yml](../../../build.yml) | Explicit temporary-branch feedback request; ignored for Ready/permanent acceptance |
 | [qualification.yml](../../../tests/qualification.yml) | Complete, disjoint SolidCraft integration module scopes |
 | [composition.yml](../../../tests/composition.yml) | Required operation-composition observations |

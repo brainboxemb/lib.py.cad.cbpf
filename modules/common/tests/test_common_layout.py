@@ -89,13 +89,6 @@ def test_removing_legacy_marker_does_not_offer_new_step(tmp_path: Path) -> None:
     assert revision_step(tmp_path, "HEAD") == "step0126"
     assert revision_step(tmp_path, "HEAD^1") == "step0125"
 
-    marker.write_text("step0126\n")
-    config.write_text("schema: 1\nlayers: [static]\n")
-    git("add", ".")
-    git("commit", "-m", "restore the current milestone marker")
-    assert revision_step(tmp_path, "HEAD") == revision_step(tmp_path, "HEAD^1")
-    assert discover_steps(tmp_path) == {"step0126": tmp_path}
-
 
 def test_runtime_configuration_preserves_historical_roles(tmp_path: Path) -> None:
     legacy = tmp_path / "runtime.yml"

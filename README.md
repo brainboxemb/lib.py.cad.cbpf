@@ -8,10 +8,9 @@ The library uses the `cbpf` distribution, import and CLI. The stable
 source lane is `main`; development uses `dev`. Each accepted step has
 an immutable snapshot tag and matching qualification evidence.
 Read the [changelog](CHANGELOG.md) for notable changes by milestone.
-Read [step.txt](step.txt) for the current checkout's milestone. The
-[stable source](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/main) and
-[development source](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/dev)
-retain their own milestone identities; older revisions use ci.yml. Do not infer the available features from a different
+Read [main's current step](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/main/ci.yml)
+for the stable milestone, and [dev's current step](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dev/ci.yml)
+for development. Do not infer the available features from a different
 revision. A published package release is a separate action.
 
 Install a qualified source revision (Python 3.12 or later). For example,
@@ -36,7 +35,7 @@ body = Box(size_mm, size_mm, size_mm, anchor=Anchor.BOTTOM)
 Library developers start with the [developer workflow](docs/dhf/architecture/development.md), and new developers read the [fundamentals](docs/dhf/architecture/fundamentals.md) first.
 Start with the [documentation map](docs/README.md). It distinguishes controlled DHF documentation from working notes. The public API remains canonical at [api/](api/).
 
-The repository contains one active Python package in `src/cbpf`. Tests, examples, API definitions and controlled documentation have separate owners. The root `ci.yml` pins the CAD runtime and qualification selection. Install with `python -m pip install .`. Read the [repository architecture](docs/dhf/architecture/orientation.md) for directory ownership. The current milestone is recorded in `step.txt`; ordinary PR integrations do not advance it. See the [PR integration lifecycle](docs/dhf/architecture/development.md#pr-integration-lifecycle).
+The repository contains one active Python package in `src/cbpf`. Tests, examples, API definitions and controlled documentation have separate owners. The root `ci.yml` pins the CAD runtime and qualification selection. Install with `python -m pip install .`. Read the [repository architecture](docs/dhf/architecture/orientation.md) for directory ownership. The current milestone is recorded by `active_step` in `ci.yml`; ordinary PR integrations do not advance it. See the [PR integration lifecycle](docs/dhf/architecture/development.md#pr-integration-lifecycle).
 
 Historical steps are immutable source snapshots on `archive/steps`, tagged `snapshot/stepXXXX`; see the [legacy snapshot index](modules/archive/data/legacy-snapshots.json). Normal qualification uses only the active source. Historical maintenance is a separate operation. Stable promotion to main remains reviewed.
 

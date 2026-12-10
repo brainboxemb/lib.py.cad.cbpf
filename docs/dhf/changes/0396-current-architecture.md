@@ -227,36 +227,14 @@ the unavailable-baseline behavior. No new workflow or qualification rule.
 
 ## Reader-facing changelog
 
-Maintainer request 2026-12-10: add a concise root CHANGELOG.md following
-SCPF, with step-based headings for notable accepted changes and links to
-the existing immutable snapshots and historical reviews. Distinguish
-accepted DEV milestones from stable promotion, investigation/design
-closures and package releases. Start with the latest stable baseline and
-its subsequent DEV history; older details remain in the existing history.
-Link the changelog from README and the repository orientation. No new
-release registry, version bump, qualification policy or historical edits.
-The current step remains authoritative in ci.yml. Change 0319 deliberately
-removed the duplicate step.txt; do not silently restore a second editable
-milestone identifier. A separate marker decision must address all existing
-readers and the archive trigger before implementation.
-
-## Restore the active milestone marker
-
-Maintainer request: restore step.txt for immediate repository orientation
-and proceed toward a reviewed MAIN promotion. The marker is the single
-active-root milestone identifier. Put the required ordered qualification
-layers in ci.yml as a flat layers list; do not repeat the milestone number
-in active_step or a steps map. The existing selection owner normalizes the
-list to its existing internal step mapping using the marker. Reject a mixed
-new and historical selection form or a missing marker. Keep historical
-ci.yml and step.txt readers and all archived source trees unchanged.
-
-Test full and light draft selection, explicit selection and invalid mixed
-or missing-marker inputs. Prove restoration at step0137 is the same
-milestone as its config-only parent and does not request another archive.
-Update current guidance and the changelog links. Reuse existing qualification
-and publication; no new runtime, gate, workflow or modeling behavior.
-This supersedes only the marker placement amendment of Change 0319.
+Maintainer request 2026-12-10: restore the root CHANGELOG.md as an
+external change summary, covering all steps without engineering-history
+links. Link the changelog from README and repository orientation.
+The agent incorrectly interpreted formal step opening as a request to
+restore step.txt. The maintainer explicitly corrected this at 17:39 UTC:
+retain ci.yml active_step and its existing qualification mapping. The
+proposed marker migration is withdrawn; no step.txt, CI schema, selection
+code, qualification test or archive change belongs in this PR.
 
 ## Complete external changelog and formal step opening
 

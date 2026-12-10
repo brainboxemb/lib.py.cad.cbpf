@@ -161,7 +161,8 @@ not enumerate every API or compatibility change.
 
 ## Unnumbered maintenance
 
-- Repository cleanup restores the root changelog and single step marker.
+- Repository cleanup restores the root changelog; the active step remains
+  in the existing CI configuration.
 - Developer documentation, qualification and publication infrastructure
   are maintained independently of numbered modeling steps. No additional
   public modeling capability is introduced by this maintenance.

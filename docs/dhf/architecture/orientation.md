@@ -52,7 +52,7 @@ resolved against the reference and actual consumers before moving files.
 | [.github](../../../.github/) | Workflow triggers, job permissions and orchestration. Python modules perform the work. |
 | [site](../../../site/) | Hugo presentation and site tests; consumes existing documents and evidence. |
 | [AGENTS.md](../../../AGENTS.md), [README.md](../../../README.md) | Repository entry points. |
-| [CHANGELOG.md](../../../CHANGELOG.md) | Concise reader-facing milestone changes; detailed history and qualification remain in the existing archive. |
+| [CHANGELOG.md](../../../CHANGELOG.md) | External change summary for all numbered milestones; engineering history remains separate. |
 | [Model authoring](../model-authoring.md) | Controlled modeling guidance for users and agents. |
 | [Milestone design summary](../design-log.md) | Historical index input for the active milestone; not current architecture or agent instructions. |
 
@@ -62,8 +62,7 @@ implementation:
 | File | Responsibility |
 | --- | --- |
 | [pyproject.toml](../../../pyproject.toml) | Product packaging and development tool configuration. |
-| [step.txt](../../../step.txt) | Sole active-root milestone identifier. |
-| [ci.yml](../../../ci.yml) | Permanent configuration: qualification layers, independent check order and pinned runtime roles. |
+| [ci.yml](../../../ci.yml) | Permanent configuration: active milestone, qualification layers, independent check order and pinned runtime roles. |
 | [build.yml](../../../build.yml) | SCPF-style branch-local selection override; not permanent acceptance. |
 
 This separation keeps the runtime package small, lets tests and documentation
