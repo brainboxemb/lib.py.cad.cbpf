@@ -20,12 +20,12 @@ Use independent continuing chats, one authoritative dev branch and short-lived i
 | T01 | Read-only inventory and baseline | Reproducible source/function/node counts, actual fixture closure, import candidates, explicit distinction between source, collected and executed; no new gate |
 | T02 | Traceability design and Sphinx-Needs evaluation | Agreed source of truth, IDs, relation semantics, versioning and reporting boundary |
 | T03 | Optional pytest metadata and validated links | Invalid explicit links rejected; unmapped legacy tests visible; no new enforcement on old code |
-| T04 | Shared lifecycle fixtures/support | Independent native sessions, deterministic teardown and evidence; no cross-test helper imports in migrated examples |
+| T04 | Shared lifecycle fixtures/support | Independent SolidCraft sessions, deterministic teardown and evidence; no cross-test helper imports in migrated examples |
 | T05 | Developer impact queries | Explicit vs inferred vs observed links, unknowns, reuse #201; advisory only |
 | T06 | Box/Hole/Shell pilot | Existing unique assertions, exact node inventory or reviewed mapping, and independent expectations preserved |
 | T07 | Incremental enforcement | Ratchet based on specific IDs/exceptions; new debt forbidden only after qualified pilot |
 | T08 | Generated verification documentation | Source/version-bound results, gaps and links on existing Pages; evaluate optional Needs report |
-| T09 | Family-based legacy migration | Small PRs, coordinate with feature owner, preserve native scope and evidence |
+| T09 | Family-based legacy migration | Small PRs, coordinate with feature owner, preserve SolidCraft test scope and evidence |
 | T10 | Quality/performance review | Diagnose duplication with proof, measured costs, no silent reduction |
 
 T01 and T04 preparation can proceed independently; T02 approval precedes T03 and traceability architecture. T05/T06 follow a usable index; T07 follows qualified pilot. T08–T10 can be split. Live status and work package ownership stay in #374. Record numbered implementation changes and acceptance evidence; avoid changing existing modeling scope.
@@ -39,30 +39,30 @@ Source: `3cc6140db2d1a081589ebbca554921af7098b913`, permanent qualification run 
 | Unit JUnit nodes (all passed) | 1078 |
 | Unit nodes in flat legacy modules | 945 |
 | Unit nodes in owned modules | 133 |
-| Native collection including retired | 408 |
-| Primary native selected/executed (all passed) | 391 |
-| Primary native legacy nodes | 375 |
-| Primary native owned nodes | 16 |
-| Native omitted from primary | 17 |
+| SolidCraft collection including retired | 408 |
+| Primary SolidCraft cases selected/executed (all passed) | 391 |
+| Primary legacy SolidCraft nodes | 375 |
+| Primary SolidCraft nodes in owned modules | 16 |
+| SolidCraft cases omitted from primary | 17 |
 | Of omitted: explicitly retired | 14 |
 | Of omitted: extended | 3 |
 | Source integration JUnit nodes (all passed) | 52 |
 | Static architecture JUnit nodes (all passed) | 3 |
 | Tooling JUnit nodes | 164 (156 passed, 8 skipped) |
-| Native docs JUnit nodes (passed) | 1 |
+| SolidCraft documentation JUnit nodes (passed) | 1 |
 | Review inventory function records | 613 |
 | Documented/owned function records | 78 |
 | Legacy-pending function records | 535 |
 | Composition cases / linked operation IDs / distinct proof nodes | 26 / 31 / 28 |
 | Runner manifest wall time | 155.42 s |
 | Backend check wall time | 105.35 s |
-| Native CLI launches / container starts | 572 / 3 |
+| SolidCraft CLI launches / container starts | 572 / 3 |
 
-Sources: `tests/unit.xml`, `tests/backend.xml`, `tests/model-selection.json`, `tests/integration.xml`, `tests/static.xml`, `tests/tooling.xml`, `tests/docs.xml`, `tests/review-inventory.json`, `composition.json`, `manifest.json`. Node counts are distinct from source functions and from semantic coverage. Native selected + omitted equals collected; retired is a subset of omitted. The existing source review inventory excludes retired and static/tooling tests by design. Documented does not mean reviewed. Do not sum layer durations as wall time.
+Sources: `tests/unit.xml`, `tests/backend.xml`, `tests/model-selection.json`, `tests/integration.xml`, `tests/static.xml`, `tests/tooling.xml`, `tests/docs.xml`, `tests/review-inventory.json`, `composition.json`, `manifest.json`. Node counts are distinct from source functions and from semantic coverage. SolidCraft cases selected + omitted equals collected; retired is a subset of omitted. The existing source review inventory excludes retired and static/tooling tests by design. Documented does not mean reviewed. Do not sum layer durations as wall time.
 
-Legacy proportions: 945/1078 unit nodes (87.7%) and 375/391 primary native nodes (95.9%). Prior module-count inventory is not equivalent to node counts. Fixture closure and cross-test imports remain to be collected reproducibly; no claims about full semantic coverage or all code having been audited.
+Legacy proportions: 945/1078 unit nodes (87.7%) and 375/391 primary SolidCraft nodes (95.9%). Prior module-count inventory is not equivalent to node counts. Fixture closure and cross-test imports remain to be collected reproducibly; no claims about full semantic coverage or all code having been audited.
 
-## Current priorities — maintainer direction, 2026-12-09
+## Current priorities — maintainer direction, updated 2026-12-10
 
 This is the single active plan for #374. The objective is a small,
 understandable and verifiable infrastructure, not an unlimited series of
@@ -71,22 +71,22 @@ optimization iterations. The product workstream remains independent.
 | Priority | Work | Current evidence and remaining acceptance |
 | --- | --- | --- |
 | P0 | Maintain the central development plan | This table is the current scope and order; update it in place. |
-| P0 | Restore and execute existing branch cleanup | Original shared cleanup #828/#829: three verified duplicate archive staging refs removed by run 48385732273. Conservative rerun 48389075867 removed none because remaining tips were open or unique. MAIN #844 exposes the already released exact-SHA retirement command in the same workflow. Run [48392102593](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48392102593) retired 24 independently reviewed superseded branches; count 80 to 56 at readback. A second reviewed batch retired four additional superseded refs (run [48393375848](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48393375848)); 28 retirements in total across these two batches. Readback: 53 refs including the open synchronization PR. Keep permanent refs, active work and unique unreviewed source; remaining diagnostic/owner-specific tips require explicit disposition. DEV wrapper synchronization is in #847 and requires normal qualification. |
+| P0 | Restore and execute existing branch cleanup | Complete. MAIN #844 and DEV #847 use the same shared cleanup workflow. The earlier three duplicate archive staging refs were removed by 48385732273. Subsequently 33 individually reviewed superseded refs were retired in six successful runs, ending with [48395261413](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48395261413); 80 to 47 refs at readback. The remaining unique, permanent and active branches are retained pending evidence or owner disposition. #847 passed Ready, permanent validation and Extended. |
 | P1 | Review architecture and directory structure | CI, test and traceability diagrams are in the existing DHF architecture documents (#827); module ownership and dependency closure belong in modules/README.md. Historical test migration inventory is no longer in the root. #831/#835 corrected test owners and all mapped VER owners. |
 | P1 | Identify and remove unnecessary infrastructure | Retired the completed S134–136 reconstruction route and two S83/S84 skip-only tests in #838/#839. Retain the actual archived source, evidence, validation and ordinary archive/maintenance paths. Do not introduce new frameworks or remove current test obligations. |
 | P2 | Integrate outstanding test improvements | I038 and I039 integrated. I039 #815 accepted at b6ee7a25; permanent 48389590716 and Extended 48390544264 passed. All 2,934 JUnit identities and outcomes match the exact pre-I039 build. I036/I040 remain research only. |
-| P2 | Measure performance again | Complete: compare exact pre-I039 and post-I039 full-primary manifests below. 24 fewer SolidCraft CLI launches; no controlled wall-time improvement established. Do not start another optimization until P0/P1 closeout is complete. |
-| P3 | Further optimization only from measurements | No new experiment unless a measured cost and a concrete unnecessary operation are identified. The 120 s target is not an excuse to weaken coverage. |
+| P2 | Measure performance again | Measurement completed; performance target not met. The latest full qualification took 232.213 s, including 151.884 s for SolidCraft tests. The earlier I039 comparison shows 24 fewer CLI launches but no demonstrated speedup. Do not start another optimization until P0/P1 closeout is complete. |
+| P3 | Further optimization only from measurements | Require a comparable baseline, repeated same-runner measurements and a concrete unnecessary operation. Report full primary elapsed time against the 120 s target; do not use launch count or reuse-validation time as a substitute. Retain all independent test obligations and gates. |
 
 ### Measured current baseline
 
-| Full primary manifest | S136 accepted | DEV a48d0972 | Before I039 eabcc3e4 | After I039 b6ee7a25 |
-| --- | ---: | ---: | ---: | ---: |
-| Runner wall time | 224.685 s | 236.508 s | 185.713 s | 210.755 s |
-| SolidCraft backend check | 149.798 s | 155.912 s | 118.082 s | 137.634 s |
-| CLI launches | 807 | 794 | 794 | 770 |
-| Workers | 4 | 4 | 4 | 4 |
-| All five gates | Passed | Passed | Passed | Passed |
+| Full primary manifest | S136 accepted | DEV a48d0972 | Before I039 eabcc3e4 | After I039 b6ee7a25 | #847 Ready 7e93f62f |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Runner wall time | 224.685 s | 236.508 s | 185.713 s | 210.755 s | 232.213 s |
+| SolidCraft backend check | 149.798 s | 155.912 s | 118.082 s | 137.634 s | 151.884 s |
+| CLI launches | 807 | 794 | 794 | 770 | 770 |
+| Workers | 4 | 4 | 4 | 4 | 4 |
+| All five gates | Passed | Passed | Passed | Passed | Passed |
 
 Exact evidence: [S136](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/manifest.json);
 [DEV a48d0972](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3109287ca1fd9c4ca8e8a3cf7916e0d4654c64c/current/step0136/manifest.json);
@@ -98,6 +98,10 @@ All eight before/after JUnit sets have identical case identities and outcomes:
 and four workers, but are not a paired benchmark. I039 reduces the observed
 launch count by 24; its wall time is higher than the immediate baseline.
 Do not claim a qualification speedup.
+
+The latest [full Ready manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4933b7fac4a98db79085fc9b7df1f7f00a2abefb/current/step0136/manifest.json) is bound to accepted DEV `5c8ce232` by the [adoption receipt](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4933b7fac4a98db79085fc9b7df1f7f00a2abefb/current/step0136/adoption.json). Permanent validation took 27.967 s with zero test executions; it does not replace the full-run measurement. The [permanent run](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48394568150) and [Extended run](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48394918493) passed.
+
+The full runner time exceeds 120 s by 112.213 s. On this observation the SolidCraft backend check alone exceeds the target by 31.884 s; source preparation alone cannot achieve the target. Existing measurements are not a controlled comparison of full builds. Do not claim a causal regression or improvement from them. I036 and I040 remain research evidence, not additional production infrastructure.
 
 ### Completion criteria
 
