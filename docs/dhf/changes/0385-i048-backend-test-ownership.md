@@ -13,3 +13,7 @@ The flat backend module mixes public Forge execution and model loading with dire
 3. Correct only the owner field of VER-BMIRROR-DEPENDENT-RESULT to unit.backend. Add concrete Given/When/Then descriptions; retain error strings, parameters and independent expected responses.
 4. Compare executable source and the full JUnit inventory. Expect 11 unit-to-integration and 3 within-unit path changes: 1,561 unit, 307 integration, 2,934 total. Verify the formal mirror test ID, criteria and exact case outcome. Confirm current DEV and merge tree before Ready; verify permanent and Extended evidence.
 5. Record the observed results in the existing plan. No change to product behavior, runtime, selection, qualification gates, S136 or accepted snapshots. No speed improvement is claimed.
+
+## Draft feedback and documentation correction
+
+Draft 48508934046 passed the primary source checks and independent verification/build module tests. The independent Pages module failed its existing relative-link check because I043 had left a stale reference to `tests/unit/test_cadmath.py` in the software architecture guide. Correct only that link to the current frontend test path. #846 already contains the identical correction; coordinate with #846 and #841 before applying it, without modifying their architecture prose. The test layout guide also listed a nonexistent support directory; reconcile it with the actual conftest, fixtures directory and retained Tube volume calculation. Neither correction changes any executable test or qualification gate. Repeat the existing draft checks.
