@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "step": "step0136",
-  "source_sha": "5464b1d8f9511d5a753cd245fd3458ad02c655a3",
+  "source_sha": "62b567d993696c98003d364efe1ae4bcf0d38134",
   "native_scope": "primary",
   "nodes": [
     {
@@ -765,6 +765,41 @@
       "id": "TEST-PARAM-SET-SWITCH-SOURCE",
       "verifies": [
         "VER-PARAM-SET-SWITCH-INVALID"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_presentation_translation.py::test_presentation_is_immutable_and_order_independent",
+      "id": "TEST-PRES-BODY-ORDER",
+      "verifies": [
+        "VER-PRES-BODY-ORDER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_presentation_translation.py::test_presentation_before_boolean_rejected",
+      "id": "TEST-PRES-FINAL",
+      "verifies": [
+        "VER-PRES-FINAL"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_presentation_translation.py::test_copy_source_is_annotated_before_copy",
+      "id": "TEST-PRES-COPY-PLAN",
+      "verifies": [
+        "VER-PRES-COPY-PLAN"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_presentation_translation.py::test_plan_explicit_copy_annotations_and_default_precedence",
+      "id": "TEST-PRES-PRECEDENCE-PLAN",
+      "verifies": [
+        "VER-PRES-PRECEDENCE-PLAN"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/source/test_presentation_translation.py::test_multi_body_pattern_defaults_fail_before_execution",
+      "id": "TEST-PRES-MULTIBODY-GUARD",
+      "verifies": [
+        "VER-PRES-MULTIBODY-GUARD"
       ]
     },
     {

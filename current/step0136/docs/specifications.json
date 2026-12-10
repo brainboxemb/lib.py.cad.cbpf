@@ -3113,7 +3113,7 @@
         "SPEC-PRES-BODY",
         "BKS-SC-PRES-ORDER"
       ],
-      "owner": "unit.legacy",
+      "owner": "integration.source",
       "method": "Construct both annotation orders on the same Boolean body and translate.",
       "criteria": [
         "Both IR values agree, geometry identity is unchanged, the original remains unannotated, normalized RGB and final plan material/appearance agree."
@@ -3149,7 +3149,7 @@
       "verifies": [
         "SPEC-PRES-BODY"
       ],
-      "owner": "unit.legacy",
+      "owner": "integration.source",
       "method": "Annotate a body before consuming it with a Boolean cut and translate.",
       "criteria": [
         "Translation raises ForgeError."
@@ -3162,7 +3162,7 @@
         "SPEC-PRES-COPY",
         "BKS-SC-PRES-ORDER"
       ],
-      "owner": "unit.legacy",
+      "owner": "integration.source",
       "method": "Translate a material-annotated source and a moved copy with explicit appearance.",
       "criteria": [
         "Source plan retains material, the bound move requests a native copy and final plan retains the copy color."
@@ -3238,7 +3238,7 @@
         "SPEC-PRES-COPY",
         "BKS-SC-PRES-ROOTS"
       ],
-      "owner": "unit.legacy",
+      "owner": "integration.source",
       "method": "Plan five directly owned roots with defaults, explicit categories and a copy.",
       "criteria": [
         "Ordered effective material names and appearance colors exactly match the independent expected lists."
@@ -3276,7 +3276,7 @@
         "SPEC-PRES-SCOPE",
         "BKS-SC-PRES-ROOTS"
       ],
-      "owner": "unit.legacy",
+      "owner": "integration.source",
       "method": "Plan a component default with a two-body linear pattern root.",
       "criteria": [
         "Planning rejects the root with the single-body roots diagnostic."

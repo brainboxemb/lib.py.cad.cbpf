@@ -2747,6 +2747,15 @@
   {
     "owner": "unit.backend",
     "scope": "source",
+    "source": "tests/unit/backend/test_exploded_view_commands.py",
+    "line": 8,
+    "test": "test_no_views_does_not_send_commands",
+    "contract": "Do not issue SolidCraft commands for an empty view list.\n\nGiven: No views, active selection or realized occurrences.\nWhen: Apply the empty view list with a callback that fails if called.\nThen: No command is sent.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
     "source": "tests/unit/backend/test_historical_cap.py",
     "line": 21,
     "test": "test_historical_cap_targets_current_receiver",
@@ -3525,6 +3534,15 @@
     "line": 58,
     "test": "test_modifier_source_is_identified_but_not_realized",
     "contract": "Given: An exact edge modifier result selected by a neutral pattern.\nWhen: Plan the rectangular feature pattern in the SolidCraft adapter.\nThen: Reject unsupported realization before executing a CAD command.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.engine",
+    "scope": "source",
+    "source": "tests/unit/engine/test_drawing_actions.py",
+    "line": 49,
+    "test": "test_explicit_drawing_actions",
+    "contract": "Coordinate explicit drawing and export operations through the backend.\n\nGiven: A recording backend and a selected export directory.\nWhen: Execute, create and export realized handles explicitly.\nThen: Resolve paths and return bytes without implicit operations.",
     "documentation_status": "documented"
   },
   {
@@ -6365,24 +6383,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_component_presentation.py",
-    "line": 11,
-    "test": "test_plan_explicit_copy_annotations_and_default_precedence",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_component_presentation.py",
-    "line": 43,
-    "test": "test_multi_body_pattern_defaults_fail_before_execution",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_composite_reference.py",
     "line": 15,
     "test": "test_composite_join_preserves_exact_symbolic_support",
@@ -6662,15 +6662,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_drawing_api.py",
-    "line": 49,
-    "test": "test_explicit_drawing_actions",
-    "contract": "Given: A recording backend and a selected export directory.\nWhen: Execute, create and export realized handles explicitly.\nThen: Resolve paths and return bytes without implicit operations.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_edge_modifiers.py",
     "line": 9,
     "test": "test_select_edges_excludes_seams_and_includes_hole_rim",
@@ -6854,51 +6845,6 @@
     "source": "tests/unit/test_embedded_connector.py",
     "line": 140,
     "test": "test_timeline_inspection_preserves_nullable_feature_diagnostics",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_exploded_view.py",
-    "line": 20,
-    "test": "test_exploded_document_and_native_binding",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_exploded_view.py",
-    "line": 97,
-    "test": "test_invalid_exploded_views",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_exploded_view.py",
-    "line": 103,
-    "test": "test_no_views_does_not_send_commands",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_exploded_view.py",
-    "line": 110,
-    "test": "test_named_assembly_child_path",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_exploded_view.py",
-    "line": 128,
-    "test": "test_repeated_parent_child_is_not_an_independent_target",
     "contract": "",
     "documentation_status": "legacy-pending"
   },
@@ -7539,33 +7485,6 @@
     "line": 128,
     "test": "test_symbolic_occurrence_position_intent",
     "contract": "Given: A length parameter and a first absolute occurrence placement.\nWhen: Inspect the neutral action and its initial numeric pose.\nThen: The editable expression is retained and its initial pose is exact.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_presentation.py",
-    "line": 11,
-    "test": "test_presentation_is_immutable_and_order_independent",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_presentation.py",
-    "line": 28,
-    "test": "test_presentation_before_boolean_rejected",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_presentation.py",
-    "line": 35,
-    "test": "test_copy_source_is_annotated_before_copy",
-    "contract": "",
     "documentation_status": "legacy-pending"
   },
   {
@@ -8633,6 +8552,42 @@
   {
     "owner": "integration.source",
     "scope": "source",
+    "source": "tests/integration/source/test_exploded_view_source.py",
+    "line": 20,
+    "test": "test_exploded_document_and_native_binding",
+    "contract": "Bind automatic and manual exploded views to realized occurrences.\n\nGiven: Three cubes, an automatic scale and two manual offsets.\nWhen: Load the source and apply its views to scripted occurrence IDs.\nThen: IR retains the exact paths and the commands create both views\n      and select Manual with the stated occurrence IDs and offsets.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_exploded_view_source.py",
+    "line": 104,
+    "test": "test_invalid_exploded_views",
+    "contract": "Reject invalid exploded-view source declarations.\n\nGiven: An assembly and one invalid view declaration or selection.\nWhen: Load the source model.\nThen: The diagnostic code is INVALID_EXPLODED_VIEW.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_exploded_view_source.py",
+    "line": 116,
+    "test": "test_named_assembly_child_path",
+    "contract": "Resolve a named child to its exact occurrence path.\n\nGiven: A frame containing a cube and a named copy.\nWhen: Declare a manual view for Second and select assembled display.\nThen: The move uses path [0, 1] and no exploded view is active.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_exploded_view_source.py",
+    "line": 140,
+    "test": "test_repeated_parent_child_is_not_an_independent_target",
+    "contract": "Reject a child move through a repeated parent occurrence.\n\nGiven: An assembly and a linked copy of its parent.\nWhen: Load a manual view that targets a child of that copy.\nThen: The diagnostic code is INVALID_EXPLODED_VIEW.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
     "source": "tests/integration/source/test_fixed_rail_source.py",
     "line": 54,
     "test": "test_actual_fixed_rail_argument_binding",
@@ -9285,6 +9240,51 @@
     "line": 22,
     "test": "test_persistent_native_roles_and_failure_cleanup",
     "contract": "Given: A controlled native adapter and worker evidence tree.\nWhen: Reuse build, reopen separately, fail a phase, and request isolation.\nThen: Reset and trace ownership are per case, roles are independent,\n      failures retire the role, and isolated mode always closes.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_presentation_translation.py",
+    "line": 11,
+    "test": "test_presentation_is_immutable_and_order_independent",
+    "contract": "Compare annotation order and preserve the original body.\n\nGiven: A cut body with material and explicit RGB in both orders.\nWhen: Convert both bodies to IR and translate one to a command plan.\nThen: IR values agree, geometry identity is retained, and the final\n      plan carries the normalized appearance and material.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_presentation_translation.py",
+    "line": 35,
+    "test": "test_presentation_before_boolean_rejected",
+    "contract": "Reject appearance on a body consumed by a Boolean cut.\n\nGiven: An appearance-annotated Box and a cylindrical cutter.\nWhen: Translate the resulting Boolean body.\nThen: Translation raises ForgeError.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_presentation_translation.py",
+    "line": 48,
+    "test": "test_copy_source_is_annotated_before_copy",
+    "contract": "Keep source material and separate copy appearance.\n\nGiven: A PETG Box and its moved copy with an explicit RGB color.\nWhen: Translate the bodies and bind the copy command to Source.\nThen: The source retains material, the move requests a copy, and\n      the last plan entry has the copy color.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_presentation_translation.py",
+    "line": 67,
+    "test": "test_plan_explicit_copy_annotations_and_default_precedence",
+    "contract": "Resolve component defaults and explicit body annotations.\n\nGiven: Five body roots with component defaults, overrides and a copy.\nWhen: Plan the component and select its root steps.\nThen: The ordered material names and RGB colors match the expected lists.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_presentation_translation.py",
+    "line": 105,
+    "test": "test_multi_body_pattern_defaults_fail_before_execution",
+    "contract": "Reject a component default on a multi-body pattern root.\n\nGiven: A PETG component containing a two-body linear pattern.\nWhen: Plan the component's objects.\nThen: Planning raises the single-body roots diagnostic.",
     "documentation_status": "documented"
   },
   {
