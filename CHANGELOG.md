@@ -699,157 +699,158 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Added:** `Polygon2D` with named points and semantic segment/vertex names.
+- **Added:** `Polygon2D(points)` creates a closed straight-sided profile from ordered XY points, optionally mixing `(name, (x, y))` rows with unnamed points. Closure is implicit; each name labels the vertex and its outgoing edge. `segment_names()` and `vertex_names()` return ordered semantic names without a backend.
 
 ## [Step 0025] - 2026-12-01
 
 ### Public API and behavior
 
-- **Changed:** Sketch support planes and explicit through-cut extrusion behavior.
+- **Changed:** `Sketch(plane=...)` accepts a standard `Plane`, authored cardinal datum or actual `Face` reference; coordinates use the selected support frame. `Sketch.extrude(through_all=True)` authors a deferred through-all tool, which must be explicitly subtracted from the exact face-support body. Do not pass `distance` or `dir` with `through_all=True`. Finite extrusion behavior is unchanged; no implicit cut or infinite standalone body is created.
 
 ## [Step 0024] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Shape.face()` for selecting supported planar faces.
+- **Added:** `Shape.face(Faces.TOP)` selects a real planar surface by cardinal outward normal in owner coordinates and returns a `Face` reference tied to the exact Shape. Ambiguous or missing matches fail. This is not a bounds datum or CAD face index. Sketch consumption is introduced in S0025.
 
 ## [Step 0023] - 2026-12-01
 
 ### Public API and behavior
 
-- **Changed:** Unify `Shape.rotate()` call forms for an axis/angle and ordered XYZ rotations.
+- **Changed:** `Shape`, `Component` and `Occurrence` use the same rotation call forms: `rotate(Axis.Z, 45)`, `rotate(axis=Axis.Z, angle=45)` or keyword-only XYZ degrees. Mixed forms and incomplete axis/angle pairs fail. **Breaking change:** S0018–S0022 occurrence/component calls using positional XYZ values must use `rotate(x=..., y=..., z=...)` instead. Body rotation returns a new handle; component/occurrence rotation still updates the same placement handle.
 
 ## [Step 0022] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Shape.rotate()` rotates a solid.
+- **Added:** `Shape.rotate(Axis.Z, 45)` or `Shape.rotate(x=..., y=..., z=...)` rotates geometry in degrees about its authored origin, preserving the pivot, body identity and name. XYZ rotations use the owner's axes in X-Y-Z order; zero angles are a no-op. No arbitrary axis or explicit pivot is supported. Component placement is unaffected.
 
 ## [Step 0021] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Shape.copy()` makes an independent body; `rename()` supplies a body name.
+- **Added:** `Shape.copy(*, name=None)` creates an independent body from a current root, retaining the source in an active authoring context. `Shape.rename(name)` returns a new handle with unchanged geometry; assign the result for further expressions. Primitive constructors and extrusions accept `name=...`; `Shape.name` returns the authored name or `None`. These names are distinct from automatically assigned CAD identities. Unlike component copying, body copying does not share a definition.
 
 ## [Step 0020] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Shape.mirror()` mirrors a solid.
+- **Added:** `Shape.mirror(plane)` reflects a body across `Plane.XY`, `Plane.XZ` or `Plane.YZ` through its owner's origin. The reflected result replaces the source among final bodies, but preserves its CAD feature history. Component/occurrence placement is not mirrored.
 
 ## [Step 0019] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** Nested components and explicit occurrence names.
+- **Added:** Components can own nested component occurrences. `Component(name, occurrence_name=...)`, `@component(name=...)`, factory `name=...` and `copy(name=...)` distinguish definition and occurrence names. `Component.child(name)` and `Occurrence.child(name)` return read-only child references; missing or ambiguous names fail. No solver or locking is provided.
 
 ## [Step 0018] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** Place component occurrences independently.
+- **Added:** `Component` and `Occurrence` support relative `move(x=..., y=..., z=...)`, relative `rotate(x=..., y=..., z=...)` in degrees, and absolute `at(x=0, y=0, z=0, *, rotation=None)`. Omit `rotation` to preserve orientation, or supply an XYZ tuple. Methods update the same occurrence handle, not the shared definition. Copies inherit the pose at copy time; subsequent moves are independent.
 
 ## [Step 0017] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** Linked component copying, retaining a shared definition.
+- **Added:** `Component.copy()` and `Occurrence.copy()` create linked occurrences of the same definition without rebuilding geometry. Copies inherit the source pose; only identity poses are supported in this step.
 
 ## [Step 0016] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `@component` decorator for reusable model definitions.
+- **Added:** `@component` turns a model class with `build()` into a reusable component factory. Calling the decorated class authors a fresh component; declaration alone does not. Existing explicit `Component` contexts remain supported.
 
 ## [Step 0015] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Component` context for model composition.
+- **Added:** `with Component(name):` collects independent solid roots into a named component, initially with one occurrence at identity placement. It does not implicitly join them. Copying, placement, grounding and nesting are deferred.
 
 ## [Step 0014] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** Execution diagnostics and logging.
+- **Added:** `Forge.configure_logging(path, level="INFO")` enables per-session logs before model loading; `session_directory` exposes their location. CLI: `--log-dir` and `--log-level`. Logs separate readable diagnostics from SolidCraft communication. Close Forge or leave its context to finish logging. No modeling behavior or automatic geometry output changes.
 
 ## [Step 0013] - 2026-12-01
 
 ### Public API and behavior
 
-- **Changed:** Independent root bodies produce separate physical bodies rather than implicit fusion.
+- **Changed:** Scripts can declare independent root bodies without assigning a `model` variable. Each root becomes a separate physical body, not an implicit union. Existing explicit `model` scripts remain valid.
 
 ## [Step 0012] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Extrude` creates 3D geometry from planar values and sketches.
+- **Added:** Profile and `Sketch.extrude(distance, *, dir=None)` create a solid. A signed scalar follows/reverses the sketch normal, `dir=Direction.BOTH` splits total thickness equally, and a tuple gives signed extent bounds spanning zero. Independent profiles use XY; named sketches retain their plane. SolidCraft support is limited to simple closed regions and strictly nested rectangle/circle pairs; no arbitrary region picking.
 
 ## [Step 0011] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** Standalone `Sketch` and basic planar primitives.
+- **Added:** `Sketch(name="Sketch", plane=Plane.XY)` collects ordered sketch-local 2D entities and freezes on context exit. `Rectangle2D`, `Circle2D(d=...)`, planar `move()` and planar Boolean operators allow independent profile authoring. No solid or implicit Boolean is produced; independent planar material operations are inspectable intent only until S0012.
 
 ## [Step 0010] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** Surface-relative `on()` and `align()` positioning.
+- **Added:** `Shape.on(target, *, x=0, y=0)` mates the child bottom to a cardinal datum and offsets it along the target's tangent axes in mm. `Shape.align(target, child)` makes parallel or antiparallel cardinal planes coincide by translating only along the normal, without rotation. Neither method joins bodies or requires the target to be realized. Composite/noncardinal references are not supported.
 
 ## [Step 0009] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** Oriented object references and attachment.
+- **Added:** `Shape.attach(target, child)` mates named primitive references, opposing their normals and aligning their X tangents. Use `cyl.attach(box.right, cyl.bottom)` to orient and position a cylinder without joining it. References include `origin`, `center`, `top`, `bottom`, `left`, `right`, `front` and `back`; cylinder end references follow its original axis, unlike bounds anchors. The inputs are unchanged. Persistent CAD constraints, offsets and composite references are not supported.
 
 ## [Step 0008] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** Primitive `Anchor` origins and absolute body placement.
+- **Added:** `anchor=Anchor.BOTTOM` (or another bounds datum) sets a primitive's local origin. `Shape.at(x=0, y=0, z=0, *, anchor=None)` places that origin at absolute mm coordinates, replacing prior placement; an explicit primitive anchor selects another datum without changing the local origin. Composite bodies inherit the left operand's origin, and their `move()`/`at()` moves the completed body. Explicit composite anchors are not supported.
 
 ## [Step 0007] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** `Cylinder`, `Sphere`, `Axis` and `Vector` alongside the existing Box.
+- **Added:** `Cylinder(*, d, h, axis=Axis.Z)` and `Sphere(radius)` create centered solids with finite positive dimensions in mm. `Axis.X`, `Axis.Y`, `Axis.Z`, the uppercase strings `X`, `Y`, `Z` and nonzero `Vector(x, y, z)` select cylinder direction; vector magnitude does not change height. Sphere has no axis. Explicit primitive anchors are not yet supported.
 
 ## [Step 0006] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** Ordered Boolean cut and intersection using `-` and `&`.
+- **Added:** `a - b` cuts the right operand from the left; `a & b` intersects them. Operand order and nested/composite tools are retained and executed in SolidCraft. The proof covers one surviving solid, not arbitrary multi-body Boolean results.
 
 ## [Step 0005] - 2026-11-30
 
 ### Public API and behavior
 
-- **Changed:** Common `Shape` model composition and execution of composite bodies.
+- **Changed:** Existing Box, `move()` and `+`/`|` syntax can now execute connected primitive unions and translations in SolidCraft; the result is one body. The frontend retains the same modeling syntax.
+- **Added:** `--backend solidcraft --connector-fixture path` selects scripted protocol exchanges instead of a real CAD connection. Scripted execution does not produce measured CAD geometry.
 
 ## [Step 0004] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** Centered Box, relative movement and Boolean joining using `+`.
+- **Added:** `Shape.move(x=0, y=0, z=0)` records relative translation in mm; `a + b` and `a | b` author the same Boolean union. Box is centered on all three axes. These operations produce inspectable model intent only at this checkpoint: both backends reject moved/combined bodies until S0005.
 
 ## [Step 0003] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** Select `StubBackend` or a CAD backend for execution.
+- **Added:** `StubBackend()` can be supplied to `Forge.configure_backend()` or selected with `--backend stub`. It accepts a single Box and returns simulated body names and execution IDs; `backend.trace` remains readable after closing. Each new session resets IDs and trace. Measurement, CAD save and screenshot are unsupported; it is not a geometry engine. Existing SolidCraft and backend-free loading remain available.
 
 ## [Step 0002] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** Execute a Box through a SolidCraft session.
+- **Added:** `Forge.configure_backend(SolidCraftBackend())` selects SolidCraft; entering the Forge context opens a session and exiting closes it. `execute(ir)` creates the Box; `measure()`, `save(path)` and `screenshot(path, view=..., width=..., height=...)` are separate optional operations on that session. Configure the backend before opening it. CLI: `--backend solidcraft`, optionally `--save path`. Existing backend-free loading remains available; this step executes exactly one Box.
 
 ## [Step 0001] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** Load a Box model without starting a CAD backend.
+- **Added:** `Box(60, 40, 10)` authors a 60 × 40 × 10 mm box centered on the XYZ origin. `Forge().load_model(path)` loads trusted Python and returns `ModelIR` without starting a backend. The script returns a Shape directly; no public `Model` wrapper is required. `python -m forge path/to/model.py` inspects the same intent. Sphere and other shapes are not available in this snapshot.
 
 ## [Step 0000] - 2026-11-30
 
