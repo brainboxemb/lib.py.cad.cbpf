@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import re
 import shlex
 import shutil
@@ -111,11 +112,14 @@ def _run_route(
         )
         if (
             failed["tests"] != baseline["tests"]
-            or failed["failures"] != 6
+            or set(failed["failure_cases"]) != _expected_zero_failures()
+            or failed["failures"] != len(_expected_zero_failures())
             or failed["errors"]
             or any("DID NOT RAISE" not in text for text in failed["failure_messages"])
         ):
-            raise RuntimeError("Seeded regression did not fail the expected six cases")
+            raise RuntimeError(
+                f"Seeded regression failed unexpected cases: {failed['failure_cases']}"
+            )
     finally:
         validator.write_bytes(original)
     repaired = _run_test(checkout, output, python, targeted, "restored", stages)
@@ -154,6 +158,16 @@ def _seed_zero_regression(original: bytes) -> bytes:
     return original.replace(boundary, b"dimension < 0")
 
 
+def _expected_zero_failures() -> set[str]:
+    """Require every literal and symbolic zero case, for both Box owners."""
+    return {
+        f"test_invalid_dimensions[{bad}-{index}-{owner}]"
+        for bad in ("0", "symbolic-zero")
+        for index in range(3)
+        for owner in ("Box", "BoxIR")
+    }
+
+
 def _execute(
     checkout: Path,
     output: Path,
@@ -164,10 +178,15 @@ def _execute(
     expected: int = 0,
 ) -> None:
     started = time.monotonic()
+    # The disposable environment must resolve the installed guide route.
+    env = os.environ.copy()
+    env.pop("PYTHONPATH", None)
+    env.pop("PYTHONHOME", None)
     with (output / f"{name}.log").open("w", encoding="utf-8") as log:
         process = subprocess.run(
             [str(python), *command[1:]],
             cwd=checkout,
+            env=env,
             stdout=log,
             stderr=subprocess.STDOUT,
             check=False,
@@ -210,6 +229,9 @@ def _run_test(
         "failures": len(failures),
         "errors": sum(len(case.findall("error")) for case in cases),
         "failure_messages": [failure.get("message", "") for failure in failures],
+        "failure_cases": [
+            case.get("name", "") for case in cases if case.findall("failure")
+        ],
     }
     if not cases or (expected == 0 and (failures or result["errors"])):
         raise RuntimeError("Invalid targeted test report")

@@ -7,8 +7,8 @@ from contextlib import contextmanager
 from types import TracebackType
 from typing import TYPE_CHECKING
 
+from cbpf.compilation.compiler import compile_model_source
 from cbpf.ir.model import ModelIR
-from cbpf.model_compiler import compile_model_source
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.logging import Logger, get_logger
 

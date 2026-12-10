@@ -15,6 +15,8 @@ from collections.abc import Iterable
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+# This module also runs as an isolated script. Source-tooling imports stay in
+# host-only functions so the clean interpreter needs no tooling dependencies.
 _RUNNER_KEYS = (
     "ImageOS",
     "ImageVersion",
@@ -32,7 +34,7 @@ _AMBIENT_KEYS = (
 
 
 def capture(dev: str, clean: str) -> dict[str, Any]:
-    """Capture installed host/dev/clean environments; unavailable is not reusable."""
+    """Capture installed environments and source roots; unavailable is not reusable."""
     try:
         runner = runner_identity()
         script = str(Path(__file__).resolve())
@@ -44,8 +46,10 @@ def capture(dev: str, clean: str) -> dict[str, Any]:
                 ("clean", clean),
             )
         }
+        if "tooling_source" in runner:
+            _verify_source_interpreters(dev, interpreters)
         return {
-            "schema": 1,
+            "schema": 2 if "tooling_source" in runner else 1,
             "available": True,
             "runner": runner,
             "interpreters": interpreters,
@@ -100,19 +104,26 @@ def validate_squash_environment(
 
     # Require the complete capture schema. Do not ignore a kernel, package,
     # worker count or any other difference merely because the tree matches.
+    from forge_dev_tools.source_setup import SOURCE_TOOLING_ID
+
     for captured, source in ((prior, tested), (current, accepted)):
+        schema = captured.get("schema")
         if (
             set(captured) != {"schema", "available", "runner", "interpreters"}
             or type(captured["schema"]) is not int
-            or captured["schema"] != 1
+            or schema not in (1, 2)
             or captured["available"] is not True
         ):
             raise ValueError("Complete environment capture required")
         runner = captured["runner"]
         interpreters = captured["interpreters"]
+        runner_keys = {*_RUNNER_KEYS, "kernel", "native_workers"}
+        if schema == 2:
+            runner_keys.add("tooling_source")
         if (
             not isinstance(runner, dict)
-            or set(runner) != {*_RUNNER_KEYS, "kernel", "native_workers"}
+            or set(runner) != runner_keys
+            or (schema == 2 and runner["tooling_source"] != SOURCE_TOOLING_ID)
             or any(not isinstance(value, str) or not value for value in runner.values())
             or runner["GITHUB_WORKFLOW_SHA"] != source
             or not isinstance(interpreters, dict)
@@ -133,6 +144,8 @@ def validate_squash_environment(
             )
         ):
             raise ValueError("Incomplete or incorrectly bound environment capture")
+        if schema == 2:
+            _verify_source_distributions(interpreters)
 
     # The sole allowed difference is already tied to the exact commit objects
     # and identical trees above. Leave both original captures untouched.
@@ -150,14 +163,27 @@ def runner_identity() -> dict[str, str]:
     if (
         not all(runner.values())
         or not re.fullmatch(r"[a-f0-9]{40}", runner["GITHUB_WORKFLOW_SHA"])
-        or any(os.environ.get(key) for key in _AMBIENT_KEYS)
+        or any(os.environ.get(key) for key in _AMBIENT_KEYS if key != "PYTHONPATH")
     ):
         raise ValueError("Unidentified runner or ambient Python/test overrides")
-    return {
-        **runner,
-        "kernel": platform.release(),
-        "native_workers": os.environ.get("FORGE_NATIVE_WORKERS", "3"),
-    }
+    runner.update(
+        kernel=platform.release(),
+        native_workers=os.environ.get("FORGE_NATIVE_WORKERS", "3"),
+    )
+    if os.environ.get("PYTHONPATH"):
+        from forge_dev_tools.source_setup import (
+            SOURCE_TOOLING_ID,
+            qualification_packages,
+            source_path,
+        )
+
+        packages = qualification_packages(Path.cwd())
+        if os.environ["PYTHONPATH"] != source_path(packages) or not all(
+            (package / "src").is_dir() for package in packages
+        ):
+            raise ValueError("Unidentified source tooling paths")
+        runner["tooling_source"] = SOURCE_TOOLING_ID
+    return runner
 
 
 def python_identity() -> dict[str, Any]:
@@ -171,6 +197,35 @@ def python_identity() -> dict[str, Any]:
             metadata.distributions(), Path(sys.prefix).resolve()
         ),
     }
+
+
+def _verify_source_interpreters(dev: str, interpreters: dict[str, Any]) -> None:
+    """Verify actual namespace origins, not only the requested import path."""
+    _verify_source_distributions(interpreters)
+    from forge_dev_tools.source_setup import qualification_packages
+
+    expected = [
+        str((package / "src/forge_dev_tools").resolve())
+        for package in qualification_packages(Path.cwd())
+    ]
+    code = (
+        "import json, forge_dev_tools; "
+        "print(json.dumps(list(forge_dev_tools.__path__)))"
+    )
+    for python in (sys.executable, dev):
+        observed = json.loads(subprocess.check_output([python, "-c", code], text=True))
+        if observed != expected:
+            raise ValueError("Actual tooling namespace differs from the checkout")
+
+
+def _verify_source_distributions(interpreters: dict[str, Any]) -> None:
+    """Preserve the installed product and clean interpreter boundaries."""
+    for name in ("host", "dev", "clean"):
+        distributions = interpreters[name]["distributions"]
+        if any(key.startswith("forge-dev-") for key in distributions):
+            raise ValueError("Installed repository tooling on the source route")
+        if ("cbpf" in distributions) != (name != "host"):
+            raise ValueError("Incorrect installed product boundary")
 
 
 def _distributions(

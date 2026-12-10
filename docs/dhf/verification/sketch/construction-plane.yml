@@ -40,7 +40,7 @@ verifications:
     method: Exercise explicit frames on nonstandard supports and unsupported operation combinations.
     criteria:
       - Explicit frames on face and reference supports are rejected.
-      - Unsupported revolve, loft and path-pattern combinations are rejected rather than silently changing the frame.
+      - Noncoplanar revolve axes and unsupported loft and path-pattern combinations are rejected rather than silently changing the frame.
   - id: VER-FRAME-REUSABLE-INTENT
     verifies: [SPEC-FRAME-REUSABLE, SPEC-FRAME-REUSABLE-REFLECTION]
     owner: unit.legacy

@@ -1,7 +1,7 @@
 verifications:
   - id: VER-PRES-BODY-ORDER
     verifies: [SPEC-PRES-BODY, BKS-SC-PRES-ORDER]
-    owner: unit.legacy
+    owner: integration.source
     method: "Construct both annotation orders on the same Boolean body and translate."
     criteria:
       - "Both IR values agree, geometry identity is unchanged, the original remains unannotated, normalized RGB and final plan material/appearance agree."
@@ -19,13 +19,13 @@ verifications:
       - "Named, short, eight-digit and None colors raise ForgeError."
   - id: VER-PRES-FINAL
     verifies: [SPEC-PRES-BODY]
-    owner: unit.legacy
+    owner: integration.source
     method: "Annotate a body before consuming it with a Boolean cut and translate."
     criteria:
       - "Translation raises ForgeError."
   - id: VER-PRES-COPY-PLAN
     verifies: [SPEC-PRES-COPY, BKS-SC-PRES-ORDER]
-    owner: unit.legacy
+    owner: integration.source
     method: "Translate a material-annotated source and a moved copy with explicit appearance."
     criteria:
       - "Source plan retains material, the bound move requests a native copy and final plan retains the copy color."
@@ -61,7 +61,7 @@ verifications:
       - "Linked source is the exact child definition; material identity is retained and subsequent assignment fails."
   - id: VER-PRES-PRECEDENCE-PLAN
     verifies: [SPEC-PRES-COMPONENT, SPEC-PRES-COPY, BKS-SC-PRES-ROOTS]
-    owner: unit.legacy
+    owner: integration.source
     method: "Plan five directly owned roots with defaults, explicit categories and a copy."
     criteria:
       - "Ordered effective material names and appearance colors exactly match the independent expected lists."
@@ -79,7 +79,7 @@ verifications:
       - "Assignment fails with the before-exposing diagnostic."
   - id: VER-PRES-MULTIBODY-GUARD
     verifies: [SPEC-PRES-SCOPE, BKS-SC-PRES-ROOTS]
-    owner: unit.legacy
+    owner: integration.source
     method: "Plan a component default with a two-body linear pattern root."
     criteria:
       - "Planning rejects the root with the single-body roots diagnostic."

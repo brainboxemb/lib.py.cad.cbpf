@@ -2,6 +2,7 @@
 
 import pytest
 
+from cbpf.backend.solidcraft import SolidCraftBackend
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.results import (
@@ -308,3 +309,46 @@ def test_normalized_body_response_owns_immutable_native_lists():
     raw["bodies"].append("Unexpected")
     raw["changed_bodies"].clear()
     assert observed == BodyResponse(("Target", "Other"), (), ("Target",), ("Tool",))
+
+
+@pytest.mark.verifies(
+    "VER-BMIRROR-DEPENDENT-RESULT", id="TEST-BMIRROR-DEPENDENT-RESULT"
+)
+def test_exact_dependent_mirror_remove_observation():
+    """Given: One source, its mirror and a separate live body.
+    When: Validate removal that reports the surviving mirror changed.
+    Then: Accept exactly that dependent and reject unrelated mutations.
+    """
+    live = {"Source", "Mirror", "Other"}
+    response = {
+        "created_bodies": [],
+        "changed_bodies": ["Mirror"],
+        "removed_bodies": ["Source"],
+        "bodies": ["Mirror", "Other"],
+    }
+    assert (
+        SolidCraftBackend._result_bodies(
+            response, "Source", None, live, False, dependent="Mirror"
+        )
+        == ()
+    )
+    with pytest.raises(ForgeError):
+        SolidCraftBackend._result_bodies(response, "Source", None, live, False)
+    for changes in (
+        {"changed_bodies": ["Mirror", "Other"]},
+        {"removed_bodies": ["Source", "Other"], "bodies": ["Mirror"]},
+        {"created_bodies": ["New"], "bodies": ["Mirror", "Other", "New"]},
+    ):
+        with pytest.raises(ForgeError):
+            SolidCraftBackend._result_bodies(
+                {**response, **changes},
+                "Source",
+                None,
+                live,
+                False,
+                dependent="Mirror",
+            )
+    with pytest.raises(ForgeError):
+        SolidCraftBackend._result_bodies(
+            response, "Source", None, live, False, dependent="Unknown"
+        )

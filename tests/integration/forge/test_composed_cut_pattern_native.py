@@ -109,7 +109,9 @@ def test_composed_cut_pattern_saved_edits(native_case, native_session, native_qu
         finally:
             (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
 
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(output / "model.sc")})
         _verify(backend, query, 80, 3, 10, 7.5)
         # Keep the first transition as an independent sequential edit witness.

@@ -485,7 +485,7 @@ def ready_candidate(receipt, tmp_path, monkeypatch):
     monkeypatch.setattr(runner.subprocess, "check_output", lambda *a, **k: SHA)
     monkeypatch.setattr(
         runner,
-        "_checks",
+        "build_checks",
         lambda *a, **k: [
             Check(check, layer, ("unused",)) for check, layer in CHECKS.items()
         ],
@@ -583,7 +583,7 @@ def test_declined_reuse_falls_back_to_normal_runner(ready_candidate, monkeypatch
         return {"result": "passed"}
 
     monkeypatch.setattr(runner, "run_step", normal)
-    monkeypatch.setattr(runner, "_job_summary", lambda _: None)
+    monkeypatch.setattr(runner, "write_job_summary", lambda _: None)
     assert runner.run(source, selection, OTHER, "candidate")
     assert calls == ["step0089"]
     assert executions == []
@@ -802,7 +802,7 @@ def permanent_candidate(adoption_candidate, tmp_path, monkeypatch):
     )
     monkeypatch.setattr(
         runner,
-        "_checks",
+        "build_checks",
         lambda *a, **k: [
             Check(check, layer, ("unused",)) for check, layer in CHECKS.items()
         ],

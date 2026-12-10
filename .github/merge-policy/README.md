@@ -4,7 +4,7 @@ Maintainer decision 2026-12-05, issue #470. Replace the external merge adapter i
 
 The owner-only issue-comment command runs trusted main source, never PR code, with write permissions. Ordinary /merge validates the current PR head and base, exact successful Step qualification / qualify-read-only from ci.yml on the current head (and current tested PR merge tree), not Pages or Extended. A missing, skipped, neutral, failed or pending primary qualification blocks. A Markdown-only PR still needs the successful classifier/qualification job; no CAD execution is required for a docs-only change. The latest primary run wins; advisory checks cannot replace it. GitHub required checks remain authoritative; do not bypass branch protection.
 
-Temporary branches into main/dev/exp squash; direct main-to-lane or lane-to-main merges retain permanent ancestry. Preserve the existing reviewed /merge-resolved safeguards, expected SHA checks and cleanup rules. Keep the existing permanent qualification dispatch and archive policy. No changes to snapshots, modeling code or runtime. No external tool.cad.ci dependency; the implementation is repository-local and uses only the Python standard library and gh CLI.
+Temporary branches into main/dev/exp squash; direct main-to-lane or lane-to-main merges retain permanent ancestry. Preserve the existing reviewed /merge-resolved safeguards, expected SHA checks and cleanup rules. Keep the existing permanent qualification dispatch and archive policy. No changes to snapshots, modeling code or runtime. The merge implementation is repository-local and uses only the Python standard library and gh CLI.
 
 Tests: required gate success while Pages pending or failed; missing/pending/failed/skipped primary; stale PR head/base; owner-only command; squash versus permanent direction; conflict recovery and no destructive ref changes on rejection. Run fast offline governance tests inside the primary qualification job, so governance changes cannot bypass their tests and no extra workflow is required. Bootstrap on main through the existing policy; synchronize governance files onto dev through a separate reviewed PR after S96 archive acceptance, not by merging an old stable source tree into dev.
 
@@ -21,3 +21,16 @@ preserves the original execution identity. No chained reuse or historical
 acceptance in the initial scope. No change to merge authorization or
 required primary success. Main remains the trusted policy owner; review
 and normal promotion are required before activation.
+
+## Branch retirement
+
+The maintainer can request the existing shared branch cleanup by commenting
+`/cleanup-branches` on an issue or pull request. The separate
+[workflow](../workflows/branch-cleanup.yml) calls the pinned
+tool.cad.ci branch-cleanup policy; it does not replace the local merge policy.
+Only temporary branches proven integrated or matching the exact head of a
+merged pull request are eligible. Open PRs, moved tips, unique work, backups,
+the archive and permanent source/evidence/publication refs are preserved.
+The command posts the deletion and retention audit on the request. Do not
+force-move a branch to make it eligible. Unique abandoned branches need an
+explicit separate retirement decision; a closed unmerged PR is not proof.

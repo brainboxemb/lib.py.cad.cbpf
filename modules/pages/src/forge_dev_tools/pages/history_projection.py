@@ -7,10 +7,11 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from forge_dev_tools.archive import PARKED_STEPS
+from forge_dev_tools.archive import INVESTIGATIONS, PARKED_STEPS, validate_investigation
 from forge_dev_tools.pages.evidence_fetch import evidence_blobs, prefetch_evidence_text
 from forge_dev_tools.pages.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.markdown import write_page
 
 _SHA = re.compile(r"[0-9a-f]{40}")
 _STEP = re.compile(r"step[0-9]{4}")
@@ -64,6 +65,88 @@ def project_accepted_step(
     return record
 
 
+def investigation_row(step: str) -> str:
+    """Describe archived research without asserting software qualification."""
+    status = INVESTIGATIONS[step].status.capitalize()
+    return f"{status} closure | Not qualified | — | — | —"
+
+
+def project_investigation_step(
+    repo: Path,
+    repository: str,
+    step: str,
+    snapshot: str,
+    source: str,
+    evidence: str,
+    output: Path,
+) -> dict[str, str]:
+    """Project the exact closure and retained original exploratory artifacts."""
+    if output.exists() or output.is_symlink() or step not in INVESTIGATIONS:
+        raise ValueError("Invalid investigation projection")
+    record = INVESTIGATIONS[step]
+    reader = GitSource(repo)
+    if (
+        reader.revision(f"refs/tags/snapshot/{step}") != snapshot
+        or source != record.source
+        or validate_investigation(repo, step, snapshot) != evidence
+    ):
+        raise ValueError("Investigation projection identity differs")
+    root = f"https://github.com/{repository}"
+    lines = [
+        f"**{record.status.capitalize()} closure — not qualified software.**",
+        "",
+        "This is the original historical closure, not an accepted software milestone.",
+        "The original source tree and active step marker have not been changed.",
+        "",
+        f"- [Integrated closure source]({root}/commit/{source}): `{source}`",
+        f"- [Immutable archive]({root}/commit/{snapshot}): `{snapshot}`",
+        f"- [Retained evidence]({root}/tree/{evidence}): `{evidence}`",
+        "",
+        "## Original research evidence",
+        "",
+        "| Run | Result | Tested checkout | Original artifact |",
+        "| --- | --- | --- | --- |",
+    ]
+    for item in record.artifacts:
+        filename = f"run-{item.run}-artifact-{item.artifact}.zip"
+        lines.append(
+            f"| [Run {item.run}]({root}/actions/runs/{item.run}) | {item.result} | "
+            f"[{item.checkout[:12]}]({root}/commit/{item.checkout}) | "
+            f"[ZIP {item.artifact}]({root}/blob/{evidence}/{filename}) |"
+        )
+    lines.extend(
+        [
+            "",
+            "All retained ZIP digests were verified against the original evidence.",
+            "Focused passes and failed/incomplete runs are not primary qualification.",
+        ]
+    )
+    row = {
+        "step": step,
+        "snapshot": snapshot,
+        "source": source,
+        "evidence": evidence,
+        "row": investigation_row(step),
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(
+        prefix=".history-investigation-", dir=output.parent
+    ) as directory:
+        staged = Path(directory) / "projection"
+        write_page(
+            staged / "content" / step / "_index.md",
+            f"{step} — {record.status.capitalize()} closure",
+            "\n".join(lines),
+        )
+        (staged / "record.json").write_text(
+            json.dumps(row, sort_keys=True, indent=2) + "\n", encoding="utf-8"
+        )
+        if output.exists() or output.is_symlink():
+            raise ValueError("History step destination appeared during projection")
+        shutil.move(str(staged), str(output))
+    return row
+
+
 def prefetch_step_evidence(repo: Path, evidence: str, step: str) -> None:
     """Batch-fetch only missing selected-step text, not the historic build corpus."""
     if not _STEP.fullmatch(step):
@@ -80,7 +163,7 @@ def validate_accepted_step(
     evidence: str,
 ) -> None:
     """Verify exact archive identity and all primary acceptance gates."""
-    if not _STEP.fullmatch(step) or step in PARKED_STEPS:
+    if not _STEP.fullmatch(step) or step in PARKED_STEPS or step in INVESTIGATIONS:
         raise ValueError("Invalid accepted history step")
     if any(not _SHA.fullmatch(sha) for sha in (snapshot, source, evidence)):
         raise ValueError("Invalid accepted history identity")
@@ -131,6 +214,11 @@ def append_record(
         or "\n" in record["row"]
     ):
         raise ValueError("Invalid history record")
+    if step in INVESTIGATIONS and (
+        record["source"] != INVESTIGATIONS[step].source
+        or record["row"] != investigation_row(step)
+    ):
+        raise ValueError("Investigation history must not claim qualification")
     if step in records:
         if records[step] != record:
             raise ValueError(f"Existing history identity differs: {step}")

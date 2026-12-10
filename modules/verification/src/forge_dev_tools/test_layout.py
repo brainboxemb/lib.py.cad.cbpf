@@ -9,6 +9,8 @@ from typing import Any
 
 import yaml
 
+from forge_dev_tools.layout import test_config_path
+
 _LAYOUT = {
     "backend": "tests/integration/backend/solidcraft",
     "forge": "tests/integration/forge",
@@ -19,7 +21,7 @@ _LAYOUT = {
 
 def layered(step: Path) -> bool:
     """Opt in explicitly; never reinterpret an accepted historical snapshot."""
-    path = step / "qualification.yml"
+    path = test_config_path(step, "qualification.yml")
     if not path.is_file():
         return False
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -58,7 +60,8 @@ def review_inventory(step: Path) -> list[dict[str, Any]]:
     if not layered(step):
         raise ValueError("Review inventory requires layered test layout")
     rows = []
-    inventory = yaml.safe_load((step / "qualification.yml").read_text(encoding="utf-8"))
+    path = test_config_path(step, "qualification.yml")
+    inventory = yaml.safe_load(path.read_text(encoding="utf-8"))
     for path in native_modules(step).values():
         if path.parent == step / "tests/native_legacy":
             if path.name in inventory["retired"]:

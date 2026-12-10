@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from cbpf.frontend.compensation import Compensation
+from cbpf.frontend.parameters.compensation import Compensation
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.shared.diagnostics import ForgeError
 

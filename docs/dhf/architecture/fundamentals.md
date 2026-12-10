@@ -12,7 +12,7 @@ It declares three independent dimensions, constructs a Box, and places
 its bottom datum at the origin. A script need not assign a variable
 called model: the loader collects the final unconsumed roots.
 For the next modeling task, see the [shape placement and composition specification](../specifications/features/shape-composition.yml).
-The [model authoring guide](../../../model-authoring.md) explains
+The [model authoring guide](../model-authoring.md) explains
 selection of explicit roots, functions, components and instances.
 
 | Concept | Meaning for a developer |
@@ -39,5 +39,5 @@ selection of explicit roots, functions, components and instances.
 Next read the [architecture orientation](orientation.md) for ownership and
 dependency direction, then the [developer workflow](development.md).
 This orientation is not a second public API specification; use the
-current [model authoring guide](../../../model-authoring.md),
+current [model authoring guide](../model-authoring.md),
 [API](../../../api/) and relevant formal contracts for exact behavior.

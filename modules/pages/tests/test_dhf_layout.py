@@ -21,11 +21,23 @@ def test_dhf_is_the_single_current_authority(tmp_path: Path) -> None:
     docs = ROOT / "docs"
     assert {path.name for path in docs.iterdir()} == {"README.md", "dhf", "notes"}
     assert (ROOT / "api").is_dir()
+    for name in ("api-bindings.yml", "api-concepts.yml"):
+        assert (ROOT / "api" / name).is_file()
+        assert not (ROOT / name).exists()
+    assert (docs / "dhf/model-authoring.md").is_file()
+    assert not (ROOT / "model-authoring.md").exists()
+    assert (docs / "dhf/design-log.md").is_file()
+    assert not (ROOT / "design-log.md").exists()
+    for name in ("qualification.yml", "composition.yml"):
+        assert (ROOT / "tests" / name).is_file()
+        assert not (ROOT / name).exists()
     assert (docs / "dhf/changes").is_dir()
     assert not (docs / "dhf/api").exists()
     assert not (docs / "notes/specifications").exists()
     assert not (docs / "dhf/requirements").exists()
     assert (docs / "notes/archive/repository-requirements.md").is_file()
+    assert (docs / "notes/archive/infrastructure/test-migration.md").is_file()
+    assert not (ROOT / "test-migration.md").exists()
 
     operations = load_contract(ROOT)
     ids = specification_api_ids(ROOT, operations)
@@ -132,9 +144,9 @@ def test_active_documentation_map_has_resolvable_relative_links() -> None:
     paths = [
         ROOT / "AGENTS.md",
         ROOT / "README.md",
-        ROOT / "design-log.md",
-        ROOT / "model-authoring.md",
-        ROOT / "test-migration.md",
+        dhf / "design-log.md",
+        dhf / "model-authoring.md",
+        docs / "notes/archive/infrastructure/test-migration.md",
         docs / "README.md",
         dhf / "README.md",
         dhf / "changes/README.md",

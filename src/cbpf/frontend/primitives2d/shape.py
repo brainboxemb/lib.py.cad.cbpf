@@ -6,8 +6,8 @@ from copy import copy
 from typing import Self
 
 from cbpf.frontend.authoring import register, require_owned
+from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.primitives3d.shape import Shape
 from cbpf.frontend.sketch import _ACTIVE, _scope_error
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.shape import ShapeIR

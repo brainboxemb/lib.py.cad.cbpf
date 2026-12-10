@@ -11,10 +11,16 @@ verifications:
     title: Resolve units and atomic expressions
     verifies: [SPEC-PARAM-SET, BKS-SC-PARAM-SET]
     owner: unit.backend
-    method: Validate neutral edit batches and lower exact native command payloads.
+    method: Resolve neutral edit batches and translate the exact SolidCraft command payloads.
     criteria:
       - Numeric edits use the declared display unit.
       - Simultaneous changes are evaluated as one final graph and preserve symbolic references.
+  - id: VER-PARAM-SET-CYCLE
+    title: Reject a cyclic final parameter graph
+    verifies: [SPEC-PARAM-SET]
+    owner: unit.ir
+    method: Construct a ModelIR containing two edits that make independent parameters depend on each other.
+    criteria:
       - A mutually dependent final batch is rejected as cyclic before execution.
   - id: VER-PARAM-SET-INVALID
     title: Reject invalid parameter edits

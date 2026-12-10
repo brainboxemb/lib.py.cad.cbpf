@@ -48,12 +48,32 @@ def test_real_bundle_from_current_source(tmp_path, monkeypatch):
     index = json.loads((out / "index.json").read_text())
     assert index["categories"]["primitives3d"] == "api/primitives3d/index.json"
     assert index["source_sha"] == manifest["source_sha"]
-    for key in ("fundamentals", "architecture", "workflow"):
-        guide = (out / index[key]).read_text()
+    assert "Generated record paths are relative to agent/" in index["instructions"][0]
+    assert "raw evidence" in index["instructions"][0]
+    qualification = index["qualification"]
+    assert qualification["branch"] == "build/dev"
+    assert "manifest" not in qualification
+    assert "verification" not in qualification
+    assert "published_baseline" not in qualification
+    assert "no observed results" in qualification["rule"]
+    assert set(index["guides"]) == {
+        "fundamentals",
+        "architecture",
+        "workflow",
+        "software",
+        "documentation",
+        "testing",
+        "traceability",
+    }
+    assert human["guidance_source_sha"] == manifest["source_sha"]
+    assert not any("Stable Promotion" in row["title"] for row in human["architecture"])
+    for key, record in index["guides"].items():
+        guide = (out / record).read_text()
         assert human["guides"][key]["markdown"] == guide
         assert manifest["source_sha"] in guide
     workflow = (out / index["workflow"]).read_text()
-    assert "python -m pytest -q tests/unit/test_box.py" in workflow
+    assert "python -m pytest -q tests/unit/frontend/test_box.py" in workflow
+    assert "tests/unit/ir/test_box_dimensions.py" in workflow
     assert "python -m forge_dev_tools --active-step" in workflow
     category = json.loads((out / index["categories"]["primitives3d"]).read_text())
     path = category["topics"]["primitives3d.box"]["record"]
@@ -115,15 +135,17 @@ def test_dangling_navigation_rejected():
         agent_bundle._check_navigation({"index.md": "[Box](api/box.md)"})
 
 
-def test_authored_guide_links_are_pinned_and_missing_links_fail(tmp_path):
-    guide = tmp_path / "guide.md"
-    guide.write_text("# Guide")
-    (tmp_path / "folder").mkdir()
+def test_authored_guide_links_are_pinned_and_missing_links_fail():
     source = "https://github.com/example/repo/blob/" + "a" * 40
+    kinds = {"folder": "tree", "guide.md": "blob"}
     text = agent_bundle._pin_guide_links(
-        tmp_path, guide, source, "[folder](folder/) [guide](guide.md#title)"
+        "guide.md", source, "[folder](folder/) [guide](guide.md#title)", kinds.get
     )
     assert "/tree/" + "a" * 40 + "/folder" in text
     assert "/blob/" + "a" * 40 + "/guide.md#title" in text
     with pytest.raises(ValueError, match="Missing authored guide link"):
-        agent_bundle._pin_guide_links(tmp_path, guide, source, "[bad](missing.md)")
+        agent_bundle._pin_guide_links(
+            "guide.md", source, "[bad](missing.md)", kinds.get
+        )
+    with pytest.raises(ValueError, match="Missing authored guide link"):
+        agent_bundle._pin_guide_links("guide.md", source, "[bad](../x)", kinds.get)

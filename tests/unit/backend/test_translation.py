@@ -2,9 +2,21 @@
 
 import pytest
 
-from cbpf.backend.solidcraft.commands import BoxCommand
+from cbpf.backend.solidcraft.commands import BoxCommand, Command
+from cbpf.backend.solidcraft.translators import SketchTranslator
+from cbpf.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir import BodyMoveIR, BooleanIR, BoxIR, ModelIR, ShapeIR
+from cbpf.ir import (
+    BodyMoveIR,
+    BooleanIR,
+    BoxIR,
+    Circle2DIR,
+    ModelIR,
+    Rectangle2DIR,
+    ShapeIR,
+    SketchIR,
+)
+from cbpf.shared.geometry import Plane
 
 
 @pytest.mark.parametrize(
@@ -169,3 +181,51 @@ def test_composite_tool_is_not_flattened() -> None:
             "keep_tools": False,
         },
     }
+
+
+def test_specialized_box_coordinate_convention() -> None:
+    """Translate a box positioned away from the origin.
+
+    Given: A 10 x 4 x 2 mm BoxIR centered at (3, 5, 7).
+    When: Translate the primitive as a new body named Part.
+    Then: The solid.box command uses corner (-2, 3, 6) and exact dimensions.
+    """
+    command = BoxTranslator().translate(BoxIR(10, 4, 2), (3, 5, 7), "new", "Part")
+    assert command.to_dict() == {
+        "command": "solid.box",
+        "params": {
+            "length": 10,
+            "width": 4,
+            "height": 2,
+            "corner": [-2, 3, 6],
+            "operation": "new",
+            "body_name": "Part",
+        },
+    }
+
+
+def test_sketch_translation_is_an_ordered_command_list() -> None:
+    """Translate the two sketch entities in their authored order.
+
+    Given: An XY sketch with a circle at (10, 5) and a 60 x 40 mm rectangle.
+    When: Translate the sketch without running CAD.
+    Then: The command list creates the sketch, circle and rectangle, then finishes.
+    """
+    sketch = SketchIR(
+        "Plate", Plane.XY, (Circle2DIR(8, (10, 5)), Rectangle2DIR(60, 40))
+    )
+    plan = SketchTranslator().translate(sketch)
+    assert isinstance(plan, list)
+    assert all(isinstance(command, Command) for command in plan)
+    assert [command.to_dict() for command in plan] == [
+        {"command": "sketch.create", "params": {"name": "Plate", "plane": "XY"}},
+        {
+            "command": "sketch.circle.center",
+            "params": {"center": [10, 5], "diameter": 8},
+        },
+        {
+            "command": "sketch.rectangle.center",
+            "params": {"center": [0, 0], "corner": [30, 20]},
+        },
+        {"command": "sketch.finish", "params": {}},
+    ]

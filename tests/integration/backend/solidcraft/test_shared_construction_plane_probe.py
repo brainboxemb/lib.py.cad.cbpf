@@ -15,7 +15,7 @@ def test_native_shared_angled_offset_plane(native_case, native_session, native_q
     output, command = native_case("shared_angled_offset_plane")
     query = native_query
     path = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         for name, value, unit in (
             ("angle_deg", 45, "deg"),
             ("offset_mm", 3, "mm"),
@@ -89,7 +89,9 @@ def test_native_shared_angled_offset_plane(native_case, native_session, native_q
         )
         _verify(backend, query, sketch, plane, 45, 3)
         backend.save(path)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(path)})
         _verify(backend, query, sketch, plane, 45, 3)
         for angle, offset in ((-45, 3), (0, 3), (30, -5), (45, 0)):
@@ -145,7 +147,7 @@ def test_native_plane_owner_and_noncommuting_angles(
     output, command = native_case("plane_owner_and_rotation_order")
     query = native_query
     path = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         for name, value, unit in (
             ("angle_x_deg", 30, "deg"),
             ("angle_z_deg", 45, "deg"),
@@ -234,7 +236,9 @@ def test_native_plane_owner_and_noncommuting_angles(
         )
         _verify_owner(backend, query, sketch, component, 30, 45, 7, True)
         backend.save(path)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(path)})
         _verify_owner(backend, query, sketch, component, 30, 45, 7, True)
         for ax, az, elevation in ((-20, 0, 11), (0, -45, 2), (60, 30, -3)):
