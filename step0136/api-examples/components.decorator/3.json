@@ -1,0 +1,50 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "Part",
+      "objects": [
+        {
+          "geometry": {
+            "type": "box",
+            "length": 10.0,
+            "width": 6.0,
+            "height": 4.0
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "appearance": "#FF0000"
+    },
+    {
+      "type": "placement",
+      "target": 0,
+      "operation": "at",
+      "xyz": [
+        -40,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "occurrence",
+      "source": 0,
+      "inherit_pose": false
+    },
+    {
+      "type": "placement",
+      "target": 2,
+      "operation": "at",
+      "xyz": [
+        40,
+        0,
+        0
+      ]
+    }
+  ]
+}
