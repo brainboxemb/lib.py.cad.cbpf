@@ -406,12 +406,12 @@ def test_historical_tree_qualification(tmp_path: Path) -> None:
     later = reader.revision("HEAD")
     generator = SiteGenerator(reader, "owner/repo")
     assert original != later
-    assert generator._matches_step("step0001", original, later, False)
-    assert not generator._matches_step("step0001", original, later, True)
-    assert not generator._matches_step("missing", original, later, False)
+    assert generator._inputs.matches_step("step0001", original, later, False)
+    assert not generator._inputs.matches_step("step0001", original, later, True)
+    assert not generator._inputs.matches_step("missing", original, later, False)
     model.write_text("changed", encoding="utf-8")
     subprocess.run(["git", "-C", str(tmp_path), "commit", "-am", "changed"], check=True)
-    assert not generator._matches_step(
+    assert not generator._inputs.matches_step(
         "step0001", original, reader.revision("HEAD"), False
     )
 
@@ -616,9 +616,9 @@ def test_root_snapshot_preserves_historical_qualification(
     git("commit", "-m", "root")
     active = git("rev-parse", "HEAD")
     generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
-    assert generator._matches_step("step0082", legacy, active, False)
-    assert generator._step_source(active, "step0082") == archive
-    assert generator._step_source(active, "step0083") == active
+    assert generator._inputs.matches_step("step0082", legacy, active, False)
+    assert generator._inputs.step_source(active, "step0082") == archive
+    assert generator._inputs.step_source(active, "step0083") == active
     page = "\n".join(
         generator._model_results("step0083", active, {"examples/model.py"}, None, set())
     )
@@ -628,10 +628,10 @@ def test_root_snapshot_preserves_historical_qualification(
     (tmp_path / "docs/plan.md").write_text("Changed plan")
     git("add", ".")
     git("commit", "-m", "plan")
-    assert generator._matches_step("step0083", active, git("rev-parse", "HEAD"), False)
+    assert generator._inputs.matches_step("step0083", active, git("rev-parse", "HEAD"), False)
     (tmp_path / "examples/model.py").write_text("changed")
     git("commit", "-am", "changed model")
-    assert not generator._matches_step(
+    assert not generator._inputs.matches_step(
         "step0083", active, git("rev-parse", "HEAD"), False
     )
 
@@ -662,9 +662,9 @@ def test_accepted_root_history_and_current_plan(tmp_path: Path) -> None:
     git("update-ref", "refs/remotes/origin/dev", active)
     generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
 
-    assert generator._step_source(active, "step0083") == original
-    assert generator._matches_step("step0083", original, active, False)
-    assert not generator._matches_step("step0084", original, active, False)
+    assert generator._inputs.step_source(active, "step0083") == original
+    assert generator._inputs.matches_step("step0083", original, active, False)
+    assert not generator._inputs.matches_step("step0084", original, active, False)
     output = tmp_path / "site"
     generator.generate(output)
     for lane in (output, output / "dev"):

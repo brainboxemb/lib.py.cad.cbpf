@@ -104,7 +104,7 @@ def test_matrix_identifies_retained_stale_source(tmp_path: Path, monkeypatch) ->
     monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
     monkeypatch.setattr(reader, "revision", lambda ref: ref)
     generator = SiteGenerator(reader, "owner/repo")
-    monkeypatch.setattr(generator, "_matches_step", lambda *args: False)
+    monkeypatch.setattr(generator._inputs, "matches_step", lambda *args: False)
     data = generator._modeling_data(BUILD, STEP, set(artifacts), head="d" * 40)
     assert data is not None
     write_modeling_pages(tmp_path, data)
@@ -144,14 +144,14 @@ def test_specification_input_changes_mark_evidence_stale(tmp_path: Path) -> None
     qualified = commit("qualified")
     (tmp_path / "plan.md").write_text("ordinary planning notes", encoding="utf-8")
     planning = commit("planning")
-    assert generator._matches_step(STEP, qualified, planning, False)
+    assert generator._inputs.matches_step(STEP, qualified, planning, False)
     for path in inputs:
         path.write_text("initial: false\n", encoding="utf-8")
         changed = commit("changed contract")
-        assert not generator._matches_step(STEP, qualified, changed, False)
+        assert not generator._inputs.matches_step(STEP, qualified, changed, False)
         path.write_text("initial: true\n", encoding="utf-8")
         restored = commit("restored contract")
-        assert generator._matches_step(STEP, qualified, restored, False)
+        assert generator._inputs.matches_step(STEP, qualified, restored, False)
 
 
 def test_current_catalog_reuses_exact_root_model_reports(

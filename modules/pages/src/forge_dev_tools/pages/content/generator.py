@@ -8,8 +8,7 @@ from typing import Any
 from urllib.parse import quote
 
 from forge_dev_tools.agent_bundle import guide_records
-from forge_dev_tools.archive import PARKED_STEPS, archive_index_path
-from forge_dev_tools.evidence import adopted_qualification
+from forge_dev_tools.archive import PARKED_STEPS
 from forge_dev_tools.pages.content.api_pages import reader_routes, write_modeling_pages
 from forge_dev_tools.pages.content.markdown import code_block, table_cell, write_page
 from forge_dev_tools.pages.content.site_data import (
@@ -18,6 +17,7 @@ from forge_dev_tools.pages.content.site_data import (
 )
 from forge_dev_tools.pages.content.test_reports import TestReport, coverage_percent
 from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.inputs.qualification import QualificationInputs
 from forge_dev_tools.published_evidence import published_baseline
 
 
@@ -27,6 +27,7 @@ class SiteGenerator:
     def __init__(self, source: GitSource, repository: str) -> None:
         """Configure the source reader and raw artifact link owner."""
         self._source = source
+        self._inputs = QualificationInputs(source)
         self._repo = f"https://github.com/{repository}/blob"
 
     def generate(
@@ -201,20 +202,11 @@ class SiteGenerator:
         independent: bool = False,
         include_history: bool = True,
     ) -> None:
-        head = self._source.revision(f"refs/remotes/origin/{lane}")
-        build = self._source.revision(f"refs/remotes/origin/build/{lane}")
-        source_files = set(self._source.files(head)) if head else set()
-        evidence = set(self._source.files(build)) if build else set()
-        step_ids = {
-            path.split("/")[0]
-            for path in source_files | evidence
-            if re.match(r"^step[0-9]{4}/", path)
-        }
-        active = self._source.active_step(head) if head else None
-        if head and active:
-            step_ids.add(active)
-            step_ids.update(self._archive_index(head, source_files))
-        steps = sorted(step_ids)
+        inputs = self._inputs.lane(lane)
+        head, build = inputs.head, inputs.build
+        source_files, evidence = inputs.source_files, inputs.evidence
+        steps, latest = inputs.steps, inputs.latest
+        current_root, manifest = inputs.current_root, inputs.manifest
         lines: list[str] = []
         information = [
             f"Lane: **{'Stable' if lane == 'main' else 'Development'}**",
@@ -233,36 +225,10 @@ class SiteGenerator:
             information.extend(
                 ["**No qualified build is published for this lane yet.**", ""]
             )
-        latest = None
-        current_root = None
-        if build and active and f"current/{active}/manifest.json" in evidence:
-            current_root = f"current/{active}"
-            manifest = json.loads(
-                self._source.read(build, f"{current_root}/manifest.json")
-            )
-            if manifest.get("step") == active and manifest.get("result") == "passed":
-                latest = active
-            else:
-                raise ValueError("Invalid current qualification manifest")
-        if build and latest is None:
-            for step in reversed(steps):
-                manifest_path = f"{step}/manifest.json"
-                if manifest_path not in evidence:
-                    continue
-                manifest = json.loads(self._source.read(build, manifest_path))
-                gates = manifest.get("gates", {})
-                status = manifest.get("result") or (
-                    "passed"
-                    if gates and all(v == "passed" for v in gates.values())
-                    else "unavailable"
-                )
-                if status == "passed":
-                    latest = step
-                    break
         if latest and build:
             qualified_source = manifest.get("source_sha", "Unavailable")
             if current_root and f"{current_root}/adoption.json" in evidence:
-                identity = self._adopted_identity(build, current_root, manifest)
+                identity = self._inputs.adopted_identity(build, current_root, manifest)
                 qualified_source = identity["source_sha"]
                 information.extend(
                     [
@@ -520,7 +486,7 @@ class SiteGenerator:
             if gates and all(v == "passed" for v in gates.values())
             else "unavailable"
         )
-        if manifest and not self._matches_step(step, qualified, head, candidate):
+        if manifest and not self._inputs.matches_step(step, qualified, head, candidate):
             status = f"{status} (stale)"
         lines.extend(
             [
@@ -534,7 +500,7 @@ class SiteGenerator:
             source = qualified if qualified == head else None
         else:
             source = qualified or (
-                self._step_source(head, step) if not manifest else None
+                self._inputs.step_source(head, step) if not manifest else None
             )
         files = set(self._source.files(source)) if source else set()
         prefix = _source_prefix(step, files)
@@ -863,7 +829,7 @@ class SiteGenerator:
         if adopted:
             if candidate or not root.startswith("current/"):
                 raise ValueError("Adoption is restricted to current durable evidence")
-            identity = self._adopted_identity(build, root, manifest)
+            identity = self._inputs.adopted_identity(build, root, manifest)
             revision = identity["source_sha"]
             execution = identity["execution_source_sha"]
             data["execution_source_sha"] = execution
@@ -874,7 +840,7 @@ class SiteGenerator:
             result = f"Candidate — {result}; not an accepted release"
         elif adopted:
             result = f"{result} (adopted)" if revision == head else f"{result} (stale)"
-        elif not self._matches_step(
+        elif not self._inputs.matches_step(
             step, self._source.revision(revision) if revision else None, head, False
         ):
             result = f"{result} (stale)"
@@ -1007,15 +973,6 @@ class SiteGenerator:
                     ]
         return data
 
-    def _adopted_identity(
-        self, build: str, root: str, manifest: dict[str, Any]
-    ) -> dict[str, str]:
-        verification = json.loads(
-            self._source.read(build, f"{root}/tests/verification.json")
-        )
-        record = json.loads(self._source.read(build, f"{root}/adoption.json"))
-        return adopted_qualification(manifest, verification, record)
-
     def _case_evidence_links(
         self, case: dict[str, Any], step: str, build: str, evidence: set[str]
     ) -> None:
@@ -1026,68 +983,6 @@ class SiteGenerator:
             path = f"{step}/{artifact['path']}"
             if path in evidence:
                 artifact["link"] = self._link(build, path)
-
-    def _matches_step(
-        self, step: str, qualified: str | None, head: str | None, candidate: bool
-    ) -> bool:
-        if not qualified or not head:
-            return False
-        if qualified == head:
-            return True
-        if candidate:
-            return False
-        current = self._step_source(head, step)
-        if current is None:
-            return False
-        original = self._source.tree(qualified, step)
-        if original is not None:
-            tree = self._source.tree(current, step) or self._source.root_tree(current)
-            return original == tree
-        if (
-            self._source.active_step(qualified) == step
-            and self._source.active_step(current) == step
-        ):
-            return self._source.active_signature(qualified) == (
-                self._source.active_signature(current)
-            )
-        return False
-
-    def _archive_index(self, head: str, files: set[str]) -> dict[str, dict[str, str]]:
-        path = archive_index_path(files)
-        if path is None:
-            return {}
-        data = json.loads(self._source.read(head, path))
-        if data.get("schema") != 1 or data.get("archive") != "archive/steps":
-            raise ValueError("Invalid historical snapshot index")
-        return {
-            name: row
-            for name, row in data["steps"].items()
-            if re.fullmatch(r"step[0-9]{4}", name)
-        }
-
-    def _step_source(self, head: str | None, step: str) -> str | None:
-        if not head:
-            return None
-        if self._source.tree(head, step):
-            return head
-        files = set(self._source.files(head))
-        active = self._source.active_step(head)
-        if active is None:
-            return None
-        if step == active:
-            return head
-        if step > active:
-            return None
-        row = self._archive_index(head, files).get(step)
-        if row:
-            revision = self._source.revision(row["commit"])
-            if revision and self._source.root_tree(revision) == row["tree"]:
-                return revision
-            return None
-        revision = self._source.revision(f"refs/tags/snapshot/{step}")
-        if revision and self._source.active_step(revision) == step:
-            return revision
-        return None
 
     def _project_document_links(
         self, text: str, revision: str, path: str, files: set[str]

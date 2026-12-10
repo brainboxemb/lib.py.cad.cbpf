@@ -127,15 +127,15 @@ def test_dhf_contract_changes_invalidate_retained_evidence(tmp_path: Path) -> No
     note.parent.mkdir()
     note.write_text("working notes")
     planning = commit("notes only")
-    assert generator._matches_step("step0094", accepted, planning, False)
+    assert generator._inputs.matches_step("step0094", accepted, planning, False)
     for path in (requirement, spec, verification):
         original = path.read_text()
         path.write_text("changed")
         changed = commit("changed formal source")
-        assert not generator._matches_step("step0094", accepted, changed, False)
+        assert not generator._inputs.matches_step("step0094", accepted, changed, False)
         path.write_text(original)
         restored = commit("restored formal source")
-        assert generator._matches_step("step0094", accepted, restored, False)
+        assert generator._inputs.matches_step("step0094", accepted, restored, False)
 
 
 def test_active_documentation_map_has_resolvable_relative_links() -> None:

@@ -102,3 +102,14 @@ checks, and all existing assertions. Move the pure contiguous-step
 test to its new owner and prove that importing the history publisher
 no longer loads SiteGenerator. Add the package to the existing history
 workflow path filter; do not change commands, jobs or permissions.
+
+## Sixth bounded implementation slice
+
+Separate the permanent lane source/evidence selection and the four source
+identity operations from SiteGenerator into `inputs/qualification.py`.
+The existing Git reader remains the source of exact revision data. Preserve
+current qualification precedence, historical fallback, signature and tree
+comparison, adoption validation, and all existing rejection behavior.
+Content generation consumes a selected lane record. Retain the existing
+source/evidence and rendered output assertions and add focused input tests.
+No cache, new qualification policy, workflow or public CAD behavior.

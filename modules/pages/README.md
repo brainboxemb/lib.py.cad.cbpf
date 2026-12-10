@@ -97,8 +97,9 @@ pages/
   inputs/
     lane_identity.py      # shared input names and pure identity checks
     test_evidence.py      # read-only claim and matching evidence retrieval
+    qualification.py      # historical source and current qualification selection
   content/
-    generator.py          # SiteGenerator, still includes evidence selection
+    generator.py          # SiteGenerator, consumes selected qualification inputs
     api_pages.py          # API and reader navigation
     specification_pages.py
     markdown.py
