@@ -3,9 +3,11 @@ symbol: cbpf.Anchor
 group: Geometric values
 value_type: enum
 description: |
-  Select the minimum, midpoint or maximum of the oriented bounds on each axis.
-  Primitive placement preserves this datum for literal and symbolic dimensions.
-  Associative shape-to-shape references are a separate contract.
+  Choose a point on a body's bounding box as its local origin. Along each axis, select the minimum, midpoint or maximum coordinate. These combinations identify the center, face centers, edge midpoints and corners of the bounding box.
+
+  For example, Anchor.BOTTOM places the origin at the center of the bottom face. Anchor.FRONT_BOTTOM_LEFT places it at the minimum X, Y and Z coordinates. The bounding-box point need not lie on a curved surface.
+
+  When a primitive is resized using parameters, its selected point remains fixed if the placement is unchanged. For relationships between two bodies, use their named references instead.
 values:
   - name: CENTER
     value: "center"

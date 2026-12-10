@@ -2,7 +2,12 @@ id: geometry.plane
 symbol: cbpf.Plane
 group: Geometric values
 value_type: enum
-description: Select a right-handed standard sketch frame or derive a reusable construction plane. Sketch coordinates are local to the plane.
+description: |
+  Choose a standard right-handed coordinate system for a sketch. Sketch X and Y coordinates are measured within this plane. The normal is perpendicular to the plane and determines the positive extrusion direction.
+
+  For Plane.XZ, local X follows the owning X axis and local Y follows the owning Z axis. Its positive normal therefore points along negative Y of the owning coordinate system. Right and Up follow the local X and Y directions, independently of the camera.
+
+  Use move and rotate to derive a reusable construction plane from a standard plane.
 values:
   - name: XY
     value: "XY"
@@ -26,7 +31,7 @@ usage:
       with Sketch(plane=Plane.XZ) as sketch:
           Path2D([Start(0, 0), Right(20), Up(10), Close()])
       model = sketch.extrude(8, dir=Direction.BOTH)
-  - description: Reuse an immutable translated and rotated owner-local plane.
+  - description: Reuse a translated and rotated plane.
     code: |
       from cbpf import Parameter, Plane, Rectangle2D, Sketch
 

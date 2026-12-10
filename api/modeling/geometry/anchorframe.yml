@@ -2,7 +2,10 @@ id: geometry.anchorframe
 symbol: cbpf.AnchorFrame
 group: Geometric values
 value_type: dataclass
-description: A fixed component-local attachment origin with orthonormal Z rotation axis and X clocking direction.
+description: |
+  Define a fixed attachment coordinate system in a component. Origin specifies its position in millimeters. The Z vector defines the axis of rotation; the X vector fixes the angular orientation around that axis.
+
+  Supply finite numeric XYZ tuples. X and Z must be perpendicular unit vectors. Y is determined from Z cross X to form a right-handed coordinate system. For example, z=(1, 0, 0) defines a hinge axis along the component's X direction.
 usage:
   - description: Define the original hinge axis and clocking.
     code: |

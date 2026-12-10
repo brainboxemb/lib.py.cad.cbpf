@@ -2,6 +2,10 @@ id: geometry.vector
 symbol: cbpf.Vector
 group: Geometric values
 value_type: dataclass
+description: |
+  Represent a Cartesian vector using three finite numeric components X, Y and Z. The components are not angles.
+
+  For example, Vector(1, 1, 0) points diagonally in the XY plane. The vector retains its magnitude, but operations that require only a direction normalize it to unit length. Vector(2, 2, 0) therefore specifies the same direction. A zero vector is valid as a value but cannot specify a direction.
 usage:
   - description: Orient a cylinder diagonally.
     code: |

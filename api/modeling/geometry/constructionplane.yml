@@ -2,7 +2,14 @@ id: geometry.constructionplane
 symbol: cbpf.ConstructionPlane
 group: Geometric values
 value_type: dataclass
-description: Immutable plane derived from a standard Plane with owner-local translations and ordered rotations. Create through Plane.move or Plane.rotate.
+description: |
+  Define a reusable plane by translating or rotating one of the standard planes. Create it using Plane.move or Plane.rotate.
+
+  **Translation.** Move offsets are measured in millimeters along the owning coordinate system's X, Y and Z axes, not along the rotated plane axes. Successive translations are added.
+
+  **Rotation.** Angles are in degrees. Each rotate call applies X, then Y, then Z rotation about the plane's own origin. Successive calls retain their order.
+
+  Coordinates and angles may contain parameter expressions. Each call returns a new plane without changing the original, so the same plane definition can be reused for sketches and supported body operations.
 usage:
   - description: Reuse the same plane value for different sketches or a body reflection.
     code: |

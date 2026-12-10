@@ -109,3 +109,14 @@ The existing signatures and example code are unchanged. No product
 implementation or test assertion changed. The candidate now has 45 of
 184 non-category API entries rewritten; 139 remain. Final qualification
 and visual review are still required.
+
+## Geometry values
+
+Rewrite the eleven geometry definitions and their reader-facing usage
+labels. Explain coordinate systems, bounding boxes, attachment frames,
+vector direction, construction-plane translation and rotation, extrusion
+direction, named references and supported edge/face selections. Review
+shared geometry implementations and the existing usage examples. Keep
+all enum values, aliases, identifiers and example code unchanged.
+The candidate now has 56 of 184 non-category entries rewritten.
+128 entries remain for source revision; all final visual checks remain.

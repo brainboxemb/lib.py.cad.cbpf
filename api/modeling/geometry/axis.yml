@@ -2,10 +2,10 @@ id: geometry.axis
 symbol: cbpf.Axis
 group: Geometric values
 value_type: enum
-description: >
-  Select a positive Cartesian direction in the applicable frame. Unary minus
-  returns the opposite unit Vector for operations accepting Vector. Operations
-  requiring Axis alone retain their existing contract.
+description: |
+  Select one of the positive Cartesian directions in the coordinate system of the operation. Axis.X, Axis.Y and Axis.Z are unit directions.
+
+  Use a leading minus sign, such as -Axis.Z, to obtain a Vector pointing in the opposite direction. This is valid for operations accepting Vector. Operations accepting only Axis require one of the three positive directions.
 values:
   - name: X
     value: "X"
