@@ -10,12 +10,12 @@ from forge_dev_tools.pages import (
     doc_compose,
     doc_projection,
     git_source,
-    lane_workflow,
     prepare_checkout,
     publish,
     site_build,
 )
 from forge_dev_tools.pages.publication import documents
+from forge_dev_tools.pages.workflow import lanes
 
 REPOSITORY = "owner/repo"
 SOURCE = "a" * 40
@@ -33,7 +33,7 @@ def test_generate_prepares_exact_lane_before_projection(
     reader = Mock()
     monkeypatch.setattr(git_source, "GitSource", Mock(return_value=reader))
 
-    lane_workflow.generate_documents(
+    lanes.generate_documents(
         tmp_path, REPOSITORY, "dev", current_only=current_only
     )
 
@@ -57,7 +57,7 @@ def test_publish_documents_returns_exact_shas(
     monkeypatch.setattr(documents, "accept_projection", accept)
     output = tmp_path / "outputs"
     projection = tmp_path / "lane-documents"
-    lane_workflow.publish_documents(
+    lanes.publish_documents(
         tmp_path, REPOSITORY, "dev", projection, output, current_only=True
     )
     accept.assert_called_once_with(
@@ -68,7 +68,7 @@ def test_publish_documents_returns_exact_shas(
     accept.return_value = (SOURCE, "not-a-sha")
     output.unlink()
     with pytest.raises(ValueError, match="identity"):
-        lane_workflow.publish_documents(
+        lanes.publish_documents(
             tmp_path, REPOSITORY, "dev", projection, output, current_only=True
         )
     assert not output.exists()
@@ -92,7 +92,7 @@ def test_render_preserves_inputs_and_outputs(
     monkeypatch.setattr(site_build, "render_lane", operations.render)
     output = tmp_path / "outputs"
     projection = tmp_path / "build/projection"
-    lane_workflow.render_documents(
+    lanes.render_documents(
         tmp_path,
         REPOSITORY,
         lane,
@@ -149,7 +149,7 @@ def test_publish_rejects_bad_scope_before_atomic_write(
     if has_history:
         (tmp_path / "history").mkdir()
     with pytest.raises(ValueError):
-        lane_workflow.publish_site(
+        lanes.publish_site(
             tmp_path, tmp_path, lane, refs, scope, current_only=current_only
         )
     writer.assert_not_called()
@@ -172,7 +172,7 @@ def test_publish_passes_valid_scope_to_existing_atomic_publisher(
         for route in ("history", "steps"):
             (tmp_path / route).mkdir()
             (tmp_path / route / "index.html").touch()
-    lane_workflow.publish_site(
+    lanes.publish_site(
         tmp_path, tmp_path, lane, json.dumps(REFS), scope, current_only=current_only
     )
     writer.assert_called_once_with(

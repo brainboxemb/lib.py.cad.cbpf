@@ -119,9 +119,12 @@ pages/
   verification/
     search.py             # combined and independent search-index checks
   *_audit.py              # remaining output verification
-  lane_workflow.py        # stable selected-source/trusted command
+  workflow/
+    lanes.py              # current lane operation adapter
+    preview.py            # read-only PR preview adapter
+  lane_workflow.py        # stable selected-source/trusted CLI
   test_lane.py            # stable cross-revision TEST driver
-  preview_workflow.py     # PR preview adapter
+  preview_workflow.py     # stable PR preview CLI
   claim_notification.py  # Actions event adapter
   hosting.py              # hosting refresh adapter
 ```
@@ -164,6 +167,11 @@ supported paths. Both checkout preparation and `SiteGenerator` use the
 same archive-owned rule. The current CLI, schema, output, security
 boundaries and historical input handling remain unchanged.
 
+The ordinary workflow adapters now have their own package. The original
+command modules are retained as entrypoints for trusted MAIN and older
+selected source revisions. The separately copied TEST driver and the
+standalone notification/hosting scripts retain their existing paths and
+implementation until their execution interfaces can be reviewed together.
 The renderer delegates search-output verification to its own package.
 The independent document publisher accepts producer artifacts without
 importing the content generator. The combined legacy refresh retains its

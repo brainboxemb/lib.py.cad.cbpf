@@ -140,3 +140,15 @@ The existing combined-renderer cache includes the renderer file digest;
 this refactor invalidates that key naturally, without weakening reuse
 validation or modifying already published history. Apply the reported
 Ruff formatting corrections in the earlier selection tests.
+
+## Ninth bounded implementation slice
+
+Group the ordinary lane and preview adapters under `pages/workflow`.
+Their original module commands are selected-source/trusted execution
+interfaces: retain these as compatibility entrypoints. Move the existing
+adapter code verbatim and use its new owner from tests. The copied
+`test_lane.py` driver and the separately invoked notification and hosting
+scripts stay in place; a candidate checkout may predate the new package.
+Do not change workflow commands, permissions, scheduling or the producer
+and publisher boundary. Prove the existing command paths dispatch to
+the grouped adapters.
