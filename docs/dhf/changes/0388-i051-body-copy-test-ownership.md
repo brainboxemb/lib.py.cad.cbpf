@@ -15,3 +15,7 @@ The flat body-name module mixes authored copy histories, translated plans and Fo
 5. Record observed acceptance in the existing plan. No change to product, CAD selection, runtime, qualification gates, S136 or accepted snapshots. The full primary total remains 2,934; no speedup is claimed.
 
 This scope does not overlap I049 or I050. The embedded connector module is deliberately deferred because #645 modifies it.
+
+## Draft checkpoints
+
+Draft 48521157737 reported one Ruff format difference: a blank line after the added docstring before the nested scripted Session class. Applied that exact formatting correction; no executable change. Draft 48521393664 then refused a stale PR checkout because I049 integrated concurrently. The five I049 changed paths do not overlap this package. Synchronize the issue branch to `003e37e3` and repeat cheap feedback. The existing public ForgeError and backend StubConnector imports are exact reexports of the direct classes already imported by the destination unit module.
