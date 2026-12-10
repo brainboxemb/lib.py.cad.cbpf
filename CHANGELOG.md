@@ -615,85 +615,88 @@ signature-level compatibility audit of those steps is not available.
 
 ### Dependencies and compatibility
 
-- **Changed:** Qualified SolidCraft 0.53.
+- **Changed:** Qualified SolidCraft 0.53.0 in place of 0.50.0 using runtime container v0.3.10. Modeling and application APIs are unchanged; standalone transport now handles server notifications separately from replies. Keep original saved 0.50.0 files if older runtime compatibility is needed: new 0.53 saves use design format 76 and require 0.53 or newer. `chamfer(flip=True)` remains unsupported; plugin-host qualification is separate.
 
 ## [Step 0039] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** Embedded connector support for execution through a host-supplied connector.
+- **Added:** `SolidCraftBackend(connector=EmbeddedConnector(host_run))` executes through a synchronous host callback accepting a CAD command name and JSON arguments and returning JSON. No subprocess or MCP handshake is needed in embedded mode. Opening/closing the guest scope does not create, reset or close the host document. File save and screenshot are unsupported through this connector; the host owns persistence, permissions and rollback. This does not claim complete plugin-host qualification.
 
 ## [Step 0038] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** **Breaking change:** `Forge.load_model(source, *, filename=None)` compiles trusted Python source text or bytes rather than reading a path. Use `Forge.load_file_model(path)` for filesystem input.
+- **Changed:** **Breaking change:** `Forge.load_model(source, *, filename=None)` now accepts trusted Python source text or bytes rather than a path. Migrate filesystem callers to `Forge.load_file_model(path)`. `filename` labels diagnostics (default `<model>`) without opening a file. No path guessing or compatibility alias; both loading methods use the same compiler.
 
 ## [Step 0037] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** `Shape.chamfer()` for equal and asymmetric chamfers on supported edges.
+- **Added:** `Shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL)` bevels selected edges. A second positive setback enables an asymmetric chamfer; both distances may be scalar expressions. Uses the same selection as fillet. `flip=True` is rejected by SolidCraft 0.50.0 because reversed bevel orientation is not qualified. No automatic tangent chaining.
 
 ## [Step 0036] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** `Shape.fillet()`, `Edges` and cardinal aliases `TOP`, `BOTTOM`, `LEFT`, `RIGHT`, `FRONT`, `BACK` for supported edge rounding and selection.
+- **Added:** `Shape.fillet(radius, *, edges=Edges.VERTICAL)` rounds selected edges using a positive radius in mm, including supported scalar expressions. `Edges` and cardinal aliases `TOP`, `BOTTOM`, `LEFT`, `RIGHT`, `FRONT`, `BACK` select supported owner-relative vertical/horizontal/parallel/all edges, cardinal pairs and face boundaries. Explicit XYZ picks are also accepted. Curved horizontal membership requires actual planar evidence; no automatic tangent chaining.
 
 ## [Step 0035] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** `Feature`, `feature()`, and `Shape.linear_pattern()`, `rectangular_pattern()`, `circular_pattern()` and `path_pattern()` for body and named-feature patterns.
+- **Added:** `feature(name)` names exactly one cut in the source history as a `Feature` reference; construct cutter geometry before entering the context. `Shape.linear_pattern()`, `rectangular_pattern()`, `circular_pattern()` and `path_pattern()` accept `feature=...` to repeat that cut; without it they copy bodies and produce a terminal multi-body result. Counts include the original. No per-instance suppression or feature configuration is supported. `path_pattern(path=..., count=..., spacing=..., feature=None)` requires a completed principal-plane sketch with one unrounded closed Polygon2D or Path2D contour; copies keep their orientation.
 
 ## [Step 0034] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** Exact sketch-profile selection through `SketchProfileSelection` and the existing sketch selection interface.
+- **Added:** `Sketch.extrude(..., profiles=[(x,y), ...])` selects exact closed material regions containing local points. Nested boundaries distinguish disk and surrounding region; the points are not selection radii. A rectangular single-circle grid's `select(indices)` and `exclude(indices)` return a `SketchProfileSelection` usable as `profiles=...`. These select fixed initial zero-based positions without suppressing curves; new positions are not added after edits and deleted curves can invalidate the feature. Circular/mixed selectors are deferred.
 
 ## [Step 0033] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** Associative `SketchPattern` operations and suppression.
+- **Added:** `Sketch.linear_pattern(source, count=..., spacing=..., direction=Axis.X, alignment="right", reversed=False)` and `rectangular_pattern(source, count=(nx, ny), spacing=..., alignment=..., reversed=..., suppress=None)` create associative rows/grids in sketch coordinates. Counts include the original and may be symbolic; grid spacing accepts one pitch or an X/Y pair. `Sketch.circular_pattern(source, count=..., center=None, angle=360, ...)` uses a fixed local center (origin by default); full turns divide by count, partial turns by count minus one. `Sketch.mirror(source, axis)` creates constrained copies across local X or Y.
+- **Added:** Rectangular single-circle grids support `suppress=[(i,j), ...]` for initial generated positions, using construction geometry. Seed suppression and chaining suppressed grids are rejected. Suppression survives edits only while the generated curves survive; deleted/recreated positions lose it. The archived API uses shared or paired alignment/reversal rather than separate second-axis keywords.
 
 ## [Step 0032] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** Object-oriented model authoring and editable component parameters.
+- **Added:** Explicit local `model = Plate(...)` roots decorated with `@component` expose reachable public numeric class fields or constructor inputs as editable parameters. Ordinary nested component defaults remain fixed; passed symbolic inputs retain identity. Use `Parameter("left__depth_mm", 40)` for a separately named child-local value. Linked copies share definition parameters; distinct names must be globally unique. Automatic include/alias/wildcard publication and body-only class roots are deferred.
 
 ## [Step 0031] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** Function-root parameter binding and `num()` for numeric evaluation.
+- **Added:** An explicit module-level `model = local_function(...)` binds a plain local function's arguments, defaults and overrides as editable inputs when numeric and geometry-reachable. Ordinary helpers remain ordinary Python; existing Parameter identity is retained. Bare calls, imported/decorated functions and variadic roots do not select this mode.
+- **Changed:** **Breaking change:** `num()` replaces `pv()` without an alias. Replace imports and calls to `pv` with `num`. It evaluates in canonical mm/degrees without changing the source expression. Public assignments of its result can create a separate editable parameter; use a private or uppercase variable for a fixed Python value.
 
 ## [Step 0030] - 2026-12-01
 
 ### Public API and behavior
 
-- **Changed:** Allow geometry to depend on parameter expressions instead of only fixed values.
+- **Changed:** Scalar expressions can drive planar dimensions, polygon/path coordinates and corner radii, scalar extrusion distances and supported translations and rotations. Authored units are retained in the parameter table; arithmetic and `pv()` use canonical mm/degrees. Symbolic interval bounds, symbolic anchors and origin-dependent placement after symbolic movement remain deferred.
+- **Added:** `CADMath` functions `min`, `max`, `sqrt`, `abs`, `round`, `floor` and `atan` retain symbolic dependencies. `sqrt`, `round` and `floor` require unitless input; `atan` returns degrees. CADMath rounding uses half-away-from-zero at ties, not Python's built-in rounding rule.
 
 ## [Step 0029] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Parameter` and the foundational scalar expression interface.
+- **Added:** `Parameter(name, value, *, unit=None)` and direct public numeric module assignments define symbolic values. Only geometry-reachable declarations become editable parameters; leading underscores and uppercase constants are not automatically published. `pv()` takes a numeric snapshot; `half()` and `midpoint()` retain dependencies. Centered Box, Cylinder and Sphere dimensions support lengths in mm and unitless scaling. Non-center symbolic anchors, sketches, transforms, non-mm unit conversion and component-local scopes are deferred. Editing a saved parameter does not rerun Python.
 
 ## [Step 0028] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Path2D` with `Start`, `LineTo`, `LineBy`, directional line helpers, `ArcTo`, `ArcBy` and `Close` to define closed contours. General open paths and center/tangent arc forms are not included.
+- **Added:** `Path2D(elements)` authors one closed contour with `Start`, `LineTo`, `LineBy`, `Left`, `Right`, `Up`, `Down`, `ArcTo`, `ArcBy` and `Close`. `ArcTo(through=..., end=..., name=None)` uses absolute sketch coordinates for a three-point arc; `ArcBy` uses relative coordinates. Named segments and corner radii share the Polygon2D contour model. Open paths and center/tangent arc forms are not included.
 
 ## [Step 0027] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** Per-vertex radius in `Polygon2D` points rounds line-to-line corners; impossible radii are rejected by SolidCraft.
+- **Added:** `Polygon2D(points)` accepts `(x, y, radius)` rows and named `(name, (x, y, radius))` rows. The radius rounds the theoretical line-to-line corner with a tangent arc; each radius is independent and semantic vertex/segment names survive. Existing XY rows remain valid. Impossible radii are rejected rather than reduced automatically.
 
 ## [Step 0026] - 2026-12-01
 
