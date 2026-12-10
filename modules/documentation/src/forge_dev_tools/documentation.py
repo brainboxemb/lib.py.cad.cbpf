@@ -141,6 +141,8 @@ def generate(step: Path, output: Path) -> None:
                         and value.value is not None
                     ]
             elif entry["value_type"] == "dataclass":
+                # Older snapshots have no separate geometry description.
+                entry["description"] = concept.get("description", entry["description"])
                 if not fields or not any(
                     "dataclass" in str(item.value) for item in obj.decorators
                 ):

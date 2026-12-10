@@ -2,7 +2,7 @@
   "id": "components.drawing-revision",
   "name": "DrawingRevision",
   "form": "constructor",
-  "summary": "Describe a revision row for a drawing.",
+  "summary": "Define one revision row for a drawing.",
   "parameters": [
     {
       "name": "revision",
@@ -42,7 +42,7 @@
     }
   ],
   "returns": "DrawingRevision",
-  "description": "Construct an immutable drawing revision presentation value.",
+  "description": "Record the revision identifier, description, designer, checker and date as text. Supply at least one nonempty field. Set hidden=True if the row should be retained but not displayed on the sheet.\n\nPass the returned DrawingRevision to with_drawing(revision=...). These values describe drawing revision information, not a change to the part geometry.",
   "return_description": "The DrawingRevision value.",
   "usage": [
     {

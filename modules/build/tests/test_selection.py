@@ -57,6 +57,38 @@ def test_selection(tmp_path: Path) -> None:
         select(tmp_path, "dev", False)
 
 
+def test_root_marker_owns_qualification_selection(tmp_path: Path) -> None:
+    (tmp_path / "pyproject.toml").touch()
+    marker = tmp_path / "step.txt"
+    marker.write_text("step0137\n")
+    config = tmp_path / "ci.yml"
+    content = "schema: 1\nlayers: [static, unit, docs, integration, backend]\n"
+    config.write_text(content)
+    full = select(tmp_path, "dev", False, active_step=True)
+    assert full.steps == {
+        "step0137": ["static", "unit", "docs", "integration", "backend"]
+    }
+    assert full.mode == "qualification" and full.scope == "active-step"
+    draft = select(tmp_path, "dev", False, auto_focus=True)
+    assert draft.steps == {"step0137": ["static", "unit", "docs"]}
+    explicit = select(
+        tmp_path, "dev", False, selected_steps=["step0137"], selected_layers=["unit"]
+    )
+    assert explicit.steps == {"step0137": ["unit"]}
+    for mixed in (
+        "active_step: step0137\n",
+        "active_steps: [step0137]\n",
+        "steps: {step0137: [unit]}\n",
+    ):
+        config.write_text(content + mixed)
+        with pytest.raises(ValueError, match="Choose root layers"):
+            select(tmp_path, "dev", False, active_step=True)
+    config.write_text(content)
+    marker.unlink()
+    with pytest.raises(ValueError, match="require step.txt"):
+        select(tmp_path, "dev", False, active_step=True)
+
+
 def test_explicit_and_missing_focus(tmp_path: Path) -> None:
     for name in ("step0001", "step0003"):
         owner = tmp_path / name

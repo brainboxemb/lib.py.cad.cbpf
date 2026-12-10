@@ -3,11 +3,11 @@
   "name": "show_assembled",
   "form": "method",
   "receiver": "assembly",
-  "summary": "Display the physical assembled positions again.",
+  "summary": "Display the physical assembled positions.",
   "parameters": [],
   "returns": "Assembly",
-  "description": "Select assembled presentation without removing named view definitions.",
-  "return_description": "The same final Assembly handle.",
+  "description": "Select the original physical assembly placement for display. Previously defined exploded views are retained and can be selected again by name.\n\nThis changes presentation only; the geometry, occurrence placements and mechanical joints are not changed.",
+  "return_description": "The same final assembly.",
   "usage": [
     {
       "description": "On an assembly with named exploded views, select the assembled presentation without deleting those views.",

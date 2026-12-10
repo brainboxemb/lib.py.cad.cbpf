@@ -4,13 +4,15 @@ form: method
 receiver: component
 summary: Attach to a stationary sibling with a persistent revolute joint.
 description: |
-  Use fixed local AnchorFrame values or named frames supplied by a component's
-  anchors() method. The parent stays fixed; the receiver moves natively.
-  Currently only explicit kind="revolute" is supported. Joint chains, copying
-  attached assemblies, symbolic frames, topology references and explicit
-  child placements are deferred. align and on remain geometric placement.
+  Create a mechanical joint between two completed sibling occurrences. The target stays stationary during attachment and the receiving occurrence is the moving member. Specify kind="revolute" explicitly; this is the only supported joint type.
+
+  **Joint frames.** Supply fixed AnchorFrame values in the local coordinate systems of the two components, or names of frames provided by their anchors() methods. Parent identifies the stationary frame; child identifies the moving frame.
+
+  **Angle and limits.** Value is the initial angle in degrees. Optional limits specify the minimum and maximum permitted angles. Flip reverses the mating orientation. The joint name must be unique within its owner.
+
+  Unlike align and on, attach creates a persistent revolute joint in SolidCraft. Joint chains, copying attached assemblies, parameter-dependent frames, topology references and explicitly placed moving members are not supported.
 usage:
-  - description: Create the original native hinge relationship.
+  - description: Create a hinge with a revolute joint.
     code: |
       moving.attach(
           fixed, parent="hinge_axis", child="hinge_axis", kind="revolute",
@@ -20,14 +22,14 @@ parameters:
   - {name: target, type: "Component | Occurrence", description: Stationary sibling occurrence.}
   - {name: parent, type: "str | AnchorFrame", kind: keyword-only, description: Target component-local frame.}
   - {name: child, type: "str | AnchorFrame", kind: keyword-only, description: Moving component-local frame.}
-  - {name: kind, type: str, kind: keyword-only, description: Explicit revolute kind.}
+  - {name: kind, type: str, kind: keyword-only, description: Joint type; use revolute.}
   - {name: value, type: float, kind: keyword-only, default: 0, description: Initial angle in degrees.}
-  - {name: limits, type: "tuple[float, float] | None", kind: keyword-only, default: null, description: Optional ordered angular limits.}
-  - {name: flip, type: bool, kind: keyword-only, default: false, description: Override native mating orientation.}
+  - {name: limits, type: "tuple[float, float] | None", kind: keyword-only, default: null, description: Optional minimum and maximum angles in degrees.}
+  - {name: flip, type: bool, kind: keyword-only, default: false, description: Reverse the mating orientation.}
   - {name: name, type: str, kind: keyword-only, default: Revolute, description: Unique joint name.}
 returns: Component
-return_description: The same moving occurrence handle.
+return_description: The same moving occurrence with its joint.
 examples:
-  - name: Native Hinge
+  - name: Hinge with revolute joint
     file: examples/hinge/model.py
     expected_file: examples/hinge/expected-ir.yml

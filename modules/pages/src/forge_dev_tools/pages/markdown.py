@@ -12,13 +12,15 @@ def write_page(
     *,
     exclude_sidebar: bool = False,
     exclude_search: bool = False,
+    page_type: str | None = None,
 ) -> None:
     """Write one Markdown page with the existing Hugo front matter."""
     path.parent.mkdir(parents=True, exist_ok=True)
     sidebar = "sidebar:\n  exclude: true\n" if exclude_sidebar else ""
     search = "excludeSearch: true\n" if exclude_search else ""
+    content_type = f"type: {json.dumps(page_type)}\n" if page_type else ""
     path.write_text(
-        f"---\ntitle: {json.dumps(title)}\n{sidebar}{search}---\n\n{body}\n",
+        f"---\ntitle: {json.dumps(title)}\n{sidebar}{search}{content_type}---\n\n{body}\n",
         encoding="utf-8",
     )
 

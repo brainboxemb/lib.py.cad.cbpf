@@ -1,13 +1,13 @@
 id: features.loft
 name: Loft
 form: function
-summary: Connect two completed closed sketch sections with one native solid loft.
+summary: Create a solid between two closed sketch sections.
 description: |
-  Pass two distinct completed sketches from the same owner, on parallel
-  principal planes at distinct signed normal offsets. Each must define a
-  single closed region. Authored section order and symbolic offsets remain
-  editable. An unnamed untransformed tool can join or cut an exact receiver
-  using + or -. No rails, open sections or sampled extrusions.
+  Create a solid connecting two closed cross-sections. Pass exactly two distinct completed standalone sketches, in section order, belonging to the same owning context.
+
+  The sketches must lie on parallel principal planes with different signed normal offsets. Each must define one closed region. Parameter-dependent section offsets remain editable.
+
+  Use an optional name for a standalone body. An unnamed loft without additional transformations can also be added to or subtracted from the receiving body using + or -. Guide rails, open sections and approximations using sampled extrusions are not supported by this operation.
 usage:
   - description: Create a circular frustum.
     code: |
@@ -22,7 +22,7 @@ parameters:
   - {name: sections, type: "list[Sketch]", description: Exactly two ordered completed standalone sketches.}
   - {name: name, type: "str | None", kind: keyword-only, default: null, description: New standalone body label.}
 returns: Shape
-return_description: The authored loft shape.
+return_description: The solid between the sections.
 examples:
   - name: Circular frustum
     file: examples/loft_frustum/model.py

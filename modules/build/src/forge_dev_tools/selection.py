@@ -61,7 +61,15 @@ def select(
     config = yaml.safe_load((root / "ci.yml").read_text(encoding="utf-8"))
     if config["schema"] != 1:
         raise ValueError("Unsupported CI schema")
-    steps = config["steps"]
+    if "layers" in config:
+        if {"steps", "active_step", "active_steps"} & config.keys():
+            raise ValueError("Choose root layers or historical step selection")
+        if not (root / "step.txt").is_file():
+            raise ValueError("Root layers require step.txt")
+        marker = active_step_name(root)
+        steps = {marker: config["layers"]}
+    else:
+        steps = config["steps"]
     if not isinstance(steps, dict) or not steps:
         raise ValueError("No configured steps")
     discovered = set(discover_steps(root))

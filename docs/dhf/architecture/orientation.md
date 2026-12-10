@@ -62,7 +62,8 @@ implementation:
 | File | Responsibility |
 | --- | --- |
 | [pyproject.toml](../../../pyproject.toml) | Product packaging and development tool configuration. |
-| [ci.yml](../../../ci.yml) | Permanent configuration: active milestone, qualification layers, independent check order and pinned runtime roles. |
+| [step.txt](../../../step.txt) | Sole active-root milestone identifier. |
+| [ci.yml](../../../ci.yml) | Permanent configuration: qualification layers, independent check order and pinned runtime roles. |
 | [build.yml](../../../build.yml) | SCPF-style branch-local selection override; not permanent acceptance. |
 
 This separation keeps the runtime package small, lets tests and documentation

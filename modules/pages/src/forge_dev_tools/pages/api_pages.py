@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.modeling_render import (
+    API_REFERENCE_MARKER,
     operation_anchor,
     operation_kind,
     operation_label,
@@ -14,7 +15,7 @@ from forge_dev_tools.modeling_render import (
     render_reference,
 )
 from forge_dev_tools.pages.markdown import table_cell, write_page
-from forge_dev_tools.pages.site_data import material_api_category
+from forge_dev_tools.pages.site_data import reader_api_category
 from forge_dev_tools.pages.specification_pages import write_specification_pages
 
 
@@ -32,8 +33,25 @@ def write_modeling_pages(
     if data.get("specifications"):
         write_specification_pages(folder, data, native=native_specifications)
         walkthroughs = _modeling_guide(folder, data, native=native_specifications)
+    legacy_links: dict[str, list[str]] = {}
+    legacy_titles: dict[str, str] = {}
     if compact_reference:
-        data = _material_feature_presentation(data)
+        # Capture the original routes before applying reader-only categories.
+        for op in data["operations"]:
+            if reader_category := reader_api_category(op["id"]):
+                source = op["categories"][-1]
+                origin = source["id"]
+                legacy_titles[origin] = (
+                    "Component" if origin == "components" else source["title"]
+                )
+                anchor = operation_anchor(op["id"])
+                marker = f'{{{{< forge-anchor "{anchor}" "" >}}}}'
+                target = f"../{reader_category}/#{anchor}"
+                label = table_cell(operation_label(op))
+                legacy_links.setdefault(origin, []).append(
+                    f"- {marker} [{label}]({target})"
+                )
+        data = _reader_category_presentation(data)
     example_links = {}
     if example_lane is not None and data.get("specifications"):
         for operation in data["operations"]:
@@ -60,6 +78,8 @@ def write_modeling_pages(
     overviews = _shape_overviews(data)
     for slug, (title, body) in overviews.items():
         if slug not in categories:
+            if compact_reference:
+                body = f"{API_REFERENCE_MARKER}\n\n{body}"
             write_page(folder / "api" / slug / "_index.md", title, body)
     links = [
         f"- [{title}]({slug}/)"
@@ -75,16 +95,22 @@ def write_modeling_pages(
             slug = name.lower()
             if not slug.isidentifier():
                 raise ValueError(f"Invalid geometry type: {name}")
+            body = render_geometry(entry)
+            if compact_reference:
+                body = f"{API_REFERENCE_MARKER}\n\n{body}"
             write_page(
                 folder / "api" / "geometry" / slug / "index.md",
                 name,
-                render_geometry(entry),
+                body,
+                page_type="docs" if compact_reference else None,
             )
         write_page(
             folder / "api/geometry/_index.md",
             "Geometry",
             render_reference(
-                {**data, "operations": []}, section_heading=section_heading
+                {**data, "operations": []},
+                section_heading=section_heading,
+                reader=compact_reference,
             ),
         )
     destinations = None
@@ -112,16 +138,6 @@ def write_modeling_pages(
             reader_routes["geometry"] = "Geometry"
         navigation = _api_task_navigation(reader_routes)
     write_page(folder / "api/_index.md", "API Reference", navigation + "\n" + reference)
-    legacy_features = []
-    if compact_reference:
-        for op in data["operations"]:
-            if material_category := material_api_category(op["id"]):
-                anchor = operation_anchor(op["id"])
-                marker = f'{{{{< forge-anchor "{anchor}" "" >}}}}'
-                target = f"../{material_category}/#{anchor}"
-                legacy_features.append(
-                    f"- {marker} [{table_cell(op['name'])}]({target})"
-                )
     for key, operations in categories.items():
         subset = {**data, "operations": operations}
         children = [
@@ -129,7 +145,11 @@ def write_modeling_pages(
             for child in categories
             if child.rpartition("/")[0] == key
         ]
-        geometry_path = "../" * len(key.split("/")) + "geometry/"
+        depth = len(key.split("/"))
+        geometry_path = "../" * depth + "geometry/"
+        detail_category = " / ".join(
+            category["title"] for category in operations[0]["categories"][:depth]
+        )
         body = "\n".join(
             [
                 *children,
@@ -141,6 +161,7 @@ def write_modeling_pages(
                     section_heading=section_heading,
                     example_links=example_links,
                     reader=compact_reference,
+                    detail_category=detail_category if compact_reference else None,
                 ),
             ]
         )
@@ -152,6 +173,18 @@ def write_modeling_pages(
                     f"Create geometry here. For methods on existing objects, "
                     f"see [{title} operations](../{shared}/).\n\n" + body
                 )
+        if compact_reference and "path-elements" in categories:
+            if key == "primitives2d":
+                body = (
+                    "For Start, line, arc, direction and closure helpers, see "
+                    "[Path elements](../path-elements/).\n\n" + body
+                )
+            elif key == "path-elements":
+                body = (
+                    "These elements describe an ordered path. They do not create "
+                    "independent planar geometry. Use them with "
+                    "[Path2D](../primitives2d/#primitives2d-path).\n\n" + body
+                )
         if key == "primitives2d" and any(
             op["id"] == "primitives2d.move" for op in data["operations"]
         ):
@@ -161,19 +194,30 @@ def write_modeling_pages(
             )
         if key in overviews:
             body = overviews[key][1] + "\n\n" + body
-        if key == "features" and legacy_features:
-            body += "\n\n## Material-specific features\n\n" + "\n".join(legacy_features)
+        if key == "components" and compact_reference:
+            body = (
+                "Define a Component, combine parts in an Assembly and work with "
+                "linked Occurrence objects.\n\n" + body
+            )
+        if key in legacy_links:
+            heading = {
+                "features": "Material-specific features",
+                "primitives2d": "Path element compatibility links",
+            }.get(key, "Related API")
+            body += f"\n\n## {heading}\n\n" + "\n".join(legacy_links[key])
         write_page(folder / "api" / key / "_index.md", titles[key], body)
-    if legacy_features and "features" not in categories:
-        write_page(
-            folder / "api/features/_index.md",
-            "Features",
-            "## Material-specific features\n\n" + "\n".join(legacy_features),
-        )
+    for origin, links in legacy_links.items():
+        if origin not in categories:
+            write_page(
+                folder / "api" / origin / "_index.md",
+                legacy_titles[origin],
+                "## Related API\n\n" + "\n".join(links),
+            )
     write_page(
         folder / "cheatsheet/index.md",
         "Cheatsheet",
         render_cheatsheet(data, "../api/", compact_destinations=destinations),
+        page_type="docs" if compact_reference else None,
     )
     return walkthroughs
 
@@ -245,37 +289,39 @@ def _api_task_navigation(routes: dict[str, str]) -> str:
     groups = (
         (
             "Create geometry",
-            "Start with a constructor or factory, or draw a profile in a sketch.",
+            "Create solid and planar geometry or draw a sketch.",
             ("primitives", "primitives2d", "primitives3d", "sketch"),
         ),
         (
             "Work with existing geometry",
-            "Use methods on a Shape or Shape2D to position, modify or repeat it. "
-            "Use operators to combine solid shapes.",
+            "Position, modify, combine and repeat geometry.",
             ("shape", "shape2d", "transformations", "features", "booleans", "body"),
         ),
         (
             "Model specialized parts",
-            "Use material-specific modeling operations.",
+            "Sheet metal and plastic features.",
             ("sheet-metal", "plastic"),
         ),
         (
             "Assemble and present",
-            "Keep component placement, native joints and presentation distinct.",
-            ("components",),
+            "Components, joints, drawings and material properties.",
+            ("components", "drawings", "materials"),
         ),
         (
-            "Define parameters and references",
-            "Use dimensions, math, anchors, axes and other supporting values.",
-            ("parameters", "cadmath", "geometry"),
+            "Supporting values and elements",
+            "Dimensions, math, reference geometry and path elements.",
+            ("parameters", "cadmath", "geometry", "path-elements"),
         ),
     )
     remaining = dict(routes)
     lines = [
-        "Choose what you want to do. Method names include the receiver type, "
-        "such as Shape.on. A method is not another kind of primitive.",
+        "Find constructors, functions and methods by modeling task.",
+        "",
+        "[Complete operation index](#modeling-api) [Cheatsheet](../cheatsheet/)",
         "",
         "## Categories",
+        "",
+        "{{< forge-api-categories >}}",
         "",
     ]
     for title, description, keys in groups:
@@ -285,13 +331,27 @@ def _api_task_navigation(routes: dict[str, str]) -> str:
             if key in remaining
         ]
         if links:
-            lines.extend([f"### {title}", "", description, "", *links, ""])
+            lines.extend(
+                [
+                    "{{< forge-api-category >}}",
+                    "",
+                    f"### {title}",
+                    "",
+                    description,
+                    "",
+                    *links,
+                    "",
+                    "{{< /forge-api-category >}}",
+                    "",
+                ]
+            )
     if remaining:
-        lines.extend(["### Other categories", ""])
+        lines.extend(["{{< forge-api-category >}}", "", "### Other categories", ""])
         lines.extend(
             f"- [{table_cell(title)}]({key}/)" for key, title in remaining.items()
         )
-        lines.append("")
+        lines.extend(["", "{{< /forge-api-category >}}", ""])
+    lines.extend(["{{< /forge-api-categories >}}", ""])
     return "\n".join(lines)
 
 
@@ -302,6 +362,7 @@ def _compact_api_index(data: dict[str, Any], destinations: dict[str, str]) -> st
             {**data, "operations": []},
             include_geometry=False,
             section_heading="Complete operation index {#modeling-api}",
+            reader=True,
         ),
         "",
         "Use this index for exact operations. Constructors and functions are "
@@ -460,33 +521,55 @@ def _modeling_presentation(data: dict[str, Any]) -> dict[str, Any]:
     return {**data, "operations": grouped}
 
 
-def _material_feature_presentation(data: dict[str, Any]) -> dict[str, Any]:
-    """Group material features beside general Features in the current reader."""
-    groups: dict[str, list[dict[str, Any]]] = {"sheet-metal": [], "plastic": []}
-    titles = {"sheet-metal": "Sheet Metal", "plastic": "Plastic"}
-    general = []
-    for op in data["operations"]:
-        category = material_api_category(op["id"])
-        if category is None:
-            general.append(op)
-            continue
-        groups[category].append(
-            {
-                **op,
-                "presentation_id": f"{category}.{op['id'].split('.')[-1]}",
-                "categories": [{"id": category, "title": titles[category]}],
-            }
-        )
-    position = next(
-        (
-            index + 1
-            for index in reversed(range(len(general)))
-            if general[index]["id"].startswith("features.")
-        ),
-        len(general),
-    )
-    material = [op for group in groups.values() for op in group]
-    return {
-        **data,
-        "operations": general[:position] + material + general[position:],
+def _reader_category_presentation(data: dict[str, Any]) -> dict[str, Any]:
+    """Group current API details by functional domain, preserving canonical IDs."""
+    titles = {
+        "path-elements": "Path elements",
+        "sheet-metal": "Sheet Metal",
+        "plastic": "Plastic",
+        "drawings": "Drawing",
+        "materials": "Material",
     }
+    groups: dict[str, list[dict[str, Any]]] = {key: [] for key in titles}
+    general = []
+    reader_titles = {"components": "Component", "shape2d": "Shape2D"}
+    for op in data["operations"]:
+        category = reader_api_category(op["id"])
+        if category is not None:
+            groups[category].append(
+                {
+                    **op,
+                    "presentation_id": f"{category}.{op['id'].split('.')[-1]}",
+                    "categories": [{"id": category, "title": titles[category]}],
+                    **(
+                        {"reader_kind": "Path element"}
+                        if category == "path-elements"
+                        else {}
+                    ),
+                }
+            )
+            continue
+        if any(item["id"] in reader_titles for item in op["categories"]):
+            op = {
+                **op,
+                "categories": [
+                    {**item, "title": reader_titles.get(item["id"], item["title"])}
+                    for item in op["categories"]
+                ],
+            }
+        general.append(op)
+    for origin, keys in (
+        ("primitives2d", ("path-elements",)),
+        ("features", ("sheet-metal", "plastic")),
+        ("components", ("drawings", "materials")),
+    ):
+        position = next(
+            (
+                index + 1
+                for index in reversed(range(len(general)))
+                if general[index]["id"].startswith(origin + ".")
+            ),
+            len(general),
+        )
+        general[position:position] = [op for key in keys for op in groups[key]]
+    return {**data, "operations": general}

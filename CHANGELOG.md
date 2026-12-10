@@ -5,12 +5,12 @@ Milestone numbers identify development snapshots, not Python package
 release versions. A milestone accepted on DEV is not automatically
 promoted to MAIN.
 
-The current milestone is defined in [ci.yml](ci.yml). The
+The current milestone is defined in [step.txt](step.txt). The
 [development history](https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/)
 provides the full chronological record, including older milestones,
 individual changes and qualification evidence.
 
-## Unreleased — development after the stable Step 0125 baseline
+## Development milestones after the Step 0125 stable baseline
 
 The following milestones and maintenance changes are accepted on DEV.
 Stable promotion is separate.
@@ -91,7 +91,7 @@ Stable promotion is separate.
 ### Development infrastructure and documentation
 
 - Separate ordinary integration evidence from immutable milestone
-  acceptance; use the existing CI configuration as the milestone authority.
+  acceptance; keep the active milestone marker separate from qualification layers.
 - Consolidate the root configuration and move engineering documents and
   test inputs to their functional owners.
 - Clarify developer architecture, CI responsibilities and exact-revision
