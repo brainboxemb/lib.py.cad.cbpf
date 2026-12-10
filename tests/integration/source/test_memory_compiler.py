@@ -9,7 +9,7 @@ from cbpf.compilation.compiler import compile_model_source
 from cbpf.forge import Forge
 from cbpf.shared.diagnostics import ForgeError
 
-EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
+EXAMPLES = Path(__file__).resolve().parents[3] / "examples"
 
 
 @pytest.mark.parametrize(
@@ -33,6 +33,10 @@ EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
     ],
 )
 def test_file_and_memory_sources_match(name: str):
+    """Given: Fifteen example models and their checked-in expected IR.
+    When: Load each model from disk and from its bytes.
+    Then: Both results equal the independent expected IR.
+    """
     source = EXAMPLES / name / "model.py"
     expected = json.loads((source.parent / "expected-ir.yml").read_text())
     assert Forge().load_file_model(source).to_dict() == expected
@@ -41,6 +45,10 @@ def test_file_and_memory_sources_match(name: str):
 
 
 def test_logical_source_name_and_encoding():
+    """Given: Latin-1 source bytes with an explicit logical filename.
+    When: Compile directly from the bytes.
+    Then: Preserve the logical filename and decode the name café.
+    """
     data = (
         b"# coding: latin-1\n"
         b"from cbpf import Box\n"
@@ -52,6 +60,10 @@ def test_logical_source_name_and_encoding():
 
 
 def test_memory_parameter_diagnostic_preserves_source_name():
+    """Given: Memory source with a reassigned editable width on line 3.
+    When: Compile it using a logical filename.
+    Then: Report PARAMETER_REASSIGNMENT at that filename and line.
+    """
     data = (
         b"from cbpf import Box\n"
         b"width_mm = 60\n"
@@ -65,6 +77,10 @@ def test_memory_parameter_diagnostic_preserves_source_name():
 
 
 def test_memory_warnings_use_injected_logger(caplog: pytest.LogCaptureFixture):
+    """Given: Memory source with an unused editable width and an injected logger.
+    When: Compile the source and capture log messages.
+    Then: Report the unused parameter through the logger.
+    """
     import logging
 
     data = b"from cbpf import Box\nunused_mm = 7\nmodel = Box(1, 2, 3)\n"
@@ -82,6 +98,10 @@ def test_memory_warnings_use_injected_logger(caplog: pytest.LogCaptureFixture):
     ],
 )
 def test_memory_errors_have_logical_location(data, code, line):
+    """Given: Four invalid memory sources and their expected error locations.
+    When: Compile each with a document URI.
+    Then: Report the expected diagnostic code, URI and line.
+    """
     with pytest.raises(ForgeError) as caught:
         compile_model_source(data, "document://test/model.py")
     assert caught.value.code == code
@@ -90,6 +110,10 @@ def test_memory_errors_have_logical_location(data, code, line):
 
 
 def test_memory_compile_needs_no_application_io(monkeypatch):
+    """Given: A self-contained model and guards against file and process access.
+    When: Compile the model from bytes.
+    Then: Return the expected box length without invoking application I/O.
+    """
     import builtins
     import os
     import subprocess
@@ -111,6 +135,11 @@ def test_memory_compile_needs_no_application_io(monkeypatch):
 
 
 def test_minimal_warning_sink():
+    """Given: A minimal warning sink and a model with an unused parameter.
+    When: Compile the model using that sink.
+    Then: Record the single expected warning.
+    """
+
     class Sink:
         def __init__(self):
             self.messages = []
@@ -128,6 +157,10 @@ def test_minimal_warning_sink():
 
 
 def test_public_source_loader_text_and_bytes():
+    """Given: Equivalent model source as text and bytes.
+    When: Load both through the public Forge API.
+    Then: Return identical neutral model representations.
+    """
     source = "from cbpf import Box\nmodel = Box(1, 2, 3)\n"
     forge = Forge()
     assert (
@@ -137,6 +170,10 @@ def test_public_source_loader_text_and_bytes():
 
 
 def test_source_string_is_never_a_path(tmp_path):
+    """Given: A model file and its path represented as text and as a Path.
+    When: Pass both paths to the public source loader, then load actual source.
+    Then: Reject path inputs and produce equal IR for valid file and text loads.
+    """
     path = tmp_path / "model.py"
     path.write_text("from cbpf import Box\nmodel = Box(1, 2, 3)")
     forge = Forge()
@@ -152,6 +189,10 @@ def test_source_string_is_never_a_path(tmp_path):
 
 
 def test_public_source_api_without_standalone_imports():
+    """Given: A fresh Python process that disallows logging and pathlib imports.
+    When: Load a box through the public source API.
+    Then: The subprocess succeeds and checks the expected box length.
+    """
     import subprocess
     import sys
 
