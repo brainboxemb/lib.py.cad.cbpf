@@ -1,0 +1,48 @@
+id: booleans.cut
+name: Cut
+form: binary
+operators: ["-"]
+summary: Remove the right solid from the left solid.
+description: |
+  Use - to remove material from the left solid wherever it overlaps the right solid. Both original operands are unchanged; the returned shape represents the remaining material.
+
+  For example, subtract a 20 × 10 × 20 mm box from a centered 60 × 40 × 10 mm box to cut a rectangular opening through the plate. Use parentheses to control the order when combining cuts, joins and intersections.
+
+  **Limitations.** SolidCraft supports cuts leaving one solid and a rectangular through-cut that splits a Box into two solids. Arbitrary later operations on split solids and successful empty results have not been established. Apply positioned Hole features using + instead of -.
+usage:
+  - description: Cut a rectangular through-hole.
+    code: |
+      from cbpf import Box
+
+      a = Box(60, 40, 10)
+      b = Box(20, 10, 20)
+      model = a - b
+  - description: Cut a previously joined shape.
+    code: |
+      from cbpf import Box
+
+      a = Box(60, 40, 10)
+      b = Box(20, 20, 5).move(z=7.5)
+      c = Box(10, 10, 30)
+      model = (a + b) - c
+parameters:
+  - {name: a, type: Shape, description: Left solid shape.}
+  - {name: b, type: Shape, description: Right solid shape.}
+returns: Shape
+return_description: A new shape retaining the order of the operations.
+examples:
+  - name: cut
+    file: examples/cut/model.py
+    expected_file: examples/cut/expected-ir.yml
+  - name: moved cut
+    file: examples/moved_cut/model.py
+    expected_file: examples/moved_cut/expected-ir.yml
+  - name: nested cut
+    file: examples/nested_cut/model.py
+    expected_file: examples/nested_cut/expected-ir.yml
+  - name: unchanged cut
+    file: examples/unchanged_cut/model.py
+    expected_file: examples/unchanged_cut/expected-ir.yml
+  - name: round through hole
+    file: examples/round_through_hole/model.py
+    expected_file: examples/round_through_hole/expected-ir.yml

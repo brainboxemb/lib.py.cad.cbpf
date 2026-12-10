@@ -1,0 +1,101 @@
+{
+  "id": "features.rest",
+  "name": "Rest",
+  "form": "function",
+  "summary": "Create a round or elongated support pad on an existing body.",
+  "description": "Create a support pad with positive width and height in millimeters. Supply length for an elongated pad. The optional along and direction arguments are nonzero XYZ vectors specifying orientation along the support and its growth direction.\n\nPlace the feature with at(x, y, z) at a fixed point on the receiving surface. Apply it to that body with +. Dimensions may depend on parameters; the placement point must be fixed.",
+  "parameters": [
+    {
+      "name": "width",
+      "type": "Scalar",
+      "kind": "keyword-only",
+      "description": "Positive feature width in mm."
+    },
+    {
+      "name": "height",
+      "type": "Scalar",
+      "kind": "keyword-only",
+      "description": "Positive feature height in mm."
+    },
+    {
+      "name": "length",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "Optional positive length in mm for an elongated pad.",
+      "default": null
+    },
+    {
+      "name": "along",
+      "type": "XYZ | None",
+      "kind": "keyword-only",
+      "description": "Optional nonzero XYZ vector defining the longitudinal direction.",
+      "default": null
+    },
+    {
+      "name": "direction",
+      "type": "XYZ | None",
+      "kind": "keyword-only",
+      "description": "Optional nonzero XYZ vector defining feature direction.",
+      "default": null
+    }
+  ],
+  "returns": "PlasticFeature",
+  "return_description": "Feature definition awaiting placement on a receiving body.",
+  "usage": [
+    {
+      "description": "Create a round or elongated support pad on an existing body.",
+      "code": "from cbpf import BOTTOM, Box, Rest\n\nmodel = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3)\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Create a round or elongated support pad on an existing body.",
+      "code": "from cbpf import BOTTOM, Box, Rest\n\nmodel = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3)\n",
+      "expected": {
+        "type": "model",
+        "objects": [
+          {
+            "geometry": {
+              "type": "plastic",
+              "source": {
+                "geometry": {
+                  "type": "box",
+                  "length": 60,
+                  "width": 60,
+                  "height": 3
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "anchor": "bottom"
+              },
+              "kind": "rest",
+              "feature": {
+                "width": 10,
+                "height": 4,
+                "length": 20,
+                "along": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              "position": [
+                0,
+                0,
+                3
+              ]
+            },
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

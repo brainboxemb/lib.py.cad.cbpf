@@ -1,0 +1,27 @@
+id: components.copy-occurrence
+name: copy
+form: method
+receiver: occurrence
+summary: Create another linked occurrence of the same definition.
+description: |
+  Create a new occurrence that refers to the same component definition as the source. It starts at the source's current position and orientation; geometry is not rebuilt.
+
+  Subsequent placement changes affect only the selected occurrence. Geometry edits to the shared definition affect its linked occurrences. An optional unique name identifies the occurrence in its owner without renaming the CAD component definition.
+usage:
+  - description: Create linked copies.
+    code: |
+      from cbpf import Box, Component
+
+      with Component("Plate") as plate:
+          Box(60, 40, 10)
+
+      second = plate.copy()
+      third = second.copy()
+parameters:
+  - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional unique occurrence label.}
+returns: Occurrence
+return_description: The new linked placement.
+examples:
+  - name: Linked component copy
+    file: examples/linked_copy/model.py
+    expected_file: examples/linked_copy/expected-ir.yml
