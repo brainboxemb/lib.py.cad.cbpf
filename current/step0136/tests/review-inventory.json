@@ -3872,6 +3872,51 @@
   {
     "owner": "unit.frontend",
     "scope": "source",
+    "source": "tests/unit/frontend/test_cadmath.py",
+    "line": 25,
+    "test": "test_literal_and_symbolic_math",
+    "contract": "Given: A numeric operation and its expected result.\nWhen: Evaluate the operation with literal and parameter inputs.\nThen: Both results agree and the parameter expression retains a function node.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_cadmath.py",
+    "line": 37,
+    "test": "test_atan_role_is_angle",
+    "contract": "Given: A dimensionless rise ratio used in a box rotation.\nWhen: Collect the parameters from the authored model.\nThen: The ratio remains dimensionless.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_cadmath.py",
+    "line": 47,
+    "test": "test_sqrt_requires_unitless_input",
+    "contract": "Given: A length parameter passed to the square root function.\nWhen: Construct a model using the expression as a box dimension.\nThen: Model validation rejects the dimensional square root input.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_cadmath.py",
+    "line": 57,
+    "test": "test_round_matches_cad_tie_convention",
+    "contract": "Given: A positive tie, negative tie, or non-tie rounding input.\nWhen: Round the literal and the corresponding parameter expression.\nThen: Both results follow the expected CAD rounding convention.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_cadmath.py",
+    "line": 66,
+    "test": "test_public_scalar_exports_have_one_frontend_owner",
+    "contract": "Given: The public modeling facade and its scalar authoring package.\nWhen: Access the exported CAD math and parameter objects.\nThen: The public names are the actual frontend objects, not wrappers.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
     "source": "tests/unit/frontend/test_compensation.py",
     "line": 32,
     "test": "test_compensation_arithmetic",
@@ -6320,60 +6365,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_cadmath.py",
-    "line": 24,
-    "test": "test_literal_and_symbolic_math",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_cadmath.py",
-    "line": 32,
-    "test": "test_function_roles_and_native_expressions",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_cadmath.py",
-    "line": 42,
-    "test": "test_atan_role_is_angle",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_cadmath.py",
-    "line": 48,
-    "test": "test_sqrt_requires_unitless_input",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_cadmath.py",
-    "line": 54,
-    "test": "test_round_matches_cad_tie_convention",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_cadmath.py",
-    "line": 59,
-    "test": "test_public_scalar_exports_have_one_frontend_owner",
-    "contract": "Given: The public modeling facade and its scalar authoring package.\nWhen: Access the exported CAD math and parameter objects.\nThen: The public names are the actual frontend objects, not wrappers.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_cli_native_host.py",
     "line": 15,
     "test": "test_cli_captures_host_paths_before_model_execution",
@@ -7877,15 +7868,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_parameter_geometry.py",
-    "line": 8,
-    "test": "test_reachable_parameters_and_native_expressions",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_parameter_publication.py",
     "line": 9,
     "test": "test_derived_and_private_values_keep_dependencies",
@@ -7934,51 +7916,6 @@
     "source": "tests/unit/test_parameter_sketch_move.py",
     "line": 21,
     "test": "test_independent_rectangle_move_retains_corner_dependency",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_parameter_transforms.py",
-    "line": 6,
-    "test": "test_symbolic_move_preserves_zero_default_and_native_history",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_parameter_transforms.py",
-    "line": 17,
-    "test": "test_symbolic_rotation_uses_degree_role_and_authored_pivot",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_parameter_transforms.py",
-    "line": 33,
-    "test": "test_symbolic_absolute_position",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_parameter_units.py",
-    "line": 12,
-    "test": "test_length_unit_intent",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_parameter_units.py",
-    "line": 22,
-    "test": "test_derived_display_unit_does_not_rescale_canonical_expression",
     "contract": "",
     "documentation_status": "legacy-pending"
   },
@@ -9294,6 +9231,69 @@
     "line": 215,
     "test": "test_optional_cut_requires_exact_final_application",
     "contract": "Given: A nominal stock and a cutter.\nWhen: Select an unapplied source, join, or nonfinal cut.\nThen: Reject the unsupported operation without executing CAD.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_parameter_translation.py",
+    "line": 17,
+    "test": "test_function_roles_and_native_expressions",
+    "contract": "Given: A width parameter and a dimensionless scale factor.\nWhen: Author the box and translate its minimum expression to SolidCraft.\nThen: The units and translated expression retain their intended roles.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_parameter_translation.py",
+    "line": 35,
+    "test": "test_length_unit_intent",
+    "contract": "Given: A length parameter expressed in a supported display unit.\nWhen: Build a box and translate the parameter to SolidCraft.\nThen: The canonical value and display unit are both retained.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_parameter_translation.py",
+    "line": 49,
+    "test": "test_derived_display_unit_does_not_rescale_canonical_expression",
+    "contract": "Given: A derived length expressed in centimetres.\nWhen: Evaluate and translate the subtraction expression.\nThen: The canonical value is 58 mm and the expression subtracts 2 mm.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_parameter_translation.py",
+    "line": 63,
+    "test": "test_reachable_parameters_and_native_expressions",
+    "contract": "Given: A model file with reachable and unused length parameters.\nWhen: Load the model and translate its parameters and shape.\nThen: Only reachable parameters and the expected commands are retained.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_parameter_translation.py",
+    "line": 102,
+    "test": "test_symbolic_move_preserves_zero_default_and_native_history",
+    "contract": "Given: A box with a symbolic displacement whose default is zero.\nWhen: Translate the authored model to SolidCraft commands.\nThen: The move command still references the displacement parameter.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_parameter_translation.py",
+    "line": 117,
+    "test": "test_symbolic_rotation_uses_degree_role_and_authored_pivot",
+    "contract": "Given: A displaced box and a symbolic rotation.\nWhen: Translate the rotation to SolidCraft.\nThen: The angle has degree units and the command retains the pivot.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_parameter_translation.py",
+    "line": 137,
+    "test": "test_symbolic_absolute_position",
+    "contract": "Given: A displaced box and a symbolic absolute position.\nWhen: Translate the absolute placement to SolidCraft.\nThen: The command compensates for the previous displacement.",
     "documentation_status": "documented"
   },
   {
