@@ -3,7 +3,7 @@
   "name": "radial",
   "form": "method",
   "receiver": "DrawingDimension",
-  "summary": "Add a radius or diameter dimension to a circular edge.",
+  "summary": "Dimension the radius or diameter of a circular edge.",
   "parameters": [
     {
       "name": "view",
@@ -18,7 +18,7 @@
     {
       "name": "diameter",
       "type": "bool | None",
-      "description": "For a radial dimension: request diameter (True), radius (False), or leave the native choice (None).",
+      "description": "For a radial dimension: request diameter (True), radius (False), or use the SolidCraft default (None).",
       "kind": "keyword-only",
       "default": null
     },
@@ -32,7 +32,7 @@
     {
       "name": "override_text",
       "type": "str | None",
-      "description": "Optional displayed text instead of the measured number; the native measurement is still evaluated.",
+      "description": "Optional displayed text instead of the measured number; the CAD measurement is still evaluated.",
       "kind": "keyword-only",
       "default": null
     },
@@ -52,7 +52,7 @@
     }
   ],
   "returns": "DrawingDimension",
-  "description": "Declare a native associative radial dimension from model-space picks.",
+  "description": "Specify a point on the circular edge in model XYZ coordinates. Choose a drawing view that sees the circle face-on. Set diameter=True to request a diameter, False for a radius, or omit it to use the SolidCraft choice.\n\n**Drawing layout.** The offset_mm value is a signed distance in paper millimeters. Alternatively, supply line_through_mm to specify a paper XY point through which the dimension line or leader passes; it takes precedence over offset_mm. Decimals sets the displayed precision from 0 to 6. Optional override_text replaces the displayed number, but the CAD measurement is still evaluated.\n\nThe returned definition identifies a measurement on the existing model, not a geometric change. Pass it to with_drawing(dimensions=...).",
   "return_description": "The DrawingDimension value.",
   "usage": [
     {

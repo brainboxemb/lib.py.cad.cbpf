@@ -187,3 +187,22 @@ test assertions changed. All feature API entries now have revised prose.
 The candidate has 139 revised entries out of 184 non-category files;
 45 component entries remain. Final qualification and visual review
 remain required.
+
+## Components, assemblies and drawings
+
+Revise all 45 component-category entries, including named definitions,
+linked occurrences, decorated factories, root parameter binding,
+configuration, coordinate systems, geometric placement, revolute joints,
+material properties, exploded views and technical drawings. Read the
+component, property, drawing and presentation implementations and retain
+the supported boundaries of the existing API. Explain model coordinates
+versus paper coordinates and the difference between physical placement
+and displayed presentation. All 184 non-category API entries now have
+revised descriptions; the 13 category metadata files are separate.
+No product code, test assertions, API signatures or example code changed.
+
+Intermediate qualification failures 48494788202 and 48495181512 were
+caused by checkout parents differing from the PR event base/head, not
+by a reported modeling assertion. The latest candidate still requires
+fresh exact-head qualification, complete terminology and content checks,
+and review of the rendered documentation before acceptance.
