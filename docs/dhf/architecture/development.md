@@ -42,29 +42,16 @@ read from either branch retrieves the same agent payload at matching
 revisions. The document projection groups reader inputs and provides
 their source/build identities; it avoids bulk transfer of build history.
 
-At the inspected S136 baseline, the projection manifest is 496 bytes,
-the root index 2,011 bytes and the Box record 10,333 bytes. One observed
-Box test record adds 9,625 bytes. The known feature can be located with
-two reads totaling 10,829 bytes, excluding governance, revision lookup
-and later source inspection. These are actual logical file sizes,
-not token counts, transfer times or billing measurements. See
-[Change 0395](../changes/0395-i057-agent-discovery-costs.md) for the
-build-output comparison, earlier measured pilots and open benchmark plan.
+The selective records avoid requiring a full checkout for a read-only
+lookup. Their file sizes do not establish model token or monetary savings.
+The measured file comparison and research limits are retained in the
+[engineering record](../changes/0395-i057-agent-discovery-costs.md);
+no independent cross-agent benchmark has been completed.
 
-This reading route is deliberately vendor-independent: ChatGPT with
-repository file access, Codex, Claude Code, GitHub Copilot, Cursor or
-another agent with ordinary GitHub/file access can use the same files,
-subject to the agent's permissions and available tools. Where the
-agent does not automatically load AGENTS.md, explicitly instruct it
-to read that file; do not copy the repository policy into a second
-instruction system. The vendors document their instruction mechanisms:
-[Codex](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex),
-[Claude Code](https://code.claude.com/docs/en/how-claude-code-works),
-[GitHub Copilot](https://docs.github.com/en/copilot/reference/custom-instructions-support),
-[Cursor](https://cursor.com/docs/rules). These references and the
-repository file-read pilot are not independent end-to-end trials of
-those agents. No measured multi-agent token, cost or success comparison
-has been completed.
+This route is vendor-independent. Any agent with ordinary GitHub or
+file access can follow it, subject to its permissions. Read the
+canonical AGENTS.md explicitly when an agent does not load it automatically.
+Do not duplicate repository policy in vendor-specific instruction files.
 
 ## Setup
 
@@ -255,6 +242,73 @@ identity and stale flag before treating a record as current.
 | [branch-cleanup.yml](../../../.github/workflows/branch-cleanup.yml) | Owner requests conservative cleanup or explicit exact-SHA retirement of individually reviewed superseded branches | Same shared released tool; preserves active and permanent refs; unique work is never retired automatically |
 | [pr-claim-change.yml](../../../.github/workflows/pr-claim-change.yml) | Control the shared PR preview slot | Preview claim administration |
 
+### CI implementation and ownership
+
+Workflow YAML owns events, permissions, job dependencies and artifact
+transport. Shared actions perform the same classification and qualification
+entry steps for candidate and permanent jobs. Python owns the decisions
+and execution so they can be exercised independently of GitHub Actions.
+
+| Workflow or job | Implementation and responsibility |
+| --- | --- |
+| `ci.yml / qualify-read-only` | [Branch validation and qualification reuse](../../../modules/merge-policy/src/forge_dev_merge_policy/merge.py), [software-changes action](../../../.github/actions/software-changes/action.yml) and [qualify action](../../../.github/actions/qualify/action.yml). Candidate checks have no write permission for accepted evidence. |
+| Software change classification | [classify.py](../../../modules/ci/src/forge_dev_ci/classify.py) verifies the PR comparison and identifies Markdown-only changes; Ready always uses the complete candidate diff. |
+| `module-select`, `module-tests` | [module_selection.py](../../../modules/ci/src/forge_dev_ci/module_selection.py) resolves affected owners and reverse dependencies; [CI workflow helpers](../../../modules/ci/src/forge_dev_ci/workflow.py) install and test each selected module. Independent jobs continue even if another fails. |
+| Qualification entry | [workflow.py](../../../modules/build/src/forge_dev_tools/workflow.py) translates workflow inputs into the existing runner arguments; [selection.py](../../../modules/build/src/forge_dev_tools/selection.py) resolves valid scope and order. |
+| Qualification execution | [runner.py](../../../modules/build/src/forge_dev_tools/runner.py) coordinates the run; [qualification_plan.py](../../../modules/build/src/forge_dev_tools/qualification_plan.py) defines check dependencies; [checks.py](../../../modules/build/src/forge_dev_tools/checks.py) executes checks and captures outcomes. |
+| Environments and SolidCraft execution | [qualification_environment.py](../../../modules/build/src/forge_dev_tools/qualification_environment.py), [runtime.py](../../../modules/build/src/forge_dev_tools/runtime.py), [model_collections.py](../../../modules/build/src/forge_dev_tools/model_collections.py) and [native_parallel.py](../../../modules/build/src/forge_dev_tools/native_parallel.py) prepare the required environments, collect and run independent CAD cases. |
+| `qualify-and-publish` | The same qualification action, plus [publish_evidence.py](../../../modules/build/src/forge_dev_tools/publish_evidence.py) for permanent evidence. Invalid adoption candidates fall back to fresh qualification. |
+| `archive-accepted` | [archive_workflow.py](../../../modules/archive/src/forge_dev_tools/archive_workflow.py) verifies source and evidence identities, appends the accepted snapshot and requests history publication. |
+| `publish-agent`, `request-dev-pages` | [publish_agent.py](../../../modules/verification/src/forge_dev_tools/publish_agent.py) refreshes the generated reading records; [CI workflow helpers](../../../modules/ci/src/forge_dev_ci/workflow.py) request Pages independently. |
+| `extended-models.yml` | [extended_workflow.py](../../../modules/build/src/forge_dev_tools/extended_workflow.py) and the existing runner handle Extended evidence separately from primary acceptance. |
+| `merge-policy.yml` | [merge.py](../../../modules/merge-policy/src/forge_dev_merge_policy/merge.py) verifies owner, branch roles, exact checks and integration; trusted MAIN owns the actual merge route. |
+| `pages.yml` | [lane_workflow.py](../../../modules/pages/src/forge_dev_tools/pages/lane_workflow.py) and [test_lane.py](../../../modules/pages/src/forge_dev_tools/pages/test_lane.py) coordinate source/evidence selection, read-only rendering and trusted publication. |
+| `history.yml` | [history_update.py](../../../modules/pages/src/forge_dev_tools/pages/history_update.py) prepares and appends the requested accepted milestone separately. |
+| `maintenance.yml` | [maintenance_workflow.py](../../../modules/archive/src/forge_dev_tools/maintenance_workflow.py) handles explicit historical maintenance; the build module owns developer diagnostics. |
+
+The separation is intentional:
+
+- Candidate jobs use read-only repository permissions because a candidate
+  checkout may execute unreviewed code. Only trusted integration and
+  publication jobs advance permanent refs.
+- Independent module feedback has its own dependency closure. It avoids
+  installing the product or starting CAD for tooling-only tests.
+- Fail-fast and parallel execution are separate decisions: stop dispatching
+  new dependent work after failure without serializing independent checks.
+- Exact-tree adoption avoids duplicate expensive qualification only when
+  evidence identity and complete test scope are proven.
+- Extended regression, Pages rendering and historical maintenance have
+  independent execution paths. They cannot substitute for primary acceptance
+  and should not hold it up.
+
+### Publication flow
+
+```mermaid
+flowchart TD
+    Q["Permanent qualification or validated adoption"] --> E["Publish evidence to build lane"]
+    E --> X["Request Extended independently"]
+    E --> A{"New accepted DEV milestone?"}
+    A -->|Yes| H["Archive verified source and request history append"]
+    A -->|No| R["Keep existing archive"]
+    H --> B["Refresh DEV agent records"]
+    R --> B
+    B --> P["Request DEV Pages"]
+    E -->|MAIN| S["Request MAIN Pages"]
+    P --> D["Generate document projection from pinned inputs"]
+    S --> D
+    D --> V["Trusted publish document lane"]
+    V --> L["Read-only render and validate static HTML"]
+    L --> W["Trusted publish selected website lane"]
+```
+
+The DEV Pages request waits for the agent producer to settle but a failed
+agent refresh does not block publication after successful software
+qualification. A Markdown-only owner merge can request Pages without
+requalifying CAD. The website may show older generated evidence; the
+projection records its source identity and stale state. The TEST preview
+has a separate claim and candidate identity. See the [site instructions](../../../site/README.md)
+for exact publication and recovery procedures.
+
 ### Qualification execution
 
 ```mermaid
@@ -316,7 +370,7 @@ inventory, installed interpreter environments and SolidCraft runtime.
 A missing, incomplete, failed or mismatched candidate requires a fresh
 qualification. A focused draft result is never full acceptance evidence.
 
-Permanent reuse (I004, Change 0323) additionally verifies the exact Git tree
+Permanent reuse additionally verifies the exact Git tree
 and parent identity and permits only the proven workflow revision transition.
 It is not available for snapshot acceptance, promotion, direct pushes,
 resolved merges or chained reuse. The trusted MAIN merge policy must supply
@@ -330,14 +384,13 @@ the revision that actually ran the tests. The adoption receipt identifies
 the integrated revision to which that evidence applies. Do not rewrite the
 original result or report validation duration as a full test run.
 
-For example, [PR #847](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/847)
-executed 2,934 tests in [Ready run 48393512897](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48393512897).
-The [permanent validation](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48394568150)
-accepted the identical tree at `5c8ce232` without executing the tests again.
+For a measured example, one [Ready run](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48393512897)
+executed 2,934 tests in 232.213 seconds. Its [permanent validation](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48394568150)
+accepted the identical tree in 27.967 seconds with zero test executions.
+This compares two different operations, not a before/after runner benchmark.
 The [original manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4933b7fac4a98db79085fc9b7df1f7f00a2abefb/current/step0136/manifest.json)
-records 232.213 seconds; the [adoption receipt](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4933b7fac4a98db79085fc9b7df1f7f00a2abefb/current/step0136/adoption.json)
-records 27.967 seconds of validation and zero test executions. These are
-different operations, not a before/after performance benchmark.
+and [adoption receipt](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4933b7fac4a98db79085fc9b7df1f7f00a2abefb/current/step0136/adoption.json)
+retain their distinct identities.
 
 ### Qualification order
 
