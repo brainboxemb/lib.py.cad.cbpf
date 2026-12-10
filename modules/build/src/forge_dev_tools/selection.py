@@ -67,6 +67,8 @@ def select(
         if not (root / "step.txt").is_file():
             raise ValueError("Root layers require step.txt")
         marker = active_step_name(root)
+        if marker is None:
+            raise ValueError("Root layers require step.txt")
         steps = {marker: config["layers"]}
     else:
         steps = config["steps"]
