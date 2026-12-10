@@ -628,7 +628,9 @@ def test_root_snapshot_preserves_historical_qualification(
     (tmp_path / "docs/plan.md").write_text("Changed plan")
     git("add", ".")
     git("commit", "-m", "plan")
-    assert generator._inputs.matches_step("step0083", active, git("rev-parse", "HEAD"), False)
+    assert generator._inputs.matches_step(
+        "step0083", active, git("rev-parse", "HEAD"), False
+    )
     (tmp_path / "examples/model.py").write_text("changed")
     git("commit", "-am", "changed model")
     assert not generator._inputs.matches_step(

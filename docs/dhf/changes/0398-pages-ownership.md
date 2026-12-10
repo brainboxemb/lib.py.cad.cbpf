@@ -130,3 +130,13 @@ a real temporary Git origin without the producer packages. It checks
 idempotency, exact lane ownership, unsafe artifacts and stale inputs.
 Run it and the import-isolation assertion in the existing lightweight
 publisher job (Common and Pages only). No new job or permission.
+
+## Eighth bounded implementation slice
+
+Separate the two search output audits from Hugo staging and execution.
+Move their existing tests to the verification owner and retain exactly
+the combined and independent route rules, error messages and audit calls.
+The existing combined-renderer cache includes the renderer file digest;
+this refactor invalidates that key naturally, without weakening reuse
+validation or modifying already published history. Apply the reported
+Ruff formatting corrections in the earlier selection tests.

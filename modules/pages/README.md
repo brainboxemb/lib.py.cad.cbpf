@@ -116,7 +116,9 @@ pages/
   publish.py              # trusted static publication
   git_snapshot.py         # Git snapshot staging and ref leases
   history_*.py            # separate incremental history lifecycle
-  *_audit.py              # output verification
+  verification/
+    search.py             # combined and independent search-index checks
+  *_audit.py              # remaining output verification
   lane_workflow.py        # stable selected-source/trusted command
   test_lane.py            # stable cross-revision TEST driver
   preview_workflow.py     # PR preview adapter
@@ -162,6 +164,7 @@ supported paths. Both checkout preparation and `SiteGenerator` use the
 same archive-owned rule. The current CLI, schema, output, security
 boundaries and historical input handling remain unchanged.
 
+The renderer delegates search-output verification to its own package.
 The independent document publisher accepts producer artifacts without
 importing the content generator. The combined legacy refresh retains its
 existing behavior and command.

@@ -94,7 +94,9 @@ def test_step_rejects_candidate_source_substitution(reader) -> None:
     assert selected.files == set()
 
 
-def test_step_without_manifest_does_not_claim_qualification(reader, monkeypatch) -> None:
+def test_step_without_manifest_does_not_claim_qualification(
+    reader, monkeypatch
+) -> None:
     inputs, _, _ = reader
     monkeypatch.setattr(inputs, "step_source", lambda head, step: HEAD)
     selected = inputs.step(ACTIVE, HEAD, BUILD, set())
@@ -103,7 +105,9 @@ def test_step_without_manifest_does_not_claim_qualification(reader, monkeypatch)
     assert selected.source == HEAD
 
 
-def test_step_with_missing_tested_source_does_not_substitute(reader, monkeypatch) -> None:
+def test_step_with_missing_tested_source_does_not_substitute(
+    reader, monkeypatch
+) -> None:
     inputs, manifests, _ = reader
     path = f"{ACTIVE}/manifest.json"
     manifests[path] = {"result": "passed", "source_sha": "c" * 40}

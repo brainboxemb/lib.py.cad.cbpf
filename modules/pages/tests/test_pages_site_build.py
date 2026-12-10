@@ -1,6 +1,5 @@
 """Verify independent Hugo staging, search isolation and legacy URLs."""
 
-import json
 import tomllib
 from pathlib import Path
 
@@ -75,39 +74,6 @@ def test_legacy_redirects_preserve_deep_route_and_fragment(tmp_path: Path) -> No
         assert deep.read_text() == '<h2 id="configuration">Configuration</h2>'
 
 
-def test_search_audit_rejects_non_current_routes(tmp_path: Path) -> None:
-    base = "/forge/"
-    for name in (
-        "index.html",
-        "dev/index.html",
-        "pr/index.html",
-        "history/index.html",
-        "dev/history/index.html",
-        "steps/index.html",
-        "dev/steps/index.html",
-    ):
-        page = tmp_path / name
-        page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text("page")
-    index = tmp_path / "en.search-data.min.hash.json"
-    index.write_text(json.dumps({base: {}, f"{base}dev/": {}}))
-    site_build.audit(tmp_path, base)
-    for route in (
-        "history/",
-        "dev/history/",
-        "dev/steps/",
-        "pr/",
-        "candidate-specification-preview/",
-    ):
-        index.write_text(json.dumps({f"{base}{route}": {}}))
-        with pytest.raises(ValueError, match="Non-current search route"):
-            site_build.audit(tmp_path, base)
-    index.write_text(json.dumps({base: {}}))
-    (tmp_path / "history/en.search-data.min.hash.json").write_text("{}")
-    with pytest.raises(ValueError, match="History unexpectedly contains"):
-        site_build.audit(tmp_path, base)
-
-
 @pytest.mark.parametrize("lane", ["main", "dev", "test"])
 def test_lane_configuration_has_independent_assets_and_navigation(tmp_path, lane):
     project = site_build._stage(ROOT / "site", tmp_path / lane, "current")
@@ -147,17 +113,3 @@ def test_missing_reference_is_not_advertised(tmp_path):
     names = {row["name"] for row in config["menu"]["main"]}
     assert "API Reference" not in names
     assert "Cheatsheet" not in names
-
-
-def test_independent_search_only_reads_current_lane(tmp_path):
-    (tmp_path / "index.html").write_text("lane")
-    index = tmp_path / "en.search-data.json"
-    index.write_text(json.dumps({"/forge/dev/": {}}))
-    site_build._audit_independent_lane(tmp_path, "/forge/dev/", "dev")
-    index.write_text(json.dumps({"/forge/": {}}))
-    with pytest.raises(ValueError, match="outside lane"):
-        site_build._audit_independent_lane(tmp_path, "/forge/dev/", "dev")
-    with pytest.raises(ValueError, match="unexpectedly contains"):
-        site_build._audit_independent_lane(tmp_path, "/forge/test/", "test")
-    index.unlink()
-    site_build._audit_independent_lane(tmp_path, "/forge/test/", "test")
