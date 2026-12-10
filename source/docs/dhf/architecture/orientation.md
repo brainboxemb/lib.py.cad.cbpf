@@ -36,8 +36,7 @@ unused keys or invent a second infrastructure design.
 
 CBPF currently keeps its active product, API and tests at the root rather than
 inside SCPF's cadlib owner, as required by the existing snapshot and package
-policy. API metadata, verification inputs and the design/authoring documents
-still have root consumers. These are existing differences, not a recommended
+policy. API metadata and the active design log still have root consumers. These are existing differences, not a recommended
 new template. The complete package-owner relocation has not been qualified.
 The central runtime mapping already follows SCPF; other differences must be
 resolved against the reference and actual consumers before moving files.
@@ -46,7 +45,7 @@ resolved against the reference and actual consumers before moving files.
 | --- | --- |
 | [src/cbpf](../../../src/cbpf/) | The active Python product: frontend, neutral IR, compilation, execution and backend adapters. |
 | [api](../../../api/) and [api-bindings.yml](../../../api-bindings.yml) | Public modeling interface, usage and links to implementation. |
-| [tests](../../../tests/) | Product verification at the frontend, IR, backend and system boundaries. |
+| [tests](../../../tests/) | Product verification, including the [qualification inventory](../../../tests/qualification.yml) and [composition criteria](../../../tests/composition.yml). |
 | [examples](../../../examples/) | Executable models and independent expected results; not a second API definition. |
 | [docs/dhf](../) | Controlled engineering documents, requirements, specifications, verification criteria and retained change records. |
 | [docs/notes](../../notes/) | Current planning, proposals, handoff and research; not accepted product behavior. |
@@ -65,8 +64,6 @@ implementation:
 | [pyproject.toml](../../../pyproject.toml) | Product packaging and development tool configuration. |
 | [ci.yml](../../../ci.yml) | Permanent configuration: active milestone, qualification layers, independent check order and pinned runtime roles. |
 | [build.yml](../../../build.yml) | SCPF-style branch-local selection override; not permanent acceptance. |
-| [qualification.yml](../../../qualification.yml) | Selection of primary, Extended and retired test modules. |
-| [composition.yml](../../../composition.yml) | Required operation-composition observations. |
 | [api-concepts.yml](../../../api-concepts.yml) | Public API concept hierarchy. |
 
 This separation keeps the runtime package small, lets tests and documentation

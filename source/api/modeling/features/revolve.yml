@@ -4,12 +4,13 @@ form: method
 receiver: sketch
 summary: Revolve one closed sketch profile around a coplanar axis.
 description: |
-  Create an exact native editable solid. A completed standalone Sketch must
-  contain one closed profile. A shifted plane requires an explicit AxisLine
-  with matching symbolic normal coordinate. Positive angle up to 360 degrees;
-  sym splits the total sweep. Apply an unnamed untransformed tool with + or -
-  for one native join or cut on the receiver. The existing pattern source
-  can select a direct applied revolve cut or join.
+  Create a solid by revolving one completed standalone closed sketch profile.
+
+  **Axis placement.** On a reusable plane positioned with Plane.move or Plane.rotate, or a Sketch with explicit origin or rotation, Axis.X, Axis.Y and Axis.Z denote owner-local Cartesian directions through the authored sketch origin. The translation may contain parameters. The selected axis must lie in the sketch plane; rotation must be fixed. On a legacy standard-plane sketch with offset, use an explicit AxisLine with the matching normal coordinate.
+
+  Use AxisLine for an intentionally different coplanar axis. The axis position must remain provably coplanar when parameters change.
+
+  **Sweep and application.** The angle must be positive and at most 360 degrees. Use sym to split the total sweep equally to both sides of the sketch. Apply an unnamed, untransformed tool with + or - for one direct SolidCraft join or cut. The existing pattern source can select that applied feature.
 usage:
   - description: Turn a cylinder around X.
     code: |
@@ -18,8 +19,16 @@ usage:
       with Sketch("Radial", plane=Plane.XZ) as profile:
           Rectangle2D(10, 4).move(x=5, y=2)
       model = profile.revolve(axis=Axis.X, name="Turned")
+  - description: Revolve a profile on a positioned and rotated plane.
+    code: |
+      from cbpf import Axis, Plane, Rectangle2D, Sketch
+
+      plane = Plane.XZ.rotate(y=-90).move(x=3, y=4, z=8)
+      with Sketch("Radial", plane=plane) as profile:
+          Rectangle2D(4, 10).move(x=2, y=5)
+      model = profile.revolve(axis=Axis.X, name="Turned")
 parameters:
-  - {name: axis, type: "Axis | AxisLine", kind: keyword-only, description: Coplanar owner-local axis.}
+  - {name: axis, type: "Axis | AxisLine", kind: keyword-only, description: Coplanar owner-local direction through the positioned sketch origin or explicit axis line.}
   - {name: angle, type: Scalar, kind: keyword-only, default: 360, unit: deg, description: Positive total sweep.}
   - {name: sym, type: bool, kind: keyword-only, default: false, description: Sweep equally to both sides.}
   - {name: name, type: "str | None", kind: keyword-only, default: null, description: New standalone body label.}
@@ -29,3 +38,6 @@ examples:
   - name: Turned cylinder
     file: examples/revolve_cylinder/model.py
     expected_file: examples/revolve_cylinder/expected-ir.yml
+  - name: Positioned cylinder
+    file: examples/positioned_revolve/model.py
+    expected_file: examples/positioned_revolve/expected-ir.yml

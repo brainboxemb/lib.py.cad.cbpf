@@ -4,11 +4,11 @@ title: "Geometry"
 
 ## Reference {#modeling-api}
 
-Snapshot: **step0136**
+Snapshot: **step0137**
 
-Qualified source: `6327d9855773593886a6780d7fa180ab93bd1bbd`
+Qualified source: `5d128adc37d4d71fe6cbc10d6d922ab1692ec295`
 
-Qualification: **passed (adopted)**
+Qualification: **passed (stale)**
 
 ### Geometry
 
