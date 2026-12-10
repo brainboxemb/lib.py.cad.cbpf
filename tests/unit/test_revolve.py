@@ -153,9 +153,11 @@ def test_positioned_explicit_lines_and_unproven_axes():
     principal = profile.revolve(axis=Axis.Z).to_ir().geometry
     assert isinstance(principal, RevolveIR)
     assert principal.axis.origin == principal.source.standard_origin()
-    explicit = profile.revolve(
-        axis=AxisLine(Vector(1, 0, 1), origin=(7, lateral, 9))
-    ).to_ir().geometry
+    explicit = (
+        profile.revolve(axis=AxisLine(Vector(1, 0, 1), origin=(7, lateral, 9)))
+        .to_ir()
+        .geometry
+    )
     assert isinstance(explicit, RevolveIR)
     assert explicit.axis.origin != principal.axis.origin
     with pytest.raises(ForgeError, match="origin"):
