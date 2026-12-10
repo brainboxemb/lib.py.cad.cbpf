@@ -48,6 +48,12 @@ def test_real_bundle_from_current_source(tmp_path, monkeypatch):
     index = json.loads((out / "index.json").read_text())
     assert index["categories"]["primitives3d"] == "api/primitives3d/index.json"
     assert index["source_sha"] == manifest["source_sha"]
+    qualification = index["qualification"]
+    assert qualification["branch"] == "build/dev"
+    assert "manifest" not in qualification
+    assert "verification" not in qualification
+    assert "published_baseline" not in qualification
+    assert "no observed results" in qualification["rule"]
     assert set(index["guides"]) == {
         "fundamentals",
         "architecture",
