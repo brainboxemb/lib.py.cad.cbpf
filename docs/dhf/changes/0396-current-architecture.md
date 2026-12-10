@@ -153,3 +153,31 @@ remove the repeated leading source title in its existing Pages renderer
 while preserving the source Markdown and all lower headings. Acceptance:
 unchanged fenced Python examples, valid current links, no new source
 documents, targeted renderer verification and exact qualification. Integrate after PR #902 without replacing its API metadata work.
+
+PR #903 passed Ready (48586944573) and Pages/browser checks (48586944742);
+integrated at bc4ea8fc654f977f5393f0fdd23efb9238926bbb. Permanent primary
+qualification passed (48589021753); agent/Pages publication is separate.
+
+## Correct published evidence locators
+
+The published DEV agent index contains both the historical milestone paths
+and the selected published-baseline locator. At source 8a2337a3, the first
+paths select step0137/manifest.json and step0137/tests/verification.json,
+although the validated adoption record selects current/step0137/. This can
+send an agent directly to an older run of the same milestone. The existing
+published-evidence reader already selects and validates the proper baseline.
+
+Reuse that result in the existing publisher: when available, the index's
+manifest and verification paths must equal the selected baseline paths,
+with the rule requiring the baseline source relationship (including adopted
+execution). When unavailable, remove unverified direct locators and retain
+the published-baseline index and its reason. Preserve the baseline schema,
+source records, evidence bytes and publication boundaries. No new reader,
+workflow, configuration key or change to qualification.
+
+First cover the existing real-Git publication test with both frozen and
+current evidence present, plus historical-only and unavailable cases. Then
+correct the publisher and clarify the existing developer guide's first
+lookup route. Verify affected module tests, exact Ready qualification and
+permanent publication. Keep the parallel API presentation PR's files outside
+this change.
