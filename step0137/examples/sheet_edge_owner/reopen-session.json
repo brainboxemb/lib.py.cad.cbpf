@@ -1,0 +1,780 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 627,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 627,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"95b12b4357d516004613506c920a8051-59\",\n  \"revision\": 3196609179717783\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 628,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 628,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 629,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 629,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"95b12b4357d516004613506c920a8051-60\",\n  \"revision\": 3196609179717785\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 630,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 630,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 631,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 631,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 632,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 632,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 633,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 633,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 634,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137/native-workers/worker-1/examples/sheet_edge_owner/owners.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 634,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 6,\n  \"name\": \"owners\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137/native-workers/worker-1/examples/sheet_edge_owner/owners.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 635,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "owner_height_mm",
+            "expression": "20 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 635,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 20.0,\n  \"errors\": [],\n  \"expression\": \"20 mm\",\n  \"name\": \"owner_height_mm\",\n  \"recomputed\": 0,\n  \"restored\": 0,\n  \"value\": 20.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 636,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 636,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 2,\n          \"name\": \"Fixture:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"owners\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Right:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Left:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 13,\n          \"name\": \"Right:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 1,\n      \"name\": \"Fixture\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 2,\n          \"name\": \"Fixture:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Sheet\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"BaseFlange1\",\n        \"EdgeFlange1\"\n      ],\n      \"id\": 3,\n      \"name\": \"Right\",\n      \"occurrences\": [\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Right:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 13,\n          \"name\": \"Right:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 1,\n      \"sketches\": [\n        \"Blank\"\n      ]\n    },\n    {\n      \"bodies\": [\n        \"Body1\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"BaseFlange2\",\n        \"EdgeFlange2\"\n      ],\n      \"id\": 8,\n      \"name\": \"Left\",\n      \"occurrences\": [\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Left:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 1,\n      \"sketches\": [\n        \"Blank (2)\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 637,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Sheet"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 637,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [\n    [\n      36.0,\n      40.71238898038469,\n      -20.0,\n      20.0\n    ]\n  ],\n  \"bends\": [\n    {\n      \"allowance\": 4.71238898038469,\n      \"angle_deg\": 90.0,\n      \"bend\": 1,\n      \"direction\": \"up\",\n      \"end\": [\n        38.356194490192344,\n        20.0\n      ],\n      \"included_angle_deg\": 90.0,\n      \"length\": 40.0,\n      \"radius\": 2.0,\n      \"start\": [\n        38.356194490192344,\n        -20.0\n      ]\n    }\n  ],\n  \"blank_angle_deg\": 0.0,\n  \"blank_axes\": \"bends\",\n  \"blank_size_mm\": [\n    96.71238898,\n    40.0\n  ],\n  \"body\": \"Sheet\",\n  \"cutout_shapes\": [],\n  \"cutouts\": [],\n  \"flat_size_mm\": [\n    96.71238898,\n    40.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline\": [\n    [\n      [\n        -40.0,\n        20.0\n      ],\n      [\n        -40.0,\n        -20.0\n      ],\n      [\n        56.71238898,\n        -20.0\n      ],\n      [\n        56.71238898,\n        20.0\n      ]\n    ]\n  ],\n  \"perforations\": [],\n  \"pockets\": [],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 638,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 638,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [\n    [\n      -40.71238898038469,\n      -36.0,\n      -20.0,\n      20.0\n    ]\n  ],\n  \"bends\": [\n    {\n      \"allowance\": 4.71238898038469,\n      \"angle_deg\": 90.0,\n      \"bend\": 1,\n      \"direction\": \"up\",\n      \"end\": [\n        -38.356194490192344,\n        -20.0\n      ],\n      \"included_angle_deg\": 90.0,\n      \"length\": 40.0,\n      \"radius\": 2.0,\n      \"start\": [\n        -38.356194490192344,\n        20.0\n      ]\n    }\n  ],\n  \"blank_angle_deg\": 0.0,\n  \"blank_axes\": \"bends\",\n  \"blank_size_mm\": [\n    101.71238898,\n    40.0\n  ],\n  \"body\": \"Body1\",\n  \"cutout_shapes\": [],\n  \"cutouts\": [],\n  \"flat_size_mm\": [\n    101.71238898,\n    40.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline\": [\n    [\n      [\n        -61.71238898,\n        20.0\n      ],\n      [\n        -61.71238898,\n        -20.0\n      ],\n      [\n        40.0,\n        -20.0\n      ],\n      [\n        40.0,\n        20.0\n      ]\n    ]\n  ],\n  \"perforations\": [],\n  \"pockets\": [],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule (component 8)\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 639,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 639,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          40.0,\n          20.0,\n          19.999999999615312\n        ],\n        \"min\": [\n          -40.0,\n          -20.0,\n          -2.220446049250313e-15\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Sheet\",\n      \"volume_mm3\": 7736.991118400001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          40.0,\n          20.0,\n          24.999999999615312\n        ],\n        \"min\": [\n          -40.0,\n          -20.0,\n          -2.220446049250313e-15\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 8136.9911183999975\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          240.0,\n          20.0,\n          19.999999999615312\n        ],\n        \"min\": [\n          160.0,\n          -20.0,\n          -2.220446049250313e-15\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Sheet (Fixture:1/Right:2)\",\n      \"volume_mm3\": 7736.991118400006\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 23610.973355200003\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 640,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.save",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137/native-workers/worker-1/examples/sheet_edge_owner/owners-20.json",
+            "format": "json",
+            "overwrite": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 640,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 9324,\n  \"name\": \"owners-20\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137/native-workers/worker-1/examples/sheet_edge_owner/owners-20.json\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 641,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "owner_height_mm",
+            "expression": "32 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 641,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 32.0,\n  \"errors\": [],\n  \"expression\": \"32 mm\",\n  \"name\": \"owner_height_mm\",\n  \"recomputed\": 4,\n  \"restored\": 0,\n  \"value\": 32.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 642,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 642,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 2,\n          \"name\": \"Fixture:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"owners-20\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Right:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Left:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 13,\n          \"name\": \"Right:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 1,\n      \"name\": \"Fixture\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 2,\n          \"name\": \"Fixture:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Sheet\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"BaseFlange1\",\n        \"EdgeFlange1\"\n      ],\n      \"id\": 3,\n      \"name\": \"Right\",\n      \"occurrences\": [\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Right:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 13,\n          \"name\": \"Right:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 1,\n      \"sketches\": [\n        \"Blank\"\n      ]\n    },\n    {\n      \"bodies\": [\n        \"Body1\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"BaseFlange2\",\n        \"EdgeFlange2\"\n      ],\n      \"id\": 8,\n      \"name\": \"Left\",\n      \"occurrences\": [\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Left:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 1,\n      \"sketches\": [\n        \"Blank (2)\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 643,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Sheet"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 643,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [\n    [\n      36.0,\n      40.71238898038469,\n      -20.0,\n      20.0\n    ]\n  ],\n  \"bends\": [\n    {\n      \"allowance\": 4.71238898038469,\n      \"angle_deg\": 90.0,\n      \"bend\": 1,\n      \"direction\": \"up\",\n      \"end\": [\n        38.356194490192344,\n        20.0\n      ],\n      \"included_angle_deg\": 90.0,\n      \"length\": 40.0,\n      \"radius\": 2.0,\n      \"start\": [\n        38.356194490192344,\n        -20.0\n      ]\n    }\n  ],\n  \"blank_angle_deg\": 0.0,\n  \"blank_axes\": \"bends\",\n  \"blank_size_mm\": [\n    108.71238898,\n    40.0\n  ],\n  \"body\": \"Sheet\",\n  \"cutout_shapes\": [],\n  \"cutouts\": [],\n  \"flat_size_mm\": [\n    108.71238898,\n    40.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline\": [\n    [\n      [\n        -40.0,\n        20.0\n      ],\n      [\n        -40.0,\n        -20.0\n      ],\n      [\n        68.71238898,\n        -20.0\n      ],\n      [\n        68.71238898,\n        20.0\n      ]\n    ]\n  ],\n  \"perforations\": [],\n  \"pockets\": [],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 644,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 644,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [\n    [\n      -40.71238898038469,\n      -36.0,\n      -20.0,\n      20.0\n    ]\n  ],\n  \"bends\": [\n    {\n      \"allowance\": 4.71238898038469,\n      \"angle_deg\": 90.0,\n      \"bend\": 1,\n      \"direction\": \"up\",\n      \"end\": [\n        -38.356194490192344,\n        -20.0\n      ],\n      \"included_angle_deg\": 90.0,\n      \"length\": 40.0,\n      \"radius\": 2.0,\n      \"start\": [\n        -38.356194490192344,\n        20.0\n      ]\n    }\n  ],\n  \"blank_angle_deg\": 0.0,\n  \"blank_axes\": \"bends\",\n  \"blank_size_mm\": [\n    101.71238898,\n    40.0\n  ],\n  \"body\": \"Body1\",\n  \"cutout_shapes\": [],\n  \"cutouts\": [],\n  \"flat_size_mm\": [\n    101.71238898,\n    40.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline\": [\n    [\n      [\n        -61.71238898,\n        20.0\n      ],\n      [\n        -61.71238898,\n        -20.0\n      ],\n      [\n        40.0,\n        -20.0\n      ],\n      [\n        40.0,\n        20.0\n      ]\n    ]\n  ],\n  \"perforations\": [],\n  \"pockets\": [],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule (component 8)\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 645,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 645,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          40.0,\n          20.0,\n          31.999999999615312\n        ],\n        \"min\": [\n          -40.0,\n          -20.0,\n          -2.220446049250313e-15\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Sheet\",\n      \"volume_mm3\": 8696.991118400003\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          40.0,\n          20.0,\n          24.999999999615312\n        ],\n        \"min\": [\n          -40.0,\n          -20.0,\n          -2.220446049250313e-15\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 8136.9911183999975\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          240.0,\n          20.0,\n          31.999999999615312\n        ],\n        \"min\": [\n          160.0,\n          -20.0,\n          -2.220446049250313e-15\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Sheet (Fixture:1/Right:2)\",\n      \"volume_mm3\": 8696.99111840001\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 25530.97335520001\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 646,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.save",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137/native-workers/worker-1/examples/sheet_edge_owner/owners-32.json",
+            "format": "json",
+            "overwrite": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 646,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 9324,\n  \"name\": \"owners-32\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137/native-workers/worker-1/examples/sheet_edge_owner/owners-32.json\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 647,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "owner_height_mm",
+            "expression": "20 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 647,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 20.0,\n  \"errors\": [],\n  \"expression\": \"20 mm\",\n  \"name\": \"owner_height_mm\",\n  \"recomputed\": 4,\n  \"restored\": 0,\n  \"value\": 20.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 648,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 648,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 2,\n          \"name\": \"Fixture:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"owners-32\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Right:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Left:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 13,\n          \"name\": \"Right:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 1,\n      \"name\": \"Fixture\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 2,\n          \"name\": \"Fixture:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Sheet\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"BaseFlange1\",\n        \"EdgeFlange1\"\n      ],\n      \"id\": 3,\n      \"name\": \"Right\",\n      \"occurrences\": [\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Right:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 13,\n          \"name\": \"Right:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 1,\n      \"sketches\": [\n        \"Blank\"\n      ]\n    },\n    {\n      \"bodies\": [\n        \"Body1\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"BaseFlange2\",\n        \"EdgeFlange2\"\n      ],\n      \"id\": 8,\n      \"name\": \"Left\",\n      \"occurrences\": [\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Left:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 1,\n      \"sketches\": [\n        \"Blank (2)\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 649,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Sheet"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 649,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [\n    [\n      36.0,\n      40.71238898038469,\n      -20.0,\n      20.0\n    ]\n  ],\n  \"bends\": [\n    {\n      \"allowance\": 4.71238898038469,\n      \"angle_deg\": 90.0,\n      \"bend\": 1,\n      \"direction\": \"up\",\n      \"end\": [\n        38.356194490192344,\n        20.0\n      ],\n      \"included_angle_deg\": 90.0,\n      \"length\": 40.0,\n      \"radius\": 2.0,\n      \"start\": [\n        38.356194490192344,\n        -20.0\n      ]\n    }\n  ],\n  \"blank_angle_deg\": 0.0,\n  \"blank_axes\": \"bends\",\n  \"blank_size_mm\": [\n    96.71238898,\n    40.0\n  ],\n  \"body\": \"Sheet\",\n  \"cutout_shapes\": [],\n  \"cutouts\": [],\n  \"flat_size_mm\": [\n    96.71238898,\n    40.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline\": [\n    [\n      [\n        -40.0,\n        20.0\n      ],\n      [\n        -40.0,\n        -20.0\n      ],\n      [\n        56.71238898,\n        -20.0\n      ],\n      [\n        56.71238898,\n        20.0\n      ]\n    ]\n  ],\n  \"perforations\": [],\n  \"pockets\": [],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 650,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Body1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 650,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [\n    [\n      -40.71238898038469,\n      -36.0,\n      -20.0,\n      20.0\n    ]\n  ],\n  \"bends\": [\n    {\n      \"allowance\": 4.71238898038469,\n      \"angle_deg\": 90.0,\n      \"bend\": 1,\n      \"direction\": \"up\",\n      \"end\": [\n        -38.356194490192344,\n        -20.0\n      ],\n      \"included_angle_deg\": 90.0,\n      \"length\": 40.0,\n      \"radius\": 2.0,\n      \"start\": [\n        -38.356194490192344,\n        20.0\n      ]\n    }\n  ],\n  \"blank_angle_deg\": 0.0,\n  \"blank_axes\": \"bends\",\n  \"blank_size_mm\": [\n    101.71238898,\n    40.0\n  ],\n  \"body\": \"Body1\",\n  \"cutout_shapes\": [],\n  \"cutouts\": [],\n  \"flat_size_mm\": [\n    101.71238898,\n    40.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline\": [\n    [\n      [\n        -61.71238898,\n        20.0\n      ],\n      [\n        -61.71238898,\n        -20.0\n      ],\n      [\n        40.0,\n        -20.0\n      ],\n      [\n        40.0,\n        20.0\n      ]\n    ]\n  ],\n  \"perforations\": [],\n  \"pockets\": [],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule (component 8)\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 651,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 651,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          40.0,\n          20.0,\n          19.999999999615312\n        ],\n        \"min\": [\n          -40.0,\n          -20.0,\n          -2.220446049250313e-15\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Sheet\",\n      \"volume_mm3\": 7736.991118400001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          40.0,\n          20.0,\n          24.999999999615312\n        ],\n        \"min\": [\n          -40.0,\n          -20.0,\n          -2.220446049250313e-15\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 8136.9911183999975\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          240.0,\n          20.0,\n          19.999999999615312\n        ],\n        \"min\": [\n          160.0,\n          -20.0,\n          -2.220446049250313e-15\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Sheet (Fixture:1/Right:2)\",\n      \"volume_mm3\": 7736.991118400006\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 23610.973355200003\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 652,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.save",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137/native-workers/worker-1/examples/sheet_edge_owner/owners-20.json",
+            "format": "json",
+            "overwrite": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 652,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 9324,\n  \"name\": \"owners-20\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137/native-workers/worker-1/examples/sheet_edge_owner/owners-20.json\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
