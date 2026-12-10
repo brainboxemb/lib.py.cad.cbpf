@@ -107,3 +107,17 @@ links. No new document or configuration type. Do not edit frozen revisions.
 Acceptance: current root has no design log, historical rendering and new-path
 lookup are tested, and exact Ready/Pages qualification passes. The previous
 integration's permanent qualification must finish before merging.
+
+## Current guide and reference alignment
+
+Remove chronological milestone labels and implementation shorthand from the
+existing model authoring guide without changing executable examples or its
+supported behavior. Keep the older XZ conversion explicitly labeled as
+migration guidance. Correct current root ownership in the README. In the
+existing CI architecture, identify the configuration keys actually shared
+with SCPF and the remaining differences with their existing code owners.
+Do not introduce inert YAML settings, a new policy parser or new branch
+roles. Preserve the trusted MAIN merge authority and existing workflow
+triggers. Acceptance: Markdown-only changes, unchanged fenced Python
+examples, valid current links, no new source documents, and verified Pages
+rendering. Integrate after PR #902 without replacing its API metadata work.
