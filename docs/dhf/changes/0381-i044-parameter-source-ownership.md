@@ -15,3 +15,9 @@ Three flat unit modules mix public scalar exports, parser and preprocessor colla
 5. Compare complete JUnit identities and outcomes with I043, allowing only the documented path and layer changes. Expected: 19 cases move from unit to source integration, one case moves within unit, 2,934 total remain. Obtain owner-authorized integration and verify permanent evidence before closing.
 
 No change to S136, accepted snapshots, CAD selection or expected values. No speed improvement is claimed.
+
+## Accepted result — 2026-12-10
+
+PR #857 integrated at `dcd862e5b2b4f22293b2ec8a0020bddbe16b9143`. Draft 48501553873, Ready 48501760000, permanent 48502337020 and Extended 48502982535 passed. Permanent reuse was correctly declined because the runner identity differed (Ubuntu image version 20261207.23.1 in Ready versus 20261129.15.1 in permanent qualification). The complete permanent run executed all five gates again.
+
+The [published manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bd44defff7e6ef8c7dd73a74e424bf5b78a8602b/current/step0136/manifest.json) records 174.611 s total, 111.017 s for SolidCraft and 770 CLI launches. All eight JUnit sets match I043 after the twenty specified identity mappings: 1,650 unit, 218 integration, 544 SolidCraft, 512 tooling, seven static and three API/documentation cases; 2,934 passed. The source comparison preserves executable statements except the documented guide path correction and the equivalent public import alias. Review inventory: 1,070 functions, 650 documented, 420 pending in 104 files. The unit-only line coverage changed from 83.41% (11,768/14,109) to 83.28% (11,750/14,109); the complete case inventory did not lose a test. No causal performance improvement is claimed.

@@ -99,7 +99,11 @@ CAD module to exactly one scope: primary, Extended or retired. The legacy
 list identifies modules whose ownership has not yet been reviewed. Legacy
 does not mean disabled; primary legacy cases still execute. Module
 basenames are unique. The compatibility selector `backend` and report
-`tests/backend.xml` cover both primary CAD integration owners.
+`tests/backend.xml` cover both primary CAD integration owners. The documentation
+tests `tests/integration/test_docs.py` and `tests/integration/test_docs_contract.py`
+are selected separately by the documentation qualification stages; they are
+not part of ordinary source integration. Their fixed paths are part of the
+current runner contract.
 
 | Authority | Question it answers |
 | --- | --- |
@@ -195,6 +199,15 @@ historical source and evidence unchanged. Do not waive primary checks or
 move them to Extended solely to shorten CI.
 
 ## 6. Automated evidence
+
+The existing `tests/coverage.xml` measures Python line execution by the unit
+suite only. It does not combine source integration, SolidCraft, or other
+qualification stages. Moving an unchanged case to its proper source
+integration owner can therefore reduce the unit-only line percentage without
+removing any test. Compare the complete JUnit identities and outcomes, and
+review the independent assertions, before making claims about lost coverage.
+The percentage is neither a count of verification criteria nor proof that
+executed lines are correct.
 
 The static review validates module responsibility, ordered Given/When/Then
 descriptions and direct import boundaries in owned test directories.
