@@ -14,3 +14,7 @@ The file loader and memory compiler tests exercise multiple collaborating source
 4. Compare the complete case and outcome inventories, allowing only the 48 documented path and layer changes. Integrate through the owner merge policy and verify permanent evidence.
 
 Component-root migrations are separate because the modeling track is reviewing component ownership. No change to CAD selection, test gates, S136 or accepted snapshots. No speed improvement is claimed.
+
+## Candidate feedback
+
+I043 evidence confirms the exact 48 cases. The original source and relocated modules match after removing descriptions and normalizing the examples root. The first draft failed only Ruff formatting (a blank line before the local warning-sink class); the corrected draft passed. Ready run 48502446719 passed all five layers on the former DEV base `44f3991c`, but DEV has since integrated I044 at `dcd862e5`. That successful run is not fresh acceptance evidence for the current base. Requalify the current merge tree before requesting integration. Do not waive the base or tree check.
