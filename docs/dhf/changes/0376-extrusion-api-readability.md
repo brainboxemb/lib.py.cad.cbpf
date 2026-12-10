@@ -437,3 +437,29 @@ resolver, the current reader assertions and relocated metadata path, and
 both the design-log fixture coverage and example disclosure assertion.
 Require fresh checks of this combined revision; earlier evidence does not
 qualify the new tree.
+
+### Review checkpoint and current plan reconciliation
+
+The synchronized reader candidate 414c33d4 against DEV 8a2337a3 passed
+primary 48587713270, all four affected modules and Pages 48587713297.
+Offline Chromium review of rendered artifact 16426280335 checked 32
+API/Cheatsheet routes in two themes and two screen sizes. The recorded
+review found no page overflow or duplicate content IDs on individual
+pages; 184 distinct operation/value-type headings and 846 internal API
+links were checked. This is preview evidence, not live publication.
+
+DEV subsequently accepted its model-authoring guide cleanup at bc4ea8fc.
+Synchronize the five disjoint files and retain both separate assertions
+in test_pages.py. The approved writing standard remains linked from
+AGENTS.md; transient workstream priorities live in the current plan.
+Record the verified S137 permanent manifest and exact snapshot in that
+plan, without changing its archived source or evidence. No new modeling
+behavior, renderer change or acceptance gate is introduced here.
+
+The full candidate diff still requires review against its current base.
+The 197 API YAML patches contain no changed field lines for IDs, forms,
+signatures, syntax, parameter types, units, defaults, category order or
+example file/code keys; this is a patch inspection, not proof of all
+semantic equivalence. The four product source files change docstrings
+only. The exact current revision must pass existing gates and receive
+maintainer acceptance before integration.
