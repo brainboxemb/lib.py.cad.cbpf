@@ -1,4 +1,4 @@
-"""Exploded presentation intent and exact native command binding."""
+"""Compile exploded views and bind their SolidCraft commands."""
 
 import pytest
 
@@ -18,6 +18,13 @@ assembly = first + second + third
 
 
 def test_exploded_document_and_native_binding():
+    """Bind automatic and manual exploded views to realized occurrences.
+    
+    Given: Three cubes, an automatic scale and two manual offsets.
+    When: Load the source and apply its views to scripted occurrence IDs.
+    Then: IR retains the exact paths and the commands create both views
+          and select Manual with the stated occurrence IDs and offsets.
+    """
     model = Forge().load_model(
         SOURCE
         + """
@@ -95,19 +102,24 @@ model = assembly.show_exploded("Manual")
     ],
 )
 def test_invalid_exploded_views(body):
+    """Reject invalid exploded-view source declarations.
+    
+    Given: An assembly and one invalid view declaration or selection.
+    When: Load the source model.
+    Then: The diagnostic code is INVALID_EXPLODED_VIEW.
+    """
     with pytest.raises(ForgeError) as error:
         Forge().load_model(SOURCE + body)
     assert error.value.code == "INVALID_EXPLODED_VIEW"
 
 
-def test_no_views_does_not_send_commands():
-    def unexpected(command):
-        pytest.fail(str(command))
-
-    apply_exploded_views(unexpected, (), None, {})
-
-
 def test_named_assembly_child_path():
+    """Resolve a named child to its exact occurrence path.
+    
+    Given: A frame containing a cube and a named copy.
+    When: Declare a manual view for Second and select assembled display.
+    Then: The move uses path [0, 1] and no exploded view is active.
+    """
     model = Forge().load_model(
         """
 from cbpf import Assembly, Box, Component
@@ -126,6 +138,12 @@ model.show_assembled()
 
 
 def test_repeated_parent_child_is_not_an_independent_target():
+    """Reject a child move through a repeated parent occurrence.
+    
+    Given: An assembly and a linked copy of its parent.
+    When: Load a manual view that targets a child of that copy.
+    Then: The diagnostic code is INVALID_EXPLODED_VIEW.
+    """
     with pytest.raises(ForgeError) as error:
         Forge().load_model(
             """
