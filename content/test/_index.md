@@ -2,44 +2,20 @@
 title: "PR preview"
 ---
 
-## Documentation
-
-{{< forge-routes >}}
-
-{{< forge-route "steps/step0136/api/" "API Reference" "Exact parameters, types, defaults and usage." >}}
-
-{{< forge-route "steps/step0136/cheatsheet/" "Cheatsheet" "Browse the compact syntax and examples." >}}
-
-{{< forge-route "steps/step0136/modeling-guide/" "Learn by example" "Start with a practical modeling task." >}}
-
-{{< forge-route "steps/step0136/specifications/" "Understand expected behavior" "Read the modeling contracts and their limitations." >}}
-
-{{< forge-route "steps/step0136/specifications/verification-matrix/" "Inspect verification" "Find observed test outcomes and trace their source." >}}
-
-{{< /forge-routes >}}
-
 {{< forge-home-info >}}
 
 Claim this single slot using the pr-output label on an open PR.
 
-Claim status: **published**
+Claim status: **waiting**
 
-Evidence revision: `c2624630dda8f1dee1568a4068d6c62fdd3642d9`
+Evidence revision: `c50f4c029030040e2a21d8510ff8f75e3a50d8b4`
 
 Owner: [PR #846](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/846)
 
-Head: `6ea9aaa18c8168486ab846994aa9f9f97e24d95c`
+Head: `fc00717ddc2b575671a03aaab57ac05bc8d9353f`
 
-Tested merge revision: `b537616afb3df9a62257ed8f9e4fa3b5cad90b26`
+Tested merge revision: `06f4b31951046459f191d12b648473a6177e4fc0`
 
-Qualification: **success**
-
-[Actions run 48572153242](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48572153242)
-
-Candidate evidence only; not a qualified main/dev release.
+No current candidate evidence is published.
 
 {{< /forge-home-info >}}
-
-| Step | Qualification | Passed | Failed/errors | Skipped |
-| --- | --- | ---: | ---: | ---: |
-| [step0136](steps/step0136/) | passed | 2934 | 0 | 0 |
