@@ -91,7 +91,9 @@ tests/
     retired/                    Preserved but excluded tests
     test_*.py                   Legacy source integration
   native_legacy/                Older CAD tests awaiting owner review
-  support/                      Shared test inputs and helpers
+  conftest.py                   Shared pytest fixtures and session lifetimes
+  fixtures/                     Authored model inputs and retained CAD fixtures
+  tube_geometry.py              Independent volume calculation for retired Tube tests
 ```
 
 The [qualification inventory](../../../qualification.yml) assigns every
@@ -104,6 +106,18 @@ tests `tests/integration/test_docs.py` and `tests/integration/test_docs_contract
 are selected separately by the documentation qualification stages; they are
 not part of ordinary source integration. Their fixed paths are part of the
 current runner contract.
+
+The shared [pytest fixtures](../../../tests/conftest.py) own model workspaces,
+SolidCraft session lifetimes, explicit command queries and evidence writing.
+Source-only tests do not request the runtime batch. A CAD test requesting a
+workspace activates the worker's runtime batch; each ordinary session opens
+and closes its own adapter and writes its observed trace. Only tests that
+explicitly request a persistent build or verify role share a session, and
+that session must pass the existing empty-model reset before use. The
+[fixture inputs](../../../tests/fixtures/) are not executable test modules.
+The [Tube volume calculation](../../../tests/tube_geometry.py) remains an
+independent expectation for the preserved retired Tube tests, not an active
+primary test or a product geometry implementation.
 
 | Authority | Question it answers |
 | --- | --- |
