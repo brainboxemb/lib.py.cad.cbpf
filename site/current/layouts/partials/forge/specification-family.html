@@ -25,20 +25,18 @@
     {{ highlight $example.code "python" "" }}
     {{ with $guide.example_result }}<p>{{ . }}</p>{{ end }}
     {{ with $example.variant_previews }}
-      {{ if eq (len .) 2 }}
-        <div class="forge-native-variants">
-          {{ range $i, $image := . }}
-            {{ $url := $image }}
-            {{ if not (hasPrefix $image "https://") }}
-              {{ $url = printf "../%s/%s" $family.key $image }}
-            {{ end }}
-            {{ $label := index (slice "Medium" "Small") $i }}
-            <figure><a href="{{ $url }}"><img src="{{ $url }}" alt="Native SolidCraft model, {{ $label }} configuration" loading="lazy"></a>
-            <figcaption>{{ $label }} — actual native capture</figcaption></figure>
+      <div class="forge-native-variants">
+        {{ range $image := . }}
+          {{ $url := $image }}
+          {{ if not (hasPrefix $image "https://") }}
+            {{ $url = printf "../%s/%s" $family.key $image }}
           {{ end }}
-        </div>
-        <p class="forge-diagram-caption">Native captures may use different view scales. The detailed family reference includes the common-scale dimension illustration.</p>
-      {{ end }}
+          {{ $label := humanize (strings.TrimSuffix ".png" (strings.TrimPrefix "preview-" (path.Base $image))) }}
+          <figure><a href="{{ $url }}"><img src="{{ $url }}" alt="SolidCraft model, {{ $label }} configuration" loading="lazy"></a>
+          <figcaption>{{ $label }} — SolidCraft capture</figcaption></figure>
+        {{ end }}
+      </div>
+      <p class="forge-diagram-caption">Captures may use different view scales.</p>
     {{ else }}
       {{ with $example.preview }}<p><img src="{{ . }}" alt="Native model preview" loading="lazy"></p>{{ end }}
     {{ end }}

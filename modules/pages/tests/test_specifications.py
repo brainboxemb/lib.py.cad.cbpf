@@ -241,7 +241,16 @@ def test_pages_never_substitute_other_step_specifications(
     assert data["specifications"]["step"] == step
 
 
-def test_candidate_preview_uses_only_exact_evidence(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "names",
+    [
+        ("preview-zeta.png",),
+        ("preview-medium.png", "preview-small.png", "preview-alpha.png"),
+    ],
+)
+def test_candidate_preview_uses_only_exact_evidence(
+    tmp_path: Path, names: tuple[str, ...]
+) -> None:
     evidence = tmp_path / "evidence"
     docs = evidence / "docs"
     generate(ROOT, docs)
@@ -272,14 +281,18 @@ def test_candidate_preview_uses_only_exact_evidence(tmp_path: Path) -> None:
     )
     variants = evidence / "examples/configured_body"
     variants.mkdir(parents=True)
-    for name in ("preview-medium.png", "preview-small.png"):
+    for name in names:
         (variants / name).write_bytes(png)
+    (variants / "preview-invalid.png").write_bytes(b"not a PNG")
     out = tmp_path / "preview"
     render_preview(ROOT, out, source, "owner/repo", evidence=evidence, run_id=123)
     config = out / "specifications/features/configuration"
-    assert (config / "preview-medium.png").read_bytes() == png
-    assert (config / "preview-small.png").read_bytes() == png
-    assert "forge-variant-previews" in (config / "index.md").read_text()
+    page_text = (config / "index.md").read_text()
+    assert "forge-variant-previews" in page_text
+    for name in names:
+        assert (config / name).read_bytes() == png
+        assert name in page_text
+    assert not (config / "preview-invalid.png").exists()
     page = out / "specifications/primitives3d/box/index.md"
     rendered = page.read_text(encoding="utf-8")
     assert "TEST-BOX-NATIVE-GEOMETRY" in rendered
@@ -296,9 +309,8 @@ def test_candidate_preview_uses_only_exact_evidence(tmp_path: Path) -> None:
     assert "| passed |" not in rendered
     assert "no executed test evidence" in rendered
     assert "actions/runs/123" not in (stale / "_index.md").read_text(encoding="utf-8")
-    assert not (
-        stale / "specifications/features/configuration/preview-medium.png"
-    ).exists()
+    for name in names:
+        assert not (stale / "specifications/features/configuration" / name).exists()
 
 
 def test_shell_and_hole_pages_use_existing_api_and_geometry(
