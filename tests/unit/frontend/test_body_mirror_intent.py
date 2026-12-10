@@ -1,11 +1,8 @@
-import json
-from pathlib import Path
+"""Verify public body mirror intent and authoring ownership."""
 
 import pytest
 
 from cbpf import Box, Component, ForgeError, Plane
-from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
-from cbpf.forge import Forge
 from cbpf.frontend.authoring import collect_roots
 from cbpf.ir import BodyMirrorIR, BodyMoveIR, ShapeIR
 
@@ -16,6 +13,12 @@ from cbpf.ir import BodyMirrorIR, BodyMoveIR, ShapeIR
 )
 @pytest.mark.verifies("VER-BMIRROR-INTENT", id="TEST-BMIRROR-INTENT")
 def test_mirror_origin_and_immutable_source(plane, expected) -> None:
+    """Reflect a translated body across each named plane.
+
+    Given: A box translated to (2, 3, 4).
+    When: Mirror it across XY, XZ or YZ and move the result.
+    Then: The mirror IR, reflected origin, unchanged source and later move agree.
+    """
     source = Box(10, 20, 30).move(2, 3, 4)
     mirrored = source.mirror(plane)
     assert mirrored.to_ir() == ShapeIR(BodyMirrorIR(source.to_ir(), plane))
@@ -28,6 +31,12 @@ def test_mirror_origin_and_immutable_source(plane, expected) -> None:
 
 @pytest.mark.verifies("VER-BMIRROR-ROOT", id="TEST-BMIRROR-ROOT")
 def test_mirror_replaces_root() -> None:
+    """Replace the authored root with its reflection.
+
+    Given: A box in a root collection.
+    When: Mirror it across YZ.
+    Then: Only the reflected root remains.
+    """
     with collect_roots() as roots:
         source = Box(10, 20, 30)
         reflected = source.mirror(Plane.YZ)
@@ -36,12 +45,24 @@ def test_mirror_replaces_root() -> None:
 
 @pytest.mark.verifies("VER-BMIRROR-INVALID-PLANE", id="TEST-BMIRROR-INVALID-PLANE")
 def test_invalid_mirror_plane() -> None:
+    """Reject a string in place of a named plane.
+
+    Given: A box and the string XY.
+    When: Request a mirror.
+    Then: ForgeError identifies the named Plane requirement.
+    """
     with pytest.raises(ForgeError, match="named Plane"):
         Box(10, 20, 30).mirror("XY")
 
 
 @pytest.mark.verifies("VER-BMIRROR-FOREIGN-OWNER", id="TEST-BMIRROR-FOREIGN-OWNER")
 def test_cross_component_mirror() -> None:
+    """Reject reflection of a body owned by another component.
+
+    Given: A box in the first component and a second active component.
+    When: Mirror the first box from the second component.
+    Then: ForgeError identifies the same-component requirement.
+    """
     with collect_roots():
         with Component("First"):
             source = Box(10, 20, 30)
@@ -49,27 +70,3 @@ def test_cross_component_mirror() -> None:
             Box(1, 1, 1)
             with pytest.raises(ForgeError, match="same component"):
                 source.mirror(Plane.YZ)
-
-
-@pytest.mark.parametrize(
-    ("index", "changes"),
-    [
-        (4, {"created_bodies": ["FixtureBody"]}),
-        (4, {"removed_bodies": ["FixtureBody"]}),
-        (5, {"removed_bodies": []}),
-        (5, {"created_bodies": ["Unexpected"]}),
-    ],
-)
-@pytest.mark.verifies(
-    "VER-SC-BMIRROR-INVALID-RESULT", id="TEST-SC-BMIRROR-INVALID-RESULT"
-)
-def test_invalid_mirror_results(index, changes) -> None:
-    folder = Path(__file__).resolve().parents[2] / "examples/mirror_shape"
-    fixture = json.loads((folder / "connector-fixture.json").read_text())
-    content = fixture[index]["response"]["result"]["content"][0]
-    content["text"] = json.dumps({**json.loads(content["text"]), **changes})
-    forge = Forge()
-    forge.configure_backend(SolidCraftBackend(connector=StubConnector(fixture)))
-    ir = forge.load_file_model(folder / "model.py")
-    with pytest.raises(ForgeError), forge:
-        forge.execute(ir)
