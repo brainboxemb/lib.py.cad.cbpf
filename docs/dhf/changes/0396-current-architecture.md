@@ -257,3 +257,24 @@ milestone as its config-only parent and does not request another archive.
 Update current guidance and the changelog links. Reuse existing qualification
 and publication; no new runtime, gate, workflow or modeling behavior.
 This supersedes only the marker placement amendment of Change 0319.
+
+## Complete external changelog and formal step opening
+
+Maintainer clarification 2026-12-10: the root CHANGELOG.md is the
+external change summary, not an engineering-history index. Cover every
+numbered step from 0000 through the current step, newest first. Describe
+public API, observable behavior, compatibility and maintenance separately;
+state when a step is research, design, parked or has unavailable evidence.
+Keep the entries concise and free of issue, PR, snapshot, test and change
+record links. Detailed history remains in the existing DHF/history and
+published History view. Do not duplicate it in another root file.
+
+For subsequent steps, record the step opening in the existing issue and
+change document before implementation: purpose, change category, exact
+external API/behavior/compatibility impact (or no intended external change),
+limits and acceptance criteria. Confirm approval before opening the step.
+Update the changelog on acceptance and identify a parked or research/design
+closure explicitly. Do not require a separate numbered milestone for an
+ordinary internal integration. Historical entries are reconstructed from
+published step summaries and the retained sources, not a retrospective
+claim of a complete signature-level audit. No new registry or workflow.
