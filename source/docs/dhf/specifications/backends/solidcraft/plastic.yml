@@ -1,0 +1,15 @@
+backend: solidcraft
+specifications:
+  - id: BKS-SC-PLASTIC-NATIVE
+    realizes: [SPEC-PLASTIC-RECEIVER, SPEC-PLASTIC-DIMENSIONS, SPEC-PLASTIC-GEOMETRY, SPEC-PLASTIC-PLACEMENT]
+    statement: >
+      Execute the corresponding native plastic command against one live
+      receiver, preserving dimension expressions and native feature history
+      without creating an independent tool solid. Native lip uses the rim
+      pick as its face argument.
+  - id: BKS-SC-PLASTIC-FLOOR
+    realizes: [SPEC-PLASTIC-INNER-FLOOR]
+    statement: >
+      Resolve exact shell-floor lineage and point membership before issuing
+      the native Boss request. Fail for missing or invalid lineage and
+      do not weaken ambiguity detection for an unqualified standalone face.

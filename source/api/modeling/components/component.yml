@@ -1,0 +1,31 @@
+id: components.component
+name: Component
+form: constructor
+summary: Define a named component containing separate bodies.
+description: |
+  Use a Component context to collect solids and child components in its local coordinate system. Bodies remain independent unless you explicitly join them with a Boolean operation.
+
+  A component may contain multiple sheet-metal and solid bodies. Each sheet retains its own sheet rule, operation history and flat pattern.
+
+  **Placement.** The first occurrence starts at the origin with no rotation. Use occurrence_name to give it a distinct label. Grounding is not supported by this constructor.
+
+  **Properties.** Optional material and appearance supply defaults for directly owned final bodies. They do not automatically change independently owned child geometry.
+usage:
+  - description: Author a bracket with two independent solids.
+    code: |
+      from cbpf import Box, Component, Cylinder
+
+      with Component("Bracket"):
+          Box(60, 40, 10)
+          Cylinder(d=10, h=20).move(x=45)
+parameters:
+  - {name: name, type: str, description: User-facing component name.}
+  - {name: occurrence_name, type: "str | None", kind: keyword-only, default: null, description: Optional first occurrence label.}
+  - {name: material, type: "MaterialIR | None", kind: keyword-only, default: null, description: Optional default physical material.}
+  - {name: appearance, type: "str | None", kind: keyword-only, default: null, description: Optional default RGB appearance.}
+returns: Component
+return_description: The completed component definition.
+examples:
+  - name: Component context
+    file: examples/component_context/model.py
+    expected_file: examples/component_context/expected-ir.yml
