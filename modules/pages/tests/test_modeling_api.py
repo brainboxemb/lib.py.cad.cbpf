@@ -444,6 +444,7 @@ def test_current_reader_distinguishes_creators_and_receivers(
         assert root.count(f'forge-anchor "{anchor}"') == 1
         assert f"/#{anchor})" in cheat
 
+
 @pytest.mark.parametrize(
     "qualification",
     [
