@@ -16,6 +16,8 @@ Head: `a9da83846bf82f9ecfe1e6c596e164fab164290e`
 
 Tested merge revision: `7fc9cfdd712a06f78bd9817228b80e45851bdb67`
 
+**Stale: the target branch has changed.**
+
 Qualification: **success**
 
 [Actions run 48496700064](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48496700064)
