@@ -663,7 +663,7 @@ signature-level compatibility audit of every historical implementation.
 
 ### Public API and behavior
 
-- **Changed:** **Breaking change:** Linear, rectangular and circular sketch/body/feature patterns replace `alignment="left"`/`"right"` with `"end"`/`"start"`, respectively; `"center"` remains valid. The new default is `"start"`. The original stays fixed and counts include it. `reversed=True` reverses placement and the extra side of an even centered count. Rectangular patterns accept paired values. Path patterns have no alignment argument. General feature mirror and multi-feature groups remain deferred.
+- **Changed:** **Breaking change:** Linear, rectangular and circular sketch/body/feature patterns replace the old `alignment="left"`/`"right"` vocabulary with `"start"` (original at the start) and `"end"` (original at the end); `"center"` remains valid. The default changes from `"right"` to `"start"`. Review explicit alignment values against the desired original position. The original stays fixed and counts include it. `reversed=True` reverses placement and the extra side of an even centered count. Rectangular patterns accept paired values. Path patterns have no alignment argument. General feature mirror and multi-feature groups remain deferred.
 
 ## [Step 0041] - 2026-12-02
 
@@ -738,7 +738,7 @@ signature-level compatibility audit of every historical implementation.
 ### Public API and behavior
 
 - **Changed:** Scalar expressions can drive planar dimensions, polygon/path coordinates and corner radii, scalar extrusion distances and supported translations and rotations. Authored units are retained in the parameter table; arithmetic and `pv()` use canonical mm/degrees. Symbolic interval bounds, symbolic anchors and origin-dependent placement after symbolic movement remain deferred.
-- **Added:** `CADMath` functions `min`, `max`, `sqrt`, `abs`, `round`, `floor` and `atan` retain symbolic dependencies. `sqrt`, `round` and `floor` require unitless input; `atan` returns degrees. CADMath rounding uses half-away-from-zero at ties, not Python's built-in rounding rule.
+- **Added:** `cadmath` functions `min`, `max`, `sqrt`, `abs`, `round`, `floor` and `atan` retain symbolic dependencies. `sqrt`, `round` and `floor` require unitless input; `atan` returns degrees. `cadmath` rounding uses half-away-from-zero at ties, not Python's built-in rounding rule.
 
 ## [Step 0029] - 2026-12-01
 
