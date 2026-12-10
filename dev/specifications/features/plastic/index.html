@@ -9,52 +9,60 @@
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Native plastic features – CBPF</title>
-  <meta name="description" content="Create a native screw boss.
+  <meta name="description" content="Create a cylindrical screw boss on an existing body.
 Snapshot step0137 · passed
 API reference · Expected behavior · Verification evidence
-Create a native screw boss. from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Expected behavior Behavior What Forge must do Receiver Boss, Lip, Rest and SnapFit are typed receiver-dependent features, not independent solid tools. Apply a placed feature with &#43; to one exact receiving body and preserve its authored identity. Placement Absolute placement uses a finite literal owner-frame XYZ point on the receiving surface. Lip uses a point on the actual opening rim. Reject unplaced features and symbolic support coordinates. Dimensions Feature dimensions are finite positive lengths, retaining supported symbolic expressions. A Boss bore is smaller than the boss diameter; a SnapFit catch is shorter than its arm and an explicitly directed hook is perpendicular to the feature direction. Geometry Add a cylindrical boss with optional blind bore, a shell rim band, a round or elongated support pad, or a cantilever with hook. Preserve one closed receiving material body in the supported cases. Inner floor Boss.on accepts the exact current receiver’s nonlocal shell inner bottom with literal owner XY and supported upward direction. The saved native support follows shell wall edits. Other faces, other plastic features and symbolic position are outside this contract. API definition — signatures, parameters and examples Standalone API Reference
+Create a cylindrical screw boss on an existing body. from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Expected behavior Behavior What Forge must do Receiver Boss, Lip, Rest and SnapFit are typed receiver-dependent features, not independent solid tools. Apply a placed feature with &#43; to one exact receiving body and preserve its authored identity. Placement Absolute placement uses a finite literal owner-frame XYZ point on the receiving surface. Lip uses a point on the actual opening rim. Reject unplaced features and symbolic support coordinates. Dimensions Feature dimensions are finite positive lengths, retaining supported symbolic expressions. A Boss bore is smaller than the boss diameter; a SnapFit catch is shorter than its arm and an explicitly directed hook is perpendicular to the feature direction. Geometry Add a cylindrical boss with optional blind bore, a shell rim band, a round or elongated support pad, or a cantilever with hook. Preserve one closed receiving material body in the supported cases. Inner floor Boss.on accepts the exact current receiver’s nonlocal shell inner bottom with literal owner XY and supported upward direction. The saved native support follows shell wall edits. Other faces, other plastic features and symbolic position are outside this contract. API definition — signatures, parameters and examples Standalone API Reference
 API definition Snapshot: step0137
-Qualified source: 77af543129a3efc9949cc60c45f479effea1b7b6
+Qualified source: 7b1ae1c46c48829c379f2718815296f3645fbb0c
 Qualification: passed
-Features Boss Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. Absolute support position is literal; dimensions may be symbolic. Use on() for a Boss on the explicit shell inner bottom with literal owner XY coordinates.
+Features Boss Create a cylindrical support with a positive outside diameter and height in millimeters. Supply hole_d to form a blind screw bore. Its diameter must be positive and smaller than d. The optional direction specifies the boss axis as a nonzero XYZ vector.
+Placement. The result is a feature definition, not an independent solid. Place it with at(x, y, z) on the receiving surface and apply it to that body with &#43;. For a boss on the inner bottom face of a shell, use on() with the actual face reference. The placement coordinates must be fixed numbers; dimensions may depend on parameters.
 Boss(*, d, h, hole_d=None, direction=None) Usage
-Create a native screw boss.
-from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Parameter Type Unit Default Description d Scalar — Required d. h Scalar — Required h. hole_d Scalar | None — None hole d. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Create a cylindrical screw boss on an existing body.
+from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Parameter Type Unit Default Description d Scalar — Required Positive outside boss diameter in mm. h Scalar — Required Positive boss height in mm. hole_d Scalar | None — None Optional positive blind-bore diameter in mm; smaller than d. direction XYZ | None — None Optional nonzero XYZ vector defining feature direction. Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native screw boss.
+Create a cylindrical screw boss on an existing body.
 from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Lip Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Lip Add a band to an actual shell opening rim. Width and height are positive dimensions in millimeters and may depend on parameters.
+Place the feature with at(x, y, z) at a fixed point on the receiving rim. Apply it to that body with &#43;. This is a feature of the receiving shell, not a separate solid to position or combine independently.
 Lip(*, width, height) Usage
-Create a native shell rim lip.
-from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Parameter Type Unit Default Description width Scalar — Required width. height Scalar — Required height. Returns: PlasticFeature. Feature awaiting placement.
+Create a lip along the opening rim of a shell.
+from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Parameter Type Unit Default Description width Scalar — Required Positive feature width in mm. height Scalar — Required Positive feature height in mm. Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native shell rim lip.
+Create a lip along the opening rim of a shell.
 from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Rest Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Rest Create a support pad with positive width and height in millimeters. Supply length for an elongated pad. The optional along and direction arguments are nonzero XYZ vectors specifying orientation along the support and its growth direction.
+Place the feature with at(x, y, z) at a fixed point on the receiving surface. Apply it to that body with &#43;. Dimensions may depend on parameters; the placement point must be fixed.
 Rest(*, width, height, length=None, along=None, direction=None) Usage
-Create a native support pad.
-from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Parameter Type Unit Default Description width Scalar — Required width. height Scalar — Required height. length Scalar | None — None length. along XYZ | None — None along. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Create a round or elongated support pad on an existing body.
+from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Parameter Type Unit Default Description width Scalar — Required Positive feature width in mm. height Scalar — Required Positive feature height in mm. length Scalar | None — None Optional positive length in mm for an elongated pad. along XYZ | None — None Optional nonzero XYZ vector defining the longitudinal direction. direction XYZ | None — None Optional nonzero XYZ vector defining feature direction. Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native support pad.
+Create a round or elongated support pad on an existing body.
 from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir SnapFit Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir SnapFit Define a cantilever arm by its positive length, thickness and width in millimeters. Catch depth and catch length define the hook dimensions and must be positive. Catch length must be shorter than the arm.
+The hook is a nonzero XYZ vector specifying its direction. If the optional feature direction is supplied, the two vectors must be perpendicular.
+Place the feature with at(x, y, z) at a fixed point on the receiving surface and apply it to that body with &#43;. Dimensions may depend on parameters; the placement coordinates must be fixed.
 SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=None) Usage
-Create a native cantilever snap fit.
-from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Parameter Type Unit Default Description length Scalar — Required length. thickness Scalar — Required thickness. width Scalar — Required width. catch_depth Scalar — Required catch depth. catch_length Scalar — Required catch length. hook XYZ — Required hook. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Create a cantilever snap fit with a directed hook.
+from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Parameter Type Unit Default Description length Scalar — Required Positive length in mm. thickness Scalar — Required Positive arm thickness in mm. width Scalar — Required Positive feature width in mm. catch_depth Scalar — Required Positive catch depth in mm. catch_length Scalar — Required Positive catch length in mm; shorter than the arm. hook XYZ — Required Nonzero XYZ vector defining the hook direction. direction XYZ | None — None Optional nonzero XYZ vector defining feature direction. Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native cantilever snap fit.
+Create a cantilever snap fit with a directed hook.
 from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir at Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir at Specify a fixed XYZ point in millimeters in the owning component’s coordinate system. The point must lie on the actual receiving surface. The returned feature is ready to apply with &#43; to the receiving body; it is not an independent solid.
+Feature dimensions may depend on parameters even though the position is fixed. For a screw boss that follows the inner bottom of a shell, use on() instead.
 plasticfeature.at(x, y, z) Usage
 Add a boss.
-from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Parameter Type Unit Default Description x float — Required Support X coordinate in mm. y float — Required Support Y coordinate in mm. z float — Required Support Z coordinate in mm. Returns: PlacedPlasticFeature. Placed feature to apply with &#43;.
+from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Parameter Type Unit Default Description x float — Required Fixed X coordinate in the owning component in mm. y float — Required Fixed Y coordinate in the owning component in mm. z float — Required Fixed Z coordinate in the owning component in mm. Returns: PlacedPlasticFeature. Placed feature to apply to its receiving body with &#43;.
 Complete examples
 Add a boss.
 from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir on Select the exact receiving shell’s Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir on Use the actual Faces.INNER_BOTTOM reference of the receiving shell. The fixed X and Y coordinates in millimeters are measured in the owning component’s XY coordinate system, not relative to the center of the face.
+SolidCraft determines the height of the inner floor and checks that the point belongs to the selected face. The boss follows the floor when the saved shell wall thickness is edited.
+Apply the placed boss with &#43; to the same shell from which the face was obtained. Only Boss with its default or positive Z direction is supported here. Other faces, feature types and parameter-dependent placement coordinates are not supported.
 plasticfeature.on(target, *, x=0, y=0) Usage
 Place a screw boss on an enclosure floor.
-from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Parameter Type Unit Default Description target Face — Required Exact current receiver’s inner-bottom Face. x float — 0 Literal owner X in mm. y float — 0 Literal owner Y in mm. Returns: PlacedPlasticFeature. Placed Boss; apply with &#43; to its exact receiver.
+from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Parameter Type Unit Default Description target Face — Required Actual inner-bottom face of the receiving shell. x float — 0 Fixed X coordinate in the owning component in mm. y float — 0 Fixed Y coordinate in the owning component in mm. Returns: PlacedPlasticFeature. Placed feature to apply to its receiving body with &#43;.
 Complete examples
 Face-relative boss
 from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Support
@@ -65,10 +73,10 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
   property="og:description"
   content="
     
-      Create a native screw boss.
+      Create a cylindrical screw boss on an existing body.
 Snapshot step0137 · passed
 API reference · Expected behavior · Verification evidence
-Create a native screw boss.
+Create a cylindrical screw boss on an existing body.
     
 
 from cbpf import BOTTOM, Box, Boss
@@ -117,11 +125,12 @@ Expected behavior
     Standalone API Reference
 API definition
     Snapshot: step0137
-Qualified source: 77af543129a3efc9949cc60c45f479effea1b7b6
+Qualified source: 7b1ae1c46c48829c379f2718815296f3645fbb0c
 Qualification: passed
 Features
     Boss
-    Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. Absolute support position is literal; dimensions may be symbolic. Use on() for a Boss on the explicit shell inner bottom with literal owner XY coordinates.
+    Create a cylindrical support with a positive outside diameter and height in millimeters. Supply hole_d to form a blind screw bore. Its diameter must be positive and smaller than d. The optional direction specifies the boss axis as a nonzero XYZ vector.
+Placement. The result is a feature definition, not an independent solid. Place it with at(x, y, z) on the receiving surface and apply it to that body with &#43;. For a boss on the inner bottom face of a shell, use on() with the actual face reference. The placement coordinates must be fixed numbers; dimensions may depend on parameters.
 
 
 Boss(*, d, h, hole_d=None, direction=None)
@@ -132,7 +141,7 @@ Boss(*, d, h, hole_d=None, direction=None)
 
 
 Usage
-Create a native screw boss.
+Create a cylindrical screw boss on an existing body.
 
 
 from cbpf import BOTTOM, Box, Boss
@@ -160,34 +169,34 @@ model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8
 					Scalar
 					—
 					Required
-					d.
+					Positive outside boss diameter in mm.
 			
 			
 					h
 					Scalar
 					—
 					Required
-					h.
+					Positive boss height in mm.
 			
 			
 					hole_d
 					Scalar | None
 					—
 					None
-					hole d.
+					Optional positive blind-bore diameter in mm; smaller than d.
 			
 			
 					direction
 					XYZ | None
 					—
 					None
-					direction.
+					Optional nonzero XYZ vector defining feature direction.
 			
 	
 
-Returns: PlasticFeature. Feature awaiting placement.
+Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native screw boss.
+Create a cylindrical screw boss on an existing body.
 
 
 from cbpf import BOTTOM, Box, Boss
@@ -226,7 +235,8 @@ Support
 Example 1 Ir
 
 Lip
-    Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+    Add a band to an actual shell opening rim. Width and height are positive dimensions in millimeters and may depend on parameters.
+Place the feature with at(x, y, z) at a fixed point on the receiving rim. Apply it to that body with &#43;. This is a feature of the receiving shell, not a separate solid to position or combine independently.
 
 
 Lip(*, width, height)
@@ -237,7 +247,7 @@ Lip(*, width, height)
 
 
 Usage
-Create a native shell rim lip.
+Create a lip along the opening rim of a shell.
 
 
 from cbpf import BOTTOM, Box, Lip, Faces
@@ -266,20 +276,20 @@ model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20)
 					Scalar
 					—
 					Required
-					width.
+					Positive feature width in mm.
 			
 			
 					height
 					Scalar
 					—
 					Required
-					height.
+					Positive feature height in mm.
 			
 	
 
-Returns: PlasticFeature. Feature awaiting placement.
+Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native shell rim lip.
+Create a lip along the opening rim of a shell.
 
 
 from cbpf import BOTTOM, Box, Lip, Faces
@@ -319,7 +329,8 @@ Support
 Example 1 Ir
 
 Rest
-    Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+    Create a support pad with positive width and height in millimeters. Supply length for an elongated pad. The optional along and direction arguments are nonzero XYZ vectors specifying orientation along the support and its growth direction.
+Place the feature with at(x, y, z) at a fixed point on the receiving surface. Apply it to that body with &#43;. Dimensions may depend on parameters; the placement point must be fixed.
 
 
 Rest(*, width, height, length=None, along=None, direction=None)
@@ -330,7 +341,7 @@ Rest(*, width, height, length=None, along=None, direction=None)
 
 
 Usage
-Create a native support pad.
+Create a round or elongated support pad on an existing body.
 
 
 from cbpf import BOTTOM, Box, Rest
@@ -358,41 +369,41 @@ model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, 
 					Scalar
 					—
 					Required
-					width.
+					Positive feature width in mm.
 			
 			
 					height
 					Scalar
 					—
 					Required
-					height.
+					Positive feature height in mm.
 			
 			
 					length
 					Scalar | None
 					—
 					None
-					length.
+					Optional positive length in mm for an elongated pad.
 			
 			
 					along
 					XYZ | None
 					—
 					None
-					along.
+					Optional nonzero XYZ vector defining the longitudinal direction.
 			
 			
 					direction
 					XYZ | None
 					—
 					None
-					direction.
+					Optional nonzero XYZ vector defining feature direction.
 			
 	
 
-Returns: PlasticFeature. Feature awaiting placement.
+Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native support pad.
+Create a round or elongated support pad on an existing body.
 
 
 from cbpf import BOTTOM, Box, Rest
@@ -431,7 +442,9 @@ Support
 Example 1 Ir
 
 SnapFit
-    Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+    Define a cantilever arm by its positive length, thickness and width in millimeters. Catch depth and catch length define the hook dimensions and must be positive. Catch length must be shorter than the arm.
+The hook is a nonzero XYZ vector specifying its direction. If the optional feature direction is supplied, the two vectors must be perpendicular.
+Place the feature with at(x, y, z) at a fixed point on the receiving surface and apply it to that body with &#43;. Dimensions may depend on parameters; the placement coordinates must be fixed.
 
 
 SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=None)
@@ -442,7 +455,7 @@ SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=
 
 
 Usage
-Create a native cantilever snap fit.
+Create a cantilever snap fit with a directed hook.
 
 
 from cbpf import BOTTOM, Box, SnapFit
@@ -470,55 +483,55 @@ model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, wi
 					Scalar
 					—
 					Required
-					length.
+					Positive length in mm.
 			
 			
 					thickness
 					Scalar
 					—
 					Required
-					thickness.
+					Positive arm thickness in mm.
 			
 			
 					width
 					Scalar
 					—
 					Required
-					width.
+					Positive feature width in mm.
 			
 			
 					catch_depth
 					Scalar
 					—
 					Required
-					catch depth.
+					Positive catch depth in mm.
 			
 			
 					catch_length
 					Scalar
 					—
 					Required
-					catch length.
+					Positive catch length in mm; shorter than the arm.
 			
 			
 					hook
 					XYZ
 					—
 					Required
-					hook.
+					Nonzero XYZ vector defining the hook direction.
 			
 			
 					direction
 					XYZ | None
 					—
 					None
-					direction.
+					Optional nonzero XYZ vector defining feature direction.
 			
 	
 
-Returns: PlasticFeature. Feature awaiting placement.
+Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native cantilever snap fit.
+Create a cantilever snap fit with a directed hook.
 
 
 from cbpf import BOTTOM, Box, SnapFit
@@ -557,7 +570,8 @@ Support
 Example 1 Ir
 
 at
-    Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().
+    Specify a fixed XYZ point in millimeters in the owning component&rsquo;s coordinate system. The point must lie on the actual receiving surface. The returned feature is ready to apply with &#43; to the receiving body; it is not an independent solid.
+Feature dimensions may depend on parameters even though the position is fixed. For a screw boss that follows the inner bottom of a shell, use on() instead.
 
 
 plasticfeature.at(x, y, z)
@@ -595,25 +609,25 @@ model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8)
 					float
 					—
 					Required
-					Support X coordinate in mm.
+					Fixed X coordinate in the owning component in mm.
 			
 			
 					y
 					float
 					—
 					Required
-					Support Y coordinate in mm.
+					Fixed Y coordinate in the owning component in mm.
 			
 			
 					z
 					float
 					—
 					Required
-					Support Z coordinate in mm.
+					Fixed Z coordinate in the owning component in mm.
 			
 	
 
-Returns: PlacedPlasticFeature. Placed feature to apply with &#43;.
+Returns: PlacedPlasticFeature. Placed feature to apply to its receiving body with &#43;.
 Complete examples
 Add a boss.
 
@@ -653,7 +667,9 @@ Support
 Example 1 Ir
 
 on
-    Select the exact receiving shell&rsquo;s Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.
+    Use the actual Faces.INNER_BOTTOM reference of the receiving shell. The fixed X and Y coordinates in millimeters are measured in the owning component&rsquo;s XY coordinate system, not relative to the center of the face.
+SolidCraft determines the height of the inner floor and checks that the point belongs to the selected face. The boss follows the floor when the saved shell wall thickness is edited.
+Apply the placed boss with &#43; to the same shell from which the face was obtained. Only Boss with its default or positive Z direction is supported here. Other faces, feature types and parameter-dependent placement coordinates are not supported.
 
 
 plasticfeature.on(target, *, x=0, y=0)
@@ -693,25 +709,25 @@ model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)
 					Face
 					—
 					Required
-					Exact current receiver&rsquo;s inner-bottom Face.
+					Actual inner-bottom face of the receiving shell.
 			
 			
 					x
 					float
 					—
 					0
-					Literal owner X in mm.
+					Fixed X coordinate in the owning component in mm.
 			
 			
 					y
 					float
 					—
 					0
-					Literal owner Y in mm.
+					Fixed Y coordinate in the owning component in mm.
 			
 	
 
-Returns: PlacedPlasticFeature. Placed Boss; apply with &#43; to its exact receiver.
+Returns: PlacedPlasticFeature. Placed feature to apply to its receiving body with &#43;.
 Complete examples
 Face-relative boss
 
@@ -768,112 +784,128 @@ Example 1 Ir
 
 
 	<meta itemprop="name" content="Native plastic features">
-	<meta itemprop="description" content="Create a native screw boss.
+	<meta itemprop="description" content="Create a cylindrical screw boss on an existing body.
 Snapshot step0137 · passed
 API reference · Expected behavior · Verification evidence
-Create a native screw boss. from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Expected behavior Behavior What Forge must do Receiver Boss, Lip, Rest and SnapFit are typed receiver-dependent features, not independent solid tools. Apply a placed feature with &#43; to one exact receiving body and preserve its authored identity. Placement Absolute placement uses a finite literal owner-frame XYZ point on the receiving surface. Lip uses a point on the actual opening rim. Reject unplaced features and symbolic support coordinates. Dimensions Feature dimensions are finite positive lengths, retaining supported symbolic expressions. A Boss bore is smaller than the boss diameter; a SnapFit catch is shorter than its arm and an explicitly directed hook is perpendicular to the feature direction. Geometry Add a cylindrical boss with optional blind bore, a shell rim band, a round or elongated support pad, or a cantilever with hook. Preserve one closed receiving material body in the supported cases. Inner floor Boss.on accepts the exact current receiver’s nonlocal shell inner bottom with literal owner XY and supported upward direction. The saved native support follows shell wall edits. Other faces, other plastic features and symbolic position are outside this contract. API definition — signatures, parameters and examples Standalone API Reference
+Create a cylindrical screw boss on an existing body. from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Expected behavior Behavior What Forge must do Receiver Boss, Lip, Rest and SnapFit are typed receiver-dependent features, not independent solid tools. Apply a placed feature with &#43; to one exact receiving body and preserve its authored identity. Placement Absolute placement uses a finite literal owner-frame XYZ point on the receiving surface. Lip uses a point on the actual opening rim. Reject unplaced features and symbolic support coordinates. Dimensions Feature dimensions are finite positive lengths, retaining supported symbolic expressions. A Boss bore is smaller than the boss diameter; a SnapFit catch is shorter than its arm and an explicitly directed hook is perpendicular to the feature direction. Geometry Add a cylindrical boss with optional blind bore, a shell rim band, a round or elongated support pad, or a cantilever with hook. Preserve one closed receiving material body in the supported cases. Inner floor Boss.on accepts the exact current receiver’s nonlocal shell inner bottom with literal owner XY and supported upward direction. The saved native support follows shell wall edits. Other faces, other plastic features and symbolic position are outside this contract. API definition — signatures, parameters and examples Standalone API Reference
 API definition Snapshot: step0137
-Qualified source: 77af543129a3efc9949cc60c45f479effea1b7b6
+Qualified source: 7b1ae1c46c48829c379f2718815296f3645fbb0c
 Qualification: passed
-Features Boss Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. Absolute support position is literal; dimensions may be symbolic. Use on() for a Boss on the explicit shell inner bottom with literal owner XY coordinates.
+Features Boss Create a cylindrical support with a positive outside diameter and height in millimeters. Supply hole_d to form a blind screw bore. Its diameter must be positive and smaller than d. The optional direction specifies the boss axis as a nonzero XYZ vector.
+Placement. The result is a feature definition, not an independent solid. Place it with at(x, y, z) on the receiving surface and apply it to that body with &#43;. For a boss on the inner bottom face of a shell, use on() with the actual face reference. The placement coordinates must be fixed numbers; dimensions may depend on parameters.
 Boss(*, d, h, hole_d=None, direction=None) Usage
-Create a native screw boss.
-from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Parameter Type Unit Default Description d Scalar — Required d. h Scalar — Required h. hole_d Scalar | None — None hole d. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Create a cylindrical screw boss on an existing body.
+from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Parameter Type Unit Default Description d Scalar — Required Positive outside boss diameter in mm. h Scalar — Required Positive boss height in mm. hole_d Scalar | None — None Optional positive blind-bore diameter in mm; smaller than d. direction XYZ | None — None Optional nonzero XYZ vector defining feature direction. Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native screw boss.
+Create a cylindrical screw boss on an existing body.
 from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Lip Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Lip Add a band to an actual shell opening rim. Width and height are positive dimensions in millimeters and may depend on parameters.
+Place the feature with at(x, y, z) at a fixed point on the receiving rim. Apply it to that body with &#43;. This is a feature of the receiving shell, not a separate solid to position or combine independently.
 Lip(*, width, height) Usage
-Create a native shell rim lip.
-from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Parameter Type Unit Default Description width Scalar — Required width. height Scalar — Required height. Returns: PlasticFeature. Feature awaiting placement.
+Create a lip along the opening rim of a shell.
+from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Parameter Type Unit Default Description width Scalar — Required Positive feature width in mm. height Scalar — Required Positive feature height in mm. Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native shell rim lip.
+Create a lip along the opening rim of a shell.
 from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Rest Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Rest Create a support pad with positive width and height in millimeters. Supply length for an elongated pad. The optional along and direction arguments are nonzero XYZ vectors specifying orientation along the support and its growth direction.
+Place the feature with at(x, y, z) at a fixed point on the receiving surface. Apply it to that body with &#43;. Dimensions may depend on parameters; the placement point must be fixed.
 Rest(*, width, height, length=None, along=None, direction=None) Usage
-Create a native support pad.
-from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Parameter Type Unit Default Description width Scalar — Required width. height Scalar — Required height. length Scalar | None — None length. along XYZ | None — None along. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Create a round or elongated support pad on an existing body.
+from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Parameter Type Unit Default Description width Scalar — Required Positive feature width in mm. height Scalar — Required Positive feature height in mm. length Scalar | None — None Optional positive length in mm for an elongated pad. along XYZ | None — None Optional nonzero XYZ vector defining the longitudinal direction. direction XYZ | None — None Optional nonzero XYZ vector defining feature direction. Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native support pad.
+Create a round or elongated support pad on an existing body.
 from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir SnapFit Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir SnapFit Define a cantilever arm by its positive length, thickness and width in millimeters. Catch depth and catch length define the hook dimensions and must be positive. Catch length must be shorter than the arm.
+The hook is a nonzero XYZ vector specifying its direction. If the optional feature direction is supplied, the two vectors must be perpendicular.
+Place the feature with at(x, y, z) at a fixed point on the receiving surface and apply it to that body with &#43;. Dimensions may depend on parameters; the placement coordinates must be fixed.
 SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=None) Usage
-Create a native cantilever snap fit.
-from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Parameter Type Unit Default Description length Scalar — Required length. thickness Scalar — Required thickness. width Scalar — Required width. catch_depth Scalar — Required catch depth. catch_length Scalar — Required catch length. hook XYZ — Required hook. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Create a cantilever snap fit with a directed hook.
+from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Parameter Type Unit Default Description length Scalar — Required Positive length in mm. thickness Scalar — Required Positive arm thickness in mm. width Scalar — Required Positive feature width in mm. catch_depth Scalar — Required Positive catch depth in mm. catch_length Scalar — Required Positive catch length in mm; shorter than the arm. hook XYZ — Required Nonzero XYZ vector defining the hook direction. direction XYZ | None — None Optional nonzero XYZ vector defining feature direction. Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native cantilever snap fit.
+Create a cantilever snap fit with a directed hook.
 from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir at Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir at Specify a fixed XYZ point in millimeters in the owning component’s coordinate system. The point must lie on the actual receiving surface. The returned feature is ready to apply with &#43; to the receiving body; it is not an independent solid.
+Feature dimensions may depend on parameters even though the position is fixed. For a screw boss that follows the inner bottom of a shell, use on() instead.
 plasticfeature.at(x, y, z) Usage
 Add a boss.
-from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Parameter Type Unit Default Description x float — Required Support X coordinate in mm. y float — Required Support Y coordinate in mm. z float — Required Support Z coordinate in mm. Returns: PlacedPlasticFeature. Placed feature to apply with &#43;.
+from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Parameter Type Unit Default Description x float — Required Fixed X coordinate in the owning component in mm. y float — Required Fixed Y coordinate in the owning component in mm. z float — Required Fixed Z coordinate in the owning component in mm. Returns: PlacedPlasticFeature. Placed feature to apply to its receiving body with &#43;.
 Complete examples
 Add a boss.
 from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir on Select the exact receiving shell’s Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir on Use the actual Faces.INNER_BOTTOM reference of the receiving shell. The fixed X and Y coordinates in millimeters are measured in the owning component’s XY coordinate system, not relative to the center of the face.
+SolidCraft determines the height of the inner floor and checks that the point belongs to the selected face. The boss follows the floor when the saved shell wall thickness is edited.
+Apply the placed boss with &#43; to the same shell from which the face was obtained. Only Boss with its default or positive Z direction is supported here. Other faces, feature types and parameter-dependent placement coordinates are not supported.
 plasticfeature.on(target, *, x=0, y=0) Usage
 Place a screw boss on an enclosure floor.
-from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Parameter Type Unit Default Description target Face — Required Exact current receiver’s inner-bottom Face. x float — 0 Literal owner X in mm. y float — 0 Literal owner Y in mm. Returns: PlacedPlasticFeature. Placed Boss; apply with &#43; to its exact receiver.
+from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Parameter Type Unit Default Description target Face — Required Actual inner-bottom face of the receiving shell. x float — 0 Fixed X coordinate in the owning component in mm. y float — 0 Fixed Y coordinate in the owning component in mm. Returns: PlacedPlasticFeature. Placed feature to apply to its receiving body with &#43;.
 Complete examples
 Face-relative boss
 from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Support
 Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir">
-	<meta itemprop="wordCount" content="1770">
+	<meta itemprop="wordCount" content="2274">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Native plastic features">
-	<meta name="twitter:description" content="Create a native screw boss.
+	<meta name="twitter:description" content="Create a cylindrical screw boss on an existing body.
 Snapshot step0137 · passed
 API reference · Expected behavior · Verification evidence
-Create a native screw boss. from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Expected behavior Behavior What Forge must do Receiver Boss, Lip, Rest and SnapFit are typed receiver-dependent features, not independent solid tools. Apply a placed feature with &#43; to one exact receiving body and preserve its authored identity. Placement Absolute placement uses a finite literal owner-frame XYZ point on the receiving surface. Lip uses a point on the actual opening rim. Reject unplaced features and symbolic support coordinates. Dimensions Feature dimensions are finite positive lengths, retaining supported symbolic expressions. A Boss bore is smaller than the boss diameter; a SnapFit catch is shorter than its arm and an explicitly directed hook is perpendicular to the feature direction. Geometry Add a cylindrical boss with optional blind bore, a shell rim band, a round or elongated support pad, or a cantilever with hook. Preserve one closed receiving material body in the supported cases. Inner floor Boss.on accepts the exact current receiver’s nonlocal shell inner bottom with literal owner XY and supported upward direction. The saved native support follows shell wall edits. Other faces, other plastic features and symbolic position are outside this contract. API definition — signatures, parameters and examples Standalone API Reference
+Create a cylindrical screw boss on an existing body. from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Expected behavior Behavior What Forge must do Receiver Boss, Lip, Rest and SnapFit are typed receiver-dependent features, not independent solid tools. Apply a placed feature with &#43; to one exact receiving body and preserve its authored identity. Placement Absolute placement uses a finite literal owner-frame XYZ point on the receiving surface. Lip uses a point on the actual opening rim. Reject unplaced features and symbolic support coordinates. Dimensions Feature dimensions are finite positive lengths, retaining supported symbolic expressions. A Boss bore is smaller than the boss diameter; a SnapFit catch is shorter than its arm and an explicitly directed hook is perpendicular to the feature direction. Geometry Add a cylindrical boss with optional blind bore, a shell rim band, a round or elongated support pad, or a cantilever with hook. Preserve one closed receiving material body in the supported cases. Inner floor Boss.on accepts the exact current receiver’s nonlocal shell inner bottom with literal owner XY and supported upward direction. The saved native support follows shell wall edits. Other faces, other plastic features and symbolic position are outside this contract. API definition — signatures, parameters and examples Standalone API Reference
 API definition Snapshot: step0137
-Qualified source: 77af543129a3efc9949cc60c45f479effea1b7b6
+Qualified source: 7b1ae1c46c48829c379f2718815296f3645fbb0c
 Qualification: passed
-Features Boss Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. Absolute support position is literal; dimensions may be symbolic. Use on() for a Boss on the explicit shell inner bottom with literal owner XY coordinates.
+Features Boss Create a cylindrical support with a positive outside diameter and height in millimeters. Supply hole_d to form a blind screw bore. Its diameter must be positive and smaller than d. The optional direction specifies the boss axis as a nonzero XYZ vector.
+Placement. The result is a feature definition, not an independent solid. Place it with at(x, y, z) on the receiving surface and apply it to that body with &#43;. For a boss on the inner bottom face of a shell, use on() with the actual face reference. The placement coordinates must be fixed numbers; dimensions may depend on parameters.
 Boss(*, d, h, hole_d=None, direction=None) Usage
-Create a native screw boss.
-from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Parameter Type Unit Default Description d Scalar — Required d. h Scalar — Required h. hole_d Scalar | None — None hole d. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Create a cylindrical screw boss on an existing body.
+from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Parameter Type Unit Default Description d Scalar — Required Positive outside boss diameter in mm. h Scalar — Required Positive boss height in mm. hole_d Scalar | None — None Optional positive blind-bore diameter in mm; smaller than d. direction XYZ | None — None Optional nonzero XYZ vector defining feature direction. Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native screw boss.
+Create a cylindrical screw boss on an existing body.
 from cbpf import BOTTOM, Box, Boss model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8, hole_d=3).at(0, 0, 8) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Lip Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Lip Add a band to an actual shell opening rim. Width and height are positive dimensions in millimeters and may depend on parameters.
+Place the feature with at(x, y, z) at a fixed point on the receiving rim. Apply it to that body with &#43;. This is a feature of the receiving shell, not a separate solid to position or combine independently.
 Lip(*, width, height) Usage
-Create a native shell rim lip.
-from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Parameter Type Unit Default Description width Scalar — Required width. height Scalar — Required height. Returns: PlasticFeature. Feature awaiting placement.
+Create a lip along the opening rim of a shell.
+from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Parameter Type Unit Default Description width Scalar — Required Positive feature width in mm. height Scalar — Required Positive feature height in mm. Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native shell rim lip.
+Create a lip along the opening rim of a shell.
 from cbpf import BOTTOM, Box, Lip, Faces body = Box(50, 40, 20, anchor=BOTTOM).shell(3, open=Faces.TOP) model = body &#43; Lip(width=2, height=3).at(0, -18.5, 20) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Rest Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir Rest Create a support pad with positive width and height in millimeters. Supply length for an elongated pad. The optional along and direction arguments are nonzero XYZ vectors specifying orientation along the support and its growth direction.
+Place the feature with at(x, y, z) at a fixed point on the receiving surface. Apply it to that body with &#43;. Dimensions may depend on parameters; the placement point must be fixed.
 Rest(*, width, height, length=None, along=None, direction=None) Usage
-Create a native support pad.
-from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Parameter Type Unit Default Description width Scalar — Required width. height Scalar — Required height. length Scalar | None — None length. along XYZ | None — None along. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Create a round or elongated support pad on an existing body.
+from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Parameter Type Unit Default Description width Scalar — Required Positive feature width in mm. height Scalar — Required Positive feature height in mm. length Scalar | None — None Optional positive length in mm for an elongated pad. along XYZ | None — None Optional nonzero XYZ vector defining the longitudinal direction. direction XYZ | None — None Optional nonzero XYZ vector defining feature direction. Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native support pad.
+Create a round or elongated support pad on an existing body.
 from cbpf import BOTTOM, Box, Rest model = Box(60, 60, 3, anchor=BOTTOM) &#43; Rest(width=10, height=4, length=20, along=(1, 0, 0)).at(0, 0, 3) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir SnapFit Target-dependent native feature. Apply a placed feature with &#43; to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir SnapFit Define a cantilever arm by its positive length, thickness and width in millimeters. Catch depth and catch length define the hook dimensions and must be positive. Catch length must be shorter than the arm.
+The hook is a nonzero XYZ vector specifying its direction. If the optional feature direction is supplied, the two vectors must be perpendicular.
+Place the feature with at(x, y, z) at a fixed point on the receiving surface and apply it to that body with &#43;. Dimensions may depend on parameters; the placement coordinates must be fixed.
 SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=None) Usage
-Create a native cantilever snap fit.
-from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Parameter Type Unit Default Description length Scalar — Required length. thickness Scalar — Required thickness. width Scalar — Required width. catch_depth Scalar — Required catch depth. catch_length Scalar — Required catch length. hook XYZ — Required hook. direction XYZ | None — None direction. Returns: PlasticFeature. Feature awaiting placement.
+Create a cantilever snap fit with a directed hook.
+from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Parameter Type Unit Default Description length Scalar — Required Positive length in mm. thickness Scalar — Required Positive arm thickness in mm. width Scalar — Required Positive feature width in mm. catch_depth Scalar — Required Positive catch depth in mm. catch_length Scalar — Required Positive catch length in mm; shorter than the arm. hook XYZ — Required Nonzero XYZ vector defining the hook direction. direction XYZ | None — None Optional nonzero XYZ vector defining feature direction. Returns: PlasticFeature. Feature definition awaiting placement on a receiving body.
 Complete examples
-Create a native cantilever snap fit.
+Create a cantilever snap fit with a directed hook.
 from cbpf import BOTTOM, Box, SnapFit model = Box(40, 40, 4, anchor=BOTTOM) &#43; SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir at Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir at Specify a fixed XYZ point in millimeters in the owning component’s coordinate system. The point must lie on the actual receiving surface. The returned feature is ready to apply with &#43; to the receiving body; it is not an independent solid.
+Feature dimensions may depend on parameters even though the position is fixed. For a screw boss that follows the inner bottom of a shell, use on() instead.
 plasticfeature.at(x, y, z) Usage
 Add a boss.
-from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Parameter Type Unit Default Description x float — Required Support X coordinate in mm. y float — Required Support Y coordinate in mm. z float — Required Support Z coordinate in mm. Returns: PlacedPlasticFeature. Placed feature to apply with &#43;.
+from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Parameter Type Unit Default Description x float — Required Fixed X coordinate in the owning component in mm. y float — Required Fixed Y coordinate in the owning component in mm. z float — Required Fixed Z coordinate in the owning component in mm. Returns: PlacedPlasticFeature. Placed feature to apply to its receiving body with &#43;.
 Complete examples
 Add a boss.
 from cbpf import BOTTOM, Boss, Box model = Box(50, 40, 8, anchor=BOTTOM) &#43; Boss(d=10, h=8).at(0, 0, 8) Support
-Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir on Select the exact receiving shell’s Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.
+Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir on Use the actual Faces.INNER_BOTTOM reference of the receiving shell. The fixed X and Y coordinates in millimeters are measured in the owning component’s XY coordinate system, not relative to the center of the face.
+SolidCraft determines the height of the inner floor and checks that the point belongs to the selected face. The boss follows the floor when the saved shell wall thickness is edited.
+Apply the placed boss with &#43; to the same shell from which the face was obtained. Only Boss with its default or positive Z direction is supported here. Other faces, feature types and parameter-dependent placement coordinates are not supported.
 plasticfeature.on(target, *, x=0, y=0) Usage
 Place a screw boss on an enclosure floor.
-from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Parameter Type Unit Default Description target Face — Required Exact current receiver’s inner-bottom Face. x float — 0 Literal owner X in mm. y float — 0 Literal owner Y in mm. Returns: PlacedPlasticFeature. Placed Boss; apply with &#43; to its exact receiver.
+from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Parameter Type Unit Default Description target Face — Required Actual inner-bottom face of the receiving shell. x float — 0 Fixed X coordinate in the owning component in mm. y float — 0 Fixed Y coordinate in the owning component in mm. Returns: PlacedPlasticFeature. Placed feature to apply to its receiving body with &#43;.
 Complete examples
 Face-relative boss
 from cbpf import Boss, Box, Faces tray = Box(80, 50, 30, name=&#34;Tray&#34;).shell(2, open=Faces.TOP) model = tray &#43; Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5) Support
 Layer Status Frontend available SolidCraft not verified Stub not verified Example 1 Ir">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
-    <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+    <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
 
   
 
@@ -998,7 +1030,17 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
       href="/lib.py.cad.cbpf/dev/api/components/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Components</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Component</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/drawings/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Drawing</span>
     </a>
   </div>
               
@@ -1138,10 +1180,30 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/materials/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Material</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/dev/api/parameters/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Parameters</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/path-elements/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Path elements</span>
     </a>
   </div>
               
@@ -1191,7 +1253,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
       href="/lib.py.cad.cbpf/dev/api/shape2d/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Shape 2D</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Shape2D</span>
     </a>
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
@@ -1354,7 +1416,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 <nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
     <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#create-a-native-screw-boss">Create a native screw boss.
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#create-a-cylindrical-screw-boss-on-an-existing-body">Create a cylindrical screw boss on an existing body.
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
@@ -1395,11 +1457,11 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
         <div class="hx:mb-16"></div>
         <div class="content">
           
-          <p>Create a native screw boss.</p>
+          <p>Create a cylindrical screw boss on an existing body.</p>
 <p>Snapshot <strong>step0137</strong> · passed</p>
 <p><a href="../../../api/">API reference</a> · <a href="#expected-behavior">Expected behavior</a> · <a href="#verification-evidence">Verification evidence</a></p>
-<h2 data-hextra-search-id="create-a-native-screw-boss">Create a native screw boss.<span class="hx:absolute hx:-mt-20" id="create-a-native-screw-boss"></span>
-    <a href="#create-a-native-screw-boss" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+<h2 data-hextra-search-id="create-a-cylindrical-screw-boss-on-an-existing-body">Create a cylindrical screw boss on an existing body.<span class="hx:absolute hx:-mt-20" id="create-a-cylindrical-screw-boss-on-an-existing-body"></span>
+    <a href="#create-a-cylindrical-screw-boss-on-an-existing-body" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Boss</span>
 </span></span><span class="line"><span class="cl">
@@ -1452,11 +1514,12 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
     <p><a href="../../../api/">Standalone API Reference</a></p>
 <h2 data-hextra-search-id="api-definition">API definition<span class="hx:absolute hx:-mt-20" id="api-definition"></span>
     <a href="#api-definition" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Snapshot: <strong>step0137</strong></p>
-<p>Qualified source: <code>77af543129a3efc9949cc60c45f479effea1b7b6</code></p>
+<p>Qualified source: <code>7b1ae1c46c48829c379f2718815296f3645fbb0c</code></p>
 <p>Qualification: <strong>passed</strong></p>
 <h3 data-hextra-search-id="features">Features<span class="hx:absolute hx:-mt-20" id="features"></span>
     <a href="#features" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="features-boss">Boss<span class="hx:absolute hx:-mt-20" id="features-boss"></span>
-    <a href="#features-boss" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Target-dependent native feature. Apply a placed feature with + to one receiving body. Absolute support position is literal; dimensions may be symbolic. Use on() for a Boss on the explicit shell inner bottom with literal owner XY coordinates.</p>
+    <a href="#features-boss" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Create a cylindrical support with a positive outside diameter and height in millimeters. Supply hole_d to form a blind screw bore. Its diameter must be positive and smaller than d. The optional direction specifies the boss axis as a nonzero XYZ vector.</p>
+<p><strong>Placement.</strong> The result is a feature definition, not an independent solid. Place it with at(x, y, z) on the receiving surface and apply it to that body with +. For a boss on the inner bottom face of a shell, use on() with the actual face reference. The placement coordinates must be fixed numbers; dimensions may depend on parameters.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Boss</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">hole_d</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
@@ -1472,7 +1535,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 </div>
 </div>
 <p><strong>Usage</strong></p>
-<p>Create a native screw boss.</p>
+<p>Create a cylindrical screw boss on an existing body.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Boss</span>
@@ -1505,34 +1568,34 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 					<td>Scalar</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>d.</td>
+					<td>Positive outside boss diameter in mm.</td>
 			</tr>
 			<tr>
 					<td>h</td>
 					<td>Scalar</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>h.</td>
+					<td>Positive boss height in mm.</td>
 			</tr>
 			<tr>
 					<td>hole_d</td>
 					<td>Scalar | None</td>
 					<td>—</td>
 					<td>None</td>
-					<td>hole d.</td>
+					<td>Optional positive blind-bore diameter in mm; smaller than d.</td>
 			</tr>
 			<tr>
 					<td>direction</td>
 					<td>XYZ | None</td>
 					<td>—</td>
 					<td>None</td>
-					<td>direction.</td>
+					<td>Optional nonzero XYZ vector defining feature direction.</td>
 			</tr>
 	</tbody>
 </table>
-<p><strong>Returns:</strong> PlasticFeature. Feature awaiting placement.</p>
+<p><strong>Returns:</strong> PlasticFeature. Feature definition awaiting placement on a receiving body.</p>
 <p><strong>Complete examples</strong></p>
-<p><strong>Create a native screw boss.</strong></p>
+<p><strong>Create a cylindrical screw boss on an existing body.</strong></p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Boss</span>
@@ -1573,10 +1636,11 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/features.boss/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/features.boss/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h4 data-hextra-search-id="features-lip">Lip<span class="hx:absolute hx:-mt-20" id="features-lip"></span>
-    <a href="#features-lip" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.</p>
+    <a href="#features-lip" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Add a band to an actual shell opening rim. Width and height are positive dimensions in millimeters and may depend on parameters.</p>
+<p>Place the feature with at(x, y, z) at a fixed point on the receiving rim. Apply it to that body with +. This is a feature of the receiving shell, not a separate solid to position or combine independently.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Lip</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
@@ -1592,7 +1656,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 </div>
 </div>
 <p><strong>Usage</strong></p>
-<p>Create a native shell rim lip.</p>
+<p>Create a lip along the opening rim of a shell.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Lip</span><span class="p">,</span> <span class="n">Faces</span>
@@ -1626,20 +1690,20 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 					<td>Scalar</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>width.</td>
+					<td>Positive feature width in mm.</td>
 			</tr>
 			<tr>
 					<td>height</td>
 					<td>Scalar</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>height.</td>
+					<td>Positive feature height in mm.</td>
 			</tr>
 	</tbody>
 </table>
-<p><strong>Returns:</strong> PlasticFeature. Feature awaiting placement.</p>
+<p><strong>Returns:</strong> PlasticFeature. Feature definition awaiting placement on a receiving body.</p>
 <p><strong>Complete examples</strong></p>
-<p><strong>Create a native shell rim lip.</strong></p>
+<p><strong>Create a lip along the opening rim of a shell.</strong></p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Lip</span><span class="p">,</span> <span class="n">Faces</span>
@@ -1681,10 +1745,11 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/features.lip/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/features.lip/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h4 data-hextra-search-id="features-rest">Rest<span class="hx:absolute hx:-mt-20" id="features-rest"></span>
-    <a href="#features-rest" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.</p>
+    <a href="#features-rest" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Create a support pad with positive width and height in millimeters. Supply length for an elongated pad. The optional along and direction arguments are nonzero XYZ vectors specifying orientation along the support and its growth direction.</p>
+<p>Place the feature with at(x, y, z) at a fixed point on the receiving surface. Apply it to that body with +. Dimensions may depend on parameters; the placement point must be fixed.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Rest</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">along</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
@@ -1700,7 +1765,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 </div>
 </div>
 <p><strong>Usage</strong></p>
-<p>Create a native support pad.</p>
+<p>Create a round or elongated support pad on an existing body.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Rest</span>
@@ -1733,41 +1798,41 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 					<td>Scalar</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>width.</td>
+					<td>Positive feature width in mm.</td>
 			</tr>
 			<tr>
 					<td>height</td>
 					<td>Scalar</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>height.</td>
+					<td>Positive feature height in mm.</td>
 			</tr>
 			<tr>
 					<td>length</td>
 					<td>Scalar | None</td>
 					<td>—</td>
 					<td>None</td>
-					<td>length.</td>
+					<td>Optional positive length in mm for an elongated pad.</td>
 			</tr>
 			<tr>
 					<td>along</td>
 					<td>XYZ | None</td>
 					<td>—</td>
 					<td>None</td>
-					<td>along.</td>
+					<td>Optional nonzero XYZ vector defining the longitudinal direction.</td>
 			</tr>
 			<tr>
 					<td>direction</td>
 					<td>XYZ | None</td>
 					<td>—</td>
 					<td>None</td>
-					<td>direction.</td>
+					<td>Optional nonzero XYZ vector defining feature direction.</td>
 			</tr>
 	</tbody>
 </table>
-<p><strong>Returns:</strong> PlasticFeature. Feature awaiting placement.</p>
+<p><strong>Returns:</strong> PlasticFeature. Feature definition awaiting placement on a receiving body.</p>
 <p><strong>Complete examples</strong></p>
-<p><strong>Create a native support pad.</strong></p>
+<p><strong>Create a round or elongated support pad on an existing body.</strong></p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Rest</span>
@@ -1808,10 +1873,12 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/features.rest/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/features.rest/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h4 data-hextra-search-id="features-snap-fit">SnapFit<span class="hx:absolute hx:-mt-20" id="features-snap-fit"></span>
-    <a href="#features-snap-fit" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.</p>
+    <a href="#features-snap-fit" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Define a cantilever arm by its positive length, thickness and width in millimeters. Catch depth and catch length define the hook dimensions and must be positive. Catch length must be shorter than the arm.</p>
+<p>The hook is a nonzero XYZ vector specifying its direction. If the optional feature direction is supplied, the two vectors must be perpendicular.</p>
+<p>Place the feature with at(x, y, z) at a fixed point on the receiving surface and apply it to that body with +. Dimensions may depend on parameters; the placement coordinates must be fixed.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">SnapFit</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">thickness</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">catch_depth</span><span class="p">,</span> <span class="n">catch_length</span><span class="p">,</span> <span class="n">hook</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
@@ -1827,7 +1894,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 </div>
 </div>
 <p><strong>Usage</strong></p>
-<p>Create a native cantilever snap fit.</p>
+<p>Create a cantilever snap fit with a directed hook.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">SnapFit</span>
@@ -1860,55 +1927,55 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 					<td>Scalar</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>length.</td>
+					<td>Positive length in mm.</td>
 			</tr>
 			<tr>
 					<td>thickness</td>
 					<td>Scalar</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>thickness.</td>
+					<td>Positive arm thickness in mm.</td>
 			</tr>
 			<tr>
 					<td>width</td>
 					<td>Scalar</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>width.</td>
+					<td>Positive feature width in mm.</td>
 			</tr>
 			<tr>
 					<td>catch_depth</td>
 					<td>Scalar</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>catch depth.</td>
+					<td>Positive catch depth in mm.</td>
 			</tr>
 			<tr>
 					<td>catch_length</td>
 					<td>Scalar</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>catch length.</td>
+					<td>Positive catch length in mm; shorter than the arm.</td>
 			</tr>
 			<tr>
 					<td>hook</td>
 					<td>XYZ</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>hook.</td>
+					<td>Nonzero XYZ vector defining the hook direction.</td>
 			</tr>
 			<tr>
 					<td>direction</td>
 					<td>XYZ | None</td>
 					<td>—</td>
 					<td>None</td>
-					<td>direction.</td>
+					<td>Optional nonzero XYZ vector defining feature direction.</td>
 			</tr>
 	</tbody>
 </table>
-<p><strong>Returns:</strong> PlasticFeature. Feature awaiting placement.</p>
+<p><strong>Returns:</strong> PlasticFeature. Feature definition awaiting placement on a receiving body.</p>
 <p><strong>Complete examples</strong></p>
-<p><strong>Create a native cantilever snap fit.</strong></p>
+<p><strong>Create a cantilever snap fit with a directed hook.</strong></p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">SnapFit</span>
@@ -1949,10 +2016,11 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/features.snap-fit/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/features.snap-fit/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h4 data-hextra-search-id="features-plastic-at">at<span class="hx:absolute hx:-mt-20" id="features-plastic-at"></span>
-    <a href="#features-plastic-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().</p>
+    <a href="#features-plastic-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Specify a fixed XYZ point in millimeters in the owning component&rsquo;s coordinate system. The point must lie on the actual receiving surface. The returned feature is ready to apply with + to the receiving body; it is not an independent solid.</p>
+<p>Feature dimensions may depend on parameters even though the position is fixed. For a screw boss that follows the inner bottom of a shell, use on() instead.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">plasticfeature</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
@@ -2000,25 +2068,25 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 					<td>float</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>Support X coordinate in mm.</td>
+					<td>Fixed X coordinate in the owning component in mm.</td>
 			</tr>
 			<tr>
 					<td>y</td>
 					<td>float</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>Support Y coordinate in mm.</td>
+					<td>Fixed Y coordinate in the owning component in mm.</td>
 			</tr>
 			<tr>
 					<td>z</td>
 					<td>float</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>Support Z coordinate in mm.</td>
+					<td>Fixed Z coordinate in the owning component in mm.</td>
 			</tr>
 	</tbody>
 </table>
-<p><strong>Returns:</strong> PlacedPlasticFeature. Placed feature to apply with +.</p>
+<p><strong>Returns:</strong> PlacedPlasticFeature. Placed feature to apply to its receiving body with +.</p>
 <p><strong>Complete examples</strong></p>
 <p><strong>Add a boss.</strong></p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
@@ -2060,10 +2128,12 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/features.plastic-at/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/features.plastic-at/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 <h4 data-hextra-search-id="features-plastic-on">on<span class="hx:absolute hx:-mt-20" id="features-plastic-on"></span>
-    <a href="#features-plastic-on" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Select the exact receiving shell&rsquo;s Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.</p>
+    <a href="#features-plastic-on" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Use the actual Faces.INNER_BOTTOM reference of the receiving shell. The fixed X and Y coordinates in millimeters are measured in the owning component&rsquo;s XY coordinate system, not relative to the center of the face.</p>
+<p>SolidCraft determines the height of the inner floor and checks that the point belongs to the selected face. The boss follows the floor when the saved shell wall thickness is edited.</p>
+<p>Apply the placed boss with + to the same shell from which the face was obtained. Only Boss with its default or positive Z direction is supported here. Other faces, feature types and parameter-dependent placement coordinates are not supported.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">plasticfeature</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
@@ -2113,25 +2183,25 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 					<td>Face</td>
 					<td>—</td>
 					<td>Required</td>
-					<td>Exact current receiver&rsquo;s inner-bottom Face.</td>
+					<td>Actual inner-bottom face of the receiving shell.</td>
 			</tr>
 			<tr>
 					<td>x</td>
 					<td>float</td>
 					<td>—</td>
 					<td>0</td>
-					<td>Literal owner X in mm.</td>
+					<td>Fixed X coordinate in the owning component in mm.</td>
 			</tr>
 			<tr>
 					<td>y</td>
 					<td>float</td>
 					<td>—</td>
 					<td>0</td>
-					<td>Literal owner Y in mm.</td>
+					<td>Fixed Y coordinate in the owning component in mm.</td>
 			</tr>
 	</tbody>
 </table>
-<p><strong>Returns:</strong> PlacedPlasticFeature. Placed Boss; apply with + to its exact receiver.</p>
+<p><strong>Returns:</strong> PlacedPlasticFeature. Placed feature to apply to its receiving body with +.</p>
 <p><strong>Complete examples</strong></p>
 <p><strong>Face-relative boss</strong></p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
@@ -2175,7 +2245,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 	</tbody>
 </table>
 <ul>
-<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/api-examples/features.plastic-on/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/api-examples/features.plastic-on/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
 </ul>
 
   </div>
@@ -2197,7 +2267,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 <h2 data-hextra-search-id="verification-evidence">Verification evidence<span class="hx:absolute hx:-mt-20" id="verification-evidence"></span>
     <a href="#verification-evidence" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>8 verification obligations</strong> · 5 functional specifications · 2 backend specifications</p>
 <p>Snapshot: <strong>step0137</strong> · Qualification: <strong>passed</strong></p>
-<p>Qualified source: <code>77af543129a3efc9949cc60c45f479effea1b7b6</code></p>
+<p>Qualified source: <code>7b1ae1c46c48829c379f2718815296f3645fbb0c</code></p>
 <p>Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.</p>
 <p>Native runtime: solidcraft-cli 0.57.0.</p>
 <p><a href="../../verification-matrix/">Full verification matrix</a></p>
@@ -2216,7 +2286,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 <p>Verification ID: <code>VER-PLASTIC-RECEIVER</code></p>
 <p>Verifies: <a href="#spec-plastic-receiver"><code>SPEC-PLASTIC-RECEIVER</code></a>, <code>features.plastic-at</code></p>
 <p>Owner: unit.frontend</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/frontend/test_plastic.py#L26" target="_blank" rel="noopener">TEST-PLASTIC-RECEIVER</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/frontend/test_plastic.py#L26" target="_blank" rel="noopener">TEST-PLASTIC-RECEIVER</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -2227,19 +2297,19 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 	<tbody>
 			<tr>
 					<td>tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver[feature0]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver[feature1]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver[feature2]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver[feature3]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -2263,7 +2333,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 <p>Verification ID: <code>VER-PLASTIC-SYMBOLIC</code></p>
 <p>Verifies: <a href="#spec-plastic-dimensions"><code>SPEC-PLASTIC-DIMENSIONS</code></a>, <a href="#spec-plastic-placement"><code>SPEC-PLASTIC-PLACEMENT</code></a>, <code>features.boss</code></p>
 <p>Owner: unit.frontend</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/frontend/test_plastic.py#L41" target="_blank" rel="noopener">TEST-PLASTIC-SYMBOLIC</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/frontend/test_plastic.py#L41" target="_blank" rel="noopener">TEST-PLASTIC-SYMBOLIC</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -2274,7 +2344,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 	<tbody>
 			<tr>
 					<td>tests/unit/frontend/test_plastic.py::test_symbolic_boss_dimension_and_literal_position</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -2298,7 +2368,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 <p>Verification ID: <code>VER-PLASTIC-INNER-FLOOR</code></p>
 <p>Verifies: <a href="#spec-plastic-inner-floor"><code>SPEC-PLASTIC-INNER-FLOOR</code></a>, <code>features.plastic-on</code></p>
 <p>Owner: unit.frontend</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/frontend/test_plastic.py#L62" target="_blank" rel="noopener">TEST-PLASTIC-INNER-FLOOR</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/frontend/test_plastic.py#L62" target="_blank" rel="noopener">TEST-PLASTIC-INNER-FLOOR</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -2309,7 +2379,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 	<tbody>
 			<tr>
 					<td>tests/unit/frontend/test_plastic.py::test_boss_exact_inner_bottom_intent</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -2334,7 +2404,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 <p>Verification ID: <code>VER-PLASTIC-DIMENSIONS</code></p>
 <p>Verifies: <a href="#spec-plastic-dimensions"><code>SPEC-PLASTIC-DIMENSIONS</code></a></p>
 <p>Owner: unit.frontend</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/frontend/test_plastic.py#L130" target="_blank" rel="noopener">TEST-PLASTIC-DIMENSIONS</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/frontend/test_plastic.py#L130" target="_blank" rel="noopener">TEST-PLASTIC-DIMENSIONS</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -2345,27 +2415,27 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 	<tbody>
 			<tr>
 					<td>tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions[Boss-kwargs0-INVALID_DIMENSION]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions[Lip-kwargs1-INVALID_DIMENSION]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions[Rest-kwargs2-INVALID_DIMENSION]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions[SnapFit-kwargs3-INVALID_DIMENSION]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions[SnapFit-kwargs4-INVALID_PLASTIC_FEATURE]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions[SnapFit-kwargs5-INVALID_PLASTIC_FEATURE]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -2389,7 +2459,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 <p>Verification ID: <code>VER-SC-PLASTIC-POINT-LINEAGE</code></p>
 <p>Verifies: <a href="#bks-sc-plastic-floor"><code>BKS-SC-PLASTIC-FLOOR</code></a></p>
 <p>Owner: unit.backend</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/backend/test_plastic_binding.py#L20" target="_blank" rel="noopener">TEST-SC-PLASTIC-POINT-LINEAGE</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/backend/test_plastic_binding.py#L20" target="_blank" rel="noopener">TEST-SC-PLASTIC-POINT-LINEAGE</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -2400,7 +2470,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 	<tbody>
 			<tr>
 					<td>tests/unit/backend/test_plastic_binding.py::test_plastic_point_selects_exact_coplanar_descendant</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -2423,7 +2493,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 <p>Verification ID: <code>VER-SC-PLASTIC-INVALID-LINEAGE</code></p>
 <p>Verifies: <a href="#bks-sc-plastic-floor"><code>BKS-SC-PLASTIC-FLOOR</code></a></p>
 <p>Owner: unit.backend</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/unit/backend/test_plastic_binding.py#L54" target="_blank" rel="noopener">TEST-SC-PLASTIC-INVALID-LINEAGE</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/unit/backend/test_plastic_binding.py#L54" target="_blank" rel="noopener">TEST-SC-PLASTIC-INVALID-LINEAGE</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -2434,11 +2504,11 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 	<tbody>
 			<tr>
 					<td>tests/unit/backend/test_plastic_binding.py::test_invalid_plastic_support[False]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/unit/backend/test_plastic_binding.py::test_invalid_plastic_support[True]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -2463,7 +2533,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 <p>Verification ID: <code>VER-SC-PLASTIC-SAVED-EDIT</code></p>
 <p>Verifies: <a href="#spec-plastic-geometry"><code>SPEC-PLASTIC-GEOMETRY</code></a>, <a href="#spec-plastic-dimensions"><code>SPEC-PLASTIC-DIMENSIONS</code></a>, <a href="#bks-sc-plastic-native"><code>BKS-SC-PLASTIC-NATIVE</code></a></p>
 <p>Owner: integration.forge</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/integration/forge/test_plastic_native.py#L63" target="_blank" rel="noopener">TEST-SC-PLASTIC-SAVED-EDIT</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/integration/forge/test_plastic_native.py#L63" target="_blank" rel="noopener">TEST-SC-PLASTIC-SAVED-EDIT</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -2474,19 +2544,19 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 	<tbody>
 			<tr>
 					<td>tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit[boss]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit[lip]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit[rest]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit[snap_fit]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -2511,7 +2581,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 <p>Verification ID: <code>VER-SC-PLASTIC-SHELL-SUPPORT</code></p>
 <p>Verifies: <a href="#spec-plastic-inner-floor"><code>SPEC-PLASTIC-INNER-FLOOR</code></a>, <a href="#bks-sc-plastic-floor"><code>BKS-SC-PLASTIC-FLOOR</code></a></p>
 <p>Owner: integration.forge</p>
-<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/integration/forge/test_plastic_native.py#L110" target="_blank" rel="noopener">TEST-SC-PLASTIC-SHELL-SUPPORT</a></strong></p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/integration/forge/test_plastic_native.py#L110" target="_blank" rel="noopener">TEST-SC-PLASTIC-SHELL-SUPPORT</a></strong></p>
 <table>
 	<thead>
 			<tr>
@@ -2522,11 +2592,11 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
 	<tbody>
 			<tr>
 					<td>tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit[False]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 			<tr>
 					<td>tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit[True]</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
 			</tr>
 	</tbody>
 </table>
@@ -2702,7 +2772,7 @@ Layer Status Frontend available SolidCraft not verified Stub not verified Exampl
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.b8eaab4e3083f12f60deeb1b6753a0209fae288a06bbc74d1fb7a1c99c9e0793.js" integrity="sha256-uOqrTjCD8S9g3usbZ1OgIJ&#43;uKIoGu8dNH7ehyZyeB5M="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.ef4c96498400828e94dc4daffa92a1c1df6bb2c4c1528781df3fb86bcddcff85.js" integrity="sha256-70yWSYQAgo6U3E2v&#43;pKhwd9rssTBUoeB3z&#43;4a83c/4U="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

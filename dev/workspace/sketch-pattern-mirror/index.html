@@ -8,19 +8,19 @@
 <link rel="icon" href="/lib.py.cad.cbpf/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
-<title>Mirror sketch curves with native symmetry constraints. – CBPF</title>
+<title>Create linked reflected sketch curves. – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
-Mirror sketch curves with native symmetry constraints.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Create linked reflected sketch curves.
 Model source examples/sketch_pattern_mirror/model.py
 from cbpf import Axis, Box, Circle2D, Faces, Sketch position_mm = 20 hole_mm = 8 plate = Box(100, 80, 10) with Sketch(&#34;Mirrored holes&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=hole_mm).move(y=position_mm) sketch.mirror(seed, Axis.X) model = plate - sketch.extrude(through_all=True) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit hole_mm 8 mm position_mm 20 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 100, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: null, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;position&#34;: [ 0, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;position_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Mirrored holes&#34;, &#34;patterns&#34;: [ { &#34;axis&#34;: &#34;X&#34;, &#34;source&#34;: { &#34;index&#34;: 0, &#34;kind&#34;: &#34;entity&#34; }, &#34;type&#34;: &#34;sketch_mirror&#34; } ], &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 100, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;through_all&#34;: true, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;position_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 78994.69035085128 Min: [-50,-40,-5]
-Max: [50,40,5.000000000000002] Complete published geometry report { &#34;after_centers&#34;: { &#34;c1&#34;: [ 0, 25 ], &#34;c2&#34;: [ 0, -25 ] }, &#34;before_centers&#34;: { &#34;c1&#34;: [ 0, 20 ], &#34;c2&#34;: [ 0, -20 ] }, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 40, 5.000000000000002 ], &#34;minimum&#34;: [ -50, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 78994.69035085128 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 40, 5.000000000000002 ], &#34;minimum&#34;: [ -50, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 78994.69035085128 } ], &#34;execution_id&#34;: &#34;44b629d5-66d6-40a2-9c00-970fb1b13480&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
-Source revision: 77af543129a3efc9949cc60c45f479effea1b7b6
-Related record Overview API Reference mirror Mirror sketch curves with native symmetry constraints.
+Max: [50,40,5.000000000000002] Complete published geometry report { &#34;after_centers&#34;: { &#34;c1&#34;: [ 0, 25 ], &#34;c2&#34;: [ 0, -25 ] }, &#34;before_centers&#34;: { &#34;c1&#34;: [ 0, 20 ], &#34;c2&#34;: [ 0, -20 ] }, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 40, 5.000000000000002 ], &#34;minimum&#34;: [ -50, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 78994.69035085128 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 40, 5.000000000000002 ], &#34;minimum&#34;: [ -50, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 78994.69035085128 } ], &#34;execution_id&#34;: &#34;ecbcf0ee-ecc6-4b98-8d8f-19baace4fbe2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
+Source revision: 7b1ae1c46c48829c379f2718815296f3645fbb0c
+Related record Overview API Reference mirror Create linked reflected copies of sketch geometry.
 sketch.mirror(source, axis)
-Creates constrained copies across local Axis.X or Axis.Y. Source geometry and generated curves remain distinct. The returned handle refers only to the reflected copies; a linear, rectangular or circular pattern handle includes its original source. Mirroring an earlier mirror therefore does not mirror the earlier original again. Native chained operations bind initial observed curve identities; newly added instances after count edits are not implied. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. axis · Axis Local X or Y axis. Full API Reference
+Reflect earlier geometry in the same sketch across its local X or Y axis. The reflected curves are linked to the source by symmetry constraints, and the original curves remain in the sketch. The returned pattern refers only to the reflected copies. Unlike a linear, rectangular or circular pattern, it excludes the original source. Mirroring the result of an earlier mirror therefore does not mirror that earlier original again. **Parameter changes.** When a mirror or another pattern uses an earlier pattern, it refers to that pattern&#39;s initial set of curves. Curves newly created by a later count change are not automatically included. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. axis · Axis Local X or Y axis. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-SKPAT-NATIVE-SAVED-EXAMPLES Execute four documented circle-seed examples and inspect reopened and edited models.
 Acceptance criteria Each example matches expected IR, yields correct closed cut volume, profile count and radius; reopened centers are unchanged and each saved edit has the expected count and volume. Rectangular retains surviving IDs and positions, linear retains expected positions, mirror retains both IDs and moves symmetrically, and circular edited centers retain expected radius. Exact initial and edited centers match the 9 by 7 to 11 by 7 grid at 76 mm pitch, four to six equally spaced points on a 30 mm radius, and mirror pairs at Y = ±20 mm and ±25 mm. Linked specifications and requirements SPEC-SKPAT-COUNTS — Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.
@@ -37,7 +37,7 @@ Full specification
 SPEC-SKPAT-SAVED Supported native patterns and mirrors retain associative geometry across save, reopen and parameter edits. A chained operation binds initial observed curve identities, not an automatically growing set.
 Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/workspace/sketch-pattern-mirror/" itemprop="url" />
 
-<meta property="og:title" content="Mirror sketch curves with native symmetry constraints.">
+<meta property="og:title" content="Create linked reflected sketch curves.">
 <meta
   property="og:description"
   content="
@@ -366,7 +366,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              TaperedBox example
+              Rectangular solid with tapered top
             
           
             
@@ -380,15 +380,15 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              OvalTube example
+              Elliptical tube
             
           
             
-              RectTube example
+              Rectangular tube
             
           
             
-              Tube example
+              Circular tube
             
           
             
@@ -946,11 +946,11 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              profile_grid_exclude
+              Cut the grid except selected circular regions
             
           
             
-              profile_grid_select
+              Cut only two selected circular regions
             
           
             
@@ -978,7 +978,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Individual native corner radii
+              Individual corner radii
             
           
             
@@ -1162,39 +1162,39 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              extrude_cut
+              Remove material with an extruded profile
             
           
             
-              extrude_intersection
+              Retain the overlapping volume of two solids
             
           
             
-              extrude_interval
+              Extrusion between two signed extent bounds
             
           
             
-              extrude_negative
+              Extrusion in the negative direction
             
           
             
-              extrude_positive
+              Extrusion in the positive direction
             
           
             
-              extrude_symmetric
+              Symmetric extrusion about the sketch plane
             
           
             
-              extrude_tube
+              Tube extruded from two concentric circles
             
           
             
-              extrude_union
+              Join an extruded profile to a body
             
           
             
-              extrude_xz
+              Extrusion from the XZ sketch plane
             
           
             
@@ -1202,7 +1202,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Native planar face selection
+              Planar face selection
             
           
             
@@ -1230,21 +1230,21 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              hole_counterbore
+              Counterbored hole
             
           
             
-              hole_countersink
+              Countersunk hole
             
           
             
           
             
-              hole_simple
+              Drilled hole
             
           
             
-              hole_threaded
+              Tapped hole
             
           
             
@@ -2074,7 +2074,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Mirror sketch curves with native symmetry constraints.
+              Create linked reflected sketch curves.
             
           
             
@@ -2210,7 +2210,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Dimensioned constant in native pattern count and spacing
+              Fixed dimension used for pattern count and spacing
             
           
             
@@ -2318,7 +2318,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Native mathematical dependencies
+              Mathematical relationships between parameters
             
           
             
@@ -2590,11 +2590,11 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Native Hinge
+              Hinge with revolute joint
             
           
             
-              Linked native Hinge
+              Linked hinge with revolute joint
             
           
             
@@ -3008,7 +3008,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Parametric bottom anchor (consumer regression)
+              Resize a box from its bottom face
             
           
             
@@ -3646,7 +3646,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Optional native cut
+              Optional cut
             
           
             
@@ -4042,7 +4042,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Native fold
+              Sheet-metal fold
             
           
             
@@ -4868,7 +4868,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
     
       
         Authored API example description (exact same model source):
-        Mirror sketch curves with native symmetry constraints.
+        Create linked reflected sketch curves.
       
     
   
@@ -5111,7 +5111,7 @@ model = plate - sketch.extrude(through_all=True)
       &#34;volume_mm3&#34;: 78994.69035085128
     }
   ],
-  &#34;execution_id&#34;: &#34;44b629d5-66d6-40a2-9c00-970fb1b13480&#34;,
+  &#34;execution_id&#34;: &#34;ecbcf0ee-ecc6-4b98-8d8f-19baace4fbe2&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5122,7 +5122,7 @@ model = plate - sketch.extrude(through_all=True)
   
   Qualification context
   step0137 · passed
-  Source revision: 77af543129a3efc9949cc60c45f479effea1b7b6
+  Source revision: 7b1ae1c46c48829c379f2718815296f3645fbb0c
   
   
 
@@ -5148,14 +5148,13 @@ model = plate - sketch.extrude(through_all=True)
     
     
     mirror
-      Mirror sketch curves with native symmetry constraints.
+      Create linked reflected copies of sketch geometry.
       sketch.mirror(source, axis)
-      Creates constrained copies across local Axis.X or Axis.Y. Source geometry
-and generated curves remain distinct. The returned handle refers only to the
-reflected copies; a linear, rectangular or circular pattern handle includes
-its original source. Mirroring an earlier mirror therefore does not mirror
-the earlier original again. Native chained operations bind initial observed
-curve identities; newly added instances after count edits are not implied.
+      Reflect earlier geometry in the same sketch across its local X or Y axis. The reflected curves are linked to the source by symmetry constraints, and the original curves remain in the sketch.
+
+The returned pattern refers only to the reflected copies. Unlike a linear, rectangular or circular pattern, it excludes the original source. Mirroring the result of an earlier mirror therefore does not mirror that earlier original again.
+
+**Parameter changes.** When a mirror or another pattern uses an earlier pattern, it refers to that pattern&#39;s initial set of curves. Curves newly created by a later count change are not automatically included.
 
       
         Parameters
@@ -6264,19 +6263,19 @@ curve identities; newly added instances after count edits are not implied.
 
 
 
-	<meta itemprop="name" content="Mirror sketch curves with native symmetry constraints.">
+	<meta itemprop="name" content="Create linked reflected sketch curves.">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
-Mirror sketch curves with native symmetry constraints.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Create linked reflected sketch curves.
 Model source examples/sketch_pattern_mirror/model.py
 from cbpf import Axis, Box, Circle2D, Faces, Sketch position_mm = 20 hole_mm = 8 plate = Box(100, 80, 10) with Sketch(&#34;Mirrored holes&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=hole_mm).move(y=position_mm) sketch.mirror(seed, Axis.X) model = plate - sketch.extrude(through_all=True) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit hole_mm 8 mm position_mm 20 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 100, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: null, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;position&#34;: [ 0, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;position_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Mirrored holes&#34;, &#34;patterns&#34;: [ { &#34;axis&#34;: &#34;X&#34;, &#34;source&#34;: { &#34;index&#34;: 0, &#34;kind&#34;: &#34;entity&#34; }, &#34;type&#34;: &#34;sketch_mirror&#34; } ], &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 100, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;through_all&#34;: true, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;position_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 78994.69035085128 Min: [-50,-40,-5]
-Max: [50,40,5.000000000000002] Complete published geometry report { &#34;after_centers&#34;: { &#34;c1&#34;: [ 0, 25 ], &#34;c2&#34;: [ 0, -25 ] }, &#34;before_centers&#34;: { &#34;c1&#34;: [ 0, 20 ], &#34;c2&#34;: [ 0, -20 ] }, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 40, 5.000000000000002 ], &#34;minimum&#34;: [ -50, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 78994.69035085128 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 40, 5.000000000000002 ], &#34;minimum&#34;: [ -50, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 78994.69035085128 } ], &#34;execution_id&#34;: &#34;44b629d5-66d6-40a2-9c00-970fb1b13480&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
-Source revision: 77af543129a3efc9949cc60c45f479effea1b7b6
-Related record Overview API Reference mirror Mirror sketch curves with native symmetry constraints.
+Max: [50,40,5.000000000000002] Complete published geometry report { &#34;after_centers&#34;: { &#34;c1&#34;: [ 0, 25 ], &#34;c2&#34;: [ 0, -25 ] }, &#34;before_centers&#34;: { &#34;c1&#34;: [ 0, 20 ], &#34;c2&#34;: [ 0, -20 ] }, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 40, 5.000000000000002 ], &#34;minimum&#34;: [ -50, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 78994.69035085128 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 40, 5.000000000000002 ], &#34;minimum&#34;: [ -50, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 78994.69035085128 } ], &#34;execution_id&#34;: &#34;ecbcf0ee-ecc6-4b98-8d8f-19baace4fbe2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
+Source revision: 7b1ae1c46c48829c379f2718815296f3645fbb0c
+Related record Overview API Reference mirror Create linked reflected copies of sketch geometry.
 sketch.mirror(source, axis)
-Creates constrained copies across local Axis.X or Axis.Y. Source geometry and generated curves remain distinct. The returned handle refers only to the reflected copies; a linear, rectangular or circular pattern handle includes its original source. Mirroring an earlier mirror therefore does not mirror the earlier original again. Native chained operations bind initial observed curve identities; newly added instances after count edits are not implied. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. axis · Axis Local X or Y axis. Full API Reference
+Reflect earlier geometry in the same sketch across its local X or Y axis. The reflected curves are linked to the source by symmetry constraints, and the original curves remain in the sketch. The returned pattern refers only to the reflected copies. Unlike a linear, rectangular or circular pattern, it excludes the original source. Mirroring the result of an earlier mirror therefore does not mirror that earlier original again. **Parameter changes.** When a mirror or another pattern uses an earlier pattern, it refers to that pattern&#39;s initial set of curves. Curves newly created by a later count change are not automatically included. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. axis · Axis Local X or Y axis. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-SKPAT-NATIVE-SAVED-EXAMPLES Execute four documented circle-seed examples and inspect reopened and edited models.
 Acceptance criteria Each example matches expected IR, yields correct closed cut volume, profile count and radius; reopened centers are unchanged and each saved edit has the expected count and volume. Rectangular retains surviving IDs and positions, linear retains expected positions, mirror retains both IDs and moves symmetrically, and circular edited centers retain expected radius. Exact initial and edited centers match the 9 by 7 to 11 by 7 grid at 76 mm pitch, four to six equally spaced points on a 30 mm radius, and mirror pairs at Y = ±20 mm and ±25 mm. Linked specifications and requirements SPEC-SKPAT-COUNTS — Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.
@@ -6292,21 +6291,21 @@ SPEC-SKPAT-MIRROR Reflect across local X or Y and retain distinct source and ref
 Full specification
 SPEC-SKPAT-SAVED Supported native patterns and mirrors retain associative geometry across save, reopen and parameter edits. A chained operation binds initial observed curve identities, not an automatically growing set.
 Full specification">
-	<meta itemprop="wordCount" content="1321">
+	<meta itemprop="wordCount" content="1422">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Mirror sketch curves with native symmetry constraints.">
+	<meta name="twitter:title" content="Create linked reflected sketch curves.">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
-Mirror sketch curves with native symmetry constraints.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Create linked reflected sketch curves.
 Model source examples/sketch_pattern_mirror/model.py
 from cbpf import Axis, Box, Circle2D, Faces, Sketch position_mm = 20 hole_mm = 8 plate = Box(100, 80, 10) with Sketch(&#34;Mirrored holes&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=hole_mm).move(y=position_mm) sketch.mirror(seed, Axis.X) model = plate - sketch.extrude(through_all=True) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit hole_mm 8 mm position_mm 20 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 100, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: null, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;position&#34;: [ 0, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;position_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Mirrored holes&#34;, &#34;patterns&#34;: [ { &#34;axis&#34;: &#34;X&#34;, &#34;source&#34;: { &#34;index&#34;: 0, &#34;kind&#34;: &#34;entity&#34; }, &#34;type&#34;: &#34;sketch_mirror&#34; } ], &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 100, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 80 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;through_all&#34;: true, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;position_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 78994.69035085128 Min: [-50,-40,-5]
-Max: [50,40,5.000000000000002] Complete published geometry report { &#34;after_centers&#34;: { &#34;c1&#34;: [ 0, 25 ], &#34;c2&#34;: [ 0, -25 ] }, &#34;before_centers&#34;: { &#34;c1&#34;: [ 0, 20 ], &#34;c2&#34;: [ 0, -20 ] }, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 40, 5.000000000000002 ], &#34;minimum&#34;: [ -50, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 78994.69035085128 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 40, 5.000000000000002 ], &#34;minimum&#34;: [ -50, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 78994.69035085128 } ], &#34;execution_id&#34;: &#34;44b629d5-66d6-40a2-9c00-970fb1b13480&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
-Source revision: 77af543129a3efc9949cc60c45f479effea1b7b6
-Related record Overview API Reference mirror Mirror sketch curves with native symmetry constraints.
+Max: [50,40,5.000000000000002] Complete published geometry report { &#34;after_centers&#34;: { &#34;c1&#34;: [ 0, 25 ], &#34;c2&#34;: [ 0, -25 ] }, &#34;before_centers&#34;: { &#34;c1&#34;: [ 0, 20 ], &#34;c2&#34;: [ 0, -20 ] }, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 40, 5.000000000000002 ], &#34;minimum&#34;: [ -50, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 78994.69035085128 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50, 40, 5.000000000000002 ], &#34;minimum&#34;: [ -50, -40, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 78994.69035085128 } ], &#34;execution_id&#34;: &#34;ecbcf0ee-ecc6-4b98-8d8f-19baace4fbe2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
+Source revision: 7b1ae1c46c48829c379f2718815296f3645fbb0c
+Related record Overview API Reference mirror Create linked reflected copies of sketch geometry.
 sketch.mirror(source, axis)
-Creates constrained copies across local Axis.X or Axis.Y. Source geometry and generated curves remain distinct. The returned handle refers only to the reflected copies; a linear, rectangular or circular pattern handle includes its original source. Mirroring an earlier mirror therefore does not mirror the earlier original again. Native chained operations bind initial observed curve identities; newly added instances after count edits are not implied. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. axis · Axis Local X or Y axis. Full API Reference
+Reflect earlier geometry in the same sketch across its local X or Y axis. The reflected curves are linked to the source by symmetry constraints, and the original curves remain in the sketch. The returned pattern refers only to the reflected copies. Unlike a linear, rectangular or circular pattern, it excludes the original source. Mirroring the result of an earlier mirror therefore does not mirror that earlier original again. **Parameter changes.** When a mirror or another pattern uses an earlier pattern, it refers to that pattern&#39;s initial set of curves. Curves newly created by a later count change are not automatically included. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. axis · Axis Local X or Y axis. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-SKPAT-NATIVE-SAVED-EXAMPLES Execute four documented circle-seed examples and inspect reopened and edited models.
 Acceptance criteria Each example matches expected IR, yields correct closed cut volume, profile count and radius; reopened centers are unchanged and each saved edit has the expected count and volume. Rectangular retains surviving IDs and positions, linear retains expected positions, mirror retains both IDs and moves symmetrically, and circular edited centers retain expected radius. Exact initial and edited centers match the 9 by 7 to 11 by 7 grid at 76 mm pitch, four to six equally spaced points on a 30 mm radius, and mirror pairs at Y = ±20 mm and ±25 mm. Linked specifications and requirements SPEC-SKPAT-COUNTS — Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.
@@ -6323,8 +6322,8 @@ Full specification
 SPEC-SKPAT-SAVED Supported native patterns and mirrors retain associative geometry across save, reopen and parameter edits. A chained operation binds initial observed curve identities, not an automatically growing set.
 Full specification">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
-    <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+    <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
 
   
 
@@ -6449,7 +6448,17 @@ Full specification">
       href="/lib.py.cad.cbpf/dev/api/components/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Components</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Component</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/drawings/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Drawing</span>
     </a>
   </div>
               
@@ -6589,10 +6598,30 @@ Full specification">
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/materials/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Material</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/dev/api/parameters/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Parameters</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/path-elements/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Path elements</span>
     </a>
   </div>
               
@@ -6642,7 +6671,7 @@ Full specification">
       href="/lib.py.cad.cbpf/dev/api/shape2d/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Shape 2D</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Shape2D</span>
     </a>
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
@@ -6824,12 +6853,12 @@ Full specification">
   <ol>
     <li><a href="/lib.py.cad.cbpf/dev/">Development</a></li>
     <li><a href="/lib.py.cad.cbpf/dev/workspace/">Workspace</a></li>
-    <li aria-current="page">Mirror sketch curves with native symmetry constraints.</li>
+    <li aria-current="page">Create linked reflected sketch curves.</li>
   </ol>
 </nav>
 
         <br class="hx:mt-1.5 hx:text-sm" />
-        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Mirror sketch curves with native symmetry constraints.</h1>
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Create linked reflected sketch curves.</h1>
         <div class="hx:mb-16"></div>
         <div class="content">
           
@@ -7165,7 +7194,7 @@ Full specification">
             
           
             
-              <option value="tapered-box">TaperedBox example</option>
+              <option value="tapered-box">Rectangular solid with tapered top</option>
             
           
             
@@ -7179,15 +7208,15 @@ Full specification">
             
           
             
-              <option value="tube-oval">OvalTube example</option>
+              <option value="tube-oval">Elliptical tube</option>
             
           
             
-              <option value="tube-rect">RectTube example</option>
+              <option value="tube-rect">Rectangular tube</option>
             
           
             
-              <option value="tube-round">Tube example</option>
+              <option value="tube-round">Circular tube</option>
             
           
             
@@ -7745,11 +7774,11 @@ Full specification">
             
           
             
-              <option value="profile-grid-exclude">profile_grid_exclude</option>
+              <option value="profile-grid-exclude">Cut the grid except selected circular regions</option>
             
           
             
-              <option value="profile-grid-select">profile_grid_select</option>
+              <option value="profile-grid-select">Cut only two selected circular regions</option>
             
           
             
@@ -7777,7 +7806,7 @@ Full specification">
             
           
             
-              <option value="rounded-rectangle">Individual native corner radii</option>
+              <option value="rounded-rectangle">Individual corner radii</option>
             
           
             
@@ -7961,39 +7990,39 @@ Full specification">
             
           
             
-              <option value="extrude-cut">extrude_cut</option>
+              <option value="extrude-cut">Remove material with an extruded profile</option>
             
           
             
-              <option value="extrude-intersection">extrude_intersection</option>
+              <option value="extrude-intersection">Retain the overlapping volume of two solids</option>
             
           
             
-              <option value="extrude-interval">extrude_interval</option>
+              <option value="extrude-interval">Extrusion between two signed extent bounds</option>
             
           
             
-              <option value="extrude-negative">extrude_negative</option>
+              <option value="extrude-negative">Extrusion in the negative direction</option>
             
           
             
-              <option value="extrude-positive">extrude_positive</option>
+              <option value="extrude-positive">Extrusion in the positive direction</option>
             
           
             
-              <option value="extrude-symmetric">extrude_symmetric</option>
+              <option value="extrude-symmetric">Symmetric extrusion about the sketch plane</option>
             
           
             
-              <option value="extrude-tube">extrude_tube</option>
+              <option value="extrude-tube">Tube extruded from two concentric circles</option>
             
           
             
-              <option value="extrude-union">extrude_union</option>
+              <option value="extrude-union">Join an extruded profile to a body</option>
             
           
             
-              <option value="extrude-xz">extrude_xz</option>
+              <option value="extrude-xz">Extrusion from the XZ sketch plane</option>
             
           
             
@@ -8001,7 +8030,7 @@ Full specification">
             
           
             
-              <option value="face-selection">Native planar face selection</option>
+              <option value="face-selection">Planar face selection</option>
             
           
             
@@ -8029,21 +8058,21 @@ Full specification">
             
           
             
-              <option value="hole-counterbore">hole_counterbore</option>
+              <option value="hole-counterbore">Counterbored hole</option>
             
           
             
-              <option value="hole-countersink">hole_countersink</option>
+              <option value="hole-countersink">Countersunk hole</option>
             
           
             
           
             
-              <option value="hole-simple">hole_simple</option>
+              <option value="hole-simple">Drilled hole</option>
             
           
             
-              <option value="hole-threaded">hole_threaded</option>
+              <option value="hole-threaded">Tapped hole</option>
             
           
             
@@ -8873,7 +8902,7 @@ Full specification">
             
           
             
-              <option value="sketch-pattern-mirror" selected>Mirror sketch curves with native symmetry constraints.</option>
+              <option value="sketch-pattern-mirror" selected>Create linked reflected sketch curves.</option>
             
           
             
@@ -9009,7 +9038,7 @@ Full specification">
             
           
             
-              <option value="dimensioned-constants">Dimensioned constant in native pattern count and spacing</option>
+              <option value="dimensioned-constants">Fixed dimension used for pattern count and spacing</option>
             
           
             
@@ -9117,7 +9146,7 @@ Full specification">
             
           
             
-              <option value="parameter-math">Native mathematical dependencies</option>
+              <option value="parameter-math">Mathematical relationships between parameters</option>
             
           
             
@@ -9389,11 +9418,11 @@ Full specification">
             
           
             
-              <option value="hinge">Native Hinge</option>
+              <option value="hinge">Hinge with revolute joint</option>
             
           
             
-              <option value="hinge-linked">Linked native Hinge</option>
+              <option value="hinge-linked">Linked hinge with revolute joint</option>
             
           
             
@@ -9807,7 +9836,7 @@ Full specification">
             
           
             
-              <option value="parametric-bottom-box">Parametric bottom anchor (consumer regression)</option>
+              <option value="parametric-bottom-box">Resize a box from its bottom face</option>
             
           
             
@@ -10445,7 +10474,7 @@ Full specification">
             
           
             
-              <option value="optional-cut-set">Optional native cut</option>
+              <option value="optional-cut-set">Optional cut</option>
             
           
             
@@ -10841,7 +10870,7 @@ Full specification">
             
           
             
-              <option value="sheet-fold">Native fold</option>
+              <option value="sheet-fold">Sheet-metal fold</option>
             
           
             
@@ -11227,7 +11256,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/preview.png" alt="Native preview of Mirror sketch curves with native symmetry constraints." loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/preview.png" alt="Native preview of Create linked reflected sketch curves." loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11667,12 +11696,12 @@ Full specification">
     
       <div data-example-intent="authored-usage">
         <p><strong>Authored API example description</strong> (exact same model source):</p>
-        <p>Mirror sketch curves with native symmetry constraints.</p>
+        <p>Create linked reflected sketch curves.</p>
       </div>
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/examples/sketch_pattern_mirror/model.py"><code>examples/sketch_pattern_mirror/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/examples/sketch_pattern_mirror/model.py"><code>examples/sketch_pattern_mirror/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">position_mm</span> <span class="o">=</span> <span class="mi">20</span>
@@ -11910,18 +11939,18 @@ Full specification">
       "volume_mm3": 78994.69035085128
     }
   ],
-  "execution_id": "44b629d5-66d6-40a2-9c00-970fb1b13480",
+  "execution_id": "ecbcf0ee-ecc6-4b98-8d8f-19baace4fbe2",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0137 · passed</p>
-  <p>Source revision: <code>77af543129a3efc9949cc60c45f479effea1b7b6</code></p>
+  <p>Source revision: <code>7b1ae1c46c48829c379f2718815296f3645fbb0c</code></p>
   
   
 </section>
@@ -11947,14 +11976,13 @@ Full specification">
     
     
     <li><details class="forge-details" id="example-api-sketch-mirror" data-workspace-record="API: mirror"><summary>mirror</summary>
-      <p>Mirror sketch curves with native symmetry constraints.</p>
+      <p>Create linked reflected copies of sketch geometry.</p>
       <p><code>sketch.mirror(source, axis)</code></p>
-      <p>Creates constrained copies across local Axis.X or Axis.Y. Source geometry
-and generated curves remain distinct. The returned handle refers only to the
-reflected copies; a linear, rectangular or circular pattern handle includes
-its original source. Mirroring an earlier mirror therefore does not mirror
-the earlier original again. Native chained operations bind initial observed
-curve identities; newly added instances after count edits are not implied.
+      <p>Reflect earlier geometry in the same sketch across its local X or Y axis. The reflected curves are linked to the source by symmetry constraints, and the original curves remain in the sketch.
+
+The returned pattern refers only to the reflected copies. Unlike a linear, rectangular or circular pattern, it excludes the original source. Mirroring the result of an earlier mirror therefore does not mirror that earlier original again.
+
+**Parameter changes.** When a mirror or another pattern uses an earlier pattern, it refers to that pattern&#39;s initial set of curves. Curves newly created by a later count change are not automatically included.
 </p>
       
         <h3>Parameters</h3>
@@ -12504,10 +12532,10 @@ curve identities; newly added instances after count edits are not implied.
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SKPAT-NATIVE-SAVED-EXAMPLES</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77af543129a3efc9949cc60c45f479effea1b7b6/tests/integration/forge/test_sketch_patterns_native.py#L27">Test source</a></p>
-                <code>tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern[mirror-2-8-80000-10]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-SKPAT-NATIVE-SAVED-EXAMPLES</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b1ae1c46c48829c379f2718815296f3645fbb0c/tests/integration/forge/test_sketch_patterns_native.py#L27">Test source</a></p>
+                <code>tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern[mirror-2-8-80000-10]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16ec2a2b5aefb56a4b4ceddd14800f4fd1999870/current/step0137/examples/sketch_pattern_mirror/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b005dd571a5341e780352050ea29d682f6381571/current/step0137/examples/sketch_pattern_mirror/session.json">Wire trace</a>
 
 
               
@@ -13170,7 +13198,7 @@ curve identities; newly added instances after count edits are not implied.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.b8eaab4e3083f12f60deeb1b6753a0209fae288a06bbc74d1fb7a1c99c9e0793.js" integrity="sha256-uOqrTjCD8S9g3usbZ1OgIJ&#43;uKIoGu8dNH7ehyZyeB5M="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.ef4c96498400828e94dc4daffa92a1c1df6bb2c4c1528781df3fb86bcddcff85.js" integrity="sha256-70yWSYQAgo6U3E2v&#43;pKhwd9rssTBUoeB3z&#43;4a83c/4U="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
