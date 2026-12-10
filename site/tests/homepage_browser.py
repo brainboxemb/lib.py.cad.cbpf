@@ -10,13 +10,17 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
-def main(review: Path, output: Path) -> None:
-    """Check all three landing pages without another Hugo or CAD build."""
+def main(
+    review: Path, output: Path, lanes: tuple[str, ...] = ("main", "dev", "test")
+) -> None:
+    """Check the selected landing pages without another Hugo or CAD build."""
     output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         try:
-            for lane in ("main", "dev", "test"):
+            for lane in lanes:
+                if lane not in {"main", "dev", "test"}:
+                    raise ValueError("Invalid homepage review lane")
                 with tempfile.TemporaryDirectory() as temporary:
                     root = Path(temporary)
                     project = root / "lib.py.cad.cbpf"
@@ -141,4 +145,8 @@ def _check(browser, origin: str, url: str, lane: str, output: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    main(
+        Path(sys.argv[1]),
+        Path(sys.argv[2]),
+        tuple(sys.argv[3:]) or ("main", "dev", "test"),
+    )
