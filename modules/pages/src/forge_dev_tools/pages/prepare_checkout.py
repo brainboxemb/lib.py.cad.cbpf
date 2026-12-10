@@ -7,16 +7,12 @@ import subprocess
 import time
 from pathlib import Path
 
+from forge_dev_tools.archive import archive_index_path
 from forge_dev_tools.evidence import adopted_qualification
 from forge_dev_tools.pages.evidence_fetch import prefetch_evidence_text
 from forge_dev_tools.pages.git_source import GitSource
 
 _BRANCHES = ("main", "dev", "build/main", "build/dev", "build/test", "gh-pages")
-_INDICES = (
-    "modules/archive/data/legacy-snapshots.json",
-    "docs/history/snapshots.json",
-    "docs/dhf/history/snapshots.json",
-)
 _SHA = re.compile(r"[0-9a-f]{40}")
 _MANIFEST = re.compile(r"(?:current/)?step[0-9]{4}/manifest\.json")
 
@@ -128,14 +124,6 @@ def _advertised_refs(
         if f"refs/heads/{name}" not in refs:
             raise RuntimeError(f"Missing Pages source branch: {name}")
     return refs
-
-
-def archive_index_path(files: set[str]) -> str | None:
-    """Resolve the single archive register in an exact Git source inventory."""
-    paths = files.intersection(_INDICES)
-    if len(paths) > 1:
-        raise ValueError("Mixed historical archive indices")
-    return next(iter(paths), None)
 
 
 def _required_sources(

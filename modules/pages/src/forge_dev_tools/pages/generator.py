@@ -8,12 +8,11 @@ from typing import Any
 from urllib.parse import quote
 
 from forge_dev_tools.agent_bundle import guide_records
-from forge_dev_tools.archive import PARKED_STEPS
+from forge_dev_tools.archive import PARKED_STEPS, archive_index_path
 from forge_dev_tools.evidence import adopted_qualification
 from forge_dev_tools.pages.api_pages import reader_routes, write_modeling_pages
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.markdown import code_block, table_cell, write_page
-from forge_dev_tools.pages.prepare_checkout import archive_index_path
 from forge_dev_tools.pages.site_data import (
     write_developer_data,
     write_modeling_data,
