@@ -52,8 +52,8 @@ usage:
       ).on(plate.bottom, x=10, y=-5)
 parameters:
   - {name: target, type: "Face | Reference", description: Planar face or supported reference of the body being drilled.}
-  - {name: x, type: Scalar, kind: keyword-only, default: 0, description: X offset in the face coordinate system, in mm.}
-  - {name: y, type: Scalar, kind: keyword-only, default: 0, description: Y offset in the face coordinate system, in mm.}
+  - {name: x, type: Scalar, kind: keyword-only, default: 0, description: X offset in the face coordinate system in mm.}
+  - {name: y, type: Scalar, kind: keyword-only, default: 0, description: Y offset in the face coordinate system in mm.}
 returns: PlacedHole
 return_description: A positioned hole to apply with + to the body from which the face was selected.
 examples:

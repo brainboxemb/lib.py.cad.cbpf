@@ -86,3 +86,11 @@ No code or acceptance criteria changed. All twenty 3D primitive API
 entries and both extrusion entries now have revised reader-facing prose.
 The candidate has 22 revised entries out of 184 non-category YAML files;
 162 remain to review. These are source edits, not final browser acceptance.
+
+Draft 48392810265 failed the active API mapping check: commas in two
+unquoted flow-style parameter descriptions were interpreted as extra
+YAML keys. Correct the two descriptions without changing their meaning.
+Synchronize DEV 5c8ce232; the intervening four files from the independent
+branch-retirement work do not overlap this API change. Earlier draft
+48392213244 passed for the seven-entry revision. Current qualification
+and visual review remain required.
