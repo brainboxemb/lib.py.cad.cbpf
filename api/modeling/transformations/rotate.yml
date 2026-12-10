@@ -1,23 +1,17 @@
 id: transformations.rotate
 name: rotate
 form: method
-summary: Rotate a body around its authored origin in degrees.
+summary: Rotate a body about its local origin.
 description: |
-  Rotate about the Shape's own origin (including its constructor anchor
-  and previous placement), using the owner's X, Y and Z axes in that
-  order. The pivot stays fixed. The returned shape retains its name and
-  native body identity; source history remains intact. Within authoring
-  contexts the new shape replaces the source among final roots.
-  Use either one principal Axis and its angle, or keyword-only XYZ degrees.
-  The two forms are equivalent; do not combine them. Zero angles are a
-  no-op. Chained calls preserve their order.
-  Unlike Component.rotate and Occurrence.rotate, this changes geometry,
-  not occurrence placement. Explicit pivot and rotated face references
-  are deferred. Production Forge uses a different transform API.
-  Symbolic coordinates or angles retain native parameter dependencies.
-  Primitive absolute placement (including an explicit alternate anchor) and
-  ordered moves/rotations preserve the authored origin and its dependencies.
-  Numeric-only relative reference frames remain a separate limitation.
+  Rotate the body around its own origin, including its constructor anchor and previous placement. The pivot stays fixed. Rotation uses the owning coordinate system's X, Y and Z axes, not axes that rotate with the body.
+
+  **Angles.** Supply one Axis and its angle, or supply X, Y and Z angles as keyword arguments. All angles are in degrees. The two forms must not be mixed. Multiple angles are applied in X, Y and Z order; successive rotate calls retain their order. Zero angles have no effect.
+
+  For example, Box(60, 40, 10).move(x=100).rotate(z=90) rotates the box around its moved origin, not around the component origin.
+
+  **Result.** The shape keeps its name, body identity and existing SolidCraft feature history. In a model-building context, the rotated shape replaces the source among final bodies. This operation rotates geometry, whereas Component.rotate and Occurrence.rotate change component or occurrence placement.
+
+  Angles may contain parameter expressions. Primitive placement and ordered moves and rotations preserve the origin and its dependencies. An arbitrary explicit pivot and rotated face references are not yet established. Relative reference placement has separate restrictions on parameter-dependent positions.
 usage:
   - description: Rotate a moved body without orbiting the component origin.
     code: |
@@ -48,7 +42,7 @@ overloads:
     - {name: y, type: Scalar, kind: keyword-only, default: 0}
     - {name: z, type: Scalar, kind: keyword-only, default: 0}
 returns: Shape
-return_description: The rotated shape, with its authored origin unchanged.
+return_description: The rotated body with its local origin unchanged.
 examples:
   - name: Rotate an asymmetric body
     file: examples/rotate_shape/model.py

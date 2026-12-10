@@ -1,23 +1,15 @@
 id: transformations.attach
 name: attach
 form: method
-summary: Mate two object-owned reference frames.
+summary: Position and orient a body using two named references.
 description: |
-  A primitive supplies named local references: origin, center, top, bottom,
-  left, right, front and back. They follow the object's authored orientation
-  and position. Unlike Anchor.BOTTOM, cylinder.bottom remains the original
-  cylinder end when its axis changes.
+  Use attach to make a named reference on the child coincide with a named reference on the target. The two outward normals point in opposite directions and the reference X axes align. Neither input is modified. Use + or - separately to join or cut the resulting body.
 
-  Attach returns the child with its selected point coincident with the target
-  point, outward normals opposed and X tangents aligned. The inputs are
-  unchanged. Use Boolean operators separately to join or cut. A cutter can
-  use its center to straddle the target surface.
+  **Reference points.** Primitive references include origin, center, top, bottom, left, right, front and back. They follow the body's position and orientation. For example, cylinder.bottom remains the original cylinder end when the cylinder axis changes, unlike Anchor.BOTTOM, which identifies a bounding-box point.
 
-  Verified cases cover primitives and Box rotations aligned with the X, Y
-  or Z axes. Each reference keeps the original shape's geometry and frame.
-  SolidCraft resolves placement when it prepares the commands. General
-  symbolic relative coordinates, composite attachment with attach, custom
-  references and persistent constraints in saved CAD models are not established.
+  **Example.** cyl.attach(box.right, cyl.bottom) places the bottom end of the cylinder on the right face reference of the box and orients its axis accordingly. A cutter can also be attached by its center to extend on both sides of the target plane.
+
+  **Limitations.** Verified cases cover primitives and Box rotations aligned with the X, Y or Z axes. The child reference must belong to the body on which attach is called. General parameter-dependent relative coordinates, attachment of combined bodies, custom references and persistent constraints between saved SolidCraft bodies have not yet been verified.
 usage:
   - description: Automatically orient a cylinder against a box side.
     code: |
@@ -35,7 +27,7 @@ usage:
       model = box - cutter.attach(box.top, cutter.center)
 parameters:
   - {name: target, type: Reference, description: Named reference on the target primitive.}
-  - {name: child, type: Reference, description: Named reference on this exact child shape.}
+  - {name: child, type: Reference, description: Named reference belonging to this child body.}
 returns: Shape
 return_description: A new oriented and positioned child. No Boolean operation is performed.
 examples:

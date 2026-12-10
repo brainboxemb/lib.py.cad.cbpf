@@ -1,17 +1,15 @@
 id: transformations.on
 name: "on"
 form: method
-summary: Place the local bottom on a target datum.
+summary: Place the bottom of a body on a target reference.
 description: |
-  Place the child's local bottom on the target reference, with opposing
-  outward normals. The x and y offsets follow the target's tangent axes.
-  Placement does not perform a Boolean operation.
-  Origin and center targets are unsupported. For a composite TOP, SolidCraft resolves the
-  actual top face when evaluating the model. The supported child is a Box
-  or Cylinder aligned with the Cartesian axes; its target must be the same
-  receiving shape in the same model or component. Other composite references are
-  not supported by this placement method.
-  SolidCraft supports symbolic dimensions and offsets for Box placement on TOP or BOTTOM when the target is an earlier, separate shape in the same model or component. Supported composite TOP placement also retains symbolic dimensions and offsets. Other relative placement paths require numeric coordinates and report a backend limitation otherwise.
+  Place the child's local bottom on a target reference. The two outward normals point in opposite directions. The x and y offsets follow the target reference's in-plane axes, in millimeters. The returned body is positioned but not joined to the target.
+
+  For example, pin.on(plate.top, x=10, y=5) places the pin on the top of the plate with those face-local offsets. Use + to join it to the plate.
+
+  **Supported targets.** Origin and center references are not accepted. On a combined body, a TOP reference selects the actual top face when SolidCraft evaluates the model. This case supports a Box or Cylinder aligned with the Cartesian axes; the target must be the same receiving body in the same model or component. Other references on combined bodies are not supported by this method.
+
+  **Parameter changes.** SolidCraft retains parameter-dependent dimensions and offsets when placing a Box on TOP or BOTTOM of an earlier separate body in the same model or component. Supported placement on a combined body's TOP also retains these dependencies. Other relative placement cases require numeric coordinates.
 usage:
   - description: Place, join and drill a stepped block.
     code: |
@@ -33,7 +31,7 @@ parameters:
   - {name: x, type: Scalar, kind: keyword-only, default: 0, unit: mm, description: Local X offset.}
   - {name: y, type: Scalar, kind: keyword-only, default: 0, unit: mm, description: Local Y offset.}
 returns: Shape
-return_description: A newly positioned child, without an implicit Boolean.
+return_description: A positioned body without joining or cutting.
 examples:
   - name: on top
     file: examples/on_top/model.py

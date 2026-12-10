@@ -132,3 +132,13 @@ mathematical functions with their domains, units and parameter behavior.
 Preserve signatures, defaults, example code and evidence links. The
 candidate now contains 70 revised entries of 184 non-category files;
 114 remain. Source revision does not constitute final qualification.
+
+## Transformations
+
+Review all twelve transformation entries against Shape, Shape2D and
+construction-plane implementations and the existing documented support.
+Distinguish relative and absolute positioning, local origin and alternate
+anchor, plane-local and owning-coordinate distances, geometry rotation
+and component placement, and reference-based positioning. Preserve the
+qualified scope for combined bodies and parameter-dependent placement.
+The candidate now has 82 revised non-category API entries; 102 remain.
