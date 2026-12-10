@@ -107,3 +107,29 @@ links. No new document or configuration type. Do not edit frozen revisions.
 Acceptance: current root has no design log, historical rendering and new-path
 lookup are tested, and exact Ready/Pages qualification passes. The previous
 integration's permanent qualification must finish before merging.
+
+PR #901 passed Ready (48583240035) and Pages (48583239772); integrated
+at 2beec86ae18e2366fc4951c6288e500b930ee86e. Permanent qualification is
+required before the next integration.
+
+## API metadata ownership
+
+Complete the root cleanup by moving the existing API bindings and concept
+metadata, byte-for-byte, into api/. Their canonical API owner is unchanged.
+Use the existing documentation module to resolve current and original
+historical source paths, rejecting duplicate authorities. Update all current
+consumers and generated reading links. Preserve historical projection paths
+and qualification signatures. No change to operation IDs, signatures, test
+requirements, generated record formats or runtime behavior.
+
+This independent branch starts from accepted DEV after PR #900. Keep it
+unmerged until the design summary relocation and its permanent qualification
+are complete. Coordinate the non-overlapping edits to documentation.py and
+existing API tests with the API reader PR #846. Preserve that PR's separately
+reviewed presentation and writing requirements; do not merge it here.
+Replace the historical narration in the existing documentation architecture
+with the actual current source ownership, extraction, publication and agent
+access flow. Keep the existing tool-choice rationale and current limitations.
+No extra document, registry or benchmark.
+Acceptance: unchanged metadata blobs, current and historical extraction,
+composition validation, projection and exact Ready/Pages qualification.
