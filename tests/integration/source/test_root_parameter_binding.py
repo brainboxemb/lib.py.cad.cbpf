@@ -9,6 +9,10 @@ from cbpf.forge import Forge
 
 
 def test_defaults_overrides_and_helpers(tmp_path: Path):
+    """Given: A root function with positional-only, default and keyword-only dimensions and a helper.
+    When: Load a model calling it with explicit width and height.
+    Then: Publish width 80, wall 3 and height 15.
+    """
     model = _load(
         tmp_path,
         "def inner(width, wall):\n"
@@ -26,6 +30,10 @@ def test_defaults_overrides_and_helpers(tmp_path: Path):
 
 
 def test_existing_parameter_identity(tmp_path: Path):
+    """Given: An editable outer dimension passed directly and as a derived expression.
+    When: Load the explicit root call.
+    Then: Publish only outer_mm at 60 and evaluate the height to 30.
+    """
     model = _load(
         tmp_path,
         "outer_mm = 60\n"
@@ -40,6 +48,10 @@ def test_existing_parameter_identity(tmp_path: Path):
 
 
 def test_ordinary_bare_call_and_private_arguments(tmp_path: Path):
+    """Given: A root-like function with editable, private, constant and label arguments.
+    When: Load a bare call, then an explicitly assigned call.
+    Then: The bare call publishes nothing; the assigned call publishes only width_mm.
+    """
     model = _load(
         tmp_path,
         "def plate(width_mm=60, _depth=40, HEIGHT=10):\n"
@@ -57,6 +69,10 @@ def test_ordinary_bare_call_and_private_arguments(tmp_path: Path):
 
 
 def test_arguments_and_root_called_once(tmp_path: Path):
+    """Given: A root and argument function recording their calls.
+    When: Load the explicit model assignment.
+    Then: The script observes one argument call followed by one root call; the parameter is 40.
+    """
     model = _load(
         tmp_path,
         "_calls = []\n"
@@ -73,6 +89,10 @@ def test_arguments_and_root_called_once(tmp_path: Path):
 
 
 def test_root_diagnostics(tmp_path: Path, caplog: pytest.LogCaptureFixture):
+    """Given: A root with a used width, numeric snapshot depth and unused dimension.
+    When: Load the model and inspect captured diagnostics.
+    Then: Only width is published; the snapshot and unused-parameter messages are retained.
+    """
     model = _load(
         tmp_path,
         "def plate(width_mm=60, depth_mm=40, unused_mm=7):\n"
@@ -113,6 +133,10 @@ def test_root_diagnostics(tmp_path: Path, caplog: pytest.LogCaptureFixture):
     ],
 )
 def test_invalid_root(tmp_path: Path, source: str, code: str):
+    """Given: Five source inputs with invalid root signatures, arguments, names or assignments.
+    When: Load each source and capture the error.
+    Then: The expected diagnostic code and a source location are present.
+    """
     with pytest.raises(ForgeError) as caught:
         _load(tmp_path, source)
     assert caught.value.code == code
@@ -120,6 +144,10 @@ def test_invalid_root(tmp_path: Path, source: str, code: str):
 
 
 def test_decorated_functions_are_not_rewritten(tmp_path: Path):
+    """Given: A decorated function with a default dimension.
+    When: Load an explicit model assignment calling it.
+    Then: No editable parameters are published.
+    """
     model = _load(
         tmp_path,
         "def decorate(f):\n    return f\n"

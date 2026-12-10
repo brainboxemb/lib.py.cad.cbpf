@@ -86,3 +86,12 @@ def test_public_scalar_exports_have_one_frontend_owner():
         "floor",
         "atan",
     }
+
+
+def test_no_legacy_numeric_snapshot_alias():
+    """Given: The public CBPF facade.
+    When: Inspect its attributes and exported names.
+    Then: The obsolete pv alias is absent from both.
+    """
+    assert not hasattr(cbpf, "pv")
+    assert "pv" not in cbpf.__all__
