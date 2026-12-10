@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 
 from cbpf.backend.solidcraft.commands.command import Command
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 
 
 @dataclass(frozen=True)
@@ -12,12 +13,14 @@ class SketchCreateCommand(Command):
     """Start an explicitly named sketch."""
 
     name: str
-    plane: str | dict[str, object]
+    plane: str | dict[str, object] | ConstructionPlaneIR | int
     frame: str | None = None
     project_edges: bool | None = None
 
     def to_dict(self) -> dict[str, object]:
         """Return the native sketch creation request."""
+        if isinstance(self.plane, ConstructionPlaneIR):
+            raise ValueError("Native construction plane has not been bound.")
         params: dict[str, object] = {"name": self.name, "plane": self.plane}
         if self.frame is not None:
             params["frame"] = self.frame

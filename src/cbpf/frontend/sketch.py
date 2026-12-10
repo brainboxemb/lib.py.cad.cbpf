@@ -9,9 +9,11 @@ from typing import TYPE_CHECKING
 
 from cbpf.frontend.authoring import register, require_owned
 from cbpf.frontend.axis_line import AxisLine
+from cbpf.frontend.bodies.shape import Shape
+from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.coordinates import Point, point2d
 from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.primitives3d.shape import Shape
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
@@ -21,7 +23,7 @@ from cbpf.ir.profile_selection import (
     PointProfileSelectionIR,
     ProfileSelectionIR,
 )
-from cbpf.ir.revolve import RevolveIR
+from cbpf.ir.revolve import AxisLineIR, RevolveIR
 from cbpf.ir.scalar import ScalarIR, add_scalar
 from cbpf.ir.shape import Face, Reference, ShapeIR
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR, SheetRuleIR
@@ -36,7 +38,7 @@ from cbpf.ir.sketch_pattern import (
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.axis import Axis
 from cbpf.shared.geometry.direction import Direction
-from cbpf.shared.geometry.plane import Plane
+from cbpf.shared.geometry.plane import ConstructionPlane, Plane
 from cbpf.shared.geometry.vector import Vector
 
 if TYPE_CHECKING:
@@ -52,7 +54,7 @@ class Sketch:
     def __init__(
         self,
         name: str = "Sketch",
-        plane: Plane | Reference | Face = Plane.XY,
+        plane: Plane | ConstructionPlane | Reference | Face = Plane.XY,
         *,
         offset: Scalar = 0,
         origin: tuple[Scalar, Scalar, Scalar] | None = None,
@@ -79,13 +81,19 @@ class Sketch:
             x, y, z = origin
             self._origin = (dimension_value(x), dimension_value(y), dimension_value(z))
         self._rotation = rotation
+        support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
         SketchIR(
-            name, plane, (), offset=self._offset, origin=self._origin, rotation=rotation
+            name,
+            support,
+            (),
+            offset=self._offset,
+            origin=self._origin,
+            rotation=rotation,
         )
         if isinstance(plane, (Reference, Face)):
             require_owned(plane.owner)
         self._name = name
-        self._plane = plane
+        self._plane = support
         self._entities: list[SketchEntityIR] = []
         self._patterns: list[SketchOperationIR] = []
         self._intent: SketchIR | None = None
@@ -278,10 +286,11 @@ class Sketch:
         sym: bool = False,
         name: str | None = None,
     ) -> Shape:
-        """Create an exact native revolve from a completed closed profile.
+        """Revolve a completed closed profile around a coplanar axis.
 
         Args:
-            axis: Coplanar principal axis or explicit owner-local AxisLine.
+            axis: Owner-local principal direction through a positioned sketch
+                origin, or an explicit coplanar AxisLine.
             angle: Positive sweep in degrees, at most 360; may be symbolic.
             sym: Split the total sweep equally either side of the sketch.
             name: Optional name of a new standalone body.
@@ -290,14 +299,24 @@ class Sketch:
             A Shape, usable directly in an explicit join or cut.
         """
         require_owned(self)
-        line = AxisLine(axis) if isinstance(axis, Axis) else axis
-        if not isinstance(line, AxisLine):
+        source = self.to_ir()
+        if isinstance(axis, Axis):
+            positioned = (
+                isinstance(source.plane, ConstructionPlaneIR)
+                or source.origin is not None
+                or source.rotation is not None
+            )
+            origin = source.standard_origin() if positioned else (0, 0, 0)
+            line = AxisLineIR(origin, axis.unit_vector())
+        elif isinstance(axis, AxisLine):
+            line = axis._intent
+        else:
             raise ForgeError(
                 "INVALID_REVOLVE", "Expected Axis or AxisLine.", "model_definition"
             )
         result = Shape(
             ShapeIR(
-                RevolveIR(self.to_ir(), line._intent, dimension_value(angle), sym),
+                RevolveIR(source, line, dimension_value(angle), sym),
                 name=name,
             )
         )
@@ -313,6 +332,7 @@ class Sketch:
         direction: Axis | Vector = Axis.X,
         alignment: str = "start",
         reversed: bool = False,
+        auto_suppress: bool = False,
     ) -> SketchPattern:
         """Repeat sketch geometry along one local in-plane direction.
 
@@ -323,6 +343,8 @@ class Sketch:
             direction: Local Axis.X, Axis.Y or nonzero planar Vector.
             alignment: Start, center or end position of the original.
             reversed: Reverse the direction.
+            auto_suppress: Suppress its exclusive applied cut on later zero count.
+                Initial count must still be positive.
 
         Returns:
             Handle to the associative row and its original source.
@@ -339,6 +361,7 @@ class Sketch:
             "start",
             reversed,
             False,
+            auto_suppress=auto_suppress,
         )
         return self._add_pattern(operation)
 

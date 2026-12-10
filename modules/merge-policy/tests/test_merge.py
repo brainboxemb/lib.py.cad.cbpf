@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import os
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -46,6 +47,31 @@ def job_fixture(**changes):
         "name": "qualify-read-only", "run_id": 100, "run_attempt": 1,
         "status": "completed", "conclusion": "success", **changes,
     }
+
+
+class WorkflowEntryTests(unittest.TestCase):
+    def test_live_check_only_for_governance_changes(self):
+        with patch.object(policy, "verify_live_context") as verify:
+            with patch.object(policy.subprocess, "run") as run:
+                run.return_value.returncode = 0
+                policy.verify_changed_policy()
+                verify.assert_not_called()
+                run.return_value.returncode = 1
+                policy.verify_changed_policy()
+                verify.assert_called_once_with()
+                run.return_value = subprocess.CompletedProcess(["git"], 128)
+                with self.assertRaises(subprocess.CalledProcessError):
+                    policy.verify_changed_policy()
+
+    def test_cli_delegates_to_existing_check(self):
+        with patch.object(policy, "validate_pr_branch") as validate:
+            self.assertEqual(policy.cli(["validate-pr-branch"]), 0)
+            validate.assert_called_once_with()
+        with patch.object(policy, "main", return_value=3) as main:
+            self.assertEqual(policy.cli([]), 3)
+            main.assert_called_once_with()
+        with self.assertRaises(ValueError):
+            policy.cli(["unknown"])
 
 
 class QualificationTests(unittest.TestCase):
@@ -543,14 +569,58 @@ class MergeTests(unittest.TestCase):
     def test_branch_roles(self):
         for base in ("main", "dev", "exp"):
             self.assertEqual(policy.merge_method(base, "step/0097"), "squash")
+            self.assertEqual(policy.merge_method(base, "issue/734-step0132-closeout"), "squash")
         for pair in [("main", "dev"), ("dev", "main"), ("main", "exp"), ("exp", "main")]:
             self.assertEqual(policy.merge_method(*pair), "merge")
         for pair in [
             ("dev", "exp"), ("archive/steps", "step/0097"),
             ("dev", "backup/old"), ("dev", "build/main"), ("dev", "dev"),
+            ("dev", "review/step0132-direct-test-selection"), ("dev", "resolve/pr-7"),
         ]:
             with self.assertRaises(policy.Refused):
                 policy.merge_method(*pair)
+
+    def test_pr_branch_preflight(self):
+        cases = [
+            ("dev", "issue/734-step0132-closeout", REPO, True),
+            ("dev", "review/step0132-direct-test-selection", REPO, False),
+            ("main", "dev", REPO, True),
+            ("dev", "main", REPO, True),
+            ("main", "dev", "fork/forge", False),
+            ("dev", "resolve/pr-7", REPO, True),
+            ("main", "resolve/pr-7", REPO, True),
+            ("dev", "resolve/pr-7", "fork/forge", False),
+            ("dev", "resolve/", REPO, False),
+            ("archive/steps", "resolve/pr-7", REPO, False),
+            ("dev", "build/main", REPO, False),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            event = Path(tmp) / "event.json"
+            with patch.dict(os.environ, {
+                "GITHUB_EVENT_NAME": "pull_request",
+                "GITHUB_EVENT_PATH": str(event),
+                "GITHUB_REPOSITORY": REPO,
+            }):
+                for base, head, repo, allowed in cases:
+                    for draft in (False, True):
+                        with self.subTest(base=base, head=head, repo=repo, draft=draft):
+                            pr = pr_fixture()
+                            pr["base"]["ref"] = base
+                            pr["head"]["ref"] = head
+                            pr["head"]["repo"]["full_name"] = repo
+                            pr["draft"] = draft
+                            event.write_text(json.dumps({"pull_request": pr}))
+                            if allowed:
+                                policy.validate_pr_branch()
+                            else:
+                                with self.assertRaises(policy.Refused):
+                                    policy.validate_pr_branch()
+
+    def test_non_pr_branch_preflight_does_not_read_event(self):
+        for event_name in ("workflow_dispatch", "push"):
+            with patch.dict(os.environ, {"GITHUB_EVENT_NAME": event_name}):
+                with patch.object(Path, "read_text", side_effect=AssertionError):
+                    policy.validate_pr_branch()
 
     def test_squash_uses_expected_head_and_verifies_tree_and_parent(self):
         pr = pr_fixture()

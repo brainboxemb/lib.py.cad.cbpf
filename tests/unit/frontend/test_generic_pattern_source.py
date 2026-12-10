@@ -9,9 +9,11 @@ from cbpf.ir.shape import BodyPatternIR
 
 @pytest.mark.verifies("VER-SOLPAT-GENERIC-SOURCE", id="TEST-SOLPAT-GENERIC-SOURCE")
 @pytest.mark.parametrize("kind", ["linear", "rectangular", "circular", "path"])
-@pytest.mark.parametrize("source_kind", ["additive", "boss", "earlier-cut"])
+@pytest.mark.parametrize(
+    "source_kind", ["additive", "boss", "earlier-cut", "fillet", "chamfer"]
+)
 def test_new_source_selection_keeps_exact_receiver_operation(kind, source_kind):
-    """Given: A direct join, placed Boss or earlier cut under a modifier.
+    """Given: An applied material operation or an earlier edge modifier.
     When: Select that exact source using each public pattern mode.
     Then: Store the same neutral operation offset, not a legacy cut index.
     """
@@ -26,6 +28,11 @@ def test_new_source_selection_keeps_exact_receiver_operation(kind, source_kind):
         applied = base + operand
         receiver = applied
         offset = 0
+    elif source_kind in ("fillet", "chamfer"):
+        applied = base.fillet(1) if source_kind == "fillet" else base.chamfer(1)
+        operand = applied
+        receiver = applied.move(x=2)
+        offset = 1
     else:
         operand = Cylinder(d=6, h=20)
         applied = base - operand
@@ -125,3 +132,41 @@ def test_conflicting_selectors_do_not_register_a_pattern():
         with pytest.raises(ForgeError, match="not both"):
             applied.linear_pattern(tool, feature=named, count=2, spacing=12)
         assert tuple(roots.values()) == (applied,)
+
+
+@pytest.mark.parametrize("kind", ["fillet", "chamfer"])
+def test_modifier_source_rejects_equal_and_independent_results(kind):
+    """Given: Equal modifiers on distinct bodies and an independent copy.
+    When: Select an unrelated or private earlier modifier result.
+    Then: Reject before creating a feature pattern.
+    """
+    base = Box(80, 60, 10)
+    other = Box(80, 60, 10)
+    applied = base.fillet(1) if kind == "fillet" else base.chamfer(1)
+    equal = other.fillet(1) if kind == "fillet" else other.chamfer(1)
+    assert applied.to_ir() == equal.to_ir()
+    assert applied.to_ir() is not equal.to_ir()
+    with pytest.raises(ForgeError, match="exactly one applied cut"):
+        applied.linear_pattern(equal, count=2, spacing=20)
+    copied = applied.copy()
+    with pytest.raises(ForgeError, match="exactly one applied cut"):
+        copied.linear_pattern(applied, count=2, spacing=20)
+
+
+@pytest.mark.parametrize("kind", ["fillet", "chamfer"])
+def test_modifier_source_rejects_foreign_component(kind):
+    """Given: An applied modifier in another component.
+    When: Select it in the current component.
+    Then: Reject ownership and preserve the current root.
+    """
+    with collect_roots():
+        with collect_component():
+            base = Box(80, 60, 10)
+            foreign = base.fillet(1) if kind == "fillet" else base.chamfer(1)
+        with collect_component() as roots:
+            base = Box(80, 60, 10)
+            applied = base.fillet(1) if kind == "fillet" else base.chamfer(1)
+            with pytest.raises(ForgeError) as caught:
+                applied.linear_pattern(foreign, count=2, spacing=20)
+            assert caught.value.code == "CROSS_COMPONENT_REFERENCE"
+            assert tuple(roots.values()) == (applied,)

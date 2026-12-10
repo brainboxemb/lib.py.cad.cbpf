@@ -2,8 +2,10 @@
 
 import argparse
 import json
+import posixpath
 import re
 from collections import defaultdict
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -141,7 +143,8 @@ def render_bundle(
         {
             **manifest,
             "instructions": [
-                "Paths are relative to agent/ unless identified as source paths.",
+                "Generated record paths are relative to agent/; source and raw "
+                "evidence paths use their stated base.",
                 "Check source_sha against the active checkout before editing.",
                 "If new to Forge, read fundamentals then architecture orientation.",
                 "Select the development workflow before looking up reference records.",
@@ -160,11 +163,13 @@ def render_bundle(
             "fundamentals": "fundamentals/index.md",
             "architecture": "architecture/index.md",
             "workflow": "workflows/index.md",
+            "guides": {key: guide["record"] for key, guide in guides.items()},
             "qualification": {
                 "branch": "build/dev",
-                "manifest": f"{identity['step']}/manifest.json",
-                "verification": f"{identity['step']}/tests/verification.json",
-                "rule": "Require matching source_sha and source_clean; otherwise historical only.",
+                "rule": (
+                    "Source-only context has no observed results. Use a separately "
+                    "published baseline and compare source and execution identities."
+                ),
             },
         }
     )
@@ -183,8 +188,9 @@ def render_bundle(
             for test in tests
         },
         "test_modules": modules,
-        "architecture": _architecture_links(root, source),
+        "architecture": _architecture_links(guides),
         "guides": guides,
+        "guidance_source_sha": identity["source_sha"],
     }
     files["developer-data.json"] = _json(developer)
     _check_navigation(files)
@@ -298,7 +304,8 @@ def _index(identity: dict[str, Any]) -> str:
             "For a known ID: [Box](api/primitives3d/box.json).",
             "For a test ID or source path: [test index](tests/index.json).",
             "Use the [development workflow](workflows/index.md) and "
-            "[architecture](architecture/index.md) for rationale.",
+            "[architecture](architecture/index.md) for rationale. "
+            "The root JSON index also identifies the detailed architecture guides.",
             "",
             "Generated source context is not qualification evidence.",
             "Edit the authoritative source, never this bundle.",
@@ -306,28 +313,62 @@ def _index(identity: dict[str, Any]) -> str:
     )
 
 
-def _guides(root: Path, source: str) -> dict[str, dict[str, str]]:
-    """Project authored guidance with exact source links for both readers."""
+def guide_records(
+    source: str,
+    read: Callable[[str], str],
+    path_kind: Callable[[str], str | None],
+) -> dict[str, dict[str, str]]:
+    """Project the same authored guides from a checkout or exact Git source."""
     records = {
         "fundamentals": ("fundamentals.md", "fundamentals/index.md"),
         "architecture": ("orientation.md", "architecture/index.md"),
         "workflow": ("development.md", "workflows/index.md"),
+        "software": ("software-architecture.md", "architecture/software.md"),
+        "documentation": ("documentation.md", "architecture/documentation.md"),
+        "testing": ("testing.md", "architecture/testing.md"),
+        "traceability": ("traceability.md", "architecture/traceability.md"),
     }
     guides = {}
     for key, (name, record) in records.items():
-        path = root / "docs/dhf/architecture" / name
-        authored = path.read_text(encoding="utf-8")
+        path = f"docs/dhf/architecture/{name}"
+        if path_kind(path) != "blob":
+            continue
+        authored = read(path)
         title = authored.splitlines()[0].removeprefix("# ")
         guides[key] = {
             "title": title,
             "record": record,
-            "source_link": _source_link(source, path.relative_to(root).as_posix()),
-            "markdown": _pin_guide_links(root, path, source, authored),
+            "source_link": _source_link(source, path),
+            "markdown": _pin_guide_links(path, source, authored, path_kind),
         }
     return guides
 
 
-def _pin_guide_links(root: Path, path: Path, source: str, text: str) -> str:
+def _guides(root: Path, source: str) -> dict[str, dict[str, str]]:
+    """Read the authored guidance in the clean source checkout."""
+
+    def path_kind(path: str) -> str | None:
+        target = (root / path).resolve()
+        if not target.is_relative_to(root):
+            return None
+        if target.is_file():
+            return "blob"
+        return "tree" if target.is_dir() else None
+
+    guides = guide_records(
+        source, lambda path: (root / path).read_text(encoding="utf-8"), path_kind
+    )
+    if not {"fundamentals", "architecture", "workflow"} <= guides.keys():
+        raise ValueError("Missing required authored guidance")
+    return guides
+
+
+def _pin_guide_links(
+    path: str,
+    source: str,
+    text: str,
+    path_kind: Callable[[str], str | None],
+) -> str:
     """Reject missing authored links; resolve them at the exact source SHA."""
 
     def pin(match: re.Match[str]) -> str:
@@ -335,11 +376,14 @@ def _pin_guide_links(root: Path, path: Path, source: str, text: str) -> str:
         if "://" in target or target.startswith("#"):
             return match.group(0)
         relative, separator, fragment = target.partition("#")
-        destination = (path.parent / relative).resolve()
-        if not destination.is_relative_to(root) or not destination.exists():
+        destination = posixpath.normpath(
+            posixpath.join(posixpath.dirname(path), relative)
+        )
+        kind = path_kind(destination)
+        if kind is None or destination == ".." or destination.startswith(("../", "/")):
             raise ValueError(f"Missing authored guide link: {path} -> {target}")
-        base = source if destination.is_file() else source.replace("/blob/", "/tree/")
-        link = _source_link(base, destination.relative_to(root).as_posix())
+        base = source if kind == "blob" else source.replace("/blob/", "/tree/")
+        link = _source_link(base, destination)
         return "](" + link + separator + fragment + ")"
 
     return re.sub(r"\]\(([^)]+)\)", pin, text)
@@ -383,19 +427,20 @@ def _linked(record: dict[str, Any], source: str) -> dict[str, Any]:
     }
 
 
-def _architecture_links(root: Path, source: str) -> list[dict[str, str]]:
-    paths = sorted((root / "docs/dhf/architecture").glob("*.md"))
-    paths.extend(
-        root / name
-        for name in ("design-log.md", "docs/dhf/risks/design-impact.md")
-        if (root / name).is_file()
-    )
+def _architecture_links(
+    guides: dict[str, dict[str, str]],
+) -> list[dict[str, str]]:
+    """Expose current architecture, not every file in the historical directory."""
     return [
-        {
-            "title": path.stem.replace("-", " ").title(),
-            "source_link": _source_link(source, path.relative_to(root).as_posix()),
-        }
-        for path in paths
+        {"title": guides[key]["title"], "source_link": guides[key]["source_link"]}
+        for key in (
+            "architecture",
+            "software",
+            "documentation",
+            "testing",
+            "traceability",
+        )
+        if key in guides
     ]
 
 
@@ -440,6 +485,7 @@ def _check_json_navigation(files: dict[str, str]) -> None:
         root["fundamentals"],
         root["architecture"],
         root["workflow"],
+        *root.get("guides", {}).values(),
     ]
     for path in list(root["categories"].values()):
         targets.extend(

@@ -8,8 +8,10 @@ from forge_dev_tools.layout import (
     documentation_root,
     package_name,
     revision_step,
+    runtime_config,
     step_name,
 )
+from forge_dev_tools.layout import test_config_path as resolve_test_config_path
 
 
 def test_active_and_legacy_layout(tmp_path: Path) -> None:
@@ -86,3 +88,58 @@ def test_removing_legacy_marker_does_not_offer_new_step(tmp_path: Path) -> None:
     git("commit", "-am", "explicit next step")
     assert revision_step(tmp_path, "HEAD") == "step0126"
     assert revision_step(tmp_path, "HEAD^1") == "step0125"
+
+
+def test_runtime_configuration_preserves_historical_roles(tmp_path: Path) -> None:
+    legacy = tmp_path / "runtime.yml"
+    legacy.write_text(
+        'image: example:v1\nsolidcraft_version: "1.0"\n'
+        "solidcraft_allowed_paths: [/usr/share/fonts]\n"
+        "solidcraft_path_policy: host\n"
+        'mitcad: {image: example:v2, version: "2.0"}\n'
+    )
+    expected = runtime_config(tmp_path)
+    assert expected == {
+        "solidcraft": {
+            "image": "example:v1",
+            "version": "1.0",
+            "allowed_paths": ["/usr/share/fonts"],
+            "path_policy": "host",
+        },
+        "mitcad": {"image": "example:v2", "version": "2.0"},
+    }
+    ci = tmp_path / "ci.yml"
+    ci.write_text(
+        "schema: 1\nruntimes:\n"
+        '  solidcraft: {image: "example:v1", version: "1.0", '
+        "allowed_paths: [/usr/share/fonts], path_policy: host}\n"
+        '  mitcad: {image: "example:v2", version: "2.0"}\n'
+    )
+    with pytest.raises(ValueError, match="Mixed central and legacy"):
+        runtime_config(tmp_path)
+    legacy.unlink()
+    assert runtime_config(tmp_path) == expected
+    ci.write_text("schema: 1\nruntimes: {}\n")
+    with pytest.raises(ValueError, match="Invalid runtime mapping"):
+        runtime_config(tmp_path)
+
+
+def test_missing_runtime_pin_is_not_inferred(tmp_path: Path) -> None:
+    (tmp_path / "ci.yml").write_text("schema: 1\n")
+    with pytest.raises(FileNotFoundError):
+        runtime_config(tmp_path)
+
+
+@pytest.mark.parametrize("name", ["qualification.yml", "composition.yml"])
+def test_test_configuration_has_one_authority(tmp_path: Path, name: str) -> None:
+    current = tmp_path / "tests" / name
+    legacy = tmp_path / name
+    assert resolve_test_config_path(tmp_path, name) == current
+    legacy.write_text("schema: 1\n")
+    assert resolve_test_config_path(tmp_path, name) == legacy
+    current.parent.mkdir()
+    current.write_bytes(legacy.read_bytes())
+    with pytest.raises(ValueError, match="Mixed current and historical"):
+        resolve_test_config_path(tmp_path, name)
+    legacy.unlink()
+    assert resolve_test_config_path(tmp_path, name) == current

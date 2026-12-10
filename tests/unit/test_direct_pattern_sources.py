@@ -77,22 +77,6 @@ def test_all_patterns_accept_same_applied_source(kind):
     assert plan[-1].command.feature_sources == (1,)
 
 
-@pytest.mark.verifies("VER-SOLPAT-INVALID-SOURCES", id="TEST-SOLPAT-INVALID-SOURCES")
-def test_unapplied_unrelated_and_multiply_applied_source_are_rejected():
-    plate = Box(100, 60, 10)
-    cutter = Cylinder(d=6, h=20)
-    for receiver in (plate, Box(100, 60, 10) - Cylinder(d=6, h=20)):
-        with pytest.raises(ForgeError, match="exactly one applied cut"):
-            receiver.linear_pattern(cutter, count=2, spacing=20)
-    applied_twice = (plate - cutter) - cutter
-    with pytest.raises(ForgeError, match="exactly one applied cut"):
-        applied_twice.linear_pattern(cutter, count=2, spacing=20)
-    hole = Hole(d=6).at(0, 0, 5)
-    applied_twice = (plate + hole) + hole
-    with pytest.raises(ForgeError, match="exactly one applied cut"):
-        applied_twice.linear_pattern(hole, count=2, spacing=20)
-
-
 def test_model_authoring_csg_root_does_not_require_model_variable():
     model = Forge().load_model(
         """

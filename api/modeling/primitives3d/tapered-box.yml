@@ -2,8 +2,8 @@
   "id": "primitives3d.tapered-box",
   "name": "TaperedBox",
   "form": "function",
-  "summary": "Create a straight rectangular base and inward drafted top.",
-  "description": "The transition is measured from the bottom. The inset is the inward offset of each side at the top. Compose a straight extrusion and a native tapered extrusion joined to the exact lower body.",
+  "summary": "Create a rectangular solid with a straight base and inward-sloping upper sides.",
+  "description": "Create a rectangular solid with a constant cross-section at the bottom and four inward-sloping sides above a specified height.\n\n**Dimensions.** Length and width describe the lower section along X and Y. Height is the total dimension along Z. The transition from_z is measured upward from the bottom, regardless of the selected anchor. It must lie strictly between zero and height.\n\nInset is the inward offset of each side at the top. It must be positive and less than half the smaller of length and width. The top dimensions are length − 2 × inset and width − 2 × inset.\n\nFor a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain the full cross-section, and the top measures 50 × 30 mm.\n\n**Origin.** Anchor selects a point on the outer bounding box as the local origin. The two sections form one solid.",
   "usage": [
     {
       "description": "Create a bottom-anchored tapered box.",
@@ -49,7 +49,7 @@
       "kind": "keyword-only",
       "default": "Anchor.CENTER",
       "default_kind": "symbol",
-      "description": "Outer bounds datum."
+      "description": "Point on the outer bounding box placed at the local origin."
     },
     {
       "name": "name",
@@ -60,10 +60,10 @@
     }
   ],
   "returns": "Shape",
-  "return_description": "One editable native solid.",
+  "return_description": "One solid with editable dimensions.",
   "examples": [
     {
-      "name": "TaperedBox example",
+      "name": "Rectangular solid with tapered top",
       "file": "examples/tapered_box/model.py",
       "expected_file": "examples/tapered_box/expected-ir.yml"
     }

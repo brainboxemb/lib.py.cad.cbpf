@@ -9,7 +9,9 @@ from forge_dev_tools.documentation import generate
 from forge_dev_tools.layout import step_name
 from forge_dev_tools.modeling_api import _load_yaml, load_contract, validate_bindings
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
-from forge_dev_tools.pages.generator import _modeling_pages
+from forge_dev_tools.pages.api_pages import write_modeling_pages
+from forge_dev_tools.pages.generator import SiteGenerator
+from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.site_data import write_modeling_data
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -69,7 +71,7 @@ def test_s4_contract_outputs(tmp_path: Path) -> None:
     for private in ("BoxIR", "__init__", "__add__", "to_ir", "ForgeError"):
         assert private not in reference + cheatsheet
     assert json.loads(json.dumps(data)) == data
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     for category in ("primitives", "transformations", "booleans"):
         assert (tmp_path / "api" / category / "_index.md").is_file()
     root = (tmp_path / "api/_index.md").read_text(encoding="utf-8")
@@ -162,7 +164,7 @@ def test_s7_geometry_reference(tmp_path: Path) -> None:
     assert vector["constructor"] == "Vector(x: float, y: float, z: float)"
     assert [field["name"] for field in vector["fields"]] == ["x", "y", "z"]
     assert "unit_vector" in {member["name"] for member in vector["members"]}
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     api = tmp_path / "api"
     root = (api / "_index.md").read_text(encoding="utf-8")
     assert "[Geometry](geometry/)" in root
@@ -188,7 +190,7 @@ def test_s8_geometry_reference(tmp_path: Path) -> None:
     anchor = next(item for item in data["geometry_types"] if item["name"] == "Anchor")
     names = {member["name"] for member in anchor["values"]}
     assert {"CENTER", "BOTTOM", "FRONT_BOTTOM_LEFT", "TOP_RIGHT"} <= names
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     api = tmp_path / "api"
     assert (api / "geometry/anchor/index.md").is_file()
     transformations = (api / "transformations/_index.md").read_text(encoding="utf-8")
@@ -207,7 +209,7 @@ def test_rotation_overload_contract_and_pages(tmp_path: Path) -> None:
     )
     signatures = ["shape.rotate(axis, angle)", "shape.rotate(*, x=0, y=0, z=0)"]
     assert rotate["syntax"].splitlines() == signatures
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     overview = (tmp_path / "api/shape/_index.md").read_text(encoding="utf-8")
     assert " / ".join(signatures) in overview
     operations = load_contract(step)
@@ -229,7 +231,7 @@ def test_s44_named_geometry_category(tmp_path: Path) -> None:
         pytest.skip("S44 not present")
     generate(step, tmp_path)
     data = json.loads((tmp_path / "modeling.json").read_text(encoding="utf-8"))
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     api = tmp_path / "api"
     overview = (api / "shape2d/_index.md").read_text(encoding="utf-8")
     named = (api / "shape2d/named-geometry/_index.md").read_text(encoding="utf-8")
@@ -279,8 +281,8 @@ def test_material_features_have_dedicated_current_reader_categories(
     ]
     data = {"operations": operations, "step": "step0113"}
     before = json.dumps(data)
-    _modeling_pages(tmp_path / "current", data, compact_reference=True)
-    _modeling_pages(tmp_path / "history", data)
+    write_modeling_pages(tmp_path / "current", data, compact_reference=True)
+    write_modeling_pages(tmp_path / "history", data)
     assert json.dumps(data) == before
     api = tmp_path / "current/api"
     root = (api / "_index.md").read_text()
@@ -318,10 +320,12 @@ def test_material_features_have_dedicated_current_reader_categories(
     }
 
 
-def test_current_reader_distinguishes_creators_and_receivers(tmp_path: Path) -> None:
+def test_current_reader_distinguishes_creators_and_receivers(
+    tmp_path: Path, monkeypatch
+) -> None:
     """Use actual canonical records and bindings; keep historical labels and IDs."""
     operations = load_contract(ROOT)
-    bindings = _load_yaml(ROOT / "api-bindings.yml")["operations"]
+    bindings = _load_yaml(ROOT / "api/api-bindings.yml")["operations"]
     inventory = ROOT / "tests/integration/fixtures/modeling-operation-ids.txt"
     assert [op["id"] for op in operations] == inventory.read_text().splitlines()
     for op in operations:
@@ -332,16 +336,105 @@ def test_current_reader_distinguishes_creators_and_receivers(tmp_path: Path) -> 
         op["evidence"] = {}
     data = {"operations": operations, "step": step_name(ROOT)}
     before = json.dumps(data)
-    _modeling_pages(tmp_path / "current", data, compact_reference=True)
-    _modeling_pages(tmp_path / "history", data)
+    write_modeling_pages(tmp_path / "current", data, compact_reference=True)
+    write_modeling_pages(tmp_path / "history", data)
+
+    # Exercise the actual shared TEST step path, not the source-only preview.
+    reader = GitSource(tmp_path)
+    source, build = "a" * 40, "b" * 40
+    step = data["step"]
+    manifest = f"{step}/manifest.json"
+    monkeypatch.setattr(reader, "revision", lambda ref: ref)
+    monkeypatch.setattr(reader, "files", lambda ref: [])
+    monkeypatch.setattr(
+        reader,
+        "read",
+        lambda ref, path: json.dumps({"source_sha": source, "result": "passed"}),
+    )
+    generator = SiteGenerator(reader, "owner/repo")
+    monkeypatch.setattr(generator, "_modeling_data", lambda *args, **kwargs: data)
+    generator._step(
+        step, source, build, set(), {manifest}, tmp_path / "test", candidate=True
+    )
+    candidate = tmp_path / "test/steps" / step
+    current = tmp_path / "current"
+    for folder in ("api", "cheatsheet"):
+        expected = {
+            path.relative_to(current): path.read_text()
+            for path in (current / folder).rglob("*.md")
+        }
+        actual = {
+            path.relative_to(candidate): path.read_text()
+            for path in (candidate / folder).rglob("*.md")
+        }
+        assert actual == expected
     assert json.dumps(data) == before
 
     api = tmp_path / "current/api"
     root = (api / "_index.md").read_text()
     cheat = (tmp_path / "current/cheatsheet/index.md").read_text()
     primitive = (api / "primitives3d/_index.md").read_text()
+    planar_primitives = (api / "primitives2d/_index.md").read_text()
+    path_elements = (api / "path-elements/_index.md").read_text()
     positioning = (api / "transformations/_index.md").read_text()
     components = (api / "components/_index.md").read_text()
+    drawings = (api / "drawings/_index.md").read_text()
+    materials = (api / "materials/_index.md").read_text()
+    body = (api / "body/_index.md").read_text()
+    planar = (api / "shape2d/_index.md").read_text()
+    named = (api / "shape2d/named-geometry/_index.md").read_text()
+    assert 'title: "Shape2D"' in planar
+    assert "### Operations {#shape2d--named-geometry}" in named
+    assert "### Named Geometry {#shape2d--named-geometry}" in planar
+    assert "### Shape2D / Named Geometry" not in named
+    assert "### Shape2D / Named Geometry" not in planar
+    assert "Shape 2D" not in planar
+    assert "Shape 2D" not in named
+    historical_planar = (tmp_path / "history/api/shape2d/_index.md").read_text()
+    assert 'title: "Shape 2D"' in historical_planar
+    assert "[Component](components/)" in root
+    assert "[Components](components/)" not in root
+    assert "[Drawing](drawings/)" in root
+    assert "[Material](materials/)" in root
+    assert "[Path elements](path-elements/)" in root
+    assert "[Path2D](../primitives2d/#primitives2d-path)" in path_elements
+    assert "[Path elements](../path-elements/)" in planar_primitives
+    assert "{#primitives2d-path}" in planar_primitives
+    assert "{#primitives2d-path}" not in path_elements
+    assert "[Down](path-elements/#primitives2d-down) — Path element" in root
+    assert "[Down](../api/path-elements/#primitives2d-down) | Path element |" in cheat
+    assert "**Path element** —" in path_elements
+    historical_primitives = (
+        tmp_path / "history/api/primitives2d/_index.md"
+    ).read_text()
+    assert not (tmp_path / "history/api/path-elements").exists()
+    for name in (
+        "start",
+        "line-to",
+        "line-by",
+        "arc-to",
+        "arc-by",
+        "right",
+        "left",
+        "up",
+        "down",
+        "close",
+    ):
+        anchor = f"primitives2d-{name}"
+        assert f"{{#{anchor}}}" in path_elements
+        assert f"{{#{anchor}}}" not in planar_primitives
+        assert f'forge-anchor "{anchor}"' in planar_primitives
+        assert f"../path-elements/#{anchor}" in planar_primitives
+        assert f"path-elements/#{anchor}" in root
+        assert f"../api/path-elements/#{anchor}" in cheat
+        assert f"{{#{anchor}}}" in historical_primitives
+    assert "### Standalone calls {#component--standalone-calls}" in components
+    assert "### Standalone calls {#drawing--standalone-calls}" in drawings
+    assert "### Methods and operators {#drawing--methods-and-operators}" in drawings
+    assert "### Operations {#path-elements}" in path_elements
+    assert "### Path elements\n" not in path_elements
+    assert "### Drawing — Standalone calls" in root
+    assert "## Drawing — Standalone calls" in cheat
     assert root.index("### Create geometry") < root.index(
         "### Work with existing geometry"
     )
@@ -350,14 +443,34 @@ def test_current_reader_distinguishes_creators_and_receivers(tmp_path: Path) -> 
     assert "[Shape.on](transformations/#transformations-on) — Method" in root
     assert "[Component.on](components/#components-on-component) — Method" in root
     assert "[Occurrence.on](components/#components-on-occurrence) — Method" in root
+    assert root.count("{{< forge-api-categories >}}") == 1
+    assert root.count("{{< /forge-api-categories >}}") == 1
+    assert root.count("{{< forge-api-category >}}") == 5
+    assert root.count("{{< /forge-api-category >}}") == 5
+    assert "[Complete operation index](#modeling-api)" in root
+    assert "[Cheatsheet](../cheatsheet/)" in root
     assert "[Shape operations](../shape/)" in primitive
+    assert '{{< forge-details "Complete examples" >}}' in primitive
+    assert '{{< forge-details "Support and verification" >}}' in primitive
+    assert "{{< /forge-details >}}" in primitive
+    assert (
+        "forge-details"
+        not in (tmp_path / "history/api/primitives3d/_index.md").read_text()
+    )
     assert "#### Box {#primitives3d-box}" in primitive
     assert "**Constructor** —" in primitive
     assert '{{< forge-anchor "forge-api-reference-marker" "" >}}' in primitive
     assert '{{< forge-anchor "forge-api-cheatsheet-marker" "" >}}' in cheat
-    assert primitive.index("Primitives 3D — Standalone calls") < primitive.index(
-        "Primitives 3D — Methods and operators"
+    assert primitive.index(
+        "### Standalone calls {#primitives-3d--standalone-calls}"
+    ) < primitive.index(
+        "### Methods and operators {#primitives-3d--methods-and-operators}"
     )
+    assert "### Primitives 3D —" not in primitive
+    assert "### Primitives 3D — Standalone calls" in root
+    assert "## Primitives 3D — Standalone calls" in cheat
+    historical_primitive = (tmp_path / "history/api/primitives3d/_index.md").read_text()
+    assert "## Primitives 3D\n" in historical_primitive
     assert primitive.index("#### Tube {#primitives3d-tube}") < primitive.index(
         "#### Hole.on {#primitives3d-hole-on}"
     )
@@ -392,20 +505,109 @@ def test_current_reader_distinguishes_creators_and_receivers(tmp_path: Path) -> 
         "show-exploded",
         "show-assembled",
     ):
-        entry = components.split(f"{{#components-{name}}}", 1)[1]
+        if name.startswith("drawing-") or name == "with-drawing":
+            anchor = f"components-{name}"
+            assert f'forge-anchor "{anchor}"' in components
+            assert f"../drawings/#{anchor}" in components
+            assert f"drawings/#{anchor}" in root
+            assert f"../api/drawings/#{anchor}" in cheat
+            assert f"{{#{anchor}}}" not in components
+            page = drawings
+        else:
+            page = components
+        entry = page.split(f"{{#components-{name}}}", 1)[1]
         entry = entry.split("\n#### ", 1)[0]
         assert entry.index(" — ") < entry.index("**Usage**")
         assert entry.index("**Usage**") < entry.index("**Syntax**")
         assert entry.index("**Behavior and limitations**") < entry.index(
-            "**Complete examples**"
+            '{{< forge-details "Complete examples" >}}'
         )
+
+    for origin, name, legacy in (
+        ("components", "material", components),
+        ("components", "with-material", components),
+        ("body", "with-material", body),
+    ):
+        anchor = f"{origin}-{name}"
+        assert f"{{#{anchor}}}" in materials
+        assert f"{{#{anchor}}}" not in legacy
+        assert f'forge-anchor "{anchor}"' in legacy
+        assert f"../materials/#{anchor}" in legacy
+        assert f"materials/#{anchor}" in root
+        assert f"../api/materials/#{anchor}" in cheat
+    assert "#### Component.with_drawing {#components-with-drawing}" in drawings
+    assert "#### DrawingDimension.linear {#components-drawing-linear}" in drawings
+    assert not (tmp_path / "history/api/drawings").exists()
+    assert not (tmp_path / "history/api/materials").exists()
+    historical_components = (tmp_path / "history/api/components/_index.md").read_text()
+    assert "{{< forge-anchor" not in historical_components
+    assert "{#components-drawing-dimension}" in historical_components
+    assert (
+        "[Components](components/)" in (tmp_path / "history/api/_index.md").read_text()
+    )
 
     history = (tmp_path / "history/api/transformations/_index.md").read_text()
     assert "### on {#transformations-on}" in history
     assert "#### Shape.on" not in history
+    assert "**Complete examples**" in history
+    assert "forge-details" not in history
     assert "**Behavior and limitations**" not in history
     assert "forge-api-reference-marker" not in history
     for op in operations:
         anchor = op["id"].replace(".", "-")
         assert root.count(f'forge-anchor "{anchor}"') == 1
         assert f"/#{anchor})" in cheat
+
+
+@pytest.mark.parametrize(
+    "qualification",
+    [
+        "Source-only candidate preview; no executed test evidence.",
+        "Candidate qualification: failed; not an accepted release.",
+        "passed",
+    ],
+)
+def test_current_api_provenance_does_not_claim_qualified_source(
+    tmp_path, qualification
+):
+    data = {
+        "step": "step0136",
+        "source_sha": "a" * 40,
+        "qualification": qualification,
+        "operations": [],
+    }
+    for text in (
+        render_reference(data, reader=True),
+        render_cheatsheet(data, compact_destinations={}),
+    ):
+        assert "Step: **step0136**" in text
+        assert f"Source revision: `{data['source_sha']}`" in text
+        assert f"Qualification: **{qualification}**" in text
+        assert "Qualified source:" not in text
+        assert "Snapshot:" not in text
+
+    # The compact index and geometry overview also use the shared renderer.
+    data["geometry_types"] = [
+        {
+            "name": "Axis",
+            "value_type": "enum",
+            "description": "Cartesian direction.",
+            "values": [{"name": "X", "value": "X"}],
+            "members": [],
+            "usage": [],
+        }
+    ]
+    write_modeling_pages(tmp_path, data, compact_reference=True)
+    geometry_type = (tmp_path / "api/geometry/axis/index.md").read_text()
+    assert "forge-api-reference-marker" in geometry_type
+    for route in ("api/_index.md", "api/geometry/_index.md", "cheatsheet/index.md"):
+        text = (tmp_path / route).read_text()
+        assert "Step: **step0136**" in text
+        assert f"Source revision: `{data['source_sha']}`" in text
+        assert f"Qualification: **{qualification}**" in text
+        assert "Qualified source:" not in text
+
+    # Retain the historical presentation; do not rewrite frozen output.
+    for text in (render_reference(data), render_cheatsheet(data)):
+        assert "Snapshot: **step0136**" in text
+        assert f"Qualified source: `{data['source_sha']}`" in text

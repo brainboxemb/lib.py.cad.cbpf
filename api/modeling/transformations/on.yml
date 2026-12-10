@@ -1,11 +1,24 @@
 id: transformations.on
 name: "on"
 form: method
-summary: Place the local bottom on a target datum.
+summary: Place the bottom of a body on a target reference.
 description: |
-  Mate the child's local bottom to the target cardinal datum. Apply x and y along the target's local tangent axes. The child rotates as with attach; no implicit Boolean. Origin and center targets are unsupported. For a composite TOP datum, actual support resolution is deferred to the backend. The bounded native case supports a Cartesian Box or Cylinder on an exact live same-owner receiver, including a join. Other composite references remain unsupported.
-  Symbolic dimensions and offsets are supported in the bounded native Box TOP/BOTTOM case when the exact target is an earlier separate root in the same owner. The native composite TOP path also preserves symbolic dimensions and offsets. Other relative placement paths remain numeric-only and report backend capability limits.
+  Place the child's local bottom on a target reference. The two outward normals point in opposite directions. The x and y offsets follow the target reference's in-plane axes, in millimeters. The returned body is positioned but not joined to the target.
+
+  For example, pin.on(plate.top, x=10, y=5) places the pin on the top of the plate with those face-local offsets. Use + to join it to the plate.
+
+  **Supported targets.** Origin and center targets are unsupported. On a combined body, a TOP reference selects the actual top face when SolidCraft evaluates the model. This case supports a Box or Cylinder aligned with the Cartesian axes; the target must be the same receiving body in the same model or component. Other references on combined bodies are not supported by this method.
+
+  **Parameter changes.** SolidCraft retains parameter-dependent dimensions and offsets when placing a Box on TOP or BOTTOM of an earlier separate body in the same model or component. Supported placement on a combined body's TOP also retains these dependencies. Other relative placement cases require numeric coordinates.
 usage:
+  - description: Place, join and drill a stepped block.
+    code: |
+      from cbpf import Anchor, Box, Hole
+
+      base = Box(60, 40, 10, anchor=Anchor.BOTTOM)
+      upper = Box(20, 20, 8).on(base.top)
+      joined = base + upper
+      model = joined + Hole(d=4).on(joined.top)
   - description: Place the local bottom on a target datum.
     code: |
       from cbpf import Box, Cylinder
@@ -18,7 +31,7 @@ parameters:
   - {name: x, type: Scalar, kind: keyword-only, default: 0, unit: mm, description: Local X offset.}
   - {name: y, type: Scalar, kind: keyword-only, default: 0, unit: mm, description: Local Y offset.}
 returns: Shape
-return_description: A newly positioned child, without an implicit Boolean.
+return_description: A positioned body without an implicit Boolean operation.
 examples:
   - name: on top
     file: examples/on_top/model.py

@@ -8,15 +8,21 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from forge_dev_tools.layout import active_step_name
+from forge_dev_tools.evidence import adopted_qualification
+from forge_dev_tools.layout import active_step_name, revision_step
 from forge_dev_tools.selection import select
 
 
 def main() -> None:
     """Emit the immutable evidence SHA for independent downstream jobs."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--accept-step", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--accept-step", action="store_true")
+    mode.add_argument("--integrated", action="store_true")
     args = parser.parse_args()
+    if args.integrated:
+        publish_integrated(Path.cwd())
+        return
     print(
         publish(
             Path.cwd(),
@@ -27,6 +33,25 @@ def main() -> None:
     )
 
 
+def publish_integrated(repo: Path) -> None:
+    """Publish the integrated revision and report its explicit acceptance intent."""
+    current = revision_step(repo, "HEAD")
+    previous = revision_step(repo, "HEAD^1")
+    if current is None:
+        raise ValueError("Integrated revision has no active milestone")
+    accept = current != previous
+    evidence = publish(
+        repo,
+        os.environ["GITHUB_REF_NAME"],
+        os.environ["GITHUB_SHA"],
+        accept_step=accept,
+    )
+    with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+        output.write(f"evidence_sha={evidence}\n")
+        output.write(f"accept_step={str(accept).lower()}\n")
+        output.write(f"step={current}\n")
+
+
 def publish(
     repo: Path, branch: str, source: str, *, accept_step: bool | None = None
 ) -> str:
@@ -34,7 +59,7 @@ def publish(
     repo = repo.resolve()
     if branch not in {"main", "dev"} or not re.fullmatch(r"[0-9a-f]{40}", source):
         raise ValueError("Invalid publication source")
-    names = _evidence_steps(repo, branch, source)
+    names = _evidence_steps(repo, branch, source, accept_step=accept_step)
     source_ref = f"refs/heads/{branch}"
     target_ref = f"refs/heads/build/{branch}"
     refs = (source_ref, target_ref)
@@ -192,11 +217,67 @@ def _verify_frozen_evidence(
     return accepted
 
 
-def _evidence_steps(repo: Path, branch: str, source: str) -> list[str]:
+def _evidence_steps(
+    repo: Path, branch: str, source: str, *, accept_step: bool | None = None
+) -> list[str]:
     build = repo / "build"
     summary = json.loads((build / "summary.json").read_text(encoding="utf-8"))
+    adoption_paths = list(build.glob("step*/adoption.json"))
+    execution_source = source
+    execution_branch = branch
+    if adoption_paths:
+        if (
+            branch != "dev"
+            or accept_step is not False
+            or len(adoption_paths) != 1
+            or summary.get("scope") != "active-step"
+            or os.environ.get("GITHUB_ACTIONS") != "true"
+            or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
+            or os.environ.get("GITHUB_RUN_ATTEMPT") != "1"
+            or os.environ.get("GITHUB_REF_NAME") != "dev"
+            or os.environ.get("GITHUB_SHA") != source
+        ):
+            raise ValueError(
+                "Adoption is restricted to ordinary current DEV publication"
+            )
+        path = adoption_paths[0]
+        record = json.loads(path.read_text(encoding="utf-8"))
+        manifest = json.loads((path.parent / "manifest.json").read_text())
+        verification = json.loads((path.parent / "tests/verification.json").read_text())
+        identity = adopted_qualification(manifest, verification, record)
+        if (
+            identity["source_sha"] != source
+            or record["validation_run_id"] != int(os.environ["GITHUB_RUN_ID"])
+            or record["binding"]["repository"] != os.environ["GITHUB_REPOSITORY"]
+            or record["binding"]["tree"] != _git(repo, "rev-parse", "HEAD^{tree}")
+            or record["binding"]["base_sha"] != _git(repo, "rev-parse", "HEAD^1")
+            or revision_step(repo, "HEAD^1") != path.parent.name
+            or revision_step(repo, "HEAD") != path.parent.name
+        ):
+            raise ValueError("Adoption does not apply to this publication source")
+        expected = set(manifest["artifacts"])
+        actual = {
+            file.relative_to(path.parent).as_posix()
+            for file in path.parent.rglob("*")
+            if file.is_file()
+        }
+        setup = record["setup_checks"]
+        if (
+            len(expected) != len(manifest["artifacts"])
+            or actual != expected | {"manifest.json", "adoption.json"}
+            or {"manifest.json", "adoption.json"} & expected
+            or any(file.is_symlink() for file in path.parent.rglob("*"))
+            or not setup
+            or any(result["status"] != "passed" for result in setup.values())
+            or record["environment"]["runner"]["GITHUB_WORKFLOW_SHA"] != source
+            or json.loads((path.parent / "runtime.json").read_text())
+            != verification["runtime"]
+        ):
+            raise ValueError("Incomplete adopted publication evidence")
+        execution_source = identity["execution_source_sha"]
+        execution_branch = identity["execution_branch"]
     if (
-        summary.get("source_sha") != source
+        summary.get("source_sha") != execution_source
         or summary.get("mode") != "qualification"
         or summary.get("result") != "passed"
         or summary.get("scope") not in {"active-step", "all-steps"}
@@ -219,8 +300,8 @@ def _evidence_steps(repo: Path, branch: str, source: str) -> list[str]:
         )
         if (
             manifest != row
-            or manifest["branch"] != branch
-            or manifest["source_sha"] != source
+            or manifest["branch"] != execution_branch
+            or manifest["source_sha"] != execution_source
             or manifest["exploratory"] is not False
             or manifest["result"] != "passed"
             or manifest["gates"] != dict.fromkeys(selection.steps[name], "passed")

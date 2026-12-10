@@ -458,3 +458,192 @@ def _verify_optional_cut(backend, query, identity, size, suppressed):
     assert feature["suppressed"] is suppressed
     assert feature["error"] is None
     return body
+
+
+@pytest.mark.verifies("VER-CONFIG-PUBLIC-POSITION", id="TEST-CONFIG-PUBLIC-POSITION")
+def test_display_plate_configuration(
+    native_case, forge_session, native_query, snapshot_examples
+):
+    """Given: A display and one plate with four configured positions.
+    When: Build once, reopen and activate each native row, then restore Front.
+    Then: Both physical bodies retain identity and match the expected bounds.
+    """
+    output, command = native_case("configuration_position")
+    folder = snapshot_examples / "configuration_position"
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(folder / "model.py")
+        assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+        result = forge.execute(model)
+        parts = [part for part in result.created_components if part.name != "Display"]
+        assert {part.name for part in parts} == {"Screen", "Plate"}
+        identities = {part.occurrence for part in parts}
+        _verify_display_position(forge, 8, 0)
+        forge.save(output / "model.sc")
+    observed = {}
+    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+        native_query(backend, "doc.open", {"path": str(output / "model.sc")})
+        table = native_query(backend, "config.table", {})
+        assert table["active"] == "Front"
+        assert [row["name"] for row in table["rows"]] == [
+            "Front",
+            "Rear",
+            "Below",
+            "Service",
+        ]
+        for row, y, z in (
+            ("Front", 8, 0),
+            ("Rear", -8, 0),
+            ("Below", 0, -55),
+            ("Service", 25, 0),
+            ("Front", 8, 0),
+        ):
+            state = native_query(backend, "config.activate", {"row": row})
+            assert state["errors"] == [] and state["matches"]
+            assert state["active"] == row
+            tree = native_query(backend, "component.list", {})
+            assert {
+                occurrence["id"]
+                for node in tree["components"]
+                if node["name"] in {"Screen", "Plate"}
+                for occurrence in node["occurrences"]
+            } == identities
+            bodies = _verify_display_position(fresh, y, z)
+            observed[row] = [asdict(body) for body in bodies]
+            fresh.screenshot(output / f"preview-{row.lower()}.png")
+        fresh.screenshot(output / "preview.png")
+        fresh.save(output / "restored.sc")
+    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "rows": observed,
+            },
+            indent=2,
+        )
+    )
+
+
+def _verify_display_position(forge, y, z):
+    screen, plate = sorted(
+        forge.measure(), key=lambda body: body.volume_mm3, reverse=True
+    )
+    for body, minimum, maximum, volume in (
+        (screen, (-40, -5, -25), (40, 5, 25), 40000),
+        (plate, (-40, y - 1, z - 25), (40, y + 1, z + 25), 8000),
+    ):
+        assert body.closed
+        assert body.minimum == pytest.approx(minimum, abs=0.001, rel=0)
+        assert body.maximum == pytest.approx(maximum, abs=0.001, rel=0)
+        assert body.volume_mm3 == pytest.approx(volume, abs=0.001, rel=0)
+    return screen, plate
+
+
+@pytest.mark.verifies(
+    "VER-CONFIG-PUBLIC-COMPONENT-BOX", id="TEST-CONFIG-PUBLIC-COMPONENT-BOX"
+)
+def test_public_optional_display_components(
+    native_case, forge_session, native_session, native_query, snapshot_examples
+):
+    """Given: The display and independent optional front and rear plates.
+    When: Build once, reopen and switch all four saved rows.
+    Then: Physical geometry, BOM, mass and exact feature bindings agree.
+    """
+    output, command = native_case("configuration_optional_components")
+    folder = snapshot_examples / "configuration_optional_components"
+    rows = {
+        "Front": (8,),
+        "Rear": (-8,),
+        "Both": (-8, 8),
+        "None": (),
+    }
+    query = native_query
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(folder / "model.py")
+        assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+        execution = forge.execute(model)
+        _verify_optional_display_geometry(backend, rows["Front"])
+        table = query(backend, "config.table", {})
+        assert table["active"] == "Front" and table["matches"]
+        features = tuple(target["target"]["suppress"] for target in table["targets"])
+        assert len(set(features)) == 2
+        assert set(features) <= set(execution.created_features)
+        parts = {
+            part.name: (part.component, part.occurrence)
+            for part in execution.created_components
+            if part.name != "Display"
+        }
+        assert set(parts) == {"Screen", "FrontPlate", "RearPlate"}
+        forge.save(output / "model.sc")
+    observations = {}
+    with native_session(output, command, "reopen-session.json") as backend:
+        query(backend, "doc.open", {"path": str(output / "model.sc")})
+        assert query(backend, "config.table", {})["active"] == "Front"
+        for row, positions in rows.items():
+            state = query(backend, "config.activate", {"row": row})
+            assert state["active"] == row and state["matches"] and state["errors"] == []
+            for identity, y in zip(features, (8, -8), strict=True):
+                item = query(backend, "timeline.inspect", {"feature": identity})
+                assert item["id"] == identity and item["error"] is None
+                assert item["suppressed"] is (y not in positions)
+            bodies = _verify_optional_display_geometry(backend, positions)
+            active = {"Screen"}
+            active.update("FrontPlate" if y == 8 else "RearPlate" for y in positions)
+            bom = query(backend, "assembly.bom", {"mass": True})
+            assert {item["definition"]: item["count"] for item in bom["rows"]} == {
+                name: 1 for name in active
+            }
+            assert bom["total_mass_g"] == pytest.approx(
+                (40000 + 8000 * len(positions)) * 7.85 / 1000
+            )
+            tree = query(backend, "component.list", {})["components"]
+            for name, (definition, occurrence) in parts.items():
+                item = next(node for node in tree if node["id"] == definition)
+                assert {node["id"] for node in item["occurrences"]} == {occurrence}
+                assert len(item["bodies"]) == int(name in active)
+            preview = backend.screenshot(
+                view="iso", width=720, height=540, grid=False, axes=False
+            )
+            assert preview.startswith(b"\x89PNG\r\n\x1a\n")
+            (output / f"preview-{row.lower()}.png").write_bytes(preview)
+            if row == "Front":
+                (output / "preview.png").write_bytes(preview)
+            observations[row] = {
+                "bodies": [asdict(body) for body in bodies],
+                "bom": bom,
+            }
+        state = query(backend, "config.activate", {"row": "Front"})
+        assert state["matches"] and state["errors"] == []
+        _verify_optional_display_geometry(backend, rows["Front"])
+        backend.save(output / "restored.sc")
+    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(execution), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": execution.execution_id,
+                "rows": observations,
+            },
+            indent=2,
+        )
+    )
+
+
+def _verify_optional_display_geometry(backend, positions):
+    expected = [((-40, -5, -25), (40, 5, 25), 40000)]
+    expected.extend(((-40, y - 1, -25), (40, y + 1, 25), 8000) for y in positions)
+    bodies = sorted(backend.measure(), key=lambda body: body.minimum)
+    assert len(bodies) == len(expected)
+    for body, (low, high, volume) in zip(bodies, sorted(expected), strict=True):
+        assert body.closed
+        assert body.minimum == pytest.approx(low, abs=0.001, rel=0)
+        assert body.maximum == pytest.approx(high, abs=0.001, rel=0)
+        assert body.volume_mm3 == pytest.approx(volume, abs=0.001, rel=0)
+    return bodies

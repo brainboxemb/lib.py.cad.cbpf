@@ -8,6 +8,7 @@ import pytest
 from cbpf import Anchor, Axis, Box, Cylinder, ForgeError, Sphere, Vector
 
 
+@pytest.mark.verifies("VER-BOX-ANCHOR-SELECTION", id="TEST-BOX-ANCHOR-SELECTION")
 def test_all_named_anchors_and_compositions() -> None:
     """Enumerate all public bounds anchors.
 

@@ -30,6 +30,7 @@ from cbpf.backend.solidcraft.translators.datum import (
     CardinalDatumPlan,
     plan_extrusion_datum,
 )
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.profile_selection import PatternProfileSelectionIR
 from cbpf.ir.shape import Reference
 from cbpf.ir.sketch import SketchIR
@@ -67,6 +68,8 @@ class SketchExecutor:
         create, finish = commands[0], commands[-1]
         if not isinstance(create, SketchCreateCommand):
             raise invalid_response("Expected a sketch creation command.")
+        if isinstance(create.plane, ConstructionPlaneIR):
+            create = replace(create, plane=self._context.plane_reference(create.plane))
         physical_name = self._context.physical_feature_name(create.name)
         create = replace(create, name=physical_name)
         self._context.record(create)

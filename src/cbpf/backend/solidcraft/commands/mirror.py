@@ -3,6 +3,7 @@
 from dataclasses import dataclass, replace
 
 from cbpf.backend.solidcraft.commands.command import BodyCommand
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.shared.geometry import Plane
 
 
@@ -10,7 +11,7 @@ from cbpf.shared.geometry import Plane
 class MirrorCommand(BodyCommand):
     """Reflect one observed body without combining it with the original."""
 
-    plane: Plane
+    plane: Plane | ConstructionPlaneIR | int
     body_name: str | None = None
     result_name: str | None = None
 
@@ -24,9 +25,11 @@ class MirrorCommand(BodyCommand):
         """Return a native independent body mirror operation."""
         if not self.body_name:
             raise ValueError("Native mirror source has not been bound.")
+        if isinstance(self.plane, ConstructionPlaneIR):
+            raise ValueError("Native construction plane has not been bound.")
         params: dict[str, object] = {
             "bodies": [self.body_name],
-            "plane": self.plane.value,
+            "plane": self.plane.value if isinstance(self.plane, Plane) else self.plane,
             "combine": False,
         }
         if self.result_name is not None:

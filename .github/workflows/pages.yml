@@ -56,51 +56,14 @@ jobs:
         with:
           hugo-version: "0.169.0"
           extended: true
-      - name: Install only documentation and Pages dependencies
-        run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - name: Install external Pages dependencies
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
       - name: Verify exact and stale reader evidence rendering (no CAD)
         run: python -m pytest -q modules/pages/tests/test_developer_evidence_render.py modules/pages/tests/test_examples_render.py modules/pages/tests/test_homepage_render.py modules/pages/tests/test_independent_test_lane.py
       - name: Build current templates from source only (no history or CAD)
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p build/site/content
-          cp -R modules/pages/tests/fixtures/current-content/. build/site/content/
-          python -m forge_dev_tools.pages.specification_preview --root . \
-            --out build/site/content/candidate-specification-preview \
-            --data-out build/site/data --repository "$GITHUB_REPOSITORY" --developer-preview \
-            --agent-out build/agent
-          python -m forge_dev_tools.pages.site_build --site site --build build/site --current-only
-          python -m forge_dev_tools.pages.chapter_audit \
-            --data build/site/data --public build/site/public \
-            --chapters site/current/data/forge/specification_chapters.yml \
-            --base-path "/${GITHUB_REPOSITORY#*/}/"
-          test -f build/site/public/candidate-specification-preview/specifications/solid-modeling/index.html
-          test -f build/site/public/candidate-specification-preview/developer/topics/primitives3d-box/index.html
-          grep -Fq "SPEC-BOX-DIMENSIONS" build/site/public/candidate-specification-preview/developer/topics/primitives3d-box/index.html
-          grep -Fq "TEST-BOX-NATIVE-GEOMETRY" build/site/public/candidate-specification-preview/developer/tests/index.html
-          python -m forge_dev_tools.pages.link_audit \
-            --root build/site/public \
-            --subtree candidate-specification-preview/developer \
-            --base-path "/${GITHUB_REPOSITORY#*/}/"
-          python -m forge_dev_tools.pages.link_audit \
-            --root build/site/public \
-            --subtree candidate-specification-preview/specifications \
-            --base-path "/${GITHUB_REPOSITORY#*/}/"
+        run: python -m forge_dev_tools.pages.preview_workflow templates
       - name: Compare legacy and native family routes using the same source
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p build/family-reference/content
-          cp -R modules/pages/tests/fixtures/current-content/. build/family-reference/content/
-          python -m forge_dev_tools.pages.specification_preview --root . \
-            --out build/family-reference/content/candidate-specification-preview \
-            --repository "$GITHUB_REPOSITORY"
-          python -m forge_dev_tools.pages.site_build --site site --build build/family-reference --current-only
-          python -m forge_dev_tools.pages.family_compatibility \
-            --baseline build/family-reference/public/candidate-specification-preview/specifications \
-            --candidate build/site/public/candidate-specification-preview/specifications \
-            --data build/site/data/forge/modeling/candidate.json
+        run: python -m forge_dev_tools.pages.preview_workflow family
       - uses: actions/upload-artifact@v4
         with:
           name: current-template-preview
@@ -121,10 +84,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install ./modules/common pytest
+      - name: Install external publisher test dependencies
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --test modules/common
       - name: Test atomic publisher and freshness guards
         env:
-          PYTHONPATH: modules/pages/src
+          PYTHONPATH: modules/common/src:modules/pages/src
         run: python -m pytest -q modules/pages/tests/test_pages_publish.py
 
   render-preview:
@@ -150,8 +114,8 @@ jobs:
         with:
           hugo-version: "0.169.0"
           extended: true
-      - name: Install only documentation and Pages dependencies
-        run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - name: Install external Pages dependencies
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
       - name: Verify the target lane and candidate separately
         env:
           BASE_LANE: ${{ github.event.pull_request.base.ref }}
@@ -215,12 +179,16 @@ jobs:
         with:
           name: homepage-review-input
           path: build/homepage-review
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-specification-preview
+          path: build/candidate-review
+      - name: Install browser test dependency
+        run: python -m pip install playwright==1.56.0
+      - name: Install Chromium and its dependencies
+        run: python -m playwright install --with-deps chromium
       - name: Check actual rendered workspace in Chromium (no CAD)
-        run: |
-          python -m pip install playwright==1.56.0
-          python -m playwright install --with-deps chromium
-          python site/tests/workspace_browser.py build/site/public \
-            build/workspace-browser build/workspace-preview-fixture
+        run: python site/tests/workspace_browser.py build/site/public build/workspace-browser build/workspace-preview-fixture build/candidate-review
       - name: Check actual lane homepage alignment in Chromium (no CAD)
         if: "!github.event.pull_request.draft"
         env:
@@ -247,18 +215,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install only the selected source lane documentation tools
-        run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - name: Prepare selected source lane documentation tools
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
       - name: Generate the lane projection without write permission
         env:
           LANE: ${{ inputs.lane }}
-        run: |
-          set -euo pipefail
-          scope=()
-          if [[ "$CURRENT_ONLY" == true ]]; then scope=(--current-only); fi
-          python -m forge_dev_tools.pages.prepare_checkout --repo . --lane "$LANE" "${scope[@]}"
-          python -m forge_dev_tools.pages.doc_projection --root . --out build/projection \
-            --repository "$GITHUB_REPOSITORY" --lane "$LANE" --independent "${scope[@]}"
+        run: python -m forge_dev_tools.pages.lane_workflow generate
       - uses: actions/upload-artifact@v4
         with:
           name: lane-documents
@@ -284,7 +246,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
       - uses: actions/download-artifact@v4
         with:
           name: lane-documents
@@ -293,19 +255,7 @@ jobs:
         id: publish
         env:
           LANE: ${{ inputs.lane }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          scope=()
-          if [[ "$CURRENT_ONLY" == true ]]; then scope=(--current-only); fi
-          result="$(python -m forge_dev_tools.pages.doc_publish --root . \
-            --repository "$GITHUB_REPOSITORY" --lane "$LANE" \
-            --projection "$RUNNER_TEMP/lane-documents" "${scope[@]}")"
-          for name in source_sha doc_sha; do
-            sha="$(jq -er --arg key "$name" '.[$key]' <<< "$result")"
-            [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
-            echo "$name=$sha" >> "$GITHUB_OUTPUT"
-          done
+        run: python -m forge_dev_tools.pages.lane_workflow publish-documents
 
   render-lane:
     needs: publish-documents
@@ -334,30 +284,13 @@ jobs:
         with:
           hugo-version: "0.169.0"
           extended: true
-      - run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
       - name: Render exactly this lane's own document projection
         id: render
         env:
           LANE: ${{ inputs.lane }}
           DOC_SHA: ${{ needs.publish-documents.outputs.doc_sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          args=()
-          if [[ -n "$DOC_SHA" ]]; then args=(--doc-sha "$DOC_SHA"); fi
-          scope=()
-          render_scope=full
-          if [[ "$CURRENT_ONLY" == true ]]; then
-            scope=(--current-only)
-            render_scope=current
-          fi
-          echo "scope=$render_scope" >> "$GITHUB_OUTPUT"
-          refs="$(python -m forge_dev_tools.pages.doc_compose --root . \
-            --out build/projection --repository "$GITHUB_REPOSITORY" \
-            --lane "$LANE" "${args[@]}" "${scope[@]}")"
-          echo "expected-refs=$refs" >> "$GITHUB_OUTPUT"
-          python -m forge_dev_tools.pages.site_build --site site \
-            --projection build/projection --build build/lane --lane "$LANE" "${scope[@]}"
+        run: python -m forge_dev_tools.pages.lane_workflow render
       - uses: actions/upload-artifact@v4
         with:
           name: lane-site
@@ -385,43 +318,19 @@ jobs:
         with:
           name: lane-site
           path: ${{ runner.temp }}/lane-site
-      - run: python -m pip install ./modules/common
+      - name: Install external publisher dependencies
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py modules/common
       - name: Publish only the validated static lane
         env:
-          PYTHONPATH: modules/pages/src
+          PYTHONPATH: modules/common/src:modules/pages/src
           LANE: ${{ inputs.lane }}
           EXPECTED_REFS: ${{ needs.render-lane.outputs.expected-refs }}
           RENDER_SCOPE: ${{ needs.render-lane.outputs.scope }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -n "$EXPECTED_REFS"
-          scope=()
-          case "$RENDER_SCOPE" in
-            current)
-              [[ "$LANE" != test && "$CURRENT_ONLY" == true ]]
-              test ! -e "$RUNNER_TEMP/lane-site/history"
-              test ! -e "$RUNNER_TEMP/lane-site/steps"
-              scope=(--current-only)
-              ;;
-            full)
-              [[ "$CURRENT_ONLY" != true ]]
-              if [[ "$LANE" != test ]]; then
-                test -f "$RUNNER_TEMP/lane-site/history/index.html"
-                test -f "$RUNNER_TEMP/lane-site/steps/index.html"
-              fi
-              ;;
-            *) echo "::error::Missing or invalid render scope"; exit 1 ;;
-          esac
-          python -m forge_dev_tools.pages.publish --repo . --site "$RUNNER_TEMP/lane-site" \
-            --lane "$LANE" --expected-refs-json "$EXPECTED_REFS" "${scope[@]}"
+        run: python -m forge_dev_tools.pages.lane_workflow publish
       - name: Request Pages hosting refresh if enabled
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; then
-            echo "::warning::Hosting refresh unavailable. The static lane is published."
-          fi
+        run: python modules/pages/src/forge_dev_tools/pages/hosting.py
 
   prepare-test:
     if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.lane == 'test'
@@ -444,12 +353,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install external evidence dependencies
-        run: python -m pip install ./modules/common
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py modules/common
       - name: Stage exact claim evidence without writing remote refs
         id: prepare
         env:
           GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: modules/pages/src
+          PYTHONPATH: modules/common/src:modules/pages/src
         run: python -m forge_dev_tools.pages.test_lane prepare
       - uses: actions/upload-artifact@v4
         with:
@@ -548,11 +457,11 @@ jobs:
           name: lane-site
           path: ${{ runner.temp }}/lane-site
       - name: Install external publisher dependencies
-        run: python -m pip install ./modules/common
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py modules/common
       - name: Accept exact prepared evidence and static TEST data
         env:
           GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: modules/pages/src
+          PYTHONPATH: modules/common/src:modules/pages/src
           TEST_CONTEXT_SHA256: ${{ needs.prepare-test.outputs.context_sha256 }}
         run: python -m forge_dev_tools.pages.test_lane publish
       - name: Request Pages hosting refresh if enabled
@@ -618,13 +527,13 @@ jobs:
       - name: Prepare trusted claim dependencies
         if: steps.notification.outputs.reconcile != 'false'
         working-directory: publisher-source
-        run: python -m pip install ./modules/common
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py modules/common
       - name: Resolve whether the event concerns the live claim
         id: claim
         if: steps.notification.outputs.reconcile != 'false'
         env:
           GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: modules/pages/src
+          PYTHONPATH: modules/common/src:modules/pages/src
         working-directory: publisher-source
         run: python -m forge_dev_tools.pages.test_lane wake
       - name: Request independent Pages refresh

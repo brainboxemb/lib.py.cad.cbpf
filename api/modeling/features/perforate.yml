@@ -1,11 +1,13 @@
 id: features.perforate
 name: perforate
 form: method
-summary: Add native sheet manufacturing perforation metadata.
+summary: Specify a manufacturing perforation pattern on a sheet.
 description: |
-  The production default annotate operation affects the flat pattern, DXF and reported net material volume, not the physical 3D boundary representation. Native pitch must exceed diameter. Physical model cuts are not exposed by this parity API.
+  Define round perforations by their positive diameter and center-to-center pitch in millimeters. The pitch must exceed the diameter. Choose staggered or square spacing and optionally specify a positive edge clearance.
+
+  **Manufacturing output.** The operation affects the flat pattern, DXF and reported net material volume. It does not create physical holes in the 3D boundary representation of the sheet. Use supported cutting operations when actual 3D openings are required.
 usage:
-  - description: Perforate a native sheet.
+  - description: Specify a sheet perforation pattern.
     code: |
       from cbpf import Rectangle2D, Sketch
       
@@ -21,7 +23,7 @@ parameters:
   - {name: margin, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: "Optional positive edge clearance."}
   - {name: pattern, type: str, kind: keyword-only, default: staggered, description: "Staggered or square pattern."}
 returns: Shape
-return_description: The sheet with its native perforate history.
+return_description: The sheet with its manufacturing perforation pattern.
 examples:
   - name: Perforate
     file: examples/sheet_perforate/model.py

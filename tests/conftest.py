@@ -2,7 +2,7 @@
 
 import json
 import os
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import asdict
 from pathlib import Path
 
@@ -57,20 +57,64 @@ def native_case(runtime_batch):
     return create
 
 
+@pytest.fixture(scope="session")
+def persistent_native_roles(runtime_batch):
+    """Own only explicitly requested trusted build/verify roles for one worker."""
+    with ExitStack() as cleanup:
+        yield {}, cleanup
+
+
 @pytest.fixture
-def native_session():
-    """Open and close only the adapter; preserve each phase's wire trace."""
+def native_session(request, native_query):
+    """Preserve cold sessions by default; opt in to independent persistent roles."""
     from cbpf.backend.solidcraft import SolidCraftBackend
 
     @contextmanager
-    def open_session(output, command, trace="session.json"):
-        backend = SolidCraftBackend(command, workspace=output)
-        backend.open()
+    def open_session(output, command, trace="session.json", *, role=None):
+        if role not in (None, "build", "verify"):
+            raise ValueError(f"Unknown native session role: {role}")
+        if role is None or os.environ.get("FORGE_NATIVE_BATCH_MODE") == "isolated":
+            backend = SolidCraftBackend(command, workspace=output)
+            backend.open()
+            try:
+                yield backend
+            finally:
+                backend.close()
+                (output / trace).write_text(json.dumps(backend.trace, indent=2))
+            return
+
+        # These roles are restricted to trusted tests. Native paths are
+        # authorized only within this worker's evidence tree.
+        root = Path(os.environ["FORGE_EVIDENCE"]).resolve() / "examples"
+        if not output.resolve().is_relative_to(root) or output.resolve() == root:
+            raise ValueError("Persistent native case outside worker evidence")
+        roles, cleanup = request.getfixturevalue("persistent_native_roles")
+        if role not in roles:
+            launch = root / f"_persistent_native_{role}"
+            launch.mkdir(parents=True, exist_ok=True)
+            backend = SolidCraftBackend(native_command(launch), workspace=root)
+            backend.open()
+            cleanup.callback(backend.close)
+            roles[role] = backend
+        backend = roles[role]
         try:
-            yield backend
-        finally:
-            backend.close()
-            (output / trace).write_text(json.dumps(backend.trace, indent=2))
+            session = backend._require_session()
+            try:
+                _reset_native_document(backend, native_query)
+                yield backend
+                backend._require_session()
+            finally:
+                # The actual negotiation belongs only to the first phase.
+                # Preserve monotonic wire IDs; never copy earlier case traces.
+                (output / trace).write_text(json.dumps(backend.trace, indent=2))
+                session.trace.clear()
+        except BaseException as error:
+            del roles[role]
+            try:
+                backend.close()
+            except Exception as cleanup_error:
+                error.add_note(str(cleanup_error))
+            raise
 
     return open_session
 
@@ -134,3 +178,48 @@ def write_model_evidence():
             (output / name).write_text(json.dumps(value, indent=2))
 
     return write
+
+
+def _reset_native_document(backend, query):
+    """Observe the catalog's fail-closed reset before a trusted case."""
+    before = query(backend, "document.revision", {})["document_id"]
+    query(backend, "file.new", {})
+    after = query(backend, "document.revision", {})["document_id"]
+    if not after or before == after:
+        raise RuntimeError("SolidCraft did not create a new document identity")
+    if backend.measure():
+        raise RuntimeError("New SolidCraft document contains bodies")
+    parameters = query(backend, "parameters.list", {"filter": "all"})
+    if parameters["parameters"] or parameters["cycles"]:
+        raise RuntimeError("New SolidCraft document contains parameters")
+    document = query(
+        backend, "document.inspect", {"bodies": "names", "timeline": "summary"}
+    )
+    if any(
+        document[key]
+        for key in ("bodies", "params", "sketches", "selection", "timeline")
+    ):
+        raise RuntimeError("New SolidCraft document contains residual design state")
+    if document["active_sketch"] is not None or document["path"] is not None:
+        raise RuntimeError("New SolidCraft document has an active sketch or file")
+    components = query(backend, "component.list", {"compact": True})
+    roots = components["components"]
+    if (
+        components["active"] != 0
+        or components["active_path"]
+        or components["pending_moves"]
+        or len(roots) != 1
+        or roots[0]["id"] != 0
+        or any(
+            roots[0][key]
+            for key in (
+                "bodies",
+                "features",
+                "sketches",
+                "construction",
+                "occurrences",
+                "children",
+            )
+        )
+    ):
+        raise RuntimeError("New SolidCraft document contains residual component state")

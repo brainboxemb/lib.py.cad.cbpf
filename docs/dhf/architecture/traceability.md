@@ -9,22 +9,52 @@ Live work packages and status belong in issue #374 and the
 
 ## Authorities and relationships
 
+```mermaid
+flowchart TD
+    S["Functional specification (SPEC): required behavior"]
+    A["Public API: signature and usage"]
+    B["Backend specification (BKS): realization"]
+    V["Verification (VER): method and acceptance criteria"]
+    T["Logical test (TEST): code and independent assertions"]
+    C["Collected pytest case: exact node ID and inputs"]
+    R["JUnit result, geometry and trace: actual execution"]
+    M["Manifest: source SHA, runtime, scope and outcome"]
+    S --> A
+    S --> B
+    S --> V
+    A --> V
+    B --> V
+    V --> T
+    T --> C
+    C --> R
+    M --> R
+```
+
+Read this chain from the required behavior toward the observed result.
+The actual declarations are maintained once in their owning files;
+the reverse links and website are generated.
+
+
 The functional specification is the normative description of Forge behavior.
-Requirements, root public API and backend specifications must agree; reconcile
+The root public API and backend specifications must agree with it; reconcile
 a contradiction in a reviewed change rather than silently choose implementation.
 Public signatures, types, defaults, usage and public examples remain canonical
 in root api/. No VER declarations or copied API contracts belong there.
 
 | Entity | Identity | Authority |
 | --- | --- | --- |
-| System requirement | REQ-* | [Requirements](../requirements/README.md) |
-| Functional specification | SPEC-* | docs/dhf/specifications/ family YAML; refines REQ |
+| Functional specification | SPEC-* | docs/dhf/specifications/ family YAML |
 | Public API | Existing API ID | root api/; linked by the family api list |
 | Backend specification | BKS-* | docs/dhf/specifications/backends/; realizes SPEC |
 | Verification obligation | VER-* | docs/dhf/verification/; verifies SPEC/API/BKS, owner, method and acceptance criteria |
 | Logical test | TEST-* | pytest marker; verifies one or more VER IDs |
 | Concrete case | Exact pytest node ID | Collected test inventory and JUnit |
 | Outcome | Source SHA, run, scope, case | Observed qualification artifacts |
+
+The [initial repository requirements](../../notes/archive/repository-requirements.md)
+are historical development context, not a current product contract. Do not
+add REQ or refines links to current specifications. Keep historical input
+and published evidence readable without changing old snapshots.
 
 Many-to-many links are intentional. An API family association is advisory, not
 an independently asserted clause-to-operation proof. Reverse links are
@@ -50,6 +80,24 @@ revision, then join actual collection and JUnit by source SHA, scope and
 case identity. Existing API bindings, composition, qualification, model
 selection, review inventory and JUnit formats remain authoritative inputs;
 do not add a manually maintained duplicate registry.
+
+## Worked example: Box
+
+| Link | Existing source and identity |
+| --- | --- |
+| Required rectangular solid | [SPEC-BOX-GEOMETRY](../specifications/primitives3d/box.yml) |
+| Public construction | [Box API](../../../api/modeling/primitives3d/box.yml) |
+| Geometric acceptance | [VER-BOX-NATIVE-GEOMETRY](../verification/primitives3d/box.yml): one closed body, volume 24000 mm³, bounds, six face centers/normals/areas |
+| Test declaration | [TEST-BOX-NATIVE-GEOMETRY](../../../tests/integration/backend/solidcraft/test_adapter_box.py), the explicit marker on `test_adapter_box_geometry` |
+| Concrete case | `tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry` |
+| Observed result | Same-revision `tests/verification.json`, `tests/backend.xml` and `manifest.json`, with the actual worker report and retained trace when present |
+
+The invalid-dimension tests link two distinct criteria
+(`VER-BOX-API-DIMENSIONS` and `VER-BOX-IR-DIMENSIONS`). Their thirty cases
+at each source boundary prove
+input rejection, not SolidCraft geometry. A geometry pass cannot replace
+them. Conversely, valid IR does not establish that the six faces actually
+exist. This is the reason for distinct tests at distinct boundaries.
 
 ## Publication and limits
 

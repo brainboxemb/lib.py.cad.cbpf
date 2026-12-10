@@ -41,6 +41,22 @@ def plan_models(
     groups, dependencies = load_config(step)
     if not set(requested) <= set(groups):
         raise ValueError("Unknown requested model collection")
+    if step == root:
+        # Active-root changes have no adjacent snapshot directory to compare.
+        # Only explicit exploratory feedback can select fewer native tests.
+        risk = "No adjacent snapshot comparison in the active root"
+        if not feedback_only:
+            return ModelPlan(requested, (), reason, risk)
+        required = {"core", *requested}
+        if "primary-smoke" in groups:
+            required.add("primary-smoke")
+        return ModelPlan(
+            requested,
+            tuple(sorted(required)),
+            reason,
+            f"Full primary qualification required: {risk}",
+            True,
+        )
     previous = root / f"step{int(step_name(step)[4:]) - 1:04d}"
     risk = ""
     if not previous.is_dir() or not _isolated_pr(root, step):
@@ -148,7 +164,29 @@ def pytest_collection_modifyitems(
             raise pytest.UsageError(
                 f"Incomplete native collection: {actual ^ declared}"
             )
-    if plan["requested"]:
+    if plan.get("selection_kind") == "paths":
+        if scope != "primary" or inventory is None or not plan["feedback_only"]:
+            raise pytest.UsageError(
+                "Library test paths require primary exploratory scope"
+            )
+        root = (step / "tests").resolve()
+        allowed = set(plan["effective"])
+        selected = [
+            item
+            for item in items
+            if item.path.resolve().relative_to(root).as_posix() in allowed
+        ]
+        actual = {item.path.resolve().relative_to(root).as_posix() for item in selected}
+        if (
+            not allowed
+            or actual != allowed
+            or any(item.path.name not in inventory["primary"] for item in selected)
+        ):
+            raise pytest.UsageError(
+                f"Incomplete library test selection: {allowed ^ actual}"
+            )
+        stages = {"targeted": selected}
+    elif plan["requested"]:
         groups, _ = load_config(step)
         if plan["effective"]:
             members = {file for files in groups.values() for file in files}
@@ -162,6 +200,20 @@ def pytest_collection_modifyitems(
             omitted = [item for item in items if item.path.name not in enabled]
             if not selected:
                 raise pytest.UsageError("Empty model collection selection")
+        if inventory is not None and scope != "legacy" and plan["effective"]:
+            eligible = {item.path.name for item in selected} & scoped_modules(
+                inventory, scope
+            )
+            unavailable = sorted(
+                name
+                for name in plan["requested"]
+                if not eligible.intersection(groups[name])
+            )
+            if unavailable:
+                raise pytest.UsageError(
+                    f"Requested model collections have no tests in {scope} scope: "
+                    f"{unavailable}"
+                )
         stages = _ordered_stages(selected, groups, plan)
     else:
         stages = {"full": selected}

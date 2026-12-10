@@ -2,9 +2,11 @@ id: sketch.chain-finish
 name: finish
 form: method
 receiver: chain
-summary: Complete the open connected chain.
+summary: Complete an open sequence of connected segments.
 description: |
-  Complete inside the active Sketch context. The first and last points must differ; no closing segment is inserted.
+  Complete the chain while its sketch is active. The starting and ending points must be different. No line is added to close the contour.
+
+  The resulting OpenSketchChain can be used after the sketch is completed, for example to define a sheet-metal contour flange.
 usage:
   - description: Create an open contour flange.
     code: |
@@ -24,7 +26,7 @@ usage:
       )
 parameters: []
 returns: OpenSketchChain
-return_description: The authored OpenSketchChain result.
+return_description: The completed open chain.
 examples:
   - name: Contour flange
     file: examples/sheet_contour/model.py

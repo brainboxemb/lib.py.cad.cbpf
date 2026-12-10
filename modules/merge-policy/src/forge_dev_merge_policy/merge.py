@@ -22,6 +22,7 @@ from urllib.parse import urlencode
 
 
 LANES = {"main", "dev", "exp"}
+RESOLUTION_REF_PATTERN = r"resolve/[A-Za-z0-9._/-]+"
 TEMPORARY_PREFIXES = (
     "issue/", "fix/", "feature/", "accept/", "promote/",
     "docs/", "chore/", "design/", "step/",
@@ -45,6 +46,20 @@ def merge_method(base, head):
     if head.startswith(TEMPORARY_PREFIXES):
         return "squash"
     raise Refused("Unsupported source/target branch roles.")
+
+
+def validate_pr_branch():
+    """Reject unsupported PR roles before read-only qualification begins."""
+    if os.environ["GITHUB_EVENT_NAME"] != "pull_request":
+        return
+    pr = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["pull_request"]
+    base, head = pr["base"]["ref"], pr["head"]["ref"]
+    # A reviewed conflict resolution is not an ordinary merge candidate.
+    if base in LANES and re.fullmatch(RESOLUTION_REF_PATTERN, head):
+        require_same_repo(os.environ["GITHUB_REPOSITORY"], pr)
+        return
+    if merge_method(base, head) == "merge":
+        require_same_repo(os.environ["GITHUB_REPOSITORY"], pr)
 
 
 def primary_run(runs, pr):
@@ -626,6 +641,22 @@ def prepare_reuse():
         print(f"Qualification reuse unavailable: {type(error).__name__}: {error}")
 
 
+def verify_changed_policy() -> None:
+    """Verify live metadata only when the exact PR diff changes governance."""
+    result = subprocess.run(
+        [
+            "git", "diff", "--quiet", "HEAD^1", "HEAD", "--",
+            ".github/merge-policy", "modules/merge-policy",
+            ".github/workflows/merge-policy.yml", ".github/workflows/ci.yml",
+        ],
+        check=False,
+    )
+    if result.returncode == 1:
+        verify_live_context()
+    elif result.returncode != 0:
+        result.check_returncode()
+
+
 def verify_live_context():
     """Read-only integration check of GitHub metadata in a policy-changing PR."""
     if os.environ["GITHUB_EVENT_NAME"] != "pull_request":
@@ -713,7 +744,7 @@ def parse_resolution(command):
         or len(lines[3]) != 2 or lines[3][0] != "resolution-pr"
         or len(lines[4]) != 4 or lines[4][0] != "resolution"
         or not lines[3][1].isdigit() or int(lines[3][1]) < 1
-        or not re.fullmatch(r"resolve/[A-Za-z0-9._/-]+", lines[4][1])
+        or not re.fullmatch(RESOLUTION_REF_PATTERN, lines[4][1])
     ):
         raise Refused("Invalid reviewed resolution command.")
     return (
@@ -866,5 +897,21 @@ def main():
     return 0
 
 
+def cli(args: list[str]) -> int:
+    """Expose the existing read-only checks and trusted owner entry point."""
+    if not args:
+        return main()
+    commands = {
+        "validate-pr-branch": validate_pr_branch,
+        "verify-changed-policy": verify_changed_policy,
+        "prepare-reuse": prepare_reuse,
+        "prepare-permanent-reuse": prepare_permanent_reuse,
+    }
+    if len(args) != 1 or args[0] not in commands:
+        raise ValueError("Unknown merge-policy CI command.")
+    commands[args[0]]()
+    return 0
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(cli(sys.argv[1:]))

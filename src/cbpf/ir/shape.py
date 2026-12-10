@@ -6,6 +6,7 @@ import math
 from dataclasses import dataclass, field, replace
 from typing import Literal
 
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import (
     ScalarValue,
     ScalarXYZ,
@@ -33,6 +34,7 @@ from cbpf.ir.operations.history import (
     at_history_offset,
     can_name,
     can_suppress,
+    is_pattern_source,
     legacy_pattern_history,
     lineage_of,
 )
@@ -185,7 +187,7 @@ class ShapeIR:
             if not can_name(self):
                 raise ForgeError(
                     "INVALID_FEATURE",
-                    "Expected one cut or native revolve join.",
+                    "Expected one Box, cut or native revolve join.",
                     "model_definition",
                 )
             body_label(self.feature_name)
@@ -755,7 +757,7 @@ class BodyMirrorIR(SourceOperationIR):
     """An ordered reflection of one previously constructed body."""
 
     source: ShapeIR
-    plane: Plane
+    plane: Plane | ConstructionPlaneIR
 
     def lineage(self) -> Lineage:
         """Expose the dependency without sharing its private receiver history."""
@@ -765,7 +767,9 @@ class BodyMirrorIR(SourceOperationIR):
 
     def __post_init__(self) -> None:
         """Validate one shape and an explicit named plane."""
-        if not isinstance(self.source, ShapeIR) or not isinstance(self.plane, Plane):
+        if not isinstance(self.source, ShapeIR) or not isinstance(
+            self.plane, (Plane, ConstructionPlaneIR)
+        ):
             raise ForgeError(
                 "INVALID_MIRROR",
                 "Expected a shape and named Plane.",
@@ -779,6 +783,8 @@ class BodyMirrorIR(SourceOperationIR):
 
     def origin_coordinates(self) -> ScalarXYZ:
         """Reflect the authored datum without evaluating symbolic coordinates."""
+        if isinstance(self.plane, ConstructionPlaneIR):
+            return self.plane.reflect(self.source.origin_coordinates())
         x, y, z = self.source.origin_coordinates()
         if self.plane is Plane.XY:
             return (x, y, scale_scalar(z, -1))
@@ -791,7 +797,11 @@ class BodyMirrorIR(SourceOperationIR):
         return {
             "type": "body_mirror",
             "source": self.source.to_dict(),
-            "plane": self.plane.value,
+            "plane": (
+                self.plane.value
+                if isinstance(self.plane, Plane)
+                else self.plane.to_dict()
+            ),
         }
 
 
@@ -990,7 +1000,9 @@ class BodyPatternIR(SourceOperationIR):
                     "Expected one applied operation selector.",
                     "model_definition",
                 )
-            return at_history_offset(self.source, self.operation_ref)
+            return at_history_offset(
+                self.source, self.operation_ref, eligible=is_pattern_source
+            )
         cuts = self.source.pattern_history()
         if self.source_step is not None:
             if (
@@ -1057,7 +1069,7 @@ class Face:
 
 @dataclass(frozen=True)
 class Reference:
-    """An object-owned named datum; its frame follows the owner snapshot."""
+    """A named reference point and orientation on a specific body definition."""
 
     owner: ShapeIR
     name: Literal["origin", "center", "top", "bottom", "left", "right", "front", "back"]
@@ -1088,7 +1100,7 @@ class Reference:
         )
 
     def extrusion_datum(self) -> tuple[ScalarXYZ, Frame]:
-        """Resolve an authored extrusion datum with its scalar dependencies."""
+        """Return the extrusion reference, retaining parameter expressions."""
         if self.name in {"origin", "center"}:
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
@@ -1099,7 +1111,7 @@ class Reference:
         return _extrusion_datum(self.owner, normal)
 
     def orientation_frame(self) -> Frame:
-        """Resolve only the orientation of a named datum."""
+        """Return the orientation of the named reference."""
         if self.is_extrusion_datum:
             return self.extrusion_datum()[1]
         center = self.owner.orientation_frame()
@@ -1108,13 +1120,13 @@ class Reference:
         return center.cardinal(Anchor(self.name).vector)
 
     def primitive_datum(self) -> tuple[ScalarXYZ, Frame] | None:
-        """Resolve a qualified bare primitive's symbolic cardinal support."""
+        """Return the reference coordinates and orientation of a supported primitive."""
         if self.name in {"origin", "center"}:
             return None
         return _primitive_cardinal_datum(self.owner, Anchor(self.name).vector)
 
     def frame(self) -> Frame:
-        """Resolve the point and outward-facing frame from the owner."""
+        """Return the reference point and its outward-facing coordinate system."""
         if self.is_extrusion_datum:
             origin, basis = self.extrusion_datum()
             px, py, pz = (scalar_value(value) for value in origin)
@@ -1149,7 +1161,7 @@ class Reference:
         return center.cardinal(normal).translated(point)
 
     def to_dict(self) -> dict[str, object]:
-        """Serialize the semantic reference and its immutable owner."""
+        """Return the reference name and body definition as a dictionary."""
         return {"owner": self.owner.to_dict(), "name": self.name}
 
 

@@ -6,6 +6,7 @@ from cbpf import Anchor, Axis, Box, Cylinder, ForgeError
 from cbpf.ir import AlignmentIR, AttachmentIR
 
 
+@pytest.mark.verifies("VER-SHAPE-PLACE-ON", id="TEST-SHAPE-PLACE-ON")
 def test_on_uses_local_bottom_and_surface_offsets() -> None:
     """Place a bottom-anchored cylinder on the right face.
 

@@ -5,7 +5,34 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current execution order (maintainer decision 2026-12-04)
+## Current priority — API documentation first (maintainer decision 2026-12-09)
+
+The public API reference is the primary deliverable. Suspend the product
+source restructuring program #809, including the unmerged A03b #841 and
+the prepared A04a/A04b changes. Preserve their branches and evidence.
+S137 (#840) is accepted on DEV with permanent evidence and its immutable
+snapshot verified. The catalog consumer acceptance remains independent.
+Resume the API review before starting A05/A06 or additional modeling
+features. The independent documentation architecture and test workstreams
+retain their approved scope.
+
+1. Review the completed prose and presentation candidate #845/#846:
+   173 operations, 11 geometry value types and 13 category definitions.
+   The change record documents the family-by-family source review and
+   the rendered-page checks.
+2. Verify the current PR head and current DEV base, then publish the
+   reviewed candidate through the existing TEST lane for maintainer
+   acceptance. Keep older preview evidence distinct from the current tree.
+3. After owner-authorized integration, verify permanent qualification and
+   the actual published DEV API Reference and Cheatsheet. Track any
+   outstanding reader issues; a green build alone is not visual acceptance.
+4. Resume the remaining product architecture work only after the API
+   documentation is corrected. The independent test-infrastructure
+   workstream is not changed by this product-track priority decision.
+
+Writing and acceptance rules: [API writing standard](../dhf/architecture/documentation.md#api-writing-and-review-standard).
+
+## Existing execution order and accepted history (2026-12-04 onward)
 
 | Step | Scope | State / dependency |
 | --- | --- | --- |
@@ -53,11 +80,30 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S122 | Semantic sheet-metal edge selection (#595) | Accepted #635 at 5964128d; permanent 47904612416 passed, exact snapshot ec5d60a1 verified. [Review](../dhf/history/reviews/step0122-semantic-sheet-edge-selection.md). Catalog bracket acceptance separate. |
 | S123 | Native exploded views and bounded verification-cost pilot (#604) | Accepted #644 at 7811650f; permanent 47926198546 passed, exact snapshot 2d4c1da4 verified. [Review](../dhf/history/reviews/step0123-native-exploded-views.md). Actual Simple MFT presentation/interference acceptance independent. |
 | S124 | Native backend simplification and topology inspection reuse (#647); integrate #649 | Accepted #648 at be7e40e2; permanent 48008933132 passed, exact snapshot 31622656 verified. [Review](../dhf/history/reviews/step0124-native-backend-simplification.md). No public API change. |
-| S125 | Stabilization, public API readability and release readiness (#654) | Accepted #669 at 543063d1; permanent 48035562285 primary and archive passed, exact snapshot f18d8963 verified. [Review](../dhf/history/reviews/step0125-stabilization.md). MAIN promotion after this review; consumer and independent CI follow-up separate. |
+| S125 | Stabilization, public API readability and release readiness (#654) | Accepted #669 at 543063d1; permanent 48035562285 primary and archive passed, exact snapshot f18d8963 verified. [Review](../dhf/history/reviews/step0125-stabilization.md). MAIN promoted #671; permanent 48037996541 passed; consumer and independent CI follow-up separate. |
+| S126 | Parametric dimensional compensation and reusable component properties (#638, #598) | Accepted #674 at 3526f7fe on I001-integrated DEV; permanent 48062505850 primary and archive passed, exact snapshot e6006399 verified. [Review](../dhf/history/reviews/step0126-compensation.md). MAIN promotion separate. |
+| S127 | Automatic exclusive pattern-cut suppression (#626) | Accepted #681 at ae2c76e7 on I003-integrated DEV; permanent 48087751264 primary and archive passed, exact snapshot 656e2b6d verified. [Review](../dhf/history/reviews/step0127-pattern-suppression.md). MAIN promotion separate. |
+| S128 | General reusable construction planes and native arbitrary-plane mirror (#297) | Accepted #687 at 7c2e2c1 on I004-integrated DEV; permanent 48120777894 primary and archive passed, exact snapshot 18dfc7c3 verified. [Review](../dhf/history/reviews/step0128-construction-planes.md). Actual catalog MFT STEP qualification [#176](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/176) and MAIN promotion separate. |
+| S129 | Assembly configuration examples (#693) | Accepted #694 at `8a434573`, permanent 48136880942 and exact snapshot `0f415216` verified. [Review](../dhf/history/reviews/step0129-assembly-configurations.md). Feature-owned component placement feasibility transferred to S130. |
+| S130 | Independent component configuration suppression (#700); direct creation-feature route | Accepted #712 at `f8c6121c`; permanent 48244667195 and current evidence `335a3b7f` verified. Rejected snapshot unchanged. [Review](../dhf/history/reviews/step0130-component-configuration.md). |
+| S131 | Modeling fundamentals, specifications, verification and Hugo traceability (#702) | Accepted #719 at `a1b8b6ce`; permanent 48257268631 and exact snapshot `69989ce0` verified. [Review](../dhf/history/reviews/step0131-functional-specifications.md). Test selection accepted in S132; further family reviews in #562. |
+| S132 | Direct test selection and retirement of the active model group registry (#734, #201) | Accepted #737 at `9bb23bdba`; permanent 48264754441 and exact snapshot `b4814567` verified. [Review](../dhf/history/reviews/step0132-direct-test-selection.md). |
+| S133 | Signed principal axis directions (#741) | Accepted #744 at `3555e92d`; permanent 48277546828, Extended 48278500546 and snapshot `e516b0b0` verified. [Review](../dhf/history/reviews/step0133-signed-principal-axis.md). |
+| S134 | Symmetric rounded slot investigation (#752) | Investigation closeout integrated #781; both mirror constructions and exact grouped mouth feasibility passed. Archived research closure `83c58c59`; no qualified software milestone, cut selector or catalog implementation. [Change 0348](../dhf/changes/0348-cut-contour-edge-lineage.md). |
+| S135 | Reconcile functional design and current architecture (#784, #477, #475) | [Architecture and design preparation](proposals/s135-operation-composition.md) integrated #786 at `06e1b2f7`; archived design closure `244d69ba`; no qualified software milestone or blanket public extension. |
+| S136 | Applied operation identity and history (#807) | Internal preparation #800 integrated at `a221c0487`, permanent 48339997947 passed by validated adoption. [Change 0366](../dhf/changes/0366-s136-operation-reference-eligibility.md), #808 accepted at `154e257e`; permanent primary qualification passed and snapshot `889dc2fc` verified. Neutral modifier source selection only. |
+| A01 | Source structure: frontend scalar authoring (#812) | Accepted #813 at `a7354e12`; Ready 48365750444 and permanent 48366606922 passed. No milestone advance. |
+| A02 | Source structure: compilation (#826) | Accepted #830 at `5e503e35`; Ready 48377714899 and permanent qualification 48378524715 passed. No milestone advance. |
+| A03a | Common body facade ownership (#833) | Change 0373; candidate implementation and qualification pending. Source structure #809 remains planned; the maintainer prioritized consumer #840 as S137. |
+| S137 | Positioned sketch revolution (#840) | Accepted #898 at `5d128adc`; permanent primary evidence `5485490b` passed (227.0 s, SolidCraft phase 151.2 s); `snapshot/step0137` at `a85f37be` matches the accepted source tree. [Change 0397](../dhf/changes/0397-s137-positioned-sketch-revolve.md). Catalog consumer acceptance independent. |
+| Deferred | Feature patterns | Qualify individual modifiers, then dependent operation sets if supported; retain existing cases. |
+| S138 (proposed) | Geometric references and selection | Unify exact cut, join and modifier lineage and face scope without coordinate fallback. |
+| S139 (proposed) | Edge modifiers and composition | Verify connected groups, operation identity, replay and performance where grouping is required. |
+| S140 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |
-| Later | Remaining requirements | See open issues |
+| Later | Remaining work | See open issues |
 
 CI Change 0103 continues with shared support dependency selection (#360,
 accepted d5736c18). Ordinary Markdown-only edits do not need software
@@ -175,7 +221,7 @@ development. Coordinate eventual integration at an appropriate boundary.
 
 Maintainer-approved 2026-12-04: [#374](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/374) tracks T01–T10 in a separate continuing chat. See [the program](planning/test-infrastructure-program.md) for ownership, integration boundaries, the measured baseline and incremental enforcement. Modeling continues on the existing step roadmap; the test track does not allocate modeling step numbers or require wholesale legacy migration. Both deliver to dev using short-lived PRs and existing qualification rules.
 
-## Backlog and open requirements
+## Backlog and open issues
 
 Keep actual open issues authoritative for details. S83 is the approved repository restructuring, not a new modeling feature.
 S84 addresses the bounded documentation/readability and test-ownership review.

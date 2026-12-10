@@ -15,8 +15,12 @@ from cbpf.ir.sketch_pattern import (
 def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
     """Lower counts, distances and angles in their typed native units."""
     if isinstance(pattern, RectangularPatternIR):
+        count = native_scalar(pattern.count, "")
+        if pattern.auto_suppress and isinstance(count, str):
+            # Keep zero legal without masking negative or fractional counts.
+            count = f"if({count}, {count}, 1)"
         params: dict[str, object] = {
-            "count": native_scalar(pattern.count, ""),
+            "count": count,
             "spacing": native_scalar(pattern.spacing),
             "count2": native_scalar(pattern.count2, ""),
             "dir": list(pattern.direction),

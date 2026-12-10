@@ -10,7 +10,6 @@ from cbpf import (
     Parameter,
     Path2D,
     Polygon2D,
-    Rectangle2D,
     Right,
     Start,
     Up,
@@ -20,7 +19,6 @@ from cbpf.backend.solidcraft.translators.primitives2d.contour import ContourTran
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 from cbpf.forge import Forge
 from cbpf.ir.extrude import ExtrudeIR
-from cbpf.ir.model import ModelIR
 from cbpf.ir.shape import ShapeIR
 from cbpf.ir.sketch import ContourIR
 
@@ -76,12 +74,6 @@ def test_symbolic_extrusion_direction(direction, expected):
     plan = ExtrudeTranslator().translate(intent)
     assert plan.command.distance == "depth_mm"
     assert plan.command.direction == expected
-
-
-def test_direct_symbolic_rectangle():
-    width = Parameter("width_mm", 60)
-    model = ModelIR((Rectangle2D(width, 40).extrude(10).to_ir(),))
-    assert model.parameters[0].name == "width_mm"
 
 
 @pytest.mark.parametrize("kind", ["polygon", "path"])

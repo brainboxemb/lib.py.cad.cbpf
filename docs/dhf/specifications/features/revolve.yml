@@ -4,9 +4,10 @@ specifications:
   - id: SPEC-REVOLVE-INTENT
     statement: Consume one completed standalone closed sketch profile and revolve it about an owner-local coplanar axis or axis line.
   - id: SPEC-REVOLVE-SWEEP
-    refines: [REQ-013]
     statement: Accept a positive sweep no greater than 360 degrees, with symmetric mode splitting the total sweep. Preserve symbolic sweep and the matching normal coordinate of a shifted principal-plane sketch.
   - id: SPEC-REVOLVE-INVALID
-    statement: Reject invalid sweep, non-coplanar axis and ambiguous multi-profile intent. Explicit rotated or positioned sketch frames are outside the current supported contract.
+    statement: Reject invalid sweep, non-coplanar axis, editable sketch rotation, and ambiguous multi-profile intent.
+  - id: SPEC-REVOLVE-POSITIONED
+    statement: A principal Axis for a reusable construction plane or explicit sketch frame passes through the authored origin in the owner-local Cartesian direction. Preserve symbolic translation and fixed rotation, with provable coplanarity. Legacy offset-only sketches require an explicit matching AxisLine.
   - id: SPEC-REVOLVE-APPLIED
     statement: Apply an unnamed untransformed revolve tool directly as a cut or join on the exact receiver. Retain the applied feature as a supported pattern source.

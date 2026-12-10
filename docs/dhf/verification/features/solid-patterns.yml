@@ -13,13 +13,13 @@ verifications:
       - "The named plan step and feature index are retained; the native features field contains the observed cut and no bodies field."
   - id: VER-SOLPAT-FOREIGN-FEATURE
     verifies: [SPEC-SOLPAT-SOURCE]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Pattern an unrelated named cut on a different body."
     criteria:
       - "ForgeError is raised."
   - id: VER-SOLPAT-EMPTY-FEATURE
     verifies: [SPEC-SOLPAT-SOURCE]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Author an empty named feature context."
     criteria:
       - "ForgeError is raised."
@@ -37,7 +37,7 @@ verifications:
       - "Neutral alignment is preserved in IR; native alignment agrees with the independent expected vocabulary, including the second grid alignment."
   - id: VER-SOLPAT-INVALID-ALIGNMENT
     verifies: [SPEC-SOLPAT-PLACEMENT]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Author three invalid alignment values."
     criteria:
       - "Each raises ForgeError."
@@ -67,7 +67,7 @@ verifications:
       - "Each plan binds the same exact applied feature step."
   - id: VER-SOLPAT-INVALID-SOURCES
     verifies: [SPEC-SOLPAT-SOURCE]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Request patterns of unapplied, unrelated and repeatedly applied tools or Holes."
     criteria:
       - "Every request raises ForgeError with the expected exactly-one-applied-cut diagnostic."
@@ -140,9 +140,15 @@ verifications:
   - id: VER-SOLPAT-GENERIC-SOURCE
     verifies: [SPEC-SOLPAT-SOURCE]
     owner: unit.frontend
-    method: "Select an applied additive tool, placed Boss or earlier cut with each public pattern mode."
+    method: "Select an applied additive tool, placed Boss, earlier cut, fillet or chamfer result with each public pattern mode."
     criteria:
       - "The neutral offset identifies the exact applied result; no legacy cut index or label is fabricated."
+  - id: VER-SOLPAT-MODIFIER-SCOPE
+    verifies: [SPEC-SOLPAT-SOURCE]
+    owner: unit.backend
+    method: "Plan an exact applied fillet or chamfer selected in neutral rectangular pattern intent."
+    criteria:
+      - "The selected result identity is exact; unsupported SolidCraft realization raises BACKEND_UNSUPPORTED_OPERATION in backend translation."
   - id: VER-SOLPAT-ADDITIVE-SCOPE
     verifies: [BKS-SC-SOLPAT-ADDITIVE]
     owner: unit.backend
@@ -163,9 +169,9 @@ verifications:
       - "Body mode retains the receiver plus two new identities; feature mode retains one receiver; wrong cardinality is rejected in both modes."
   - id: VER-SOLPAT-COUNT-ONE-EDIT
     verifies: [SPEC-SOLPAT-COUNT-ONE, BKS-SC-SOLPAT-COUNT-ONE]
-    owner: integration.backend
-    method: Native neutral linear and rectangular patterns of a body or direct applied cut, created at count one and edited after reopen.
+    owner: integration.backend.solidcraft
+    method: Execute linear and rectangular patterns of a body or direct applied cut at count one, save, reopen and edit the count.
     criteria:
-      - One real native pattern with original-inclusive expression and exact source.
+      - One SolidCraft pattern uses the named count expression and the exact body or cut source.
       - Independent bounds, centers, closed volumes and original identity agree for 1 to 2 to 1.
-      - Native feature identity persists after saved edits and reopen.
+      - The SolidCraft pattern feature keeps its name after saved edits and reopen.

@@ -8,7 +8,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from forge_dev_tools.pages.link_audit import audit as audit_links
-from forge_dev_tools.pages.site_data import material_api_category
+from forge_dev_tools.pages.site_data import reader_api_category
 
 
 def audit_readers(
@@ -93,7 +93,7 @@ def audit_reference(public: Path, data: dict[str, Any]) -> None:
     expected = []
     for op in data["operations"]:
         identifier = op["id"]
-        category = material_api_category(identifier) or op["categories"][-1]["id"]
+        category = reader_api_category(identifier) or op["categories"][-1]["id"]
         if identifier == "primitives2d.move":
             category = "transformations"
         expected.append((category, identifier.replace(".", "-")))
@@ -112,19 +112,18 @@ def audit_reference(public: Path, data: dict[str, Any]) -> None:
         detail = pages[category]
         if anchor not in detail.ids or detail.h1_count != 1:
             raise ValueError(f"Missing detailed API anchor or single heading: {target}")
-    moved = [
-        (material_category, op["id"].replace(".", "-"))
-        for op in data["operations"]
-        if (material_category := material_api_category(op["id"])) is not None
-    ]
-    if moved:
-        legacy = _read(public / "api/features/index.html")
-        for category, anchor in moved:
-            if (
-                anchor not in legacy.ids
-                or f"../{category}/#{anchor}" not in legacy.links
-            ):
-                raise ValueError(f"Missing legacy Features link: {anchor}")
+    legacy_pages: dict[str, _Reader] = {}
+    for op in data["operations"]:
+        category = reader_api_category(op["id"])
+        if category is None:
+            continue
+        origin = op["categories"][-1]["id"]
+        anchor = op["id"].replace(".", "-")
+        if origin not in legacy_pages:
+            legacy_pages[origin] = _read(public / "api" / origin / "index.html")
+        legacy = legacy_pages[origin]
+        if anchor not in legacy.ids or f"../{category}/#{anchor}" not in legacy.links:
+            raise ValueError(f"Missing legacy {origin} link: {anchor}")
     if "modeling-api" not in root.ids or not {
         "modeling-cheatsheet",
         "examples",
@@ -134,6 +133,46 @@ def audit_reference(public: Path, data: dict[str, Any]) -> None:
         f"Compact API audit: {len(expected)} destinations, "
         f"{len(pages)} detailed pages; all compatibility anchors retained"
     )
+
+
+def audit_test_readers(public: Path, base_path: str) -> None:
+    """Check the rendered shared candidate, including its reader entry points."""
+    landing = _read(public / "index.html")
+    candidates = sorted(public.glob("steps/step[0-9][0-9][0-9][0-9]/api/index.html"))
+    if not candidates:
+        if landing.cards:
+            raise ValueError("TEST advertises unavailable candidate documentation")
+        return
+    latest = candidates[-1].parent.parent.relative_to(public).as_posix()
+    if [(href, title) for href, title, _ in landing.cards[:2]] != [
+        (f"{latest}/api/", "API Reference →"),
+        (f"{latest}/cheatsheet/", "Cheatsheet →"),
+    ]:
+        raise ValueError("Missing TEST candidate reader navigation")
+    for href, _, _ in landing.cards:
+        if (
+            not href.startswith(latest + "/")
+            or not (public / href / "index.html").is_file()
+        ):
+            raise ValueError(f"Invalid TEST reader destination: {href}")
+    for api in candidates:
+        step = api.parent.parent
+        for relative, anchor in (
+            ("api/index.html", "modeling-api"),
+            ("cheatsheet/index.html", "modeling-cheatsheet"),
+        ):
+            reader = _read(step / relative)
+            if reader.h1_count != 1 or reader.pre_count or anchor not in reader.ids:
+                raise ValueError(f"Expected compact TEST reader: {step / relative}")
+        for page in api.parent.rglob("index.html"):
+            if _read(page).h1_count != 1:
+                raise ValueError(f"Expected one TEST API page heading: {page}")
+        for route in ("api", "cheatsheet"):
+            errors = audit_links(
+                public, (step / route).relative_to(public).as_posix(), base_path
+            )
+            if errors:
+                raise ValueError("\n".join(errors))
 
 
 def audit_navigation(public: Path, base_path: str, lane: str) -> None:
@@ -253,7 +292,8 @@ def expected_examples(data: dict[str, Any]) -> dict[str, tuple[str, set[str]]]:
     """Independently join observed tests using the exact published artifact URL."""
     by_link: dict[str, set[str]] = {}
     observed = data.get("verification") or {}
-    if observed.get("source_sha") == data.get("source_sha"):
+    execution_sha = data.get("execution_source_sha") or data.get("source_sha")
+    if observed.get("source_sha") == execution_sha:
         for test in observed.get("tests", []):
             for case in test.get("cases", []):
                 for artifact in case.get("artifacts", []):
@@ -338,7 +378,7 @@ def audit_examples(
     pages: dict[str, _Reader] = {}
     for operation in data["operations"]:
         category = (
-            material_api_category(operation["id"]) or operation["categories"][-1]["id"]
+            reader_api_category(operation["id"]) or operation["categories"][-1]["id"]
         )
         if operation["id"] == "primitives2d.move":
             category = "transformations"

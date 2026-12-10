@@ -1,0 +1,57 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "Pin",
+      "objects": [
+        {
+          "geometry": {
+            "type": "box",
+            "length": {
+              "type": "binary",
+              "operator": "-",
+              "left": {
+                "type": "parameter",
+                "name": "diameter_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 10
+                }
+              },
+              "right": {
+                "type": "literal",
+                "value": 0.2
+              }
+            },
+            "width": 6,
+            "height": 4
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "material": {
+        "name": "PETG",
+        "density_g_cm3": 1.27,
+        "color": null
+      },
+      "appearance": "#404040"
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "diameter_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 10
+      }
+    }
+  ]
+}

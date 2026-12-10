@@ -20,14 +20,14 @@ verifications:
       - Each invalid request raises ForgeError.
   - id: VER-SC-LOFT-EXAMPLE
     verifies: [features.loft, BKS-SC-LOFT-NATIVE]
-    owner: native.legacy
+    owner: integration.forge
     method: Execute the documented circular frustum.
     criteria:
       - Neutral IR matches committed expected IR.
       - One closed named body has the expected analytic bounds and volume and two sketches are created.
   - id: VER-SC-LOFT-SAVED-EDIT
     verifies: [SPEC-LOFT-SECTIONS, BKS-SC-LOFT-NATIVE]
-    owner: native.legacy
+    owner: integration.forge
     method: Save and reopen circular frustum and edit height and tip radius independently.
     criteria:
       - Closed named body bounds and analytic frustum volume match after both edits.

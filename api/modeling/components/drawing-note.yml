@@ -2,7 +2,7 @@
   "id": "components.drawing-note",
   "name": "DrawingNote",
   "form": "constructor",
-  "summary": "Place text on a drawing sheet.",
+  "summary": "Place a text note on a drawing sheet.",
   "parameters": [
     {
       "name": "content",
@@ -28,7 +28,7 @@
     }
   ],
   "returns": "DrawingNote",
-  "description": "Construct an immutable drawing note presentation value.",
+  "description": "Create a nonempty text annotation positioned at an XY coordinate in paper millimeters. The coordinate is on the drawing sheet, not in the 3D model.\n\nCap_mm specifies the printed capital-letter height, from 0.5 to 100 mm. Use left, centre or right to align the text relative to the given point.\n\nPass the returned DrawingNote value to with_drawing(notes=...). This describes an annotation without modifying model geometry.",
   "return_description": "The DrawingNote value.",
   "usage": [
     {

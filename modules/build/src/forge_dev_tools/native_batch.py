@@ -14,8 +14,7 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-import yaml
-
+from forge_dev_tools.layout import runtime_config
 from forge_dev_tools.verification_artifacts import record_native_workspace
 
 # Every CLI launch has its own writable home and temporary state. Records
@@ -84,10 +83,9 @@ class RuntimeBatch:
             raise ValueError(f"Unknown native runtime mode: {mode}")
         self._output = output.resolve()
         self._mode = mode
-        self._config = yaml.safe_load(
-            (step / "runtime.yml").read_text(encoding="utf-8")
-        )
-        paths = self._config.get("solidcraft_allowed_paths", [])
+        self._config = runtime_config(step)
+        solidcraft = self._config["solidcraft"]
+        paths = solidcraft.get("allowed_paths", [])
         if (
             not isinstance(paths, list)
             or not all(isinstance(path, str) and path.startswith("/") for path in paths)
@@ -95,7 +93,7 @@ class RuntimeBatch:
         ):
             raise ValueError("Invalid SolidCraft runtime allowed paths")
         self.solidcraft_allowed_paths = tuple(paths)
-        policy = self._config.get("solidcraft_path_policy", "connector-env")
+        policy = solidcraft.get("path_policy", "connector-env")
         if policy not in ("connector-env", "host"):
             raise ValueError("Invalid SolidCraft runtime path policy")
         self.legacy_path_policy = policy == "connector-env"
@@ -205,9 +203,9 @@ class RuntimeBatch:
                 (self._output / "runtime.json").read_text(encoding="utf-8")
             )
             if (
-                runtime["image"] != self._config["image"]
+                runtime["image"] != self._config["solidcraft"]["image"]
                 or runtime["cli_version"]
-                != f"solidcraft-cli {self._config['solidcraft_version']}"
+                != f"solidcraft-cli {self._config['solidcraft']['version']}"
             ):
                 raise RuntimeError(
                     "SolidCraft runtime evidence differs from snapshot pin"

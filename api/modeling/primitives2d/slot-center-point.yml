@@ -2,8 +2,8 @@
   "id": "primitives2d.slot-center-point",
   "name": "SlotCenterPoint2D",
   "form": "constructor",
-  "summary": "Create a native straight slot profile.",
-  "description": "The first point is the slot midpoint and the second is one semicircle center. Width is the full cap diameter. Fixed endpoints may have arbitrary direction; symbolic endpoints are limited to a shared horizontal or vertical axis. The native sketch preserves the intended length, center and width during edits. Use the existing Shape2D and Sketch workflows.\n\nEquivalent straight-slot definitions (width 8 mm, total length 28 mm, cap radius 4 mm): SlotCenterPoint2D((0, 0), (10, 0), 8); SlotCenterToCenter2D((-10, 0), (10, 0), 8); SlotOverall2D((-14, 0), (14, 0), 8). The cap centers are at x=-10 and x=10; the slot midpoint is x=0; the outer endpoints are x=-14 and x=14. The three constructors differ in which of these dimensions is authored, not in the resulting outline.",
+  "summary": "Create a straight slot from its midpoint and one end center.",
+  "description": "Define a straight slot by its overall midpoint and the center of one semicircular end. The opposite semicircle center is the reflection of the supplied end center about the midpoint. The end parameter does not specify the outermost endpoint.\n\n**Dimensions.** Width is the full diameter of each semicircular end, in millimeters. The defining points are expressed in local sketch coordinates and must be distinct.\n\n**Parameter changes.** Fixed points can define a slot in any direction. Points driven by parameters must lie on the same horizontal or vertical axis. The sketch retains the specified length, position and width when these parameters change.\n\n**Equivalent definitions.** For a slot 28 mm long and 8 mm wide, the end radii are 4 mm, the semicircle centers are (-10, 0) and (10, 0), and the outermost points are (-14, 0) and (14, 0). The following three calls produce the same outline:\n\n- SlotCenterPoint2D((0, 0), (10, 0), 8)\n- SlotCenterToCenter2D((-10, 0), (10, 0), 8)\n- SlotOverall2D((-14, 0), (14, 0), 8)",
   "usage": [
     {
       "description": "Cut a slot through a plate.",
@@ -25,11 +25,11 @@
       "name": "width",
       "type": "Scalar",
       "unit": "mm",
-      "description": "Positive full slot width."
+      "description": "Positive full slot width in mm."
     }
   ],
   "returns": "SlotCenterPoint2D",
-  "return_description": "One closed native profile.",
+  "return_description": "One closed planar slot profile.",
   "examples": [
     {
       "name": "SlotCenterPoint2D cut in plate",

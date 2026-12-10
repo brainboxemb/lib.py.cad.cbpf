@@ -99,6 +99,20 @@ def test_template_proof_retains_agent_bundle_and_reader_markers(tmp_path, monkey
         "SPEC-BOX-DIMENSIONS",
     )
     _write(candidate / "developer/tests/index.html", "TEST-BOX-NATIVE-GEOMETRY")
+    _write(candidate / "developer/index.html", "CI architecture")
+    for key, text in (
+        (
+            "architecture",
+            'Source layout and ownership <a href="../software/">Software</a> '
+            '<a href="../workflow/#continuous-integration-ci">CI</a>',
+        ),
+        ("software", "Package boundaries"),
+        ("workflow", "CI implementation and ownership"),
+        ("documentation", "Documentation source ownership"),
+        ("testing", "Test boundaries"),
+        ("traceability", "Authorities and relationships"),
+    ):
+        _write(candidate / f"developer/guides/{key}/index.html", text)
     preview, render, chapters, links = Mock(), Mock(), Mock(), Mock()
     monkeypatch.setattr(workflow, "_specification", preview)
     monkeypatch.setattr(workflow, "render", render)
@@ -124,6 +138,10 @@ def test_template_proof_retains_agent_bundle_and_reader_markers(tmp_path, monkey
     ]
     _write(candidate / "developer/tests/index.html", "Missing verification identity")
     with pytest.raises(ValueError, match="TEST-BOX-NATIVE-GEOMETRY"):
+        workflow.verify_templates(tmp_path, REPO)
+    _write(candidate / "developer/tests/index.html", "TEST-BOX-NATIVE-GEOMETRY")
+    _write(candidate / "developer/guides/software/index.html", "Missing architecture")
+    with pytest.raises(ValueError, match="Package boundaries"):
         workflow.verify_templates(tmp_path, REPO)
 
 
