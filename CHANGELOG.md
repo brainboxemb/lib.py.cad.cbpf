@@ -239,125 +239,130 @@ signature-level compatibility audit of those steps is not available.
 
 ### Internal implementation
 
-- **Changed:** Consolidated geometry and parameter implementation ownership.
+- **Changed:** Consolidate neutral symbolic pose, authored support and parameter-unit responsibilities. Public signatures, serialized intent, placement chronology, exact observed identities and existing editable-placement limits remain unchanged.
 
 ## [Step 0101] - 2026-12-05
 
 ### Internal implementation
 
-- **Changed:** Consolidated backend operation execution and response handling.
+- **Changed:** Consolidate backend operation planning, execution and response ownership. Public API, neutral serialized intent, established source/feature identity, geometry and runtime protocol remain unchanged; no newly supported modeling operation.
 
 ## [Step 0100] - 2026-12-05
 
 ### Public API and behavior
 
-- **Added:** Decorated component factories expose `instance()`, `with_material()` and `with_appearance()`. Compatible instances share one definition while each occurrence starts at identity; `copy()` instead inherits the source pose. Ordinary factory calls remain independent. Presentation variants are immutable.
+- **Added:** Decorated `@component` and `@assembly` factories expose `instance()`, `with_material(Material)` and `with_appearance(color)`. Compatible instance calls in the same authored owner share one definition; every fresh occurrence starts at identity, unlike `copy()` which inherits source pose. Ordinary factory calls remain independent. Reuse depends on factory identity, canonical immutable arguments, symbolic binding identity and presentation. Mutable/custom and variadic instance inputs are rejected. Factory presentation methods return new variants without mutating/building the original; separate colors use separate definitions. Factory colors accept opaque `#RRGGBB` and Red/Blue. An explicit selected editable instance root retains parameter binding.
+- **Changed:** Bounded shell-relative face selection remains available after qualified additive patterns when exact surviving face lineage is observed; ambiguity still fails.
 
 ## [Step 0099] - 2026-12-05
 
 ### Internal implementation
 
-- **Changed:** Plan assembly execution across the document rather than treating each component in isolation.
+- **Changed:** Assembly realization plans all definitions, dependency-ordered linked copies and captured placements across the document. Public signatures, serialized intent, parent-local transforms and copy-time pose remain unchanged. No new joint, symbolic placement or backend capability.
 
 ## [Step 0098] - 2026-12-05
 
 ### Public API and behavior
 
-- **Changed:** Applied operations retain identifiable results that can be used as supported feature-pattern sources, including additive features. Not arbitrary operation repetition.
+- **Changed:** `Shape.rectangular_pattern(source, ...)` supports immediate direct cylinder joins and exact face-attached sketch-extrusion joins as additive sources, retaining one receiving body and one repeated CAD feature. Pass the original applied tool or operation result; no required `feature()` context. Existing cut/Hole/revolve modes are preserved. Other new source/receiver combinations, intervening modifiers, arbitrary histories and composition of terminal body patterns remain deferred. SolidCraft 0.54.1 does not support Boss patterns; no geometric substitute is performed.
 
 ## [Step 0097] - 2026-12-05
 
 ### Public API and behavior
 
-- **Added:** Static `Assembly` composition with `+`, nested subassemblies and associative positioning.
+- **Added:** `Assembly(name, *, occurrence_name=None)` and `@assembly` define named reusable hierarchy boundaries containing component occurrences and nested assemblies. `a + b` composes siblings without joining material or creating mechanical joints; unnamed sums introduce no extra hierarchy nodes. Name a reusable group before moving/copying it. Existing component placement, linked copies and selected-root parameter binding apply. Supported associative positioning is joint-free; no general solver or public Placement class.
 
 ## [Step 0096] - 2026-12-05
 
 ### Public API and behavior
 
-- **Changed:** Added `TaperedBox(length, width, height, from_z=..., inset=...)` to create a straight rectangular base with an inward drafted top. Extended component/occurrence `at()` and `move()`, extrusion, cardinal references and explicit component-root parameter binding for the qualified consumer cases.
+- **Added:** `Sketch.extrude(..., taper_deg=0)` and planar-profile `extrude(..., taper_deg=0)` support a signed draft angle strictly between -90 and 90 degrees for a finite one-sided rectangle/circle. Positive expands, negative contracts; zero retains straight extrusion. Through-all, symmetric/interval, explicitly picked regions and patterned taper are excluded.
+- **Added:** `TaperedBox(length, width, height, from_z=..., inset=..., anchor=Anchor.CENTER, name=None)` creates a straight rectangular base and inward drafted top; `from_z` is measured from the bottom and `inset` is per side at the top. Uses joined exact extrusions rather than a sampled loft.
+- **Changed:** `Component.at()`/`move()` and equivalent Occurrence methods accept fixed dimensioned constants and editable length expressions for the first placement of an identity occurrence; later symbolic composition/copy remains deferred. Explicit model roots bind editable numeric inputs of local or imported plain functions/decorated factories, including module aliases and factory presentation chains. Ordinary helpers and child defaults remain fixed.
+- **Fixed:** Preserve distinct CAD labels, dependent mirror survivor identity and the current axial cap of a supported Box+Loft join for subsequent sketch cuts. Loft side/oblique datums and arbitrary composition remain deferred.
 
 ## [Step 0095] - 2026-12-05
 
 ### Public API and behavior
 
-- **Fixed:** Support a detached sketch with multiple closed profiles used for the qualified cut composition.
+- **Fixed:** A finite cut can apply multiple independent closed regions in one detached explicit standard-plane sketch to the exact receiver. The tool must be unnamed, unshifted, uncopied and have no sketch patterns. Standalone multi-body extrusion, named/copied tools and split receiver results are not implied. No new public signature.
 
 ## [Step 0094] - 2026-12-05
 
 ### Public API and behavior
 
-- **Added:** `Edges.between("Base", "Lip", faces=(Faces.RIGHT, Faces.BACK))` selects a new join edge using the original named receiver and tool. The ordered face directions refer to the two operands. Only uninterrupted joins of independently realized operands are supported; ambiguous, missing or split edges are rejected.
+- **Added:** `Edges.between("Base", "Lip", faces=(Faces.RIGHT, Faces.BACK))` selects a new join edge by the original named receiver and tool and their ordered outward face directions. Supports uninterrupted combine-join history of independently realized named operands, including qualified rigid copied/mirrored operands. Direct-lowered primitive/face-extrusion joins, intervening modifiers, cut/intersection, split or ambiguous lineage remain unsupported.
 
 ## [Step 0093] - 2026-12-05
 
 ### Public API and behavior
 
-- **Added:** Reusable component material and appearance defaults through `Material`, `with_material()` and `with_appearance()`.
+- **Added:** `Material(name, *, density_g_cm3, color=None)` defines an immutable design-owned material; use a distinct name from built-in CAD materials. A completed `Component.with_material(material)` or `with_appearance(color)` sets defaults before copying, placing or exposing its definition. Direct single-body roots inherit defaults, with explicit body annotations taking precedence. Nested definitions remain independent and linked copies share presentation. No per-occurrence material or multi-body pattern defaults.
 
 ## [Step 0092] - 2026-12-05
 
 ### Public API and behavior
 
-- **Added:** `Sketch` accepts explicit positioned and rotated frames; the sketch geometry uses the authored frame.
+- **Added:** `Sketch(..., origin=None, rotation=None)` accepts an owner-local XYZ origin tuple with symbolic length coordinates and a fixed XYZ degree rotation applied in X-Y-Z order around that origin. Requires a standard plane and zero offset. Supports sketches and finite extrusion; symbolic rotation, revolve, loft and path patterns in these frames remain deferred. Existing standard offset and face/datum sketches are unchanged.
 
 ## [Step 0091] - 2026-12-04
 
 ### Internal implementation
 
-- Parked investigation: asymmetric edge mirror/fillet round-trip. No accepted step or qualified new behavior.
+- Parked investigation of asymmetric mirror/fillet saved round-trip; no accepted software snapshot or qualified new behavior.
 
 ## [Step 0090] - 2026-12-04
 
 ### Public API and behavior
 
-- **Added:** `configure()` defines named parameter/feature-state rows and independent parameter drives, including feature suppression in a saved model.
+- **Added:** `Shape.configure(*, active, columns, rows, drives=None)` and `Component.configure()` define a saved model's named rows from exact editable parameter and completed named-feature handles. Numeric cells use declared units; expression text is validated by the CAD backend. A boolean `True` suppresses a feature. Independent named `drives` provide parameter checkbox overrides. The active row is applied after geometry creation.
+- **Added:** `feature(name, *, suppressed=False)` can start a named cut suppressed; history remains available to restore it. Completed components and occurrences expose `feature(name)` for exact feature references, including supported child paths. Linked occurrences share history and cannot be suppressed independently. No arbitrary multi-command or joint drive configuration.
 
 ## [Step 0089] - 2026-12-04
 
 ### Public API and behavior
 
-- **Fixed:** Accept valid corner-radius edits and reject geometrically invalid tangent constructions rather than silently accepting them.
+- **Changed:** Verify valid editable corner radii and reject invalid tangent geometry. In particular, individually valid inner/outer radii can still leave a negative gap between adjacent tangent regions. The reported small guide geometry was shown to be invalid input, not a Forge defect; no automatic radius clamp, geometry approximation or solver bypass. No public signature change.
 
 ## [Step 0088] - 2026-12-04
 
 ### Public API and behavior
 
-- **Added:** `Boss`, `Lip`, `Rest` and `SnapFit` plastic modeling features.
+- **Added:** `Boss(d=..., h=..., hole_d=..., direction=...)`, `Lip(width=..., height=...)`, `Rest(width=..., height=..., length=..., along=..., direction=...)` and `SnapFit(length=..., thickness=..., width=..., catch_depth=..., catch_length=..., hook=..., direction=...)` author target-dependent plastic features. Place with `at(x,y,z)` at a literal point on the receiver, then apply using `body + feature`; dimensions may remain symbolic. `Boss.on(body.face(Faces.INNER_BOTTOM), x=0, y=0)` supports literal owner XY on the exact shell floor and follows saved wall edits. Other face-relative plastic features and symbolic position coordinates are not qualified.
 
 ## [Step 0087] - 2026-12-04
 
 ### Public API and behavior
 
-- **Added:** Select shell faces with `Faces.INNER_*`, `Faces.OUTER_*` and `Faces.RIM_*`, for example `Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP)` on an open shell.
+- **Added:** `Faces.INNER_*`, `Faces.OUTER_*` and `Faces.RIM_*` identify supported shell-relative planar surfaces for `Shape.face()` and semantic edge selectors, e.g. `Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP)`. Resolve exact observed surviving faces; ambiguous splits fail instead of choosing the largest face. Copy/mirror/rotation and ambiguous source planes remain unsupported. Code iterating over all `Faces` now sees additional members; cardinal-only consumers should explicitly select the six cardinal values.
 
 ## [Step 0086] - 2026-12-04
 
 ### Public API and behavior
 
-- **Changed:** `Shape.rectangular_pattern()` supports repetition of the qualified composed cutting operations.
+- **Changed:** `Shape.rectangular_pattern(source, ...)` accepts an exact previously applied unnamed union of Cylinder and Cone cutters with relative moves. The ordered cuts are repeated together in one feature pattern, retaining symbolic dimensions, placement, count and pitch. Existing individual sources and whole-body patterns remain supported; mixed/named/copied composite tools, circular/path group patterns and independently selected multiple sources are not qualified.
 
 ## [Step 0085] - 2026-12-04
 
 ### Public API and behavior
 
-- **Changed:** Ordinary imported fixed dimension constants can be used in modeling expressions without creating editable parameters.
+- **Changed:** Plain numeric constants imported from Python modules can participate in dimensioned expressions without becoming editable parameters. A known length/angle supplies the canonical mm/degree role for a plain literal in the qualified arithmetic and ratio contexts. Imported names do not trigger suffix-based unit conversions; explicitly conflicting units and ambiguous products still fail. No new import hook or public helper.
 
 ## [Step 0084] - 2026-12-04
 
 ### Internal implementation
 
-- **Changed:** Reconciled consumer examples and test/implementation ownership.
-
-### Documentation
-
-- **Changed:** Updated modeling documentation.
+- **Changed:** Reconcile consumer examples, historical maintenance/evidence lookup and test ownership after the single-root migration. No public API or modeling behavior changes; existing performance holds remain.
 
 ## [Step 0083] - 2026-12-04
 
 ### Infrastructure and tooling
 
-- **Changed:** Move to one active source package at the repository root and immutable step snapshots. Consumers pin historical snapshots rather than separate active step directories.
+- **Changed:** Move the active package, API, examples and tests to the repository root; historical steps use immutable `snapshot/stepXXXX` tags rather than installable step directories. Install the selected source checkout from its root. Historical source pins remain valid; ordinary qualification no longer rebuilds every historical step.
+
+### Dependencies and compatibility
+
+- **Changed:** Distribution name becomes `forge-dev` instead of `forge-dev-step0082` (and the earlier step-specific names). Update installation/dependency metadata; `from forge import ...` and the modeling API remain unchanged.
 
 ## [Step 0082] - 2026-12-04
 
