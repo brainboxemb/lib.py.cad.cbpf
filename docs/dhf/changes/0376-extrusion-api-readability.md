@@ -206,3 +206,10 @@ caused by checkout parents differing from the PR event base/head, not
 by a reported modeling assertion. The latest candidate still requires
 fresh exact-head qualification, complete terminology and content checks,
 and review of the rendered documentation before acceptance.
+
+Synchronize the candidate with DEV 1484efd9 after the
+independent I041 merge. The three intervening documentation files do
+not overlap the API readability changes. Preserve both parent commits.
+The workflow for the previous full-prose revision 48496000248 checked
+out a merge against the newer DEV while its event still identified the
+older base; its revision guard rejected that mismatch before tests.
