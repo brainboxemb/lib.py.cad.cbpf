@@ -4781,6 +4781,24 @@
   {
     "owner": "unit.frontend",
     "scope": "source",
+    "source": "tests/unit/frontend/test_planar_primitives.py",
+    "line": 24,
+    "test": "test_polygon_invalid",
+    "contract": "Reject invalid regular polygon dimensions.\n\nGiven: Odd sides with across-flats size, missing or conflicting sizes, or zero size.\nWhen: Construct a regular polygon.\nThen: ForgeError rejects each invalid argument combination.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_planar_primitives.py",
+    "line": 35,
+    "test": "test_shape2d_collection_and_validation",
+    "contract": "Check planar primitive validation, collection and contour naming.\n\nGiven: Invalid rounded rectangle and ellipse sizes, three valid sketch entities,\n       and a triangular polygon.\nWhen: Construct the profiles and inspect collected IR and named segments.\nThen: Invalid sizes are rejected; entity count, position and segment names agree.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
     "source": "tests/unit/frontend/test_plastic.py",
     "line": 26,
     "test": "test_placed_plastic_retains_receiver",
@@ -4857,6 +4875,24 @@
     "line": 81,
     "test": "test_symbolic_size_conversion_retains_parameter_identity",
     "contract": "Retain symbolic size conversions.\n\nGiven: One named size shared across four primitive families.\nWhen: Build a neutral model using radius and diameter inputs.\nThen: One parameter survives and converted dimensions retain expression IR.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_round_dimensions.py",
+    "line": 107,
+    "test": "test_invalid_cone",
+    "contract": "Reject invalid cone dimensions.\n\nGiven: Zero base diameter, negative height or negative top diameter.\nWhen: Construct a cone.\nThen: ForgeError rejects each invalid dimension.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
+    "source": "tests/unit/frontend/test_round_dimensions.py",
+    "line": 119,
+    "test": "test_invalid_torus",
+    "contract": "Reject invalid torus radii.\n\nGiven: Zero major or minor radius, or a minor radius at least as large as the major.\nWhen: Construct a torus.\nThen: ForgeError rejects each invalid radius combination.",
     "documentation_status": "documented"
   },
   {
@@ -6108,78 +6144,6 @@
     "line": 274,
     "test": "test_selected_assembly_preserves_authoring_not_selection_order",
     "contract": "Given: Authored occurrences, copy and placement actions and an unused root.\nWhen: Select assembly members in reverse order.\nThen: Retain the original chronology and exclude the unused root.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_basic_2d.py",
-    "line": 45,
-    "test": "test_native_command_contract",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_basic_2d.py",
-    "line": 60,
-    "test": "test_polygon_invalid",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_basic_2d.py",
-    "line": 65,
-    "test": "test_shape2d_collection_and_validation",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_basic_3d.py",
-    "line": 17,
-    "test": "test_invalid_cone",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_basic_3d.py",
-    "line": 23,
-    "test": "test_invalid_torus",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_basic_3d.py",
-    "line": 30,
-    "test": "test_oriented_cone_bounds",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_basic_3d.py",
-    "line": 56,
-    "test": "test_torus_bottom_symbolic_native_center",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_basic_3d.py",
-    "line": 66,
-    "test": "test_frustum_axis_x_center",
-    "contract": "",
     "documentation_status": "legacy-pending"
   },
   {
@@ -9321,6 +9285,42 @@
     "line": 22,
     "test": "test_persistent_native_roles_and_failure_cleanup",
     "contract": "Given: A controlled native adapter and worker evidence tree.\nWhen: Reuse build, reopen separately, fail a phase, and request isolation.\nThen: Reset and trace ownership are per case, roles are independent,\n      failures retire the role, and isolated mode always closes.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_primitive_translation.py",
+    "line": 51,
+    "test": "test_native_command_contract",
+    "contract": "Translate authored planar profiles to SolidCraft sketch commands.\n\nGiven: Four profiles and their independently specified command parameters.\nWhen: Translate an extrusion and its sketch.\nThen: The second sketch command has the exact name and parameter values.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_primitive_translation.py",
+    "line": 65,
+    "test": "test_oriented_cone_bounds",
+    "contract": "Verify cone anchor bounds and symbolic command dimensions.\n\nGiven: A diagonal cone with named diameter and height parameters, each anchor,\n       and four top diameters.\nWhen: Calculate the independent bounds and translate the authored cone.\nThen: The center, parameter identities and SolidCraft command dimensions agree.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_primitive_translation.py",
+    "line": 98,
+    "test": "test_torus_bottom_symbolic_native_center",
+    "contract": "Translate a bottom-anchored torus with a symbolic minor radius.\n\nGiven: A major radius of 30 and named minor radius with default 5.\nWhen: Translate the bottom-anchored torus.\nThen: The command retains the minor parameter and symbolic center expression.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_primitive_translation.py",
+    "line": 114,
+    "test": "test_frustum_axis_x_center",
+    "contract": "Translate a centered X-axis frustum.\n\nGiven: Base diameter 40, top diameter 60 and height 30 along X.\nWhen: Translate the authored cone.\nThen: The command base lies at (-15, 0, 0).",
     "documentation_status": "documented"
   },
   {
