@@ -70,23 +70,23 @@ optimization iterations. The product workstream remains independent.
 
 | Priority | Work | Current evidence and remaining acceptance |
 | --- | --- | --- |
-| P0 | Maintain the central development plan | This table is the current scope and order; update it in place. I041 (#849) records the documentation and baseline reconciliation accepted in #848 at `741c5f29`; [Change 0378](../../dhf/changes/0378-i041-development-documentation-reconciliation.md) records its scope and evidence. |
-| P0 | Restore and execute existing branch cleanup | Complete. MAIN #844 and DEV #847 use the same shared cleanup workflow. The earlier three duplicate archive staging refs were removed by 48385732273. Subsequently 33 individually reviewed superseded refs were retired in six successful runs, ending with [48395261413](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48395261413); 80 to 47 refs at readback. The remaining unique, permanent and active branches are retained pending evidence or owner disposition. #847 passed Ready, permanent validation and Extended. |
-| P1 | Review architecture and directory structure | CI, test and traceability diagrams are in the existing DHF architecture documents (#827); module ownership and dependency closure belong in modules/README.md. Historical test migration inventory is no longer in the root. #831/#835 corrected test owners and all mapped VER owners. I041 corrected the CI lifecycle and evidence navigation; the remaining code and infrastructure review stays open. |
-| P1 | Identify and remove unnecessary infrastructure | Retired the completed S134–136 reconstruction route and two S83/S84 skip-only tests in #838/#839. Retain the actual archived source, evidence, validation and ordinary archive/maintenance paths. Do not introduce new frameworks or remove current test obligations. |
+| P0 | Maintain the central development plan | This table is the current scope and order; update it in place. I041 (#849) reconciled the documentation and baseline in #848 and #850; [Change 0378](../../dhf/changes/0378-i041-development-documentation-reconciliation.md) records acceptance and publication. I042 and I043 acceptance is recorded below. |
+| P0 | Restore and execute existing branch cleanup | Complete. MAIN #844 and DEV #847 use the same shared cleanup workflow. The earlier three duplicate archive staging refs were removed by 48385732273. Subsequently 33 individually reviewed superseded refs were retired in six successful runs, ending with [48395261413](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48395261413); 80 to 47 refs at that readback. I041 reviewed and retired the byte-identical superseded S132 review ref (34 individually reviewed retirements total). The remaining unique, permanent and active branches are retained pending evidence or owner disposition. #847 passed Ready, permanent validation and Extended. |
+| P1 | Review architecture and directory structure | CI, test and traceability diagrams are in the existing DHF architecture documents (#827); module ownership and dependency closure belong in modules/README.md. Historical test migration inventory is no longer in the root. #831/#835 corrected test owners and all mapped VER owners. I041 corrected the CI lifecycle and evidence navigation; I043 (#853, [Change 0380](../../dhf/changes/0380-i043-scalar-test-ownership.md)) consolidated four scalar test modules into two owned modules and preserved all 23 moved cases. The remaining code and infrastructure review stays open. |
+| P1 | Identify and remove unnecessary infrastructure | Retired the completed S134–136 reconstruction route and two S83/S84 skip-only tests in #838/#839. I042 (#851, [Change 0379](../../dhf/changes/0379-i042-qualification-report.md)) exposes the retained twenty slowest JUnit cases in the existing qualification summary; no extra report or gate. Retain the actual archived source, evidence, validation and ordinary archive/maintenance paths. Do not introduce new frameworks or remove current test obligations. |
 | P2 | Integrate outstanding test improvements | I038 and I039 integrated. I039 #815 accepted at b6ee7a25; permanent 48389590716 and Extended 48390544264 passed. All 2,934 JUnit identities and outcomes match the exact pre-I039 build. I036/I040 remain research only. |
-| P2 | Measure performance again | Measurement completed; performance target not met. The latest full qualification took 232.213 s, including 151.884 s for SolidCraft tests. The earlier I039 comparison shows 24 fewer CLI launches but no demonstrated speedup. Do not start another optimization until P0/P1 closeout is complete. |
+| P2 | Measure performance again | Measurement completed; performance target not met. The latest full manifest (I043) took 145.595 s, including 92.465 s for SolidCraft tests; I042 took 229.629 s and 151.434 s respectively. The same CAD inventory and launch count, and large variation across unrelated checks, show why this is not a controlled optimization result. The earlier I039 comparison shows 24 fewer CLI launches but no demonstrated speedup. Do not start another optimization until P0/P1 closeout is complete. |
 | P3 | Further optimization only from measurements | Require a comparable baseline, repeated same-runner measurements and a concrete unnecessary operation. Report full primary elapsed time against the 120 s target; do not use launch count or reuse-validation time as a substitute. Retain all independent test obligations and gates. |
 
 ### Measured current baseline
 
-| Full primary manifest | S136 accepted | DEV a48d0972 | Before I039 eabcc3e4 | After I039 b6ee7a25 | #847 Ready 7e93f62f |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Runner wall time | 224.685 s | 236.508 s | 185.713 s | 210.755 s | 232.213 s |
-| SolidCraft backend check | 149.798 s | 155.912 s | 118.082 s | 137.634 s | 151.884 s |
-| CLI launches | 807 | 794 | 794 | 770 | 770 |
-| Workers | 4 | 4 | 4 | 4 | 4 |
-| All five gates | Passed | Passed | Passed | Passed | Passed |
+| Full primary manifest | S136 accepted | DEV a48d0972 | Before I039 eabcc3e4 | After I039 b6ee7a25 | #847 Ready 7e93f62f | I042 Ready 8628776 | I043 Ready 98efa70 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Runner wall time | 224.685 s | 236.508 s | 185.713 s | 210.755 s | 232.213 s | 229.629 s | 145.595 s |
+| SolidCraft backend check | 149.798 s | 155.912 s | 118.082 s | 137.634 s | 151.884 s | 151.434 s | 92.465 s |
+| CLI launches | 807 | 794 | 794 | 770 | 770 | 770 | 770 |
+| Workers | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| All five gates | Passed | Passed | Passed | Passed | Passed | Passed | Passed |
 
 Exact evidence: [S136](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ee89af50624466d03eab3dc40994c0133157d395/step0136/manifest.json);
 [DEV a48d0972](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3109287ca1fd9c4ca8e8a3cf7916e0d4654c64c/current/step0136/manifest.json);
@@ -99,9 +99,11 @@ and four workers, but are not a paired benchmark. I039 reduces the observed
 launch count by 24; its wall time is higher than the immediate baseline.
 Do not claim a qualification speedup.
 
-The latest [full Ready manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4933b7fac4a98db79085fc9b7df1f7f00a2abefb/current/step0136/manifest.json) is bound to accepted DEV `5c8ce232` by the [adoption receipt](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4933b7fac4a98db79085fc9b7df1f7f00a2abefb/current/step0136/adoption.json). Permanent validation took 27.967 s with zero test executions; it does not replace the full-run measurement. The [permanent run](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48394568150) and [Extended run](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48394918493) passed.
+The #847 [full Ready manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4933b7fac4a98db79085fc9b7df1f7f00a2abefb/current/step0136/manifest.json) is bound to accepted DEV `5c8ce232` by the [adoption receipt](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4933b7fac4a98db79085fc9b7df1f7f00a2abefb/current/step0136/adoption.json). Permanent validation took 27.967 s with zero test executions; it does not replace the full-run measurement. The [permanent run](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48394568150) and [Extended run](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48394918493) passed.
 
-The full runner time exceeds 120 s by 112.213 s. On this observation the SolidCraft backend check alone exceeds the target by 31.884 s; source preparation alone cannot achieve the target. Existing measurements are not a controlled comparison of full builds. Do not claim a causal regression or improvement from them. I036 and I040 remain research evidence, not additional production infrastructure.
+I042 [manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e0ff210b71132c7e1394f204bc389995c8b32cbb/current/step0136/manifest.json) and [receipt](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e0ff210b71132c7e1394f204bc389995c8b32cbb/current/step0136/adoption.json) bind Ready 48496718984 to accepted DEV `1a1a0795`; permanent validation 28.945 s, zero test executions. I043 [manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f445c84b0d6e6c1713fda8bcf05ab1f534431f1/current/step0136/manifest.json) and [receipt](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1f445c84b0d6e6c1713fda8bcf05ab1f534431f1/current/step0136/adoption.json) bind Ready 48498059073 to accepted DEV `5140baa4`; permanent validation 26.757 s, zero test executions. All 2,934 JUnit identities and outcomes match after only the 23 specified I043 path/layer mappings (1,669 unit, 199 source integration, other counts unchanged).
+
+The latest observed manifest remains 25.595 s above target. The #847 and I042 backend checks alone exceeded 120 s. I043 also shows substantial changes in unrelated checks (tooling 35.5 to 22.7 s in the job summaries). Existing measurements are not a controlled comparison of full builds. Do not claim a causal regression or improvement from them. I036 and I040 remain research evidence, not additional production infrastructure.
 
 ### Completion criteria
 
@@ -119,7 +121,7 @@ Initial S136 inventory: 1065 function records; 584 documented owner
 structure, 481 legacy-pending. #835 accepted evidence: 622 documented,
 447 legacy-pending; 360 logical tests, 826 linked passing cases, no mapped
 VER owner mismatch. Two intentionally held Tube obligations remain
-unmapped. The current module and test source are the authority for further
+unmapped. I043 published inventory: 1,070 functions, 634 documented, 436 legacy-pending in 107 files. The preceding I042 inventory had 622 documented and 448 legacy-pending in 111 files. These are review counts, not newly proved verification criteria. The current module and test source are the authority for further
 review; the earlier detailed migration notes below record reviewed
 identity mappings, not additional open work.
 
