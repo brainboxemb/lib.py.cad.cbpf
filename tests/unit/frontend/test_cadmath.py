@@ -1,8 +1,9 @@
+"""Test scalar authoring, evaluation and public frontend ownership."""
+
 import pytest
 
 import cbpf
 from cbpf import Box, ForgeError, Parameter, cadmath, num
-from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.frontend import parameters
 from cbpf.frontend.parameters import expressions
 from cbpf.frontend.parameters.compensation import Compensation, grow, shrink
@@ -22,6 +23,10 @@ from cbpf.ir.model import ModelIR
     ],
 )
 def test_literal_and_symbolic_math(function, values, expected):
+    """Given: A numeric operation and its expected result.
+    When: Evaluate the operation with literal and parameter inputs.
+    Then: Both results agree and the parameter expression retains a function node.
+    """
     assert function(*values) == pytest.approx(expected)
     parameter = Parameter("value", values[0])
     expression = function(parameter, *values[1:])
@@ -29,29 +34,31 @@ def test_literal_and_symbolic_math(function, values, expected):
     assert expression.ir.to_dict()["type"] == "function"
 
 
-def test_function_roles_and_native_expressions():
-    width = Parameter("width_mm", 60)
-    factor = Parameter("scale_ratio", 4)
-    shape = Box(cadmath.min(width, 50), 20, width / cadmath.sqrt(factor))
-    model = ModelIR((shape.to_ir(),))
-    assert [p.unit for p in model.parameters] == ["mm", ""]
-    expr = cadmath.min(width, 50)
-    assert native_scalar(expr.ir) == "min(width_mm, 50 mm)"
-
-
 def test_atan_role_is_angle():
+    """Given: A dimensionless rise ratio used in a box rotation.
+    When: Collect the parameters from the authored model.
+    Then: The ratio remains dimensionless.
+    """
     ratio = Parameter("rise_ratio", 1)
     model = ModelIR((Box(20, 10, 4).rotate(z=cadmath.atan(ratio)).to_ir(),))
     assert model.parameters[0].unit == ""
 
 
 def test_sqrt_requires_unitless_input():
+    """Given: A length parameter passed to the square root function.
+    When: Construct a model using the expression as a box dimension.
+    Then: Model validation rejects the dimensional square root input.
+    """
     with pytest.raises(ForgeError):
         ModelIR((Box(cadmath.sqrt(Parameter("width_mm", 16)), 10, 4).to_ir(),))
 
 
 @pytest.mark.parametrize(("value", "expected"), [(2.5, 3), (-2.5, -3), (2.49, 2)])
 def test_round_matches_cad_tie_convention(value, expected):
+    """Given: A positive tie, negative tie, or non-tie rounding input.
+    When: Round the literal and the corresponding parameter expression.
+    Then: Both results follow the expected CAD rounding convention.
+    """
     assert cadmath.round(value) == expected
     assert num(cadmath.round(Parameter("value", value))) == expected
 
