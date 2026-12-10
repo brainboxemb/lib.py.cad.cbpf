@@ -226,3 +226,36 @@ now covers all 197 API YAML files. No API identifier, parameter type,
 default, unit, category order or example code is intentionally changed.
 The final category revision still requires its own qualification and
 rendered-page review.
+
+## Review of published candidate HTML (2026-12-10)
+
+Full Ready qualification 48496700064 passed for a9da8384 against DEV
+1484efd9, and the test projection published the tested merge
+7fc9cfdd. Inspect the 13 API category HTML files, shape overview and
+cheatsheet from that projection. The 184 unique definitions are present;
+the Shape2D parent also repeats its two nested named-geometry entries.
+The rendered prose exposes one remaining prohibited term in an
+AnchorFrame method description. More importantly, all six geometric
+value dataclasses use their Python class docstrings in place of the
+revised canonical YAML descriptions. Enum descriptions already use YAML.
+This is a documentation projection error, not a geometry error.
+
+Correct the existing Documentation generator to use an explicitly
+supplied dataclass description, keeping the docstring fallback for
+historical definitions without one. Update reader-facing method
+comments, use the correct owning coordinate system in the plane table,
+and replace the remaining eleven underscore-separated example titles
+with descriptions of their modeling tasks. Preserve names, signatures,
+example paths/code, category order and all existing test assertions.
+Extend the existing source-contract evidence check to compare generated
+geometry descriptions with their canonical YAML and check the published
+geometry prose. Do not introduce a separate renderer or test framework.
+
+DEV advanced independently to 44f3991c through I042 and I043. Their
+changes were synchronized without overlap in f5fb2d2c. The previous
+Ready result does not qualify the new source or current base. Require
+fresh draft and Ready checks, then inspect the new published candidate.
+Browser screenshots are unavailable in this session: GitHub's published
+HTML can be read through the repository connector, but the live Pages
+host cannot be resolved from the local browser environment. The HTML
+content audit is not visual acceptance of the live website.

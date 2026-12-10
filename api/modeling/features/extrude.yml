@@ -26,7 +26,7 @@ description: |
   Taper currently excludes through-all, symmetric or interval extents,
   explicit region selection and patterned taper.
 usage:
-  - description: Extrude the source into a solid.
+  - description: Extrude a 60 × 40 mm rectangle by 40 mm.
     code: |
       from cbpf import Rectangle2D
       
@@ -55,25 +55,25 @@ parameters:
 returns: Shape
 return_description: A new solid preserving the original planar source and extent.
 examples:
-  - name: extrude_positive
+  - name: Extrusion in the positive direction
     file: examples/extrude_positive/model.py
     expected_file: examples/extrude_positive/expected-ir.yml
-  - name: extrude_negative
+  - name: Extrusion in the negative direction
     file: examples/extrude_negative/model.py
     expected_file: examples/extrude_negative/expected-ir.yml
-  - name: extrude_symmetric
+  - name: Symmetric extrusion about the sketch plane
     file: examples/extrude_symmetric/model.py
     expected_file: examples/extrude_symmetric/expected-ir.yml
-  - name: extrude_interval
+  - name: Extrusion between two signed extent bounds
     file: examples/extrude_interval/model.py
     expected_file: examples/extrude_interval/expected-ir.yml
-  - name: extrude_cut
+  - name: Remove material with an extruded profile
     file: examples/extrude_cut/model.py
     expected_file: examples/extrude_cut/expected-ir.yml
-  - name: extrude_union
+  - name: Join an extruded profile to a body
     file: examples/extrude_union/model.py
     expected_file: examples/extrude_union/expected-ir.yml
-  - name: extrude_intersection
+  - name: Retain the overlapping volume of two solids
     file: examples/extrude_intersection/model.py
     expected_file: examples/extrude_intersection/expected-ir.yml
   - name: Editable path width and corner radius

@@ -67,7 +67,7 @@ description: |
   Taper currently excludes through-all, symmetric or interval extents,
   explicit region selection and patterned taper.
 usage:
-  - description: Extrude the source into a solid.
+  - description: Extrude an annular sketch into a 40 mm long tube.
     code: |
       from cbpf import Circle2D, Sketch
       
@@ -147,10 +147,10 @@ examples:
   - name: Face-attached through cut
     file: examples/face_through/model.py
     expected_file: examples/face_through/expected-ir.yml
-  - name: extrude_tube
+  - name: Tube extruded from two concentric circles
     file: examples/extrude_tube/model.py
     expected_file: examples/extrude_tube/expected-ir.yml
-  - name: extrude_xz
+  - name: Extrusion from the XZ sketch plane
     file: examples/extrude_xz/model.py
     expected_file: examples/extrude_xz/expected-ir.yml
   - name: Editable plate with movable hole

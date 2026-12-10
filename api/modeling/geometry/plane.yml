@@ -11,13 +11,13 @@ description: |
 values:
   - name: XY
     value: "XY"
-    description: "Local X = world +X; local Y = world +Y; normal = world +Z."
+    description: "Local X = owning +X; local Y = owning +Y; normal = owning +Z."
   - name: XZ
     value: "XZ"
-    description: "Local X = world +X; local Y = world +Z; normal = world -Y."
+    description: "Local X = owning +X; local Y = owning +Z; normal = owning -Y."
   - name: YZ
     value: "YZ"
-    description: "Local X = world +Y; local Y = world +Z; normal = world +X."
+    description: "Local X = owning +Y; local Y = owning +Z; normal = owning +X."
 usage:
   - description: Use a standard right-handed sketch plane.
     code: |
@@ -25,7 +25,7 @@ usage:
 
       with Sketch(plane=Plane.XZ) as sketch:
           pass
-  - description: Right and Up follow the positive named axes, not camera orientation. Positive XZ extrusion runs toward world -Y; use BOTH for symmetric width.
+  - description: Right and Up follow the positive named axes, not camera orientation. Positive XZ extrusion runs toward negative Y in the owning coordinate system; use BOTH for symmetric width.
     code: |
       from cbpf import Close, Direction, Path2D, Plane, Right, Sketch, Start, Up
       with Sketch(plane=Plane.XZ) as sketch:

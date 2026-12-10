@@ -3,7 +3,7 @@ symbol: cbpf.Edges
 group: Geometric values
 value_type: dataclass
 description: |
-  Select edges for modeling operations such as fillet and chamfer. The selection describes geometry rather than a SolidCraft edge index. Direction-based selections use the coordinate system of the owning component.
+  Select edges for modeling operations such as fillet and chamfer. Use the constants and selection methods below rather than constructing the selection directly. The selection describes geometry rather than a SolidCraft edge index. Direction-based selections use the coordinate system of the owning component.
 
   **Groups and directions.** Use VERTICAL, HORIZONTAL or ALL for groups of edges. Use parallel with an Axis or Vector to select straight edges parallel or antiparallel to that direction. Use from_faces to select the boundaries of specified planar faces.
 

@@ -34,7 +34,7 @@ class Plane(str, Enum):
     def move(
         self, x: PlaneArgument = 0, y: PlaneArgument = 0, z: PlaneArgument = 0
     ) -> ConstructionPlane:
-        """Return a plane translated along owner-local XYZ axes in mm."""
+        """Return a plane translated along the owning XYZ axes in mm."""
         return ConstructionPlane(self).move(x, y, z)
 
     def rotate(
@@ -46,7 +46,7 @@ class Plane(str, Enum):
 
 @dataclass(frozen=True, eq=False)
 class ConstructionPlane:
-    """Immutable authoring value; scalar inputs are normalized by the frontend."""
+    """A reusable sketch plane with translations and rotations."""
 
     base: Plane
     moves: tuple[tuple[PlaneArgument, PlaneArgument, PlaneArgument], ...] = ()
@@ -72,7 +72,7 @@ class ConstructionPlane:
     def move(
         self, x: PlaneArgument = 0, y: PlaneArgument = 0, z: PlaneArgument = 0
     ) -> ConstructionPlane:
-        """Translate along owner-local axes without rotating the basis."""
+        """Return a translated plane without changing its orientation."""
         return ConstructionPlane(self.base, (*self.moves, (x, y, z)), self.rotations)
 
     def rotate(
