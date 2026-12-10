@@ -2,8 +2,8 @@
   "id": "primitives2d.rounded-rectangle",
   "name": "RoundedRectangle2D",
   "form": "constructor",
-  "summary": "Create a centered rectangle with four equal exact circular corner radii.",
-  "description": "Create a centered rectangle with four equal exact circular corner radii. Use independently or inside Sketch; move and extrude follow Shape2D semantics. No named contour references are promised for these new primitives. Use Rectangle2D when the radius is zero.",
+  "summary": "Create a rectangle with four equal corner radii.",
+  "description": "Create a centered rectangular profile with four circular corner arcs of equal radius. Length and width are the overall X and Y dimensions, including the rounded corners.\n\n**Dimensions.** All three dimensions must be positive. The radius must be less than half the shorter side. Use Rectangle2D for square corners with zero radius.\n\n**Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid.\n\nNamed contour references are not supported by this definition.",
   "usage": [
     {
       "description": "Create a 10 mm extrusion.",
@@ -29,7 +29,7 @@
     }
   ],
   "returns": "RoundedRectangle2D",
-  "return_description": "The authored planar primitive.",
+  "return_description": "A planar profile that can be used in a sketch or extruded.",
   "examples": [
     {
       "name": "RoundedRectangle2D",

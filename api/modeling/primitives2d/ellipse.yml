@@ -2,8 +2,8 @@
   "id": "primitives2d.ellipse",
   "name": "Ellipse2D",
   "form": "constructor",
-  "summary": "Create a centered exact ellipse with independent local X and Y diameters.",
-  "description": "Create a centered exact ellipse with independent local X and Y diameters. Use independently or inside Sketch; move and extrude follow Shape2D semantics. No named contour references are promised for these new primitives. Dimensions may be specified in either order; the initially longer axis is used as the native major axis. Edits that swap axes or collapse them to equality are not qualified; use Circle2D for equal dimensions.",
+  "summary": "Create an ellipse with specified X and Y diameters.",
+  "description": "Create an ellipse centered at the local origin. Length and width are the full diameters along X and Y, not the semiaxes. Both must be positive and unequal. Either may be larger; use Circle2D for equal diameters.\n\n**Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid.\n\n**Parameter changes.** The initially longer diameter defines the major axis. Changes that exchange the major and minor axes or make them equal have not yet been verified. Named contour references are not supported by this definition.",
   "usage": [
     {
       "description": "Create a 10 mm extrusion.",
@@ -23,7 +23,7 @@
     }
   ],
   "returns": "Ellipse2D",
-  "return_description": "The authored planar primitive.",
+  "return_description": "A planar profile that can be used in a sketch or extruded.",
   "examples": [
     {
       "name": "Ellipse2D",

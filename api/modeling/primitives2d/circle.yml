@@ -1,15 +1,15 @@
 id: primitives2d.circle
 name: Circle2D
 form: constructor
-summary: Create a centered circle independently or in the active sketch.
+summary: Create a circle centered at the local origin.
 description: |
-  Create a centered circle independently or in the active sketch. Sketch coordinates are local to the selected plane.
-  Independent objects are reusable values. Sketch-owned entities can be changed only inside their active owner; the sketch freezes on exit.
-  Supply exactly one of d (diameter) or r (radius). Both preserve symbolic dependencies.
-  No solid is produced.
-  Coordinates, dimensions and corner radii accept symbolic scalars.
+  Create a circle with its center initially at (0, 0). Specify either the diameter d or the radius r, but not both. The dimension must be positive and is measured in millimeters. For example, d=8 and r=4 describe the same circle.
+
+  **Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid.
+
+  Dimensions and position coordinates can be numbers or parameter expressions. Use move to position the circle within the sketch.
 usage:
-  - description: Author one plate sketch.
+  - description: Draw a rectangular plate with two circular holes.
     code: |
       from cbpf import Circle2D, Plane, Rectangle2D, Sketch
       
@@ -23,7 +23,7 @@ parameters:
   - {name: d, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: Positive diameter; alternative to r.}
   - {name: r, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: Positive radius; alternative to d.}
 returns: Circle2D
-return_description: The authored object.
+return_description: A closed planar profile.
 examples:
   - name: Plate sketch
     file: examples/sketch_plate/model.py
