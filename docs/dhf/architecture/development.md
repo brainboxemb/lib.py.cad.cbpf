@@ -6,6 +6,66 @@ applicable [development policy](development-policy.md) once per relevant
 context, not every file for every task. Confirm branch, source SHA,
 current issue, approved delta and test owner before editing.
 
+## Discover a feature before installing development tools
+
+For a read-only question, do not clone the full repository, install Python
+packages, run the qualification runner or start SolidCraft just to find an
+API or its tests. A human can use the existing website's API and specification
+views. An agent can read the same generated relationships as ordinary files.
+
+1. Read the active source revision's [AGENTS.md](../../../AGENTS.md) and
+   the applicable development policy. An agent with GitHub file access can
+   read these files without a checkout.
+2. Resolve `doc/dev` to an exact commit and read its
+   [manifest.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/manifest.json).
+   Compare `agent.source_sha` to the intended source revision and check
+   the live source tip before editing. A stale record is advisory; inspect
+   current authoritative files if identities differ.
+3. For a known API, fetch its feature record directly, for example
+   [agent/api/primitives3d/box.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/agent/api/primitives3d/box.json).
+   Otherwise read the small
+   [agent/index.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/agent/index.json)
+   and the relevant category index. Follow the optional details record
+   only if needed. Read these records from the same pinned document commit.
+4. Read only the indicated source/test files and, if required, the
+   observed per-test evidence record. Resolve retained raw evidence paths
+   using `agent.build_sha` from the projection manifest. Do not equate
+   an API relationship with execution evidence or complete impact coverage.
+5. For editing and test execution, prepare the applicable development
+   environment below. Read the actual affected implementation and
+   assertions; the generated reading plan is not a substitute.
+
+The underlying records already belong to build output under
+`build/dev:agent/`. The current document projection copies that same
+Git subtree; it does not create another agent database. A direct file
+read from either branch retrieves the same agent payload at matching
+revisions. The document projection groups reader inputs and provides
+their source/build identities; it avoids bulk transfer of build history.
+
+At the inspected S136 baseline, the projection manifest is 496 bytes,
+the root index 2,011 bytes and the Box record 10,333 bytes. One observed
+Box test record adds 9,625 bytes. The known feature can be located with
+two reads totaling 10,829 bytes, excluding governance, revision lookup
+and later source inspection. These are actual logical file sizes,
+not token counts, transfer times or billing measurements. See
+[Change 0395](../changes/0395-i057-agent-discovery-costs.md) for the
+build-output comparison, earlier measured pilots and open benchmark plan.
+
+This reading route is deliberately vendor-independent: ChatGPT with
+repository file access, Codex, Claude Code, GitHub Copilot, Cursor or
+another agent with ordinary GitHub/file access can use the same files,
+subject to the agent's permissions and available tools. Where the
+agent does not automatically load AGENTS.md, explicitly instruct it
+to read that file; do not copy the repository policy into a second
+instruction system. The vendors document their instruction mechanisms:
+[Codex](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex),
+[Claude Code](https://code.claude.com/docs/en/how-claude-code-works),
+[GitHub Copilot](https://docs.github.com/en/copilot/reference/custom-instructions-support),
+[Cursor](https://cursor.com/docs/rules). These references and the
+repository file-read pilot are not independent end-to-end trials of
+those agents. No measured multi-agent token, cost or success comparison
+has been completed.
+
 ## Setup
 
 Prerequisites: a clean active-root checkout, Git, Python 3.12 and a fresh
