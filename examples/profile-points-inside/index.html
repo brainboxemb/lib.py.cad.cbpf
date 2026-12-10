@@ -16,8 +16,8 @@ Model source examples/profile_points_inside/model.py
 from cbpf import Circle2D, Rectangle2D, Sketch hole_mm = 8 with Sketch(&#34;Plate&#34;) as sketch: Rectangle2D(60, 40) Circle2D(d=hole_mm) model = sketch.extrude(10, profiles=[(0, 0)]) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit hole_mm 8 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;profiles&#34;: { &#34;points&#34;: [ [ 0, 0 ] ], &#34;type&#34;: &#34;points&#34; }, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 }, { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Plate&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 502.654824574367 Min: [-4,-4,0]
-Max: [4,4,10.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4, 4, 10.000000000000002 ], &#34;minimum&#34;: [ -4, -4, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 6, 6.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ -6, -6, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923253 } ], &#34;execution_id&#34;: &#34;30bde1fa-4d9b-4621-b9bc-02e4906cc340&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/examples/profile-points-inside/" itemprop="url" />
+Max: [4,4,10.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4, 4, 10.000000000000002 ], &#34;minimum&#34;: [ -4, -4, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 6, 6.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ -6, -6, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923253 } ], &#34;execution_id&#34;: &#34;a1a3b018-0c22-4248-83ba-eab906411127&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/examples/profile-points-inside/" itemprop="url" />
 
 <meta property="og:title" content="Only the circular disk">
 <meta
@@ -72,7 +72,27 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0" /><link rel="canonica
     
   
     
+      
+      
+        
+          
+        
+      
+    
   
+    
+  
+    
+  
+    
+  
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -95,10 +115,10 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0" /><link rel="canonica
   
     
   
-    
-  
   
     
+    
+      
     
       
     
@@ -326,6 +346,20 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0" /><link rel="canonica
         
           
         
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -612,7 +646,7 @@ model = sketch.extrude(10, profiles=[(0, 0)])
       &#34;volume_mm3&#34;: 1130.9733552923253
     }
   ],
-  &#34;execution_id&#34;: &#34;30bde1fa-4d9b-4621-b9bc-02e4906cc340&#34;,
+  &#34;execution_id&#34;: &#34;a1a3b018-0c22-4248-83ba-eab906411127&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -622,8 +656,8 @@ model = sketch.extrude(10, profiles=[(0, 0)])
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0125 · passed
-  Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
+  step0137 · passed
+  Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
   
   
 
@@ -647,9 +681,9 @@ Model source examples/profile_points_inside/model.py
 from cbpf import Circle2D, Rectangle2D, Sketch hole_mm = 8 with Sketch(&#34;Plate&#34;) as sketch: Rectangle2D(60, 40) Circle2D(d=hole_mm) model = sketch.extrude(10, profiles=[(0, 0)]) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit hole_mm 8 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;profiles&#34;: { &#34;points&#34;: [ [ 0, 0 ] ], &#34;type&#34;: &#34;points&#34; }, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 }, { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Plate&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 502.654824574367 Min: [-4,-4,0]
-Max: [4,4,10.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4, 4, 10.000000000000002 ], &#34;minimum&#34;: [ -4, -4, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 6, 6.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ -6, -6, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923253 } ], &#34;execution_id&#34;: &#34;30bde1fa-4d9b-4621-b9bc-02e4906cc340&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
-	<meta itemprop="wordCount" content="991">
+Max: [4,4,10.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4, 4, 10.000000000000002 ], &#34;minimum&#34;: [ -4, -4, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 6, 6.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ -6, -6, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923253 } ], &#34;execution_id&#34;: &#34;a1a3b018-0c22-4248-83ba-eab906411127&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b">
+	<meta itemprop="wordCount" content="1287">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Only the circular disk">
 	<meta name="twitter:description" content="Examples · Open in Workspace
@@ -659,11 +693,11 @@ Model source examples/profile_points_inside/model.py
 from cbpf import Circle2D, Rectangle2D, Sketch hole_mm = 8 with Sketch(&#34;Plate&#34;) as sketch: Rectangle2D(60, 40) Circle2D(d=hole_mm) model = sketch.extrude(10, profiles=[(0, 0)]) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit hole_mm 8 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;profiles&#34;: { &#34;points&#34;: [ [ 0, 0 ] ], &#34;type&#34;: &#34;points&#34; }, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 }, { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Plate&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 502.654824574367 Min: [-4,-4,0]
-Max: [4,4,10.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4, 4, 10.000000000000002 ], &#34;minimum&#34;: [ -4, -4, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 6, 6.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ -6, -6, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923253 } ], &#34;execution_id&#34;: &#34;30bde1fa-4d9b-4621-b9bc-02e4906cc340&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
+Max: [4,4,10.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4, 4, 10.000000000000002 ], &#34;minimum&#34;: [ -4, -4, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 6, 6.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ -6, -6, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923253 } ], &#34;execution_id&#34;: &#34;a1a3b018-0c22-4248-83ba-eab906411127&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
-    <link href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+    <link href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
 
   
 
@@ -788,7 +822,17 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
       href="/lib.py.cad.cbpf/api/components/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Components</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Component</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/drawings/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Drawing</span>
     </a>
   </div>
               
@@ -850,6 +894,16 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">AxisLine</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/geometry/constructionplane/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ConstructionPlane</span>
     </a>
   </div>
               
@@ -918,10 +972,30 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/materials/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Material</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/api/parameters/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Parameters</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/path-elements/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Path elements</span>
     </a>
   </div>
               
@@ -971,7 +1045,7 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
       href="/lib.py.cad.cbpf/api/shape2d/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Shape 2D</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Shape2D</span>
     </a>
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
@@ -1179,7 +1253,7 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/profile_points_inside/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/profile_points_inside/preview.png" alt="Native preview of Only the circular disk" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/profile_points_inside/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/profile_points_inside/preview.png" alt="Native preview of Only the circular disk" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1218,7 +1292,27 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
     
   
     
+      
+      
+        
+          
+        
+      
+    
   
+    
+  
+    
+  
+    
+  
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -1241,10 +1335,10 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
   
     
   
-    
-  
   
     
+    
+      
     
       
     
@@ -1588,6 +1682,20 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
     
       <div data-example-intent="authored-usage">
         <p><strong>Authored API example description</strong> (exact same model source):</p>
@@ -1596,7 +1704,7 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/examples/profile_points_inside/model.py"><code>examples/profile_points_inside/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/examples/profile_points_inside/model.py"><code>examples/profile_points_inside/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">8</span>
@@ -1758,18 +1866,18 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
       "volume_mm3": 1130.9733552923253
     }
   ],
-  "execution_id": "30bde1fa-4d9b-4621-b9bc-02e4906cc340",
+  "execution_id": "a1a3b018-0c22-4248-83ba-eab906411127",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/profile_points_inside/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/profile_points_inside/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/profile_points_inside/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/profile_points_inside/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/profile_points_inside/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/profile_points_inside/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/profile_points_inside/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/profile_points_inside/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/profile_points_inside/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/profile_points_inside/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/profile_points_inside/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/profile_points_inside/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0125 · passed</p>
-  <p>Source revision: <code>2d129e2f296d9e218824bec5bba8e9fb6ac0bad0</code></p>
+  <p>step0137 · passed</p>
+  <p>Source revision: <code>02e316728cc0a35bb02a12c6a527f342ea24436b</code></p>
   
   
 </section>
@@ -1787,49 +1895,87 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
     
     
     <li><details class="forge-details" id="example-api-features-extrude-sketch" data-workspace-record="API: extrude"><summary>extrude</summary>
-      <p>Extrude an authored planar source into a solid.</p>
+      <p>Extrude a sketch to create a solid or a cutting tool.</p>
       <p><code>sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)</code></p>
-      <p>Create a solid Shape from the original planar intent. Explicit &#43; or -
-selects the geometric operation. For through_all=True, subtract from the
-exact support body; no independent infinite solid. Explicit Face support
-remains unchanged. The bounded cardinal datum path preserves its authored
-frame, with native face history when equivalent or an associative explicit
-datum plane when qualified. See the Step0073 design log.
-Finite joins and cuts on a supported extrusion&#39;s historical datum use
-its original associative frame and the current exact material receiver.
-Exact simple-profile side datums, literal rotation and bounded union
-supports follow the Sketch contract. This is distinct from through-all.
-General cut/intersection extrema and arbitrary contour-side support are
-not inferred from initial native geometry.
-A scalar distance follows the sketch normal (negative reverses it).
-Direction.BOTH splits total thickness equally. A tuple defines independent
-signed extent bounds spanning zero.
-Explicit profiles select the closed material region containing each local
-XY point; a point is not a radius or a selection area. Nested boundaries
-divide the sketch into distinct regions. In a centered 60 x 40 rectangle
-with a centered diameter-8 circle, (-20, 0) selects the outer region
-(plate with hole), (0, 0) selects the disk, and both points select the
-entire rectangle. Pattern handles select fixed initial grid identities;
-unlike suppress, they do not change the sketch.
-Independent profiles use XY. Explicit Sketch preserves the authored plane.
-Native support is restricted to simple closed sketch regions and strictly
-nested pairs of rectangles/circles until general planar regions are proven.
-Keep a through-all cut extrusion in a variable, subtract it from its receiver,
-then pass that exact variable to the body pattern to repeat the native cut.
-A finite cut can apply multiple independent closed regions from one
-detached explicit standard-plane sketch directly to the receiver, when
-the tool is unnamed, unshifted, not copied and has no sketch patterns.
-Standalone multi-body extrusion, named/copied tools, and split receiver
-results are not implied by this contract.
-Scalar extrusion distance may retain a parameter expression; tuple bounds
-currently remain literal. Nonzero or symbolic taper_deg supports one
-finite one-sided rectangle or circle; positive expands, negative contracts.
-The initial scope excludes through-all, symmetric/interval, explicit
-region selection and patterned taper. Zero preserves straight extrusion.
+      <p>Extrude a completed sketch along its plane normal. Use the resulting
+solid on its own, add it to another body with &#43;, or subtract it with -.
+A through-all extrusion is a cutting tool, not a standalone solid.
+
+**Distance and direction.** Measure the extrusion along the positive
+normal of the sketch plane. The distance is in millimeters and must be
+finite and nonzero. A positive value follows the normal; a negative
+value reverses it. If you specify dir, the distance must be positive.
+
+Measured along the sketch normal, extrude(10) spans 0 to 10 mm,
+extrude(-10) spans -10 to 0 mm, and extrude(10, dir=Direction.BOTH)
+spans -5 to 5 mm. Direction.BOTH uses the total thickness, not the
+thickness on each side.
+
+**Extent bounds.** Instead of a single distance, use a tuple
+(lower, upper) with lower &lt;= 0 &lt;= upper and lower &lt; upper.
+For example, extrude((-2, 8)) spans -2 to 8 mm along the normal.
+Do not combine a tuple with dir. The scalar distance may contain
+parameter expressions; tuple bounds must be fixed numbers.
+
+**Profile selection.** Use local XY points to select the closed material
+regions to extrude. Each point identifies a region, not a radius or
+selection area. Nested boundaries form distinct regions.
+
+For a centered 60 x 40 mm rectangle containing a centered circle of
+diameter 8 mm, select (-20, 0) for the plate with a hole, (0, 0) for the
+circular disk, or both points for the entire rectangle.
+
+To extrude only selected members of a sketch pattern, pass a selection
+from that pattern. The selection refers to positions in the original
+grid. It does not suppress or remove curves from the sketch.
+
+**Through-all cuts.** Define the sketch on an actual Face or a
+supported cardinal body reference such as plate.top, not the
+origin or center reference. Set through_all=True and subtract the
+resulting tool from that same support body. This creates a through cut, not an
+independent infinite solid. To repeat the cut with a body pattern,
+retain the extrusion in a variable and pass that exact variable as
+the pattern source after subtraction. Omit distance, dir and name
+when using through_all=True.
+
+**Sketch plane and attached geometry.** An explicit Sketch retains
+its defined plane. A sketch defined on a Face
+remains attached to that face. A sketch on a supported top, bottom,
+front, back, left or right datum retains the coordinate system of
+that datum. SolidCraft uses the corresponding face or a construction
+plane linked to the source geometry, where supported.
+
+A finite extrusion used to add or remove material from a body can
+refer to a supported datum of an earlier extrusion. Its position and
+orientation follow that datum, while the Boolean operation acts on
+the current body. This is separate from through-all cutting.
+
+See the Sketch definition for supported side datums on simple profiles,
+fixed rotations and datums on joined bodies. Forge does not derive
+arbitrary contour-side datums or general extreme points of a cut or
+intersection from the initial SolidCraft geometry.
+
+**Supported regions.** SolidCraft extrusion is verified for simple
+closed sketch regions and strictly nested pairs of rectangles or
+circles. General planar regions have not yet been verified.
+
+A finite cut may use several separate closed regions in a sketch on
+a standard plane that is not attached to another body. The cutting
+tool must be unnamed, must not be moved or copied, and the sketch
+must not contain patterns. This does not establish support for
+standalone extrusion into multiple bodies, named or copied tools
+with multiple regions, or cuts that split the target body.
+
+**Taper.** A nonzero or symbolic taper_deg is supported for one finite,
+one-sided rectangle or circle. Positive angles expand the extrusion;
+negative angles contract it. Zero produces a straight extrusion.
+Taper currently excludes through-all, symmetric or interval extents,
+explicit region selection and patterned taper. A parameter-driven
+signed distance must initially be positive when taper is used.
 </p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>distance</code> · Scalar | tuple[float, float] | None (mm)</dt><dd>Signed scalar distance or ordered signed extent bounds.</dd><dt><code>through_all</code> · bool</dt><dd>Native through cut in exact source subtraction; no distance or dir.</dd><dt><code>dir</code> · Direction | None</dt><dd>Explicit direction for positive scalar magnitude; BOTH is total thickness.</dd><dt><code>name</code> · str | None</dt><dd>Optional authored body name.</dd><dt><code>profiles</code> · list[tuple[float, float]] | SketchProfileSelection | None</dt><dd>Exact local XY points or a fixed owner-local grid subset.</dd><dt><code>taper_deg</code> · Scalar (deg)</dt><dd>Signed draft angle away from the start plane, strictly between -90 and 90.</dd></dl>
+        <dl><dt><code>distance</code> · Scalar | tuple[float, float] | None (mm)</dt><dd>Signed scalar distance or ordered signed extent bounds.</dd><dt><code>through_all</code> · bool</dt><dd>Cut through the entire support body. Use only in subtraction; omit distance, dir and name.</dd><dt><code>dir</code> · Direction | None</dt><dd>Explicit direction for positive scalar magnitude; BOTH is total thickness.</dd><dt><code>name</code> · str | None</dt><dd>Optional name of the resulting body.</dd><dt><code>profiles</code> · list[tuple[float, float]] | SketchProfileSelection | None</dt><dd>Points in the sketch XY plane identifying closed regions, or a selection from a pattern in the same sketch.</dd><dt><code>taper_deg</code> · Scalar (deg)</dt><dd>Signed draft angle away from the start plane, strictly between -90 and 90.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/features/#features-extrude-sketch">Full API Reference</a></p>
     </details></li>
@@ -1852,6 +1998,14 @@ region selection and patterned taper. Zero preserves straight extrusion.
             <ul><li>Expected IR, closed bodies and total independent material volumes agree for all three regions at both diameters.</li><li>Exactly one body spans Z = 0 to 10 mm; inside XY bounds are ±4 mm initially and ±6 mm after the edit, while outside and both retain X = ±30 mm and Y = ±20 mm, with absolute tolerance 1e-6 mm.</li></ul>
             <h3>Linked specifications and requirements</h3>
             
+            
+              
+            
+              
+            
+              
+            
+              
             
               
             
@@ -1998,83 +2152,15 @@ region selection and patterned taper. Zero preserves straight extrusion.
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
             
-              
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -2088,8 +2174,6 @@ region selection and patterned taper. Zero preserves straight extrusion.
                 
               
             
-              
-                
               
                 
               
@@ -2127,6 +2211,114 @@ region selection and patterned taper. Zero preserves straight extrusion.
               
                 
               
+            
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -2183,42 +2375,6 @@ region selection and patterned taper. Zero preserves straight extrusion.
               
                 
               
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
                 
               
             
@@ -2257,7 +2413,53 @@ region selection and patterned taper. Zero preserves straight extrusion.
               
                 
               
+                
+              
+                
+              
             
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
               
                 
               
@@ -2316,10 +2518,10 @@ region selection and patterned taper. Zero preserves straight extrusion.
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-PROFSEL-NATIVE-NESTED-POINTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/native_legacy/test_profile_selection_native.py#L81">Test source</a></p>
-                <code>tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points[inside]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-PROFSEL-NATIVE-NESTED-POINTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/native_legacy/test_profile_selection_native.py#L81">Test source</a></p>
+                <code>tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points[inside]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/profile_points_inside/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/profile_points_inside/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/profile_points_inside/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/profile_points_inside/session.json">Wire trace</a>
 
 
               
@@ -2332,6 +2534,14 @@ region selection and patterned taper. Zero preserves straight extrusion.
   
   
     <h2>Linked specifications</h2>
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -2481,6 +2691,134 @@ region selection and patterned taper. Zero preserves straight extrusion.
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -2519,96 +2857,6 @@ region selection and patterned taper. Zero preserves straight extrusion.
       
         
       
-    
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -2665,42 +2913,6 @@ region selection and patterned taper. Zero preserves straight extrusion.
       
         
       
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -2739,7 +2951,53 @@ region selection and patterned taper. Zero preserves straight extrusion.
       
         
       
+        
+      
+        
+      
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
       
         
       
@@ -2914,7 +3172,7 @@ region selection and patterned taper. Zero preserves straight extrusion.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.b78e1ae84fd2afd2f84c1b0d8970a2a4eb8c9ce0ae10a3f9f6fb38d60be6dbb2.js" integrity="sha256-t44a6E/Sr9L4TBsNiXCipOuMnOCuEKP59vs41gvm27I="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.e1d7d234e2ebd8b6cd47e73643c6ec24d255b6de208481ffea898869997c8a21.js" integrity="sha256-4dfSNOLr2LbNR&#43;c2Q8bsJNJVtt4ghIH/6omIaZl8iiE="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

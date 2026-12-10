@@ -8,17 +8,17 @@
 <link rel="icon" href="/lib.py.cad.cbpf/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
-<title>Native mathematical dependencies – CBPF</title>
+<title>Mathematical relationships between parameters – CBPF</title>
   <meta name="description" content="Examples · Open in Workspace
 Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/parameter_math/model.py
 from cbpf import Box, Parameter, cadmath width_mm = 60 signed_mm = -8 scale_ratio = 4 rise_ratio = 1 thickness_mm = 10 limited_mm = Parameter(&#34;limited_mm&#34;, cadmath.min(width_mm, 50, 70)) large_mm = Parameter(&#34;large_mm&#34;, cadmath.max(cadmath.abs(signed_mm), 6)) root_ratio = Parameter(&#34;root_ratio&#34;, cadmath.sqrt(scale_ratio)) rounded_ratio = Parameter(&#34;rounded_ratio&#34;, cadmath.round(scale_ratio)) floored_ratio = Parameter(&#34;floored_ratio&#34;, cadmath.floor(scale_ratio)) angle_deg = Parameter(&#34;angle_deg&#34;, cadmath.atan(rise_ratio)) Box( limited_mm, large_mm, thickness_mm * root_ratio / rounded_ratio * floored_ratio ).rotate(z=angle_deg) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 60 mm limited_mm min(width_mm, 50, 70) mm signed_mm -8 mm large_mm max(abs(signed_mm), 6) mm thickness_mm 10 mm scale_ratio 4 — root_ratio sqrt(scale_ratio) — rounded_ratio round(scale_ratio) — floored_ratio floor(scale_ratio) — rise_ratio 1 — angle_deg atan(rise_ratio) deg Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angles&#34;: [ 0, 0, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 1 }, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;atan&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: { &#34;left&#34;: { &#34;left&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;sqrt&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;root_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;round&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;rounded_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;floor&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;floored_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;length&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 70 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;limited_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: -8 }, &#34;name&#34;: &#34;signed_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;name&#34;: &#34;abs&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 6 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;large_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_rotate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 70 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;limited_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: -8 }, &#34;name&#34;: &#34;signed_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: -8 }, &#34;name&#34;: &#34;signed_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;name&#34;: &#34;abs&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 6 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;large_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;sqrt&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;root_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;round&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;rounded_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;floor&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;floored_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 1 }, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 1 }, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;atan&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 8000.000000000001 Min: [-20.50609665440988,-20.506096654409877,-10]
-Max: [20.50609665440988,20.506096654409877,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.50609665440988, 20.506096654409877, 10 ], &#34;minimum&#34;: [ -20.50609665440988, -20.506096654409877, -10 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8000.000000000001 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 4, 15 ], &#34;minimum&#34;: [ -20, -4, -15 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 9600 } ], &#34;execution_id&#34;: &#34;ec2bf43d-70d4-4cba-91e7-0ad41ab02097&#34;, &#34;parameters&#34;: { &#34;angle_deg&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 45, &#34;error&#34;: null, &#34;expression&#34;: &#34;atan(rise_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;angle_deg&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;deg&#34;, &#34;used_by&#34;: [ &#34;d7&#34; ], &#34;uses&#34;: [ &#34;rise_ratio&#34; ], &#34;value&#34;: 45 }, &#34;floored_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;floor(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;floored_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 4 }, &#34;large_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 8, &#34;error&#34;: null, &#34;expression&#34;: &#34;max(abs(signed_mm), 6 mm)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;large_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34; ], &#34;uses&#34;: [ &#34;signed_mm&#34; ], &#34;value&#34;: 8 }, &#34;limited_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 50, &#34;error&#34;: null, &#34;expression&#34;: &#34;min(width_mm, 50 mm, 70 mm)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;limited_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34; ], &#34;value&#34;: 50 }, &#34;rise_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 1, &#34;error&#34;: null, &#34;expression&#34;: &#34;1&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;angle_deg&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 1 }, &#34;root_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;sqrt(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;root_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 2 }, &#34;rounded_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;round(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;rounded_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 4 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;4&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;floored_ratio&#34;, &#34;root_ratio&#34;, &#34;rounded_ratio&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 4 }, &#34;signed_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: -8, &#34;error&#34;: null, &#34;expression&#34;: &#34;-8&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;signed_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;large_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: -8 }, &#34;thickness_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 60, &#34;error&#34;: null, &#34;expression&#34;: &#34;60&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;limited_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 60 } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/examples/parameter-math/" itemprop="url" />
+Max: [20.50609665440988,20.506096654409877,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.50609665440988, 20.506096654409877, 10 ], &#34;minimum&#34;: [ -20.50609665440988, -20.506096654409877, -10 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8000.000000000001 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 4, 15 ], &#34;minimum&#34;: [ -20, -4, -15 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 9600 } ], &#34;execution_id&#34;: &#34;8c3ed943-adb5-4ebf-877f-e8297ca360de&#34;, &#34;parameters&#34;: { &#34;angle_deg&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 45, &#34;error&#34;: null, &#34;expression&#34;: &#34;atan(rise_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;angle_deg&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;deg&#34;, &#34;used_by&#34;: [ &#34;d7&#34; ], &#34;uses&#34;: [ &#34;rise_ratio&#34; ], &#34;value&#34;: 45 }, &#34;floored_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;floor(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;floored_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 4 }, &#34;large_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 8, &#34;error&#34;: null, &#34;expression&#34;: &#34;max(abs(signed_mm), 6 mm)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;large_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34; ], &#34;uses&#34;: [ &#34;signed_mm&#34; ], &#34;value&#34;: 8 }, &#34;limited_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 50, &#34;error&#34;: null, &#34;expression&#34;: &#34;min(width_mm, 50 mm, 70 mm)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;limited_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34; ], &#34;value&#34;: 50 }, &#34;rise_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 1, &#34;error&#34;: null, &#34;expression&#34;: &#34;1&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;angle_deg&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 1 }, &#34;root_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;sqrt(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;root_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 2 }, &#34;rounded_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;round(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;rounded_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 4 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;4&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;floored_ratio&#34;, &#34;root_ratio&#34;, &#34;rounded_ratio&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 4 }, &#34;signed_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: -8, &#34;error&#34;: null, &#34;expression&#34;: &#34;-8&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;signed_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;large_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: -8 }, &#34;thickness_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 60, &#34;error&#34;: null, &#34;expression&#34;: &#34;60&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;limited_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 60 } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/examples/parameter-math/" itemprop="url" />
 
-<meta property="og:title" content="Native mathematical dependencies">
+<meta property="og:title" content="Mathematical relationships between parameters">
 <meta
   property="og:description"
   content="
@@ -71,7 +71,27 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0" /><link rel="canonica
     
   
     
+      
+      
+        
+          
+        
+      
+    
   
+    
+  
+    
+  
+    
+  
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -94,10 +114,24 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0" /><link rel="canonica
   
     
   
-    
-  
   
     
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -977,7 +1011,7 @@ Box(
       &#34;volume_mm3&#34;: 9600
     }
   ],
-  &#34;execution_id&#34;: &#34;ec2bf43d-70d4-4cba-91e7-0ad41ab02097&#34;,
+  &#34;execution_id&#34;: &#34;8c3ed943-adb5-4ebf-877f-e8297ca360de&#34;,
   &#34;parameters&#34;: {
     &#34;angle_deg&#34;: {
       &#34;comment&#34;: &#34;&#34;,
@@ -1168,8 +1202,8 @@ Box(
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0125 · passed
-  Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
+  step0137 · passed
+  Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
   
   
 
@@ -1185,29 +1219,29 @@ Box(
 
 
 
-	<meta itemprop="name" content="Native mathematical dependencies">
+	<meta itemprop="name" content="Mathematical relationships between parameters">
 	<meta itemprop="description" content="Examples · Open in Workspace
 Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/parameter_math/model.py
 from cbpf import Box, Parameter, cadmath width_mm = 60 signed_mm = -8 scale_ratio = 4 rise_ratio = 1 thickness_mm = 10 limited_mm = Parameter(&#34;limited_mm&#34;, cadmath.min(width_mm, 50, 70)) large_mm = Parameter(&#34;large_mm&#34;, cadmath.max(cadmath.abs(signed_mm), 6)) root_ratio = Parameter(&#34;root_ratio&#34;, cadmath.sqrt(scale_ratio)) rounded_ratio = Parameter(&#34;rounded_ratio&#34;, cadmath.round(scale_ratio)) floored_ratio = Parameter(&#34;floored_ratio&#34;, cadmath.floor(scale_ratio)) angle_deg = Parameter(&#34;angle_deg&#34;, cadmath.atan(rise_ratio)) Box( limited_mm, large_mm, thickness_mm * root_ratio / rounded_ratio * floored_ratio ).rotate(z=angle_deg) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 60 mm limited_mm min(width_mm, 50, 70) mm signed_mm -8 mm large_mm max(abs(signed_mm), 6) mm thickness_mm 10 mm scale_ratio 4 — root_ratio sqrt(scale_ratio) — rounded_ratio round(scale_ratio) — floored_ratio floor(scale_ratio) — rise_ratio 1 — angle_deg atan(rise_ratio) deg Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angles&#34;: [ 0, 0, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 1 }, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;atan&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: { &#34;left&#34;: { &#34;left&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;sqrt&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;root_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;round&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;rounded_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;floor&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;floored_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;length&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 70 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;limited_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: -8 }, &#34;name&#34;: &#34;signed_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;name&#34;: &#34;abs&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 6 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;large_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_rotate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 70 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;limited_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: -8 }, &#34;name&#34;: &#34;signed_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: -8 }, &#34;name&#34;: &#34;signed_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;name&#34;: &#34;abs&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 6 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;large_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;sqrt&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;root_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;round&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;rounded_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;floor&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;floored_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 1 }, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 1 }, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;atan&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 8000.000000000001 Min: [-20.50609665440988,-20.506096654409877,-10]
-Max: [20.50609665440988,20.506096654409877,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.50609665440988, 20.506096654409877, 10 ], &#34;minimum&#34;: [ -20.50609665440988, -20.506096654409877, -10 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8000.000000000001 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 4, 15 ], &#34;minimum&#34;: [ -20, -4, -15 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 9600 } ], &#34;execution_id&#34;: &#34;ec2bf43d-70d4-4cba-91e7-0ad41ab02097&#34;, &#34;parameters&#34;: { &#34;angle_deg&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 45, &#34;error&#34;: null, &#34;expression&#34;: &#34;atan(rise_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;angle_deg&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;deg&#34;, &#34;used_by&#34;: [ &#34;d7&#34; ], &#34;uses&#34;: [ &#34;rise_ratio&#34; ], &#34;value&#34;: 45 }, &#34;floored_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;floor(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;floored_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 4 }, &#34;large_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 8, &#34;error&#34;: null, &#34;expression&#34;: &#34;max(abs(signed_mm), 6 mm)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;large_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34; ], &#34;uses&#34;: [ &#34;signed_mm&#34; ], &#34;value&#34;: 8 }, &#34;limited_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 50, &#34;error&#34;: null, &#34;expression&#34;: &#34;min(width_mm, 50 mm, 70 mm)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;limited_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34; ], &#34;value&#34;: 50 }, &#34;rise_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 1, &#34;error&#34;: null, &#34;expression&#34;: &#34;1&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;angle_deg&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 1 }, &#34;root_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;sqrt(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;root_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 2 }, &#34;rounded_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;round(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;rounded_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 4 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;4&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;floored_ratio&#34;, &#34;root_ratio&#34;, &#34;rounded_ratio&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 4 }, &#34;signed_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: -8, &#34;error&#34;: null, &#34;expression&#34;: &#34;-8&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;signed_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;large_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: -8 }, &#34;thickness_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 60, &#34;error&#34;: null, &#34;expression&#34;: &#34;60&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;limited_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 60 } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
-	<meta itemprop="wordCount" content="1566">
+Max: [20.50609665440988,20.506096654409877,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.50609665440988, 20.506096654409877, 10 ], &#34;minimum&#34;: [ -20.50609665440988, -20.506096654409877, -10 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8000.000000000001 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 4, 15 ], &#34;minimum&#34;: [ -20, -4, -15 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 9600 } ], &#34;execution_id&#34;: &#34;8c3ed943-adb5-4ebf-877f-e8297ca360de&#34;, &#34;parameters&#34;: { &#34;angle_deg&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 45, &#34;error&#34;: null, &#34;expression&#34;: &#34;atan(rise_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;angle_deg&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;deg&#34;, &#34;used_by&#34;: [ &#34;d7&#34; ], &#34;uses&#34;: [ &#34;rise_ratio&#34; ], &#34;value&#34;: 45 }, &#34;floored_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;floor(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;floored_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 4 }, &#34;large_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 8, &#34;error&#34;: null, &#34;expression&#34;: &#34;max(abs(signed_mm), 6 mm)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;large_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34; ], &#34;uses&#34;: [ &#34;signed_mm&#34; ], &#34;value&#34;: 8 }, &#34;limited_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 50, &#34;error&#34;: null, &#34;expression&#34;: &#34;min(width_mm, 50 mm, 70 mm)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;limited_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34; ], &#34;value&#34;: 50 }, &#34;rise_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 1, &#34;error&#34;: null, &#34;expression&#34;: &#34;1&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;angle_deg&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 1 }, &#34;root_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;sqrt(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;root_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 2 }, &#34;rounded_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;round(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;rounded_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 4 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;4&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;floored_ratio&#34;, &#34;root_ratio&#34;, &#34;rounded_ratio&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 4 }, &#34;signed_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: -8, &#34;error&#34;: null, &#34;expression&#34;: &#34;-8&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;signed_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;large_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: -8 }, &#34;thickness_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 60, &#34;error&#34;: null, &#34;expression&#34;: &#34;60&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;limited_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 60 } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b">
+	<meta itemprop="wordCount" content="1792">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Native mathematical dependencies">
+	<meta name="twitter:title" content="Mathematical relationships between parameters">
 	<meta name="twitter:description" content="Examples · Open in Workspace
 Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/parameter_math/model.py
 from cbpf import Box, Parameter, cadmath width_mm = 60 signed_mm = -8 scale_ratio = 4 rise_ratio = 1 thickness_mm = 10 limited_mm = Parameter(&#34;limited_mm&#34;, cadmath.min(width_mm, 50, 70)) large_mm = Parameter(&#34;large_mm&#34;, cadmath.max(cadmath.abs(signed_mm), 6)) root_ratio = Parameter(&#34;root_ratio&#34;, cadmath.sqrt(scale_ratio)) rounded_ratio = Parameter(&#34;rounded_ratio&#34;, cadmath.round(scale_ratio)) floored_ratio = Parameter(&#34;floored_ratio&#34;, cadmath.floor(scale_ratio)) angle_deg = Parameter(&#34;angle_deg&#34;, cadmath.atan(rise_ratio)) Box( limited_mm, large_mm, thickness_mm * root_ratio / rounded_ratio * floored_ratio ).rotate(z=angle_deg) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 60 mm limited_mm min(width_mm, 50, 70) mm signed_mm -8 mm large_mm max(abs(signed_mm), 6) mm thickness_mm 10 mm scale_ratio 4 — root_ratio sqrt(scale_ratio) — rounded_ratio round(scale_ratio) — floored_ratio floor(scale_ratio) — rise_ratio 1 — angle_deg atan(rise_ratio) deg Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angles&#34;: [ 0, 0, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 1 }, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;atan&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: { &#34;left&#34;: { &#34;left&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;sqrt&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;root_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;round&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;rounded_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;floor&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;floored_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;length&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 70 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;limited_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: -8 }, &#34;name&#34;: &#34;signed_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;name&#34;: &#34;abs&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 6 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;large_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_rotate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 70 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;limited_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: -8 }, &#34;name&#34;: &#34;signed_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: -8 }, &#34;name&#34;: &#34;signed_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;name&#34;: &#34;abs&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 6 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;large_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;sqrt&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;root_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;round&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;rounded_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;floor&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;floored_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 1 }, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;arguments&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 1 }, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;name&#34;: &#34;atan&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 8000.000000000001 Min: [-20.50609665440988,-20.506096654409877,-10]
-Max: [20.50609665440988,20.506096654409877,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.50609665440988, 20.506096654409877, 10 ], &#34;minimum&#34;: [ -20.50609665440988, -20.506096654409877, -10 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8000.000000000001 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 4, 15 ], &#34;minimum&#34;: [ -20, -4, -15 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 9600 } ], &#34;execution_id&#34;: &#34;ec2bf43d-70d4-4cba-91e7-0ad41ab02097&#34;, &#34;parameters&#34;: { &#34;angle_deg&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 45, &#34;error&#34;: null, &#34;expression&#34;: &#34;atan(rise_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;angle_deg&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;deg&#34;, &#34;used_by&#34;: [ &#34;d7&#34; ], &#34;uses&#34;: [ &#34;rise_ratio&#34; ], &#34;value&#34;: 45 }, &#34;floored_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;floor(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;floored_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 4 }, &#34;large_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 8, &#34;error&#34;: null, &#34;expression&#34;: &#34;max(abs(signed_mm), 6 mm)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;large_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34; ], &#34;uses&#34;: [ &#34;signed_mm&#34; ], &#34;value&#34;: 8 }, &#34;limited_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 50, &#34;error&#34;: null, &#34;expression&#34;: &#34;min(width_mm, 50 mm, 70 mm)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;limited_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34; ], &#34;value&#34;: 50 }, &#34;rise_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 1, &#34;error&#34;: null, &#34;expression&#34;: &#34;1&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;angle_deg&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 1 }, &#34;root_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;sqrt(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;root_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 2 }, &#34;rounded_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;round(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;rounded_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 4 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;4&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;floored_ratio&#34;, &#34;root_ratio&#34;, &#34;rounded_ratio&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 4 }, &#34;signed_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: -8, &#34;error&#34;: null, &#34;expression&#34;: &#34;-8&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;signed_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;large_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: -8 }, &#34;thickness_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 60, &#34;error&#34;: null, &#34;expression&#34;: &#34;60&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;limited_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 60 } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
+Max: [20.50609665440988,20.506096654409877,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.50609665440988, 20.506096654409877, 10 ], &#34;minimum&#34;: [ -20.50609665440988, -20.506096654409877, -10 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8000.000000000001 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 4, 15 ], &#34;minimum&#34;: [ -20, -4, -15 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 9600 } ], &#34;execution_id&#34;: &#34;8c3ed943-adb5-4ebf-877f-e8297ca360de&#34;, &#34;parameters&#34;: { &#34;angle_deg&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 45, &#34;error&#34;: null, &#34;expression&#34;: &#34;atan(rise_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;angle_deg&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;deg&#34;, &#34;used_by&#34;: [ &#34;d7&#34; ], &#34;uses&#34;: [ &#34;rise_ratio&#34; ], &#34;value&#34;: 45 }, &#34;floored_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;floor(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;floored_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 4 }, &#34;large_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 8, &#34;error&#34;: null, &#34;expression&#34;: &#34;max(abs(signed_mm), 6 mm)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;large_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34; ], &#34;uses&#34;: [ &#34;signed_mm&#34; ], &#34;value&#34;: 8 }, &#34;limited_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 50, &#34;error&#34;: null, &#34;expression&#34;: &#34;min(width_mm, 50 mm, 70 mm)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;limited_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34; ], &#34;value&#34;: 50 }, &#34;rise_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 1, &#34;error&#34;: null, &#34;expression&#34;: &#34;1&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;rise_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;angle_deg&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 1 }, &#34;root_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;sqrt(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;root_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 2 }, &#34;rounded_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;round(scale_ratio)&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;rounded_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [ &#34;scale_ratio&#34; ], &#34;value&#34;: 4 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 4, &#34;error&#34;: null, &#34;expression&#34;: &#34;4&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;floored_ratio&#34;, &#34;root_ratio&#34;, &#34;rounded_ratio&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 4 }, &#34;signed_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: -8, &#34;error&#34;: null, &#34;expression&#34;: &#34;-8&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;signed_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;large_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: -8 }, &#34;thickness_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 60, &#34;error&#34;: null, &#34;expression&#34;: &#34;60&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;limited_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 60 } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
-    <link href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+    <link href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
 
   
 
@@ -1332,7 +1366,17 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
       href="/lib.py.cad.cbpf/api/components/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Components</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Component</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/drawings/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Drawing</span>
     </a>
   </div>
               
@@ -1394,6 +1438,16 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">AxisLine</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/geometry/constructionplane/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ConstructionPlane</span>
     </a>
   </div>
               
@@ -1462,10 +1516,30 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/materials/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Material</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/api/parameters/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Parameters</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/path-elements/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Path elements</span>
     </a>
   </div>
               
@@ -1515,7 +1589,7 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
       href="/lib.py.cad.cbpf/api/shape2d/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Shape 2D</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Shape2D</span>
     </a>
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
@@ -1697,12 +1771,12 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
   <ol>
     <li><a href="/lib.py.cad.cbpf/">Stable</a></li>
     <li><a href="/lib.py.cad.cbpf/examples/">Examples</a></li>
-    <li aria-current="page">Native mathematical dependencies</li>
+    <li aria-current="page">Mathematical relationships between parameters</li>
   </ol>
 </nav>
 
         <br class="hx:mt-1.5 hx:text-sm" />
-        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Native mathematical dependencies</h1>
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Mathematical relationships between parameters</h1>
         <div class="hx:mb-16"></div>
         <div class="content">
           
@@ -1723,7 +1797,7 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/preview.png" alt="Native preview of Native mathematical dependencies" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/preview.png" alt="Native preview of Mathematical relationships between parameters" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1762,7 +1836,27 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
     
   
     
+      
+      
+        
+          
+        
+      
+    
   
+    
+  
+    
+  
+    
+  
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -1785,10 +1879,24 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
   
     
   
-    
-  
   
     
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -2153,7 +2261,7 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/examples/parameter_math/model.py"><code>examples/parameter_math/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/examples/parameter_math/model.py"><code>examples/parameter_math/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">cadmath</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">width_mm</span> <span class="o">=</span> <span class="mi">60</span>
@@ -2668,7 +2776,7 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
       "volume_mm3": 9600
     }
   ],
-  "execution_id": "ec2bf43d-70d4-4cba-91e7-0ad41ab02097",
+  "execution_id": "8c3ed943-adb5-4ebf-877f-e8297ca360de",
   "parameters": {
     "angle_deg": {
       "comment": "",
@@ -2856,11 +2964,11 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0125 · passed</p>
-  <p>Source revision: <code>2d129e2f296d9e218824bec5bba8e9fb6ac0bad0</code></p>
+  <p>step0137 · passed</p>
+  <p>Source revision: <code>02e316728cc0a35bb02a12c6a527f342ea24436b</code></p>
   
   
 </section>
@@ -2878,15 +2986,15 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
     
     
     <li><details class="forge-details" id="example-api-cadmath-abs" data-workspace-record="API: cadmath.abs"><summary>cadmath.abs</summary>
-      <p>Return the magnitude, preserving the dimensional role.</p>
+      <p>Return the absolute value of a scalar.</p>
       <p><code>cadmath.abs(value)</code></p>
-      <p>Return the magnitude, preserving the dimensional role.
-Numeric inputs return a number. Symbolic inputs retain an expression tree
-and native parameter dependencies.
+      <p>Return the nonnegative magnitude of a number or parameter. For example, cadmath.abs(-4) returns 4. The result retains the input&#39;s unit.
+
+When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 </p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>value</code> · Scalar</dt><dd>Numeric or symbolic scalar input.</dd></dl>
+        <dl><dt><code>value</code> · Scalar</dt><dd>Number or parameter expression.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/cadmath/#cadmath-abs">Full API Reference</a></p>
     </details></li>
@@ -2896,15 +3004,15 @@ and native parameter dependencies.
     
     
     <li><details class="forge-details" id="example-api-cadmath-atan" data-workspace-record="API: cadmath.atan"><summary>cadmath.atan</summary>
-      <p>Return the inverse tangent of a unitless value in degrees.</p>
+      <p>Return the inverse tangent in degrees.</p>
       <p><code>cadmath.atan(value)</code></p>
-      <p>Return the inverse tangent of a unitless value in degrees.
-Numeric inputs return a number. Symbolic inputs retain an expression tree
-and native parameter dependencies.
+      <p>Calculate the inverse tangent of a dimensionless value. The result is an angle in degrees, not radians. For example, cadmath.atan(1) returns 45 degrees. This is useful for calculating a draft angle from a ratio of two lengths.
+
+When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 </p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>value</code> · Scalar</dt><dd>Numeric or symbolic scalar input.</dd></dl>
+        <dl><dt><code>value</code> · Scalar</dt><dd>Number or parameter expression.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/cadmath/#cadmath-atan">Full API Reference</a></p>
     </details></li>
@@ -2914,15 +3022,15 @@ and native parameter dependencies.
     
     
     <li><details class="forge-details" id="example-api-cadmath-floor" data-workspace-record="API: cadmath.floor"><summary>cadmath.floor</summary>
-      <p>Round a unitless value down to an integer.</p>
+      <p>Round a dimensionless value down to an integer.</p>
       <p><code>cadmath.floor(value)</code></p>
-      <p>Round a unitless value down to an integer.
-Numeric inputs return a number. Symbolic inputs retain an expression tree
-and native parameter dependencies.
+      <p>Return the greatest integer that is less than or equal to the input. For example, cadmath.floor(3.8) returns 3 and cadmath.floor(-3.2) returns -4.
+
+The input must be dimensionless. When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 </p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>value</code> · Scalar</dt><dd>Numeric or symbolic scalar input.</dd></dl>
+        <dl><dt><code>value</code> · Scalar</dt><dd>Number or parameter expression.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/cadmath/#cadmath-floor">Full API Reference</a></p>
     </details></li>
@@ -2932,11 +3040,11 @@ and native parameter dependencies.
     
     
     <li><details class="forge-details" id="example-api-cadmath-max" data-workspace-record="API: cadmath.max"><summary>cadmath.max</summary>
-      <p>Return the largest of at least two compatible values.</p>
+      <p>Return the largest of two or more values.</p>
       <p><code>cadmath.max(*values)</code></p>
-      <p>Return the largest of at least two compatible values.
-Numeric inputs return a number. Symbolic inputs retain an expression tree
-and native parameter dependencies.
+      <p>Compare at least two scalar values and return the largest. All values must have compatible units. For example, cadmath.max(4, 8) returns 8.
+
+Use this function to maintain a minimum design dimension or clearance when a parameter changes. When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 </p>
       
         <h3>Parameters</h3>
@@ -2950,11 +3058,11 @@ and native parameter dependencies.
     
     
     <li><details class="forge-details" id="example-api-cadmath-min" data-workspace-record="API: cadmath.min"><summary>cadmath.min</summary>
-      <p>Return the smallest of at least two compatible values.</p>
+      <p>Return the smallest of two or more values.</p>
       <p><code>cadmath.min(*values)</code></p>
-      <p>Return the smallest of at least two compatible values.
-Numeric inputs return a number. Symbolic inputs retain an expression tree
-and native parameter dependencies.
+      <p>Compare at least two scalar values and return the smallest. All values must have compatible units. For example, cadmath.min(4, 8) returns 4.
+
+Use this function to limit a calculated dimension to a maximum value. When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 </p>
       
         <h3>Parameters</h3>
@@ -2968,17 +3076,15 @@ and native parameter dependencies.
     
     
     <li><details class="forge-details" id="example-api-cadmath-round" data-workspace-record="API: cadmath.round"><summary>cadmath.round</summary>
-      <p>Round a unitless value to the nearest integer, with ties away from zero.</p>
+      <p>Round a dimensionless value to the nearest integer.</p>
       <p><code>cadmath.round(value)</code></p>
-      <p>Round a unitless value to the nearest integer.
-Unlike Python&#39;s built-in round(), CADMath rounds 2.5 to 3 and -2.5 to -3.
-This matches the native expression evaluator.
-Numeric inputs return a number. Symbolic inputs retain an expression tree
-and native parameter dependencies.
+      <p>Round to the nearest integer, with exact halfway values rounded away from zero. For example, 2.5 becomes 3 and -2.5 becomes -3. This differs from Python&#39;s built-in round function.
+
+The input must be dimensionless. When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 </p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>value</code> · Scalar</dt><dd>Numeric or symbolic scalar input.</dd></dl>
+        <dl><dt><code>value</code> · Scalar</dt><dd>Number or parameter expression.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/cadmath/#cadmath-round">Full API Reference</a></p>
     </details></li>
@@ -2988,15 +3094,15 @@ and native parameter dependencies.
     
     
     <li><details class="forge-details" id="example-api-cadmath-sqrt" data-workspace-record="API: cadmath.sqrt"><summary>cadmath.sqrt</summary>
-      <p>Return the square root of a unitless value.</p>
+      <p>Return the square root of a dimensionless value.</p>
       <p><code>cadmath.sqrt(value)</code></p>
-      <p>Return the square root of a unitless value.
-Numeric inputs return a number. Symbolic inputs retain an expression tree
-and native parameter dependencies.
+      <p>Calculate the nonnegative square root of a nonnegative dimensionless value. For example, cadmath.sqrt(9) returns 3. Negative values are invalid.
+
+When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 </p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>value</code> · Scalar</dt><dd>Numeric or symbolic scalar input.</dd></dl>
+        <dl><dt><code>value</code> · Scalar</dt><dd>Number or parameter expression.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/cadmath/#cadmath-sqrt">Full API Reference</a></p>
     </details></li>
@@ -3127,7 +3233,7 @@ and native parameter dependencies.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.b78e1ae84fd2afd2f84c1b0d8970a2a4eb8c9ce0ae10a3f9f6fb38d60be6dbb2.js" integrity="sha256-t44a6E/Sr9L4TBsNiXCipOuMnOCuEKP59vs41gvm27I="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.e1d7d234e2ebd8b6cd47e73643c6ec24d255b6de208481ffea898869997c8a21.js" integrity="sha256-4dfSNOLr2LbNR&#43;c2Q8bsJNJVtt4ghIH/6omIaZl8iiE="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

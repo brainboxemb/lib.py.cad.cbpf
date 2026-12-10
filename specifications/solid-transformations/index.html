@@ -10,43 +10,43 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>Transformations – CBPF</title>
   <meta name="description" content="Mirror solid geometry and position assembly occurrences with typed transformations, keeping their identities and ownership explicit. For signatures, see the API reference. The verification matrix lists all obligations.
-Source and qualification · step0125 passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
-Contents Body mirror Typed occurrence translation Body mirror Reflect a shape across a named plane.
+Source and qualification · step0137 passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
+Contents Body mirror Typed occurrence translation Body mirror Reflect a body across a plane.
 Detailed family reference
-Mirror an asymmetric body from cbpf import Box, Cylinder, Plane model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ) Execution evidence Geometry verification IR Native model Native session trace Expected behavior Behavior What Forge must do Plane
+Mirror an asymmetric body from cbpf import Box, Cylinder, Plane model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ) Execution evidence Geometry verification IR Native session trace Expected behavior Behavior What Forge must do Plane
 SPEC-BMIRROR-PLANE Reflect one shape across the named XY, XZ or YZ plane through its owning component origin. Do not reflect component or occurrence placements. Owner
 SPEC-BMIRROR-OWNER The reflected shape replaces the authored root and remains in the same component. Preserve the immutable source intent; reject non-plane and cross-component requests. History
 SPEC-BMIRROR-HISTORY The original shape remains in native feature history but not as an extra final material body. Subsequent supported transformations act on the reflected result. Backend specification (1) History · solidcraft
 BKS-SC-BMIRROR-HISTORY
 Create the native reflected body from the observed source, remove the source from final material and retain the mirror and remove features. Reject invalid or ambiguous observed result identities. Only the exact live result of the immediately preceding mirror of the removed source may also be reported changed, with no new body and no unrelated change.
 Realizes: SPEC-BMIRROR-HISTORY SPEC-BMIRROR-PLANE Verification evidence 11 obligations. A declaration is not proof of completeness.
-Intent Legacy unit 3 passed Reflect a translated Box across each named plane.
+Intent Frontend unit 3 passed Reflect a translated Box across each named plane.
 Acceptance criteria
 The neutral mirror intent, three independently expected origins, unchanged source and later move IR agree. Verification ID: VER-BMIRROR-INTENT
-Owner: unit.legacy
+Owner: unit.frontend
 Verifies: SPEC-BMIRROR-PLANE SPEC-BMIRROR-OWNER TEST-BMIRROR-INTENT
-tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[XY-expected0] — passed · Report tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[XZ-expected1] — passed · Report tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[YZ-expected2] — passed · Report Root Legacy unit 1 passed Author a Box and mirror it in root collection.
+tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[XY-expected0] — passed · Report tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[XZ-expected1] — passed · Report tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[YZ-expected2] — passed · Report Root Frontend unit 1 passed Author a Box and mirror it in root collection.
 Acceptance criteria
 Only the reflected root remains. Verification ID: VER-BMIRROR-ROOT
-Owner: unit.legacy
+Owner: unit.frontend
 Verifies: SPEC-BMIRROR-OWNER TEST-BMIRROR-ROOT
-tests/unit/test_mirror.py::test_mirror_replaces_root — passed · Report Invalid plane Legacy unit 1 passed Request a string instead of a named Plane.
+tests/unit/frontend/test_body_mirror_intent.py::test_mirror_replaces_root — passed · Report Invalid plane Frontend unit 1 passed Request a string instead of a named Plane.
 Acceptance criteria
 ForgeError names the named-plane requirement. Verification ID: VER-BMIRROR-INVALID-PLANE
-Owner: unit.legacy
+Owner: unit.frontend
 Verifies: SPEC-BMIRROR-PLANE TEST-BMIRROR-INVALID-PLANE
-tests/unit/test_mirror.py::test_invalid_mirror_plane — passed · Report Foreign owner Legacy unit 1 passed Try to mirror a body from another component.
+tests/unit/frontend/test_body_mirror_intent.py::test_invalid_mirror_plane — passed · Report Foreign owner Frontend unit 1 passed Try to mirror a body from another component.
 Acceptance criteria
 ForgeError names the same-component requirement. Verification ID: VER-BMIRROR-FOREIGN-OWNER
-Owner: unit.legacy
+Owner: unit.frontend
 Verifies: SPEC-BMIRROR-OWNER TEST-BMIRROR-FOREIGN-OWNER
-tests/unit/test_mirror.py::test_cross_component_mirror — passed · Report Bmirror invalid result Legacy unit 4 passed Execute four modified scripted native response fixtures.
+tests/unit/frontend/test_body_mirror_intent.py::test_cross_component_mirror — passed · Report Bmirror invalid result Source integration 4 passed Execute four modified scripted native response fixtures.
 Acceptance criteria
 ForgeError is raised for invalid created or removed body identities. This is simulated connector evidence, not native execution. Verification ID: VER-SC-BMIRROR-INVALID-RESULT
-Owner: unit.legacy
+Owner: integration.source
 Verifies: BKS-SC-BMIRROR-HISTORY TEST-SC-BMIRROR-INVALID-RESULT
-tests/unit/test_mirror.py::test_invalid_mirror_results[4-changes0] — passed · Report tests/unit/test_mirror.py::test_invalid_mirror_results[4-changes1] — passed · Report tests/unit/test_mirror.py::test_invalid_mirror_results[5-changes2] — passed · Report tests/unit/test_mirror.py::test_invalid_mirror_results[5-changes3] — passed · Report Bmirror native examples Legacy native 5 passed Execute the five retained native mirror examples, including asymmetric hole and downstream probe.
+tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[4-changes0] — passed · Report tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[4-changes1] — passed · Report tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[5-changes2] — passed · Report tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[5-changes3] — passed · Report Bmirror native examples Legacy native 5 passed Execute the five retained native mirror examples, including asymmetric hole and downstream probe.
 Acceptance criteria
 One closed body, exact independent bounds and volume, returned body identity and expected native mirror/remove command sequence agree. Two created native feature identities and exact command trace are retained. Verification ID: VER-SC-BMIRROR-NATIVE-EXAMPLES
 Owner: native.legacy
@@ -56,12 +56,12 @@ Acceptance criteria
 Occurrence placement stays unchanged and reflected local geometry is measured. No mapped existing test proves this independently. Verification ID: VER-BMIRROR-OCCURRENCE-PLACEMENT
 Owner: integration.forge
 Verifies: SPEC-BMIRROR-PLANE TEST-BMIRROR-OCCURRENCE-PLACEMENT
-tests/integration/forge/test_mirror_occurrence_native.py::test_mirror_inside_independently_placed_occurrences — passed · Report · Wire trace Dependent result Legacy unit 1 passed Validate a native remove observation with an exact surviving dependent mirror.
+tests/integration/forge/test_mirror_occurrence_native.py::test_mirror_inside_independently_placed_occurrences — passed · Report · Wire trace Dependent result Backend unit 1 passed Validate a native remove observation with an exact surviving dependent mirror.
 Acceptance criteria
 Accept only the known live mirror change; reject unrelated changed, removed or newly created bodies and invalid dependencies. Verification ID: VER-BMIRROR-DEPENDENT-RESULT
-Owner: unit.legacy
+Owner: unit.backend
 Verifies: BKS-SC-BMIRROR-HISTORY TEST-BMIRROR-DEPENDENT-RESULT
-tests/unit/test_backend.py::test_exact_dependent_mirror_remove_observation — passed · Report Dependent native Forge native 1 passed Reflect an offset parametric solid in a nested component with another live body and explicit appearance; reopen and edit thickness.
+tests/unit/backend/test_native_result_contracts.py::test_exact_dependent_mirror_remove_observation — passed · Report Dependent native Forge native 1 passed Reflect an offset parametric solid in a nested component with another live body and explicit appearance; reopen and edit thickness.
 Acceptance criteria
 The original source is removed, mirrored identity remains live, unrelated body is unchanged and independent volume and bounds agree after saved edits. Verification ID: VER-BMIRROR-DEPENDENT-NATIVE
 Owner: integration.forge
@@ -93,10 +93,10 @@ The verification matrix lists all obligations.
   
 
 
-  Source and qualification · step0125
+  Source and qualification · step0137
   
     passed
-    Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
+    Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
     
   
 
@@ -186,7 +186,7 @@ The verification matrix lists all obligations.
   
   
   
-  Reflect a shape across a named plane.
+  Reflect a body across a plane.
   Detailed family reference
   
     
@@ -200,7 +200,7 @@ model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
     
       
     
-    Execution evidenceGeometry verificationIRNative modelNative session trace
+    Execution evidenceGeometry verificationIRNative session trace
   
   Expected behavior
   BehaviorWhat Forge must do
@@ -257,7 +257,7 @@ model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
 
   
     Intent
-    Legacy unit
+    Frontend unit
     3 passed
   
   
@@ -265,20 +265,20 @@ model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
     Acceptance criteria
     The neutral mirror intent, three independently expected origins, unchanged source and later move IR agree.
     Verification ID: VER-BMIRROR-INTENT
-    Owner: unit.legacy
+    Owner: unit.frontend
     Verifies: SPEC-BMIRROR-PLANE SPEC-BMIRROR-OWNER 
     
       TEST-BMIRROR-INTENT
       
-      tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[XY-expected0] — passed · Report
+      tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[XY-expected0] — passed · Report
 
 
 
-tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[XZ-expected1] — passed · Report
+tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[XZ-expected1] — passed · Report
 
 
 
-tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[YZ-expected2] — passed · Report
+tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[YZ-expected2] — passed · Report
 
 
 
@@ -315,7 +315,7 @@ tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[YZ-expected2]
 
   
     Root
-    Legacy unit
+    Frontend unit
     1 passed
   
   
@@ -323,12 +323,12 @@ tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[YZ-expected2]
     Acceptance criteria
     Only the reflected root remains.
     Verification ID: VER-BMIRROR-ROOT
-    Owner: unit.legacy
+    Owner: unit.frontend
     Verifies: SPEC-BMIRROR-OWNER 
     
       TEST-BMIRROR-ROOT
       
-      tests/unit/test_mirror.py::test_mirror_replaces_root — passed · Report
+      tests/unit/frontend/test_body_mirror_intent.py::test_mirror_replaces_root — passed · Report
 
 
 
@@ -365,7 +365,7 @@ tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[YZ-expected2]
 
   
     Invalid plane
-    Legacy unit
+    Frontend unit
     1 passed
   
   
@@ -373,12 +373,12 @@ tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[YZ-expected2]
     Acceptance criteria
     ForgeError names the named-plane requirement.
     Verification ID: VER-BMIRROR-INVALID-PLANE
-    Owner: unit.legacy
+    Owner: unit.frontend
     Verifies: SPEC-BMIRROR-PLANE 
     
       TEST-BMIRROR-INVALID-PLANE
       
-      tests/unit/test_mirror.py::test_invalid_mirror_plane — passed · Report
+      tests/unit/frontend/test_body_mirror_intent.py::test_invalid_mirror_plane — passed · Report
 
 
 
@@ -415,7 +415,7 @@ tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[YZ-expected2]
 
   
     Foreign owner
-    Legacy unit
+    Frontend unit
     1 passed
   
   
@@ -423,12 +423,12 @@ tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[YZ-expected2]
     Acceptance criteria
     ForgeError names the same-component requirement.
     Verification ID: VER-BMIRROR-FOREIGN-OWNER
-    Owner: unit.legacy
+    Owner: unit.frontend
     Verifies: SPEC-BMIRROR-OWNER 
     
       TEST-BMIRROR-FOREIGN-OWNER
       
-      tests/unit/test_mirror.py::test_cross_component_mirror — passed · Report
+      tests/unit/frontend/test_body_mirror_intent.py::test_cross_component_mirror — passed · Report
 
 
 
@@ -471,7 +471,7 @@ tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[YZ-expected2]
 
   
     Bmirror invalid result
-    Legacy unit
+    Source integration
     4 passed
   
   
@@ -479,24 +479,24 @@ tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[YZ-expected2]
     Acceptance criteria
     ForgeError is raised for invalid created or removed body identities. This is simulated connector evidence, not native execution.
     Verification ID: VER-SC-BMIRROR-INVALID-RESULT
-    Owner: unit.legacy
+    Owner: integration.source
     Verifies: BKS-SC-BMIRROR-HISTORY 
     
       TEST-SC-BMIRROR-INVALID-RESULT
       
-      tests/unit/test_mirror.py::test_invalid_mirror_results[4-changes0] — passed · Report
+      tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[4-changes0] — passed · Report
 
 
 
-tests/unit/test_mirror.py::test_invalid_mirror_results[4-changes1] — passed · Report
+tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[4-changes1] — passed · Report
 
 
 
-tests/unit/test_mirror.py::test_invalid_mirror_results[5-changes2] — passed · Report
+tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[5-changes2] — passed · Report
 
 
 
-tests/unit/test_mirror.py::test_invalid_mirror_results[5-changes3] — passed · Report
+tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[5-changes3] — passed · Report
 
 
 
@@ -657,7 +657,7 @@ tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_xz-mi
 
   
     Dependent result
-    Legacy unit
+    Backend unit
     1 passed
   
   
@@ -665,12 +665,12 @@ tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_xz-mi
     Acceptance criteria
     Accept only the known live mirror change; reject unrelated changed, removed or newly created bodies and invalid dependencies.
     Verification ID: VER-BMIRROR-DEPENDENT-RESULT
-    Owner: unit.legacy
+    Owner: unit.backend
     Verifies: BKS-SC-BMIRROR-HISTORY 
     
       TEST-BMIRROR-DEPENDENT-RESULT
       
-      tests/unit/test_backend.py::test_exact_dependent_mirror_remove_observation — passed · Report
+      tests/unit/backend/test_native_result_contracts.py::test_exact_dependent_mirror_remove_observation — passed · Report
 
 
 
@@ -846,43 +846,43 @@ tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_xz-mi
 
 	<meta itemprop="name" content="Transformations">
 	<meta itemprop="description" content="Mirror solid geometry and position assembly occurrences with typed transformations, keeping their identities and ownership explicit. For signatures, see the API reference. The verification matrix lists all obligations.
-Source and qualification · step0125 passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
-Contents Body mirror Typed occurrence translation Body mirror Reflect a shape across a named plane.
+Source and qualification · step0137 passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
+Contents Body mirror Typed occurrence translation Body mirror Reflect a body across a plane.
 Detailed family reference
-Mirror an asymmetric body from cbpf import Box, Cylinder, Plane model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ) Execution evidence Geometry verification IR Native model Native session trace Expected behavior Behavior What Forge must do Plane
+Mirror an asymmetric body from cbpf import Box, Cylinder, Plane model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ) Execution evidence Geometry verification IR Native session trace Expected behavior Behavior What Forge must do Plane
 SPEC-BMIRROR-PLANE Reflect one shape across the named XY, XZ or YZ plane through its owning component origin. Do not reflect component or occurrence placements. Owner
 SPEC-BMIRROR-OWNER The reflected shape replaces the authored root and remains in the same component. Preserve the immutable source intent; reject non-plane and cross-component requests. History
 SPEC-BMIRROR-HISTORY The original shape remains in native feature history but not as an extra final material body. Subsequent supported transformations act on the reflected result. Backend specification (1) History · solidcraft
 BKS-SC-BMIRROR-HISTORY
 Create the native reflected body from the observed source, remove the source from final material and retain the mirror and remove features. Reject invalid or ambiguous observed result identities. Only the exact live result of the immediately preceding mirror of the removed source may also be reported changed, with no new body and no unrelated change.
 Realizes: SPEC-BMIRROR-HISTORY SPEC-BMIRROR-PLANE Verification evidence 11 obligations. A declaration is not proof of completeness.
-Intent Legacy unit 3 passed Reflect a translated Box across each named plane.
+Intent Frontend unit 3 passed Reflect a translated Box across each named plane.
 Acceptance criteria
 The neutral mirror intent, three independently expected origins, unchanged source and later move IR agree. Verification ID: VER-BMIRROR-INTENT
-Owner: unit.legacy
+Owner: unit.frontend
 Verifies: SPEC-BMIRROR-PLANE SPEC-BMIRROR-OWNER TEST-BMIRROR-INTENT
-tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[XY-expected0] — passed · Report tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[XZ-expected1] — passed · Report tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[YZ-expected2] — passed · Report Root Legacy unit 1 passed Author a Box and mirror it in root collection.
+tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[XY-expected0] — passed · Report tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[XZ-expected1] — passed · Report tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[YZ-expected2] — passed · Report Root Frontend unit 1 passed Author a Box and mirror it in root collection.
 Acceptance criteria
 Only the reflected root remains. Verification ID: VER-BMIRROR-ROOT
-Owner: unit.legacy
+Owner: unit.frontend
 Verifies: SPEC-BMIRROR-OWNER TEST-BMIRROR-ROOT
-tests/unit/test_mirror.py::test_mirror_replaces_root — passed · Report Invalid plane Legacy unit 1 passed Request a string instead of a named Plane.
+tests/unit/frontend/test_body_mirror_intent.py::test_mirror_replaces_root — passed · Report Invalid plane Frontend unit 1 passed Request a string instead of a named Plane.
 Acceptance criteria
 ForgeError names the named-plane requirement. Verification ID: VER-BMIRROR-INVALID-PLANE
-Owner: unit.legacy
+Owner: unit.frontend
 Verifies: SPEC-BMIRROR-PLANE TEST-BMIRROR-INVALID-PLANE
-tests/unit/test_mirror.py::test_invalid_mirror_plane — passed · Report Foreign owner Legacy unit 1 passed Try to mirror a body from another component.
+tests/unit/frontend/test_body_mirror_intent.py::test_invalid_mirror_plane — passed · Report Foreign owner Frontend unit 1 passed Try to mirror a body from another component.
 Acceptance criteria
 ForgeError names the same-component requirement. Verification ID: VER-BMIRROR-FOREIGN-OWNER
-Owner: unit.legacy
+Owner: unit.frontend
 Verifies: SPEC-BMIRROR-OWNER TEST-BMIRROR-FOREIGN-OWNER
-tests/unit/test_mirror.py::test_cross_component_mirror — passed · Report Bmirror invalid result Legacy unit 4 passed Execute four modified scripted native response fixtures.
+tests/unit/frontend/test_body_mirror_intent.py::test_cross_component_mirror — passed · Report Bmirror invalid result Source integration 4 passed Execute four modified scripted native response fixtures.
 Acceptance criteria
 ForgeError is raised for invalid created or removed body identities. This is simulated connector evidence, not native execution. Verification ID: VER-SC-BMIRROR-INVALID-RESULT
-Owner: unit.legacy
+Owner: integration.source
 Verifies: BKS-SC-BMIRROR-HISTORY TEST-SC-BMIRROR-INVALID-RESULT
-tests/unit/test_mirror.py::test_invalid_mirror_results[4-changes0] — passed · Report tests/unit/test_mirror.py::test_invalid_mirror_results[4-changes1] — passed · Report tests/unit/test_mirror.py::test_invalid_mirror_results[5-changes2] — passed · Report tests/unit/test_mirror.py::test_invalid_mirror_results[5-changes3] — passed · Report Bmirror native examples Legacy native 5 passed Execute the five retained native mirror examples, including asymmetric hole and downstream probe.
+tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[4-changes0] — passed · Report tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[4-changes1] — passed · Report tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[5-changes2] — passed · Report tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[5-changes3] — passed · Report Bmirror native examples Legacy native 5 passed Execute the five retained native mirror examples, including asymmetric hole and downstream probe.
 Acceptance criteria
 One closed body, exact independent bounds and volume, returned body identity and expected native mirror/remove command sequence agree. Two created native feature identities and exact command trace are retained. Verification ID: VER-SC-BMIRROR-NATIVE-EXAMPLES
 Owner: native.legacy
@@ -892,12 +892,12 @@ Acceptance criteria
 Occurrence placement stays unchanged and reflected local geometry is measured. No mapped existing test proves this independently. Verification ID: VER-BMIRROR-OCCURRENCE-PLACEMENT
 Owner: integration.forge
 Verifies: SPEC-BMIRROR-PLANE TEST-BMIRROR-OCCURRENCE-PLACEMENT
-tests/integration/forge/test_mirror_occurrence_native.py::test_mirror_inside_independently_placed_occurrences — passed · Report · Wire trace Dependent result Legacy unit 1 passed Validate a native remove observation with an exact surviving dependent mirror.
+tests/integration/forge/test_mirror_occurrence_native.py::test_mirror_inside_independently_placed_occurrences — passed · Report · Wire trace Dependent result Backend unit 1 passed Validate a native remove observation with an exact surviving dependent mirror.
 Acceptance criteria
 Accept only the known live mirror change; reject unrelated changed, removed or newly created bodies and invalid dependencies. Verification ID: VER-BMIRROR-DEPENDENT-RESULT
-Owner: unit.legacy
+Owner: unit.backend
 Verifies: BKS-SC-BMIRROR-HISTORY TEST-BMIRROR-DEPENDENT-RESULT
-tests/unit/test_backend.py::test_exact_dependent_mirror_remove_observation — passed · Report Dependent native Forge native 1 passed Reflect an offset parametric solid in a nested component with another live body and explicit appearance; reopen and edit thickness.
+tests/unit/backend/test_native_result_contracts.py::test_exact_dependent_mirror_remove_observation — passed · Report Dependent native Forge native 1 passed Reflect an offset parametric solid in a nested component with another live body and explicit appearance; reopen and edit thickness.
 Acceptance criteria
 The original source is removed, mirrored identity remains live, unrelated body is unchanged and independent volume and bounds agree after saved edits. Verification ID: VER-BMIRROR-DEPENDENT-NATIVE
 Owner: integration.forge
@@ -913,47 +913,47 @@ Pure validation rejects the unexplained native effect without any runtime query.
 Owner: unit.backend
 Verifies: BKS-SC-BMIRROR-HISTORY TEST-BMIRROR-PURE-RESULT
 tests/unit/backend/test_native_result_contracts.py::test_dependent_mirror_removal_cannot_change_an_unrelated_body — passed · Report">
-	<meta itemprop="wordCount" content="2465">
+	<meta itemprop="wordCount" content="2568">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Transformations">
 	<meta name="twitter:description" content="Mirror solid geometry and position assembly occurrences with typed transformations, keeping their identities and ownership explicit. For signatures, see the API reference. The verification matrix lists all obligations.
-Source and qualification · step0125 passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
-Contents Body mirror Typed occurrence translation Body mirror Reflect a shape across a named plane.
+Source and qualification · step0137 passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
+Contents Body mirror Typed occurrence translation Body mirror Reflect a body across a plane.
 Detailed family reference
-Mirror an asymmetric body from cbpf import Box, Cylinder, Plane model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ) Execution evidence Geometry verification IR Native model Native session trace Expected behavior Behavior What Forge must do Plane
+Mirror an asymmetric body from cbpf import Box, Cylinder, Plane model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ) Execution evidence Geometry verification IR Native session trace Expected behavior Behavior What Forge must do Plane
 SPEC-BMIRROR-PLANE Reflect one shape across the named XY, XZ or YZ plane through its owning component origin. Do not reflect component or occurrence placements. Owner
 SPEC-BMIRROR-OWNER The reflected shape replaces the authored root and remains in the same component. Preserve the immutable source intent; reject non-plane and cross-component requests. History
 SPEC-BMIRROR-HISTORY The original shape remains in native feature history but not as an extra final material body. Subsequent supported transformations act on the reflected result. Backend specification (1) History · solidcraft
 BKS-SC-BMIRROR-HISTORY
 Create the native reflected body from the observed source, remove the source from final material and retain the mirror and remove features. Reject invalid or ambiguous observed result identities. Only the exact live result of the immediately preceding mirror of the removed source may also be reported changed, with no new body and no unrelated change.
 Realizes: SPEC-BMIRROR-HISTORY SPEC-BMIRROR-PLANE Verification evidence 11 obligations. A declaration is not proof of completeness.
-Intent Legacy unit 3 passed Reflect a translated Box across each named plane.
+Intent Frontend unit 3 passed Reflect a translated Box across each named plane.
 Acceptance criteria
 The neutral mirror intent, three independently expected origins, unchanged source and later move IR agree. Verification ID: VER-BMIRROR-INTENT
-Owner: unit.legacy
+Owner: unit.frontend
 Verifies: SPEC-BMIRROR-PLANE SPEC-BMIRROR-OWNER TEST-BMIRROR-INTENT
-tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[XY-expected0] — passed · Report tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[XZ-expected1] — passed · Report tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[YZ-expected2] — passed · Report Root Legacy unit 1 passed Author a Box and mirror it in root collection.
+tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[XY-expected0] — passed · Report tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[XZ-expected1] — passed · Report tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[YZ-expected2] — passed · Report Root Frontend unit 1 passed Author a Box and mirror it in root collection.
 Acceptance criteria
 Only the reflected root remains. Verification ID: VER-BMIRROR-ROOT
-Owner: unit.legacy
+Owner: unit.frontend
 Verifies: SPEC-BMIRROR-OWNER TEST-BMIRROR-ROOT
-tests/unit/test_mirror.py::test_mirror_replaces_root — passed · Report Invalid plane Legacy unit 1 passed Request a string instead of a named Plane.
+tests/unit/frontend/test_body_mirror_intent.py::test_mirror_replaces_root — passed · Report Invalid plane Frontend unit 1 passed Request a string instead of a named Plane.
 Acceptance criteria
 ForgeError names the named-plane requirement. Verification ID: VER-BMIRROR-INVALID-PLANE
-Owner: unit.legacy
+Owner: unit.frontend
 Verifies: SPEC-BMIRROR-PLANE TEST-BMIRROR-INVALID-PLANE
-tests/unit/test_mirror.py::test_invalid_mirror_plane — passed · Report Foreign owner Legacy unit 1 passed Try to mirror a body from another component.
+tests/unit/frontend/test_body_mirror_intent.py::test_invalid_mirror_plane — passed · Report Foreign owner Frontend unit 1 passed Try to mirror a body from another component.
 Acceptance criteria
 ForgeError names the same-component requirement. Verification ID: VER-BMIRROR-FOREIGN-OWNER
-Owner: unit.legacy
+Owner: unit.frontend
 Verifies: SPEC-BMIRROR-OWNER TEST-BMIRROR-FOREIGN-OWNER
-tests/unit/test_mirror.py::test_cross_component_mirror — passed · Report Bmirror invalid result Legacy unit 4 passed Execute four modified scripted native response fixtures.
+tests/unit/frontend/test_body_mirror_intent.py::test_cross_component_mirror — passed · Report Bmirror invalid result Source integration 4 passed Execute four modified scripted native response fixtures.
 Acceptance criteria
 ForgeError is raised for invalid created or removed body identities. This is simulated connector evidence, not native execution. Verification ID: VER-SC-BMIRROR-INVALID-RESULT
-Owner: unit.legacy
+Owner: integration.source
 Verifies: BKS-SC-BMIRROR-HISTORY TEST-SC-BMIRROR-INVALID-RESULT
-tests/unit/test_mirror.py::test_invalid_mirror_results[4-changes0] — passed · Report tests/unit/test_mirror.py::test_invalid_mirror_results[4-changes1] — passed · Report tests/unit/test_mirror.py::test_invalid_mirror_results[5-changes2] — passed · Report tests/unit/test_mirror.py::test_invalid_mirror_results[5-changes3] — passed · Report Bmirror native examples Legacy native 5 passed Execute the five retained native mirror examples, including asymmetric hole and downstream probe.
+tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[4-changes0] — passed · Report tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[4-changes1] — passed · Report tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[5-changes2] — passed · Report tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[5-changes3] — passed · Report Bmirror native examples Legacy native 5 passed Execute the five retained native mirror examples, including asymmetric hole and downstream probe.
 Acceptance criteria
 One closed body, exact independent bounds and volume, returned body identity and expected native mirror/remove command sequence agree. Two created native feature identities and exact command trace are retained. Verification ID: VER-SC-BMIRROR-NATIVE-EXAMPLES
 Owner: native.legacy
@@ -963,12 +963,12 @@ Acceptance criteria
 Occurrence placement stays unchanged and reflected local geometry is measured. No mapped existing test proves this independently. Verification ID: VER-BMIRROR-OCCURRENCE-PLACEMENT
 Owner: integration.forge
 Verifies: SPEC-BMIRROR-PLANE TEST-BMIRROR-OCCURRENCE-PLACEMENT
-tests/integration/forge/test_mirror_occurrence_native.py::test_mirror_inside_independently_placed_occurrences — passed · Report · Wire trace Dependent result Legacy unit 1 passed Validate a native remove observation with an exact surviving dependent mirror.
+tests/integration/forge/test_mirror_occurrence_native.py::test_mirror_inside_independently_placed_occurrences — passed · Report · Wire trace Dependent result Backend unit 1 passed Validate a native remove observation with an exact surviving dependent mirror.
 Acceptance criteria
 Accept only the known live mirror change; reject unrelated changed, removed or newly created bodies and invalid dependencies. Verification ID: VER-BMIRROR-DEPENDENT-RESULT
-Owner: unit.legacy
+Owner: unit.backend
 Verifies: BKS-SC-BMIRROR-HISTORY TEST-BMIRROR-DEPENDENT-RESULT
-tests/unit/test_backend.py::test_exact_dependent_mirror_remove_observation — passed · Report Dependent native Forge native 1 passed Reflect an offset parametric solid in a nested component with another live body and explicit appearance; reopen and edit thickness.
+tests/unit/backend/test_native_result_contracts.py::test_exact_dependent_mirror_remove_observation — passed · Report Dependent native Forge native 1 passed Reflect an offset parametric solid in a nested component with another live body and explicit appearance; reopen and edit thickness.
 Acceptance criteria
 The original source is removed, mirrored identity remains live, unrelated body is unchanged and independent volume and bounds agree after saved edits. Verification ID: VER-BMIRROR-DEPENDENT-NATIVE
 Owner: integration.forge
@@ -985,8 +985,8 @@ Owner: unit.backend
 Verifies: BKS-SC-BMIRROR-HISTORY TEST-BMIRROR-PURE-RESULT
 tests/unit/backend/test_native_result_contracts.py::test_dependent_mirror_removal_cannot_change_an_unrelated_body — passed · Report">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
-    <link href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+    <link href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
 
   
 
@@ -1111,7 +1111,17 @@ tests/unit/backend/test_native_result_contracts.py::test_dependent_mirror_remova
       href="/lib.py.cad.cbpf/api/components/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Components</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Component</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/drawings/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Drawing</span>
     </a>
   </div>
               
@@ -1173,6 +1183,16 @@ tests/unit/backend/test_native_result_contracts.py::test_dependent_mirror_remova
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">AxisLine</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/geometry/constructionplane/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ConstructionPlane</span>
     </a>
   </div>
               
@@ -1241,10 +1261,30 @@ tests/unit/backend/test_native_result_contracts.py::test_dependent_mirror_remova
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/materials/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Material</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/api/parameters/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Parameters</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/path-elements/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Path elements</span>
     </a>
   </div>
               
@@ -1294,7 +1334,7 @@ tests/unit/backend/test_native_result_contracts.py::test_dependent_mirror_remova
       href="/lib.py.cad.cbpf/api/shape2d/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Shape 2D</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Shape2D</span>
     </a>
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
@@ -1533,10 +1573,10 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
   
 
 <details class="forge-details">
-  <summary>Source and qualification · step0125</summary>
+  <summary>Source and qualification · step0137</summary>
   <div class="forge-details-body">
     <p>passed</p>
-    <p>Source revision: <code>2d129e2f296d9e218824bec5bba8e9fb6ac0bad0</code></p>
+    <p>Source revision: <code>02e316728cc0a35bb02a12c6a527f342ea24436b</code></p>
     
   </div>
 </details>
@@ -1626,7 +1666,7 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
   
   
   
-  <p>Reflect a shape across a named plane.</p>
+  <p>Reflect a body across a plane.</p>
   <p><a href="../transformations/mirror/">Detailed family reference</a></p>
   
     
@@ -1638,9 +1678,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
 </span></span></code></pre></div>
     
     
-      <p><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/mirror_shape/preview.png" alt="Native model preview" loading="lazy"></p>
+      <p><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/mirror_shape/preview.png" alt="Native model preview" loading="lazy"></p>
     
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/mirror_shape/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/mirror_shape/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/mirror_shape/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/mirror_shape/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/mirror_shape/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/mirror_shape/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/mirror_shape/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/mirror_shape/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/mirror_shape/session.json">Native session trace</a></li></ul>
   
   <h3 id="transformations-mirror-behavior">Expected behavior</h3>
   <table><thead><tr><th>Behavior</th><th>What Forge must do</th></tr></thead><tbody>
@@ -1697,7 +1737,7 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
 <details class="forge-record" id="ver-bmirror-intent">
   <summary>
     <span class="forge-record-title">Intent</span>
-    <span class="forge-record-owner">Legacy unit</span>
+    <span class="forge-record-owner">Frontend unit</span>
     <span class="forge-status forge-status-ok">3 passed</span>
   </summary>
   <div class="forge-record-body">
@@ -1705,20 +1745,20 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p><strong>Acceptance criteria</strong></p>
     <ul><li>The neutral mirror intent, three independently expected origins, unchanged source and later move IR agree.</li></ul>
     <p>Verification ID: <code>VER-BMIRROR-INTENT</code></p>
-    <p>Owner: <code>unit.legacy</code></p>
+    <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-BMIRROR-PLANE</code> <code>SPEC-BMIRROR-OWNER</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_mirror.py#L18"><code>TEST-BMIRROR-INTENT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_body_mirror_intent.py#L15"><code>TEST-BMIRROR-INTENT</code></a></p>
       
-      <ul><li><code>tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[XY-expected0]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[XY-expected0]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[XZ-expected1]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[XZ-expected1]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/test_mirror.py::test_mirror_origin_and_immutable_source[YZ-expected2]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/frontend/test_body_mirror_intent.py::test_mirror_origin_and_immutable_source[YZ-expected2]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
@@ -1755,7 +1795,7 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
 <details class="forge-record" id="ver-bmirror-root">
   <summary>
     <span class="forge-record-title">Root</span>
-    <span class="forge-record-owner">Legacy unit</span>
+    <span class="forge-record-owner">Frontend unit</span>
     <span class="forge-status forge-status-ok">1 passed</span>
   </summary>
   <div class="forge-record-body">
@@ -1763,12 +1803,12 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p><strong>Acceptance criteria</strong></p>
     <ul><li>Only the reflected root remains.</li></ul>
     <p>Verification ID: <code>VER-BMIRROR-ROOT</code></p>
-    <p>Owner: <code>unit.legacy</code></p>
+    <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-BMIRROR-OWNER</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_mirror.py#L30"><code>TEST-BMIRROR-ROOT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_body_mirror_intent.py#L33"><code>TEST-BMIRROR-ROOT</code></a></p>
       
-      <ul><li><code>tests/unit/test_mirror.py::test_mirror_replaces_root</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_body_mirror_intent.py::test_mirror_replaces_root</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
@@ -1805,7 +1845,7 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
 <details class="forge-record" id="ver-bmirror-invalid-plane">
   <summary>
     <span class="forge-record-title">Invalid plane</span>
-    <span class="forge-record-owner">Legacy unit</span>
+    <span class="forge-record-owner">Frontend unit</span>
     <span class="forge-status forge-status-ok">1 passed</span>
   </summary>
   <div class="forge-record-body">
@@ -1813,12 +1853,12 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p><strong>Acceptance criteria</strong></p>
     <ul><li>ForgeError names the named-plane requirement.</li></ul>
     <p>Verification ID: <code>VER-BMIRROR-INVALID-PLANE</code></p>
-    <p>Owner: <code>unit.legacy</code></p>
+    <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-BMIRROR-PLANE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_mirror.py#L38"><code>TEST-BMIRROR-INVALID-PLANE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_body_mirror_intent.py#L47"><code>TEST-BMIRROR-INVALID-PLANE</code></a></p>
       
-      <ul><li><code>tests/unit/test_mirror.py::test_invalid_mirror_plane</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_body_mirror_intent.py::test_invalid_mirror_plane</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
@@ -1855,7 +1895,7 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
 <details class="forge-record" id="ver-bmirror-foreign-owner">
   <summary>
     <span class="forge-record-title">Foreign owner</span>
-    <span class="forge-record-owner">Legacy unit</span>
+    <span class="forge-record-owner">Frontend unit</span>
     <span class="forge-status forge-status-ok">1 passed</span>
   </summary>
   <div class="forge-record-body">
@@ -1863,12 +1903,12 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p><strong>Acceptance criteria</strong></p>
     <ul><li>ForgeError names the same-component requirement.</li></ul>
     <p>Verification ID: <code>VER-BMIRROR-FOREIGN-OWNER</code></p>
-    <p>Owner: <code>unit.legacy</code></p>
+    <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-BMIRROR-OWNER</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_mirror.py#L44"><code>TEST-BMIRROR-FOREIGN-OWNER</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_body_mirror_intent.py#L59"><code>TEST-BMIRROR-FOREIGN-OWNER</code></a></p>
       
-      <ul><li><code>tests/unit/test_mirror.py::test_cross_component_mirror</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_body_mirror_intent.py::test_cross_component_mirror</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
@@ -1911,7 +1951,7 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
 <details class="forge-record" id="ver-sc-bmirror-invalid-result">
   <summary>
     <span class="forge-record-title">Bmirror invalid result</span>
-    <span class="forge-record-owner">Legacy unit</span>
+    <span class="forge-record-owner">Source integration</span>
     <span class="forge-status forge-status-ok">4 passed</span>
   </summary>
   <div class="forge-record-body">
@@ -1919,24 +1959,24 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p><strong>Acceptance criteria</strong></p>
     <ul><li>ForgeError is raised for invalid created or removed body identities. This is simulated connector evidence, not native execution.</li></ul>
     <p>Verification ID: <code>VER-SC-BMIRROR-INVALID-RESULT</code></p>
-    <p>Owner: <code>unit.legacy</code></p>
+    <p>Owner: <code>integration.source</code></p>
     <p>Verifies: <code>BKS-SC-BMIRROR-HISTORY</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_mirror.py#L66"><code>TEST-SC-BMIRROR-INVALID-RESULT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/source/test_body_transformations.py#L27"><code>TEST-SC-BMIRROR-INVALID-RESULT</code></a></p>
       
-      <ul><li><code>tests/unit/test_mirror.py::test_invalid_mirror_results[4-changes0]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[4-changes0]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/test_mirror.py::test_invalid_mirror_results[4-changes1]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[4-changes1]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/test_mirror.py::test_invalid_mirror_results[5-changes2]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[5-changes2]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/test_mirror.py::test_invalid_mirror_results[5-changes3]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/integration/source/test_body_transformations.py::test_invalid_mirror_results[5-changes3]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
@@ -1992,27 +2032,27 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>native.legacy</code></p>
     <p>Verifies: <code>SPEC-BMIRROR-PLANE</code> <code>SPEC-BMIRROR-HISTORY</code> <code>BKS-SC-BMIRROR-HISTORY</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/native_legacy/test_solidcraft.py#L459"><code>TEST-SC-BMIRROR-NATIVE-EXAMPLES</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/native_legacy/test_solidcraft.py#L459"><code>TEST-SC-BMIRROR-NATIVE-EXAMPLES</code></a></p>
       
-      <ul><li><code>tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_hole_probe-mirror_hole_probe/model.py-23497.345175425635-minimum10-maximum10-5]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_hole_probe-mirror_hole_probe/model.py-23497.345175425635-minimum10-maximum10-5]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/mirror_hole_probe/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/mirror_hole_probe/session.json">Wire trace</a>
 
-</li><li><code>tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_move-mirror_move/model.py-6000-minimum8-maximum8-4]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+</li><li><code>tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_move-mirror_move/model.py-6000-minimum8-maximum8-4]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/mirror_move/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/mirror_move/session.json">Wire trace</a>
 
-</li><li><code>tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_shape-mirror_shape/model.py-23497.345175425635-minimum9-maximum9-4]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+</li><li><code>tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_shape-mirror_shape/model.py-23497.345175425635-minimum9-maximum9-4]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/mirror_shape/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/mirror_shape/session.json">Wire trace</a>
 
-</li><li><code>tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_xy-mirror_xy/model.py-6000-minimum6-maximum6-3]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+</li><li><code>tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_xy-mirror_xy/model.py-6000-minimum6-maximum6-3]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/mirror_xy/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/mirror_xy/session.json">Wire trace</a>
 
-</li><li><code>tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_xz-mirror_xz/model.py-6000-minimum7-maximum7-3]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+</li><li><code>tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_xz-mirror_xz/model.py-6000-minimum7-maximum7-3]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/mirror_xz/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/mirror_xz/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -2058,11 +2098,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-BMIRROR-PLANE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_mirror_occurrence_native.py#L9"><code>TEST-BMIRROR-OCCURRENCE-PLACEMENT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_mirror_occurrence_native.py#L9"><code>TEST-BMIRROR-OCCURRENCE-PLACEMENT</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_mirror_inside_independently_placed_occurrences</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_mirror_inside_independently_placed_occurrences</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/mirror_occurrence_placement/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/mirror_occurrence_placement/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -2097,7 +2137,7 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
 <details class="forge-record" id="ver-bmirror-dependent-result">
   <summary>
     <span class="forge-record-title">Dependent result</span>
-    <span class="forge-record-owner">Legacy unit</span>
+    <span class="forge-record-owner">Backend unit</span>
     <span class="forge-status forge-status-ok">1 passed</span>
   </summary>
   <div class="forge-record-body">
@@ -2105,12 +2145,12 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p><strong>Acceptance criteria</strong></p>
     <ul><li>Accept only the known live mirror change; reject unrelated changed, removed or newly created bodies and invalid dependencies.</li></ul>
     <p>Verification ID: <code>VER-BMIRROR-DEPENDENT-RESULT</code></p>
-    <p>Owner: <code>unit.legacy</code></p>
+    <p>Owner: <code>unit.backend</code></p>
     <p>Verifies: <code>BKS-SC-BMIRROR-HISTORY</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_backend.py#L177"><code>TEST-BMIRROR-DEPENDENT-RESULT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/backend/test_native_result_contracts.py#L317"><code>TEST-BMIRROR-DEPENDENT-RESULT</code></a></p>
       
-      <ul><li><code>tests/unit/test_backend.py::test_exact_dependent_mirror_remove_observation</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/backend/test_native_result_contracts.py::test_exact_dependent_mirror_remove_observation</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
@@ -2158,11 +2198,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-BMIRROR-HISTORY</code> <code>BKS-SC-BMIRROR-HISTORY</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_mirror_occurrence_native.py#L67"><code>TEST-BMIRROR-DEPENDENT-NATIVE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_mirror_occurrence_native.py#L67"><code>TEST-BMIRROR-DEPENDENT-NATIVE</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_dependent_mirror_removal_with_appearance</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_dependent_mirror_removal_with_appearance</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/dependent_mirror_removal/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/dependent_mirror_removal/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/dependent_mirror_removal/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/dependent_mirror_removal/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -2208,9 +2248,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.backend</code></p>
     <p>Verifies: <code>BKS-SC-BMIRROR-HISTORY</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/backend/test_operation_plan_values.py#L25"><code>TEST-BMIRROR-EXACT-PLAN</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/backend/test_operation_plan_values.py#L25"><code>TEST-BMIRROR-EXACT-PLAN</code></a></p>
       
-      <ul><li><code>tests/unit/backend/test_operation_plan_values.py::test_named_mirror_plan_preserves_exact_source_and_survivor</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/backend/test_operation_plan_values.py::test_named_mirror_plan_preserves_exact_source_and_survivor</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
@@ -2258,9 +2298,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.backend</code></p>
     <p>Verifies: <code>BKS-SC-BMIRROR-HISTORY</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/backend/test_native_result_contracts.py#L125"><code>TEST-BMIRROR-PURE-RESULT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/backend/test_native_result_contracts.py#L126"><code>TEST-BMIRROR-PURE-RESULT</code></a></p>
       
-      <ul><li><code>tests/unit/backend/test_native_result_contracts.py::test_dependent_mirror_removal_cannot_change_an_unrelated_body</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/backend/test_native_result_contracts.py::test_dependent_mirror_removal_cannot_change_an_unrelated_body</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
@@ -2356,6 +2396,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
       
       
     
+      
+      
+    
   
   
 
@@ -2392,7 +2435,7 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
   
   
   
-  <p>Set the absolute origin; preserve orientation unless explicitly supplied.</p>
+  <p>Set an occurrence&#39;s absolute position in its parent.</p>
   <p><a href="../transformations/occurrence-placement/">Detailed family reference</a></p>
   
     
@@ -2413,9 +2456,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
 </span></span></code></pre></div>
     
     
-      <p><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/occurrence_placement/preview.png" alt="Native model preview" loading="lazy"></p>
+      <p><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/occurrence_placement/preview.png" alt="Native model preview" loading="lazy"></p>
     
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/occurrence_placement/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/occurrence_placement/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/occurrence_placement/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/occurrence_placement/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/occurrence_placement/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/occurrence_placement/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/occurrence_placement/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/occurrence_placement/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/occurrence_placement/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/occurrence_placement/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/occurrence_placement/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/occurrence_placement/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h3 id="transformations-occurrence-placement-behavior">Expected behavior</h3>
   <table><thead><tr><th>Behavior</th><th>What Forge must do</th></tr></thead><tbody>
@@ -2460,7 +2503,57 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
   </details>
   
   <h3 id="transformations-occurrence-placement-verification">Verification evidence</h3>
-  <p>14 obligations. A declaration is not proof of completeness.</p>
+  <p>15 obligations. A declaration is not proof of completeness.</p>
+  
+    
+
+
+  
+
+
+
+
+  
+  
+    
+  
+
+
+
+
+  
+
+
+
+
+  
+
+<details class="forge-record" id="ver-config-public-position">
+  <summary>
+    <span class="forge-record-title">Switch a display plate between saved positions</span>
+    <span class="forge-record-owner">Forge native</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body">
+    <p>Build the documented display assembly once, reopen and activate each native row.</p>
+    <p><strong>Acceptance criteria</strong></p>
+    <ul><li>Exactly two closed bodies retain volumes of 40000 and 8000 mm3 within 0.001 mm3.</li><li>The screen bounds remain fixed; the plate follows the Front, Rear, Below and Service Y/Z coordinates within 0.001 mm.</li><li>The same two child occurrence IDs persist, the native table matches every requested row, and Front is restored.</li><li>Save the native document, row previews and measured geometry evidence.</li></ul>
+    <p>Verification ID: <code>VER-CONFIG-PUBLIC-POSITION</code></p>
+    <p>Owner: <code>integration.forge</code></p>
+    <p>Verifies: <code>components.configure</code> <code>SPEC-CONFIG-ROWS</code> <code>SPEC-OCCURRENCE-EDITABLE-TRANSLATION</code> </p>
+    
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_configuration_native.py#L464"><code>TEST-CONFIG-PUBLIC-POSITION</code></a></p>
+      
+      <ul><li><code>tests/integration/forge/test_configuration_native.py::test_display_plate_configuration</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
+
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/configuration_position/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/configuration_position/session.json">Wire trace</a>
+
+</li></ul>
+      
+    
+  </div>
+</details>
+
   
     
 
@@ -2499,9 +2592,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.legacy</code></p>
     <p>Verifies: <code>SPEC-OCCURRENCE-EDITABLE-TRANSLATION</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_placement.py#L128"><code>TEST-OCCURRENCE-EDITABLE-IR</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/test_placement.py#L128"><code>TEST-OCCURRENCE-EDITABLE-IR</code></a></p>
       
-      <ul><li><code>tests/unit/test_placement.py::test_symbolic_occurrence_position_intent</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/test_placement.py::test_symbolic_occurrence_position_intent</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
@@ -2549,11 +2642,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-OCCURRENCE-EDITABLE-TRANSLATION</code> <code>BKS-SC-OCCURRENCE-EDITABLE-TRANSLATION</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_mirror_occurrence_native.py#L118"><code>TEST-OCCURRENCE-EDITABLE-NATIVE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_mirror_occurrence_native.py#L118"><code>TEST-OCCURRENCE-EDITABLE-NATIVE</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_first_editable_occurrence_placement</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_first_editable_occurrence_placement</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/editable_occurrence_placement/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/editable_occurrence_placement/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/editable_occurrence_placement/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/editable_occurrence_placement/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -2599,9 +2692,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.backend</code></p>
     <p>Verifies: <code>SPEC-OCCURRENCE-COPY-POSE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/backend/test_assembly_execution_planning.py#L15"><code>TEST-OCCURRENCE-COPY-POSE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/backend/test_assembly_execution_planning.py#L15"><code>TEST-OCCURRENCE-COPY-POSE</code></a></p>
       
-      <ul><li><code>tests/unit/backend/test_assembly_execution_planning.py::test_copy_pose_is_snapshotted_before_later_source_motion</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/backend/test_assembly_execution_planning.py::test_copy_pose_is_snapshotted_before_later_source_motion</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
@@ -2655,21 +2748,21 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.backend</code></p>
     <p>Verifies: <code>SPEC-OCCURRENCE-OWNERSHIP</code> <code>BKS-SC-OCCURRENCE-OWNERSHIP</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/backend/test_assembly_ownership.py#L63"><code>TEST-OCCURRENCE-OWNERSHIP</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/backend/test_assembly_ownership.py#L63"><code>TEST-OCCURRENCE-OWNERSHIP</code></a></p>
       
-      <ul><li><code>tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership[duplicate-body]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership[duplicate-body]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership[lost-copy]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership[lost-copy]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership[parent]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership[parent]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership[reparent]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_assembly_ownership.py::test_observed_tree_rejects_valid_reply_with_wrong_membership[reparent]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
@@ -2717,11 +2810,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-OCCURRENCE-OWNERSHIP</code> <code>BKS-SC-OCCURRENCE-REALIZATION-ORDER</code> <code>BKS-SC-OCCURRENCE-OWNERSHIP</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_mirror_occurrence_native.py#L172"><code>TEST-OCCURRENCE-DEFERRED-NATIVE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_mirror_occurrence_native.py#L172"><code>TEST-OCCURRENCE-DEFERRED-NATIVE</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_interleaved_nested_mirror_copy</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_interleaved_nested_mirror_copy</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/interleaved_nested_mirror_copy/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/interleaved_nested_mirror_copy/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/interleaved_nested_mirror_copy/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/interleaved_nested_mirror_copy/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -2767,11 +2860,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-OCCURRENCE-COPY-POSE</code> <code>BKS-SC-OCCURRENCE-REALIZATION-ORDER</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_mirror_occurrence_native.py#L281"><code>TEST-OCCURRENCE-COPY-INHERITED-NATIVE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_mirror_occurrence_native.py#L281"><code>TEST-OCCURRENCE-COPY-INHERITED-NATIVE</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_untouched_linked_copy_keeps_earlier_pose</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_untouched_linked_copy_keeps_earlier_pose</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/untouched_linked_copy_pose/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/untouched_linked_copy_pose/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/untouched_linked_copy_pose/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/untouched_linked_copy_pose/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -2821,19 +2914,19 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>BKS-SC-OCCURRENCE-REALIZATION-ORDER</code> <code>SPEC-OCCURRENCE-OWNERSHIP</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_mirror_occurrence_native.py#L352"><code>TEST-OCCURRENCE-COPY-ORDER</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_mirror_occurrence_native.py#L352"><code>TEST-OCCURRENCE-COPY-ORDER</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[after-copy]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[after-copy]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/unrelated_copy_after-copy/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/unrelated_copy_after-copy/session.json">Wire trace</a>
 
-</li><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[before-copy]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+</li><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[before-copy]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/unrelated_copy_before-copy/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/unrelated_copy_before-copy/session.json">Wire trace</a>
 
-</li><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[before-definition]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+</li><li><code>tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[before-definition]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/unrelated_copy_before-definition/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/unrelated_copy_before-definition/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -2879,9 +2972,9 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.frontend</code></p>
     <p>Verifies: <code>SPEC-OCCURRENCE-INSTANCE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/frontend/test_component_instances.py#L22"><code>TEST-OCCURRENCE-INSTANCE-REUSE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_component_instances.py#L22"><code>TEST-OCCURRENCE-INSTANCE-REUSE</code></a></p>
       
-      <ul><li><code>tests/unit/frontend/test_component_instances.py::test_instances_share_canonical_arguments_but_not_placement</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/frontend/test_component_instances.py::test_instances_share_canonical_arguments_but_not_placement</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
@@ -2929,11 +3022,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-OCCURRENCE-INSTANCE</code> <code>BKS-SC-OCCURRENCE-INSTANCE</code> <code>SPEC-PRES-IMMUTABLE-FACTORY</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_component_instances_native.py#L11"><code>TEST-OCCURRENCE-INSTANCE-NATIVE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_component_instances_native.py#L11"><code>TEST-OCCURRENCE-INSTANCE-NATIVE</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_component_instances_native.py::test_fresh_mirrored_instances_and_variants</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-4/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_component_instances_native.py::test_fresh_mirrored_instances_and_variants</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/fresh_mirrored_instances/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/fresh_mirrored_instances/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/fresh_mirrored_instances/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/fresh_mirrored_instances/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -2979,11 +3072,11 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.forge</code></p>
     <p>Verifies: <code>SPEC-OCCURRENCE-INSTANCE</code> <code>BKS-SC-OCCURRENCE-INSTANCE</code> <code>SPEC-OCCURRENCE-EDITABLE-TRANSLATION</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_component_instances_native.py#L70"><code>TEST-OCCURRENCE-INSTANCE-EDITABLE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_component_instances_native.py#L70"><code>TEST-OCCURRENCE-INSTANCE-EDITABLE</code></a></p>
       
-      <ul><li><code>tests/integration/forge/test_component_instances_native.py::test_fresh_instances_after_editable_pose_and_atomic_edits</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-4/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/forge/test_component_instances_native.py::test_fresh_instances_after_editable_pose_and_atomic_edits</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/fresh_editable_instances/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/fresh_editable_instances/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/fresh_editable_instances/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/fresh_editable_instances/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -3074,96 +3167,96 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.source</code></p>
     <p>Verifies: <code>SPEC-OCCURRENCE-REVOLUTE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/source/test_hinge_source.py#L17"><code>TEST-HINGE-SOURCE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/source/test_hinge_source.py#L17"><code>TEST-HINGE-SOURCE</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_hinge_source.py::test_hinge_source[False]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_hinge_source.py::test_hinge_source[False]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_source[True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_source[True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
 </li></ul>
       
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/source/test_hinge_source.py#L72"><code>TEST-HINGE-INVALID</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/source/test_hinge_source.py#L72"><code>TEST-HINGE-INVALID</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_hinge_source.py::test_hinge_invalid_source[HingeLeaf(name=&#34;LeafB&#34;).attach(-HingeLeaf(name=&#34;LeafB&#34;).move(x=2).attach(]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_hinge_source.py::test_hinge_invalid_source[HingeLeaf(name=&#34;LeafB&#34;).attach(-HingeLeaf(name=&#34;LeafB&#34;).move(x=2).attach(]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_invalid_source[kind=&#34;revolute&#34;-kind=&#34;rigid&#34;]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_invalid_source[kind=&#34;revolute&#34;-kind=&#34;rigid&#34;]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_invalid_source[model = leaf_a &#43; leaf_b-leaf_b.move(x=5)\nmodel = leaf_a &#43; leaf_b]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_invalid_source[model = leaf_a &#43; leaf_b-leaf_b.move(x=5)\nmodel = leaf_a &#43; leaf_b]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_invalid_source[model = leaf_a &#43; leaf_b-model = leaf_b]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_invalid_source[model = leaf_a &#43; leaf_b-model = leaf_b]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_invalid_source[parent=&#34;hinge_axis&#34;-parent=&#34;missing&#34;]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_invalid_source[parent=&#34;hinge_axis&#34;-parent=&#34;missing&#34;]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_invalid_source[value=60-value=181]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_invalid_source[value=60-value=181]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_invalid_source[z=(-1, 0, 0)-z=(0, 0, 0)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_invalid_source[z=(-1, 0, 0)-z=(0, 0, 0)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
 </li></ul>
       
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/source/test_hinge_source.py#L84"><code>TEST-HINGE-EXPLICIT</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/source/test_hinge_source.py#L84"><code>TEST-HINGE-EXPLICIT</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_hinge_source.py::test_hinge_explicit_frames[False]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_hinge_source.py::test_hinge_explicit_frames[False]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_explicit_frames[True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_explicit_frames[True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
 </li></ul>
       
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/source/test_hinge_source.py#L123"><code>TEST-HINGE-BAD-FRAME</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/source/test_hinge_source.py#L123"><code>TEST-HINGE-BAD-FRAME</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[limits=(0, 180)-limits=(0, float(&#39;nan&#39;))]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[limits=(0, 180)-limits=(0, float(&#39;nan&#39;))]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[limits=(0, 180)-limits=(180, 0)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[limits=(0, 180)-limits=(180, 0)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[name=&#34;Hinge&#34;-name=&#34; &#34;]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[name=&#34;Hinge&#34;-name=&#34; &#34;]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[origin=(0, 33, 4)-origin=(0, True, 4)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[origin=(0, 33, 4)-origin=(0, True, 4)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[value=60-value=True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[value=60-value=True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[value=60-value=float(&#39;inf&#39;)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[value=60-value=float(&#39;inf&#39;)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[x=(0, 0, -1)-x=(1, 0, 0)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[x=(0, 0, -1)-x=(1, 0, 0)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[z=(-1, 0, 0)-z=(2, 0, 0)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_source.py::test_hinge_rejects_bad_frame_or_angle[z=(-1, 0, 0)-z=(2, 0, 0)]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
@@ -3213,15 +3306,15 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.backend.solidcraft</code></p>
     <p>Verifies: <code>SPEC-OCCURRENCE-REVOLUTE</code> <code>BKS-SC-OCCURRENCE-REVOLUTE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/backend/solidcraft/test_adapter_hinge.py#L21"><code>TEST-HINGE-NATIVE</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/backend/solidcraft/test_adapter_hinge.py#L21"><code>TEST-HINGE-NATIVE</code></a></p>
       
-      <ul><li><code>tests/integration/backend/solidcraft/test_adapter_hinge.py::test_native_hinge_motion[False]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+      <ul><li><code>tests/integration/backend/solidcraft/test_adapter_hinge.py::test_native_hinge_motion[False]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hinge/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hinge/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hinge/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hinge/session.json">Wire trace</a>
 
-</li><li><code>tests/integration/backend/solidcraft/test_adapter_hinge.py::test_native_hinge_motion[True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml">Report</a>
+</li><li><code>tests/integration/backend/solidcraft/test_adapter_hinge.py::test_native_hinge_motion[True]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hinge_linked/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hinge_linked/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hinge_linked/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hinge_linked/session.json">Wire trace</a>
 
 </li></ul>
       
@@ -3277,29 +3370,29 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>integration.source</code></p>
     <p>Verifies: <code>SPEC-OCCURRENCE-REVOLUTE</code> <code>BKS-SC-OCCURRENCE-REVOLUTE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/source/test_hinge_stub.py#L19"><code>TEST-HINGE-STUB</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/source/test_hinge_stub.py#L19"><code>TEST-HINGE-STUB</code></a></p>
       
-      <ul><li><code>tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub[explicit-hinge]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+      <ul><li><code>tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub[explicit-hinge]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub[explicit-hinge_linked]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub[explicit-hinge_linked]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub[imported-hinge]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub[imported-hinge]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub[imported-hinge_linked]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub[imported-hinge_linked]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub[local-hinge]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub[local-hinge]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
-</li><li><code>tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub[local-hinge_linked]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/integration.xml">Report</a>
+</li><li><code>tests/integration/source/test_hinge_stub.py::test_hinge_source_to_stub[local-hinge_linked]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml">Report</a>
 
 
 
@@ -3363,41 +3456,41 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     <p>Owner: <code>unit.backend</code></p>
     <p>Verifies: <code>SPEC-OCCURRENCE-REVOLUTE</code> <code>BKS-SC-OCCURRENCE-REVOLUTE</code> </p>
     
-      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/backend/test_joint_binding.py#L31"><code>TEST-HINGE-BINDING</code></a></p>
+      <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/backend/test_joint_binding.py#L31"><code>TEST-HINGE-BINDING</code></a></p>
       
-      <ul><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[None]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+      <ul><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[None]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[angle]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[angle]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[dof]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[dof]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[endpoint]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[endpoint]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[grounding]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[grounding]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[joint_id]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[joint_id]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[limits]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[limits]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[snap]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[snap]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
-</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[suppressed]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml">Report</a>
+</li><li><code>tests/unit/backend/test_joint_binding.py::test_exact_joint_binding_at_nested_world_poses[suppressed]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml">Report</a>
 
 
 
@@ -3527,7 +3620,7 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.b78e1ae84fd2afd2f84c1b0d8970a2a4eb8c9ce0ae10a3f9f6fb38d60be6dbb2.js" integrity="sha256-t44a6E/Sr9L4TBsNiXCipOuMnOCuEKP59vs41gvm27I="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.e1d7d234e2ebd8b6cd47e73643c6ec24d255b6de208481ffea898869997c8a21.js" integrity="sha256-4dfSNOLr2LbNR&#43;c2Q8bsJNJVtt4ghIH/6omIaZl8iiE="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

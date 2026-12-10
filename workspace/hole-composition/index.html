@@ -10,35 +10,35 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>Copy, rotate and place a hole composition – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
-Author one reusable pair.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Position and reuse a pair of holes 10 mm apart.
 Model source examples/hole_composition/model.py
-from cbpf import Box, Hole, Vector seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) &#43; Hole( d=6, direction=Vector(0, 0, -1) ).at(10, 0, 0) model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rotate(z=90).move(x=5) Model parameters Declared parameters from the expected model IR; not measured backend values.
+from cbpf import Axis, Box, Hole seat = Hole(d=6, direction=-Axis.Z).at(0, 0, 0) &#43; Hole(d=6, direction=-Axis.Z).at( 10, 0, 0 ) model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rotate(z=90).move(x=5) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 5, 5, 5 ], &#34;options&#34;: null, &#34;source&#34;: { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 5, -5, 5 ], &#34;options&#34;: null, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23434.513322353836 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23434.513322353836 } ], &#34;execution_id&#34;: &#34;6732b5fc-e99a-41b3-87a9-298080cb68d5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
-Related record Overview API Reference Composition Compose two placed holes into an ordered, reusable drilling intent.
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23434.513322353836 } ], &#34;execution_id&#34;: &#34;877ba335-0398-4757-9844-77b5fa6d5c49&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
+Related record Overview API Reference Composition Combine placed holes into an ordered group for reuse.
 a &#43; b
-Compose two placed holes into an ordered, reusable drilling intent. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Use &#43; between two freely placed holes or groups to form one reusable group. Holes retain their order, and the first entry is the reference point for subsequent positioning and rotation. The original operands are unchanged. Use the resulting group with &#43; on a body to drill the holes in order. The group itself does not create material or remove material before application. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 Parameters a · PlacedHole First placed operation; determines pivot. b · PlacedHole Next placed operation or composition. Full API Reference
-copy Copy the complete ordered drilling intent with independent operation identities.
+copy Copy a placed hole or group of holes.
 placed_hole.copy()
-Copy the complete ordered drilling intent with independent operation identities. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Create an independent copy of a freely placed hole or ordered group of holes. Entry positions, drilling directions and parameter dependencies are retained. The original remains unchanged and each copied hole has its own operation identity. Apply the copy to a body using &#43; when it is positioned correctly. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 Full API Reference
-move Translate all entry points relatively without changing drill directions.
+move Translate hole entry points without changing drilling directions.
 placed_hole.move(x=0, y=0, z=0)
-Translate all entry points relatively without changing drill directions. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Move all entries of a freely placed hole or group by the specified X, Y and Z displacements in the owning coordinate system. Relative spacing and drilling directions remain unchanged. The original hole or group is unchanged. Apply the moved hole or group to a body using &#43;. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 Parameters x · Scalar Relative X displacement in mm. y · Scalar Relative Y displacement in mm. z · Scalar Relative Z displacement in mm. Full API Reference
-at Place the first entry at an absolute owner-coordinate point.
+at Move the first hole entry to an absolute position.
 placed_hole.at(x, y, z)
-Place the first entry at an absolute owner-coordinate point. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Set the first entry of a freely placed hole or group of holes to the specified XYZ coordinates in the owning coordinate system. Other entries retain their positions relative to the first. The original hole or group is unchanged. The new hole or group does not remove material until it is added to a receiving body with &#43;. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 Parameters x · Scalar Absolute X coordinate in mm. y · Scalar Absolute Y coordinate in mm. z · Scalar Absolute Z coordinate in mm. Full API Reference
-rotate Rotate all entries and drill directions about the first entry in XYZ order.
+rotate Rotate hole entries and drilling directions around the first entry.
 placed_hole.rotate(axis=None, angle=None, *, x=None, y=None, z=None)
-Rotate all entries and drill directions about the first entry in XYZ order. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
-Parameters axis · Axis | None Principal owner axis. angle · float | None Fixed degrees with axis. x · float | None Fixed degrees around owner X. y · float | None Fixed degrees around owner Y. z · float | None Fixed degrees around owner Z. Full API Reference
+Rotate a freely placed hole or group about its first entry. The first entry stays fixed, and other entries and all drilling directions rotate with it. When multiple angles are supplied, the rotations are applied in X, Y and Z order in the owning coordinate system. The original hole or group is unchanged. Specify either a principal axis and angle or the individual axis angles in degrees. Apply the resulting hole or group to a body using &#43;. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
+Parameters axis · Axis | None Principal axis in the owning coordinate system. angle · float | None Fixed rotation angle in degrees about axis. x · float | None Fixed rotation angle in degrees about the owning X axis. y · float | None Fixed rotation angle in degrees about the owning Y axis. z · float | None Fixed rotation angle in degrees about the owning Z axis. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-SC-HOLE-PUBLIC-EXAMPLE Execute the documented reusable pair example.
 Acceptance criteria IR equals the committed expected IR. One closed named body has the expected analytic volume and two exact drilling positions. Linked specifications and requirements BKS-SC-HOLE-ORDERED-NATIVE — Execute ordered native solid.hole operations on the same material receiver with transformed drill directions and editable dependencies, not solid.combine.
@@ -46,26 +46,16 @@ SPEC-HOLE-COMPOSITION-ORDER — Preserve the authored order and original operand
 SPEC-HOLE-ROTATION — Rotate entries and explicit drill directions about the first entry in XYZ order without modifying the original.
 SPEC-HOLE-PARAMETERS — Retain editable positions, dimensions and options when transforming or applying drilling intent; rotation angles are fixed numeric values.
 Direct verification targets: BKS-SC-HOLE-ORDERED-NATIVE
-Parent requirements (refines): REQ-014 REQ-010 REQ-013 . These are traceability links, not claims of complete requirement satisfaction. Read the pinned requirement definitions.
+No parent requirement link in the projected specifications.
 Observed cases for this example TEST-SC-HOLE-PUBLIC-EXAMPLE · Test source
 tests/integration/forge/test_hole_composition_native.py::test_native_hole_composition_documented_example — passed · Report · Wire trace Find in Verification Matrix
 Linked specifications BKS-SC-HOLE-ORDERED-NATIVE Execute ordered native solid.hole operations on the same material receiver with transformed drill directions and editable dependencies, not solid.combine.
 Realizes: SPEC-HOLE-COMPOSITION-ORDER SPEC-HOLE-ROTATION SPEC-HOLE-PARAMETERS SPEC-HOLE-COMPOSITION-ORDER Preserve the authored order and original operands; apply the drilling intent only when added to a material receiver.
-Refines: REQ-014 Full specification
+Full specification
 SPEC-HOLE-ROTATION Rotate entries and explicit drill directions about the first entry in XYZ order without modifying the original.
-Refines: REQ-010 Full specification
+Full specification
 SPEC-HOLE-PARAMETERS Retain editable positions, dimensions and options when transforming or applying drilling intent; rotation angles are fixed numeric values.
-Refines: REQ-013 Full specification
-Linked requirements These are parent requirements of linked specifications; this is not proof of complete requirement satisfaction.
-REQ-010 — Transformations First proof: S4/S5&#43;
-Acceptance criterion Verify relative translation intent and actual geometry; Box defaults to centered XYZ.
-Pinned requirements source
-REQ-013 — Parametric modeling First proof: Later
-Acceptance criterion Change a parameter and verify dependent geometry.
-Pinned requirements source
-REQ-014 — Feature history First proof: Later
-Acceptance criterion Preserve ordered model intent and distinguish feature identity from backend handles.
-Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/workspace/hole-composition/" itemprop="url" />
+Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/workspace/hole-composition/" itemprop="url" />
 
 <meta property="og:title" content="Copy, rotate and place a hole composition">
 <meta
@@ -78,6 +68,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
     
       
         
+          
+            
           
             
           
@@ -154,6 +146,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               Arbitrary direction
             
           
@@ -183,6 +179,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Cylinder Z
+            
+          
             
           
             
@@ -322,6 +320,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               Simple box
             
           
@@ -384,7 +386,7 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-              TaperedBox example
+              Rectangular solid with tapered top
             
           
             
@@ -398,15 +400,15 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-              OvalTube example
+              Elliptical tube
             
           
             
-              RectTube example
+              Rectangular tube
             
           
             
-              Tube example
+              Circular tube
             
           
             
@@ -457,6 +459,14 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               SlotCenterToCenter2D cut in plate
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -640,11 +650,13 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-              profile_grid_exclude
+          
+            
+              Cut the grid except selected circular regions
             
           
             
-              profile_grid_select
+              Cut only two selected circular regions
             
           
             
@@ -670,7 +682,9 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-              Individual native corner radii
+          
+            
+              Individual corner radii
             
           
             
@@ -727,6 +741,320 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Raised editable text
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        
+      
+        
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Reusable angled sketch support
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -846,39 +1174,47 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-              extrude_cut
+          
             
           
             
-              extrude_intersection
+          
             
           
             
-              extrude_interval
+              Remove material with an extruded profile
             
           
             
-              extrude_negative
+              Retain the overlapping volume of two solids
             
           
             
-              extrude_positive
+              Extrusion between two signed extent bounds
             
           
             
-              extrude_symmetric
+              Extrusion in the negative direction
             
           
             
-              extrude_tube
+              Extrusion in the positive direction
             
           
             
-              extrude_union
+              Symmetric extrusion about the sketch plane
             
           
             
-              extrude_xz
+              Tube extruded from two concentric circles
+            
+          
+            
+              Join an extruded profile to a body
+            
+          
+            
+              Extrusion from the XZ sketch plane
             
           
             
@@ -886,7 +1222,7 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-              Native planar face selection
+              Planar face selection
             
           
             
@@ -914,21 +1250,21 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-              hole_counterbore
+              Counterbored hole
             
           
             
-              hole_countersink
+              Countersunk hole
             
           
             
           
             
-              hole_simple
+              Drilled hole
             
           
             
-              hole_threaded
+              Tapped hole
             
           
             
@@ -1002,6 +1338,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+              Positioned cylinder
+            
+          
+            
               Material and independent appearance
             
           
@@ -1019,6 +1359,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Plate with a hole
+            
+          
             
           
             
@@ -1156,7 +1498,13 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
               composite intersect
+            
+          
+            
+          
             
           
             
@@ -1187,6 +1535,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Cut 2D
+            
+          
             
           
             
@@ -1315,6 +1665,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Overlapping boxes
+            
+          
+            
+          
             
           
             
@@ -1502,6 +1856,12 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
+          
+            
               Direct consumer Plate
             
           
@@ -1509,6 +1869,8 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Independent rounded contours
+            
+          
             
           
             
@@ -1684,6 +2046,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
               circular pattern
             
           
@@ -1728,7 +2094,7 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-              Mirror sketch curves with native symmetry constraints.
+              Create linked reflected sketch curves.
             
           
             
@@ -1854,7 +2220,17 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-              Dimensioned constant in native pattern count and spacing
+          
+            
+          
+            
+          
+            
+              Editable compensated dimensions
+            
+          
+            
+              Fixed dimension used for pattern count and spacing
             
           
             
@@ -1962,7 +2338,7 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-              Native mathematical dependencies
+              Mathematical relationships between parameters
             
           
             
@@ -1977,6 +2353,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Editable polygon width and corner radius
+            
+          
+            
+          
             
           
             
@@ -2142,6 +2522,16 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+              Component profile and explicit compensated width
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -2220,11 +2610,11 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-              Native Hinge
+              Hinge with revolute joint
             
           
             
-              Linked native Hinge
+              Linked hinge with revolute joint
             
           
             
@@ -2275,6 +2665,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
               Ordered occurrence placement
+            
+          
+            
+          
             
           
             
@@ -2474,7 +2868,15 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
+          
+            
               Explicit oblique sketch frame
+            
+          
             
           
             
@@ -2626,7 +3028,11 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-              Parametric bottom anchor (consumer regression)
+              Resize a box from its bottom face
+            
+          
+            
+          
             
           
             
@@ -2912,6 +3318,14 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Nested named components
             
           
@@ -3049,6 +3463,10 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
           
+            
+          
+            
+          
         
       
         
@@ -3103,6 +3521,16 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
           
             
           
+            
+          
+            
+          
+            
+              Optional front and rear display plates
+            
+          
+            
+              Display plate positions
             
           
             
@@ -3236,7 +3664,13 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-              Optional native cut
+          
+            
+              Optional cut
+            
+          
+            
+          
             
           
             
@@ -3358,6 +3792,18 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
         
       
         
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -3616,7 +4062,7 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
             
           
             
-              Native fold
+              Sheet-metal fold
             
           
             
@@ -3672,6 +4118,18 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
         
       
         
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -4029,9 +4487,27 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
     
   
     
+      
+      
+        
+          
+        
+      
+    
   
     
   
+    
+  
+    
+  
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -4136,15 +4612,11 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
       
         
           
-            
-          
         
       
     
       
         
-          
-            
           
         
       
@@ -4154,17 +4626,29 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
       
         
           
-            
-          
         
       
     
       
         
           
-            
-          
         
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -4420,17 +4904,17 @@ Pinned requirements source" /><link rel="canonical" href="https://brainboxemb.gi
     
       
         Authored API example description (exact same model source):
-        Author one reusable pair.
+        Position and reuse a pair of holes 10 mm apart.
       
     
   
   Model source
   examples/hole_composition/model.py
-  from cbpf import Box, Hole, Vector
+  from cbpf import Axis, Box, Hole
 
-seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) &#43; Hole(
-    d=6, direction=Vector(0, 0, -1)
-).at(10, 0, 0)
+seat = Hole(d=6, direction=-Axis.Z).at(0, 0, 0) &#43; Hole(d=6, direction=-Axis.Z).at(
+    10, 0, 0
+)
 model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)
 
   Model parameters
@@ -4558,7 +5042,7 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
       &#34;volume_mm3&#34;: 23434.513322353836
     }
   ],
-  &#34;execution_id&#34;: &#34;6732b5fc-e99a-41b3-87a9-298080cb68d5&#34;,
+  &#34;execution_id&#34;: &#34;877ba335-0398-4757-9844-77b5fa6d5c49&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4568,8 +5052,8 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0125 · passed
-  Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
+  step0137 · passed
+  Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
   
   
 
@@ -4595,9 +5079,13 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
     
     
     Composition
-      Compose two placed holes into an ordered, reusable drilling intent.
+      Combine placed holes into an ordered group for reuse.
       a &#43; b
-      Compose two placed holes into an ordered, reusable drilling intent. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+      Use &#43; between two freely placed holes or groups to form one reusable group. Holes retain their order, and the first entry is the reference point for subsequent positioning and rotation. The original operands are unchanged.
+
+Use the resulting group with &#43; on a body to drill the holes in order. The group itself does not create material or remove material before application.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
       
         Parameters
         a · PlacedHoleFirst placed operation; determines pivot.b · PlacedHoleNext placed operation or composition.
@@ -4610,9 +5098,13 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
     
     
     copy
-      Copy the complete ordered drilling intent with independent operation identities.
+      Copy a placed hole or group of holes.
       placed_hole.copy()
-      Copy the complete ordered drilling intent with independent operation identities. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+      Create an independent copy of a freely placed hole or ordered group of holes. Entry positions, drilling directions and parameter dependencies are retained. The original remains unchanged and each copied hole has its own operation identity.
+
+Apply the copy to a body using &#43; when it is positioned correctly.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
       
       Full API Reference
     
@@ -4622,9 +5114,13 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
     
     
     move
-      Translate all entry points relatively without changing drill directions.
+      Translate hole entry points without changing drilling directions.
       placed_hole.move(x=0, y=0, z=0)
-      Translate all entry points relatively without changing drill directions. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+      Move all entries of a freely placed hole or group by the specified X, Y and Z displacements in the owning coordinate system. Relative spacing and drilling directions remain unchanged. The original hole or group is unchanged.
+
+Apply the moved hole or group to a body using &#43;.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
       
         Parameters
         x · ScalarRelative X displacement in mm.y · ScalarRelative Y displacement in mm.z · ScalarRelative Z displacement in mm.
@@ -4637,9 +5133,13 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
     
     
     at
-      Place the first entry at an absolute owner-coordinate point.
+      Move the first hole entry to an absolute position.
       placed_hole.at(x, y, z)
-      Place the first entry at an absolute owner-coordinate point. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+      Set the first entry of a freely placed hole or group of holes to the specified XYZ coordinates in the owning coordinate system. Other entries retain their positions relative to the first. The original hole or group is unchanged.
+
+The new hole or group does not remove material until it is added to a receiving body with &#43;.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
       
         Parameters
         x · ScalarAbsolute X coordinate in mm.y · ScalarAbsolute Y coordinate in mm.z · ScalarAbsolute Z coordinate in mm.
@@ -4652,12 +5152,16 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
     
     
     rotate
-      Rotate all entries and drill directions about the first entry in XYZ order.
+      Rotate hole entries and drilling directions around the first entry.
       placed_hole.rotate(axis=None, angle=None, *, x=None, y=None, z=None)
-      Rotate all entries and drill directions about the first entry in XYZ order. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+      Rotate a freely placed hole or group about its first entry. The first entry stays fixed, and other entries and all drilling directions rotate with it. When multiple angles are supplied, the rotations are applied in X, Y and Z order in the owning coordinate system. The original hole or group is unchanged.
+
+Specify either a principal axis and angle or the individual axis angles in degrees. Apply the resulting hole or group to a body using &#43;.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
       
         Parameters
-        axis · Axis | NonePrincipal owner axis.angle · float | NoneFixed degrees with axis.x · float | NoneFixed degrees around owner X.y · float | NoneFixed degrees around owner Y.z · float | NoneFixed degrees around owner Z.
+        axis · Axis | NonePrincipal axis in the owning coordinate system.angle · float | NoneFixed rotation angle in degrees about axis.x · float | NoneFixed rotation angle in degrees about the owning X axis.y · float | NoneFixed rotation angle in degrees about the owning Y axis.z · float | NoneFixed rotation angle in degrees about the owning Z axis.
       
       Full API Reference
     
@@ -4680,6 +5184,14 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
             IR equals the committed expected IR.One closed named body has the expected analytic volume and two exact drilling positions.
             Linked specifications and requirements
             
+            
+              
+            
+              
+            
+              
+            
+              
             
               
             
@@ -4826,83 +5338,15 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
             
-              
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -4916,8 +5360,6 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
                 
               
             
-              
-                
               
                 
               
@@ -4955,6 +5397,114 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
               
                 
               
+            
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -5004,6 +5554,8 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
                 
               
             
+              
+                
               
                 
               
@@ -5058,26 +5610,6 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
               
                 
               
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
                 
               
             
@@ -5092,9 +5624,37 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
                 
               
             
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
               
                 
               
@@ -5145,7 +5705,7 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
             
             Direct verification targets: BKS-SC-HOLE-ORDERED-NATIVE
             
-              Parent requirements (refines): REQ-014 REQ-010 REQ-013 . These are traceability links, not claims of complete requirement satisfaction. Read the pinned requirement definitions.
+              No parent requirement link in the projected specifications.
             
             Observed cases for this example
             
@@ -5166,6 +5726,14 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
   
   
     Linked specifications
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -5315,6 +5883,134 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -5353,96 +6049,6 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
       
         
       
-    
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -5492,6 +6098,8 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
         
       
     
+      
+        
       
         
       
@@ -5505,7 +6113,7 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
           
             SPEC-HOLE-COMPOSITION-ORDER
             Preserve the authored order and original operands; apply the drilling intent only when added to a material receiver.
-            Refines: REQ-014 
+            
             Full specification
           
         
@@ -5516,7 +6124,7 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
           
             SPEC-HOLE-ROTATION
             Rotate entries and explicit drill directions about the first entry in XYZ order without modifying the original.
-            Refines: REQ-010 
+            
             Full specification
           
         
@@ -5525,7 +6133,7 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
           
             SPEC-HOLE-PARAMETERS
             Retain editable positions, dimensions and options when transforming or applying drilling intent; rotation angles are fixed numeric values.
-            Refines: REQ-013 
+            
             Full specification
           
         
@@ -5558,26 +6166,6 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
       
         
       
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -5592,9 +6180,37 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
       
         
       
+    
+      
+        
+      
+        
+      
+        
+      
         
       
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
       
         
       
@@ -5642,46 +6258,6 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
       
     
   
-  
-    Linked requirements
-    These are parent requirements of linked specifications; this is not proof of complete requirement satisfaction.
-    
-      
-      
-      
-        REQ-010 — Transformations
-        
-          First proof: S4/S5&#43;
-          Acceptance criterion
-          Verify relative translation intent and actual geometry; Box defaults to centered XYZ.
-        
-        Pinned requirements source
-      
-    
-      
-      
-      
-        REQ-013 — Parametric modeling
-        
-          First proof: Later
-          Acceptance criterion
-          Change a parameter and verify dependent geometry.
-        
-        Pinned requirements source
-      
-    
-      
-      
-      
-        REQ-014 — Feature history
-        
-          First proof: Later
-          Acceptance criterion
-          Preserve ordered model intent and distinguish feature identity from backend handles.
-        
-        Pinned requirements source
-      
-    
   
 
 
@@ -5701,35 +6277,35 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rot
 
 	<meta itemprop="name" content="Copy, rotate and place a hole composition">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
-Author one reusable pair.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Position and reuse a pair of holes 10 mm apart.
 Model source examples/hole_composition/model.py
-from cbpf import Box, Hole, Vector seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) &#43; Hole( d=6, direction=Vector(0, 0, -1) ).at(10, 0, 0) model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rotate(z=90).move(x=5) Model parameters Declared parameters from the expected model IR; not measured backend values.
+from cbpf import Axis, Box, Hole seat = Hole(d=6, direction=-Axis.Z).at(0, 0, 0) &#43; Hole(d=6, direction=-Axis.Z).at( 10, 0, 0 ) model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rotate(z=90).move(x=5) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 5, 5, 5 ], &#34;options&#34;: null, &#34;source&#34;: { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 5, -5, 5 ], &#34;options&#34;: null, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23434.513322353836 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23434.513322353836 } ], &#34;execution_id&#34;: &#34;6732b5fc-e99a-41b3-87a9-298080cb68d5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
-Related record Overview API Reference Composition Compose two placed holes into an ordered, reusable drilling intent.
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23434.513322353836 } ], &#34;execution_id&#34;: &#34;877ba335-0398-4757-9844-77b5fa6d5c49&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
+Related record Overview API Reference Composition Combine placed holes into an ordered group for reuse.
 a &#43; b
-Compose two placed holes into an ordered, reusable drilling intent. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Use &#43; between two freely placed holes or groups to form one reusable group. Holes retain their order, and the first entry is the reference point for subsequent positioning and rotation. The original operands are unchanged. Use the resulting group with &#43; on a body to drill the holes in order. The group itself does not create material or remove material before application. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 Parameters a · PlacedHole First placed operation; determines pivot. b · PlacedHole Next placed operation or composition. Full API Reference
-copy Copy the complete ordered drilling intent with independent operation identities.
+copy Copy a placed hole or group of holes.
 placed_hole.copy()
-Copy the complete ordered drilling intent with independent operation identities. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Create an independent copy of a freely placed hole or ordered group of holes. Entry positions, drilling directions and parameter dependencies are retained. The original remains unchanged and each copied hole has its own operation identity. Apply the copy to a body using &#43; when it is positioned correctly. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 Full API Reference
-move Translate all entry points relatively without changing drill directions.
+move Translate hole entry points without changing drilling directions.
 placed_hole.move(x=0, y=0, z=0)
-Translate all entry points relatively without changing drill directions. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Move all entries of a freely placed hole or group by the specified X, Y and Z displacements in the owning coordinate system. Relative spacing and drilling directions remain unchanged. The original hole or group is unchanged. Apply the moved hole or group to a body using &#43;. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 Parameters x · Scalar Relative X displacement in mm. y · Scalar Relative Y displacement in mm. z · Scalar Relative Z displacement in mm. Full API Reference
-at Place the first entry at an absolute owner-coordinate point.
+at Move the first hole entry to an absolute position.
 placed_hole.at(x, y, z)
-Place the first entry at an absolute owner-coordinate point. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Set the first entry of a freely placed hole or group of holes to the specified XYZ coordinates in the owning coordinate system. Other entries retain their positions relative to the first. The original hole or group is unchanged. The new hole or group does not remove material until it is added to a receiving body with &#43;. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 Parameters x · Scalar Absolute X coordinate in mm. y · Scalar Absolute Y coordinate in mm. z · Scalar Absolute Z coordinate in mm. Full API Reference
-rotate Rotate all entries and drill directions about the first entry in XYZ order.
+rotate Rotate hole entries and drilling directions around the first entry.
 placed_hole.rotate(axis=None, angle=None, *, x=None, y=None, z=None)
-Rotate all entries and drill directions about the first entry in XYZ order. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
-Parameters axis · Axis | None Principal owner axis. angle · float | None Fixed degrees with axis. x · float | None Fixed degrees around owner X. y · float | None Fixed degrees around owner Y. z · float | None Fixed degrees around owner Z. Full API Reference
+Rotate a freely placed hole or group about its first entry. The first entry stays fixed, and other entries and all drilling directions rotate with it. When multiple angles are supplied, the rotations are applied in X, Y and Z order in the owning coordinate system. The original hole or group is unchanged. Specify either a principal axis and angle or the individual axis angles in degrees. Apply the resulting hole or group to a body using &#43;. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
+Parameters axis · Axis | None Principal axis in the owning coordinate system. angle · float | None Fixed rotation angle in degrees about axis. x · float | None Fixed rotation angle in degrees about the owning X axis. y · float | None Fixed rotation angle in degrees about the owning Y axis. z · float | None Fixed rotation angle in degrees about the owning Z axis. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-SC-HOLE-PUBLIC-EXAMPLE Execute the documented reusable pair example.
 Acceptance criteria IR equals the committed expected IR. One closed named body has the expected analytic volume and two exact drilling positions. Linked specifications and requirements BKS-SC-HOLE-ORDERED-NATIVE — Execute ordered native solid.hole operations on the same material receiver with transformed drill directions and editable dependencies, not solid.combine.
@@ -5737,59 +6313,49 @@ SPEC-HOLE-COMPOSITION-ORDER — Preserve the authored order and original operand
 SPEC-HOLE-ROTATION — Rotate entries and explicit drill directions about the first entry in XYZ order without modifying the original.
 SPEC-HOLE-PARAMETERS — Retain editable positions, dimensions and options when transforming or applying drilling intent; rotation angles are fixed numeric values.
 Direct verification targets: BKS-SC-HOLE-ORDERED-NATIVE
-Parent requirements (refines): REQ-014 REQ-010 REQ-013 . These are traceability links, not claims of complete requirement satisfaction. Read the pinned requirement definitions.
+No parent requirement link in the projected specifications.
 Observed cases for this example TEST-SC-HOLE-PUBLIC-EXAMPLE · Test source
 tests/integration/forge/test_hole_composition_native.py::test_native_hole_composition_documented_example — passed · Report · Wire trace Find in Verification Matrix
 Linked specifications BKS-SC-HOLE-ORDERED-NATIVE Execute ordered native solid.hole operations on the same material receiver with transformed drill directions and editable dependencies, not solid.combine.
 Realizes: SPEC-HOLE-COMPOSITION-ORDER SPEC-HOLE-ROTATION SPEC-HOLE-PARAMETERS SPEC-HOLE-COMPOSITION-ORDER Preserve the authored order and original operands; apply the drilling intent only when added to a material receiver.
-Refines: REQ-014 Full specification
+Full specification
 SPEC-HOLE-ROTATION Rotate entries and explicit drill directions about the first entry in XYZ order without modifying the original.
-Refines: REQ-010 Full specification
+Full specification
 SPEC-HOLE-PARAMETERS Retain editable positions, dimensions and options when transforming or applying drilling intent; rotation angles are fixed numeric values.
-Refines: REQ-013 Full specification
-Linked requirements These are parent requirements of linked specifications; this is not proof of complete requirement satisfaction.
-REQ-010 — Transformations First proof: S4/S5&#43;
-Acceptance criterion Verify relative translation intent and actual geometry; Box defaults to centered XYZ.
-Pinned requirements source
-REQ-013 — Parametric modeling First proof: Later
-Acceptance criterion Change a parameter and verify dependent geometry.
-Pinned requirements source
-REQ-014 — Feature history First proof: Later
-Acceptance criterion Preserve ordered model intent and distinguish feature identity from backend handles.
-Pinned requirements source">
-	<meta itemprop="wordCount" content="1570">
+Full specification">
+	<meta itemprop="wordCount" content="1864">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Copy, rotate and place a hole composition">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
-Author one reusable pair.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Position and reuse a pair of holes 10 mm apart.
 Model source examples/hole_composition/model.py
-from cbpf import Box, Hole, Vector seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) &#43; Hole( d=6, direction=Vector(0, 0, -1) ).at(10, 0, 0) model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rotate(z=90).move(x=5) Model parameters Declared parameters from the expected model IR; not measured backend values.
+from cbpf import Axis, Box, Hole seat = Hole(d=6, direction=-Axis.Z).at(0, 0, 0) &#43; Hole(d=6, direction=-Axis.Z).at( 10, 0, 0 ) model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; seat.copy().at(0, -5, 5).rotate(z=90).move(x=5) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 5, 5, 5 ], &#34;options&#34;: null, &#34;source&#34;: { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 5, -5, 5 ], &#34;options&#34;: null, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23434.513322353836 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23434.513322353836 } ], &#34;execution_id&#34;: &#34;6732b5fc-e99a-41b3-87a9-298080cb68d5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
-Related record Overview API Reference Composition Compose two placed holes into an ordered, reusable drilling intent.
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23434.513322353836 } ], &#34;execution_id&#34;: &#34;877ba335-0398-4757-9844-77b5fa6d5c49&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
+Related record Overview API Reference Composition Combine placed holes into an ordered group for reuse.
 a &#43; b
-Compose two placed holes into an ordered, reusable drilling intent. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Use &#43; between two freely placed holes or groups to form one reusable group. Holes retain their order, and the first entry is the reference point for subsequent positioning and rotation. The original operands are unchanged. Use the resulting group with &#43; on a body to drill the holes in order. The group itself does not create material or remove material before application. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 Parameters a · PlacedHole First placed operation; determines pivot. b · PlacedHole Next placed operation or composition. Full API Reference
-copy Copy the complete ordered drilling intent with independent operation identities.
+copy Copy a placed hole or group of holes.
 placed_hole.copy()
-Copy the complete ordered drilling intent with independent operation identities. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Create an independent copy of a freely placed hole or ordered group of holes. Entry positions, drilling directions and parameter dependencies are retained. The original remains unchanged and each copied hole has its own operation identity. Apply the copy to a body using &#43; when it is positioned correctly. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 Full API Reference
-move Translate all entry points relatively without changing drill directions.
+move Translate hole entry points without changing drilling directions.
 placed_hole.move(x=0, y=0, z=0)
-Translate all entry points relatively without changing drill directions. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Move all entries of a freely placed hole or group by the specified X, Y and Z displacements in the owning coordinate system. Relative spacing and drilling directions remain unchanged. The original hole or group is unchanged. Apply the moved hole or group to a body using &#43;. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 Parameters x · Scalar Relative X displacement in mm. y · Scalar Relative Y displacement in mm. z · Scalar Relative Z displacement in mm. Full API Reference
-at Place the first entry at an absolute owner-coordinate point.
+at Move the first hole entry to an absolute position.
 placed_hole.at(x, y, z)
-Place the first entry at an absolute owner-coordinate point. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Set the first entry of a freely placed hole or group of holes to the specified XYZ coordinates in the owning coordinate system. Other entries retain their positions relative to the first. The original hole or group is unchanged. The new hole or group does not remove material until it is added to a receiving body with &#43;. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 Parameters x · Scalar Absolute X coordinate in mm. y · Scalar Absolute Y coordinate in mm. z · Scalar Absolute Z coordinate in mm. Full API Reference
-rotate Rotate all entries and drill directions about the first entry in XYZ order.
+rotate Rotate hole entries and drilling directions around the first entry.
 placed_hole.rotate(axis=None, angle=None, *, x=None, y=None, z=None)
-Rotate all entries and drill directions about the first entry in XYZ order. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
-Parameters axis · Axis | None Principal owner axis. angle · float | None Fixed degrees with axis. x · float | None Fixed degrees around owner X. y · float | None Fixed degrees around owner Y. z · float | None Fixed degrees around owner Z. Full API Reference
+Rotate a freely placed hole or group about its first entry. The first entry stays fixed, and other entries and all drilling directions rotate with it. When multiple angles are supplied, the rotations are applied in X, Y and Z order in the owning coordinate system. The original hole or group is unchanged. Specify either a principal axis and angle or the individual axis angles in degrees. Apply the resulting hole or group to a body using &#43;. **Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
+Parameters axis · Axis | None Principal axis in the owning coordinate system. angle · float | None Fixed rotation angle in degrees about axis. x · float | None Fixed rotation angle in degrees about the owning X axis. y · float | None Fixed rotation angle in degrees about the owning Y axis. z · float | None Fixed rotation angle in degrees about the owning Z axis. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-SC-HOLE-PUBLIC-EXAMPLE Execute the documented reusable pair example.
 Acceptance criteria IR equals the committed expected IR. One closed named body has the expected analytic volume and two exact drilling positions. Linked specifications and requirements BKS-SC-HOLE-ORDERED-NATIVE — Execute ordered native solid.hole operations on the same material receiver with transformed drill directions and editable dependencies, not solid.combine.
@@ -5797,29 +6363,19 @@ SPEC-HOLE-COMPOSITION-ORDER — Preserve the authored order and original operand
 SPEC-HOLE-ROTATION — Rotate entries and explicit drill directions about the first entry in XYZ order without modifying the original.
 SPEC-HOLE-PARAMETERS — Retain editable positions, dimensions and options when transforming or applying drilling intent; rotation angles are fixed numeric values.
 Direct verification targets: BKS-SC-HOLE-ORDERED-NATIVE
-Parent requirements (refines): REQ-014 REQ-010 REQ-013 . These are traceability links, not claims of complete requirement satisfaction. Read the pinned requirement definitions.
+No parent requirement link in the projected specifications.
 Observed cases for this example TEST-SC-HOLE-PUBLIC-EXAMPLE · Test source
 tests/integration/forge/test_hole_composition_native.py::test_native_hole_composition_documented_example — passed · Report · Wire trace Find in Verification Matrix
 Linked specifications BKS-SC-HOLE-ORDERED-NATIVE Execute ordered native solid.hole operations on the same material receiver with transformed drill directions and editable dependencies, not solid.combine.
 Realizes: SPEC-HOLE-COMPOSITION-ORDER SPEC-HOLE-ROTATION SPEC-HOLE-PARAMETERS SPEC-HOLE-COMPOSITION-ORDER Preserve the authored order and original operands; apply the drilling intent only when added to a material receiver.
-Refines: REQ-014 Full specification
+Full specification
 SPEC-HOLE-ROTATION Rotate entries and explicit drill directions about the first entry in XYZ order without modifying the original.
-Refines: REQ-010 Full specification
+Full specification
 SPEC-HOLE-PARAMETERS Retain editable positions, dimensions and options when transforming or applying drilling intent; rotation angles are fixed numeric values.
-Refines: REQ-013 Full specification
-Linked requirements These are parent requirements of linked specifications; this is not proof of complete requirement satisfaction.
-REQ-010 — Transformations First proof: S4/S5&#43;
-Acceptance criterion Verify relative translation intent and actual geometry; Box defaults to centered XYZ.
-Pinned requirements source
-REQ-013 — Parametric modeling First proof: Later
-Acceptance criterion Change a parameter and verify dependent geometry.
-Pinned requirements source
-REQ-014 — Feature history First proof: Later
-Acceptance criterion Preserve ordered model intent and distinguish feature identity from backend handles.
-Pinned requirements source">
+Full specification">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
-    <link href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+    <link href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
 
   
 
@@ -5944,7 +6500,17 @@ Pinned requirements source">
       href="/lib.py.cad.cbpf/api/components/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Components</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Component</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/drawings/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Drawing</span>
     </a>
   </div>
               
@@ -6006,6 +6572,16 @@ Pinned requirements source">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">AxisLine</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/geometry/constructionplane/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ConstructionPlane</span>
     </a>
   </div>
               
@@ -6074,10 +6650,30 @@ Pinned requirements source">
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/materials/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Material</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/api/parameters/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Parameters</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/path-elements/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Path elements</span>
     </a>
   </div>
               
@@ -6127,7 +6723,7 @@ Pinned requirements source">
       href="/lib.py.cad.cbpf/api/shape2d/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Shape 2D</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Shape2D</span>
     </a>
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
@@ -6382,11 +6978,17 @@ Pinned requirements source">
             
           
             
+          
+            
               <option value="cone">Cone</option>
             
           
             
               <option value="cone-mixed-radius">Mixed diameter and radius frustum</option>
+            
+          
+            
+          
             
           
             
@@ -6437,6 +7039,8 @@ Pinned requirements source">
           
             
               <option value="cylinder-z">Cylinder Z</option>
+            
+          
             
           
             
@@ -6576,6 +7180,10 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="root-model">Simple box</option>
             
           
@@ -6638,7 +7246,7 @@ Pinned requirements source">
             
           
             
-              <option value="tapered-box">TaperedBox example</option>
+              <option value="tapered-box">Rectangular solid with tapered top</option>
             
           
             
@@ -6652,15 +7260,15 @@ Pinned requirements source">
             
           
             
-              <option value="tube-oval">OvalTube example</option>
+              <option value="tube-oval">Elliptical tube</option>
             
           
             
-              <option value="tube-rect">RectTube example</option>
+              <option value="tube-rect">Rectangular tube</option>
             
           
             
-              <option value="tube-round">Tube example</option>
+              <option value="tube-round">Circular tube</option>
             
           
             
@@ -6711,6 +7319,14 @@ Pinned requirements source">
           
             
               <option value="center-to-center-slot">SlotCenterToCenter2D cut in plate</option>
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -6894,11 +7510,13 @@ Pinned requirements source">
             
           
             
-              <option value="profile-grid-exclude">profile_grid_exclude</option>
+          
+            
+              <option value="profile-grid-exclude">Cut the grid except selected circular regions</option>
             
           
             
-              <option value="profile-grid-select">profile_grid_select</option>
+              <option value="profile-grid-select">Cut only two selected circular regions</option>
             
           
             
@@ -6924,7 +7542,9 @@ Pinned requirements source">
             
           
             
-              <option value="rounded-rectangle">Individual native corner radii</option>
+          
+            
+              <option value="rounded-rectangle">Individual corner radii</option>
             
           
             
@@ -6981,6 +7601,320 @@ Pinned requirements source">
           
             
               <option value="text2d">Raised editable text</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </optgroup>
+      
+        <optgroup label="Transformations">
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -7100,39 +8034,47 @@ Pinned requirements source">
             
           
             
-              <option value="extrude-cut">extrude_cut</option>
+          
             
           
             
-              <option value="extrude-intersection">extrude_intersection</option>
+          
             
           
             
-              <option value="extrude-interval">extrude_interval</option>
+              <option value="extrude-cut">Remove material with an extruded profile</option>
             
           
             
-              <option value="extrude-negative">extrude_negative</option>
+              <option value="extrude-intersection">Retain the overlapping volume of two solids</option>
             
           
             
-              <option value="extrude-positive">extrude_positive</option>
+              <option value="extrude-interval">Extrusion between two signed extent bounds</option>
             
           
             
-              <option value="extrude-symmetric">extrude_symmetric</option>
+              <option value="extrude-negative">Extrusion in the negative direction</option>
             
           
             
-              <option value="extrude-tube">extrude_tube</option>
+              <option value="extrude-positive">Extrusion in the positive direction</option>
             
           
             
-              <option value="extrude-union">extrude_union</option>
+              <option value="extrude-symmetric">Symmetric extrusion about the sketch plane</option>
             
           
             
-              <option value="extrude-xz">extrude_xz</option>
+              <option value="extrude-tube">Tube extruded from two concentric circles</option>
+            
+          
+            
+              <option value="extrude-union">Join an extruded profile to a body</option>
+            
+          
+            
+              <option value="extrude-xz">Extrusion from the XZ sketch plane</option>
             
           
             
@@ -7140,7 +8082,7 @@ Pinned requirements source">
             
           
             
-              <option value="face-selection">Native planar face selection</option>
+              <option value="face-selection">Planar face selection</option>
             
           
             
@@ -7168,21 +8110,21 @@ Pinned requirements source">
             
           
             
-              <option value="hole-counterbore">hole_counterbore</option>
+              <option value="hole-counterbore">Counterbored hole</option>
             
           
             
-              <option value="hole-countersink">hole_countersink</option>
+              <option value="hole-countersink">Countersunk hole</option>
             
           
             
           
             
-              <option value="hole-simple">hole_simple</option>
+              <option value="hole-simple">Drilled hole</option>
             
           
             
-              <option value="hole-threaded">hole_threaded</option>
+              <option value="hole-threaded">Tapped hole</option>
             
           
             
@@ -7256,6 +8198,10 @@ Pinned requirements source">
             
           
             
+              <option value="positioned-revolve">Positioned cylinder</option>
+            
+          
+            
               <option value="presentation">Material and independent appearance</option>
             
           
@@ -7273,6 +8219,8 @@ Pinned requirements source">
           
             
               <option value="profile-points-outside">Plate with a hole</option>
+            
+          
             
           
             
@@ -7410,7 +8358,13 @@ Pinned requirements source">
             
           
             
+          
+            
               <option value="composite-intersect">composite intersect</option>
+            
+          
+            
+          
             
           
             
@@ -7441,6 +8395,8 @@ Pinned requirements source">
           
             
               <option value="cut2d">Cut 2D</option>
+            
+          
             
           
             
@@ -7569,6 +8525,10 @@ Pinned requirements source">
           
             
               <option value="overlapping-join">Overlapping boxes</option>
+            
+          
+            
+          
             
           
             
@@ -7756,6 +8716,12 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="consumer-plate">Direct consumer Plate</option>
             
           
@@ -7763,6 +8729,8 @@ Pinned requirements source">
           
             
               <option value="contour-copy-mirror">Independent rounded contours</option>
+            
+          
             
           
             
@@ -7938,6 +8906,10 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
               <option value="shape-pattern-circular">circular pattern</option>
             
           
@@ -7982,7 +8954,7 @@ Pinned requirements source">
             
           
             
-              <option value="sketch-pattern-mirror">Mirror sketch curves with native symmetry constraints.</option>
+              <option value="sketch-pattern-mirror">Create linked reflected sketch curves.</option>
             
           
             
@@ -8108,7 +9080,17 @@ Pinned requirements source">
             
           
             
-              <option value="dimensioned-constants">Dimensioned constant in native pattern count and spacing</option>
+          
+            
+          
+            
+          
+            
+              <option value="dimensional-compensation">Editable compensated dimensions</option>
+            
+          
+            
+              <option value="dimensioned-constants">Fixed dimension used for pattern count and spacing</option>
             
           
             
@@ -8216,7 +9198,7 @@ Pinned requirements source">
             
           
             
-              <option value="parameter-math">Native mathematical dependencies</option>
+              <option value="parameter-math">Mathematical relationships between parameters</option>
             
           
             
@@ -8231,6 +9213,10 @@ Pinned requirements source">
           
             
               <option value="parameter-polygon-radius">Editable polygon width and corner radius</option>
+            
+          
+            
+          
             
           
             
@@ -8396,6 +9382,16 @@ Pinned requirements source">
             
           
             
+              <option value="component-properties">Component profile and explicit compensated width</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -8474,11 +9470,11 @@ Pinned requirements source">
             
           
             
-              <option value="hinge">Native Hinge</option>
+              <option value="hinge">Hinge with revolute joint</option>
             
           
             
-              <option value="hinge-linked">Linked native Hinge</option>
+              <option value="hinge-linked">Linked hinge with revolute joint</option>
             
           
             
@@ -8529,6 +9525,10 @@ Pinned requirements source">
           
             
               <option value="occurrence-placement">Ordered occurrence placement</option>
+            
+          
+            
+          
             
           
             
@@ -8728,7 +9728,15 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="construction-plane">Explicit oblique sketch frame</option>
+            
+          
             
           
             
@@ -8880,7 +9888,11 @@ Pinned requirements source">
             
           
             
-              <option value="parametric-bottom-box">Parametric bottom anchor (consumer regression)</option>
+              <option value="parametric-bottom-box">Resize a box from its bottom face</option>
+            
+          
+            
+          
             
           
             
@@ -9166,6 +10178,14 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="nested-components">Nested named components</option>
             
           
@@ -9183,6 +10203,10 @@ Pinned requirements source">
           
             
               <option value="on-top">on top</option>
+            
+          
+            
+          
             
           
             
@@ -9360,6 +10384,16 @@ Pinned requirements source">
             
           
             
+          
+            
+              <option value="configuration-optional-components">Optional front and rear display plates</option>
+            
+          
+            
+              <option value="configuration-position">Display plate positions</option>
+            
+          
+            
               <option value="configured-body">Size table</option>
             
           
@@ -9490,7 +10524,13 @@ Pinned requirements source">
             
           
             
-              <option value="optional-cut-set">Optional native cut</option>
+          
+            
+              <option value="optional-cut-set">Optional cut</option>
+            
+          
+            
+          
             
           
             
@@ -9858,6 +10898,18 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="sheet-blank">Editable sheet blank</option>
             
           
@@ -9870,7 +10922,7 @@ Pinned requirements source">
             
           
             
-              <option value="sheet-fold">Native fold</option>
+              <option value="sheet-fold">Sheet-metal fold</option>
             
           
             
@@ -10206,6 +11258,18 @@ Pinned requirements source">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -10244,7 +11308,7 @@ Pinned requirements source">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/preview.png" alt="Native preview of Copy, rotate and place a hole composition" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/preview.png" alt="Native preview of Copy, rotate and place a hole composition" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10283,9 +11347,27 @@ Pinned requirements source">
     
   
     
+      
+      
+        
+          
+        
+      
+    
   
     
   
+    
+  
+    
+  
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -10390,15 +11472,11 @@ Pinned requirements source">
       
         
           
-            
-          
         
       
     
       
         
-          
-            
           
         
       
@@ -10408,17 +11486,29 @@ Pinned requirements source">
       
         
           
-            
-          
         
       
     
       
         
           
-            
-          
         
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -10674,17 +11764,17 @@ Pinned requirements source">
     
       <div data-example-intent="authored-usage">
         <p><strong>Authored API example description</strong> (exact same model source):</p>
-        <p>Author one reusable pair.</p>
+        <p>Position and reuse a pair of holes 10 mm apart.</p>
       </div>
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/examples/hole_composition/model.py"><code>examples/hole_composition/model.py</code></a></p>
-  <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Hole</span><span class="p">,</span> <span class="n">Vector</span>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/examples/hole_composition/model.py"><code>examples/hole_composition/model.py</code></a></p>
+  <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Hole</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">seat</span> <span class="o">=</span> <span class="n">Hole</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="n">Vector</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">Hole</span><span class="p">(</span>
-</span></span><span class="line"><span class="cl">    <span class="n">d</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="n">Vector</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">seat</span> <span class="o">=</span> <span class="n">Hole</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">direction</span><span class="o">=-</span><span class="n">Axis</span><span class="o">.</span><span class="n">Z</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">Hole</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">direction</span><span class="o">=-</span><span class="n">Axis</span><span class="o">.</span><span class="n">Z</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Plate&#34;</span><span class="p">)</span> <span class="o">+</span> <span class="n">seat</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 </span></span></code></pre></div>
   <h2>Model parameters</h2>
@@ -10812,18 +11902,18 @@ Pinned requirements source">
       "volume_mm3": 23434.513322353836
     }
   ],
-  "execution_id": "6732b5fc-e99a-41b3-87a9-298080cb68d5",
+  "execution_id": "877ba335-0398-4757-9844-77b5fa6d5c49",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0125 · passed</p>
-  <p>Source revision: <code>2d129e2f296d9e218824bec5bba8e9fb6ac0bad0</code></p>
+  <p>step0137 · passed</p>
+  <p>Source revision: <code>02e316728cc0a35bb02a12c6a527f342ea24436b</code></p>
   
   
 </section>
@@ -10849,9 +11939,13 @@ Pinned requirements source">
     
     
     <li><details class="forge-details" id="example-api-primitives3d-hole-compose" data-workspace-record="API: Composition"><summary>Composition</summary>
-      <p>Compose two placed holes into an ordered, reusable drilling intent.</p>
+      <p>Combine placed holes into an ordered group for reuse.</p>
       <p><code>a &#43; b</code></p>
-      <p>Compose two placed holes into an ordered, reusable drilling intent. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.</p>
+      <p>Use &#43; between two freely placed holes or groups to form one reusable group. Holes retain their order, and the first entry is the reference point for subsequent positioning and rotation. The original operands are unchanged.
+
+Use the resulting group with &#43; on a body to drill the holes in order. The group itself does not create material or remove material before application.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.</p>
       
         <h3>Parameters</h3>
         <dl><dt><code>a</code> · PlacedHole</dt><dd>First placed operation; determines pivot.</dd><dt><code>b</code> · PlacedHole</dt><dd>Next placed operation or composition.</dd></dl>
@@ -10864,9 +11958,13 @@ Pinned requirements source">
     
     
     <li><details class="forge-details" id="example-api-primitives3d-hole-copy" data-workspace-record="API: copy"><summary>copy</summary>
-      <p>Copy the complete ordered drilling intent with independent operation identities.</p>
+      <p>Copy a placed hole or group of holes.</p>
       <p><code>placed_hole.copy()</code></p>
-      <p>Copy the complete ordered drilling intent with independent operation identities. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.</p>
+      <p>Create an independent copy of a freely placed hole or ordered group of holes. Entry positions, drilling directions and parameter dependencies are retained. The original remains unchanged and each copied hole has its own operation identity.
+
+Apply the copy to a body using &#43; when it is positioned correctly.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.</p>
       
       <p><a href="/lib.py.cad.cbpf/api/primitives3d/#primitives3d-hole-copy">Full API Reference</a></p>
     </details></li>
@@ -10876,9 +11974,13 @@ Pinned requirements source">
     
     
     <li><details class="forge-details" id="example-api-primitives3d-hole-move" data-workspace-record="API: move"><summary>move</summary>
-      <p>Translate all entry points relatively without changing drill directions.</p>
+      <p>Translate hole entry points without changing drilling directions.</p>
       <p><code>placed_hole.move(x=0, y=0, z=0)</code></p>
-      <p>Translate all entry points relatively without changing drill directions. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.</p>
+      <p>Move all entries of a freely placed hole or group by the specified X, Y and Z displacements in the owning coordinate system. Relative spacing and drilling directions remain unchanged. The original hole or group is unchanged.
+
+Apply the moved hole or group to a body using &#43;.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.</p>
       
         <h3>Parameters</h3>
         <dl><dt><code>x</code> · Scalar</dt><dd>Relative X displacement in mm.</dd><dt><code>y</code> · Scalar</dt><dd>Relative Y displacement in mm.</dd><dt><code>z</code> · Scalar</dt><dd>Relative Z displacement in mm.</dd></dl>
@@ -10891,9 +11993,13 @@ Pinned requirements source">
     
     
     <li><details class="forge-details" id="example-api-primitives3d-hole-placed-at" data-workspace-record="API: at"><summary>at</summary>
-      <p>Place the first entry at an absolute owner-coordinate point.</p>
+      <p>Move the first hole entry to an absolute position.</p>
       <p><code>placed_hole.at(x, y, z)</code></p>
-      <p>Place the first entry at an absolute owner-coordinate point. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.</p>
+      <p>Set the first entry of a freely placed hole or group of holes to the specified XYZ coordinates in the owning coordinate system. Other entries retain their positions relative to the first. The original hole or group is unchanged.
+
+The new hole or group does not remove material until it is added to a receiving body with &#43;.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.</p>
       
         <h3>Parameters</h3>
         <dl><dt><code>x</code> · Scalar</dt><dd>Absolute X coordinate in mm.</dd><dt><code>y</code> · Scalar</dt><dd>Absolute Y coordinate in mm.</dd><dt><code>z</code> · Scalar</dt><dd>Absolute Z coordinate in mm.</dd></dl>
@@ -10906,12 +12012,16 @@ Pinned requirements source">
     
     
     <li><details class="forge-details" id="example-api-primitives3d-hole-rotate" data-workspace-record="API: rotate"><summary>rotate</summary>
-      <p>Rotate all entries and drill directions about the first entry in XYZ order.</p>
+      <p>Rotate hole entries and drilling directions around the first entry.</p>
       <p><code>placed_hole.rotate(axis=None, angle=None, *, x=None, y=None, z=None)</code></p>
-      <p>Rotate all entries and drill directions about the first entry in XYZ order. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.</p>
+      <p>Rotate a freely placed hole or group about its first entry. The first entry stays fixed, and other entries and all drilling directions rotate with it. When multiple angles are supplied, the rotations are applied in X, Y and Z order in the owning coordinate system. The original hole or group is unchanged.
+
+Specify either a principal axis and angle or the individual axis angles in degrees. Apply the resulting hole or group to a body using &#43;.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.</p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>axis</code> · Axis | None</dt><dd>Principal owner axis.</dd><dt><code>angle</code> · float | None</dt><dd>Fixed degrees with axis.</dd><dt><code>x</code> · float | None</dt><dd>Fixed degrees around owner X.</dd><dt><code>y</code> · float | None</dt><dd>Fixed degrees around owner Y.</dd><dt><code>z</code> · float | None</dt><dd>Fixed degrees around owner Z.</dd></dl>
+        <dl><dt><code>axis</code> · Axis | None</dt><dd>Principal axis in the owning coordinate system.</dd><dt><code>angle</code> · float | None</dt><dd>Fixed rotation angle in degrees about axis.</dd><dt><code>x</code> · float | None</dt><dd>Fixed rotation angle in degrees about the owning X axis.</dd><dt><code>y</code> · float | None</dt><dd>Fixed rotation angle in degrees about the owning Y axis.</dd><dt><code>z</code> · float | None</dt><dd>Fixed rotation angle in degrees about the owning Z axis.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/primitives3d/#primitives3d-hole-rotate">Full API Reference</a></p>
     </details></li>
@@ -10934,6 +12044,14 @@ Pinned requirements source">
             <ul><li>IR equals the committed expected IR.</li><li>One closed named body has the expected analytic volume and two exact drilling positions.</li></ul>
             <h3>Linked specifications and requirements</h3>
             
+            
+              
+            
+              
+            
+              
+            
+              
             
               
             
@@ -11080,83 +12198,15 @@ Pinned requirements source">
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
             
-              
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -11170,8 +12220,6 @@ Pinned requirements source">
                 
               
             
-              
-                
               
                 
               
@@ -11209,6 +12257,114 @@ Pinned requirements source">
               
                 
               
+            
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -11258,6 +12414,8 @@ Pinned requirements source">
                 
               
             
+              
+                
               
                 
               
@@ -11312,26 +12470,6 @@ Pinned requirements source">
               
                 
               
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
                 
               
             
@@ -11346,9 +12484,37 @@ Pinned requirements source">
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
                 
               
             
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
               
                 
               
@@ -11399,15 +12565,15 @@ Pinned requirements source">
             
             <p>Direct verification targets: BKS-SC-HOLE-ORDERED-NATIVE</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-014" data-forge-record-link>REQ-014</a> <a href="#example-req-010" data-forge-record-link>REQ-010</a> <a href="#example-req-013" data-forge-record-link>REQ-013</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>No parent requirement link in the projected specifications.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-HOLE-PUBLIC-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_hole_composition_native.py#L113">Test source</a></p>
-                <code>tests/integration/forge/test_hole_composition_native.py::test_native_hole_composition_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-2/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-HOLE-PUBLIC-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_hole_composition_native.py#L116">Test source</a></p>
+                <code>tests/integration/forge/test_hole_composition_native.py::test_native_hole_composition_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/session.json">Wire trace</a>
 
 
               
@@ -11420,6 +12586,14 @@ Pinned requirements source">
   
   
     <h2>Linked specifications</h2>
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -11569,6 +12743,134 @@ Pinned requirements source">
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -11607,96 +12909,6 @@ Pinned requirements source">
       
         
       
-    
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -11746,6 +12958,8 @@ Pinned requirements source">
         
       
     
+      
+        
       
         
       
@@ -11759,7 +12973,7 @@ Pinned requirements source">
           <details class="forge-details" id="example-spec-hole-composition-order" data-workspace-record="SPEC-HOLE-COMPOSITION-ORDER">
             <summary>SPEC-HOLE-COMPOSITION-ORDER</summary>
             <p>Preserve the authored order and original operands; apply the drilling intent only when added to a material receiver.</p>
-            <p>Refines: <a href="#example-req-014" data-forge-record-link>REQ-014</a> </p>
+            
             <p><a href="/lib.py.cad.cbpf/specifications/primitives3d/hole-composition/#spec-hole-composition-order">Full specification</a></p>
           </details>
         
@@ -11770,7 +12984,7 @@ Pinned requirements source">
           <details class="forge-details" id="example-spec-hole-rotation" data-workspace-record="SPEC-HOLE-ROTATION">
             <summary>SPEC-HOLE-ROTATION</summary>
             <p>Rotate entries and explicit drill directions about the first entry in XYZ order without modifying the original.</p>
-            <p>Refines: <a href="#example-req-010" data-forge-record-link>REQ-010</a> </p>
+            
             <p><a href="/lib.py.cad.cbpf/specifications/primitives3d/hole-composition/#spec-hole-rotation">Full specification</a></p>
           </details>
         
@@ -11779,7 +12993,7 @@ Pinned requirements source">
           <details class="forge-details" id="example-spec-hole-parameters" data-workspace-record="SPEC-HOLE-PARAMETERS">
             <summary>SPEC-HOLE-PARAMETERS</summary>
             <p>Retain editable positions, dimensions and options when transforming or applying drilling intent; rotation angles are fixed numeric values.</p>
-            <p>Refines: <a href="#example-req-013" data-forge-record-link>REQ-013</a> </p>
+            
             <p><a href="/lib.py.cad.cbpf/specifications/primitives3d/hole-composition/#spec-hole-parameters">Full specification</a></p>
           </details>
         
@@ -11812,26 +13026,6 @@ Pinned requirements source">
       
         
       
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -11846,9 +13040,37 @@ Pinned requirements source">
       
         
       
+    
+      
+        
+      
+        
+      
+        
+      
         
       
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
       
         
       
@@ -11896,46 +13118,6 @@ Pinned requirements source">
       
     
   
-  
-    <h2>Linked requirements</h2>
-    <p>These are parent requirements of linked specifications; this is not proof of complete requirement satisfaction.</p>
-    
-      
-      
-      <details class="forge-details" id="example-req-010" data-workspace-record="REQ-010">
-        <summary>REQ-010 — Transformations</summary>
-        
-          <p>First proof: S4/S5&#43;</p>
-          <h3>Acceptance criterion</h3>
-          <p>Verify relative translation intent and actual geometry; Box defaults to centered XYZ.</p>
-        
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
-      </details>
-    
-      
-      
-      <details class="forge-details" id="example-req-013" data-workspace-record="REQ-013">
-        <summary>REQ-013 — Parametric modeling</summary>
-        
-          <p>First proof: Later</p>
-          <h3>Acceptance criterion</h3>
-          <p>Change a parameter and verify dependent geometry.</p>
-        
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
-      </details>
-    
-      
-      
-      <details class="forge-details" id="example-req-014" data-workspace-record="REQ-014">
-        <summary>REQ-014 — Feature history</summary>
-        
-          <p>First proof: Later</p>
-          <h3>Acceptance criterion</h3>
-          <p>Preserve ordered model intent and distinguish feature identity from backend handles.</p>
-        
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
-      </details>
-    
   
 </section>
 
@@ -12060,7 +13242,7 @@ Pinned requirements source">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.b78e1ae84fd2afd2f84c1b0d8970a2a4eb8c9ce0ae10a3f9f6fb38d60be6dbb2.js" integrity="sha256-t44a6E/Sr9L4TBsNiXCipOuMnOCuEKP59vs41gvm27I="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.e1d7d234e2ebd8b6cd47e73643c6ec24d255b6de208481ffea898869997c8a21.js" integrity="sha256-4dfSNOLr2LbNR&#43;c2Q8bsJNJVtt4ghIH/6omIaZl8iiE="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

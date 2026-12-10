@@ -10,19 +10,19 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>RegularPolygon2D – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Create a 10 mm extrusion.
 Model source examples/regular_polygon2d/model.py
 from cbpf import RegularPolygon2D model = RegularPolygon2D(sides=6, across_flats=13).extrude(10) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;source&#34;: { &#34;across_corners&#34;: null, &#34;across_flats&#34;: 13, &#34;position&#34;: [ 0, 0 ], &#34;sides&#34;: 6, &#34;type&#34;: &#34;regular_polygon2d&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1463.5829323957007 Min: [-7.505553499465135,-6.500000000000002,0]
-Max: [7.505553499465134,6.500000000000002,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 7.505553499465134, 6.500000000000002, 10 ], &#34;minimum&#34;: [ -7.505553499465135, -6.500000000000002, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1463.5829323957007 } ], &#34;execution_id&#34;: &#34;5111dc6f-c356-436d-be6d-35bb779e4c68&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;a&#34;: 0, &#34;b&#34;: 1, &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 2, &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 2, &#34;b&#34;: 3, &#34;id&#34;: &#34;k3&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 3, &#34;b&#34;: 4, &#34;id&#34;: &#34;k4&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 4, &#34;b&#34;: 5, &#34;id&#34;: &#34;k5&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 6, &#34;b&#34;: 7, &#34;id&#34;: &#34;k6&#34;, &#34;name&#34;: &#34;Concentric&#34;, &#34;type&#34;: &#34;concentric&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k7&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k8&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 2, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k9&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 3, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k10&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 4, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k11&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 5, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k12&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 6, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;a&#34;: 0, &#34;b&#34;: 6, &#34;id&#34;: &#34;k13&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;id&#34;: &#34;k14&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 8, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k15&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 7, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;construction&#34;: false, &#34;end&#34;: &#34;p2&#34;, &#34;end_at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l1&#34;, &#34;start&#34;: &#34;p1&#34;, &#34;start_at&#34;: [ -3.7527767497325653, 6.5 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l2&#34;, &#34;start&#34;: &#34;p2&#34;, &#34;start_at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p4&#34;, &#34;end_at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l3&#34;, &#34;start&#34;: &#34;p3&#34;, &#34;start_at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p5&#34;, &#34;end_at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l4&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p6&#34;, &#34;end_at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l5&#34;, &#34;start&#34;: &#34;p5&#34;, &#34;start_at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p1&#34;, &#34;end_at&#34;: [ -3.7527767497325653, 6.5 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l6&#34;, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;type&#34;: &#34;line&#34; }, { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 6.5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 7.505553499465134, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Profile1&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ -3.7527767497325653, 6.5 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p1&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -3.7527767497325653, 6.5, 0 ] }, { &#34;at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p2&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -7.505553499465134, 9.191652068949192e-16, 0 ] }, { &#34;at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p3&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -3.7527767497325706, -6.499999999999997, 0 ] }, { &#34;at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p4&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 3.752776749732562, -6.500000000000002, 0 ] }, { &#34;at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p5&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 7.505553499465134, -1.8383304137898384e-15, 0 ] }, { &#34;at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p6&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 3.752776749732565, 6.500000000000001, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 146.3582932395701, &#34;centroid_sketch&#34;: [ -8.014423489456886e-16, 1.294617876960401e-16 ], &#34;curves&#34;: [ &#34;l1&#34;, &#34;l2&#34;, &#34;l3&#34;, &#34;l4&#34;, &#34;l5&#34;, &#34;l6&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 0 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
-Related record Overview API Reference RegularPolygon2D Create a centered regular polygon from exactly one opposing flats or corners dimension.
+Max: [7.505553499465134,6.500000000000002,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 7.505553499465134, 6.500000000000002, 10 ], &#34;minimum&#34;: [ -7.505553499465135, -6.500000000000002, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1463.5829323957007 } ], &#34;execution_id&#34;: &#34;9398ddb9-6cf9-44be-b376-8395e3571abb&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;a&#34;: 0, &#34;b&#34;: 1, &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 2, &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 2, &#34;b&#34;: 3, &#34;id&#34;: &#34;k3&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 3, &#34;b&#34;: 4, &#34;id&#34;: &#34;k4&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 4, &#34;b&#34;: 5, &#34;id&#34;: &#34;k5&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 6, &#34;b&#34;: 7, &#34;id&#34;: &#34;k6&#34;, &#34;name&#34;: &#34;Concentric&#34;, &#34;type&#34;: &#34;concentric&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k7&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k8&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 2, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k9&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 3, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k10&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 4, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k11&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 5, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k12&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 6, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;a&#34;: 0, &#34;b&#34;: 6, &#34;id&#34;: &#34;k13&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;id&#34;: &#34;k14&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 8, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k15&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 7, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;construction&#34;: false, &#34;end&#34;: &#34;p2&#34;, &#34;end_at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l1&#34;, &#34;start&#34;: &#34;p1&#34;, &#34;start_at&#34;: [ -3.7527767497325653, 6.5 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l2&#34;, &#34;start&#34;: &#34;p2&#34;, &#34;start_at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p4&#34;, &#34;end_at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l3&#34;, &#34;start&#34;: &#34;p3&#34;, &#34;start_at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p5&#34;, &#34;end_at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l4&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p6&#34;, &#34;end_at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l5&#34;, &#34;start&#34;: &#34;p5&#34;, &#34;start_at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p1&#34;, &#34;end_at&#34;: [ -3.7527767497325653, 6.5 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l6&#34;, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;type&#34;: &#34;line&#34; }, { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 6.5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 7.505553499465134, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Profile1&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ -3.7527767497325653, 6.5 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p1&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -3.7527767497325653, 6.5, 0 ] }, { &#34;at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p2&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -7.505553499465134, 9.191652068949192e-16, 0 ] }, { &#34;at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p3&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -3.7527767497325706, -6.499999999999997, 0 ] }, { &#34;at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p4&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 3.752776749732562, -6.500000000000002, 0 ] }, { &#34;at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p5&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 7.505553499465134, -1.8383304137898384e-15, 0 ] }, { &#34;at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p6&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 3.752776749732565, 6.500000000000001, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 146.3582932395701, &#34;centroid_sketch&#34;: [ -8.014423489456886e-16, 1.294617876960401e-16 ], &#34;curves&#34;: [ &#34;l1&#34;, &#34;l2&#34;, &#34;l3&#34;, &#34;l4&#34;, &#34;l5&#34;, &#34;l6&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 0 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
+Related record Overview API Reference RegularPolygon2D Create a regular polygon from a flat-to-flat or corner-to-corner dimension.
 RegularPolygon2D(*, sides, across_flats=None, across_corners=None)
-Create a centered regular polygon from exactly one opposing flats or corners dimension. Use independently or inside Sketch; move and extrude follow Shape2D semantics. No named contour references are promised for these new primitives. The first side midpoint points along &#43;Y. Across corners is converted to the native associative apothem dimension. Side count is a literal even integer; symbolic center movement is not qualified.
-Parameters sides · int Even side count, 4 to 200; fixed topology. across_flats · Scalar | None Opposing flat-to-flat distance; mutually exclusive with across_corners. across_corners · Scalar | None Opposing vertex-to-vertex distance; mutually exclusive with across_flats. Full API Reference
+Create a centered polygon with equal side lengths and equal angles. Specify an even number of sides from 4 to 200. The midpoint of the first side lies along positive Y. **Size.** Supply exactly one positive dimension: across_flats is the distance between opposite parallel sides; across_corners is the distance between opposite vertices. For example, a six-sided profile with across_flats=13 has a 13 mm distance between opposite flats. The selected size remains an editable dimension, including when a corner-to-corner size is converted to the distance from the center to a side. **Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid. **Limitations.** The side count must be a fixed integer. Position changes driven by parameters have not yet been verified. Named contour references are not supported by this definition.
+Parameters sides · int Fixed even integer from 4 to 200. across_flats · Scalar | None Opposing flat-to-flat distance; mutually exclusive with across_corners. across_corners · Scalar | None Opposing vertex-to-vertex distance; mutually exclusive with across_flats. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/workspace/regular-polygon2d/" itemprop="url" />
 
@@ -37,6 +37,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
     
       
         
+          
+            
           
             
           
@@ -113,6 +115,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               Arbitrary direction
             
           
@@ -142,6 +148,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Cylinder Z
+            
+          
             
           
             
@@ -281,6 +289,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               Simple box
             
           
@@ -343,7 +355,7 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              TaperedBox example
+              Rectangular solid with tapered top
             
           
             
@@ -357,15 +369,15 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              OvalTube example
+              Elliptical tube
             
           
             
-              RectTube example
+              Rectangular tube
             
           
             
-              Tube example
+              Circular tube
             
           
             
@@ -416,6 +428,14 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               SlotCenterToCenter2D cut in plate
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -599,11 +619,13 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              profile_grid_exclude
+          
+            
+              Cut the grid except selected circular regions
             
           
             
-              profile_grid_select
+              Cut only two selected circular regions
             
           
             
@@ -629,7 +651,9 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              Individual native corner radii
+          
+            
+              Individual corner radii
             
           
             
@@ -686,6 +710,320 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Raised editable text
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        
+      
+        
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Reusable angled sketch support
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -805,39 +1143,47 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              extrude_cut
+          
             
           
             
-              extrude_intersection
+          
             
           
             
-              extrude_interval
+              Remove material with an extruded profile
             
           
             
-              extrude_negative
+              Retain the overlapping volume of two solids
             
           
             
-              extrude_positive
+              Extrusion between two signed extent bounds
             
           
             
-              extrude_symmetric
+              Extrusion in the negative direction
             
           
             
-              extrude_tube
+              Extrusion in the positive direction
             
           
             
-              extrude_union
+              Symmetric extrusion about the sketch plane
             
           
             
-              extrude_xz
+              Tube extruded from two concentric circles
+            
+          
+            
+              Join an extruded profile to a body
+            
+          
+            
+              Extrusion from the XZ sketch plane
             
           
             
@@ -845,7 +1191,7 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              Native planar face selection
+              Planar face selection
             
           
             
@@ -873,21 +1219,21 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              hole_counterbore
+              Counterbored hole
             
           
             
-              hole_countersink
+              Countersunk hole
             
           
             
           
             
-              hole_simple
+              Drilled hole
             
           
             
-              hole_threaded
+              Tapped hole
             
           
             
@@ -961,6 +1307,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+              Positioned cylinder
+            
+          
+            
               Material and independent appearance
             
           
@@ -978,6 +1328,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Plate with a hole
+            
+          
             
           
             
@@ -1115,7 +1467,13 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               composite intersect
+            
+          
+            
+          
             
           
             
@@ -1146,6 +1504,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Cut 2D
+            
+          
             
           
             
@@ -1274,6 +1634,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Overlapping boxes
+            
+          
+            
+          
             
           
             
@@ -1461,6 +1825,12 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
+          
+            
               Direct consumer Plate
             
           
@@ -1468,6 +1838,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Independent rounded contours
+            
+          
             
           
             
@@ -1643,6 +2015,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               circular pattern
             
           
@@ -1687,7 +2063,7 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              Mirror sketch curves with native symmetry constraints.
+              Create linked reflected sketch curves.
             
           
             
@@ -1813,7 +2189,17 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              Dimensioned constant in native pattern count and spacing
+          
+            
+          
+            
+          
+            
+              Editable compensated dimensions
+            
+          
+            
+              Fixed dimension used for pattern count and spacing
             
           
             
@@ -1921,7 +2307,7 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              Native mathematical dependencies
+              Mathematical relationships between parameters
             
           
             
@@ -1936,6 +2322,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Editable polygon width and corner radius
+            
+          
+            
+          
             
           
             
@@ -2101,6 +2491,16 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+              Component profile and explicit compensated width
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -2179,11 +2579,11 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              Native Hinge
+              Hinge with revolute joint
             
           
             
-              Linked native Hinge
+              Linked hinge with revolute joint
             
           
             
@@ -2234,6 +2634,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Ordered occurrence placement
+            
+          
+            
+          
             
           
             
@@ -2433,7 +2837,15 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
+          
+            
               Explicit oblique sketch frame
+            
+          
             
           
             
@@ -2585,7 +2997,11 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              Parametric bottom anchor (consumer regression)
+              Resize a box from its bottom face
+            
+          
+            
+          
             
           
             
@@ -2871,6 +3287,14 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Nested named components
             
           
@@ -3008,6 +3432,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
+            
+          
+            
+          
         
       
         
@@ -3062,6 +3490,16 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
+            
+          
+            
+          
+            
+              Optional front and rear display plates
+            
+          
+            
+              Display plate positions
             
           
             
@@ -3195,7 +3633,13 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              Optional native cut
+          
+            
+              Optional cut
+            
+          
+            
+          
             
           
             
@@ -3317,6 +3761,18 @@ No explicit example-to-verification evidence link in this projection." /><link r
         
       
         
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -3575,7 +4031,7 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              Native fold
+              Sheet-metal fold
             
           
             
@@ -3631,6 +4087,18 @@ No explicit example-to-verification evidence link in this projection." /><link r
         
       
         
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -3988,9 +4456,27 @@ No explicit example-to-verification evidence link in this projection." /><link r
     
   
     
+      
+      
+        
+          
+        
+      
+    
   
     
   
+    
+  
+    
+  
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -4046,6 +4532,22 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
         
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -4450,7 +4952,7 @@ model = RegularPolygon2D(sides=6, across_flats=13).extrude(10)
       &#34;volume_mm3&#34;: 1463.5829323957007
     }
   ],
-  &#34;execution_id&#34;: &#34;5111dc6f-c356-436d-be6d-35bb779e4c68&#34;,
+  &#34;execution_id&#34;: &#34;9398ddb9-6cf9-44be-b376-8395e3571abb&#34;,
   &#34;result&#34;: &#34;passed&#34;,
   &#34;sketch&#34;: {
     &#34;constraints&#34;: [
@@ -4902,8 +5404,8 @@ model = RegularPolygon2D(sides=6, across_flats=13).extrude(10)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0125 · passed
-  Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
+  step0137 · passed
+  Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
   
   
 
@@ -4929,12 +5431,18 @@ model = RegularPolygon2D(sides=6, across_flats=13).extrude(10)
     
     
     RegularPolygon2D
-      Create a centered regular polygon from exactly one opposing flats or corners dimension.
+      Create a regular polygon from a flat-to-flat or corner-to-corner dimension.
       RegularPolygon2D(*, sides, across_flats=None, across_corners=None)
-      Create a centered regular polygon from exactly one opposing flats or corners dimension. Use independently or inside Sketch; move and extrude follow Shape2D semantics. No named contour references are promised for these new primitives. The first side midpoint points along &#43;Y. Across corners is converted to the native associative apothem dimension. Side count is a literal even integer; symbolic center movement is not qualified.
+      Create a centered polygon with equal side lengths and equal angles. Specify an even number of sides from 4 to 200. The midpoint of the first side lies along positive Y.
+
+**Size.** Supply exactly one positive dimension: across_flats is the distance between opposite parallel sides; across_corners is the distance between opposite vertices. For example, a six-sided profile with across_flats=13 has a 13 mm distance between opposite flats. The selected size remains an editable dimension, including when a corner-to-corner size is converted to the distance from the center to a side.
+
+**Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid.
+
+**Limitations.** The side count must be a fixed integer. Position changes driven by parameters have not yet been verified. Named contour references are not supported by this definition.
       
         Parameters
-        sides · intEven side count, 4 to 200; fixed topology.across_flats · Scalar | NoneOpposing flat-to-flat distance; mutually exclusive with across_corners.across_corners · Scalar | NoneOpposing vertex-to-vertex distance; mutually exclusive with across_flats.
+        sides · intFixed even integer from 4 to 200.across_flats · Scalar | NoneOpposing flat-to-flat distance; mutually exclusive with across_corners.across_corners · Scalar | NoneOpposing vertex-to-vertex distance; mutually exclusive with across_flats.
       
       Full API Reference
     
@@ -4964,43 +5472,43 @@ model = RegularPolygon2D(sides=6, across_flats=13).extrude(10)
 
 	<meta itemprop="name" content="RegularPolygon2D">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Create a 10 mm extrusion.
 Model source examples/regular_polygon2d/model.py
 from cbpf import RegularPolygon2D model = RegularPolygon2D(sides=6, across_flats=13).extrude(10) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;source&#34;: { &#34;across_corners&#34;: null, &#34;across_flats&#34;: 13, &#34;position&#34;: [ 0, 0 ], &#34;sides&#34;: 6, &#34;type&#34;: &#34;regular_polygon2d&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1463.5829323957007 Min: [-7.505553499465135,-6.500000000000002,0]
-Max: [7.505553499465134,6.500000000000002,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 7.505553499465134, 6.500000000000002, 10 ], &#34;minimum&#34;: [ -7.505553499465135, -6.500000000000002, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1463.5829323957007 } ], &#34;execution_id&#34;: &#34;5111dc6f-c356-436d-be6d-35bb779e4c68&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;a&#34;: 0, &#34;b&#34;: 1, &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 2, &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 2, &#34;b&#34;: 3, &#34;id&#34;: &#34;k3&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 3, &#34;b&#34;: 4, &#34;id&#34;: &#34;k4&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 4, &#34;b&#34;: 5, &#34;id&#34;: &#34;k5&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 6, &#34;b&#34;: 7, &#34;id&#34;: &#34;k6&#34;, &#34;name&#34;: &#34;Concentric&#34;, &#34;type&#34;: &#34;concentric&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k7&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k8&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 2, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k9&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 3, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k10&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 4, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k11&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 5, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k12&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 6, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;a&#34;: 0, &#34;b&#34;: 6, &#34;id&#34;: &#34;k13&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;id&#34;: &#34;k14&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 8, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k15&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 7, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;construction&#34;: false, &#34;end&#34;: &#34;p2&#34;, &#34;end_at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l1&#34;, &#34;start&#34;: &#34;p1&#34;, &#34;start_at&#34;: [ -3.7527767497325653, 6.5 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l2&#34;, &#34;start&#34;: &#34;p2&#34;, &#34;start_at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p4&#34;, &#34;end_at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l3&#34;, &#34;start&#34;: &#34;p3&#34;, &#34;start_at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p5&#34;, &#34;end_at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l4&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p6&#34;, &#34;end_at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l5&#34;, &#34;start&#34;: &#34;p5&#34;, &#34;start_at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p1&#34;, &#34;end_at&#34;: [ -3.7527767497325653, 6.5 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l6&#34;, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;type&#34;: &#34;line&#34; }, { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 6.5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 7.505553499465134, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Profile1&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ -3.7527767497325653, 6.5 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p1&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -3.7527767497325653, 6.5, 0 ] }, { &#34;at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p2&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -7.505553499465134, 9.191652068949192e-16, 0 ] }, { &#34;at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p3&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -3.7527767497325706, -6.499999999999997, 0 ] }, { &#34;at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p4&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 3.752776749732562, -6.500000000000002, 0 ] }, { &#34;at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p5&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 7.505553499465134, -1.8383304137898384e-15, 0 ] }, { &#34;at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p6&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 3.752776749732565, 6.500000000000001, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 146.3582932395701, &#34;centroid_sketch&#34;: [ -8.014423489456886e-16, 1.294617876960401e-16 ], &#34;curves&#34;: [ &#34;l1&#34;, &#34;l2&#34;, &#34;l3&#34;, &#34;l4&#34;, &#34;l5&#34;, &#34;l6&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 0 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
-Related record Overview API Reference RegularPolygon2D Create a centered regular polygon from exactly one opposing flats or corners dimension.
+Max: [7.505553499465134,6.500000000000002,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 7.505553499465134, 6.500000000000002, 10 ], &#34;minimum&#34;: [ -7.505553499465135, -6.500000000000002, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1463.5829323957007 } ], &#34;execution_id&#34;: &#34;9398ddb9-6cf9-44be-b376-8395e3571abb&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;a&#34;: 0, &#34;b&#34;: 1, &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 2, &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 2, &#34;b&#34;: 3, &#34;id&#34;: &#34;k3&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 3, &#34;b&#34;: 4, &#34;id&#34;: &#34;k4&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 4, &#34;b&#34;: 5, &#34;id&#34;: &#34;k5&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 6, &#34;b&#34;: 7, &#34;id&#34;: &#34;k6&#34;, &#34;name&#34;: &#34;Concentric&#34;, &#34;type&#34;: &#34;concentric&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k7&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k8&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 2, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k9&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 3, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k10&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 4, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k11&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 5, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k12&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 6, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;a&#34;: 0, &#34;b&#34;: 6, &#34;id&#34;: &#34;k13&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;id&#34;: &#34;k14&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 8, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k15&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 7, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;construction&#34;: false, &#34;end&#34;: &#34;p2&#34;, &#34;end_at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l1&#34;, &#34;start&#34;: &#34;p1&#34;, &#34;start_at&#34;: [ -3.7527767497325653, 6.5 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l2&#34;, &#34;start&#34;: &#34;p2&#34;, &#34;start_at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p4&#34;, &#34;end_at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l3&#34;, &#34;start&#34;: &#34;p3&#34;, &#34;start_at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p5&#34;, &#34;end_at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l4&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p6&#34;, &#34;end_at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l5&#34;, &#34;start&#34;: &#34;p5&#34;, &#34;start_at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p1&#34;, &#34;end_at&#34;: [ -3.7527767497325653, 6.5 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l6&#34;, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;type&#34;: &#34;line&#34; }, { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 6.5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 7.505553499465134, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Profile1&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ -3.7527767497325653, 6.5 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p1&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -3.7527767497325653, 6.5, 0 ] }, { &#34;at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p2&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -7.505553499465134, 9.191652068949192e-16, 0 ] }, { &#34;at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p3&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -3.7527767497325706, -6.499999999999997, 0 ] }, { &#34;at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p4&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 3.752776749732562, -6.500000000000002, 0 ] }, { &#34;at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p5&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 7.505553499465134, -1.8383304137898384e-15, 0 ] }, { &#34;at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p6&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 3.752776749732565, 6.500000000000001, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 146.3582932395701, &#34;centroid_sketch&#34;: [ -8.014423489456886e-16, 1.294617876960401e-16 ], &#34;curves&#34;: [ &#34;l1&#34;, &#34;l2&#34;, &#34;l3&#34;, &#34;l4&#34;, &#34;l5&#34;, &#34;l6&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 0 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
+Related record Overview API Reference RegularPolygon2D Create a regular polygon from a flat-to-flat or corner-to-corner dimension.
 RegularPolygon2D(*, sides, across_flats=None, across_corners=None)
-Create a centered regular polygon from exactly one opposing flats or corners dimension. Use independently or inside Sketch; move and extrude follow Shape2D semantics. No named contour references are promised for these new primitives. The first side midpoint points along &#43;Y. Across corners is converted to the native associative apothem dimension. Side count is a literal even integer; symbolic center movement is not qualified.
-Parameters sides · int Even side count, 4 to 200; fixed topology. across_flats · Scalar | None Opposing flat-to-flat distance; mutually exclusive with across_corners. across_corners · Scalar | None Opposing vertex-to-vertex distance; mutually exclusive with across_flats. Full API Reference
+Create a centered polygon with equal side lengths and equal angles. Specify an even number of sides from 4 to 200. The midpoint of the first side lies along positive Y. **Size.** Supply exactly one positive dimension: across_flats is the distance between opposite parallel sides; across_corners is the distance between opposite vertices. For example, a six-sided profile with across_flats=13 has a 13 mm distance between opposite flats. The selected size remains an editable dimension, including when a corner-to-corner size is converted to the distance from the center to a side. **Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid. **Limitations.** The side count must be a fixed integer. Position changes driven by parameters have not yet been verified. Named contour references are not supported by this definition.
+Parameters sides · int Fixed even integer from 4 to 200. across_flats · Scalar | None Opposing flat-to-flat distance; mutually exclusive with across_corners. across_corners · Scalar | None Opposing vertex-to-vertex distance; mutually exclusive with across_flats. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="1447">
+	<meta itemprop="wordCount" content="1640">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="RegularPolygon2D">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Create a 10 mm extrusion.
 Model source examples/regular_polygon2d/model.py
 from cbpf import RegularPolygon2D model = RegularPolygon2D(sides=6, across_flats=13).extrude(10) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;source&#34;: { &#34;across_corners&#34;: null, &#34;across_flats&#34;: 13, &#34;position&#34;: [ 0, 0 ], &#34;sides&#34;: 6, &#34;type&#34;: &#34;regular_polygon2d&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1463.5829323957007 Min: [-7.505553499465135,-6.500000000000002,0]
-Max: [7.505553499465134,6.500000000000002,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 7.505553499465134, 6.500000000000002, 10 ], &#34;minimum&#34;: [ -7.505553499465135, -6.500000000000002, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1463.5829323957007 } ], &#34;execution_id&#34;: &#34;5111dc6f-c356-436d-be6d-35bb779e4c68&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;a&#34;: 0, &#34;b&#34;: 1, &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 2, &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 2, &#34;b&#34;: 3, &#34;id&#34;: &#34;k3&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 3, &#34;b&#34;: 4, &#34;id&#34;: &#34;k4&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 4, &#34;b&#34;: 5, &#34;id&#34;: &#34;k5&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 6, &#34;b&#34;: 7, &#34;id&#34;: &#34;k6&#34;, &#34;name&#34;: &#34;Concentric&#34;, &#34;type&#34;: &#34;concentric&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k7&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k8&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 2, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k9&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 3, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k10&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 4, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k11&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 5, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k12&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 6, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;a&#34;: 0, &#34;b&#34;: 6, &#34;id&#34;: &#34;k13&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;id&#34;: &#34;k14&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 8, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k15&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 7, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;construction&#34;: false, &#34;end&#34;: &#34;p2&#34;, &#34;end_at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l1&#34;, &#34;start&#34;: &#34;p1&#34;, &#34;start_at&#34;: [ -3.7527767497325653, 6.5 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l2&#34;, &#34;start&#34;: &#34;p2&#34;, &#34;start_at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p4&#34;, &#34;end_at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l3&#34;, &#34;start&#34;: &#34;p3&#34;, &#34;start_at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p5&#34;, &#34;end_at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l4&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p6&#34;, &#34;end_at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l5&#34;, &#34;start&#34;: &#34;p5&#34;, &#34;start_at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p1&#34;, &#34;end_at&#34;: [ -3.7527767497325653, 6.5 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l6&#34;, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;type&#34;: &#34;line&#34; }, { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 6.5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 7.505553499465134, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Profile1&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ -3.7527767497325653, 6.5 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p1&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -3.7527767497325653, 6.5, 0 ] }, { &#34;at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p2&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -7.505553499465134, 9.191652068949192e-16, 0 ] }, { &#34;at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p3&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -3.7527767497325706, -6.499999999999997, 0 ] }, { &#34;at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p4&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 3.752776749732562, -6.500000000000002, 0 ] }, { &#34;at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p5&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 7.505553499465134, -1.8383304137898384e-15, 0 ] }, { &#34;at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p6&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 3.752776749732565, 6.500000000000001, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 146.3582932395701, &#34;centroid_sketch&#34;: [ -8.014423489456886e-16, 1.294617876960401e-16 ], &#34;curves&#34;: [ &#34;l1&#34;, &#34;l2&#34;, &#34;l3&#34;, &#34;l4&#34;, &#34;l5&#34;, &#34;l6&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 0 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
-Related record Overview API Reference RegularPolygon2D Create a centered regular polygon from exactly one opposing flats or corners dimension.
+Max: [7.505553499465134,6.500000000000002,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 7.505553499465134, 6.500000000000002, 10 ], &#34;minimum&#34;: [ -7.505553499465135, -6.500000000000002, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1463.5829323957007 } ], &#34;execution_id&#34;: &#34;9398ddb9-6cf9-44be-b376-8395e3571abb&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;a&#34;: 0, &#34;b&#34;: 1, &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 1, &#34;b&#34;: 2, &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 2, &#34;b&#34;: 3, &#34;id&#34;: &#34;k3&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 3, &#34;b&#34;: 4, &#34;id&#34;: &#34;k4&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 4, &#34;b&#34;: 5, &#34;id&#34;: &#34;k5&#34;, &#34;name&#34;: &#34;Equal&#34;, &#34;type&#34;: &#34;equal&#34; }, { &#34;a&#34;: 6, &#34;b&#34;: 7, &#34;id&#34;: &#34;k6&#34;, &#34;name&#34;: &#34;Concentric&#34;, &#34;type&#34;: &#34;concentric&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k7&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 1, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k8&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 2, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k9&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 3, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k10&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 4, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k11&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 5, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;c&#34;: 7, &#34;id&#34;: &#34;k12&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 6, &#34;type&#34;: &#34;point_on_curve&#34; }, { &#34;a&#34;: 0, &#34;b&#34;: 6, &#34;id&#34;: &#34;k13&#34;, &#34;name&#34;: &#34;Tangent&#34;, &#34;type&#34;: &#34;tangent&#34; }, { &#34;id&#34;: &#34;k14&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 8, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k15&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 7, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;construction&#34;: false, &#34;end&#34;: &#34;p2&#34;, &#34;end_at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l1&#34;, &#34;start&#34;: &#34;p1&#34;, &#34;start_at&#34;: [ -3.7527767497325653, 6.5 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p3&#34;, &#34;end_at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l2&#34;, &#34;start&#34;: &#34;p2&#34;, &#34;start_at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p4&#34;, &#34;end_at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l3&#34;, &#34;start&#34;: &#34;p3&#34;, &#34;start_at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p5&#34;, &#34;end_at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l4&#34;, &#34;start&#34;: &#34;p4&#34;, &#34;start_at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p6&#34;, &#34;end_at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l5&#34;, &#34;start&#34;: &#34;p5&#34;, &#34;start_at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;type&#34;: &#34;line&#34; }, { &#34;construction&#34;: false, &#34;end&#34;: &#34;p1&#34;, &#34;end_at&#34;: [ -3.7527767497325653, 6.5 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;l6&#34;, &#34;start&#34;: &#34;p6&#34;, &#34;start_at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;type&#34;: &#34;line&#34; }, { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 6.5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: true, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 7.505553499465134, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Profile1&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ -3.7527767497325653, 6.5 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p1&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -3.7527767497325653, 6.5, 0 ] }, { &#34;at&#34;: [ -7.505553499465134, 9.191652068949192e-16 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p2&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -7.505553499465134, 9.191652068949192e-16, 0 ] }, { &#34;at&#34;: [ -3.7527767497325706, -6.499999999999997 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p3&#34;, &#34;link&#34;: null, &#34;world&#34;: [ -3.7527767497325706, -6.499999999999997, 0 ] }, { &#34;at&#34;: [ 3.752776749732562, -6.500000000000002 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p4&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 3.752776749732562, -6.500000000000002, 0 ] }, { &#34;at&#34;: [ 7.505553499465134, -1.8383304137898384e-15 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p5&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 7.505553499465134, -1.8383304137898384e-15, 0 ] }, { &#34;at&#34;: [ 3.752776749732565, 6.500000000000001 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;p6&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 3.752776749732565, 6.500000000000001, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 146.3582932395701, &#34;centroid_sketch&#34;: [ -8.014423489456886e-16, 1.294617876960401e-16 ], &#34;curves&#34;: [ &#34;l1&#34;, &#34;l2&#34;, &#34;l3&#34;, &#34;l4&#34;, &#34;l5&#34;, &#34;l6&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 0 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
+Related record Overview API Reference RegularPolygon2D Create a regular polygon from a flat-to-flat or corner-to-corner dimension.
 RegularPolygon2D(*, sides, across_flats=None, across_corners=None)
-Create a centered regular polygon from exactly one opposing flats or corners dimension. Use independently or inside Sketch; move and extrude follow Shape2D semantics. No named contour references are promised for these new primitives. The first side midpoint points along &#43;Y. Across corners is converted to the native associative apothem dimension. Side count is a literal even integer; symbolic center movement is not qualified.
-Parameters sides · int Even side count, 4 to 200; fixed topology. across_flats · Scalar | None Opposing flat-to-flat distance; mutually exclusive with across_corners. across_corners · Scalar | None Opposing vertex-to-vertex distance; mutually exclusive with across_flats. Full API Reference
+Create a centered polygon with equal side lengths and equal angles. Specify an even number of sides from 4 to 200. The midpoint of the first side lies along positive Y. **Size.** Supply exactly one positive dimension: across_flats is the distance between opposite parallel sides; across_corners is the distance between opposite vertices. For example, a six-sided profile with across_flats=13 has a 13 mm distance between opposite flats. The selected size remains an editable dimension, including when a corner-to-corner size is converted to the distance from the center to a side. **Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid. **Limitations.** The side count must be a fixed integer. Position changes driven by parameters have not yet been verified. Named contour references are not supported by this definition.
+Parameters sides · int Fixed even integer from 4 to 200. across_flats · Scalar | None Opposing flat-to-flat distance; mutually exclusive with across_corners. across_corners · Scalar | None Opposing vertex-to-vertex distance; mutually exclusive with across_flats. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
-    <link href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+    <link href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
 
   
 
@@ -5125,7 +5633,17 @@ No explicit example-to-verification evidence link in this projection.">
       href="/lib.py.cad.cbpf/api/components/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Components</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Component</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/drawings/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Drawing</span>
     </a>
   </div>
               
@@ -5187,6 +5705,16 @@ No explicit example-to-verification evidence link in this projection.">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">AxisLine</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/geometry/constructionplane/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ConstructionPlane</span>
     </a>
   </div>
               
@@ -5255,10 +5783,30 @@ No explicit example-to-verification evidence link in this projection.">
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/materials/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Material</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/api/parameters/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Parameters</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/path-elements/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Path elements</span>
     </a>
   </div>
               
@@ -5308,7 +5856,7 @@ No explicit example-to-verification evidence link in this projection.">
       href="/lib.py.cad.cbpf/api/shape2d/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Shape 2D</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Shape2D</span>
     </a>
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
@@ -5563,11 +6111,17 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="cone">Cone</option>
             
           
             
               <option value="cone-mixed-radius">Mixed diameter and radius frustum</option>
+            
+          
+            
+          
             
           
             
@@ -5618,6 +6172,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="cylinder-z">Cylinder Z</option>
+            
+          
             
           
             
@@ -5757,6 +6313,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="root-model">Simple box</option>
             
           
@@ -5819,7 +6379,7 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="tapered-box">TaperedBox example</option>
+              <option value="tapered-box">Rectangular solid with tapered top</option>
             
           
             
@@ -5833,15 +6393,15 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="tube-oval">OvalTube example</option>
+              <option value="tube-oval">Elliptical tube</option>
             
           
             
-              <option value="tube-rect">RectTube example</option>
+              <option value="tube-rect">Rectangular tube</option>
             
           
             
-              <option value="tube-round">Tube example</option>
+              <option value="tube-round">Circular tube</option>
             
           
             
@@ -5892,6 +6452,14 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="center-to-center-slot">SlotCenterToCenter2D cut in plate</option>
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -6075,11 +6643,13 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="profile-grid-exclude">profile_grid_exclude</option>
+          
+            
+              <option value="profile-grid-exclude">Cut the grid except selected circular regions</option>
             
           
             
-              <option value="profile-grid-select">profile_grid_select</option>
+              <option value="profile-grid-select">Cut only two selected circular regions</option>
             
           
             
@@ -6105,7 +6675,9 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="rounded-rectangle">Individual native corner radii</option>
+          
+            
+              <option value="rounded-rectangle">Individual corner radii</option>
             
           
             
@@ -6162,6 +6734,320 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="text2d">Raised editable text</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </optgroup>
+      
+        <optgroup label="Transformations">
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -6281,39 +7167,47 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="extrude-cut">extrude_cut</option>
+          
             
           
             
-              <option value="extrude-intersection">extrude_intersection</option>
+          
             
           
             
-              <option value="extrude-interval">extrude_interval</option>
+              <option value="extrude-cut">Remove material with an extruded profile</option>
             
           
             
-              <option value="extrude-negative">extrude_negative</option>
+              <option value="extrude-intersection">Retain the overlapping volume of two solids</option>
             
           
             
-              <option value="extrude-positive">extrude_positive</option>
+              <option value="extrude-interval">Extrusion between two signed extent bounds</option>
             
           
             
-              <option value="extrude-symmetric">extrude_symmetric</option>
+              <option value="extrude-negative">Extrusion in the negative direction</option>
             
           
             
-              <option value="extrude-tube">extrude_tube</option>
+              <option value="extrude-positive">Extrusion in the positive direction</option>
             
           
             
-              <option value="extrude-union">extrude_union</option>
+              <option value="extrude-symmetric">Symmetric extrusion about the sketch plane</option>
             
           
             
-              <option value="extrude-xz">extrude_xz</option>
+              <option value="extrude-tube">Tube extruded from two concentric circles</option>
+            
+          
+            
+              <option value="extrude-union">Join an extruded profile to a body</option>
+            
+          
+            
+              <option value="extrude-xz">Extrusion from the XZ sketch plane</option>
             
           
             
@@ -6321,7 +7215,7 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="face-selection">Native planar face selection</option>
+              <option value="face-selection">Planar face selection</option>
             
           
             
@@ -6349,21 +7243,21 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="hole-counterbore">hole_counterbore</option>
+              <option value="hole-counterbore">Counterbored hole</option>
             
           
             
-              <option value="hole-countersink">hole_countersink</option>
+              <option value="hole-countersink">Countersunk hole</option>
             
           
             
           
             
-              <option value="hole-simple">hole_simple</option>
+              <option value="hole-simple">Drilled hole</option>
             
           
             
-              <option value="hole-threaded">hole_threaded</option>
+              <option value="hole-threaded">Tapped hole</option>
             
           
             
@@ -6437,6 +7331,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+              <option value="positioned-revolve">Positioned cylinder</option>
+            
+          
+            
               <option value="presentation">Material and independent appearance</option>
             
           
@@ -6454,6 +7352,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="profile-points-outside">Plate with a hole</option>
+            
+          
             
           
             
@@ -6591,7 +7491,13 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="composite-intersect">composite intersect</option>
+            
+          
+            
+          
             
           
             
@@ -6622,6 +7528,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="cut2d">Cut 2D</option>
+            
+          
             
           
             
@@ -6750,6 +7658,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="overlapping-join">Overlapping boxes</option>
+            
+          
+            
+          
             
           
             
@@ -6937,6 +7849,12 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="consumer-plate">Direct consumer Plate</option>
             
           
@@ -6944,6 +7862,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="contour-copy-mirror">Independent rounded contours</option>
+            
+          
             
           
             
@@ -7119,6 +8039,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="shape-pattern-circular">circular pattern</option>
             
           
@@ -7163,7 +8087,7 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="sketch-pattern-mirror">Mirror sketch curves with native symmetry constraints.</option>
+              <option value="sketch-pattern-mirror">Create linked reflected sketch curves.</option>
             
           
             
@@ -7289,7 +8213,17 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="dimensioned-constants">Dimensioned constant in native pattern count and spacing</option>
+          
+            
+          
+            
+          
+            
+              <option value="dimensional-compensation">Editable compensated dimensions</option>
+            
+          
+            
+              <option value="dimensioned-constants">Fixed dimension used for pattern count and spacing</option>
             
           
             
@@ -7397,7 +8331,7 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="parameter-math">Native mathematical dependencies</option>
+              <option value="parameter-math">Mathematical relationships between parameters</option>
             
           
             
@@ -7412,6 +8346,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="parameter-polygon-radius">Editable polygon width and corner radius</option>
+            
+          
+            
+          
             
           
             
@@ -7577,6 +8515,16 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+              <option value="component-properties">Component profile and explicit compensated width</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -7655,11 +8603,11 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="hinge">Native Hinge</option>
+              <option value="hinge">Hinge with revolute joint</option>
             
           
             
-              <option value="hinge-linked">Linked native Hinge</option>
+              <option value="hinge-linked">Linked hinge with revolute joint</option>
             
           
             
@@ -7710,6 +8658,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="occurrence-placement">Ordered occurrence placement</option>
+            
+          
+            
+          
             
           
             
@@ -7909,7 +8861,15 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="construction-plane">Explicit oblique sketch frame</option>
+            
+          
             
           
             
@@ -8061,7 +9021,11 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="parametric-bottom-box">Parametric bottom anchor (consumer regression)</option>
+              <option value="parametric-bottom-box">Resize a box from its bottom face</option>
+            
+          
+            
+          
             
           
             
@@ -8347,6 +9311,14 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="nested-components">Nested named components</option>
             
           
@@ -8364,6 +9336,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="on-top">on top</option>
+            
+          
+            
+          
             
           
             
@@ -8541,6 +9517,16 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+              <option value="configuration-optional-components">Optional front and rear display plates</option>
+            
+          
+            
+              <option value="configuration-position">Display plate positions</option>
+            
+          
+            
               <option value="configured-body">Size table</option>
             
           
@@ -8671,7 +9657,13 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="optional-cut-set">Optional native cut</option>
+          
+            
+              <option value="optional-cut-set">Optional cut</option>
+            
+          
+            
+          
             
           
             
@@ -9039,6 +10031,18 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="sheet-blank">Editable sheet blank</option>
             
           
@@ -9051,7 +10055,7 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="sheet-fold">Native fold</option>
+              <option value="sheet-fold">Sheet-metal fold</option>
             
           
             
@@ -9387,6 +10391,18 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -9425,7 +10441,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/regular_polygon2d/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/regular_polygon2d/preview.png" alt="Native preview of RegularPolygon2D" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/regular_polygon2d/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/regular_polygon2d/preview.png" alt="Native preview of RegularPolygon2D" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -9464,9 +10480,27 @@ No explicit example-to-verification evidence link in this projection.">
     
   
     
+      
+      
+        
+          
+        
+      
+    
   
     
   
+    
+  
+    
+  
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -9522,6 +10556,22 @@ No explicit example-to-verification evidence link in this projection.">
             
           
         
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -9836,7 +10886,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/examples/regular_polygon2d/model.py"><code>examples/regular_polygon2d/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/examples/regular_polygon2d/model.py"><code>examples/regular_polygon2d/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">RegularPolygon2D</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">RegularPolygon2D</span><span class="p">(</span><span class="n">sides</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">across_flats</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
@@ -9926,7 +10976,7 @@ No explicit example-to-verification evidence link in this projection.">
       "volume_mm3": 1463.5829323957007
     }
   ],
-  "execution_id": "5111dc6f-c356-436d-be6d-35bb779e4c68",
+  "execution_id": "9398ddb9-6cf9-44be-b376-8395e3571abb",
   "result": "passed",
   "sketch": {
     "constraints": [
@@ -10375,11 +11425,11 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/regular_polygon2d/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/regular_polygon2d/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/regular_polygon2d/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/regular_polygon2d/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/regular_polygon2d/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/regular_polygon2d/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/regular_polygon2d/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/regular_polygon2d/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/regular_polygon2d/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/regular_polygon2d/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0125 · passed</p>
-  <p>Source revision: <code>2d129e2f296d9e218824bec5bba8e9fb6ac0bad0</code></p>
+  <p>step0137 · passed</p>
+  <p>Source revision: <code>02e316728cc0a35bb02a12c6a527f342ea24436b</code></p>
   
   
 </section>
@@ -10405,12 +11455,18 @@ No explicit example-to-verification evidence link in this projection.">
     
     
     <li><details class="forge-details" id="example-api-primitives2d-regular-polygon" data-workspace-record="API: RegularPolygon2D"><summary>RegularPolygon2D</summary>
-      <p>Create a centered regular polygon from exactly one opposing flats or corners dimension.</p>
+      <p>Create a regular polygon from a flat-to-flat or corner-to-corner dimension.</p>
       <p><code>RegularPolygon2D(*, sides, across_flats=None, across_corners=None)</code></p>
-      <p>Create a centered regular polygon from exactly one opposing flats or corners dimension. Use independently or inside Sketch; move and extrude follow Shape2D semantics. No named contour references are promised for these new primitives. The first side midpoint points along &#43;Y. Across corners is converted to the native associative apothem dimension. Side count is a literal even integer; symbolic center movement is not qualified.</p>
+      <p>Create a centered polygon with equal side lengths and equal angles. Specify an even number of sides from 4 to 200. The midpoint of the first side lies along positive Y.
+
+**Size.** Supply exactly one positive dimension: across_flats is the distance between opposite parallel sides; across_corners is the distance between opposite vertices. For example, a six-sided profile with across_flats=13 has a 13 mm distance between opposite flats. The selected size remains an editable dimension, including when a corner-to-corner size is converted to the distance from the center to a side.
+
+**Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid.
+
+**Limitations.** The side count must be a fixed integer. Position changes driven by parameters have not yet been verified. Named contour references are not supported by this definition.</p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>sides</code> · int</dt><dd>Even side count, 4 to 200; fixed topology.</dd><dt><code>across_flats</code> · Scalar | None</dt><dd>Opposing flat-to-flat distance; mutually exclusive with across_corners.</dd><dt><code>across_corners</code> · Scalar | None</dt><dd>Opposing vertex-to-vertex distance; mutually exclusive with across_flats.</dd></dl>
+        <dl><dt><code>sides</code> · int</dt><dd>Fixed even integer from 4 to 200.</dd><dt><code>across_flats</code> · Scalar | None</dt><dd>Opposing flat-to-flat distance; mutually exclusive with across_corners.</dd><dt><code>across_corners</code> · Scalar | None</dt><dd>Opposing vertex-to-vertex distance; mutually exclusive with across_flats.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/primitives2d/#primitives2d-regular-polygon">Full API Reference</a></p>
     </details></li>
@@ -10545,7 +11601,7 @@ No explicit example-to-verification evidence link in this projection.">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.b78e1ae84fd2afd2f84c1b0d8970a2a4eb8c9ce0ae10a3f9f6fb38d60be6dbb2.js" integrity="sha256-t44a6E/Sr9L4TBsNiXCipOuMnOCuEKP59vs41gvm27I="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.e1d7d234e2ebd8b6cd47e73643c6ec24d255b6de208481ffea898869997c8a21.js" integrity="sha256-4dfSNOLr2LbNR&#43;c2Q8bsJNJVtt4ghIH/6omIaZl8iiE="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

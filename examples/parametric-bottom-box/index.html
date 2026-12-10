@@ -8,17 +8,17 @@
 <link rel="icon" href="/lib.py.cad.cbpf/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
-<title>Parametric bottom anchor (consumer regression) – CBPF</title>
+<title>Resize a box from its bottom face – CBPF</title>
   <meta name="description" content="Examples · Open in Workspace
 Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/parametric_bottom_box/model.py
 from cbpf import BOTTOM, Box length_mm = 40.0 width_mm = 30.0 height_mm = 10.0 Box(length_mm, width_mm, height_mm, anchor=BOTTOM) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit length_mm 40 mm width_mm 30 mm height_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 40 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 40 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 11999.999999999998 Min: [-20,-15,0]
-Max: [20,15,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 15, 10 ], &#34;minimum&#34;: [ -20, -15, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 11999.999999999998 } ], &#34;execution_id&#34;: &#34;6de8693f-fb93-478d-97bb-036e110fe0fc&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/examples/parametric-bottom-box/" itemprop="url" />
+Max: [20,15,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 15, 10 ], &#34;minimum&#34;: [ -20, -15, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 11999.999999999998 } ], &#34;execution_id&#34;: &#34;659a1871-89a7-4cb6-9d9b-558ef1756875&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/examples/parametric-bottom-box/" itemprop="url" />
 
-<meta property="og:title" content="Parametric bottom anchor (consumer regression)">
+<meta property="og:title" content="Resize a box from its bottom face">
 <meta
   property="og:description"
   content="
@@ -71,9 +71,27 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0" /><link rel="canonica
     
   
     
+      
+      
+        
+          
+        
+      
+    
   
     
   
+    
+  
+    
+  
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -157,6 +175,22 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0" /><link rel="canonica
         
           
         
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -591,7 +625,7 @@ Box(length_mm, width_mm, height_mm, anchor=BOTTOM)
       &#34;volume_mm3&#34;: 11999.999999999998
     }
   ],
-  &#34;execution_id&#34;: &#34;6de8693f-fb93-478d-97bb-036e110fe0fc&#34;,
+  &#34;execution_id&#34;: &#34;659a1871-89a7-4cb6-9d9b-558ef1756875&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -601,8 +635,8 @@ Box(length_mm, width_mm, height_mm, anchor=BOTTOM)
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0125 · passed
-  Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
+  step0137 · passed
+  Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
   
   
 
@@ -618,29 +652,29 @@ Box(length_mm, width_mm, height_mm, anchor=BOTTOM)
 
 
 
-	<meta itemprop="name" content="Parametric bottom anchor (consumer regression)">
+	<meta itemprop="name" content="Resize a box from its bottom face">
 	<meta itemprop="description" content="Examples · Open in Workspace
 Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/parametric_bottom_box/model.py
 from cbpf import BOTTOM, Box length_mm = 40.0 width_mm = 30.0 height_mm = 10.0 Box(length_mm, width_mm, height_mm, anchor=BOTTOM) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit length_mm 40 mm width_mm 30 mm height_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 40 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 40 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 11999.999999999998 Min: [-20,-15,0]
-Max: [20,15,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 15, 10 ], &#34;minimum&#34;: [ -20, -15, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 11999.999999999998 } ], &#34;execution_id&#34;: &#34;6de8693f-fb93-478d-97bb-036e110fe0fc&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
-	<meta itemprop="wordCount" content="715">
+Max: [20,15,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 15, 10 ], &#34;minimum&#34;: [ -20, -15, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 11999.999999999998 } ], &#34;execution_id&#34;: &#34;659a1871-89a7-4cb6-9d9b-558ef1756875&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b">
+	<meta itemprop="wordCount" content="872">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Parametric bottom anchor (consumer regression)">
+	<meta name="twitter:title" content="Resize a box from its bottom face">
 	<meta name="twitter:description" content="Examples · Open in Workspace
 Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/parametric_bottom_box/model.py
 from cbpf import BOTTOM, Box length_mm = 40.0 width_mm = 30.0 height_mm = 10.0 Box(length_mm, width_mm, height_mm, anchor=BOTTOM) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit length_mm 40 mm width_mm 30 mm height_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 40 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 40 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 11999.999999999998 Min: [-20,-15,0]
-Max: [20,15,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 15, 10 ], &#34;minimum&#34;: [ -20, -15, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 11999.999999999998 } ], &#34;execution_id&#34;: &#34;6de8693f-fb93-478d-97bb-036e110fe0fc&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
+Max: [20,15,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 15, 10 ], &#34;minimum&#34;: [ -20, -15, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 11999.999999999998 } ], &#34;execution_id&#34;: &#34;659a1871-89a7-4cb6-9d9b-558ef1756875&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
-    <link href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+    <link href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
 
   
 
@@ -765,7 +799,17 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
       href="/lib.py.cad.cbpf/api/components/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Components</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Component</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/drawings/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Drawing</span>
     </a>
   </div>
               
@@ -827,6 +871,16 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">AxisLine</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/geometry/constructionplane/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ConstructionPlane</span>
     </a>
   </div>
               
@@ -895,10 +949,30 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/materials/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Material</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/api/parameters/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Parameters</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/path-elements/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Path elements</span>
     </a>
   </div>
               
@@ -948,7 +1022,7 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
       href="/lib.py.cad.cbpf/api/shape2d/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Shape 2D</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Shape2D</span>
     </a>
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
@@ -1130,12 +1204,12 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
   <ol>
     <li><a href="/lib.py.cad.cbpf/">Stable</a></li>
     <li><a href="/lib.py.cad.cbpf/examples/">Examples</a></li>
-    <li aria-current="page">Parametric bottom anchor (consumer regression)</li>
+    <li aria-current="page">Resize a box from its bottom face</li>
   </ol>
 </nav>
 
         <br class="hx:mt-1.5 hx:text-sm" />
-        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Parametric bottom anchor (consumer regression)</h1>
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Resize a box from its bottom face</h1>
         <div class="hx:mb-16"></div>
         <div class="content">
           
@@ -1156,7 +1230,7 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parametric_bottom_box/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parametric_bottom_box/preview.png" alt="Native preview of Parametric bottom anchor (consumer regression)" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parametric_bottom_box/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parametric_bottom_box/preview.png" alt="Native preview of Resize a box from its bottom face" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1195,9 +1269,27 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
     
   
     
+      
+      
+        
+          
+        
+      
+    
   
     
   
+    
+  
+    
+  
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -1281,6 +1373,22 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
         
           
         
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -1562,7 +1670,7 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/examples/parametric_bottom_box/model.py"><code>examples/parametric_bottom_box/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/examples/parametric_bottom_box/model.py"><code>examples/parametric_bottom_box/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">BOTTOM</span><span class="p">,</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">length_mm</span> <span class="o">=</span> <span class="mf">40.0</span>
@@ -1715,18 +1823,18 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
       "volume_mm3": 11999.999999999998
     }
   ],
-  "execution_id": "6de8693f-fb93-478d-97bb-036e110fe0fc",
+  "execution_id": "659a1871-89a7-4cb6-9d9b-558ef1756875",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parametric_bottom_box/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parametric_bottom_box/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parametric_bottom_box/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parametric_bottom_box/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parametric_bottom_box/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parametric_bottom_box/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parametric_bottom_box/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parametric_bottom_box/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parametric_bottom_box/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parametric_bottom_box/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parametric_bottom_box/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parametric_bottom_box/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0125 · passed</p>
-  <p>Source revision: <code>2d129e2f296d9e218824bec5bba8e9fb6ac0bad0</code></p>
+  <p>step0137 · passed</p>
+  <p>Source revision: <code>02e316728cc0a35bb02a12c6a527f342ea24436b</code></p>
   
   
 </section>
@@ -1744,20 +1852,25 @@ Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0">
     
     
     <li><details class="forge-details" id="example-api-primitives3d-box" data-workspace-record="API: Box"><summary>Box</summary>
-      <p>Create a rectangular solid with a selectable local origin.</p>
+      <p>Create a rectangular solid with a selectable origin.</p>
       <p><code>Box(length, width, height, *, anchor=Anchor.CENTER, name=None)</code></p>
-      <p>Create a rectangular solid with length along X, width along Y
-and height along Z. All dimensions are in millimeters.
+      <p>Create a rectangular solid with length along the local X axis, width
+along Y and height along Z. All three dimensions must be finite and
+greater than zero. Dimensions are specified in millimeters.
 
-The default origin is the center; Anchor selects min/mid/max on each axis. Dimensions must
-be finite and strictly positive.
-Dimensions may be literal or symbolic with any constructor anchor.
-The selected bounds datum remains invariant when editable dimensions
-change; native coordinates preserve the dimension dependencies.
+**Origin.** The default origin is the center of the solid. Use Anchor
+to place the origin at a face center, edge midpoint or corner instead.
+For example, Anchor.BOTTOM places the origin at the center of the
+bottom face.
+
+**Resizing.** Each dimension can be a number or a parameter expression.
+When dimensions change and the placement remains unchanged, the
+selected point on the bounding box stays at the same position in the
+owning coordinate system.
 </p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>length</code> · Scalar (mm)</dt><dd>Dimension along X.</dd><dt><code>width</code> · Scalar (mm)</dt><dd>Dimension along Y.</dd><dt><code>height</code> · Scalar (mm)</dt><dd>Dimension along Z.</dd><dt><code>anchor</code> · Anchor | str</dt><dd>Bounds datum placed at the local origin.</dd><dt><code>name</code> · str | None</dt><dd>Optional authored body name.</dd></dl>
+        <dl><dt><code>length</code> · Scalar (mm)</dt><dd>Dimension along X.</dd><dt><code>width</code> · Scalar (mm)</dt><dd>Dimension along Y.</dd><dt><code>height</code> · Scalar (mm)</dt><dd>Dimension along Z.</dd><dt><code>anchor</code> · Anchor | str</dt><dd>Point on the bounding box placed at the local origin.</dd><dt><code>name</code> · str | None</dt><dd>Optional name of the body.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/primitives3d/#primitives3d-box">Full API Reference</a></p>
     </details></li>
@@ -1775,9 +1888,9 @@ change; native coordinates preserve the dimension dependencies.
         <details class="forge-details" open id="example-ver-sc-box-anchor-edit" data-example-verification="VER-SC-BOX-ANCHOR-EDIT" data-workspace-record="VER-SC-BOX-ANCHOR-EDIT">
           <summary>VER-SC-BOX-ANCHOR-EDIT</summary>
           <div class="forge-details-body">
-            <p>Inspect the native bottom-anchored Box command and measure after independent saved dimension edits.</p>
+            <p>Create, save and reopen the parameterized 40 by 30 by 10 mm bottom-anchored Box; then edit length, width and height in order.</p>
             <h3>Acceptance criteria</h3>
-            <ul><li>The selected datum remains fixed under independently varied dimensions.</li><li>The three native dimensions retain their parameter names and the center Z expression depends on height.</li></ul>
+            <ul><li>The three dimension names are retained in the SolidCraft command; center X and Y are zero and center Z depends on height_mm.</li><li>Initially the bounds are (-20, -15, 0) to (20, 15, 10) mm and volume is 12000 mm³.</li><li>After edits to 50, 36 and 14 mm respectively, the measured volumes are 15000, 18000 and 25200 mm³, and the respective bounds are (-25, -15, 0) to (25, 15, 10), (-25, -18, 0) to (25, 18, 10), and (-25, -18, 0) to (25, 18, 14) mm.</li><li>Each edit reports no errors and at least one recomputation; the three parameter names remain available.</li></ul>
             <h3>Linked specifications and requirements</h3>
             
             
@@ -1790,9 +1903,22 @@ change; native coordinates preserve the dimension dependencies.
               
             
               
-                <p><a href="#example-bks-sc-box-placement" data-forge-record-link>BKS-SC-BOX-PLACEMENT</a> — Map the Forge bounds datum to native corner-based placement. Preserve dimension dependencies in the native coordinate expressions.
-</p>
+            
+              
+                <p><a href="#example-bks-sc-box-placement" data-forge-record-link>BKS-SC-BOX-PLACEMENT</a> — When a dimension or resolved center coordinate is symbolic, use the center representation of the SolidCraft solid.box command. Preserve dimension and center dependencies as parameter expressions.</p>
                 
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
               
             
               
@@ -1927,8 +2053,10 @@ change; native coordinates preserve the dimension dependencies.
             
               
             
+              
             
             
+            
               
                 
               
@@ -1941,12 +2069,24 @@ change; native coordinates preserve the dimension dependencies.
                 
               
             
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
               
                 
               
                 
               
                 
+              
+            
               
                 
               
@@ -2017,6 +2157,12 @@ change; native coordinates preserve the dimension dependencies.
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -2030,6 +2176,12 @@ change; native coordinates preserve the dimension dependencies.
               
                 
               
+            
+              
+                
+              
+                
+              
                 
               
                 
@@ -2037,6 +2189,12 @@ change; native coordinates preserve the dimension dependencies.
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -2107,16 +2265,16 @@ change; native coordinates preserve the dimension dependencies.
             
               
                 
-                  <p><a href="#example-spec-box-geometry" data-forge-record-link>SPEC-BOX-GEOMETRY</a> — Create one closed rectangular solid with length along local X, width along local Y and height along local Z; default origin is center.
-</p>
+                  <p><a href="#example-spec-box-geometry" data-forge-record-link>SPEC-BOX-GEOMETRY</a> — A standalone Box produces one closed rectangular solid when evaluated successfully. Length, width and height are measured along the local X, Y and Z axes in millimeters. Its six planar faces are perpendicular to those axes in opposing pairs. The default local origin is the center of the solid.</p>
                   
                 
               
                 
               
                 
-                  <p><a href="#example-spec-box-anchor" data-forge-record-link>SPEC-BOX-ANCHOR</a> — The selected bounds datum remains invariant when editable symbolic dimensions change.
-</p>
+              
+                
+                  <p><a href="#example-spec-box-anchor" data-forge-record-link>SPEC-BOX-ANCHOR</a> — When valid dimension parameters change and placement using the constructor anchor remains unchanged, the selected bounds point remains at the same position in the owning coordinate system.</p>
                   
                 
               
@@ -2158,47 +2316,9 @@ change; native coordinates preserve the dimension dependencies.
               
                 
               
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
                 
               
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
               
                 
               
@@ -2228,6 +2348,52 @@ change; native coordinates preserve the dimension dependencies.
               
                 
               
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -2243,17 +2409,17 @@ change; native coordinates preserve the dimension dependencies.
             
             
             
-            <p>Direct verification targets: BKS-SC-BOX-PLACEMENT</p>
+            <p>Direct verification targets: BKS-SC-BOX-PLACEMENT, SPEC-BOX-ANCHOR</p>
             
-              <p>Parent requirements (refines): <a href="#example-req-010" data-forge-record-link>REQ-010</a> <a href="#example-req-013" data-forge-record-link>REQ-013</a> . These are traceability links, not claims of complete requirement satisfaction. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/docs/dhf/requirements/README.md">Read the pinned requirement definitions</a>.</p>
+              <p>No parent requirement link in the projected specifications.</p>
             
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-BOX-ANCHOR-EDIT</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/native_legacy/test_parametric_placement_native.py#L19">Test source</a></p>
-                <code>tests/native_legacy/test_parametric_placement_native.py::test_unmodified_consumer_bottom_box</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-BOX-ANCHOR-EDIT</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/native_legacy/test_parametric_placement_native.py#L19">Test source</a></p>
+                <code>tests/native_legacy/test_parametric_placement_native.py::test_unmodified_consumer_bottom_box</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parametric_bottom_box/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parametric_bottom_box/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parametric_bottom_box/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parametric_bottom_box/session.json">Wire trace</a>
 
 
               
@@ -2276,10 +2442,11 @@ change; native coordinates preserve the dimension dependencies.
       
     
       
+    
+      
         <details class="forge-details" id="example-bks-sc-box-placement" data-workspace-record="BKS-SC-BOX-PLACEMENT">
           <summary>BKS-SC-BOX-PLACEMENT</summary>
-          <p>Map the Forge bounds datum to native corner-based placement. Preserve dimension dependencies in the native coordinate expressions.
-</p>
+          <p>When a dimension or resolved center coordinate is symbolic, use the center representation of the SolidCraft solid.box command. Preserve dimension and center dependencies as parameter expressions.</p>
           <p>Realizes: <a href="#example-spec-box-geometry" data-forge-record-link>SPEC-BOX-GEOMETRY</a> <a href="#example-spec-box-anchor" data-forge-record-link>SPEC-BOX-ANCHOR</a> </p>
         </details>
       
@@ -2416,82 +2583,20 @@ change; native coordinates preserve the dimension dependencies.
     
       
     
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
+    
       
     
       
-        
-      
-        
-      
-        
-      
-        
+    
       
     
       
-        
-      
     
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
     
       
         
@@ -2522,9 +2627,115 @@ change; native coordinates preserve the dimension dependencies.
       
         
       
+    
+      
+        
+      
+        
+      
+        
+      
         
       
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
       
         
       
@@ -2597,9 +2808,8 @@ change; native coordinates preserve the dimension dependencies.
         
           <details class="forge-details" id="example-spec-box-geometry" data-workspace-record="SPEC-BOX-GEOMETRY">
             <summary>SPEC-BOX-GEOMETRY</summary>
-            <p>Create one closed rectangular solid with length along local X, width along local Y and height along local Z; default origin is center.
-</p>
-            <p>Refines: <a href="#example-req-010" data-forge-record-link>REQ-010</a> </p>
+            <p>A standalone Box produces one closed rectangular solid when evaluated successfully. Length, width and height are measured along the local X, Y and Z axes in millimeters. Its six planar faces are perpendicular to those axes in opposing pairs. The default local origin is the center of the solid.</p>
+            
             <p><a href="/lib.py.cad.cbpf/specifications/primitives3d/box/#spec-box-geometry">Full specification</a></p>
           </details>
         
@@ -2607,11 +2817,12 @@ change; native coordinates preserve the dimension dependencies.
         
       
         
+      
+        
           <details class="forge-details" id="example-spec-box-anchor" data-workspace-record="SPEC-BOX-ANCHOR">
             <summary>SPEC-BOX-ANCHOR</summary>
-            <p>The selected bounds datum remains invariant when editable symbolic dimensions change.
-</p>
-            <p>Refines: <a href="#example-req-013" data-forge-record-link>REQ-013</a> </p>
+            <p>When valid dimension parameters change and placement using the constructor anchor remains unchanged, the selected bounds point remains at the same position in the owning coordinate system.</p>
+            
             <p><a href="/lib.py.cad.cbpf/specifications/primitives3d/box/#spec-box-anchor">Full specification</a></p>
           </details>
         
@@ -2654,26 +2865,6 @@ change; native coordinates preserve the dimension dependencies.
       
         
       
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -2688,9 +2879,37 @@ change; native coordinates preserve the dimension dependencies.
       
         
       
+    
+      
+        
+      
+        
+      
+        
+      
         
       
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
       
         
       
@@ -2738,34 +2957,6 @@ change; native coordinates preserve the dimension dependencies.
       
     
   
-  
-    <h2>Linked requirements</h2>
-    <p>These are parent requirements of linked specifications; this is not proof of complete requirement satisfaction.</p>
-    
-      
-      
-      <details class="forge-details" id="example-req-010" data-workspace-record="REQ-010">
-        <summary>REQ-010 — Transformations</summary>
-        
-          <p>First proof: S4/S5&#43;</p>
-          <h3>Acceptance criterion</h3>
-          <p>Verify relative translation intent and actual geometry; Box defaults to centered XYZ.</p>
-        
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
-      </details>
-    
-      
-      
-      <details class="forge-details" id="example-req-013" data-workspace-record="REQ-013">
-        <summary>REQ-013 — Parametric modeling</summary>
-        
-          <p>First proof: Later</p>
-          <h3>Acceptance criterion</h3>
-          <p>Change a parameter and verify dependent geometry.</p>
-        
-        <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/docs/dhf/requirements/README.md">Pinned requirements source</a></p>
-      </details>
-    
   
 </section>
 
@@ -2886,7 +3077,7 @@ change; native coordinates preserve the dimension dependencies.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.b78e1ae84fd2afd2f84c1b0d8970a2a4eb8c9ce0ae10a3f9f6fb38d60be6dbb2.js" integrity="sha256-t44a6E/Sr9L4TBsNiXCipOuMnOCuEKP59vs41gvm27I="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.e1d7d234e2ebd8b6cd47e73643c6ec24d255b6de208481ffea898869997c8a21.js" integrity="sha256-4dfSNOLr2LbNR&#43;c2Q8bsJNJVtt4ghIH/6omIaZl8iiE="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

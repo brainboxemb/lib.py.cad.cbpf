@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>Three linked cubes with automatic and manual views – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/exploded_views/model.py
 from cbpf import Box, Component with Component(&#34;Cube&#34;) as first: Box(10, 10, 10) second = first.copy(name=&#34;Second&#34;).at(x=30) third = first.copy(name=&#34;Third&#34;).at(x=60) assembly = first &#43; second &#43; third assembly.with_exploded_view(&#34;Automatic&#34;, scale=1.5) assembly.with_exploded_view( &#34;Manual&#34;, moves=[(second, (0, 25, 0)), (third, (0, 50, 10))] ) assembly.show_assembled() model = assembly.show_exploded(&#34;Manual&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
@@ -19,20 +19,20 @@ Expected model setup (IR) { &#34;active_exploded_view&#34;: &#34;Manual&#34;, &#
 Body Closed Volume (mm³) Bounds (mm) Box true 1000 Min: [-5,-5,-5]
 Max: [5,5,5] Box (Cube:2) true 1000 Min: [25,20,-5]
 Max: [35,30,5] Box (Cube:3) true 1000 Min: [55,45,5]
-Max: [65,55,15] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 5 ], &#34;minimum&#34;: [ -5, -5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 30, 5 ], &#34;minimum&#34;: [ 25, 20, -5 ], &#34;name&#34;: &#34;Box (Cube:2)&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 65, 55, 15 ], &#34;minimum&#34;: [ 55, 45, 5 ], &#34;name&#34;: &#34;Box (Cube:3)&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;execution_id&#34;: &#34;bc1b03df-6599-4c3b-9bdb-f3f5e5b44d33&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
-Related record Overview API Reference show_assembled Display the physical assembled positions again.
+Max: [65,55,15] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 5 ], &#34;minimum&#34;: [ -5, -5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 30, 5 ], &#34;minimum&#34;: [ 25, 20, -5 ], &#34;name&#34;: &#34;Box (Cube:2)&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 65, 55, 15 ], &#34;minimum&#34;: [ 55, 45, 5 ], &#34;name&#34;: &#34;Box (Cube:3)&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;execution_id&#34;: &#34;0d432327-3961-4186-91cb-cac6f3847536&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
+Related record Overview API Reference show_assembled Display the physical assembled positions.
 assembly.show_assembled()
-Select assembled presentation without removing named view definitions.
+Select the original physical assembly placement for display. Previously defined exploded views are retained and can be selected again by name. This changes presentation only; the geometry, occurrence placements and mechanical joints are not changed.
 Full API Reference
 show_exploded Display a previously defined exploded view.
 assembly.show_exploded(name)
-Select one declared view as the final displayed presentation. Physical assembly placements are unchanged.
+Select a previously declared exploded view by its exact name. The final model is displayed with that view&#39;s presentation displacements. The original physical assembly placements are unchanged. Use show_assembled() to return to the assembled presentation without removing the view definitions.
 Parameters name · str Previously declared exploded view name. Full API Reference
 with_exploded_view Define a named exploded presentation of a completed assembly.
 assembly.with_exploded_view(name, *, scale=None, moves=None)
-Declare a native presentation view on the final assembly. Compose and copy before declaring views. Explicit moves are absolute world-space displacements relative to physical positions, not replacement transforms. Select the view-bearing assembly as model. Shared nested occurrence targets are ambiguous and rejected.
-Parameters name · str Unique view name. scale · float | None Positive automatic scale, at most 100. Omit for native default. moves · Iterable[tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]] | None Exact occurrences and nonzero fixed world XYZ offsets in mm, instead of automatic scale. Full API Reference
+Define a view that separates the displayed positions of assembly members without changing their physical placement. Complete the assembly, including copies, before defining its views. Select the assembly carrying the views as the final model. The assembly must contain at least two occurrences. **Automatic spacing.** Supply a positive scale not exceeding 100, or omit it to use the SolidCraft default. **Explicit displacements.** Instead of scale, supply a nonempty moves iterable of exact occurrence references paired with XYZ displacements in millimeters. The displacements are measured in world coordinates relative to the physical positions; they are not absolute replacement positions. Each displacement must be finite and nonzero with magnitude less than 10,000,000 mm. Each occurrence may be displaced once per view, with at most 10,000 moves. Use exact member references or unambiguous ChildReference paths. A shared nested target that identifies more than one physical occurrence is rejected. Do not move the named document root itself. Each view name must be unique. Use show_exploded(name) to select a defined view or show_assembled() to display the assembled positions.
+Parameters name · str Unique view name. scale · float | None Positive automatic scale at most 100; omit for the SolidCraft default. moves · Iterable[tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]] | None Occurrence references and fixed nonzero world-coordinate XYZ displacements in mm; use instead of scale. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-EXPLODED-SC-NATIVE Execute three linked cubes and a rotated nested frame; inspect views, export and reopen.
 Acceptance criteria Native view IDs and explicit offsets match the authored intent. Measured displayed bounds and top-view mask match independent analytic expectations. Physical transforms and volume remain unchanged. Saved definitions can be selected again after reopen. Physical properties, BOM and whole-assembly STEP remain assembled. A unique nested occurrence translates along the authored world axis. Linked specifications and requirements BKS-SC-EXPLODED-VIEWS — After physical placement and edits, bind exact occurrence IDs to native exploded view creation and selection. Persist native view definitions. Preserve physical transforms; displayed measurements and silhouettes reflect the selected presentation. Whole-assembly STEP and BOM retain physical placements; nested explicit translations use world axes.
@@ -56,6 +56,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
     
       
         
+          
+            
           
             
           
@@ -132,6 +134,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
               Arbitrary direction
             
           
@@ -161,6 +167,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Cylinder Z
+            
+          
             
           
             
@@ -300,6 +308,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
               Simple box
             
           
@@ -362,7 +374,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              TaperedBox example
+              Rectangular solid with tapered top
             
           
             
@@ -376,15 +388,329 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              OvalTube example
+              Elliptical tube
             
           
             
-              RectTube example
+              Rectangular tube
             
           
             
-              Tube example
+              Circular tube
+            
+          
+            
+          
+            
+          
+        
+      
+        
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Reusable angled sketch support
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -435,6 +761,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               SlotCenterToCenter2D cut in plate
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -618,11 +952,13 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              profile_grid_exclude
+          
+            
+              Cut the grid except selected circular regions
             
           
             
-              profile_grid_select
+              Cut only two selected circular regions
             
           
             
@@ -648,7 +984,9 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Individual native corner radii
+          
+            
+              Individual corner radii
             
           
             
@@ -824,39 +1162,47 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              extrude_cut
+          
             
           
             
-              extrude_intersection
+          
             
           
             
-              extrude_interval
+              Remove material with an extruded profile
             
           
             
-              extrude_negative
+              Retain the overlapping volume of two solids
             
           
             
-              extrude_positive
+              Extrusion between two signed extent bounds
             
           
             
-              extrude_symmetric
+              Extrusion in the negative direction
             
           
             
-              extrude_tube
+              Extrusion in the positive direction
             
           
             
-              extrude_union
+              Symmetric extrusion about the sketch plane
             
           
             
-              extrude_xz
+              Tube extruded from two concentric circles
+            
+          
+            
+              Join an extruded profile to a body
+            
+          
+            
+              Extrusion from the XZ sketch plane
             
           
             
@@ -864,7 +1210,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Native planar face selection
+              Planar face selection
             
           
             
@@ -892,21 +1238,21 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              hole_counterbore
+              Counterbored hole
             
           
             
-              hole_countersink
+              Countersunk hole
             
           
             
           
             
-              hole_simple
+              Drilled hole
             
           
             
-              hole_threaded
+              Tapped hole
             
           
             
@@ -980,6 +1326,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+              Positioned cylinder
+            
+          
+            
               Material and independent appearance
             
           
@@ -997,6 +1347,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Plate with a hole
+            
+          
             
           
             
@@ -1134,7 +1486,13 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               composite intersect
+            
+          
+            
+          
             
           
             
@@ -1165,6 +1523,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Cut 2D
+            
+          
             
           
             
@@ -1293,6 +1653,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Overlapping boxes
+            
+          
+            
+          
             
           
             
@@ -1480,6 +1844,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Direct consumer Plate
             
           
@@ -1487,6 +1857,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Independent rounded contours
+            
+          
             
           
             
@@ -1662,6 +2034,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
               circular pattern
             
           
@@ -1706,7 +2082,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Mirror sketch curves with native symmetry constraints.
+              Create linked reflected sketch curves.
             
           
             
@@ -1832,7 +2208,17 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Dimensioned constant in native pattern count and spacing
+          
+            
+          
+            
+          
+            
+              Editable compensated dimensions
+            
+          
+            
+              Fixed dimension used for pattern count and spacing
             
           
             
@@ -1940,7 +2326,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Native mathematical dependencies
+              Mathematical relationships between parameters
             
           
             
@@ -1955,6 +2341,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Editable polygon width and corner radius
+            
+          
+            
+          
             
           
             
@@ -2120,6 +2510,16 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+              Component profile and explicit compensated width
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -2198,11 +2598,11 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Native Hinge
+              Hinge with revolute joint
             
           
             
-              Linked native Hinge
+              Linked hinge with revolute joint
             
           
             
@@ -2253,6 +2653,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Ordered occurrence placement
+            
+          
+            
+          
             
           
             
@@ -2452,7 +2856,15 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Explicit oblique sketch frame
+            
+          
             
           
             
@@ -2604,7 +3016,11 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Parametric bottom anchor (consumer regression)
+              Resize a box from its bottom face
+            
+          
+            
+          
             
           
             
@@ -2890,6 +3306,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Nested named components
             
           
@@ -3027,6 +3451,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
+            
+          
         
       
         
@@ -3081,6 +3509,16 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
+            
+          
+            
+              Optional front and rear display plates
+            
+          
+            
+              Display plate positions
             
           
             
@@ -3214,7 +3652,13 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Optional native cut
+          
+            
+              Optional cut
+            
+          
+            
+          
             
           
             
@@ -3336,6 +3780,18 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
         
       
         
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -3594,7 +4050,7 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-              Native fold
+              Sheet-metal fold
             
           
             
@@ -3650,6 +4106,18 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
         
       
         
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -4004,7 +4472,27 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
     
   
     
+      
+      
+        
+          
+        
+      
+    
   
+    
+  
+    
+  
+    
+  
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -4027,10 +4515,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
   
     
   
-    
-  
   
     
+    
+      
     
       
     
@@ -4248,6 +4736,20 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
         
           
         
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -4596,7 +5098,7 @@ model = assembly.show_exploded(&#34;Manual&#34;)
       &#34;volume_mm3&#34;: 1000
     }
   ],
-  &#34;execution_id&#34;: &#34;bc1b03df-6599-4c3b-9bdb-f3f5e5b44d33&#34;,
+  &#34;execution_id&#34;: &#34;0d432327-3961-4186-91cb-cac6f3847536&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4606,8 +5108,8 @@ model = assembly.show_exploded(&#34;Manual&#34;)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0125 · passed
-  Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
+  step0137 · passed
+  Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
   
   
 
@@ -4633,9 +5135,11 @@ model = assembly.show_exploded(&#34;Manual&#34;)
     
     
     show_assembled
-      Display the physical assembled positions again.
+      Display the physical assembled positions.
       assembly.show_assembled()
-      Select assembled presentation without removing named view definitions.
+      Select the original physical assembly placement for display. Previously defined exploded views are retained and can be selected again by name.
+
+This changes presentation only; the geometry, occurrence placements and mechanical joints are not changed.
       
       Full API Reference
     
@@ -4647,7 +5151,9 @@ model = assembly.show_exploded(&#34;Manual&#34;)
     show_exploded
       Display a previously defined exploded view.
       assembly.show_exploded(name)
-      Select one declared view as the final displayed presentation. Physical assembly placements are unchanged.
+      Select a previously declared exploded view by its exact name. The final model is displayed with that view&#39;s presentation displacements.
+
+The original physical assembly placements are unchanged. Use show_assembled() to return to the assembled presentation without removing the view definitions.
       
         Parameters
         name · strPreviously declared exploded view name.
@@ -4662,10 +5168,18 @@ model = assembly.show_exploded(&#34;Manual&#34;)
     with_exploded_view
       Define a named exploded presentation of a completed assembly.
       assembly.with_exploded_view(name, *, scale=None, moves=None)
-      Declare a native presentation view on the final assembly. Compose and copy before declaring views. Explicit moves are absolute world-space displacements relative to physical positions, not replacement transforms. Select the view-bearing assembly as model. Shared nested occurrence targets are ambiguous and rejected.
+      Define a view that separates the displayed positions of assembly members without changing their physical placement. Complete the assembly, including copies, before defining its views. Select the assembly carrying the views as the final model. The assembly must contain at least two occurrences.
+
+**Automatic spacing.** Supply a positive scale not exceeding 100, or omit it to use the SolidCraft default.
+
+**Explicit displacements.** Instead of scale, supply a nonempty moves iterable of exact occurrence references paired with XYZ displacements in millimeters. The displacements are measured in world coordinates relative to the physical positions; they are not absolute replacement positions. Each displacement must be finite and nonzero with magnitude less than 10,000,000 mm. Each occurrence may be displaced once per view, with at most 10,000 moves.
+
+Use exact member references or unambiguous ChildReference paths. A shared nested target that identifies more than one physical occurrence is rejected. Do not move the named document root itself. Each view name must be unique.
+
+Use show_exploded(name) to select a defined view or show_assembled() to display the assembled positions.
       
         Parameters
-        name · strUnique view name.scale · float | NonePositive automatic scale, at most 100. Omit for native default.moves · Iterable[tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]] | NoneExact occurrences and nonzero fixed world XYZ offsets in mm, instead of automatic scale.
+        name · strUnique view name.scale · float | NonePositive automatic scale at most 100; omit for the SolidCraft default.moves · Iterable[tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]] | NoneOccurrence references and fixed nonzero world-coordinate XYZ displacements in mm; use instead of scale.
       
       Full API Reference
     
@@ -4688,6 +5202,14 @@ model = assembly.show_exploded(&#34;Manual&#34;)
             Native view IDs and explicit offsets match the authored intent.Measured displayed bounds and top-view mask match independent analytic expectations.Physical transforms and volume remain unchanged.Saved definitions can be selected again after reopen.Physical properties, BOM and whole-assembly STEP remain assembled.A unique nested occurrence translates along the authored world axis.
             Linked specifications and requirements
             
+            
+              
+            
+              
+            
+              
+            
+              
             
               
             
@@ -4834,19 +5356,15 @@ model = assembly.show_exploded(&#34;Manual&#34;)
             
               
             
+              
+            
+              
+            
+              
+            
+              
             
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -4854,6 +5372,30 @@ model = assembly.show_exploded(&#34;Manual&#34;)
                 
               
                 
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -4956,6 +5498,24 @@ model = assembly.show_exploded(&#34;Manual&#34;)
               
                 
               
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -5015,42 +5575,6 @@ model = assembly.show_exploded(&#34;Manual&#34;)
                 
               
             
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -5096,7 +5620,53 @@ model = assembly.show_exploded(&#34;Manual&#34;)
               
                 
               
+                
+              
+                
+              
             
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
               
                 
               
@@ -5168,6 +5738,14 @@ model = assembly.show_exploded(&#34;Manual&#34;)
   
   
     Linked specifications
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -5317,6 +5895,14 @@ model = assembly.show_exploded(&#34;Manual&#34;)
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -5336,6 +5922,18 @@ model = assembly.show_exploded(&#34;Manual&#34;)
         
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
       
         
       
@@ -5442,6 +6040,24 @@ model = assembly.show_exploded(&#34;Manual&#34;)
       
         
       
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -5501,42 +6117,6 @@ model = assembly.show_exploded(&#34;Manual&#34;)
         
       
     
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
       
         
       
@@ -5582,7 +6162,53 @@ model = assembly.show_exploded(&#34;Manual&#34;)
       
         
       
+        
+      
+        
+      
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
       
         
       
@@ -5649,7 +6275,7 @@ model = assembly.show_exploded(&#34;Manual&#34;)
 
 	<meta itemprop="name" content="Three linked cubes with automatic and manual views">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/exploded_views/model.py
 from cbpf import Box, Component with Component(&#34;Cube&#34;) as first: Box(10, 10, 10) second = first.copy(name=&#34;Second&#34;).at(x=30) third = first.copy(name=&#34;Third&#34;).at(x=60) assembly = first &#43; second &#43; third assembly.with_exploded_view(&#34;Automatic&#34;, scale=1.5) assembly.with_exploded_view( &#34;Manual&#34;, moves=[(second, (0, 25, 0)), (third, (0, 50, 10))] ) assembly.show_assembled() model = assembly.show_exploded(&#34;Manual&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
@@ -5658,20 +6284,20 @@ Expected model setup (IR) { &#34;active_exploded_view&#34;: &#34;Manual&#34;, &#
 Body Closed Volume (mm³) Bounds (mm) Box true 1000 Min: [-5,-5,-5]
 Max: [5,5,5] Box (Cube:2) true 1000 Min: [25,20,-5]
 Max: [35,30,5] Box (Cube:3) true 1000 Min: [55,45,5]
-Max: [65,55,15] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 5 ], &#34;minimum&#34;: [ -5, -5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 30, 5 ], &#34;minimum&#34;: [ 25, 20, -5 ], &#34;name&#34;: &#34;Box (Cube:2)&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 65, 55, 15 ], &#34;minimum&#34;: [ 55, 45, 5 ], &#34;name&#34;: &#34;Box (Cube:3)&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;execution_id&#34;: &#34;bc1b03df-6599-4c3b-9bdb-f3f5e5b44d33&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
-Related record Overview API Reference show_assembled Display the physical assembled positions again.
+Max: [65,55,15] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 5 ], &#34;minimum&#34;: [ -5, -5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 30, 5 ], &#34;minimum&#34;: [ 25, 20, -5 ], &#34;name&#34;: &#34;Box (Cube:2)&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 65, 55, 15 ], &#34;minimum&#34;: [ 55, 45, 5 ], &#34;name&#34;: &#34;Box (Cube:3)&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;execution_id&#34;: &#34;0d432327-3961-4186-91cb-cac6f3847536&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
+Related record Overview API Reference show_assembled Display the physical assembled positions.
 assembly.show_assembled()
-Select assembled presentation without removing named view definitions.
+Select the original physical assembly placement for display. Previously defined exploded views are retained and can be selected again by name. This changes presentation only; the geometry, occurrence placements and mechanical joints are not changed.
 Full API Reference
 show_exploded Display a previously defined exploded view.
 assembly.show_exploded(name)
-Select one declared view as the final displayed presentation. Physical assembly placements are unchanged.
+Select a previously declared exploded view by its exact name. The final model is displayed with that view&#39;s presentation displacements. The original physical assembly placements are unchanged. Use show_assembled() to return to the assembled presentation without removing the view definitions.
 Parameters name · str Previously declared exploded view name. Full API Reference
 with_exploded_view Define a named exploded presentation of a completed assembly.
 assembly.with_exploded_view(name, *, scale=None, moves=None)
-Declare a native presentation view on the final assembly. Compose and copy before declaring views. Explicit moves are absolute world-space displacements relative to physical positions, not replacement transforms. Select the view-bearing assembly as model. Shared nested occurrence targets are ambiguous and rejected.
-Parameters name · str Unique view name. scale · float | None Positive automatic scale, at most 100. Omit for native default. moves · Iterable[tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]] | None Exact occurrences and nonzero fixed world XYZ offsets in mm, instead of automatic scale. Full API Reference
+Define a view that separates the displayed positions of assembly members without changing their physical placement. Complete the assembly, including copies, before defining its views. Select the assembly carrying the views as the final model. The assembly must contain at least two occurrences. **Automatic spacing.** Supply a positive scale not exceeding 100, or omit it to use the SolidCraft default. **Explicit displacements.** Instead of scale, supply a nonempty moves iterable of exact occurrence references paired with XYZ displacements in millimeters. The displacements are measured in world coordinates relative to the physical positions; they are not absolute replacement positions. Each displacement must be finite and nonzero with magnitude less than 10,000,000 mm. Each occurrence may be displaced once per view, with at most 10,000 moves. Use exact member references or unambiguous ChildReference paths. A shared nested target that identifies more than one physical occurrence is rejected. Do not move the named document root itself. Each view name must be unique. Use show_exploded(name) to select a defined view or show_assembled() to display the assembled positions.
+Parameters name · str Unique view name. scale · float | None Positive automatic scale at most 100; omit for the SolidCraft default. moves · Iterable[tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]] | None Occurrence references and fixed nonzero world-coordinate XYZ displacements in mm; use instead of scale. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-EXPLODED-SC-NATIVE Execute three linked cubes and a rotated nested frame; inspect views, export and reopen.
 Acceptance criteria Native view IDs and explicit offsets match the authored intent. Measured displayed bounds and top-view mask match independent analytic expectations. Physical transforms and volume remain unchanged. Saved definitions can be selected again after reopen. Physical properties, BOM and whole-assembly STEP remain assembled. A unique nested occurrence translates along the authored world axis. Linked specifications and requirements BKS-SC-EXPLODED-VIEWS — After physical placement and edits, bind exact occurrence IDs to native exploded view creation and selection. Persist native view definitions. Preserve physical transforms; displayed measurements and silhouettes reflect the selected presentation. Whole-assembly STEP and BOM retain physical placements; nested explicit translations use world axes.
@@ -5683,11 +6309,11 @@ tests/integration/backend/solidcraft/test_adapter_exploded_view.py::test_native_
 Linked specifications BKS-SC-EXPLODED-VIEWS After physical placement and edits, bind exact occurrence IDs to native exploded view creation and selection. Persist native view definitions. Preserve physical transforms; displayed measurements and silhouettes reflect the selected presentation. Whole-assembly STEP and BOM retain physical placements; nested explicit translations use world axes.
 Realizes: SPEC-EXPLODED-VIEWS SPEC-EXPLODED-VIEWS A final assembly can declare unique named automatic or explicit exploded views. Explicit moves target exact unambiguous physical occurrences and express finite world XYZ displacements in mm. Selecting or clearing a view does not change assembly geometry or authored physical placement.
 Full specification">
-	<meta itemprop="wordCount" content="1274">
+	<meta itemprop="wordCount" content="1547">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Three linked cubes with automatic and manual views">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/exploded_views/model.py
 from cbpf import Box, Component with Component(&#34;Cube&#34;) as first: Box(10, 10, 10) second = first.copy(name=&#34;Second&#34;).at(x=30) third = first.copy(name=&#34;Third&#34;).at(x=60) assembly = first &#43; second &#43; third assembly.with_exploded_view(&#34;Automatic&#34;, scale=1.5) assembly.with_exploded_view( &#34;Manual&#34;, moves=[(second, (0, 25, 0)), (third, (0, 50, 10))] ) assembly.show_assembled() model = assembly.show_exploded(&#34;Manual&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
@@ -5696,20 +6322,20 @@ Expected model setup (IR) { &#34;active_exploded_view&#34;: &#34;Manual&#34;, &#
 Body Closed Volume (mm³) Bounds (mm) Box true 1000 Min: [-5,-5,-5]
 Max: [5,5,5] Box (Cube:2) true 1000 Min: [25,20,-5]
 Max: [35,30,5] Box (Cube:3) true 1000 Min: [55,45,5]
-Max: [65,55,15] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 5 ], &#34;minimum&#34;: [ -5, -5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 30, 5 ], &#34;minimum&#34;: [ 25, 20, -5 ], &#34;name&#34;: &#34;Box (Cube:2)&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 65, 55, 15 ], &#34;minimum&#34;: [ 55, 45, 5 ], &#34;name&#34;: &#34;Box (Cube:3)&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;execution_id&#34;: &#34;bc1b03df-6599-4c3b-9bdb-f3f5e5b44d33&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0125 · passed
-Source revision: 2d129e2f296d9e218824bec5bba8e9fb6ac0bad0
-Related record Overview API Reference show_assembled Display the physical assembled positions again.
+Max: [65,55,15] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 5 ], &#34;minimum&#34;: [ -5, -5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 30, 5 ], &#34;minimum&#34;: [ 25, 20, -5 ], &#34;name&#34;: &#34;Box (Cube:2)&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 65, 55, 15 ], &#34;minimum&#34;: [ 55, 45, 5 ], &#34;name&#34;: &#34;Box (Cube:3)&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;execution_id&#34;: &#34;0d432327-3961-4186-91cb-cac6f3847536&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 02e316728cc0a35bb02a12c6a527f342ea24436b
+Related record Overview API Reference show_assembled Display the physical assembled positions.
 assembly.show_assembled()
-Select assembled presentation without removing named view definitions.
+Select the original physical assembly placement for display. Previously defined exploded views are retained and can be selected again by name. This changes presentation only; the geometry, occurrence placements and mechanical joints are not changed.
 Full API Reference
 show_exploded Display a previously defined exploded view.
 assembly.show_exploded(name)
-Select one declared view as the final displayed presentation. Physical assembly placements are unchanged.
+Select a previously declared exploded view by its exact name. The final model is displayed with that view&#39;s presentation displacements. The original physical assembly placements are unchanged. Use show_assembled() to return to the assembled presentation without removing the view definitions.
 Parameters name · str Previously declared exploded view name. Full API Reference
 with_exploded_view Define a named exploded presentation of a completed assembly.
 assembly.with_exploded_view(name, *, scale=None, moves=None)
-Declare a native presentation view on the final assembly. Compose and copy before declaring views. Explicit moves are absolute world-space displacements relative to physical positions, not replacement transforms. Select the view-bearing assembly as model. Shared nested occurrence targets are ambiguous and rejected.
-Parameters name · str Unique view name. scale · float | None Positive automatic scale, at most 100. Omit for native default. moves · Iterable[tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]] | None Exact occurrences and nonzero fixed world XYZ offsets in mm, instead of automatic scale. Full API Reference
+Define a view that separates the displayed positions of assembly members without changing their physical placement. Complete the assembly, including copies, before defining its views. Select the assembly carrying the views as the final model. The assembly must contain at least two occurrences. **Automatic spacing.** Supply a positive scale not exceeding 100, or omit it to use the SolidCraft default. **Explicit displacements.** Instead of scale, supply a nonempty moves iterable of exact occurrence references paired with XYZ displacements in millimeters. The displacements are measured in world coordinates relative to the physical positions; they are not absolute replacement positions. Each displacement must be finite and nonzero with magnitude less than 10,000,000 mm. Each occurrence may be displaced once per view, with at most 10,000 moves. Use exact member references or unambiguous ChildReference paths. A shared nested target that identifies more than one physical occurrence is rejected. Do not move the named document root itself. Each view name must be unique. Use show_exploded(name) to select a defined view or show_assembled() to display the assembled positions.
+Parameters name · str Unique view name. scale · float | None Positive automatic scale at most 100; omit for the SolidCraft default. moves · Iterable[tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]] | None Occurrence references and fixed nonzero world-coordinate XYZ displacements in mm; use instead of scale. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-EXPLODED-SC-NATIVE Execute three linked cubes and a rotated nested frame; inspect views, export and reopen.
 Acceptance criteria Native view IDs and explicit offsets match the authored intent. Measured displayed bounds and top-view mask match independent analytic expectations. Physical transforms and volume remain unchanged. Saved definitions can be selected again after reopen. Physical properties, BOM and whole-assembly STEP remain assembled. A unique nested occurrence translates along the authored world axis. Linked specifications and requirements BKS-SC-EXPLODED-VIEWS — After physical placement and edits, bind exact occurrence IDs to native exploded view creation and selection. Persist native view definitions. Preserve physical transforms; displayed measurements and silhouettes reflect the selected presentation. Whole-assembly STEP and BOM retain physical placements; nested explicit translations use world axes.
@@ -5722,8 +6348,8 @@ Linked specifications BKS-SC-EXPLODED-VIEWS After physical placement and edits, 
 Realizes: SPEC-EXPLODED-VIEWS SPEC-EXPLODED-VIEWS A final assembly can declare unique named automatic or explicit exploded views. Explicit moves target exact unambiguous physical occurrences and express finite world XYZ displacements in mm. Selecting or clearing a view does not change assembly geometry or authored physical placement.
 Full specification">
 
-    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
-    <link href="/lib.py.cad.cbpf/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+    <link href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
 
   
 
@@ -5848,7 +6474,17 @@ Full specification">
       href="/lib.py.cad.cbpf/api/components/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Components</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Component</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/drawings/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Drawing</span>
     </a>
   </div>
               
@@ -5910,6 +6546,16 @@ Full specification">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">AxisLine</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/geometry/constructionplane/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ConstructionPlane</span>
     </a>
   </div>
               
@@ -5978,10 +6624,30 @@ Full specification">
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/materials/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Material</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/api/parameters/"
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Parameters</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/api/path-elements/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Path elements</span>
     </a>
   </div>
               
@@ -6031,7 +6697,7 @@ Full specification">
       href="/lib.py.cad.cbpf/api/shape2d/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Shape 2D</span>
+      <span class="hx:min-w-0 [word-break:break-word]">Shape2D</span>
     </a>
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div>
@@ -6286,11 +6952,17 @@ Full specification">
             
           
             
+          
+            
               <option value="cone">Cone</option>
             
           
             
               <option value="cone-mixed-radius">Mixed diameter and radius frustum</option>
+            
+          
+            
+          
             
           
             
@@ -6341,6 +7013,8 @@ Full specification">
           
             
               <option value="cylinder-z">Cylinder Z</option>
+            
+          
             
           
             
@@ -6480,6 +7154,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="root-model">Simple box</option>
             
           
@@ -6542,7 +7220,7 @@ Full specification">
             
           
             
-              <option value="tapered-box">TaperedBox example</option>
+              <option value="tapered-box">Rectangular solid with tapered top</option>
             
           
             
@@ -6556,15 +7234,329 @@ Full specification">
             
           
             
-              <option value="tube-oval">OvalTube example</option>
+              <option value="tube-oval">Elliptical tube</option>
             
           
             
-              <option value="tube-rect">RectTube example</option>
+              <option value="tube-rect">Rectangular tube</option>
             
           
             
-              <option value="tube-round">Tube example</option>
+              <option value="tube-round">Circular tube</option>
+            
+          
+            
+          
+            
+          
+        </optgroup>
+      
+        <optgroup label="Transformations">
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -6615,6 +7607,14 @@ Full specification">
           
             
               <option value="center-to-center-slot">SlotCenterToCenter2D cut in plate</option>
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -6798,11 +7798,13 @@ Full specification">
             
           
             
-              <option value="profile-grid-exclude">profile_grid_exclude</option>
+          
+            
+              <option value="profile-grid-exclude">Cut the grid except selected circular regions</option>
             
           
             
-              <option value="profile-grid-select">profile_grid_select</option>
+              <option value="profile-grid-select">Cut only two selected circular regions</option>
             
           
             
@@ -6828,7 +7830,9 @@ Full specification">
             
           
             
-              <option value="rounded-rectangle">Individual native corner radii</option>
+          
+            
+              <option value="rounded-rectangle">Individual corner radii</option>
             
           
             
@@ -7004,39 +8008,47 @@ Full specification">
             
           
             
-              <option value="extrude-cut">extrude_cut</option>
+          
             
           
             
-              <option value="extrude-intersection">extrude_intersection</option>
+          
             
           
             
-              <option value="extrude-interval">extrude_interval</option>
+              <option value="extrude-cut">Remove material with an extruded profile</option>
             
           
             
-              <option value="extrude-negative">extrude_negative</option>
+              <option value="extrude-intersection">Retain the overlapping volume of two solids</option>
             
           
             
-              <option value="extrude-positive">extrude_positive</option>
+              <option value="extrude-interval">Extrusion between two signed extent bounds</option>
             
           
             
-              <option value="extrude-symmetric">extrude_symmetric</option>
+              <option value="extrude-negative">Extrusion in the negative direction</option>
             
           
             
-              <option value="extrude-tube">extrude_tube</option>
+              <option value="extrude-positive">Extrusion in the positive direction</option>
             
           
             
-              <option value="extrude-union">extrude_union</option>
+              <option value="extrude-symmetric">Symmetric extrusion about the sketch plane</option>
             
           
             
-              <option value="extrude-xz">extrude_xz</option>
+              <option value="extrude-tube">Tube extruded from two concentric circles</option>
+            
+          
+            
+              <option value="extrude-union">Join an extruded profile to a body</option>
+            
+          
+            
+              <option value="extrude-xz">Extrusion from the XZ sketch plane</option>
             
           
             
@@ -7044,7 +8056,7 @@ Full specification">
             
           
             
-              <option value="face-selection">Native planar face selection</option>
+              <option value="face-selection">Planar face selection</option>
             
           
             
@@ -7072,21 +8084,21 @@ Full specification">
             
           
             
-              <option value="hole-counterbore">hole_counterbore</option>
+              <option value="hole-counterbore">Counterbored hole</option>
             
           
             
-              <option value="hole-countersink">hole_countersink</option>
+              <option value="hole-countersink">Countersunk hole</option>
             
           
             
           
             
-              <option value="hole-simple">hole_simple</option>
+              <option value="hole-simple">Drilled hole</option>
             
           
             
-              <option value="hole-threaded">hole_threaded</option>
+              <option value="hole-threaded">Tapped hole</option>
             
           
             
@@ -7160,6 +8172,10 @@ Full specification">
             
           
             
+              <option value="positioned-revolve">Positioned cylinder</option>
+            
+          
+            
               <option value="presentation">Material and independent appearance</option>
             
           
@@ -7177,6 +8193,8 @@ Full specification">
           
             
               <option value="profile-points-outside">Plate with a hole</option>
+            
+          
             
           
             
@@ -7314,7 +8332,13 @@ Full specification">
             
           
             
+          
+            
               <option value="composite-intersect">composite intersect</option>
+            
+          
+            
+          
             
           
             
@@ -7345,6 +8369,8 @@ Full specification">
           
             
               <option value="cut2d">Cut 2D</option>
+            
+          
             
           
             
@@ -7473,6 +8499,10 @@ Full specification">
           
             
               <option value="overlapping-join">Overlapping boxes</option>
+            
+          
+            
+          
             
           
             
@@ -7660,6 +8690,12 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="consumer-plate">Direct consumer Plate</option>
             
           
@@ -7667,6 +8703,8 @@ Full specification">
           
             
               <option value="contour-copy-mirror">Independent rounded contours</option>
+            
+          
             
           
             
@@ -7842,6 +8880,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="shape-pattern-circular">circular pattern</option>
             
           
@@ -7886,7 +8928,7 @@ Full specification">
             
           
             
-              <option value="sketch-pattern-mirror">Mirror sketch curves with native symmetry constraints.</option>
+              <option value="sketch-pattern-mirror">Create linked reflected sketch curves.</option>
             
           
             
@@ -8012,7 +9054,17 @@ Full specification">
             
           
             
-              <option value="dimensioned-constants">Dimensioned constant in native pattern count and spacing</option>
+          
+            
+          
+            
+          
+            
+              <option value="dimensional-compensation">Editable compensated dimensions</option>
+            
+          
+            
+              <option value="dimensioned-constants">Fixed dimension used for pattern count and spacing</option>
             
           
             
@@ -8120,7 +9172,7 @@ Full specification">
             
           
             
-              <option value="parameter-math">Native mathematical dependencies</option>
+              <option value="parameter-math">Mathematical relationships between parameters</option>
             
           
             
@@ -8135,6 +9187,10 @@ Full specification">
           
             
               <option value="parameter-polygon-radius">Editable polygon width and corner radius</option>
+            
+          
+            
+          
             
           
             
@@ -8300,6 +9356,16 @@ Full specification">
             
           
             
+              <option value="component-properties">Component profile and explicit compensated width</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -8378,11 +9444,11 @@ Full specification">
             
           
             
-              <option value="hinge">Native Hinge</option>
+              <option value="hinge">Hinge with revolute joint</option>
             
           
             
-              <option value="hinge-linked">Linked native Hinge</option>
+              <option value="hinge-linked">Linked hinge with revolute joint</option>
             
           
             
@@ -8433,6 +9499,10 @@ Full specification">
           
             
               <option value="occurrence-placement">Ordered occurrence placement</option>
+            
+          
+            
+          
             
           
             
@@ -8632,7 +9702,15 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="construction-plane">Explicit oblique sketch frame</option>
+            
+          
             
           
             
@@ -8784,7 +9862,11 @@ Full specification">
             
           
             
-              <option value="parametric-bottom-box">Parametric bottom anchor (consumer regression)</option>
+              <option value="parametric-bottom-box">Resize a box from its bottom face</option>
+            
+          
+            
+          
             
           
             
@@ -9070,6 +10152,14 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="nested-components">Nested named components</option>
             
           
@@ -9087,6 +10177,10 @@ Full specification">
           
             
               <option value="on-top">on top</option>
+            
+          
+            
+          
             
           
             
@@ -9264,6 +10358,16 @@ Full specification">
             
           
             
+          
+            
+              <option value="configuration-optional-components">Optional front and rear display plates</option>
+            
+          
+            
+              <option value="configuration-position">Display plate positions</option>
+            
+          
+            
               <option value="configured-body">Size table</option>
             
           
@@ -9394,7 +10498,13 @@ Full specification">
             
           
             
-              <option value="optional-cut-set">Optional native cut</option>
+          
+            
+              <option value="optional-cut-set">Optional cut</option>
+            
+          
+            
+          
             
           
             
@@ -9762,6 +10872,18 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="sheet-blank">Editable sheet blank</option>
             
           
@@ -9774,7 +10896,7 @@ Full specification">
             
           
             
-              <option value="sheet-fold">Native fold</option>
+              <option value="sheet-fold">Sheet-metal fold</option>
             
           
             
@@ -9830,6 +10952,18 @@ Full specification">
         </optgroup>
       
         <optgroup label="Drawings">
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -10184,7 +11318,27 @@ Full specification">
     
   
     
+      
+      
+        
+          
+        
+      
+    
   
+    
+  
+    
+  
+    
+  
+    
+      
+      
+        
+          
+        
+      
     
   
     
@@ -10207,10 +11361,10 @@ Full specification">
   
     
   
-    
-  
   
     
+    
+      
     
       
     
@@ -10428,6 +11582,20 @@ Full specification">
         
           
         
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -10561,7 +11729,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/examples/exploded_views/model.py"><code>examples/exploded_views/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/examples/exploded_views/model.py"><code>examples/exploded_views/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Cube&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">first</span><span class="p">:</span>
@@ -10776,18 +11944,18 @@ Full specification">
       "volume_mm3": 1000
     }
   ],
-  "execution_id": "bc1b03df-6599-4c3b-9bdb-f3f5e5b44d33",
+  "execution_id": "0d432327-3961-4186-91cb-cac6f3847536",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/exploded_views/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/exploded_views/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/exploded_views/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/exploded_views/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/exploded_views/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/exploded_views/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/exploded_views/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/exploded_views/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/exploded_views/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/exploded_views/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0125 · passed</p>
-  <p>Source revision: <code>2d129e2f296d9e218824bec5bba8e9fb6ac0bad0</code></p>
+  <p>step0137 · passed</p>
+  <p>Source revision: <code>02e316728cc0a35bb02a12c6a527f342ea24436b</code></p>
   
   
 </section>
@@ -10813,9 +11981,11 @@ Full specification">
     
     
     <li><details class="forge-details" id="example-api-components-show-assembled" data-workspace-record="API: show_assembled"><summary>show_assembled</summary>
-      <p>Display the physical assembled positions again.</p>
+      <p>Display the physical assembled positions.</p>
       <p><code>assembly.show_assembled()</code></p>
-      <p>Select assembled presentation without removing named view definitions.</p>
+      <p>Select the original physical assembly placement for display. Previously defined exploded views are retained and can be selected again by name.
+
+This changes presentation only; the geometry, occurrence placements and mechanical joints are not changed.</p>
       
       <p><a href="/lib.py.cad.cbpf/api/components/#components-show-assembled">Full API Reference</a></p>
     </details></li>
@@ -10827,7 +11997,9 @@ Full specification">
     <li><details class="forge-details" id="example-api-components-show-exploded" data-workspace-record="API: show_exploded"><summary>show_exploded</summary>
       <p>Display a previously defined exploded view.</p>
       <p><code>assembly.show_exploded(name)</code></p>
-      <p>Select one declared view as the final displayed presentation. Physical assembly placements are unchanged.</p>
+      <p>Select a previously declared exploded view by its exact name. The final model is displayed with that view&#39;s presentation displacements.
+
+The original physical assembly placements are unchanged. Use show_assembled() to return to the assembled presentation without removing the view definitions.</p>
       
         <h3>Parameters</h3>
         <dl><dt><code>name</code> · str</dt><dd>Previously declared exploded view name.</dd></dl>
@@ -10842,10 +12014,18 @@ Full specification">
     <li><details class="forge-details" id="example-api-components-with-exploded-view" data-workspace-record="API: with_exploded_view"><summary>with_exploded_view</summary>
       <p>Define a named exploded presentation of a completed assembly.</p>
       <p><code>assembly.with_exploded_view(name, *, scale=None, moves=None)</code></p>
-      <p>Declare a native presentation view on the final assembly. Compose and copy before declaring views. Explicit moves are absolute world-space displacements relative to physical positions, not replacement transforms. Select the view-bearing assembly as model. Shared nested occurrence targets are ambiguous and rejected.</p>
+      <p>Define a view that separates the displayed positions of assembly members without changing their physical placement. Complete the assembly, including copies, before defining its views. Select the assembly carrying the views as the final model. The assembly must contain at least two occurrences.
+
+**Automatic spacing.** Supply a positive scale not exceeding 100, or omit it to use the SolidCraft default.
+
+**Explicit displacements.** Instead of scale, supply a nonempty moves iterable of exact occurrence references paired with XYZ displacements in millimeters. The displacements are measured in world coordinates relative to the physical positions; they are not absolute replacement positions. Each displacement must be finite and nonzero with magnitude less than 10,000,000 mm. Each occurrence may be displaced once per view, with at most 10,000 moves.
+
+Use exact member references or unambiguous ChildReference paths. A shared nested target that identifies more than one physical occurrence is rejected. Do not move the named document root itself. Each view name must be unique.
+
+Use show_exploded(name) to select a defined view or show_assembled() to display the assembled positions.</p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>name</code> · str</dt><dd>Unique view name.</dd><dt><code>scale</code> · float | None</dt><dd>Positive automatic scale, at most 100. Omit for native default.</dd><dt><code>moves</code> · Iterable[tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]] | None</dt><dd>Exact occurrences and nonzero fixed world XYZ offsets in mm, instead of automatic scale.</dd></dl>
+        <dl><dt><code>name</code> · str</dt><dd>Unique view name.</dd><dt><code>scale</code> · float | None</dt><dd>Positive automatic scale at most 100; omit for the SolidCraft default.</dd><dt><code>moves</code> · Iterable[tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]] | None</dt><dd>Occurrence references and fixed nonzero world-coordinate XYZ displacements in mm; use instead of scale.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/api/components/#components-with-exploded-view">Full API Reference</a></p>
     </details></li>
@@ -10868,6 +12048,14 @@ Full specification">
             <ul><li>Native view IDs and explicit offsets match the authored intent.</li><li>Measured displayed bounds and top-view mask match independent analytic expectations.</li><li>Physical transforms and volume remain unchanged.</li><li>Saved definitions can be selected again after reopen.</li><li>Physical properties, BOM and whole-assembly STEP remain assembled.</li><li>A unique nested occurrence translates along the authored world axis.</li></ul>
             <h3>Linked specifications and requirements</h3>
             
+            
+              
+            
+              
+            
+              
+            
+              
             
               
             
@@ -11014,19 +12202,15 @@ Full specification">
             
               
             
+              
+            
+              
+            
+              
+            
+              
             
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -11034,6 +12218,30 @@ Full specification">
                 
               
                 
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -11136,6 +12344,24 @@ Full specification">
               
                 
               
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -11195,42 +12421,6 @@ Full specification">
                 
               
             
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -11276,7 +12466,53 @@ Full specification">
               
                 
               
+                
+              
+                
+              
             
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
               
                 
               
@@ -11332,10 +12568,10 @@ Full specification">
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-EXPLODED-SC-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/backend/solidcraft/test_adapter_exploded_view.py#L15">Test source</a></p>
-                <code>tests/integration/backend/solidcraft/test_adapter_exploded_view.py::test_native_exploded_views</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-4/tests/backend.xml">Report</a>
+                <p><code>TEST-EXPLODED-SC-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/backend/solidcraft/test_adapter_exploded_view.py#L15">Test source</a></p>
+                <code>tests/integration/backend/solidcraft/test_adapter_exploded_view.py::test_native_exploded_views</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/exploded_views/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/exploded_views/session.json">Wire trace</a>
 
 
               
@@ -11348,6 +12584,14 @@ Full specification">
   
   
     <h2>Linked specifications</h2>
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -11497,6 +12741,14 @@ Full specification">
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -11516,6 +12768,18 @@ Full specification">
         
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
       
         
       
@@ -11622,6 +12886,24 @@ Full specification">
       
         
       
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -11681,42 +12963,6 @@ Full specification">
         
       
     
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
       
         
       
@@ -11762,7 +13008,53 @@ Full specification">
       
         
       
+        
+      
+        
+      
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
       
         
       
@@ -11934,7 +13226,7 @@ Full specification">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.b78e1ae84fd2afd2f84c1b0d8970a2a4eb8c9ce0ae10a3f9f6fb38d60be6dbb2.js" integrity="sha256-t44a6E/Sr9L4TBsNiXCipOuMnOCuEKP59vs41gvm27I="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.e1d7d234e2ebd8b6cd47e73643c6ec24d255b6de208481ffea898869997c8a21.js" integrity="sha256-4dfSNOLr2LbNR&#43;c2Q8bsJNJVtt4ghIH/6omIaZl8iiE="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
