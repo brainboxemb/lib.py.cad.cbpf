@@ -225,9 +225,8 @@ def test_candidate_model_source_matches_tested_merge(
     assert page.index("preview.png") < page.index("model = Box(60, 40, 10)")
     assert f"/{merge}/{source_model}" in page
     assert f"/{merge}/{design_log}" in page
-    assert (
-        generator._history_scope(step, merge, set(models), source_prefix) == "Model scope"
-    )
+    scope = generator._history_scope(step, merge, set(models), source_prefix)
+    assert scope == "Model scope"
     if not historical:
         with pytest.raises(ValueError, match="Mixed current and historical"):
             generator._history_scope(step, merge, {*models, "design-log.md"}, "")
