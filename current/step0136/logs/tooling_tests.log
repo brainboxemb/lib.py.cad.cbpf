@@ -4,12 +4,12 @@ platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0
 rootdir: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf
 configfile: pyproject.toml
 plugins: cov-6.1.1
-collected 512 items
+collected 516 items
 
-modules/common/tests/test_common_layout.py .....                         [  0%]
-modules/common/tests/test_source_setup.py .....                          [  1%]
-modules/verification/tests/test_agent_bundle.py ....                     [  2%]
-modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (4, 2, 7, 7), context projection 0.012s, MD=10684 JSON=12057 compact JSON=9692 YAML=9678 bytes; grouped MD=9985; index MD=5983 index grouped MD=5176 index compact JSON=5235 bytes
+modules/common/tests/test_common_layout.py .......                       [  1%]
+modules/common/tests/test_source_setup.py .....                          [  2%]
+modules/verification/tests/test_agent_bundle.py ....                     [  3%]
+modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (4, 2, 7, 7), context projection 0.021s, MD=10684 JSON=12057 compact JSON=9692 YAML=9678 bytes; grouped MD=9985; index MD=5983 index grouped MD=5176 index compact JSON=5235 bytes
 Example grouped index for review:
 # Developer context
 
@@ -18,7 +18,7 @@ Query: `primitives3d.box`
 ## Revision
 
 - **step:** step0136
-- **source sha:** 15c5bfe16557c1fe276ecf785a4b8b830463f839
+- **source sha:** 3ef77197f8120485c744ef0f6cd4c51e842e302d
 - **dirty:** False
 - **repository url:** https://github.com/brainboxemb/lib.py.cad.cbpf
 
@@ -171,46 +171,46 @@ family
 - **state:** unavailable
 - **reason:** Source-only query; no observed results
 
-.Context pilot features.shell: (6, 3, 14, 14), context projection 0.021s, MD=15396 JSON=17804 compact JSON=13812 YAML=13748 bytes; grouped MD=13525; index MD=10760 index grouped MD=8769 index compact JSON=9453 bytes
-.Context pilot components.at-occurrence: (5, 5, 15, 18), context projection 0.033s, MD=23209 JSON=26212 compact JSON=21230 YAML=21321 bytes; grouped MD=20752; index MD=15051 index grouped MD=12464 index compact JSON=13373 bytes
+.Context pilot features.shell: (6, 3, 14, 14), context projection 0.034s, MD=15396 JSON=17804 compact JSON=13812 YAML=13748 bytes; grouped MD=13525; index MD=10760 index grouped MD=8769 index compact JSON=9453 bytes
+.Context pilot components.at-occurrence: (5, 5, 15, 18), context projection 0.059s, MD=23209 JSON=26212 compact JSON=21230 YAML=21321 bytes; grouped MD=20752; index MD=15051 index grouped MD=12464 index compact JSON=13373 bytes
 ...Direct scope SPEC-BOX-DIMENSIONS: family=9991, direct=4383 bytes
-......         [  4%]
+......         [  5%]
 modules/verification/tests/test_junit_outcomes.py .........              [  6%]
 modules/verification/tests/test_publish_agent.py .....                   [  7%]
 modules/verification/tests/test_published_evidence.py .................. [ 11%]
-....                                                                     [ 11%]
+....                                                                     [ 12%]
 modules/verification/tests/test_test_catalog.py ..                       [ 12%]
 modules/verification/tests/test_test_collection.py ......                [ 13%]
 modules/verification/tests/test_verification_artifacts.py ...            [ 14%]
 modules/verification/tests/test_verification_delta.py .................. [ 17%]
-..                                                                       [ 17%]
-modules/verification/tests/test_verification_impact.py ..........        [ 19%]
+..                                                                       [ 18%]
+modules/verification/tests/test_verification_impact.py ..........        [ 20%]
 modules/documentation/tests/test_contract_examples.py ...........        [ 22%]
 modules/documentation/tests/test_documentation.py .......                [ 23%]
 modules/build/tests/test_checks.py ....................................  [ 30%]
 modules/build/tests/test_composition.py ............                     [ 32%]
 modules/build/tests/test_developer_smoke.py ....                         [ 33%]
-modules/build/tests/test_developer_trace.py ..                           [ 33%]
+modules/build/tests/test_developer_trace.py ..                           [ 34%]
 modules/build/tests/test_extended_workflow.py .........................  [ 38%]
 modules/build/tests/test_migration_audit.py ............................ [ 44%]
 .........................................                                [ 52%]
 modules/build/tests/test_model_collections.py ......................     [ 56%]
 modules/build/tests/test_model_probe.py ...                              [ 57%]
-modules/build/tests/test_native_batch.py ...........                     [ 59%]
-modules/build/tests/test_native_case.py ...                              [ 59%]
+modules/build/tests/test_native_batch.py ............                    [ 59%]
+modules/build/tests/test_native_case.py ...                              [ 60%]
 modules/build/tests/test_native_parallel.py ............................ [ 65%]
-........                                                                 [ 66%]
+........                                                                 [ 67%]
 modules/build/tests/test_native_probe_workflow.py ....                   [ 67%]
 modules/build/tests/test_publish_evidence.py ............                [ 70%]
 modules/build/tests/test_qualification_environment.py .................. [ 73%]
 ...............                                                          [ 76%]
 modules/build/tests/test_qualification_report.py ....                    [ 77%]
 modules/build/tests/test_qualification_scope.py ..................       [ 80%]
-modules/build/tests/test_runtime.py .....                                [ 81%]
+modules/build/tests/test_runtime.py ......                               [ 81%]
 modules/build/tests/test_selection.py .................................. [ 88%]
 ................                                                         [ 91%]
 modules/build/tests/test_test_layout.py ..........................       [ 96%]
 modules/build/tests/test_workflow.py .................                   [100%]
 
 - generated xml file: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0136/tests/tooling.xml -
-============================= 512 passed in 23.67s =============================
+============================= 516 passed in 35.62s =============================
