@@ -1,0 +1,1188 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 144,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 144,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"a47b5e66f8fc1577aea6272dce392d65-25\",\n  \"revision\": 449774707493805\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 145,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 145,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 146,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 146,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"a47b5e66f8fc1577aea6272dce392d65-26\",\n  \"revision\": 449774707493807\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 147,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 147,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 148,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 148,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 149,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 149,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 150,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 150,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 151,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137/native-workers/worker-3/examples/plastic_boss_shell_support/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 151,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 7,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137/native-workers/worker-3/examples/plastic_boss_shell_support/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 152,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 152,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          47.5,\n          33.0,\n          24.0\n        ],\n        \"min\": [\n          -47.5,\n          -33.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 35,\n      \"name\": \"Tray\",\n      \"volume_mm3\": 26384.76977252023\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 26384.76977252023\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 153,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Tray"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  -39,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -37,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  21,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -39,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -37,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  21,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 153,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Tray\",\n      \"depth\": 32.0,\n      \"face\": 21,\n      \"normal\": [\n        -0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -39,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -39.0,\n        -24.5,\n        2.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 28.0,\n      \"face\": 20,\n      \"normal\": [\n        0.0,\n        1.9031423741621524e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -37,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -37.0,\n        -24.5,\n        6.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 32.0,\n      \"face\": 25,\n      \"normal\": [\n        -0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        19.0,\n        -24.5,\n        2.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 28.0,\n      \"face\": 24,\n      \"normal\": [\n        0.0,\n        1.9031423741621524e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          21,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        21.0,\n        -24.5,\n        6.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 32.0,\n      \"face\": 29,\n      \"normal\": [\n        -0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -39,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -39.0,\n        24.5,\n        2.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 28.0,\n      \"face\": 28,\n      \"normal\": [\n        0.0,\n        1.9031423741621524e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -37,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -37.0,\n        24.5,\n        6.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 32.0,\n      \"face\": 33,\n      \"normal\": [\n        -0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        19.0,\n        24.5,\n        2.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 28.0,\n      \"face\": 32,\n      \"normal\": [\n        0.0,\n        1.9031423741621524e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          21,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        21.0,\n        24.5,\n        6.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 154,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "wall_mm",
+            "expression": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 154,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 3.0,\n  \"errors\": [],\n  \"expression\": \"3\",\n  \"name\": \"wall_mm\",\n  \"recomputed\": 5,\n  \"restored\": 0,\n  \"value\": 3.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 155,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 155,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          47.5,\n          33.0,\n          24.0\n        ],\n        \"min\": [\n          -47.5,\n          -33.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 35,\n      \"name\": \"Tray\",\n      \"volume_mm3\": 38270.91133502944\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 38270.91133502944\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 156,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Tray"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  -39,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -37,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  21,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -39,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -37,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  21,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 156,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Tray\",\n      \"depth\": 31.0,\n      \"face\": 21,\n      \"normal\": [\n        0.0,\n        2.28377084899458e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -39,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -39.0,\n        -24.5,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 27.0,\n      \"face\": 20,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -37,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -37.0,\n        -24.5,\n        7.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 31.0,\n      \"face\": 25,\n      \"normal\": [\n        0.0,\n        2.28377084899458e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        19.0,\n        -24.5,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 27.0,\n      \"face\": 24,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          21,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        21.0,\n        -24.5,\n        7.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 31.0,\n      \"face\": 29,\n      \"normal\": [\n        0.0,\n        2.28377084899458e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -39,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -39.0,\n        24.5,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 27.0,\n      \"face\": 28,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -37,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -37.0,\n        24.5,\n        7.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 31.0,\n      \"face\": 33,\n      \"normal\": [\n        0.0,\n        2.28377084899458e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        19.0,\n        24.5,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 27.0,\n      \"face\": 32,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          21,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        21.0,\n        24.5,\n        7.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 157,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "boss_height_mm",
+            "expression": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 157,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 5.0,\n  \"errors\": [],\n  \"expression\": \"5\",\n  \"name\": \"boss_height_mm\",\n  \"recomputed\": 4,\n  \"restored\": 0,\n  \"value\": 5.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 158,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 158,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          47.5,\n          33.0,\n          24.0\n        ],\n        \"min\": [\n          -47.5,\n          -33.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 35,\n      \"name\": \"Tray\",\n      \"volume_mm3\": 38364.37371647373\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 38364.37371647373\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 159,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Tray"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  -39,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -37,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  21,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -39,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -37,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  21,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 159,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Tray\",\n      \"depth\": 31.0,\n      \"face\": 21,\n      \"normal\": [\n        0.0,\n        2.28377084899458e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -39,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -39.0,\n        -24.5,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 26.0,\n      \"face\": 20,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -37,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -37.0,\n        -24.5,\n        8.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 31.0,\n      \"face\": 25,\n      \"normal\": [\n        0.0,\n        2.28377084899458e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        19.0,\n        -24.5,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 26.0,\n      \"face\": 24,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          21,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        21.0,\n        -24.5,\n        8.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 31.0,\n      \"face\": 29,\n      \"normal\": [\n        0.0,\n        2.28377084899458e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -39,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -39.0,\n        24.5,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 26.0,\n      \"face\": 28,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -37,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -37.0,\n        24.5,\n        8.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 31.0,\n      \"face\": 33,\n      \"normal\": [\n        0.0,\n        2.28377084899458e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        19.0,\n        24.5,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 26.0,\n      \"face\": 32,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          21,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        21.0,\n        24.5,\n        8.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 160,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "wall_mm",
+            "expression": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 160,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"errors\": [],\n  \"expression\": \"2\",\n  \"name\": \"wall_mm\",\n  \"recomputed\": 4,\n  \"restored\": 1,\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 161,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 161,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          47.5,\n          33.0,\n          24.0\n        ],\n        \"min\": [\n          -47.5,\n          -33.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 35,\n      \"name\": \"Tray\",\n      \"volume_mm3\": 26478.232153964535\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 26478.232153964535\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 162,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Tray"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  -39,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -37,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  21,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -39,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -37,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  21,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 162,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Tray\",\n      \"depth\": 32.0,\n      \"face\": 21,\n      \"normal\": [\n        -0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -39,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -39.0,\n        -24.5,\n        2.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 27.0,\n      \"face\": 20,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -37,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -37.0,\n        -24.5,\n        7.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 32.0,\n      \"face\": 25,\n      \"normal\": [\n        -0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        19.0,\n        -24.5,\n        2.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 27.0,\n      \"face\": 24,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          21,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        21.0,\n        -24.5,\n        7.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 32.0,\n      \"face\": 29,\n      \"normal\": [\n        -0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -39,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -39.0,\n        24.5,\n        2.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 27.0,\n      \"face\": 28,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -37,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -37.0,\n        24.5,\n        7.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 32.0,\n      \"face\": 33,\n      \"normal\": [\n        -0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        19.0,\n        24.5,\n        2.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 27.0,\n      \"face\": 32,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          21,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        21.0,\n        24.5,\n        7.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 163,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "boss_height_mm",
+            "expression": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 163,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.0,\n  \"errors\": [],\n  \"expression\": \"4\",\n  \"name\": \"boss_height_mm\",\n  \"recomputed\": 0,\n  \"restored\": 4,\n  \"value\": 4.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 164,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 164,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          47.5,\n          33.0,\n          24.0\n        ],\n        \"min\": [\n          -47.5,\n          -33.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 35,\n      \"name\": \"Tray\",\n      \"volume_mm3\": 26384.76977252023\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 26384.76977252023\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 165,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Tray"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  -39,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -37,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  21,
+                  -24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -39,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -37,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  21,
+                  24.5,
+                  34
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 165,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Tray\",\n      \"depth\": 32.0,\n      \"face\": 21,\n      \"normal\": [\n        -0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -39,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -39.0,\n        -24.5,\n        2.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 28.0,\n      \"face\": 20,\n      \"normal\": [\n        0.0,\n        1.9031423741621524e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -37,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -37.0,\n        -24.5,\n        6.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 32.0,\n      \"face\": 25,\n      \"normal\": [\n        -0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        19.0,\n        -24.5,\n        2.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 28.0,\n      \"face\": 24,\n      \"normal\": [\n        0.0,\n        1.9031423741621524e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          21,\n          -24.5,\n          34\n        ]\n      },\n      \"point\": [\n        21.0,\n        -24.5,\n        6.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 32.0,\n      \"face\": 29,\n      \"normal\": [\n        -0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -39,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -39.0,\n        24.5,\n        2.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 28.0,\n      \"face\": 28,\n      \"normal\": [\n        0.0,\n        1.9031423741621524e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -37,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        -37.0,\n        24.5,\n        6.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 32.0,\n      \"face\": 33,\n      \"normal\": [\n        -0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        19.0,\n        24.5,\n        2.0\n      ]\n    },\n    {\n      \"body\": \"Tray\",\n      \"depth\": 28.0,\n      \"face\": 32,\n      \"normal\": [\n        0.0,\n        1.9031423741621524e-16,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          21,\n          24.5,\n          34\n        ]\n      },\n      \"point\": [\n        21.0,\n        24.5,\n        6.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 166,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137/native-workers/worker-3/examples/plastic_boss_shell_support/restored.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 166,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 106391,\n  \"name\": \"restored\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137/native-workers/worker-3/examples/plastic_boss_shell_support/restored.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
