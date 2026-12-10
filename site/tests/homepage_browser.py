@@ -107,9 +107,9 @@ def _check(browser, origin: str, url: str, lane: str, output: Path) -> None:
             action = hero.get_by_role("link", name=label, exact=True)
             if card.count():
                 expect(action).to_be_visible()
-                assert action.evaluate("(link) => link.href") == card.evaluate(
-                    "(link) => link.href"
-                )
+                target = card.evaluate("(link) => link.href")
+                assert target.startswith(url)
+                assert action.evaluate("(link) => link.href") == target
             else:
                 assert action.count() == 0
         for size, width, height in (
