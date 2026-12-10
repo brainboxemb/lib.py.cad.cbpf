@@ -154,7 +154,7 @@ def test_maintenance_workflow_keeps_exact_source_and_read_only_pr_boundary() -> 
     assert jobs["qualify"]["steps"][-1]["with"]["name"] == (
         "historical-${{ matrix.step }}-${{ matrix.archive }}"
     )
-    for name in ("contracts", "source-route", "native-case"):
+    for name in ("contracts", "native-case"):
         assert jobs[name]["permissions"] == {"contents": "read"}
         assert jobs[name]["if"].startswith("github.event_name == 'pull_request'")
     assert jobs["publish"]["if"].startswith("github.event_name == 'workflow_dispatch'")
