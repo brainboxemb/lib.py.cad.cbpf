@@ -18,7 +18,7 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Changed:** `Sketch.revolve(axis=Axis.X/Y/Z)` uses the sketch origin and the specified owner-coordinate direction on positioned or fixed-rotation construction planes. No signature change. Parameter-dependent translations are supported; editable rotations and attached/support-face sketches are not. Standard-plane offset sketches still require a matching `AxisLine`; explicit eccentric or oblique coplanar `AxisLine` values remain supported.
+- **Changed:** `Sketch.revolve()` with `axis=Axis.X`, `axis=Axis.Y` or `axis=Axis.Z` uses the sketch origin and the specified owner-coordinate direction on positioned or fixed-rotation construction planes. No signature change. Parameter-dependent translations are supported; editable rotations and attached/support-face sketches are not. Standard-plane offset sketches still require a matching `AxisLine`; explicit eccentric or oblique coplanar `AxisLine` values remain supported.
 
 ## [Step 0136] - 2026-12-09
 
@@ -113,7 +113,7 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Changed:** Sheet-metal flange and hem edge selection accepts existing `Anchor`/`Edges` selectors for cardinal skin/rim pairs and unions, plus named original profile segments with explicit top/bottom skin. Only surviving straight, unsplit original base edges are supported; newly formed flange boundaries and ambiguous or split edges are rejected.
+- **Changed:** `Shape.flange()` and `Shape.hem()` accept `Anchor`/`Edges` selectors for cardinal skin/rim pairs and unions. `Edges.from_profile("right", sides="top")` selects the named original profile segment on one sheet surface; `sides="bottom"` selects the other. Only surviving straight, unsplit original base edges are supported; newly formed flange boundaries and ambiguous or split edges are rejected.
 
 ## [Step 0121] - 2026-12-07
 
@@ -203,7 +203,7 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Added:** Engineering drawing authoring and unified export support, allowing drawings and models to be exported through the existing Forge execution interface.
+- **Added:** `Component.with_drawing()` declares a drawing with named views, notes, dimensions, sheet settings and revision information. `Forge.export()` provides unified model and drawing export.
 
 ## [Step 0107] - 2026-12-06
 
@@ -215,19 +215,19 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Added:** Sheet-metal hem, path flange and perforation operations.
+- **Added:** `Shape.hem()`, `Shape.path_flange()` and `Shape.perforate()` extend sheet-metal construction. `path_flange()` accepts a completed open sketch chain of 1–64 connected straight segments; arcs are not supported.
 
 ## [Step 0105] - 2026-12-05
 
 ### Public API and behavior
 
-- **Added:** Sheet-metal fold and edge flange operations.
+- **Added:** `Shape.fold()` and `Shape.flange()` add bends and edge flanges to sheet material. The initial flange supports fixed XYZ edge picks and positive bend angles.
 
 ## [Step 0104] - 2026-12-05
 
 ### Public API and behavior
 
-- **Added:** Sheet-metal rules, base creation and contour flange operations.
+- **Added:** `Sketch.sheet_metal(thickness=..., bend_radius=..., k_factor=...)` creates a sheet blank from a closed XY profile. `Sketch.chain()` with `line_to()`, `tangent_arc_to()` and `finish()` defines an open contour for `contour_flange(distance=..., thickness=..., bend_radius=...)`. Initially supports one standalone sheet root.
 
 ## [Step 0103] - 2026-12-05
 
@@ -251,7 +251,7 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Added:** Explicit component instances and immutable material/appearance variants; different effective properties can define independent component variants.
+- **Added:** Decorated component factories expose `instance()`, `with_material()` and `with_appearance()`. Compatible instances share one definition while each occurrence starts at identity; `copy()` instead inherits the source pose. Ordinary factory calls remain independent. Presentation variants are immutable.
 
 ## [Step 0099] - 2026-12-05
 
@@ -275,7 +275,7 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Changed:** Extended consumer modeling support for component-local naming, dependent operations, cardinal datums, constants, tapered geometry and explicit model-root binding.
+- **Changed:** Added `TaperedBox(length, width, height, from_z=..., inset=...)` to create a straight rectangular base with an inward drafted top. Extended component/occurrence `at()` and `move()`, extrusion, cardinal references and explicit component-root parameter binding for the qualified consumer cases.
 
 ## [Step 0095] - 2026-12-05
 
@@ -293,7 +293,7 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Added:** Reusable component material and appearance defaults.
+- **Added:** Reusable component material and appearance defaults through `Material`, `with_material()` and `with_appearance()`.
 
 ## [Step 0092] - 2026-12-05
 
@@ -329,13 +329,13 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Added:** Select supported inner/outer shell faces and rim references after hollowing a body.
+- **Added:** Select shell faces with `Faces.INNER_*`, `Faces.OUTER_*` and `Faces.RIM_*`, for example `Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP)` on an open shell.
 
 ## [Step 0086] - 2026-12-04
 
 ### Public API and behavior
 
-- **Changed:** Repeat supported composed cutting operations as feature patterns.
+- **Changed:** `Shape.rectangular_pattern()` supports repetition of the qualified composed cutting operations.
 
 ## [Step 0085] - 2026-12-04
 
@@ -387,19 +387,19 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Changed:** Reuse and compose `Hole` definitions in supported modeling histories.
+- **Changed:** `Hole.copy()`, `move()` and `rotate()` and placed-hole composition extend reuse of hole definitions.
 
 ## [Step 0077] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** Tube family for hollow profiles composed from exact primitives and Shell.
+- **Added:** `Tube`, `RectTube` and `OvalTube` create hollow profiles from exact primitives and Shell.
 
 ## [Step 0076] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** Independent sketch contour copying and mirroring for the supported closed geometry.
+- **Added:** Independent `copy()` and `mirror()` operations on supported closed planar contours.
 
 ## [Step 0075] - 2026-12-03
 
@@ -417,7 +417,7 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Changed:** Support through-all cuts from same-owner cardinal datum references.
+- **Changed:** `Sketch.extrude()` supports through-all cuts from same-owner cardinal datum references.
 
 ## [Step 0072] - 2026-12-03
 
@@ -441,31 +441,31 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Added:** Assign material and appearance to the final body.
+- **Added:** `Shape.with_material()` and `Shape.with_appearance()` assign material and appearance to the final body.
 
 ## [Step 0068] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** Name applied modeling operations and retain their geometry references through supported execution histories.
+- **Added:** `Shape.fillet()` and `chamfer()` accept an operation `name`. `Edges.from_operation(name, faces=...)` selects supported generated cap boundaries without renaming the body.
 
 ## [Step 0067] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** Explicit tangent-chain propagation for supported edge modifiers.
+- **Added:** Optional `tangent_chain=True` on `Shape.fillet()` and `chamfer()` includes tangent continuations of selected edges. Exact-edge selection remains the default.
 
 ## [Step 0066] - 2026-12-03
 
 ### Public API and behavior
 
-- **Changed:** Standard sketch-plane coordinate frames use the intended XY/XZ/YZ orientation conventions. Review older sketches whose coordinate mapping depended on the previous convention.
+- **Changed:** `Plane.XY` maps local X/Y to world +X/+Y, `Plane.XZ` to +X/+Z and `Plane.YZ` to +Y/+Z. Normals are +Z, -Y and +X respectively. Review existing sketches, especially positive XZ extrusions, if they relied on the previous orientation.
 
 ## [Step 0065] - 2026-12-03
 
 ### Public API and behavior
 
-- **Changed:** Combine named and semantic edge selections, including segment endpoint references.
+- **Changed:** `Edges.between()`, `Edges.at_start()` and `Edges.at_end()` select extrusion edges from named contour segments. Combine selectors with `+`; overlapping selections are deduplicated.
 
 ## [Step 0064] - 2026-12-03
 
@@ -525,7 +525,7 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Changed:** Support associative attachment between geometry in the same owner for the qualified cases.
+- **Changed:** `Shape.on(target, x=..., y=...)` supports symbolic dimensions and offsets for the qualified same-owner Box TOP/BOTTOM case; other relative placement paths remain numeric-only.
 
 ## [Step 0054] - 2026-12-02
 
@@ -555,7 +555,7 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Added:** Curved slot profiles and cuts using those profiles.
+- **Added:** `SlotArcCenter2D` and `SlotArcThreePoint2D` define curved slot profiles for the supported cuts.
 
 ## [Step 0049] - 2026-12-02
 
@@ -567,7 +567,7 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Added:** Straight slot profiles for common slot dimensioning conventions.
+- **Added:** `SlotCenterPoint2D`, `SlotCenterToCenter2D` and `SlotOverall2D` define straight slots using center-point, center-to-center or overall dimensions.
 
 ## [Step 0047] - 2026-12-02
 
@@ -591,7 +591,7 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Added:** Basic planar shape constructors and their documented usage.
+- **Added:** `RoundedRectangle2D`, `Ellipse2D` and `RegularPolygon2D` extend the planar shape constructors.
 
 ## [Step 0043] - 2026-12-02
 
@@ -603,13 +603,13 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Changed:** Extend pattern and mirror operations for supported geometry.
+- **Changed:** Linear, rectangular and circular body/sketch patterns support the documented alignment and reversal options; counts include the original and the original stays fixed.
 
 ## [Step 0041] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** Named edge selection.
+- **Added:** `Edges.from_vertices()` and `Edges.from_profile()` select surviving extrusion edges by named vertices and profile segments; `body.vertices` and `body.segments` expose named references. Missing or ambiguous references are rejected.
 
 ## [Step 0040] - 2026-12-02
 
@@ -627,7 +627,7 @@ signature-level compatibility audit of those steps is not available.
 
 ### Public API and behavior
 
-- **Added:** Source-first model loading.
+- **Added:** **Breaking change:** `Forge.load_model(source, *, filename=None)` compiles trusted Python source text or bytes rather than reading a path. Use `Forge.load_file_model(path)` for filesystem input.
 
 ## [Step 0037] - 2026-12-02
 
