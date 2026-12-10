@@ -376,10 +376,10 @@ def publish_stable_history(repo: Path, step: str, bundle: Path) -> bool:
         if {path.name for path in bundle.iterdir()} != {"manifest.json"}:
             raise ValueError("Unexpected history no-op payload")
         return False
-    if (
-        {path.name for path in bundle.iterdir()} != {"manifest.json", "public"}
-        or metadata.get("digest") != _tree_digest(bundle / "public")
-    ):
+    if {path.name for path in bundle.iterdir()} != {
+        "manifest.json",
+        "public",
+    } or metadata.get("digest") != _tree_digest(bundle / "public"):
         raise ValueError("History bundle output identities differ")
     for record in additions:
         identity = resolve_archived(repo, record["step"], "dev")

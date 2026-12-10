@@ -318,14 +318,14 @@ def test_stable_gap_bundle_rechecks_exact_inventory(tmp_path, monkeypatch):
     from unittest.mock import Mock
 
     records = {
-        f"step{number:04d}": {}
-        for number in range(138)
-        if number not in (91, 126, 134)
+        f"step{number:04d}": {} for number in range(138) if number not in (91, 126, 134)
     }
     lease = ("a" * 40, "b" * 40)
     visibility = {"source": "c" * 40, "evidence": "d" * 40}
     identity = ("e" * 40, "f" * 40, "0" * 40)
-    monkeypatch.setattr(history_update, "_published", lambda *_: ("tip", lease, records))
+    monkeypatch.setattr(
+        history_update, "_published", lambda *_: ("tip", lease, records)
+    )
     monkeypatch.setattr(history_update, "stable_visibility", lambda *_: visibility)
     resolve = Mock(return_value=identity)
     monkeypatch.setattr(history_update, "resolve_archived", resolve)

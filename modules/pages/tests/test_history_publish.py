@@ -195,5 +195,6 @@ def test_stable_backfill_preserves_later_step_and_other_lanes(tmp_path):
     assert set(after) == {"step0126", "step0136", "step0137"}
     assert after["step0137"] == old["step0137"]
     assert (
-        history_publish.compose_stable_fill(repo, combined, staged, additions) == combined
+        history_publish.compose_stable_fill(repo, combined, staged, additions)
+        == combined
     )
