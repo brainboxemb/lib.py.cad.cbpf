@@ -2901,7 +2901,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_native_result_contracts.py",
-    "line": 80,
+    "line": 81,
     "test": "test_result_bodies_accept_exact_effects",
     "contract": "Given: A native new, combine, mirror removal or move response.\nWhen: Validate it against the earlier owner-local handles.\nThen: Retain the expected result without treating other owners as live.",
     "documentation_status": "documented"
@@ -2910,7 +2910,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_native_result_contracts.py",
-    "line": 106,
+    "line": 107,
     "test": "test_result_bodies_reject_invalid_combine_effect",
     "contract": "Given: A corrupted native response to a combine.\nWhen: Validate the complete effect against the live target and tool.\nThen: Reject with the same stable execution diagnostic.",
     "documentation_status": "documented"
@@ -2919,7 +2919,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_native_result_contracts.py",
-    "line": 125,
+    "line": 126,
     "test": "test_dependent_mirror_removal_cannot_change_an_unrelated_body",
     "contract": "Given: A known mirrored survivor and a response changing a third body.\nWhen: Validate removal of the mirrored source.\nThen: Reject the unrelated native effect.",
     "documentation_status": "documented"
@@ -2928,7 +2928,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_native_result_contracts.py",
-    "line": 147,
+    "line": 148,
     "test": "test_copy_fallback_requests_observed_owner_without_mutating_identity",
     "contract": "Given: A linked native copy whose requested name differs from the result.\nWhen: Validate in a component and outside a component.\nThen: Only the component path may require independent owner evidence.",
     "documentation_status": "documented"
@@ -2937,7 +2937,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_native_result_contracts.py",
-    "line": 187,
+    "line": 188,
     "test": "test_fallback_owner_requires_exact_observed_membership",
     "contract": "Given: Missing, foreign or duplicated native membership of a body.\nWhen: Validate the independently observed component tree.\nThen: Reject a successful copy reply without the exact owning definition.",
     "documentation_status": "documented"
@@ -2946,7 +2946,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_native_result_contracts.py",
-    "line": 196,
+    "line": 197,
     "test": "test_fallback_owner_accepts_only_one_matching_component",
     "contract": "Given: An observed body and unrelated definition.\nWhen: Validate the independent component tree.\nThen: Accept exactly the required owner without global body-set equality.",
     "documentation_status": "documented"
@@ -2955,7 +2955,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_native_result_contracts.py",
-    "line": 213,
+    "line": 214,
     "test": "test_rename_response_has_its_own_exact_identity_contract",
     "contract": "Given: A native rename reply without standard body effect lists.\nWhen: Validate the expected old/new names and completed-group collisions.\nThen: Consume only the old handle and never request an owner fallback.",
     "documentation_status": "documented"
@@ -2964,7 +2964,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_native_result_contracts.py",
-    "line": 245,
+    "line": 246,
     "test": "test_pattern_result_cardinality_is_defined_by_its_actual_source_mode",
     "contract": "Given: A three-count native whole-body or applied-feature pattern.\nWhen: Validate the observed receiver and created handles.\nThen: Body patterns retain all three; feature patterns retain one receiver.",
     "documentation_status": "documented"
@@ -2973,7 +2973,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_native_result_contracts.py",
-    "line": 278,
+    "line": 279,
     "test": "test_required_feature_identity_rejects_non_native_handle",
     "contract": "Given: A demanded feature identity outside the exact nonnegative domain.\nWhen: Validate its native response.\nThen: Reject without inventing a feature binding.",
     "documentation_status": "documented"
@@ -2982,7 +2982,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_native_result_contracts.py",
-    "line": 287,
+    "line": 288,
     "test": "test_legacy_pattern_feature_identity_domain_is_preserved",
     "contract": "Given: The legacy pattern response contract accepts an exact integer.\nWhen: Validate that historical domain explicitly.\nThen: Preserve the old policy rather than silently tightening it.",
     "documentation_status": "documented"
@@ -2991,9 +2991,18 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/test_native_result_contracts.py",
-    "line": 296,
+    "line": 297,
     "test": "test_normalized_body_response_owns_immutable_native_lists",
     "contract": "Given: A standard native effect and mutable response lists.\nWhen: Normalize the response and then mutate the input lists.\nThen: The validated snapshot retains its independent exact observations.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_native_result_contracts.py",
+    "line": 317,
+    "test": "test_exact_dependent_mirror_remove_observation",
+    "contract": "Given: One source, its mirror and a separate live body.\nWhen: Validate removal that reports the surviving mirror changed.\nThen: Accept exactly that dependent and reject unrelated mutations.",
     "documentation_status": "documented"
   },
   {
@@ -3390,6 +3399,24 @@
     "line": 139,
     "test": "test_shell_face_provenance_preserves_native_history_boundaries",
     "contract": "Given: An observed shell and same-receiver and independent transformations.\nWhen: Resolve the shell-relative SolidCraft face name.\nThen: Follow the move but reject copied or unqualified rotated ancestry.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_stub_connector.py",
+    "line": 14,
+    "test": "test_connector_rejects_unexpected_and_unused_messages",
+    "contract": "Given: The independently recorded single-box exchanges.\nWhen: Send an unexpected request and close before consuming the fixture.\nThen: Reject the different request and report unused exchanges.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_stub_connector.py",
+    "line": 30,
+    "test": "test_invalid_fixture",
+    "contract": "Given: A dictionary instead of the required exchange list.\nWhen: Construct the scripted connector.\nThen: Report CONNECTOR_FIXTURE_INVALID.",
     "documentation_status": "documented"
   },
   {
@@ -6050,114 +6077,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_backend.py",
-    "line": 14,
-    "test": "test_composite_binds_observed_target",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_backend.py",
-    "line": 31,
-    "test": "test_invalid_join_result",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_backend.py",
-    "line": 43,
-    "test": "test_lifecycle_and_reopen",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_backend.py",
-    "line": 65,
-    "test": "test_unsupported_geometry_does_not_send_commands",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_backend.py",
-    "line": 75,
-    "test": "test_missing_runtime",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_backend.py",
-    "line": 96,
-    "test": "test_real_session_validates_scripted_responses",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_backend.py",
-    "line": 106,
-    "test": "test_connector_rejects_unexpected_and_unused_messages",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_backend.py",
-    "line": 115,
-    "test": "test_original_error_survives_unused_fixture",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_backend.py",
-    "line": 126,
-    "test": "test_invalid_fixture",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_backend.py",
-    "line": 139,
-    "test": "test_split_boolean_body_changes",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_backend.py",
-    "line": 157,
-    "test": "test_composite_tool_consumes_only_observed_tool",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_backend.py",
-    "line": 177,
-    "test": "test_exact_dependent_mirror_remove_observation",
-    "contract": "Given: One source, its mirror and a separate live body.\nWhen: Validate removal that reports the surviving mirror changed.\nThen: Accept exactly that dependent and reject unrelated mutations.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_basic_2d.py",
     "line": 45,
     "test": "test_native_command_contract",
@@ -8295,6 +8214,87 @@
     "line": 30,
     "test": "test_backend_service_import_identity",
     "contract": "Given: Old service paths and explicit core owners.\nWhen: Import shared classes and functions from either path.\nThen: Compatibility aliases expose the original objects, not wrappers.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_backend_execution.py",
+    "line": 16,
+    "test": "test_composite_binds_observed_target",
+    "contract": "Given: A moved composite of three boxes and a recorded join response.\nWhen: Execute through Forge with the recorded connector.\nThen: All joins target FixtureBody and the final translation is two mm in X.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_backend_execution.py",
+    "line": 37,
+    "test": "test_invalid_join_result",
+    "contract": "Given: A recorded join reply missing the required body identity lists.\nWhen: Execute the joined boxes through Forge.\nThen: Reject the reply with the expected missing-identity diagnostic.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_backend_execution.py",
+    "line": 53,
+    "test": "test_lifecycle_and_reopen",
+    "contract": "Given: A Forge instance, box model and recorded connector.\nWhen: Execute before configuration and opening, then open and close twice.\nThen: Reject invalid lifecycle operations and return FixtureBody in both sessions.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_backend_execution.py",
+    "line": 79,
+    "test": "test_unsupported_geometry_does_not_send_commands",
+    "contract": "Given: An empty model and a connector containing only session initialization.\nWhen: Execute the model through Forge.\nThen: Report BACKEND_UNSUPPORTED_OPERATION; the trace has three entries.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_backend_execution.py",
+    "line": 93,
+    "test": "test_missing_runtime",
+    "contract": "Given: A configured adapter whose executable does not exist.\nWhen: Open the Forge session.\nThen: Report BACKEND_UNAVAILABLE instead of opening a session.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_backend_execution.py",
+    "line": 118,
+    "test": "test_real_session_validates_scripted_responses",
+    "contract": "Given: Three malformed or rejected recorded box responses.\nWhen: Execute the box through Forge for each response.\nThen: Report the corresponding invalid-response or command-failure code.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_backend_execution.py",
+    "line": 132,
+    "test": "test_original_error_survives_unused_fixture",
+    "contract": "Given: A recorded join that fails before all fixture messages are consumed.\nWhen: Execute the joined boxes and close the failed session.\nThen: Preserve BACKEND_COMMAND_FAILED as the primary diagnostic.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_backend_execution.py",
+    "line": 154,
+    "test": "test_split_boolean_body_changes",
+    "contract": "Given: A cut reply reporting a new Split body and a changed FixtureBody.\nWhen: Execute the box subtraction through Forge.\nThen: Return both observed body identities.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_backend_execution.py",
+    "line": 176,
+    "test": "test_composite_tool_consumes_only_observed_tool",
+    "contract": "Given: A composite intersection reply leaving FixtureTool in the body list.\nWhen: Load and execute the recorded model.\nThen: Reject the reply because the operation did not consume only its tool.",
     "documentation_status": "documented"
   },
   {
