@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+from forge_dev_tools.agent_bundle import guide_records
 from forge_dev_tools.archive import PARKED_STEPS
 from forge_dev_tools.evidence import adopted_qualification
 from forge_dev_tools.pages.api_pages import reader_routes, write_modeling_pages
@@ -365,9 +366,32 @@ class SiteGenerator:
                         developer["accepted_baseline"]["index_link"] = self._link(
                             build, "agent/evidence/index.json"
                         )
+            if head:
+                # The authored guidance is current source, not observed test data.
+                # A Markdown-only change must not require a new CAD build.
+                directories = {
+                    parent.as_posix()
+                    for path in source_files
+                    for parent in Path(path).parents
+                }
+
+                def path_kind(path: str) -> str | None:
+                    if path in source_files:
+                        return "blob"
+                    return "tree" if path in directories else None
+
+                guides = guide_records(
+                    f"{self._repo}/{head}",
+                    lambda path: self._source.read(head, path),
+                    path_kind,
+                )
+                if guides:
+                    developer["guides"] = guides
+                    developer["guidance_source_sha"] = head
             write_developer_data(data_root, lane, developer, head=head, build=build)
             lines[0:0] = [
-                "[Developer workflow](developer/) — change, review and debug the library.",
+                "[Developer documentation](developer/) — architecture, development, "
+                "tests and evidence.",
                 "",
             ]
         if latest is None:
@@ -530,8 +554,8 @@ class SiteGenerator:
                     "",
                 ]
             )
-        design_log = f"{prefix}design-log.md"
-        if source and design_log in files:
+        design_log = _controlled_source("design-log.md", prefix, files)
+        if source and design_log:
             lines.extend([f"[Design log]({self._link(source, design_log)})", ""])
         lines.extend(
             self._model_results(
@@ -675,9 +699,9 @@ class SiteGenerator:
         """Use only the selected source's own milestone heading."""
         if source:
             pattern = rf"^#+\s+step\s*{int(step[4:]):04d}\s*[-–—:]\s*(.+)$"
-            for name in ("README.md", "design-log.md"):
-                path = prefix + name
-                if path in files:
+            design_log = _controlled_source("design-log.md", prefix, files)
+            for path in (prefix + "README.md", design_log):
+                if path and path in files:
                     heading = re.search(
                         pattern, self._source.read(source, path), re.I | re.M
                     )
@@ -690,10 +714,15 @@ class SiteGenerator:
         if not source:
             return False
         files = set(self._source.files(source))
-        path = f"{_source_prefix(step, files)}model-authoring.md"
-        if path not in files:
+        prefix = _source_prefix(step, files)
+        path = _controlled_source("model-authoring.md", prefix, files)
+        if path is None:
             return False
-        text = self._source.read(source, path)
+        text = self._project_document_links(
+            self._source.read(source, path), source, path, files
+        )
+        # Hugo renders the page title; do not repeat the authored H1.
+        text = re.sub(r"\A# [^\n]+\n+", "", text, count=1)
         write_page(folder / "model-authoring/index.md", "Model Authoring Guide", text)
         return True
 
@@ -1158,6 +1187,17 @@ def _project_document(name: str, files: set[str]) -> str | None:
         raise ValueError(f"Mixed DHF and legacy project document: {name}")
     if modern in files:
         return modern
+    return legacy if legacy in files else None
+
+
+def _controlled_source(name: str, prefix: str, files: set[str]) -> str | None:
+    """Resolve a controlled source at its own current or historical location."""
+    current = f"{prefix}docs/dhf/{name}"
+    legacy = prefix + name
+    if current in files and legacy in files:
+        raise ValueError(f"Mixed current and historical source: {name}")
+    if current in files:
+        return current
     return legacy if legacy in files else None
 
 

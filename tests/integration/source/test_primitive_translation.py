@@ -10,8 +10,10 @@ from cbpf import (
     Cone,
     Ellipse2D,
     Parameter,
+    Polygon2D,
     RegularPolygon2D,
     RoundedRectangle2D,
+    Sketch,
     Torus,
     Vector,
 )
@@ -121,3 +123,31 @@ def test_frustum_axis_x_center():
     shape = Cone(d=40, h=30, top_d=60, axis=Axis.X)
     (step,) = ShapeTranslator().translate(ModelIR((shape.to_ir(),)))
     assert step.command.to_dict()["params"]["base"] == [-15, 0, 0]
+
+
+def test_native_fillet_plan_and_names():
+    """Bind named rounded polygon corners to SolidCraft fillet commands.
+
+    Given: A named polygon with two 5 mm corner radii.
+    When: Collect its sketch, translate and bind the segment names.
+    Then: Named vertices and segments agree, and both fillet commands use
+          the expected curve IDs and radii.
+    """
+    with Sketch() as sketch:
+        profile = Polygon2D(
+            [("a", (0, 0)), ("b", (60, 0, 5)), ("c", (60, 40)), ("d", (0, 40, 5))]
+        )
+        assert profile.segments.names == ("a", "fillet_b", "b", "c", "fillet_d", "d")
+        assert profile.vertices.names == ("a", "b", "c", "d")
+    commands = SketchTranslator().translate(sketch.to_ir())
+    assert len(commands) == 5
+    assert commands[1].to_dict()["command"] == "sketch.line"
+    binding = {"a": "x10", "b": "x30", "c": "x4", "d": "x12"}
+    assert commands[2].bind_curves(binding).to_dict() == {
+        "command": "sketch.fillet",
+        "params": {"a": "x10", "b": "x30", "radius": 5},
+    }
+    assert commands[3].bind_curves(binding).to_dict() == {
+        "command": "sketch.fillet",
+        "params": {"a": "x4", "b": "x12", "radius": 5},
+    }

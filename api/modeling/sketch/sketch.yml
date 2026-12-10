@@ -21,7 +21,7 @@ description: |
   No solid is produced. Standard-plane offset follows the right-handed normal (XZ normal is -Y).
   Reusable transformed Plane values retain authored XYZ moves and rotation dependencies;
   do not combine them with the legacy offset, origin or rotation keywords.
-  Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degree tuple applied X then Y then Z about that origin. Both require a standard plane and zero offset. Explicit frames are supported for sketch and finite extrusion; revolve, loft and path patterns are deferred.
+  Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degree tuple applied X then Y then Z about that origin. Both require a standard plane and zero offset. Explicit frames support sketch, finite extrusion and revolution with fixed rotation and a coplanar axis. Loft and path patterns are deferred.
 usage:
   - description: Author one plate sketch.
     code: |

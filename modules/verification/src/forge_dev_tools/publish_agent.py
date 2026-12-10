@@ -63,9 +63,19 @@ def _add_baseline(repo: Path, output: Path, parent: str, source: str) -> None:
     )
     target = output / "index.json"
     index = json.loads(target.read_text())
-    index["qualification"]["published_baseline"] = "evidence/index.json"
+    qualification = index["qualification"]
+    qualification["published_baseline"] = "evidence/index.json"
+    qualification["rule"] = (
+        "Read published_baseline at the same build revision; compare the source "
+        "and execution identities before using results."
+    )
     if baseline["status"] == "available":
-        index["qualification"]["published_test_record"] = baseline["test_record"]
+        qualification["manifest"] = baseline["manifest"]
+        qualification["verification"] = baseline["verification"]
+        qualification["published_test_record"] = baseline["test_record"]
+    else:
+        qualification.pop("manifest", None)
+        qualification.pop("verification", None)
     target.write_text(
         json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",

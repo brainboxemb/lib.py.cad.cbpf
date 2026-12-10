@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 from time import monotonic
 
-import yaml
+from forge_dev_tools.layout import runtime_config
 
 
 def main() -> None:
@@ -22,9 +22,9 @@ def main() -> None:
 
 def prepare(step: Path, output: Path, *, cache: Path | None = None) -> None:
     """Verify the runtime and retain per-step evidence, reusing a job-local pull."""
-    config = yaml.safe_load((step / "runtime.yml").read_text(encoding="utf-8"))
+    config = runtime_config(step)["solidcraft"]
     image = config["image"]
-    expected = config["solidcraft_version"]
+    expected = config["version"]
     if not image.startswith("ghcr.io/brainboxemb/cad-solidcraft:v"):
         raise ValueError("An immutable released SolidCraft image is required")
     entry = (

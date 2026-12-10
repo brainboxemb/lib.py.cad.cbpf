@@ -325,7 +325,7 @@ def test_current_reader_distinguishes_creators_and_receivers(
 ) -> None:
     """Use actual canonical records and bindings; keep historical labels and IDs."""
     operations = load_contract(ROOT)
-    bindings = _load_yaml(ROOT / "api-bindings.yml")["operations"]
+    bindings = _load_yaml(ROOT / "api/api-bindings.yml")["operations"]
     inventory = ROOT / "tests/integration/fixtures/modeling-operation-ids.txt"
     assert [op["id"] for op in operations] == inventory.read_text().splitlines()
     for op in operations:

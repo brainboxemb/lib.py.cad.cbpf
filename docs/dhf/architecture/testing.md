@@ -96,7 +96,7 @@ tests/
   tube_geometry.py              Independent volume calculation for retired Tube tests
 ```
 
-The [qualification inventory](../../../qualification.yml) assigns every
+The [qualification inventory](../../../tests/qualification.yml) assigns every
 CAD module to exactly one scope: primary, Extended or retired. The legacy
 list identifies modules whose ownership has not yet been reviewed. Legacy
 does not mean disabled; primary legacy cases still execute. Module
@@ -123,7 +123,7 @@ primary test or a product geometry implementation.
 | --- | --- |
 | Test source and pytest collection | Which concrete cases exist? |
 | [ci.yml](../../../ci.yml) | Which layers must pass? |
-| [qualification.yml](../../../qualification.yml) | Which CAD cases belong to each scope? |
+| [qualification.yml](../../../tests/qualification.yml) | Which CAD cases belong to each scope? |
 | [build.yml](../../../build.yml) | Which cases are requested for temporary feedback? |
 | [Verification criteria](../verification/authoring.md) and `pytest.mark.verifies` | What does this test claim to prove? |
 | Qualification manifest and JUnit | What actually ran and what happened? |

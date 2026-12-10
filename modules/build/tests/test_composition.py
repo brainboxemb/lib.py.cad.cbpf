@@ -56,6 +56,20 @@ def fixture(tmp_path):
     return step, output, data
 
 
+def test_current_api_bindings_preserve_composition_contract(fixture):
+    step, _, _ = fixture
+    expected = load_manifest(step)
+    (step / "api-bindings.yml").rename(step / "api/api-bindings.yml")
+    assert load_manifest(step) == expected
+
+
+def test_current_composition_manifest_preserves_contract(fixture):
+    step, _, _ = fixture
+    expected = load_manifest(step)
+    (step / "composition.yml").rename(step / "tests/composition.yml")
+    assert load_manifest(step) == expected
+
+
 @pytest.mark.parametrize(
     ("inner", "status", "passed"),
     [

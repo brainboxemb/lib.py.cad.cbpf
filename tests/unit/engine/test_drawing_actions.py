@@ -47,7 +47,9 @@ class RecordingBackend(Backend):
 
 
 def test_explicit_drawing_actions(tmp_path, monkeypatch):
-    """Given: A recording backend and a selected export directory.
+    """Coordinate explicit drawing and export operations through the backend.
+
+    Given: A recording backend and a selected export directory.
     When: Execute, create and export realized handles explicitly.
     Then: Resolve paths and return bytes without implicit operations.
     """
