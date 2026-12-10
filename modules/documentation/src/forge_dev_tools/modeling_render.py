@@ -3,6 +3,8 @@
 import re
 from typing import Any
 
+API_REFERENCE_MARKER = '{{< forge-anchor "forge-api-reference-marker" "" >}}'
+
 
 def render_reference(
     data: dict[str, Any],
@@ -22,7 +24,7 @@ def render_reference(
         *_provenance(data, reader=reader),
     ]
     if reader:
-        lines.extend(['{{< forge-anchor "forge-api-reference-marker" "" >}}', ""])
+        lines.extend([API_REFERENCE_MARKER, ""])
     current = None
     for category, op in operation_sections(data["operations"], reader=reader):
         if category != current:
@@ -94,6 +96,8 @@ def render_reference(
             )
             if link := (example_links or {}).get(example.get("file", "")):
                 lines.extend([link, ""])
+        if reader:
+            lines.extend(['{{< forge-details "Support and verification" >}}', ""])
         lines.extend(["**Support**", "", "| Layer | Status |", "| --- | --- |"])
         for name, status in op["support"].items():
             lines.append(f"| {_text(name)} | {_text(status)} |")
@@ -101,6 +105,8 @@ def render_reference(
         for label, path in op["evidence"].items():
             lines.append(f"- [{_text(label.replace('_', ' ').title())}]({path})")
         lines.append("")
+        if reader:
+            lines.extend(["{{< /forge-details >}}", ""])
     geometry = (
         data.get("geometry_types", [])
         if selected_geometry is None

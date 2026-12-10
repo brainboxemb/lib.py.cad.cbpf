@@ -190,8 +190,6 @@ def _check_browser(
             browser.close()
 
 
-
-
 def check_api_reader(public: Path, output: Path) -> None:
     """Review the actual proposed API, not the accepted base-lane inventory."""
     root = public / "candidate-specification-preview" / "api"
@@ -255,17 +253,40 @@ def _check_api_pages(origin: str, url: str, output: Path) -> None:
                             expect(grid).to_have_css("display", "grid")
                             card = grid.locator("li > a").first
                             expect(card).to_be_visible()
-                            expect(card).to_have_css("display", "block")
-                            assert content.locator("ul li > a[href='primitives3d/']").count() == 1
+                            expect(card).to_have_css("display", "flex")
+                            index_link = content.get_by_role(
+                                "link", name="Complete operation index", exact=True
+                            )
+                            expect(index_link).to_be_visible()
+                            assert content.locator(
+                                "ul li > a[href='primitives3d/']"
+                            ).count() == 1
+                            if size == "desktop":
+                                expect(page.locator(".hextra-toc")).not_to_be_visible()
+                                entries = content.locator(
+                                    "ul:has(> li > .forge-contract-anchor)"
+                                ).first
+                                expect(entries).to_have_css("column-count", "2")
                         else:
                             heading = content.locator("h4").first
                             expect(heading).to_be_visible()
                             expect(heading).to_have_css("border-left-width", "3px")
                             assert content.locator(".hextra-code-block").count() > 0
-                            expect(
-                                content.locator("table").first
-                            ).to_be_visible()
-                            heading.scroll_into_view_if_needed()
+                            expect(content.locator("table").first).to_be_visible()
+                            box = heading.bounding_box()
+                            assert box is not None and box["y"] < height
+                            support = content.locator(".forge-details").first
+                            expect(support).to_have_js_property("open", False)
+                            expect(support.locator("summary")).to_have_text(
+                                "Support and verification"
+                            )
+                            # Keep the reading view at the beginning for the
+                            # screenshot; verify the disclosure separately.
+                            support.locator("summary").click()
+                            expect(support).to_have_js_property("open", True)
+                            expect(support.locator("table")).to_be_visible()
+                            support.locator("summary").click()
+                            page.evaluate("window.scrollTo(0, 0)")
                         page.screenshot(
                             path=str(output / f"api-{label}-{size}-{theme}.png"),
                             animations="disabled",

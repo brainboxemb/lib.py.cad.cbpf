@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.modeling_render import (
+    API_REFERENCE_MARKER,
     operation_anchor,
     operation_kind,
     operation_label,
@@ -77,6 +78,8 @@ def write_modeling_pages(
     overviews = _shape_overviews(data)
     for slug, (title, body) in overviews.items():
         if slug not in categories:
+            if compact_reference:
+                body = f"{API_REFERENCE_MARKER}\n\n{body}"
             write_page(folder / "api" / slug / "_index.md", title, body)
     links = [
         f"- [{title}]({slug}/)"
@@ -92,11 +95,10 @@ def write_modeling_pages(
             slug = name.lower()
             if not slug.isidentifier():
                 raise ValueError(f"Invalid geometry type: {name}")
-            write_page(
-                folder / "api" / "geometry" / slug / "index.md",
-                name,
-                render_geometry(entry),
-            )
+            body = render_geometry(entry)
+            if compact_reference:
+                body = f"{API_REFERENCE_MARKER}\n\n{body}"
+            write_page(folder / "api" / "geometry" / slug / "index.md", name, body)
         write_page(
             folder / "api/geometry/_index.md",
             "Geometry",
@@ -290,8 +292,10 @@ def _api_task_navigation(routes: dict[str, str]) -> str:
     )
     remaining = dict(routes)
     lines = [
-        "Choose what you want to do. Method names include the receiver type, "
-        "such as Shape.on. A method is not another kind of primitive.",
+        "Find the constructors, functions and methods for a modeling task. "
+        "Use the complete index to look up an exact API name.",
+        "",
+        "[Complete operation index](#modeling-api) · [Cheatsheet](../cheatsheet/)",
         "",
         "## Categories",
         "",

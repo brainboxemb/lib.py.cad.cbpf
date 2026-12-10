@@ -402,7 +402,14 @@ def test_current_reader_distinguishes_creators_and_receivers(
     assert "[Shape.on](transformations/#transformations-on) — Method" in root
     assert "[Component.on](components/#components-on-component) — Method" in root
     assert "[Occurrence.on](components/#components-on-occurrence) — Method" in root
+    assert "[Complete operation index](#modeling-api)" in root
+    assert "[Cheatsheet](../cheatsheet/)" in root
     assert "[Shape operations](../shape/)" in primitive
+    assert '{{< forge-details "Support and verification" >}}' in primitive
+    assert "{{< /forge-details >}}" in primitive
+    assert "forge-details" not in (
+        tmp_path / "history/api/primitives3d/_index.md"
+    ).read_text()
     assert "#### Box {#primitives3d-box}" in primitive
     assert "**Constructor** —" in primitive
     assert '{{< forge-anchor "forge-api-reference-marker" "" >}}' in primitive
@@ -535,6 +542,8 @@ def test_current_api_provenance_does_not_claim_qualified_source(
         }
     ]
     write_modeling_pages(tmp_path, data, compact_reference=True)
+    geometry_type = (tmp_path / "api/geometry/axis/index.md").read_text()
+    assert "forge-api-reference-marker" in geometry_type
     for route in ("api/_index.md", "api/geometry/_index.md", "cheatsheet/index.md"):
         text = (tmp_path / route).read_text()
         assert "Step: **step0136**" in text

@@ -337,3 +337,21 @@ reader mode in both call sites and assert their emitted pages as well.
 Ready 48529773669 reported a missing blank line; the blocked execution
 also caused the dependent evidence assertion to fail. Correct the format
 without changing any evidence assertion and require fresh qualification.
+
+## Current API visual presentation
+
+Maintainer priority, 2026-12-10: improve the visual reading experience
+before any further category redesign. Keep the approved homepage and
+palette; preserve the current categories, public definitions, legacy
+links, signatures, parameters and examples. The first CSS pass qualified
+at 9937cabe (primary 48540979487, Pages/Chromium 48540979555).
+The 16 screenshot combinations show excessive space before the first
+operation and redundant root navigation. Use a denser reading rhythm,
+explicit index and cheatsheet links, compact index columns on wide
+screens, and expandable support evidence using the existing disclosure
+shortcode. Apply the same current-reader marker to standalone Shape and
+geometry value pages. Do not edit frozen history or generated branches.
+Review the exact candidate HTML and screenshots in both themes and at
+desktop and mobile widths; check navigation, visible provenance,
+operation anchors, support links and historical isolation. Publish
+through the existing independent TEST lane for maintainer review.

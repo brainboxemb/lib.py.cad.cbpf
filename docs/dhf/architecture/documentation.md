@@ -42,6 +42,13 @@ developer of its CAD adapter.
   generated Markdown. Check paragraph structure, example usefulness,
   terminology and navigation. A green build does not prove that the
   explanation is understandable.
+- Use the existing homepage palette and reader typography. Keep task
+  navigation compact, provide a direct link to the complete API index
+  and retain the operation table of contents on detail pages. Put usage,
+  signatures, parameters and behavior before secondary support evidence.
+  Support and verification may be expanded in place; qualification and
+  exact source revision remain visible. Review actual desktop and
+  narrow-screen pages in both themes without changing historical views.
 
 Use the existing API YAML as the single source and existing rendering
 pipeline. Work through every active operation and value type, recording
