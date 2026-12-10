@@ -68,7 +68,18 @@ def checkout(tmp_path, monkeypatch):
         assert root == repo
         output.mkdir()
         (output / "index.md").write_text("generated context\n")
-        (output / "index.json").write_text(json.dumps({"qualification": {}}))
+        (output / "index.json").write_text(
+            json.dumps(
+                {
+                    "qualification": {
+                        "branch": "build/dev",
+                        "manifest": "step0100/manifest.json",
+                        "verification": "step0100/tests/verification.json",
+                        "rule": "Require matching source_sha and source_clean",
+                    }
+                }
+            )
+        )
         return {"source_sha": source, "kind": "source-only"}
 
     monkeypatch.setattr(publish_agent, "build_bundle", bundle)
@@ -94,12 +105,39 @@ def test_replaces_only_agent_subtree(checkout):
     assert baseline["context_source_sha"] == source
     root = json.loads(_git(origin, "show", f"{commit}:agent/index.json"))
     assert root["qualification"]["published_test_record"] == baseline["test_record"]
+    assert root["qualification"]["manifest"] == baseline["manifest"]
+    assert root["qualification"]["verification"] == baseline["verification"]
     assert "Published baseline evidence" in _git(
         origin, "show", f"{commit}:agent/index.md"
     )
     assert _git(repo, "rev-parse", "HEAD") == source
     assert (repo / ".git/index").read_bytes() == index
     assert publish_agent.publish_agent(repo, source) == commit
+
+
+def test_published_index_points_to_current_evidence(checkout):
+    origin, seed, repo, source, _ = checkout
+    for name in ("manifest.json", "tests/verification.json"):
+        target = seed / "current/step0100" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        data = json.loads((seed / "step0100" / name).read_text())
+        data["source_sha"] = source
+        target.write_text(json.dumps(data))
+    _git(seed, "add", "current")
+    _git(seed, "commit", "-m", "current qualification")
+    _git(seed, "push", "origin", "build/dev")
+
+    commit = publish_agent.publish_agent(repo, source)
+    root = json.loads(_git(origin, "show", f"{commit}:agent/index.json"))
+    baseline = json.loads(_git(origin, "show", f"{commit}:agent/evidence/index.json"))
+    assert baseline["relationship"] == "exact-source"
+    assert root["qualification"]["manifest"] == "current/step0100/manifest.json"
+    assert (
+        root["qualification"]["verification"]
+        == "current/step0100/tests/verification.json"
+    )
+    assert "published_baseline" in root["qualification"]["rule"]
+    assert "execution" in root["qualification"]["rule"]
 
 
 def test_rejects_moved_source(checkout):
@@ -151,4 +189,6 @@ def test_unavailable_baseline_has_no_direct_locator(checkout):
     baseline = json.loads(_git(origin, "show", f"{commit}:agent/evidence/index.json"))
     assert baseline["status"] == "unavailable"
     assert "published_test_record" not in root["qualification"]
+    assert "manifest" not in root["qualification"]
+    assert "verification" not in root["qualification"]
     assert root["qualification"]["published_baseline"] == "evidence/index.json"
