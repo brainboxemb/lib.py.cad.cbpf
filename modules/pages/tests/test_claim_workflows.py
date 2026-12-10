@@ -151,24 +151,19 @@ def test_pages_prs_keep_current_checks_without_history():
     ]
     jobs = workflow["jobs"]
     render = jobs["render-preview"]
-    action = next(
-        step for step in render["steps"] if "render-pages" in step.get("uses", "")
-    )
-    assert action["with"]["current-only"] == "true"
-    fetch = next(
-        step
-        for step in render["steps"]
-        if step.get("name") == "Fetch exact preview inputs"
-    )
-    assert "--current-only" in fetch["run"]
     proof = next(
         step
         for step in render["steps"]
-        if step.get("name") == "Verify actual lane-local rendering"
+        if step.get("name") == "Verify the target lane and candidate separately"
     )
-    assert proof["if"] == "!github.event.pull_request.draft"
-    assert proof["run"] == "python -m forge_dev_tools.pages.preview_workflow lanes"
+    assert proof["env"]["BASE_LANE"] == "${{ github.event.pull_request.base.ref }}"
+    assert proof["run"] == "python -m forge_dev_tools.pages.preview_workflow target"
     assert render["permissions"] == {"contents": "read", "actions": "read"}
+    assert not any("render-pages" in step.get("uses", "") for step in render["steps"])
+    assert any(
+        step.get("with", {}).get("name") == "candidate-specification-preview"
+        for step in render["steps"]
+    )
     publish = next(
         step
         for step in jobs["render-lane"]["steps"]

@@ -25,7 +25,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "operation",
-        choices=("templates", "family", "markdown", "candidate", "render", "lanes"),
+        choices=("templates", "family", "markdown", "candidate", "render", "lanes", "target"),
     )
     operation = parser.parse_args().operation
     root = Path.cwd()
@@ -41,8 +41,10 @@ def main() -> None:
         generate_candidate(root, repository)
     elif operation == "render":
         render_preview(root, repository, current_only=current_only)
-    else:
+    elif operation == "lanes":
         verify_lanes(root)
+    else:
+        verify_target(root, repository, os.environ["BASE_LANE"])
 
 
 def verify_templates(root: Path, repository: str) -> None:
@@ -173,6 +175,70 @@ def verify_lanes(root: Path) -> None:
                 shutil.copy2(file, review / file.name)
         for folder in ("css", "js"):
             shutil.copytree(public / folder, review / folder)
+
+
+def verify_target(root: Path, repository: str, lane: str) -> None:
+    """Review only the target lane and the proposed source, without other live lanes."""
+    from forge_dev_tools.pages.git_snapshot import stage
+    from forge_dev_tools.pages.prepare_checkout import prepare_checkout
+
+    if lane not in {"main", "dev"}:
+        raise ValueError("Invalid preview target lane")
+    prepare_checkout(root, lane=lane, current_only=True)
+    generator = SiteGenerator(GitSource(root), repository)
+    proofs = root / "build/lane-proofs"
+    projection = proofs / lane / "projection"
+    generator.generate_lane(
+        lane,
+        projection / "content",
+        projection / "history-content",
+        data_root=projection / "data",
+        independent=True,
+        include_history=False,
+    )
+    render_lane(
+        root / "site", projection, proofs / lane / "render", lane, current_only=True
+    )
+    # A status-only fixture exercises the TEST template without reading or
+    # taking over the live shared claim.
+    evidence = proofs / "test/evidence"
+    evidence.mkdir(parents=True)
+    (evidence / "owner.json").write_text(
+        json.dumps({"status": "unclaimed", "claims": []}), encoding="utf-8"
+    )
+    build = stage(root, evidence, None, "test: isolated status preview")
+    projection = proofs / "test/projection"
+    generator.generate_lane(
+        "test",
+        projection / "content",
+        projection / "history-content",
+        test_build=build,
+        independent=True,
+        include_history=False,
+    )
+    render_lane(
+        root / "site", projection, proofs / "test/render", "test", current_only=True
+    )
+    for selected in (lane, "test"):
+        public = proofs / selected / "render/public"
+        review = root / "build/homepage-review" / selected
+        review.mkdir(parents=True)
+        for file in public.iterdir():
+            if file.is_file():
+                shutil.copy2(file, review / file.name)
+        for folder in ("css", "js"):
+            shutil.copytree(public / folder, review / folder)
+
+    # The candidate reader uses the existing source-only fixture for the
+    # other routes and may use matching CI evidence for its own records.
+    _copy_fixture(root, root / "build/site")
+    generate_candidate(root, repository)
+    render_preview(root, repository, current_only=True)
+
+    public = root / "build/target-preview/public"
+    destination = public if lane == "main" else public / "dev"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(proofs / lane / "render/public"), str(destination))
 
 
 def _candidate_evidence(root: Path, repository: str, evidence: Path) -> list[str]:

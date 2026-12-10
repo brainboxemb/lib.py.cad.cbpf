@@ -20,16 +20,32 @@
       <h1 id="forge-home-title">CBPF</h1>
       <p class="forge-home-lead">A lightweight, kernel-less Python CAD library. Express parametric models with a backend-independent API and execute them through external CAD backends.</p>
       <span class="forge-home-badge">{{ .Title }} documentation</span>
-      {{ $api := site.GetPage "/api" }}
-      {{ $cheat := site.GetPage "/cheatsheet" }}
-      {{ $examples := site.GetPage "/examples" }}
-      {{ if or $api $cheat $examples }}
-        <nav class="forge-home-actions" aria-label="Quick start">
-          {{ with $api }}<a class="forge-home-primary" href="{{ .RelPermalink }}">API Reference</a>{{ end }}
-          {{ with $cheat }}<a href="{{ .RelPermalink }}">Cheatsheet</a>{{ end }}
-          {{ with $examples }}<a href="{{ .RelPermalink }}">Examples</a>{{ end }}
-        </nav>
+    {{ end }}
+    {{ $api := .GetPage "api" }}
+    {{ $cheat := .GetPage "cheatsheet" }}
+    {{ $examples := .GetPage "examples" }}
+    {{ if eq $lane "test" }}
+      {{ $api = false }}
+      {{ $cheat = false }}
+      {{ $examples = false }}
+      {{ with .GetPage "steps" }}
+        {{ range .Sections.ByTitle.Reverse }}
+          {{ if not $api }}
+            {{ with .GetPage "api" }}
+              {{ $api = . }}
+              {{ $cheat = .Parent.GetPage "cheatsheet" }}
+              {{ $examples = .Parent.GetPage "examples" }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
       {{ end }}
+    {{ end }}
+    {{ if or $api $cheat $examples }}
+      <nav class="forge-home-actions" aria-label="Quick start">
+        {{ with $api }}<a class="forge-home-primary" href="{{ .RelPermalink }}">API Reference</a>{{ end }}
+        {{ with $cheat }}<a href="{{ .RelPermalink }}">Cheatsheet</a>{{ end }}
+        {{ with $examples }}<a href="{{ .RelPermalink }}">Examples</a>{{ end }}
+      </nav>
     {{ end }}
   </section>
   <div class="content forge-home-content">

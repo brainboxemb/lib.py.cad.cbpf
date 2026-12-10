@@ -224,6 +224,45 @@ def test_lane_proof_keeps_each_lane_separate_and_retains_browser_assets(
         assert (review / "js/site.js").is_file()
 
 
+@pytest.mark.parametrize("lane", ["main", "dev"])
+def test_target_preview_does_not_read_another_live_lane(tmp_path, monkeypatch, lane):
+    from forge_dev_tools.pages import git_snapshot, prepare_checkout
+
+    prepare = Mock()
+    monkeypatch.setattr(prepare_checkout, "prepare_checkout", prepare)
+    monkeypatch.setattr(git_snapshot, "stage", Mock(return_value="a" * 40))
+    generator = Mock()
+    monkeypatch.setattr(workflow, "SiteGenerator", Mock(return_value=generator))
+    monkeypatch.setattr(workflow, "GitSource", Mock())
+    candidate, candidate_render = Mock(), Mock()
+    monkeypatch.setattr(workflow, "generate_candidate", candidate)
+    monkeypatch.setattr(workflow, "render_preview", candidate_render)
+    _write(tmp_path / "modules/pages/tests/fixtures/current-content/_index.md", "Fixture")
+
+    def render(site, projection, output, selected, *, current_only):
+        assert current_only
+        assert selected in {lane, "test"}
+        _write(output / "public/index.html", selected)
+        _write(output / "public/css/style.css", "style")
+        _write(output / "public/js/site.js", "script")
+
+    monkeypatch.setattr(workflow, "render_lane", render)
+    workflow.verify_target(tmp_path, REPO, lane)
+    prepare.assert_called_once_with(tmp_path, lane=lane, current_only=True)
+    assert [item.args[0] for item in generator.generate_lane.call_args_list] == [
+        lane,
+        "test",
+    ]
+    assert generator.generate_lane.call_args_list[1].kwargs["test_build"] == "a" * 40
+    candidate.assert_called_once_with(tmp_path, REPO)
+    candidate_render.assert_called_once_with(tmp_path, REPO, current_only=True)
+    public = tmp_path / "build/target-preview/public"
+    if lane == "dev":
+        public /= "dev"
+    assert (public / "index.html").read_text() == lane
+    assert (tmp_path / "build/homepage-review/test/index.html").read_text() == "test"
+
+
 def _write(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
