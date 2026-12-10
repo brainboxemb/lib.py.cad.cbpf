@@ -2,16 +2,21 @@
 
 ## Geometric values: `cbpf.Anchor`
 
-Select the minimum, midpoint or maximum of the oriented bounds on each axis.
-Primitive placement preserves this datum for literal and symbolic dimensions.
-Associative shape-to-shape references are a separate contract.
+Choose a point on a body's bounding box as its local origin. Along each axis, select the minimum, midpoint or maximum coordinate. These combinations identify the center, face centers, edge midpoints and corners of the bounding box.
+
+For example, Anchor.BOTTOM places the origin at the center of the bottom face. Anchor.FRONT_BOTTOM_LEFT places it at the minimum X, Y and Z coordinates. The bounding-box point need not lie on a curved surface.
+
+When a primitive is resized using parameters, its selected point remains fixed if the placement is unchanged. For relationships between two bodies, use their named references instead.
 
 
 Backend execution: not present.
 
 ## Geometric values: `cbpf.AnchorFrame`
 
-A fixed component-local origin, rotation axis Z and clocking axis X.
+Define a fixed attachment coordinate system in a component. Origin specifies its position in millimeters. The Z vector defines the axis of rotation; the X vector fixes the angular orientation around that axis.
+
+Supply finite numeric XYZ tuples. X and Z must be perpendicular unit vectors. Y is determined from Z cross X to form a right-handed coordinate system. For example, z=(1, 0, 0) defines a hinge axis along the component's X direction.
+
 
 Backend execution: not present.
 
@@ -102,14 +107,19 @@ with Assembly("Frame") as model:
 
 ## Geometric values: `cbpf.Axis`
 
-Select a positive Cartesian direction in the applicable frame. Unary minus returns the opposite unit Vector for operations accepting Vector. Operations requiring Axis alone retain their existing contract.
+Select one of the positive Cartesian directions in the coordinate system of the operation. Axis.X, Axis.Y and Axis.Z are unit directions.
+
+Use a leading minus sign, such as -Axis.Z, to obtain a Vector pointing in the opposite direction. This is valid for operations accepting Vector. Operations accepting only Axis require one of the three positive directions.
 
 
 Backend execution: not present.
 
 ## Geometric values: `cbpf.AxisLine`
 
-A fixed direction through a possibly parametric owner-local point.
+Define an infinite straight line by a point and a direction in the owning coordinate system. Use Axis or a fixed nonzero Vector for the direction. The origin is a tuple of three coordinates in millimeters and may contain parameter expressions.
+
+For example, AxisLine(Axis.X, origin=(0, 0, 5)) runs parallel to X through the point (0, 0, 5). It is not limited to the length of a body or sketch.
+
 
 Backend execution: not present.
 
@@ -325,7 +335,14 @@ Cone(d=40, h=30, top_d=20)
 
 ## Geometric values: `cbpf.ConstructionPlane`
 
-Immutable authoring value; scalar inputs are normalized by the frontend.
+Define a reusable plane by translating or rotating one of the standard planes. Create it using Plane.move or Plane.rotate.
+
+**Translation.** Move offsets are measured in millimeters along the owning coordinate system's X, Y and Z axes, not along the rotated plane axes. Successive translations are added.
+
+**Rotation.** Angles are in degrees. Each rotate call applies X, then Y, then Z rotation about the plane's own origin. Successive calls retain their order.
+
+Coordinates and angles may contain parameter expressions. Each call returns a new plane without changing the original, so the same plane definition can be reused for sketches and supported body operations.
+
 
 Backend execution: not present.
 
@@ -390,7 +407,10 @@ Stub execution: simulated.
 
 ## Geometric values: `cbpf.Direction`
 
-Direction of an extrusion relative to the authored sketch normal.
+Choose the direction of an extrusion relative to the normal of its sketch plane. POSITIVE follows that normal; NEGATIVE extends in the opposite direction. BOTH divides the specified total thickness equally between the two sides.
+
+For example, a 40 mm extrusion with Direction.BOTH extends 20 mm on each side of the sketch.
+
 
 Backend execution: not present.
 
@@ -625,7 +645,18 @@ model.with_drawing(
 
 ## Geometric values: `cbpf.Edges`
 
-Semantic edge selection in the owning component's coordinates.
+Select edges for modeling operations such as fillet and chamfer. Use the constants and selection methods below rather than constructing the selection directly. The selection describes geometry rather than a SolidCraft edge index. Direction-based selections use the coordinate system of the owning component.
+
+**Groups and directions.** Use VERTICAL, HORIZONTAL or ALL for groups of edges. Use parallel with an Axis or Vector to select straight edges parallel or antiparallel to that direction. Use from_faces to select the boundaries of specified planar faces.
+
+**Named profile geometry.** Use from_vertices to select edges generated from the theoretical vertices of an extruded contour. Use from_profile to select the edges generated by named segments at the extrusion ends. The sides argument selects both ends, top or bottom along the original sketch normal. Sheet flanges and hems require one explicit surface per named straight base segment.
+
+**Adjacent geometry.** Use between, at_start and at_end for shared boundaries or directed segment endpoints. The examples below distinguish original profile segments, named operations, shell surfaces and joined bodies.
+
+**Combining selections.** Use + to combine supported selectors for one operation. An edge selected more than once is used only once. Fixed coordinate-point lists cannot be combined this way.
+
+A selection must resolve to the intended surviving geometry. Missing names, removed geometry and ambiguous boundaries are rejected. The supported cases are shown below; the selectors do not identify arbitrary edges of all possible resulting shapes.
+
 
 Backend execution: not present.
 
@@ -671,7 +702,10 @@ model = plate
 
 ## Geometric values: `cbpf.Faces`
 
-Select a planar cardinal surface or an explicit source-face lineage after native Shell.
+Select a planar face by its outward direction, or identify a surface produced by a shell operation. The six standard directions refer to the coordinate system used by the operation.
+
+After shelling, INNER identifies the inward-offset surface of an original face, OUTER identifies its surviving exterior surface, and RIM identifies the rim created where an original face was removed. These selectors refer to the original face, not just to the direction of the resulting surface.
+
 
 Backend execution: not present.
 
@@ -1081,7 +1115,12 @@ Backend execution: not present.
 
 ## Geometric values: `cbpf.Plane`
 
-Select a right-handed standard sketch frame or derive a reusable construction plane. Sketch coordinates are local to the plane.
+Choose a standard right-handed coordinate system for a sketch. Sketch X and Y coordinates are measured within this plane. The normal is perpendicular to the plane and determines the positive extrusion direction.
+
+For Plane.XZ, local X follows the owning X axis and local Y follows the owning Z axis. Its positive normal therefore points along negative Y of the owning coordinate system. Right and Up follow the local X and Y directions, independently of the camera.
+
+Use move and rotate to derive a reusable construction plane from a standard plane.
+
 
 Backend execution: not present.
 
@@ -1162,7 +1201,14 @@ Backend execution: not present.
 
 ## Geometric values: `cbpf.Reference`
 
-An object-owned named datum; its frame follows the owner snapshot.
+Use a named point and orientation belonging to a particular body definition. Obtain references from the body, such as box.right or cylinder.bottom, rather than constructing them manually.
+
+**Placement.** References can position or orient another shape relative to the source body. Supported references retain the relationship to the source geometry.
+
+**Sketch support.** A reference can also define the coordinate system of a sketch. The selected reference belongs to the particular body version from which it was obtained. A supported historical reference can therefore remain useful after a later Boolean operation; the examples below distinguish an earlier extrusion reference from a reference on the current combined body.
+
+Not all shapes and resulting surfaces support all reference operations. Use the supported cases described by the receiving operation.
+
 
 Backend execution: not present.
 
@@ -1673,9 +1719,10 @@ Stub execution: simulated.
 
 ## Geometric values: `cbpf.Vector`
 
-A finite Cartesian vector retaining its original magnitude.
+Represent a Cartesian vector using three finite numeric components X, Y and Z. The components are not angles.
 
-Components are not angles. A zero vector is valid, but not a direction.
+For example, Vector(1, 1, 0) points diagonally in the XY plane. The vector retains its magnitude, but operations that require only a direction normalize it to unit length. Vector(2, 2, 0) therefore specifies the same direction. A zero vector is valid as a value but cannot specify a direction.
+
 
 Backend execution: not present.
 

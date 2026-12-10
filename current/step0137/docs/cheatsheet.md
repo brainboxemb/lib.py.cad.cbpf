@@ -7,234 +7,234 @@ Snapshot: **step0137**
 
 | Operation | Syntax | Description |
 | --- | --- | --- |
-| [ArcBy](modeling.md#primitives2d-arc-by) | `ArcBy(*, through, end, name=None)` | Define an exact three-point arc with through and end points relative to the arc start. |
-| [ArcTo](modeling.md#primitives2d-arc-to) | `ArcTo(*, through, end, name=None)` | Define an exact three-point arc with through and end points absolute in sketch coordinates. |
-| [Circle2D](modeling.md#primitives2d-circle) | `Circle2D(*, d=None, r=None)` | Create a centered circle independently or in the active sketch. |
-| [Close](modeling.md#primitives2d-close) | `Close(*, radius=None, name=None)` | Close the path with one straight line if needed. An already closed path adds no line and rejects a closing name or radius. |
-| [Down](modeling.md#primitives2d-down) | `Down(distance, *, radius=None, name=None)` | Draw a positive-length line down along a local sketch axis. |
-| [Ellipse2D](modeling.md#primitives2d-ellipse) | `Ellipse2D(length, width)` | Create a centered exact ellipse with independent local X and Y diameters. |
-| [Left](modeling.md#primitives2d-left) | `Left(distance, *, radius=None, name=None)` | Draw a positive-length line left along a local sketch axis. |
-| [LineBy](modeling.md#primitives2d-line-by) | `LineBy(dx, dy, *, radius=None, name=None)` | Draw a straight line by relative displacement. |
-| [LineTo](modeling.md#primitives2d-line-to) | `LineTo(x, y, *, radius=None, name=None)` | Draw a straight line to an absolute sketch-local endpoint. |
-| [Path2D](modeling.md#primitives2d-path) | `Path2D(elements)` | Create a closed contour from an ordered list of connected Start, line/arc and Close elements. |
-| [Polygon2D](modeling.md#primitives2d-polygon) | `Polygon2D(points)` | Create a closed ordered straight-sided profile. |
-| [Rectangle2D](modeling.md#primitives2d-rectangle) | `Rectangle2D(length, width)` | Create a centered rectangle independently or in the active sketch. |
-| [RegularPolygon2D](modeling.md#primitives2d-regular-polygon) | `RegularPolygon2D(*, sides, across_flats=None, across_corners=None)` | Create a centered regular polygon from exactly one opposing flats or corners dimension. |
-| [Right](modeling.md#primitives2d-right) | `Right(distance, *, radius=None, name=None)` | Draw a positive-length line right along a local sketch axis. |
-| [RoundedRectangle2D](modeling.md#primitives2d-rounded-rectangle) | `RoundedRectangle2D(length, width, *, radius)` | Create a centered rectangle with four equal exact circular corner radii. |
-| [SlotArcCenter2D](modeling.md#primitives2d-slot-arc-center) | `SlotArcCenter2D(center, start, width, *, end=None, sweep=None)` | Create a native curved slot profile. |
-| [SlotArcThreePoint2D](modeling.md#primitives2d-slot-arc-three-point) | `SlotArcThreePoint2D(start, through, end, width)` | Create a native curved slot profile. |
-| [SlotCenterPoint2D](modeling.md#primitives2d-slot-center-point) | `SlotCenterPoint2D(center, end, width)` | Create a native straight slot profile. |
-| [SlotCenterToCenter2D](modeling.md#primitives2d-slot-center-to-center) | `SlotCenterToCenter2D(p0, p1, width)` | Create a native straight slot profile. |
-| [SlotOverall2D](modeling.md#primitives2d-slot-overall) | `SlotOverall2D(p0, p1, width)` | Create a native straight slot profile. |
-| [Start](modeling.md#primitives2d-start) | `Start(x, y, *, radius=None, name=None)` | Set the initial point; its radius rounds the final-to-first transition. |
-| [Text2D](modeling.md#primitives2d-text) | `Text2D(text, *, height=6, font='DejaVu Sans Bold')` | Create editable native text in an attached sketch. |
-| [Up](modeling.md#primitives2d-up) | `Up(distance, *, radius=None, name=None)` | Draw a positive-length line up along a local sketch axis. |
+| [ArcBy](modeling.md#primitives2d-arc-by) | `ArcBy(*, through, end, name=None)` | Draw a circular arc through relative XY points. |
+| [ArcTo](modeling.md#primitives2d-arc-to) | `ArcTo(*, through, end, name=None)` | Draw a circular arc through absolute XY points. |
+| [Circle2D](modeling.md#primitives2d-circle) | `Circle2D(*, d=None, r=None)` | Create a circle centered at the local origin. |
+| [Close](modeling.md#primitives2d-close) | `Close(*, radius=None, name=None)` | Finish a closed path and add a closing line if needed. |
+| [Down](modeling.md#primitives2d-down) | `Down(distance, *, radius=None, name=None)` | Draw a line in the negative local Y direction. |
+| [Ellipse2D](modeling.md#primitives2d-ellipse) | `Ellipse2D(length, width)` | Create an ellipse with specified X and Y diameters. |
+| [Left](modeling.md#primitives2d-left) | `Left(distance, *, radius=None, name=None)` | Draw a line in the negative local X direction. |
+| [LineBy](modeling.md#primitives2d-line-by) | `LineBy(dx, dy, *, radius=None, name=None)` | Draw a straight line using relative XY displacements. |
+| [LineTo](modeling.md#primitives2d-line-to) | `LineTo(x, y, *, radius=None, name=None)` | Draw a straight line to an absolute XY point. |
+| [Path2D](modeling.md#primitives2d-path) | `Path2D(elements)` | Create a closed profile from connected lines and circular arcs. |
+| [Polygon2D](modeling.md#primitives2d-polygon) | `Polygon2D(points)` | Create a closed profile from an ordered list of vertices. |
+| [Rectangle2D](modeling.md#primitives2d-rectangle) | `Rectangle2D(length, width)` | Create a rectangle centered at the local origin. |
+| [RegularPolygon2D](modeling.md#primitives2d-regular-polygon) | `RegularPolygon2D(*, sides, across_flats=None, across_corners=None)` | Create a regular polygon from a flat-to-flat or corner-to-corner dimension. |
+| [Right](modeling.md#primitives2d-right) | `Right(distance, *, radius=None, name=None)` | Draw a line in the positive local X direction. |
+| [RoundedRectangle2D](modeling.md#primitives2d-rounded-rectangle) | `RoundedRectangle2D(length, width, *, radius)` | Create a rectangle with four equal corner radii. |
+| [SlotArcCenter2D](modeling.md#primitives2d-slot-arc-center) | `SlotArcCenter2D(center, start, width, *, end=None, sweep=None)` | Create a curved slot from its arc center, start and sweep. |
+| [SlotArcThreePoint2D](modeling.md#primitives2d-slot-arc-three-point) | `SlotArcThreePoint2D(start, through, end, width)` | Create a curved slot through three centerline points. |
+| [SlotCenterPoint2D](modeling.md#primitives2d-slot-center-point) | `SlotCenterPoint2D(center, end, width)` | Create a straight slot from its midpoint and one end center. |
+| [SlotCenterToCenter2D](modeling.md#primitives2d-slot-center-to-center) | `SlotCenterToCenter2D(p0, p1, width)` | Create a straight slot between two semicircle centers. |
+| [SlotOverall2D](modeling.md#primitives2d-slot-overall) | `SlotOverall2D(p0, p1, width)` | Create a straight slot between its outermost endpoints. |
+| [Start](modeling.md#primitives2d-start) | `Start(x, y, *, radius=None, name=None)` | Set the starting point of a closed path. |
+| [Text2D](modeling.md#primitives2d-text) | `Text2D(text, *, height=6, font='DejaVu Sans Bold')` | Create editable lettering in a sketch attached to a face. |
+| [Up](modeling.md#primitives2d-up) | `Up(distance, *, radius=None, name=None)` | Draw a line in the positive local Y direction. |
 
 ## Shape 2D
 
 | Operation | Syntax | Description |
 | --- | --- | --- |
-| [copy](modeling.md#shape2d-copy) | `contour.copy()` | Create an independent Polygon2D or Path2D contour. |
-| [mirror](modeling.md#shape2d-mirror) | `contour.mirror(axis)` | Reflect one independent contour in local sketch coordinates. |
+| [copy](modeling.md#shape2d-copy) | `contour.copy()` | Create an independent copy of a closed contour. |
+| [mirror](modeling.md#shape2d-mirror) | `contour.mirror(axis)` | Reflect a closed contour across a local sketch axis. |
 
 ## Shape 2D / Named Geometry
 
 | Operation | Syntax | Description |
 | --- | --- | --- |
-| [segments](modeling.md#shape2d-named-geometry-segments) | `profile.segments` | Read authored named segments without a backend. |
-| [vertices](modeling.md#shape2d-named-geometry-vertices) | `profile.vertices` | Read authored named vertices without a backend. |
+| [segments](modeling.md#shape2d-named-geometry-segments) | `profile.segments` | Read the original named profile segments. |
+| [vertices](modeling.md#shape2d-named-geometry-vertices) | `profile.vertices` | Read the original named profile vertices. |
 
 ## Primitives 3D
 
 | Operation | Syntax | Description |
 | --- | --- | --- |
-| [Box](modeling.md#primitives3d-box) | `Box(length, width, height, *, anchor=Anchor.CENTER, name=None)` | Create a rectangular solid with a selectable local origin. |
-| [Cone](modeling.md#primitives3d-cone) | `Cone(*, d=None, r=None, h, top_d=None, top_r=None, axis=Axis.Z, anchor=Anchor.CENTER, name=None)` | Create a native cone with a selectable origin. |
-| [CounterboreHole](modeling.md#primitives3d-counterbore-hole) | `CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None)` | Create a cylindrical head recess above the drill. |
-| [CountersinkHole](modeling.md#primitives3d-countersink-hole) | `CountersinkHole(*, d=None, r=None, countersink_d=None, countersink_r=None, countersink_angle=90, depth=None, through_all=None, direction=None)` | Create a conical head recess above the drill. |
-| [Cylinder](modeling.md#primitives3d-cylinder) | `Cylinder(*, d=None, r=None, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)` | Create an oriented cylindrical solid with a selectable origin. |
-| [Hole](modeling.md#primitives3d-hole) | `Hole(*, d=None, r=None, depth=None, through_all=None, direction=None)` | Create a simple blind or through-all hole. |
-| [at](modeling.md#primitives3d-hole-at) | `hole.at(x, y, z)` | Place a hole at an absolute surface entry. |
-| [Composition](modeling.md#primitives3d-hole-compose) | `a + b` | Compose two placed holes into an ordered, reusable drilling intent. |
-| [copy](modeling.md#primitives3d-hole-copy) | `placed_hole.copy()` | Copy the complete ordered drilling intent with independent operation identities. |
-| [move](modeling.md#primitives3d-hole-move) | `placed_hole.move(x=0, y=0, z=0)` | Translate all entry points relatively without changing drill directions. |
-| [on](modeling.md#primitives3d-hole-on) | `hole.on(target, *, x=0, y=0)` | Place a native hole on an actual planar face. |
-| [at](modeling.md#primitives3d-hole-placed-at) | `placed_hole.at(x, y, z)` | Place the first entry at an absolute owner-coordinate point. |
-| [rotate](modeling.md#primitives3d-hole-rotate) | `placed_hole.rotate(axis=None, angle=None, *, x=None, y=None, z=None)` | Rotate all entries and drill directions about the first entry in XYZ order. |
-| [OvalTube](modeling.md#primitives3d-oval-tube) | `OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER)` | Create a native elliptical hollow section. |
-| [RectTube](modeling.md#primitives3d-rect-tube) | `RectTube(width, depth, wall, h, *, anchor=Anchor.CENTER)` | Create a native rectangular hollow section. |
-| [Sphere](modeling.md#primitives3d-sphere) | `Sphere(radius=None, *, r=None, d=None, anchor=Anchor.CENTER, name=None)` | Create a spherical solid with a selectable origin. |
-| [TaperedBox](modeling.md#primitives3d-tapered-box) | `TaperedBox(length, width, height, *, from_z, inset, anchor=Anchor.CENTER, name=None)` | Create a straight rectangular base and inward drafted top. |
-| [ThreadedHole](modeling.md#primitives3d-threaded-hole) | `ThreadedHole(*, thread, d=None, r=None, depth=None, through_all=None, direction=None, hand='right', thread_depth=None, modeled=False, ease_out=None)` | Create a native tapped hole; cosmetic unless modeled. |
-| [Torus](modeling.md#primitives3d-torus) | `Torus(*, major, minor, anchor=Anchor.CENTER, name=None)` | Create a native torus with a selectable origin. |
-| [Tube](modeling.md#primitives3d-tube) | `Tube(*, d, wall, h, axis=Axis.Z, anchor=Anchor.CENTER)` | Create a native round hollow section. |
+| [Box](modeling.md#primitives3d-box) | `Box(length, width, height, *, anchor=Anchor.CENTER, name=None)` | Create a rectangular solid with a selectable origin. |
+| [Cone](modeling.md#primitives3d-cone) | `Cone(*, d=None, r=None, h, top_d=None, top_r=None, axis=Axis.Z, anchor=Anchor.CENTER, name=None)` | Create a cone or truncated cone with a selectable origin. |
+| [CounterboreHole](modeling.md#primitives3d-counterbore-hole) | `CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None)` | Create a drilled hole with a larger cylindrical head recess. |
+| [CountersinkHole](modeling.md#primitives3d-countersink-hole) | `CountersinkHole(*, d=None, r=None, countersink_d=None, countersink_r=None, countersink_angle=90, depth=None, through_all=None, direction=None)` | Create a drilled hole with a conical head recess. |
+| [Cylinder](modeling.md#primitives3d-cylinder) | `Cylinder(*, d=None, r=None, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)` | Create a circular cylinder with a selectable axis and origin. |
+| [Hole](modeling.md#primitives3d-hole) | `Hole(*, d=None, r=None, depth=None, through_all=None, direction=None)` | Create a drilled through-hole or blind hole. |
+| [at](modeling.md#primitives3d-hole-at) | `hole.at(x, y, z)` | Position a hole using an absolute surface entry point. |
+| [Composition](modeling.md#primitives3d-hole-compose) | `a + b` | Combine placed holes into an ordered group for reuse. |
+| [copy](modeling.md#primitives3d-hole-copy) | `placed_hole.copy()` | Copy a placed hole or group of holes. |
+| [move](modeling.md#primitives3d-hole-move) | `placed_hole.move(x=0, y=0, z=0)` | Translate hole entry points without changing drilling directions. |
+| [on](modeling.md#primitives3d-hole-on) | `hole.on(target, *, x=0, y=0)` | Position a hole on a planar face. |
+| [at](modeling.md#primitives3d-hole-placed-at) | `placed_hole.at(x, y, z)` | Move the first hole entry to an absolute position. |
+| [rotate](modeling.md#primitives3d-hole-rotate) | `placed_hole.rotate(axis=None, angle=None, *, x=None, y=None, z=None)` | Rotate hole entries and drilling directions around the first entry. |
+| [OvalTube](modeling.md#primitives3d-oval-tube) | `OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER)` | Create an elliptical tube with constant wall thickness. |
+| [RectTube](modeling.md#primitives3d-rect-tube) | `RectTube(width, depth, wall, h, *, anchor=Anchor.CENTER)` | Create a rectangular tube with both ends open. |
+| [Sphere](modeling.md#primitives3d-sphere) | `Sphere(radius=None, *, r=None, d=None, anchor=Anchor.CENTER, name=None)` | Create a sphere with a selectable origin. |
+| [TaperedBox](modeling.md#primitives3d-tapered-box) | `TaperedBox(length, width, height, *, from_z, inset, anchor=Anchor.CENTER, name=None)` | Create a rectangular solid with a straight base and inward-sloping upper sides. |
+| [ThreadedHole](modeling.md#primitives3d-threaded-hole) | `ThreadedHole(*, thread, d=None, r=None, depth=None, through_all=None, direction=None, hand='right', thread_depth=None, modeled=False, ease_out=None)` | Create a drilled hole with an internal thread. |
+| [Torus](modeling.md#primitives3d-torus) | `Torus(*, major, minor, anchor=Anchor.CENTER, name=None)` | Create a ring-shaped solid with a circular cross-section. |
+| [Tube](modeling.md#primitives3d-tube) | `Tube(*, d, wall, h, axis=Axis.Z, anchor=Anchor.CENTER)` | Create a circular tube with both ends open. |
 
 ## Sketch
 
 | Operation | Syntax | Description |
 | --- | --- | --- |
-| [chain](modeling.md#sketch-chain) | `sketch.chain(*, start)` | Start an open connected sketch chain. |
-| [finish](modeling.md#sketch-chain-finish) | `chain.finish()` | Complete the open connected chain. |
-| [line_to](modeling.md#sketch-chain-line-to) | `chain.line_to(end)` | Append a connected straight segment. |
-| [tangent_arc_to](modeling.md#sketch-chain-tangent-arc-to) | `chain.tangent_arc_to(end)` | Append a tangent arc after a line. |
-| [circular_pattern](modeling.md#sketch-circular-pattern) | `sketch.circular_pattern(source, *, count, center=None, angle=360, alignment='start', reversed=False)` | Create an associative circular sketch pattern. |
-| [exclude](modeling.md#sketch-exclude) | `grid.exclude(indices)` | Select the complement of initial grid positions. |
-| [line](modeling.md#sketch-line) | `sketch.line(*, start, end)` | Create a finished straight open sketch line. |
-| [linear_pattern](modeling.md#sketch-linear-pattern) | `sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment='start', reversed=False, auto_suppress=False)` | Create an associative row of sketch geometry. |
-| [mirror](modeling.md#sketch-mirror) | `sketch.mirror(source, axis)` | Mirror sketch curves with native symmetry constraints. |
-| [rectangular_pattern](modeling.md#sketch-rectangular-pattern) | `sketch.rectangular_pattern(source, *, count, spacing, alignment='start', reversed=False, suppress=None)` | Create an associative rectangular sketch pattern. |
-| [select](modeling.md#sketch-select) | `grid.select(indices)` | Select initial grid positions. |
-| [Sketch](modeling.md#sketch-sketch) | `Sketch(name='Sketch', plane=Plane.XY, *, offset=0, origin=None, rotation=None)` | Collect ordered 2D geometry on a plane, datum or native face. |
+| [chain](modeling.md#sketch-chain) | `sketch.chain(*, start)` | Start an open sequence of connected sketch segments. |
+| [finish](modeling.md#sketch-chain-finish) | `chain.finish()` | Complete an open sequence of connected segments. |
+| [line_to](modeling.md#sketch-chain-line-to) | `chain.line_to(end)` | Append a straight segment to an open chain. |
+| [tangent_arc_to](modeling.md#sketch-chain-tangent-arc-to) | `chain.tangent_arc_to(end)` | Append a circular arc tangent to the preceding line. |
+| [circular_pattern](modeling.md#sketch-circular-pattern) | `sketch.circular_pattern(source, *, count, center=None, angle=360, alignment='start', reversed=False)` | Repeat sketch geometry around a center. |
+| [exclude](modeling.md#sketch-exclude) | `grid.exclude(indices)` | Select the initial grid regions except those specified. |
+| [line](modeling.md#sketch-line) | `sketch.line(*, start, end)` | Define a single open line in a sketch. |
+| [linear_pattern](modeling.md#sketch-linear-pattern) | `sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment='start', reversed=False, auto_suppress=False)` | Repeat sketch geometry along a straight row. |
+| [mirror](modeling.md#sketch-mirror) | `sketch.mirror(source, axis)` | Create linked reflected copies of sketch geometry. |
+| [rectangular_pattern](modeling.md#sketch-rectangular-pattern) | `sketch.rectangular_pattern(source, *, count, spacing, alignment='start', reversed=False, suppress=None)` | Repeat sketch geometry in a rectangular grid. |
+| [select](modeling.md#sketch-select) | `grid.select(indices)` | Select specified regions from the initial grid. |
+| [Sketch](modeling.md#sketch-sketch) | `Sketch(name='Sketch', plane=Plane.XY, *, offset=0, origin=None, rotation=None)` | Define planar geometry on a sketch plane or body reference. |
 
 ## Components
 
 | Operation | Syntax | Description |
 | --- | --- | --- |
-| [align](modeling.md#components-align-component) | `component.align(target, child)` | Align parallel occurrence datums without a joint. |
-| [align](modeling.md#components-align-occurrence) | `occurrence.align(target, child)` | Align parallel occurrence datums without a joint. |
-| [Assembly](modeling.md#components-assembly) | `Assembly(name, *, occurrence_name=None)` | Author a named assembly of independent component occurrences. |
-| [assembly](modeling.md#components-assembly-decorator) | `assembly(cls=None, *, name=None)` | Declare a reusable named assembly factory. |
-| [at](modeling.md#components-at-component) | `component.at(x=0, y=0, z=0, *, rotation=None)` | Set the absolute origin; preserve orientation unless explicitly supplied. |
-| [at](modeling.md#components-at-occurrence) | `occurrence.at(x=0, y=0, z=0, *, rotation=None)` | Set the absolute origin; preserve orientation unless explicitly supplied. |
+| [align](modeling.md#components-align-component) | `component.align(target, child)` | Align two parallel occurrence datum planes without a joint. |
+| [align](modeling.md#components-align-occurrence) | `occurrence.align(target, child)` | Align two parallel occurrence datum planes without a joint. |
+| [Assembly](modeling.md#components-assembly) | `Assembly(name, *, occurrence_name=None)` | Define a named assembly of component occurrences. |
+| [assembly](modeling.md#components-assembly-decorator) | `assembly(cls=None, *, name=None)` | Turn a class with build() into a named assembly factory. |
+| [at](modeling.md#components-at-component) | `component.at(x=0, y=0, z=0, *, rotation=None)` | Set an occurrence's absolute position in its parent. |
+| [at](modeling.md#components-at-occurrence) | `occurrence.at(x=0, y=0, z=0, *, rotation=None)` | Set an occurrence's absolute position in its parent. |
 | [attach](modeling.md#components-attach-component) | `component.attach(target, *, parent, child, kind, value=0, limits=None, flip=False, name='Revolute')` | Attach to a stationary sibling with a persistent revolute joint. |
 | [attach](modeling.md#components-attach-occurrence) | `occurrence.attach(target, *, parent, child, kind, value=0, limits=None, flip=False, name='Revolute')` | Attach to a stationary sibling with a persistent revolute joint. |
-| [child](modeling.md#components-child-component) | `component.child(name)` | Select one direct child occurrence by semantic name. |
-| [child](modeling.md#components-child-occurrence) | `occurrence.child(name)` | Select one direct child occurrence by semantic name. |
-| [child](modeling.md#components-child-reference) | `child_reference.child(name)` | Select one direct child occurrence by semantic name. |
-| [Component](modeling.md#components-component) | `Component(name, *, occurrence_name=None, material=None, appearance=None)` | Author independent solids in a named component. |
-| [ComponentProperties](modeling.md#components-component-properties) | `ComponentProperties(*, material=None, appearance=None, compensation=None)` | Group reusable component authoring properties. |
-| [Composition](modeling.md#components-compose) | `a + b` | Compose independent sibling occurrences without a Boolean or joint. |
-| [configure](modeling.md#components-configure) | `component.configure(*, active, columns, rows, drives=None)` | Attach native configurations to the completed final component. |
-| [copy](modeling.md#components-copy) | `component.copy(*, name=None)` | Create a linked occurrence of the same definition. |
-| [copy](modeling.md#components-copy-occurrence) | `occurrence.copy(*, name=None)` | Create a linked occurrence of the same definition. |
-| [datum](modeling.md#components-datum-child) | `child.datum(anchor, *, body=None)` | Select a cardinal datum on one exact final body. |
-| [datum](modeling.md#components-datum-component) | `component.datum(anchor, *, body=None)` | Select a cardinal datum on one exact final body. |
-| [datum](modeling.md#components-datum-occurrence) | `occurrence.datum(anchor, *, body=None)` | Select a cardinal datum on one exact final body. |
-| [component](modeling.md#components-decorator) | `component(cls=None, *, name=None)` | Declare a class as a component factory. |
-| [DrawingDimension](modeling.md#components-drawing-dimension) | `DrawingDimension(view, kind, a=None, b=None, edge=None, direction='aligned', diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)` | Describe a dimension on a drawing without changing the model. |
+| [child](modeling.md#components-child-component) | `component.child(name)` | Select a direct child occurrence of a component. |
+| [child](modeling.md#components-child-occurrence) | `occurrence.child(name)` | Select a direct child of an occurrence. |
+| [child](modeling.md#components-child-reference) | `child_reference.child(name)` | Select a direct child within an existing child reference. |
+| [Component](modeling.md#components-component) | `Component(name, *, occurrence_name=None, material=None, appearance=None)` | Define a named component containing separate bodies. |
+| [ComponentProperties](modeling.md#components-component-properties) | `ComponentProperties(*, material=None, appearance=None, compensation=None)` | Collect material, appearance and compensation in a reusable profile. |
+| [Composition](modeling.md#components-compose) | `a + b` | Compose sibling component occurrences without joining their geometry. |
+| [configure](modeling.md#components-configure) | `component.configure(*, active, columns, rows, drives=None)` | Define configurations for a completed final component. |
+| [copy](modeling.md#components-copy) | `component.copy(*, name=None)` | Create a linked occurrence of the same component definition. |
+| [copy](modeling.md#components-copy-occurrence) | `occurrence.copy(*, name=None)` | Create another linked occurrence of the same definition. |
+| [datum](modeling.md#components-datum-child) | `child.datum(anchor, *, body=None)` | Select a cardinal datum on a specific final body. |
+| [datum](modeling.md#components-datum-component) | `component.datum(anchor, *, body=None)` | Select a cardinal datum on a specific final body. |
+| [datum](modeling.md#components-datum-occurrence) | `occurrence.datum(anchor, *, body=None)` | Select a cardinal datum on a specific final body. |
+| [component](modeling.md#components-decorator) | `component(cls=None, *, name=None)` | Turn a class with build() into a reusable component factory. |
+| [DrawingDimension](modeling.md#components-drawing-dimension) | `DrawingDimension(view, kind, a=None, b=None, edge=None, direction='aligned', diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)` | Define an associative drawing dimension. |
 | [faces](modeling.md#components-drawing-faces) | `DrawingDimension.faces(view, a, b, *, direction='aligned', offset_mm=10, override_text=None, decimals=2, line_through_mm=None)` | Dimension the separation between two parallel planar faces. |
 | [linear](modeling.md#components-drawing-linear) | `DrawingDimension.linear(view, a, b, *, direction='aligned', offset_mm=10, override_text=None, decimals=2, line_through_mm=None)` | Dimension the distance between two model points. |
-| [DrawingNote](modeling.md#components-drawing-note) | `DrawingNote(content, at, cap_mm=3.5, align='left')` | Place text on a drawing sheet. |
-| [radial](modeling.md#components-drawing-radial) | `DrawingDimension.radial(view, edge, *, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)` | Add a radius or diameter dimension to a circular edge. |
-| [DrawingRevision](modeling.md#components-drawing-revision) | `DrawingRevision(revision=None, description=None, designer=None, checker=None, date=None, hidden=False)` | Describe a revision row for a drawing. |
-| [DrawingView](modeling.md#components-drawing-view) | `DrawingView(at=None, scale=None, visual_style=None, tangent_edges=None)` | Set the position, scale and appearance of a drawing view. |
-| [feature](modeling.md#components-feature-component) | `component.feature(name)` | Resolve one exact named cut in the component definition. |
-| [feature](modeling.md#components-feature-occurrence) | `occurrence.feature(name)` | Resolve one exact named cut in the component definition. |
-| [feature](modeling.md#components-feature-reference) | `child_reference.feature(name)` | Resolve one exact named cut in the component definition. |
-| [Material](modeling.md#components-material) | `Material(name, *, density_g_cm3, color=None)` | Create an immutable physical material definition. |
-| [move](modeling.md#components-move-component) | `component.move(x=0, y=0, z=0)` | Translate the same occurrence in parent axes, in mm. |
-| [move](modeling.md#components-move-occurrence) | `occurrence.move(x=0, y=0, z=0)` | Translate the same occurrence in parent axes, in mm. |
-| [on](modeling.md#components-on-component) | `component.on(target, *, x=0, y=0, child=None)` | Mate a local bottom datum geometrically without a joint. |
-| [on](modeling.md#components-on-occurrence) | `occurrence.on(target, *, x=0, y=0, child=None)` | Mate a local bottom datum geometrically without a joint. |
-| [rotate](modeling.md#components-rotate-component) | `component.rotate(axis, angle) / component.rotate(*, x=0, y=0, z=0)` | Rotate about its own origin in parent X, Y, Z order, in degrees. |
-| [rotate](modeling.md#components-rotate-occurrence) | `occurrence.rotate(axis, angle) / occurrence.rotate(*, x=0, y=0, z=0)` | Rotate about its own origin in parent X, Y, Z order, in degrees. |
-| [set](modeling.md#components-set) | `component.set(**changes)` | Change existing parameters after native construction. |
-| [show_assembled](modeling.md#components-show-assembled) | `assembly.show_assembled()` | Display the physical assembled positions again. |
+| [DrawingNote](modeling.md#components-drawing-note) | `DrawingNote(content, at, cap_mm=3.5, align='left')` | Place a text note on a drawing sheet. |
+| [radial](modeling.md#components-drawing-radial) | `DrawingDimension.radial(view, edge, *, diameter=None, offset_mm=10, override_text=None, decimals=2, line_through_mm=None)` | Dimension the radius or diameter of a circular edge. |
+| [DrawingRevision](modeling.md#components-drawing-revision) | `DrawingRevision(revision=None, description=None, designer=None, checker=None, date=None, hidden=False)` | Define one revision row for a drawing. |
+| [DrawingView](modeling.md#components-drawing-view) | `DrawingView(at=None, scale=None, visual_style=None, tangent_edges=None)` | Set drawing view position, scale and display style. |
+| [feature](modeling.md#components-feature-component) | `component.feature(name)` | Find a named feature in a component definition. |
+| [feature](modeling.md#components-feature-occurrence) | `occurrence.feature(name)` | Find a named feature in the occurrence's shared definition. |
+| [feature](modeling.md#components-feature-reference) | `child_reference.feature(name)` | Find a named feature in the referenced child's definition. |
+| [Material](modeling.md#components-material) | `Material(name, *, density_g_cm3, color=None)` | Define a reusable physical material with density and optional color. |
+| [move](modeling.md#components-move-component) | `component.move(x=0, y=0, z=0)` | Translate an occurrence relative to its current position. |
+| [move](modeling.md#components-move-occurrence) | `occurrence.move(x=0, y=0, z=0)` | Translate an occurrence relative to its current position. |
+| [on](modeling.md#components-on-component) | `component.on(target, *, x=0, y=0, child=None)` | Place an occurrence's bottom datum on another occurrence. |
+| [on](modeling.md#components-on-occurrence) | `occurrence.on(target, *, x=0, y=0, child=None)` | Place an occurrence's bottom datum on another occurrence. |
+| [rotate](modeling.md#components-rotate-component) | `component.rotate(axis, angle) / component.rotate(*, x=0, y=0, z=0)` | Rotate an occurrence about its own origin. |
+| [rotate](modeling.md#components-rotate-occurrence) | `occurrence.rotate(axis, angle) / occurrence.rotate(*, x=0, y=0, z=0)` | Rotate an occurrence about its own origin. |
+| [set](modeling.md#components-set) | `component.set(**changes)` | Change existing model parameters after geometry is created. |
+| [show_assembled](modeling.md#components-show-assembled) | `assembly.show_assembled()` | Display the physical assembled positions. |
 | [show_exploded](modeling.md#components-show-exploded) | `assembly.show_exploded(name)` | Display a previously defined exploded view. |
-| [with_appearance](modeling.md#components-with-appearance) | `component.with_appearance(color)` | Assign an explicit display color default independently of material. |
-| [with_drawing](modeling.md#components-with-drawing) | `component.with_drawing(target=None, *, name=None, template='iso-a4-part', sheet_name='Sheet 1', scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)` | Declare a technical drawing of a completed component or selected occurrence. |
+| [with_appearance](modeling.md#components-with-appearance) | `component.with_appearance(color)` | Assign a default display color independently of physical material. |
+| [with_drawing](modeling.md#components-with-drawing) | `component.with_drawing(target=None, *, name=None, template='iso-a4-part', sheet_name='Sheet 1', scale=None, gap_mm=20, views=None, properties=None, title_block=None, title_block_style=None, revision=None, notes=None, dimensions=None, tangent_edges=None)` | Define a technical drawing of a completed component or selected occurrence. |
 | [with_exploded_view](modeling.md#components-with-exploded-view) | `assembly.with_exploded_view(name, *, scale=None, moves=None)` | Define a named exploded presentation of a completed assembly. |
-| [with_material](modeling.md#components-with-material) | `component.with_material(material)` | Assign the physical material default for directly owned final bodies. |
+| [with_material](modeling.md#components-with-material) | `component.with_material(material)` | Assign the default physical material of a component's own bodies. |
 
 ## Features
 
 | Operation | Syntax | Description |
 | --- | --- | --- |
-| [Boss](modeling.md#features-boss) | `Boss(*, d, h, hole_d=None, direction=None)` | Create a native screw boss. |
-| [chamfer](modeling.md#features-chamfer) | `shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Bevel selected edges with native equal or unequal setbacks. |
-| [contour_flange](modeling.md#features-contour-flange) | `contour.contour_flange(*, distance, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet', flip=False, reverse=False)` | Create a native sheet contour flange. |
-| [extrude](modeling.md#features-extrude) | `profile.extrude(distance, *, dir=None, name=None, taper_deg=0)` | Extrude an authored planar source into a solid. |
-| [extrude](modeling.md#features-extrude-sketch) | `sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)` | Extrude an authored planar source into a solid. |
-| [feature](modeling.md#features-feature) | `feature(name, *, suppressed=False)` | Explicitly name one supported authored history operation. |
-| [fillet](modeling.md#features-fillet) | `shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Round selected edges with a native exact constant radius. |
-| [flange](modeling.md#features-flange) | `shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)` | Add native edge flanges to existing sheet material. |
-| [fold](modeling.md#features-fold) | `shape.fold(*, line, angle=90, fixed=None, position='centerline', flip=False)` | Fold existing sheet material along a straight line. |
-| [hem](modeling.md#features-hem) | `shape.hem(*, edges, length, gap=None, flip=False)` | Fold native sheet edges back through 180 degrees. |
-| [Lip](modeling.md#features-lip) | `Lip(*, width, height)` | Create a native shell rim lip. |
-| [Loft](modeling.md#features-loft) | `Loft(sections, *, name=None)` | Connect two completed closed sketch sections with one native solid loft. |
-| [path_flange](modeling.md#features-path-flange) | `shape.path_flange(*, edge, path, radius=None)` | Add a native flange along a completed straight-segment path. |
-| [perforate](modeling.md#features-perforate) | `shape.perforate(*, diameter, pitch, margin=None, pattern='staggered')` | Add native sheet manufacturing perforation metadata. |
-| [at](modeling.md#features-plastic-at) | `plasticfeature.at(x, y, z)` | Place a plastic feature on its receiver. |
-| [on](modeling.md#features-plastic-on) | `plasticfeature.on(target, *, x=0, y=0)` | Place a native Boss on the exact shell inner bottom. |
-| [Rest](modeling.md#features-rest) | `Rest(*, width, height, length=None, along=None, direction=None)` | Create a native support pad. |
+| [Boss](modeling.md#features-boss) | `Boss(*, d, h, hole_d=None, direction=None)` | Create a cylindrical screw boss on an existing body. |
+| [chamfer](modeling.md#features-chamfer) | `shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Bevel selected edges with equal or unequal setbacks. |
+| [contour_flange](modeling.md#features-contour-flange) | `contour.contour_flange(*, distance, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet', flip=False, reverse=False)` | Create sheet metal by sweeping an open sketch contour. |
+| [extrude](modeling.md#features-extrude) | `profile.extrude(distance, *, dir=None, name=None, taper_deg=0)` | Extrude a planar profile to create a solid. |
+| [extrude](modeling.md#features-extrude-sketch) | `sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)` | Extrude a sketch to create a solid or a cutting tool. |
+| [feature](modeling.md#features-feature) | `feature(name, *, suppressed=False)` | Name one modeling operation for later reference. |
+| [fillet](modeling.md#features-fillet) | `shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Round selected edges with a constant radius. |
+| [flange](modeling.md#features-flange) | `shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)` | Add bent flanges along straight edges of a sheet. |
+| [fold](modeling.md#features-fold) | `shape.fold(*, line, angle=90, fixed=None, position='centerline', flip=False)` | Bend a sheet along a straight fold line. |
+| [hem](modeling.md#features-hem) | `shape.hem(*, edges, length, gap=None, flip=False)` | Fold a straight sheet edge back through 180 degrees. |
+| [Lip](modeling.md#features-lip) | `Lip(*, width, height)` | Create a lip along the opening rim of a shell. |
+| [Loft](modeling.md#features-loft) | `Loft(sections, *, name=None)` | Create a solid between two closed sketch sections. |
+| [path_flange](modeling.md#features-path-flange) | `shape.path_flange(*, edge, path, radius=None)` | Add a sheet flange along a connected straight-segment path. |
+| [perforate](modeling.md#features-perforate) | `shape.perforate(*, diameter, pitch, margin=None, pattern='staggered')` | Specify a manufacturing perforation pattern on a sheet. |
+| [at](modeling.md#features-plastic-at) | `plasticfeature.at(x, y, z)` | Place a plastic feature at a point on the receiving surface. |
+| [on](modeling.md#features-plastic-on) | `plasticfeature.on(target, *, x=0, y=0)` | Place a screw boss on the inner bottom face of a shell. |
+| [Rest](modeling.md#features-rest) | `Rest(*, width, height, length=None, along=None, direction=None)` | Create a round or elongated support pad on an existing body. |
 | [revolve](modeling.md#features-revolve) | `sketch.revolve(*, axis, angle=360, sym=False, name=None)` | Revolve one closed sketch profile around a coplanar axis. |
-| [circular_pattern](modeling.md#features-shape-circular-pattern) | `shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment='start', reversed=False, feature=None)` | Create a native circular body or feature pattern. |
-| [linear_pattern](modeling.md#features-shape-linear-pattern) | `shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment='start', reversed=False, feature=None)` | Create a native linear body or feature pattern. |
-| [path_pattern](modeling.md#features-shape-path-pattern) | `shape.path_pattern(source=None, *, path, count, spacing, feature=None)` | Create native copies along an authored contour sketch. |
-| [rectangular_pattern](modeling.md#features-shape-rectangular-pattern) | `shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment='start', reversed=False, feature=None)` | Create a native rectangular body or feature pattern. |
-| [sheet_metal](modeling.md#features-sheet-metal) | `sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet')` | Create native sheet material from one closed blank. |
-| [shell](modeling.md#features-shell) | `shape.shell(thickness, *, open=Faces.TOP)` | Create an inward shell with exact selected open faces. |
-| [SnapFit](modeling.md#features-snap-fit) | `SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=None)` | Create a native cantilever snap fit. |
+| [circular_pattern](modeling.md#features-shape-circular-pattern) | `shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment='start', reversed=False, feature=None)` | Repeat a body or applied feature around an axis. |
+| [linear_pattern](modeling.md#features-shape-linear-pattern) | `shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment='start', reversed=False, feature=None)` | Repeat a body or applied feature along a straight line. |
+| [path_pattern](modeling.md#features-shape-path-pattern) | `shape.path_pattern(source=None, *, path, count, spacing, feature=None)` | Repeat a body or applied cut along a closed sketch path. |
+| [rectangular_pattern](modeling.md#features-shape-rectangular-pattern) | `shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment='start', reversed=False, feature=None)` | Repeat a body or applied feature in a rectangular grid. |
+| [sheet_metal](modeling.md#features-sheet-metal) | `sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet')` | Create a sheet-metal blank from a closed sketch. |
+| [shell](modeling.md#features-shell) | `shape.shell(thickness, *, open=Faces.TOP)` | Hollow a solid with a constant inward wall thickness. |
+| [SnapFit](modeling.md#features-snap-fit) | `SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=None)` | Create a cantilever snap fit with a directed hook. |
 
 ## Transformations
 
 | Operation | Syntax | Description |
 | --- | --- | --- |
-| [align](modeling.md#transformations-align) | `shape.align(target, child)` | Make two parallel datum planes coincide. |
-| [at](modeling.md#transformations-at) | `shape.at(x=0, y=0, z=0, *, anchor=None)` | Place a shape at absolute XYZ coordinates. |
-| [attach](modeling.md#transformations-attach) | `shape.attach(target, child)` | Mate two object-owned reference frames. |
-| [move](modeling.md#transformations-construction-plane-move) | `construction_plane.move(x=0, y=0, z=0)` | Translate along the owner-local XYZ axes without rotating the plane. |
-| [rotate](modeling.md#transformations-construction-plane-rotate) | `construction_plane.rotate(x=0, y=0, z=0)` | Rotate about the plane's own origin using owner X, Y, Z axes in that order. |
-| [mirror](modeling.md#transformations-mirror) | `shape.mirror(plane)` | Reflect a shape across a standard or transformed plane. |
-| [move](modeling.md#transformations-move) | `shape.move(x=0, y=0, z=0)` | Move a shape by relative XYZ offsets. |
-| [move](modeling.md#transformations-move2d) | `entity.move(x=0, y=0)` | Move a planar value or an entity inside its owning sketch. |
-| [on](modeling.md#transformations-on) | `shape.on(target, *, x=0, y=0)` | Place the local bottom on a target datum. |
-| [move](modeling.md#transformations-plane-move) | `plane.move(x=0, y=0, z=0)` | Translate along the owner-local XYZ axes without rotating the plane. |
-| [rotate](modeling.md#transformations-plane-rotate) | `plane.rotate(x=0, y=0, z=0)` | Rotate about the plane's own origin using owner X, Y, Z axes in that order. |
-| [rotate](modeling.md#transformations-rotate) | `shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)` | Rotate a body around its authored origin in degrees. |
+| [align](modeling.md#transformations-align) | `shape.align(target, child)` | Translate a body until two parallel reference planes coincide. |
+| [at](modeling.md#transformations-at) | `shape.at(x=0, y=0, z=0, *, anchor=None)` | Position a body at absolute coordinates. |
+| [attach](modeling.md#transformations-attach) | `shape.attach(target, child)` | Position and orient a body using two named references. |
+| [move](modeling.md#transformations-construction-plane-move) | `construction_plane.move(x=0, y=0, z=0)` | Translate a plane along the owning X, Y and Z axes. |
+| [rotate](modeling.md#transformations-construction-plane-rotate) | `construction_plane.rotate(x=0, y=0, z=0)` | Rotate a plane around its own origin. |
+| [mirror](modeling.md#transformations-mirror) | `shape.mirror(plane)` | Reflect a body across a plane. |
+| [move](modeling.md#transformations-move) | `shape.move(x=0, y=0, z=0)` | Translate a body by relative XYZ distances. |
+| [move](modeling.md#transformations-move2d) | `entity.move(x=0, y=0)` | Translate a planar profile within its sketch plane. |
+| [on](modeling.md#transformations-on) | `shape.on(target, *, x=0, y=0)` | Place the bottom of a body on a target reference. |
+| [move](modeling.md#transformations-plane-move) | `plane.move(x=0, y=0, z=0)` | Translate a plane along the owning X, Y and Z axes. |
+| [rotate](modeling.md#transformations-plane-rotate) | `plane.rotate(x=0, y=0, z=0)` | Rotate a plane around its own origin. |
+| [rotate](modeling.md#transformations-rotate) | `shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)` | Rotate a body about its local origin. |
 
 ## Body operations
 
 | Operation | Syntax | Description |
 | --- | --- | --- |
-| [configure](modeling.md#body-configure) | `shape.configure(*, active, columns, rows, drives=None)` | Attach native editable configurations to a final body. |
-| [copy](modeling.md#body-copy) | `shape.copy(*, name=None)` | Create an independent native copy without rebuilding the source. |
-| [face](modeling.md#body-face) | `shape.face(selector)` | Select an actual planar cardinal or shell-relative surface. |
-| [feature_suppress_when](modeling.md#body-feature-suppress-when) | `shape.feature_suppress_when(source, parameter, *, below)` | Automatically suppress an applied cut below an input threshold. |
-| [name](modeling.md#body-name) | `shape.name` | Read the authored name without consulting a backend. |
-| [rename](modeling.md#body-rename) | `shape.rename(name)` | Change the authored and native body name. |
-| [segments](modeling.md#body-segments) | `shape.segments` | Read authored named segments without a backend. |
-| [set](modeling.md#body-set) | `shape.set(**changes)` | Change existing parameters after native construction. |
-| [vertices](modeling.md#body-vertices) | `shape.vertices` | Read authored named vertices without a backend. |
-| [with_appearance](modeling.md#body-with-appearance) | `shape.with_appearance(color)` | Set an independent final-body display color. |
-| [with_material](modeling.md#body-with-material) | `shape.with_material(name, *, density_g_cm3, color=None)` | Assign a physical material to the final body. |
+| [configure](modeling.md#body-configure) | `shape.configure(*, active, columns, rows, drives=None)` | Define editable configurations for a completed body. |
+| [copy](modeling.md#body-copy) | `shape.copy(*, name=None)` | Create an independent copy of a body. |
+| [face](modeling.md#body-face) | `shape.face(selector)` | Select a planar face of a body. |
+| [feature_suppress_when](modeling.md#body-feature-suppress-when) | `shape.feature_suppress_when(source, parameter, *, below)` | Suppress an applied cut when an input is below a threshold. |
+| [name](modeling.md#body-name) | `shape.name` | Read the explicitly assigned body name. |
+| [rename](modeling.md#body-rename) | `shape.rename(name)` | Assign a new name to a body. |
+| [segments](modeling.md#body-segments) | `shape.segments` | Read the names and references of original profile segments. |
+| [set](modeling.md#body-set) | `shape.set(**changes)` | Change existing model parameters after geometry is created. |
+| [vertices](modeling.md#body-vertices) | `shape.vertices` | Read the names and references of original profile vertices. |
+| [with_appearance](modeling.md#body-with-appearance) | `shape.with_appearance(color)` | Set the display color of a completed body. |
+| [with_material](modeling.md#body-with-material) | `shape.with_material(name, *, density_g_cm3, color=None)` | Assign a physical material to a completed body. |
 
 ## Booleans
 
 | Operation | Syntax | Description |
 | --- | --- | --- |
-| [Addition](modeling.md#booleans-add) | `a + b` | Join solid shapes or apply a placed native feature. |
-| [Cut](modeling.md#booleans-cut) | `a - b` | Subtract the right solid shape from the left shape. |
-| [Cut 2D](modeling.md#booleans-cut2d) | `a - b` | Remove the right planar material from the left. |
-| [Intersect](modeling.md#booleans-intersect) | `a & b` | Keep only the geometry shared by both shapes. |
-| [Intersect 2D](modeling.md#booleans-intersect2d) | `a & b` | Retain the planar material shared by both operands. |
-| [Union](modeling.md#booleans-union) | `a \| b` | Join two solid shapes. |
-| [Union 2D](modeling.md#booleans-union2d) | `a + b / a \| b` | Combine both planar material areas. A contained circle does not create a hole. |
+| [Addition](modeling.md#booleans-add) | `a + b` | Join two solids or apply a placed feature. |
+| [Cut](modeling.md#booleans-cut) | `a - b` | Remove the right solid from the left solid. |
+| [Cut 2D](modeling.md#booleans-cut2d) | `a - b` | Subtract one planar region from another. |
+| [Intersect](modeling.md#booleans-intersect) | `a & b` | Keep only the overlapping material of two solids. |
+| [Intersect 2D](modeling.md#booleans-intersect2d) | `a & b` | Keep only the overlapping area of two planar profiles. |
+| [Union](modeling.md#booleans-union) | `a \| b` | Join two solids into one part. |
+| [Union 2D](modeling.md#booleans-union2d) | `a + b / a \| b` | Combine the material areas of two planar profiles. |
 
 ## Parameters
 
 | Operation | Syntax | Description |
 | --- | --- | --- |
-| [Compensation](modeling.md#parameters-compensation) | `Compensation(fixed=0, relative=0, minimum=None, maximum=None)` | Define a reusable signed per-side correction. |
-| [grow](modeling.md#parameters-grow) | `grow(nominal, corr, *, faces=2)` | Add a per-side correction to a chosen dimension. |
-| [half](modeling.md#parameters-half) | `half(value)` | Return half without flattening a dependency. |
-| [midpoint](modeling.md#parameters-midpoint) | `midpoint(a, b)` | Return the arithmetic mean of two scalars. |
-| [num](modeling.md#parameters-num) | `num(value)` | Read the current numeric value explicitly. |
-| [Parameter](modeling.md#parameters-parameter) | `Parameter(name, value, *, unit=None)` | Declare an explicit named scalar. |
-| [shrink](modeling.md#parameters-shrink) | `shrink(nominal, corr, *, faces=2)` | Subtract a per-side correction from a chosen dimension. |
+| [Compensation](modeling.md#parameters-compensation) | `Compensation(fixed=0, relative=0, minimum=None, maximum=None)` | Define a reusable dimensional correction per affected side. |
+| [grow](modeling.md#parameters-grow) | `grow(nominal, corr, *, faces=2)` | Increase a dimension by a correction per affected side. |
+| [half](modeling.md#parameters-half) | `half(value)` | Return half of a dimension or numeric value. |
+| [midpoint](modeling.md#parameters-midpoint) | `midpoint(a, b)` | Return the arithmetic mean of two values. |
+| [num](modeling.md#parameters-num) | `num(value)` | Read the current numeric value of an expression. |
+| [Parameter](modeling.md#parameters-parameter) | `Parameter(name, value, *, unit=None)` | Declare a named model parameter or dependent dimension. |
+| [shrink](modeling.md#parameters-shrink) | `shrink(nominal, corr, *, faces=2)` | Decrease a dimension by a correction per affected side. |
 
 ## CADMath
 
 | Operation | Syntax | Description |
 | --- | --- | --- |
-| [cadmath.abs](modeling.md#cadmath-abs) | `cadmath.abs(value)` | Return the magnitude, preserving the dimensional role. |
-| [cadmath.atan](modeling.md#cadmath-atan) | `cadmath.atan(value)` | Return the inverse tangent of a unitless value in degrees. |
-| [cadmath.floor](modeling.md#cadmath-floor) | `cadmath.floor(value)` | Round a unitless value down to an integer. |
-| [cadmath.max](modeling.md#cadmath-max) | `cadmath.max(*values)` | Return the largest of at least two compatible values. |
-| [cadmath.min](modeling.md#cadmath-min) | `cadmath.min(*values)` | Return the smallest of at least two compatible values. |
-| [cadmath.round](modeling.md#cadmath-round) | `cadmath.round(value)` | Round a unitless value to the nearest integer, with ties away from zero. |
-| [cadmath.sqrt](modeling.md#cadmath-sqrt) | `cadmath.sqrt(value)` | Return the square root of a unitless value. |
+| [cadmath.abs](modeling.md#cadmath-abs) | `cadmath.abs(value)` | Return the absolute value of a scalar. |
+| [cadmath.atan](modeling.md#cadmath-atan) | `cadmath.atan(value)` | Return the inverse tangent in degrees. |
+| [cadmath.floor](modeling.md#cadmath-floor) | `cadmath.floor(value)` | Round a dimensionless value down to an integer. |
+| [cadmath.max](modeling.md#cadmath-max) | `cadmath.max(*values)` | Return the largest of two or more values. |
+| [cadmath.min](modeling.md#cadmath-min) | `cadmath.min(*values)` | Return the smallest of two or more values. |
+| [cadmath.round](modeling.md#cadmath-round) | `cadmath.round(value)` | Round a dimensionless value to the nearest integer. |
+| [cadmath.sqrt](modeling.md#cadmath-sqrt) | `cadmath.sqrt(value)` | Return the square root of a dimensionless value. |
 
 ## Geometry
 

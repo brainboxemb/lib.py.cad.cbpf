@@ -6,7 +6,11 @@ Snapshot: **step0137**
 
 ### ArcBy {#primitives2d-arc-by}
 
-Define an exact three-point arc with through and end points relative to the arc start. Coordinates, dimensions and corner radii accept symbolic scalars.
+Define a circular arc beginning at the current path point. The through and end arguments are XY offsets from that same starting point, not successive offsets. The three points determine the arc.
+
+For example, from (60, 0), through=(5, 10) and end=(0, 20) define an arc passing through (65, 10) and ending at (60, 20).
+
+Coordinates may contain parameter expressions. The optional name identifies the arc for later geometry selection.
 
 
 ```python
@@ -15,7 +19,7 @@ ArcBy(*, through, end, name=None)
 
 **Usage**
 
-Author a connected contour.
+Create a closed profile using connected lines and an arc.
 
 ```python
 from cbpf import ArcBy, Close, Left, Path2D, Right, Start, Up
@@ -34,11 +38,11 @@ model = profile.extrude(10)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| through | tuple&#91;Scalar, Scalar&#93; | — | Required | Point on arc.  |
-| end | tuple&#91;Scalar, Scalar&#93; | — | Required | Arc endpoint.  |
-| name | str &#124; None | — | None | Optional semantic arc name.  |
+| through | tuple&#91;Scalar, Scalar&#93; | — | Required | Relative XY point on the arc in mm.  |
+| end | tuple&#91;Scalar, Scalar&#93; | — | Required | Relative XY endpoint in mm.  |
+| name | str &#124; None | — | None | Optional name of the arc.  |
 
-**Returns:** ArcBy. The authored path element.
+**Returns:** ArcBy. A path element for use in Path2D.
 
 **Complete examples**
 
@@ -77,7 +81,11 @@ model = profile.extrude(10)
 
 ### ArcTo {#primitives2d-arc-to}
 
-Define an exact three-point arc with through and end points absolute in sketch coordinates. Coordinates, dimensions and corner radii accept symbolic scalars.
+Define a circular arc beginning at the current path point. The through and end arguments specify absolute XY points in the sketch coordinate system. The three points determine the arc.
+
+For example, from (60, 0), through=(65, 10) and end=(60, 20) define the arc through those two points. Use ArcBy when the points should be relative to the arc start instead.
+
+Coordinates may contain parameter expressions. The optional name identifies the arc for later geometry selection.
 
 
 ```python
@@ -86,7 +94,7 @@ ArcTo(*, through, end, name=None)
 
 **Usage**
 
-Author a connected contour.
+Create a closed profile using connected lines and an arc.
 
 ```python
 from cbpf import ArcTo, Close, Down, LineBy, LineTo, Path2D, Start
@@ -104,11 +112,11 @@ model = profile.extrude(10)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| through | tuple&#91;Scalar, Scalar&#93; | — | Required | Point on arc.  |
-| end | tuple&#91;Scalar, Scalar&#93; | — | Required | Arc endpoint.  |
-| name | str &#124; None | — | None | Optional semantic arc name.  |
+| through | tuple&#91;Scalar, Scalar&#93; | — | Required | Absolute XY point on the arc in mm.  |
+| end | tuple&#91;Scalar, Scalar&#93; | — | Required | Absolute XY endpoint in mm.  |
+| name | str &#124; None | — | None | Optional name of the arc.  |
 
-**Returns:** ArcTo. The authored path element.
+**Returns:** ArcTo. A path element for use in Path2D.
 
 **Complete examples**
 
@@ -145,7 +153,11 @@ model = profile.extrude(10)
 
 ### Circle2D {#primitives2d-circle}
 
-Create a centered circle independently or in the active sketch. Sketch coordinates are local to the selected plane. Independent objects are reusable values. Sketch-owned entities can be changed only inside their active owner; the sketch freezes on exit. Supply exactly one of d (diameter) or r (radius). Both preserve symbolic dependencies. No solid is produced. Coordinates, dimensions and corner radii accept symbolic scalars.
+Create a circle with its center initially at (0, 0). Specify either the diameter d or the radius r, but not both. The dimension must be positive and is measured in millimeters. For example, d=8 and r=4 describe the same circle.
+
+**Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid.
+
+Dimensions and position coordinates can be numbers or parameter expressions. Use move to position the circle within the sketch.
 
 
 ```python
@@ -154,7 +166,7 @@ Circle2D(*, d=None, r=None)
 
 **Usage**
 
-Author one plate sketch.
+Draw a rectangular plate with two circular holes.
 
 ```python
 from cbpf import Circle2D, Plane, Rectangle2D, Sketch
@@ -172,7 +184,7 @@ model = sketch
 | d | Scalar &#124; None | mm | None | Positive diameter; alternative to r.  |
 | r | Scalar &#124; None | mm | None | Positive radius; alternative to d.  |
 
-**Returns:** Circle2D. The authored object.
+**Returns:** Circle2D. A closed planar profile.
 
 **Complete examples**
 
@@ -238,7 +250,9 @@ model = sketch
 
 ### Close {#primitives2d-close}
 
-Close the path with one straight line if needed. An already closed path adds no line and rejects a closing name or radius. Coordinates, dimensions and corner radii accept symbolic scalars.
+Finish Path2D. If the current point differs from the initial point, add a straight line to the initial point. Use radius to round the corner at the start of this closing line. The optional name identifies the closing line.
+
+If the path is already closed, no line is created and neither name nor radius may be specified on Close. Coincident endpoints defined by parameters must have identical expressions. Use Start to round the initial vertex.
 
 
 ```python
@@ -247,7 +261,7 @@ Close(*, radius=None, name=None)
 
 **Usage**
 
-Author a connected contour.
+Create a closed profile using connected lines and an arc.
 
 ```python
 from cbpf import ArcBy, Close, Left, Path2D, Right, Start, Up
@@ -266,10 +280,10 @@ model = profile.extrude(10)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| radius | Scalar &#124; None | — | None | Optional tangent rounding at the theoretical transition.  |
-| name | str &#124; None | — | None | Optional contour-local semantic name.  |
+| radius | Scalar &#124; None | — | None | Optional corner radius at the start of this line in mm.  |
+| name | str &#124; None | — | None | Optional name of the line.  |
 
-**Returns:** Close. The authored path element.
+**Returns:** Close. A path element for use in Path2D.
 
 **Complete examples**
 
@@ -308,7 +322,9 @@ model = profile.extrude(10)
 
 ### Down {#primitives2d-down}
 
-Draw a positive-length line down along a local sketch axis. Coordinates, dimensions and corner radii accept symbolic scalars.
+Draw a straight line downward from the current point along local negative Y. Distance must be positive and is measured in millimeters.
+
+Use radius to round the corner at the beginning of this line, where it meets the preceding segment. The optional name identifies the line for later geometry selection. Dimensions and radii can be numbers or parameter expressions.
 
 
 ```python
@@ -317,7 +333,7 @@ Down(distance, *, radius=None, name=None)
 
 **Usage**
 
-Author a connected contour.
+Create a closed profile using connected lines and an arc.
 
 ```python
 from cbpf import ArcTo, Close, Down, LineBy, LineTo, Path2D, Start
@@ -336,10 +352,10 @@ model = profile.extrude(10)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | distance | Scalar | — | Required | Positive distance in mm.  |
-| radius | Scalar &#124; None | — | None | Optional tangent rounding at the theoretical transition.  |
-| name | str &#124; None | — | None | Optional contour-local semantic name.  |
+| radius | Scalar &#124; None | — | None | Optional corner radius at the start of this line in mm.  |
+| name | str &#124; None | — | None | Optional name of the line.  |
 
-**Returns:** Down. The authored path element.
+**Returns:** Down. A path element for use in Path2D.
 
 **Complete examples**
 
@@ -376,7 +392,11 @@ model = profile.extrude(10)
 
 ### Ellipse2D {#primitives2d-ellipse}
 
-Create a centered exact ellipse with independent local X and Y diameters. Use independently or inside Sketch; move and extrude follow Shape2D semantics. No named contour references are promised for these new primitives. Dimensions may be specified in either order; the initially longer axis is used as the native major axis. Edits that swap axes or collapse them to equality are not qualified; use Circle2D for equal dimensions.
+Create an ellipse centered at the local origin. Length and width are the full diameters along X and Y, not the semiaxes. Both must be positive and unequal. Either may be larger; use Circle2D for equal diameters.
+
+**Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid.
+
+**Parameter changes.** The initially longer diameter defines the major axis. Changes that exchange the major and minor axes or make them equal have not yet been verified. Named contour references are not supported by this definition.
 
 
 ```python
@@ -398,7 +418,7 @@ model = Ellipse2D(60, 30).extrude(10)
 | length | Scalar | — | Required | Positive local X dimension in mm.  |
 | width | Scalar | — | Required | Positive local Y dimension in mm.  |
 
-**Returns:** Ellipse2D. The authored planar primitive.
+**Returns:** Ellipse2D. A planar profile that can be used in a sketch or extruded.
 
 **Complete examples**
 
@@ -425,7 +445,9 @@ model = Ellipse2D(60, 30).extrude(10)
 
 ### Left {#primitives2d-left}
 
-Draw a positive-length line left along a local sketch axis. Coordinates, dimensions and corner radii accept symbolic scalars.
+Draw a straight line leftward from the current point along local negative X. Distance must be positive and is measured in millimeters.
+
+Use radius to round the corner at the beginning of this line, where it meets the preceding segment. The optional name identifies the line for later geometry selection. Dimensions and radii can be numbers or parameter expressions.
 
 
 ```python
@@ -434,7 +456,7 @@ Left(distance, *, radius=None, name=None)
 
 **Usage**
 
-Author a connected contour.
+Create a closed profile using connected lines and an arc.
 
 ```python
 from cbpf import ArcBy, Close, Left, Path2D, Right, Start, Up
@@ -454,10 +476,10 @@ model = profile.extrude(10)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | distance | Scalar | — | Required | Positive distance in mm.  |
-| radius | Scalar &#124; None | — | None | Optional tangent rounding at the theoretical transition.  |
-| name | str &#124; None | — | None | Optional contour-local semantic name.  |
+| radius | Scalar &#124; None | — | None | Optional corner radius at the start of this line in mm.  |
+| name | str &#124; None | — | None | Optional name of the line.  |
 
-**Returns:** Left. The authored path element.
+**Returns:** Left. A path element for use in Path2D.
 
 **Complete examples**
 
@@ -496,7 +518,9 @@ model = profile.extrude(10)
 
 ### LineBy {#primitives2d-line-by}
 
-Draw a straight line by relative displacement. Coordinates, dimensions and corner radii accept symbolic scalars.
+Draw a straight line from the current point by adding dx and dy to its local X and Y coordinates. Both displacements are in millimeters and may be positive or negative. For example, from (10, 20), LineBy(5, -3) ends at (15, 17).
+
+Use radius to round the corner at the beginning of this line, where it meets the preceding segment. The optional name identifies the line for later geometry selection. Dimensions and radii can be numbers or parameter expressions.
 
 
 ```python
@@ -505,7 +529,7 @@ LineBy(dx, dy, *, radius=None, name=None)
 
 **Usage**
 
-Author a connected contour.
+Create a closed profile using connected lines and an arc.
 
 ```python
 from cbpf import ArcTo, Close, Down, LineBy, LineTo, Path2D, Start
@@ -523,12 +547,12 @@ model = profile.extrude(10)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| dx | Scalar | — | Required | Relative X displacement.  |
-| dy | Scalar | — | Required | Relative Y displacement.  |
-| radius | Scalar &#124; None | — | None | Optional tangent rounding at the theoretical transition.  |
-| name | str &#124; None | — | None | Optional contour-local semantic name.  |
+| dx | Scalar | — | Required | Relative X displacement in mm.  |
+| dy | Scalar | — | Required | Relative Y displacement in mm.  |
+| radius | Scalar &#124; None | — | None | Optional corner radius at the start of this line in mm.  |
+| name | str &#124; None | — | None | Optional name of the line.  |
 
-**Returns:** LineBy. The authored path element.
+**Returns:** LineBy. A path element for use in Path2D.
 
 **Complete examples**
 
@@ -565,7 +589,9 @@ model = profile.extrude(10)
 
 ### LineTo {#primitives2d-line-to}
 
-Draw a straight line to an absolute sketch-local endpoint. Coordinates, dimensions and corner radii accept symbolic scalars.
+Draw a straight line from the current point to the specified absolute X and Y coordinates in the local sketch coordinate system. Coordinates are in millimeters. Unlike LineBy, the arguments are not offsets from the previous point.
+
+Use radius to round the corner at the beginning of this line, where it meets the preceding segment. The optional name identifies the line for later geometry selection. Dimensions and radii can be numbers or parameter expressions.
 
 
 ```python
@@ -574,7 +600,7 @@ LineTo(x, y, *, radius=None, name=None)
 
 **Usage**
 
-Author a connected contour.
+Create a closed profile using connected lines and an arc.
 
 ```python
 from cbpf import ArcTo, Close, Down, LineBy, LineTo, Path2D, Start
@@ -592,12 +618,12 @@ model = profile.extrude(10)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | Scalar | — | Required | Local X coordinate.  |
-| y | Scalar | — | Required | Local Y coordinate.  |
-| radius | Scalar &#124; None | — | None | Optional tangent rounding at the theoretical transition.  |
-| name | str &#124; None | — | None | Optional contour-local semantic name.  |
+| x | Scalar | — | Required | Local X coordinate in mm.  |
+| y | Scalar | — | Required | Local Y coordinate in mm.  |
+| radius | Scalar &#124; None | — | None | Optional corner radius at the start of this line in mm.  |
+| name | str &#124; None | — | None | Optional name of the line.  |
 
-**Returns:** LineTo. The authored path element.
+**Returns:** LineTo. A path element for use in Path2D.
 
 **Complete examples**
 
@@ -634,7 +660,15 @@ model = profile.extrude(10)
 
 ### Path2D {#primitives2d-path}
 
-Create a closed contour from an ordered list of connected Start, line/arc and Close elements.
+Construct one closed outline from an ordered sequence of path elements. Begin with Start, add line and arc elements, and finish with Close. Each segment starts where the previous segment ends. All points and distances are measured in the local sketch coordinate system.
+
+**Lines and arcs.** LineTo and ArcTo use absolute XY coordinates. LineBy and ArcBy use offsets from the current point. Right, Left, Up and Down draw along local coordinate axes using positive distances.
+
+**Corner rounding.** The radius on a line rounds the corner at its start, not its end. Start can specify the radius at the junction between the closing and first segments. Do not specify two radii for the same corner.
+
+**Closure.** Close adds a straight segment back to the start when needed. If the last segment already ends at the starting point, Close adds no geometry and must not specify a name or radius. Coincident endpoints defined by parameters must use identical expressions.
+
+**Names.** Give segments meaningful names to select them in later operations. Start can name the initial vertex. Unnamed geometry receives generated names.
 
 
 ```python
@@ -643,7 +677,7 @@ Path2D(elements)
 
 **Usage**
 
-Author a connected contour.
+Create a closed profile using connected lines and an arc.
 
 ```python
 from cbpf import ArcBy, Close, Left, Path2D, Right, Start, Up
@@ -662,9 +696,9 @@ model = profile.extrude(10)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| elements | Sequence&#91;PathElement&#93; | — | Required | Ordered path authoring elements.  |
+| elements | Sequence&#91;PathElement&#93; | — | Required | Ordered Start, line or arc elements, and Close.  |
 
-**Returns:** Path2D. The authored closed contour.
+**Returns:** Path2D. A closed planar profile.
 
 **Complete examples**
 
@@ -724,7 +758,11 @@ profile.extrude(10)
 
 ### Polygon2D {#primitives2d-polygon}
 
-Vertices are sketch-local (x, y) or (x, y, radius) tuples. Closure is implicit. A radius rounds the theoretical vertex using a native tangent fillet. Independent radii remain independent dimensions. Each segment and theoretical vertex receives a semantic name. Named tuples label both the vertex and its outgoing edge. Named and unnamed rows may be mixed freely. Coordinates, dimensions and corner radii accept symbolic scalars.
+Create a closed profile by connecting the supplied vertices in order with straight lines. Coordinates are local to the sketch plane and measured in millimeters. The last vertex is connected to the first automatically.
+
+**Corner rounding.** Supply (x, y) for a sharp corner or (x, y, radius) for a tangent circular fillet at that corner. The XY coordinates describe the theoretical intersection of the straight sides before rounding. Each corner radius is an independent dimension. Coordinates and radii can be numbers or parameter expressions.
+
+**Names.** A row such as ("bottom", (0, 0)) names both the theoretical vertex and its outgoing edge. Named and unnamed rows may be mixed. Unnamed vertices and edges receive generated names. These names can be used to select geometry in later modeling operations.
 
 
 ```python
@@ -744,7 +782,7 @@ model = Polygon2D([("bottom", (0, 0)), (60, 0), (60, 20), (0, 20)]).extrude(10)
 | --- | --- | --- | --- | --- |
 | points | Sequence&#91;tuple&#91;Scalar, Scalar&#93; &#124; tuple&#91;Scalar, Scalar, Scalar&#93; &#124; tuple&#91;str, tuple&#91;Scalar, Scalar&#93; &#124; tuple&#91;Scalar, Scalar, Scalar&#93;&#93;&#93; | — | Required | Ordered XY or XY-radius points, optionally named.  |
 
-**Returns:** Polygon2D. The authored closed profile.
+**Returns:** Polygon2D. A closed planar profile.
 
 **Complete examples**
 
@@ -768,7 +806,7 @@ with Sketch("Outline") as sketch:
 model = sketch
 ```
 
-**Individual native corner radii**
+**Individual corner radii**
 
 ```python
 from cbpf import Polygon2D
@@ -813,7 +851,11 @@ profile.extrude(10)
 
 ### Rectangle2D {#primitives2d-rectangle}
 
-Create a centered rectangle independently or in the active sketch. Sketch coordinates are local to the selected plane. Independent objects are reusable values. Sketch-owned entities can be changed only inside their active owner; the sketch freezes on exit. No solid is produced. Coordinates and dimensions accept symbolic scalars. For rounded corners use RoundedRectangle2D.
+Create a rectangle with its center initially at (0, 0). Length is the full dimension along local X; width is the full dimension along local Y. Both dimensions must be positive and are measured in millimeters. For example, a 60 by 40 mm rectangle spans X from -30 to 30 and Y from -20 to 20.
+
+**Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid.
+
+Dimensions and position coordinates can be numbers or parameter expressions. For rounded corners, use RoundedRectangle2D.
 
 
 ```python
@@ -822,7 +864,7 @@ Rectangle2D(length, width)
 
 **Usage**
 
-Author one plate sketch.
+Draw a rectangular plate with two circular holes.
 
 ```python
 from cbpf import Circle2D, Plane, Rectangle2D, Sketch
@@ -840,7 +882,7 @@ model = sketch
 | length | Scalar | mm | Required | Positive local X dimension.  |
 | width | Scalar | mm | Required | Positive local Y dimension.  |
 
-**Returns:** Rectangle2D. The authored object.
+**Returns:** Rectangle2D. A closed planar profile.
 
 **Complete examples**
 
@@ -892,7 +934,13 @@ sketch.extrude(height_mm)
 
 ### RegularPolygon2D {#primitives2d-regular-polygon}
 
-Create a centered regular polygon from exactly one opposing flats or corners dimension. Use independently or inside Sketch; move and extrude follow Shape2D semantics. No named contour references are promised for these new primitives. The first side midpoint points along +Y. Across corners is converted to the native associative apothem dimension. Side count is a literal even integer; symbolic center movement is not qualified.
+Create a centered polygon with equal side lengths and equal angles. Specify an even number of sides from 4 to 200. The midpoint of the first side lies along positive Y.
+
+**Size.** Supply exactly one positive dimension: across_flats is the distance between opposite parallel sides; across_corners is the distance between opposite vertices. For example, a six-sided profile with across_flats=13 has a 13 mm distance between opposite flats. The selected size remains an editable dimension, including when a corner-to-corner size is converted to the distance from the center to a side.
+
+**Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid.
+
+**Limitations.** The side count must be a fixed integer. Position changes driven by parameters have not yet been verified. Named contour references are not supported by this definition.
 
 
 ```python
@@ -911,11 +959,11 @@ model = RegularPolygon2D(sides=6, across_flats=13).extrude(10)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| sides | int | — | Required | Even side count, 4 to 200; fixed topology.  |
+| sides | int | — | Required | Fixed even integer from 4 to 200.  |
 | across_flats | Scalar &#124; None | — | None | Opposing flat-to-flat distance; mutually exclusive with across_corners.  |
 | across_corners | Scalar &#124; None | — | None | Opposing vertex-to-vertex distance; mutually exclusive with across_flats.  |
 
-**Returns:** RegularPolygon2D. The authored planar primitive.
+**Returns:** RegularPolygon2D. A planar profile that can be used in a sketch or extruded.
 
 **Complete examples**
 
@@ -942,7 +990,9 @@ model = RegularPolygon2D(sides=6, across_flats=13).extrude(10)
 
 ### Right {#primitives2d-right}
 
-Draw a positive-length line right along a local sketch axis. Coordinates, dimensions and corner radii accept symbolic scalars.
+Draw a straight line rightward from the current point along local positive X. Distance must be positive and is measured in millimeters.
+
+Use radius to round the corner at the beginning of this line, where it meets the preceding segment. The optional name identifies the line for later geometry selection. Dimensions and radii can be numbers or parameter expressions.
 
 
 ```python
@@ -951,7 +1001,7 @@ Right(distance, *, radius=None, name=None)
 
 **Usage**
 
-Author a connected contour.
+Create a closed profile using connected lines and an arc.
 
 ```python
 from cbpf import ArcBy, Close, Left, Path2D, Right, Start, Up
@@ -971,10 +1021,10 @@ model = profile.extrude(10)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | distance | Scalar | — | Required | Positive distance in mm.  |
-| radius | Scalar &#124; None | — | None | Optional tangent rounding at the theoretical transition.  |
-| name | str &#124; None | — | None | Optional contour-local semantic name.  |
+| radius | Scalar &#124; None | — | None | Optional corner radius at the start of this line in mm.  |
+| name | str &#124; None | — | None | Optional name of the line.  |
 
-**Returns:** Right. The authored path element.
+**Returns:** Right. A path element for use in Path2D.
 
 **Complete examples**
 
@@ -1013,7 +1063,13 @@ model = profile.extrude(10)
 
 ### RoundedRectangle2D {#primitives2d-rounded-rectangle}
 
-Create a centered rectangle with four equal exact circular corner radii. Use independently or inside Sketch; move and extrude follow Shape2D semantics. No named contour references are promised for these new primitives. Use Rectangle2D when the radius is zero.
+Create a centered rectangular profile with four circular corner arcs of equal radius. Length and width are the overall X and Y dimensions, including the rounded corners.
+
+**Dimensions.** All three dimensions must be positive. The radius must be less than half the shorter side. Use Rectangle2D for square corners with zero radius.
+
+**Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid.
+
+Named contour references are not supported by this definition.
 
 
 ```python
@@ -1036,7 +1092,7 @@ model = RoundedRectangle2D(60, 40, radius=5).extrude(10)
 | width | Scalar | — | Required | Positive local Y dimension in mm.  |
 | radius | Scalar | — | Required | Positive radius less than half the shorter side.  |
 
-**Returns:** RoundedRectangle2D. The authored planar primitive.
+**Returns:** RoundedRectangle2D. A planar profile that can be used in a sketch or extruded.
 
 **Complete examples**
 
@@ -1063,9 +1119,17 @@ model = RoundedRectangle2D(60, 40, radius=5).extrude(10)
 
 ### SlotArcCenter2D {#primitives2d-slot-arc-center}
 
-Center and start define radius; supply exactly one of end direction or positive counter-clockwise sweep in degrees. Width is full cap diameter. Symbolic support is limited to qualified native expressions.
+Define the centerline of a curved slot by the center of the circular arc and a start point on the centerline. The distance between these points defines the centerline radius.
 
-Equivalent half-circle centerline of radius 20 mm and width 6 mm: SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180) and SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6). In the center form the first point is the arc center, not a point on the slot. In the three-point form all three points lie on the centerline. The inner and outer radii of this example are 17 and 23 mm.
+Specify exactly one of end or sweep. The end point defines a direction from the arc center; it does not have to lie on the centerline radius. The slot follows the counterclockwise arc from the start toward that direction. Alternatively, supply a positive counterclockwise sweep in degrees.
+
+**Width and limits.** Width is the full slot width, including the diameter of each semicircular end. It must be positive. The centerline radius must exceed half the width so the inner radius remains positive. The sweep must lie strictly between 0 and 360 degrees, and the end caps must not overlap.
+
+**Example.** A semicircular slot with a centerline radius of 20 mm and a width of 6 mm has inner and outer radii of 17 and 23 mm. These two calls define the same outline:
+
+- SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180) - SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6)
+
+**Parameter changes.** Support for parameter-driven coordinates and angles is limited to verified SolidCraft expressions.
 
 
 ```python
@@ -1090,11 +1154,11 @@ model = plate - sketch.extrude(through_all=True)
 | --- | --- | --- | --- | --- |
 | center | tuple&#91;Scalar, Scalar&#93; | — | Required | Center of the arc.  |
 | start | tuple&#91;Scalar, Scalar&#93; | — | Required | Start point on the centerline.  |
-| width | Scalar | mm | Required | Full slot width.  |
-| end | tuple&#91;Scalar, Scalar&#93; &#124; None | — | None | Optional end direction.  |
-| sweep | Scalar &#124; None | deg | None | Optional counter-clockwise angle in degrees.  |
+| width | Scalar | mm | Required | Positive full slot width in mm.  |
+| end | tuple&#91;Scalar, Scalar&#93; &#124; None | — | None | Point defining the end direction from the arc center; alternative to sweep.  |
+| sweep | Scalar &#124; None | deg | None | Positive counterclockwise sweep in degrees; alternative to end.  |
 
-**Returns:** SlotArcCenter2D. One closed native profile.
+**Returns:** SlotArcCenter2D. One closed planar slot profile.
 
 **Complete examples**
 
@@ -1125,9 +1189,15 @@ model = plate - sketch.extrude(through_all=True)
 
 ### SlotArcThreePoint2D {#primitives2d-slot-arc-three-point}
 
-Three fixed local points define the centreline arc, including valid major and clockwise arcs. Width may be symbolic.
+Define the centerline by three fixed points in local sketch coordinates: the start, an intermediate point on the arc, and the end. The points must not be collinear. Their order determines the arc, which can run clockwise or counterclockwise and can exceed 180 degrees.
 
-Equivalent half-circle centerline of radius 20 mm and width 6 mm: SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180) and SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6). In the center form the first point is the arc center, not a point on the slot. In the three-point form all three points lie on the centerline. The inner and outer radii of this example are 17 and 23 mm.
+The width may be driven by a parameter.
+
+**Width and limits.** Width is the full slot width, including the diameter of each semicircular end. It must be positive. The centerline radius must exceed half the width so the inner radius remains positive. The sweep must lie strictly between 0 and 360 degrees, and the end caps must not overlap.
+
+**Example.** A semicircular slot with a centerline radius of 20 mm and a width of 6 mm has inner and outer radii of 17 and 23 mm. These two calls define the same outline:
+
+- SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180) - SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6)
 
 
 ```python
@@ -1150,12 +1220,12 @@ model = plate - sketch.extrude(through_all=True)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| start | tuple&#91;Scalar, Scalar&#93; | — | Required | Start point.  |
-| through | tuple&#91;Scalar, Scalar&#93; | — | Required | Intermediate centreline point.  |
-| end | tuple&#91;Scalar, Scalar&#93; | — | Required | End point.  |
-| width | Scalar | — | Required | Full slot width.  |
+| start | tuple&#91;Scalar, Scalar&#93; | — | Required | First centerline point in local sketch coordinates.  |
+| through | tuple&#91;Scalar, Scalar&#93; | — | Required | Intermediate point on the centerline in local sketch coordinates.  |
+| end | tuple&#91;Scalar, Scalar&#93; | — | Required | Last centerline point in local sketch coordinates.  |
+| width | Scalar | — | Required | Positive full slot width in mm.  |
 
-**Returns:** SlotArcThreePoint2D. One closed native profile.
+**Returns:** SlotArcThreePoint2D. One closed planar slot profile.
 
 **Complete examples**
 
@@ -1186,9 +1256,15 @@ model = plate - sketch.extrude(through_all=True)
 
 ### SlotCenterPoint2D {#primitives2d-slot-center-point}
 
-The first point is the slot midpoint and the second is one semicircle center. Width is the full cap diameter. Fixed endpoints may have arbitrary direction; symbolic endpoints are limited to a shared horizontal or vertical axis. The native sketch preserves the intended length, center and width during edits. Use the existing Shape2D and Sketch workflows.
+Define a straight slot by its overall midpoint and the center of one semicircular end. The opposite semicircle center is the reflection of the supplied end center about the midpoint. The end parameter does not specify the outermost endpoint.
 
-Equivalent straight-slot definitions (width 8 mm, total length 28 mm, cap radius 4 mm): SlotCenterPoint2D((0, 0), (10, 0), 8); SlotCenterToCenter2D((-10, 0), (10, 0), 8); SlotOverall2D((-14, 0), (14, 0), 8). The cap centers are at x=-10 and x=10; the slot midpoint is x=0; the outer endpoints are x=-14 and x=14. The three constructors differ in which of these dimensions is authored, not in the resulting outline.
+**Dimensions.** Width is the full diameter of each semicircular end, in millimeters. The defining points are expressed in local sketch coordinates and must be distinct.
+
+**Parameter changes.** Fixed points can define a slot in any direction. Points driven by parameters must lie on the same horizontal or vertical axis. The sketch retains the specified length, position and width when these parameters change.
+
+**Equivalent definitions.** For a slot 28 mm long and 8 mm wide, the end radii are 4 mm, the semicircle centers are (-10, 0) and (10, 0), and the outermost points are (-14, 0) and (14, 0). The following three calls produce the same outline:
+
+- SlotCenterPoint2D((0, 0), (10, 0), 8) - SlotCenterToCenter2D((-10, 0), (10, 0), 8) - SlotOverall2D((-14, 0), (14, 0), 8)
 
 
 ```python
@@ -1213,9 +1289,9 @@ model = plate - sketch.extrude(through_all=True)
 | --- | --- | --- | --- | --- |
 | center | tuple&#91;Scalar, Scalar&#93; | — | Required | Midpoint of the entire slot, in local sketch coordinates.  |
 | end | tuple&#91;Scalar, Scalar&#93; | — | Required | Center of one semicircular cap, not the outer axial endpoint.  |
-| width | Scalar | mm | Required | Positive full slot width.  |
+| width | Scalar | mm | Required | Positive full slot width in mm.  |
 
-**Returns:** SlotCenterPoint2D. One closed native profile.
+**Returns:** SlotCenterPoint2D. One closed planar slot profile.
 
 **Complete examples**
 
@@ -1246,9 +1322,15 @@ model = plate - sketch.extrude(through_all=True)
 
 ### SlotCenterToCenter2D {#primitives2d-slot-center-to-center}
 
-The two points are the centers of the semicircular caps. Width is the full cap diameter. Fixed endpoints may have arbitrary direction; symbolic endpoints are limited to a shared horizontal or vertical axis. The native sketch preserves the intended length, center and width during edits. Use the existing Shape2D and Sketch workflows.
+Define a straight slot by the centers of its two semicircular ends. The overall length equals the distance between those centers plus the slot width.
 
-Equivalent straight-slot definitions (width 8 mm, total length 28 mm, cap radius 4 mm): SlotCenterPoint2D((0, 0), (10, 0), 8); SlotCenterToCenter2D((-10, 0), (10, 0), 8); SlotOverall2D((-14, 0), (14, 0), 8). The cap centers are at x=-10 and x=10; the slot midpoint is x=0; the outer endpoints are x=-14 and x=14. The three constructors differ in which of these dimensions is authored, not in the resulting outline.
+**Dimensions.** Width is the full diameter of each semicircular end, in millimeters. The defining points are expressed in local sketch coordinates and must be distinct.
+
+**Parameter changes.** Fixed points can define a slot in any direction. Points driven by parameters must lie on the same horizontal or vertical axis. The sketch retains the specified length, position and width when these parameters change.
+
+**Equivalent definitions.** For a slot 28 mm long and 8 mm wide, the end radii are 4 mm, the semicircle centers are (-10, 0) and (10, 0), and the outermost points are (-14, 0) and (14, 0). The following three calls produce the same outline:
+
+- SlotCenterPoint2D((0, 0), (10, 0), 8) - SlotCenterToCenter2D((-10, 0), (10, 0), 8) - SlotOverall2D((-14, 0), (14, 0), 8)
 
 
 ```python
@@ -1273,9 +1355,9 @@ model = plate - sketch.extrude(through_all=True)
 | --- | --- | --- | --- | --- |
 | p0 | tuple&#91;Scalar, Scalar&#93; | — | Required | Center of the first semicircular cap.  |
 | p1 | tuple&#91;Scalar, Scalar&#93; | — | Required | Center of the second semicircular cap.  |
-| width | Scalar | mm | Required | Positive full slot width.  |
+| width | Scalar | mm | Required | Positive full slot width in mm.  |
 
-**Returns:** SlotCenterToCenter2D. One closed native profile.
+**Returns:** SlotCenterToCenter2D. One closed planar slot profile.
 
 **Complete examples**
 
@@ -1306,9 +1388,15 @@ model = plate - sketch.extrude(through_all=True)
 
 ### SlotOverall2D {#primitives2d-slot-overall}
 
-The two points are the overall axial endpoints; overall length must exceed width. Width is the full cap diameter. Fixed endpoints may have arbitrary direction; symbolic endpoints are limited to a shared horizontal or vertical axis. The native sketch preserves the intended length, center and width during edits. Use the existing Shape2D and Sketch workflows.
+Define a straight slot by the two outermost points along its longitudinal axis. The distance between these points is the overall length, including both semicircular ends, and must exceed the slot width.
 
-Equivalent straight-slot definitions (width 8 mm, total length 28 mm, cap radius 4 mm): SlotCenterPoint2D((0, 0), (10, 0), 8); SlotCenterToCenter2D((-10, 0), (10, 0), 8); SlotOverall2D((-14, 0), (14, 0), 8). The cap centers are at x=-10 and x=10; the slot midpoint is x=0; the outer endpoints are x=-14 and x=14. The three constructors differ in which of these dimensions is authored, not in the resulting outline.
+**Dimensions.** Width is the full diameter of each semicircular end, in millimeters. The defining points are expressed in local sketch coordinates and must be distinct.
+
+**Parameter changes.** Fixed points can define a slot in any direction. Points driven by parameters must lie on the same horizontal or vertical axis. The sketch retains the specified length, position and width when these parameters change.
+
+**Equivalent definitions.** For a slot 28 mm long and 8 mm wide, the end radii are 4 mm, the semicircle centers are (-10, 0) and (10, 0), and the outermost points are (-14, 0) and (14, 0). The following three calls produce the same outline:
+
+- SlotCenterPoint2D((0, 0), (10, 0), 8) - SlotCenterToCenter2D((-10, 0), (10, 0), 8) - SlotOverall2D((-14, 0), (14, 0), 8)
 
 
 ```python
@@ -1333,9 +1421,9 @@ model = plate - sketch.extrude(through_all=True)
 | --- | --- | --- | --- | --- |
 | p0 | tuple&#91;Scalar, Scalar&#93; | — | Required | First outermost axial endpoint, including the cap radius.  |
 | p1 | tuple&#91;Scalar, Scalar&#93; | — | Required | Second outermost axial endpoint, including the cap radius.  |
-| width | Scalar | mm | Required | Positive full slot width.  |
+| width | Scalar | mm | Required | Positive full slot width in mm.  |
 
-**Returns:** SlotOverall2D. One closed native profile.
+**Returns:** SlotOverall2D. One closed planar slot profile.
 
 **Complete examples**
 
@@ -1366,7 +1454,9 @@ model = plate - sketch.extrude(through_all=True)
 
 ### Start {#primitives2d-start}
 
-Set the initial point; its radius rounds the final-to-first transition. Coordinates, dimensions and corner radii accept symbolic scalars.
+Set the initial XY point in millimeters in the local sketch coordinate system. Use Start as the first element in Path2D.
+
+The optional radius rounds the theoretical starting vertex where the final segment meets the first segment. The optional name identifies that vertex. Coordinates and radius can be numbers or parameter expressions.
 
 
 ```python
@@ -1375,7 +1465,7 @@ Start(x, y, *, radius=None, name=None)
 
 **Usage**
 
-Author a connected contour.
+Create a closed profile using connected lines and an arc.
 
 ```python
 from cbpf import ArcBy, Close, Left, Path2D, Right, Start, Up
@@ -1394,12 +1484,12 @@ model = profile.extrude(10)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | Scalar | — | Required | Local X coordinate.  |
-| y | Scalar | — | Required | Local Y coordinate.  |
-| radius | Scalar &#124; None | — | None | Optional tangent rounding at the theoretical transition.  |
-| name | str &#124; None | — | None | Optional contour-local semantic name.  |
+| x | Scalar | — | Required | Local X coordinate in mm.  |
+| y | Scalar | — | Required | Local Y coordinate in mm.  |
+| radius | Scalar &#124; None | — | None | Optional corner radius at the initial vertex in mm.  |
+| name | str &#124; None | — | None | Optional name of the initial vertex.  |
 
-**Returns:** Start. The authored path element.
+**Returns:** Start. A path element for use in Path2D.
 
 **Complete examples**
 
@@ -1438,7 +1528,11 @@ model = profile.extrude(10)
 
 ### Text2D {#primitives2d-text}
 
-Use one text entity in an attached face sketch for finite engraving or raised text. Height is capital height in mm and move offsets the baseline. Preserves native counters. Standalone multi-body extrusion is deferred (#298).
+Create a single line of text in a sketch attached to a planar face. Use one text entity for finite engraving or raised lettering. The enclosed openings in letters such as O are retained when the text is extruded.
+
+**Size and position.** Height is the capital-letter height in millimeters, not the overall font size. The move method offsets the text baseline. Choose a font family installed in the CAD execution environment.
+
+**Limitations.** Text must contain 1 to 1000 printable ASCII characters and must not consist only of spaces. Height must be greater than 0.000001 mm and less than 100000 mm. Standalone extrusion into multiple separate text bodies has not yet been verified.
 
 
 ```python
@@ -1462,9 +1556,9 @@ model = plate + sketch.extrude(1)
 | --- | --- | --- | --- | --- |
 | text | str | — | Required | Nonblank printable ASCII single-line text.  |
 | height | Scalar | — | 6 | Positive capital height in mm.  |
-| font | str | — | DejaVu Sans Bold | Installed native font family.  |
+| font | str | — | DejaVu Sans Bold | Font family installed in the CAD execution environment.  |
 
-**Returns:** Text2D. The authored sketch entity.
+**Returns:** Text2D. A text entity in the active sketch.
 
 **Complete examples**
 
@@ -1494,7 +1588,9 @@ model = plate + sketch.extrude(1)
 
 ### Up {#primitives2d-up}
 
-Draw a positive-length line up along a local sketch axis. Coordinates, dimensions and corner radii accept symbolic scalars.
+Draw a straight line upward from the current point along local positive Y. Distance must be positive and is measured in millimeters.
+
+Use radius to round the corner at the beginning of this line, where it meets the preceding segment. The optional name identifies the line for later geometry selection. Dimensions and radii can be numbers or parameter expressions.
 
 
 ```python
@@ -1503,7 +1599,7 @@ Up(distance, *, radius=None, name=None)
 
 **Usage**
 
-Author a connected contour.
+Create a closed profile using connected lines and an arc.
 
 ```python
 from cbpf import ArcBy, Close, Left, Path2D, Right, Start, Up
@@ -1523,10 +1619,10 @@ model = profile.extrude(10)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | distance | Scalar | — | Required | Positive distance in mm.  |
-| radius | Scalar &#124; None | — | None | Optional tangent rounding at the theoretical transition.  |
-| name | str &#124; None | — | None | Optional contour-local semantic name.  |
+| radius | Scalar &#124; None | — | None | Optional corner radius at the start of this line in mm.  |
+| name | str &#124; None | — | None | Optional name of the line.  |
 
-**Returns:** Up. The authored path element.
+**Returns:** Up. A path element for use in Path2D.
 
 **Complete examples**
 
@@ -1567,7 +1663,11 @@ model = profile.extrude(10)
 
 ### copy {#shape2d-copy}
 
-Creates a new independent authored contour, preserving semantic names, exact arcs, corner radii and symbolic dimensions. Inside an active Sketch, the result is registered as a distinct entity; later movement or reflection of either handle does not change the other. Outside a Sketch, returns a separate planar value. A closed or foreign Sketch cannot be modified.
+Copy a Polygon2D or Path2D profile. The copy preserves the named vertices and segments, circular arcs, corner radii and parameter expressions of the original.
+
+Inside an active sketch, the copy is added as a separate entity. Moving or reflecting either contour does not change the other. Outside a sketch, the result is a separate planar profile.
+
+A contour belonging to a sketch can be copied only while that same sketch is active.
 
 
 ```python
@@ -1589,7 +1689,7 @@ model = sketch
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** Contour2D. New independent Polygon2D or Path2D handle.
+**Returns:** Contour2D. A new independent closed contour.
 
 **Complete examples**
 
@@ -1624,7 +1724,13 @@ model = sketch
 
 ### mirror {#shape2d-mirror}
 
-Available on Polygon2D and Path2D. Axis.X reflects Y and Axis.Y reflects X across the respective local origin line. In an active Sketch this changes only the receiver; outside a Sketch it returns a new value. Use copy() first to keep the original unchanged. Unlike sketch.mirror(), this is not a native associative mirror pattern. Shared symbolic dimensions remain editable; exact arcs, radii and names are preserved.
+Reflect a Polygon2D or Path2D profile across a line through the local origin. Axis.X reverses the Y coordinates; Axis.Y reverses the X coordinates. Segment names, circular arcs, corner radii and parameter relationships are preserved.
+
+**Inside a sketch.** The operation changes the selected contour and returns the same entity. Copy the contour first if the original should remain unchanged.
+
+**Outside a sketch.** The operation returns a new independent planar profile.
+
+Unlike Sketch.mirror, this method does not create a symmetry-constrained pattern. The reflected contour and the original can be changed independently.
 
 
 ```python
@@ -1647,7 +1753,7 @@ model = sketch
 | --- | --- | --- | --- | --- |
 | axis | [Axis](#geometry-axis) | — | Required | Local X or Y reflection line through the origin.  |
 
-**Returns:** Contour2D. The same active sketch handle or a new standalone value.
+**Returns:** Contour2D. The modified sketch entity or a new independent profile.
 
 **Complete examples**
 
@@ -1684,7 +1790,9 @@ model = sketch
 
 ### segments {#shape2d-named-geometry-segments}
 
-Available on authored Polygon2D and Path2D contours; not all Shape2D primitives expose named topology. Ordered read-only mapping. Use .names for the immutable name tuple, or &#91;"name"&#93; for a typed reference. These are authored contour references, not live native topology. A removed edge may no longer be selectable.
+Read an ordered, read-only collection of segment names and references from a Polygon2D or Path2D. Other planar primitive types do not necessarily provide this collection.
+
+Use profile.segments.names to list the names, or profile.segments&#91;"name"&#93; to obtain a segment reference for later geometry selection. The reference identifies the original profile segment, not a current SolidCraft edge. A later operation may remove the corresponding edge.
 
 
 ```python
@@ -1707,7 +1815,7 @@ model = body
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** NamedReferences&#91;SegmentReference&#93;. Named read-only collection of authored references.
+**Returns:** NamedReferences&#91;SegmentReference&#93;. A read-only collection of named geometry references.
 
 **Complete examples**
 
@@ -1747,7 +1855,9 @@ model = sketch
 
 ### vertices {#shape2d-named-geometry-vertices}
 
-Available on authored Polygon2D and Path2D contours; not all Shape2D primitives expose named topology. Ordered read-only mapping. Use .names for the immutable name tuple, or &#91;"name"&#93; for a typed reference. These are authored contour references, not live native topology. A removed edge may no longer be selectable.
+Read an ordered, read-only collection of theoretical vertex names and references from a Polygon2D or Path2D. Other planar primitive types do not necessarily provide this collection.
+
+Use profile.vertices.names to list the names, or profile.vertices&#91;"name"&#93; to obtain a vertex reference for later geometry selection. The reference identifies the original profile vertex before rounding or later solid operations, not a current SolidCraft vertex. A later operation may remove the corresponding edge.
 
 
 ```python
@@ -1770,7 +1880,7 @@ model = body
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** NamedReferences&#91;VertexReference&#93;. Named read-only collection of authored references.
+**Returns:** NamedReferences&#91;VertexReference&#93;. A read-only collection of named geometry references.
 
 **Complete examples**
 
@@ -1812,9 +1922,11 @@ model = sketch
 
 ### Box {#primitives3d-box}
 
-Create a rectangular solid with length along X, width along Y and height along Z. All dimensions are in millimeters.
+Create a rectangular solid with length along the local X axis, width along Y and height along Z. All three dimensions must be finite and greater than zero. Dimensions are specified in millimeters.
 
-The default origin is the center; Anchor selects min/mid/max on each axis. Dimensions must be finite and strictly positive. Dimensions may be literal or symbolic with any constructor anchor. When valid dimension parameters change, an unchanged placement using the constructor anchor keeps the selected bounds point fixed.
+**Origin.** The default origin is the center of the solid. Use Anchor to place the origin at a face center, edge midpoint or corner instead. For example, Anchor.BOTTOM places the origin at the center of the bottom face.
+
+**Resizing.** Each dimension can be a number or a parameter expression. When dimensions change and the placement remains unchanged, the selected point on the bounding box stays at the same position in the owning coordinate system.
 
 
 ```python
@@ -1836,10 +1948,10 @@ model = Box(60, 40, 10)
 | length | Scalar | mm | Required | Dimension along X. Finite and positive. |
 | width | Scalar | mm | Required | Dimension along Y. Finite and positive. |
 | height | Scalar | mm | Required | Dimension along Z. Finite and positive. |
-| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Bounds datum placed at the local origin.  |
-| name | str &#124; None | — | None | Optional authored body name.  |
+| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box placed at the local origin.  |
+| name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A new solid shape; no backend is executed during construction.
+**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
 
 **Complete examples**
 
@@ -1859,7 +1971,7 @@ from cbpf import Anchor, Box
 model = Box(60, 40, 10, anchor=Anchor.FRONT_BOTTOM_LEFT)
 ```
 
-**Parametric bottom anchor (consumer regression)**
+**Resize a box from its bottom face**
 
 ```python
 from cbpf import BOTTOM, Box
@@ -1888,7 +2000,15 @@ Box(length_mm, width_mm, height_mm, anchor=BOTTOM)
 
 ### Cone {#primitives3d-cone}
 
-A native cone or frustum. Equal base and top diameters are allowed; either may be wider. The anchor selects the oriented Cartesian bounds, not the axial midpoint. The base diameter and height must be positive. Parameter edits that change an apex into a planar face are not yet qualified. Literal and symbolic dimensions retain the anchor during parameter edits. Relative datum attachment is not yet qualified for this primitive. Supply exactly one of d and r for the base; supply at most one of top_d and top_r for the top. Either top measure may be mixed with either base measure. Omission of both top measures gives an apex. Explicit zero is valid, including top_r=0. Radius-to-diameter conversion retains symbolic dependencies.
+Create a cone with a circular base, or a truncated cone with a circular top face. Either end may be wider, and equal end diameters produce a cylinder.
+
+**Dimensions.** Specify exactly one of d and r for the base and at most one of top_d and top_r for the top. Base diameter and height must be greater than zero. Omitting both top dimensions, or specifying zero, creates a pointed end. Radius and diameter can be mixed between the two ends.
+
+**Axis and origin.** The axis points from the base toward the top. Anchor selects a point on the oriented XYZ bounding box, not the midpoint of the cone axis.
+
+**Resizing.** Dimensions can be numbers or parameter expressions. The selected anchor remains fixed during dimension changes. A radius-to-diameter conversion retains its parameter dependencies.
+
+**Limitations.** Parameter changes that turn a pointed end into a planar top face have not yet been verified. Attachment to another body using a relative datum has not yet been verified for this shape.
 
 
 ```python
@@ -1921,10 +2041,10 @@ model = Cone(d=40, top_r=10, h=30)
 | top_d | Scalar &#124; None | mm | None | Nonnegative top diameter; alternative to top_r; omitted top defaults to zero.  |
 | top_r | Scalar &#124; None | mm | None | Nonnegative top radius; alternative to top_d.  |
 | axis | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) &#124; str | — | Axis.Z | Direction from base to top.  |
-| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Bounds datum.  |
-| name | str &#124; None | — | None | Optional authored body name.  |
+| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box placed at the local origin.  |
+| name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A new solid shape without backend execution.
+**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
 
 **Complete examples**
 
@@ -1960,7 +2080,13 @@ Cone(d=40, top_r=10, h=30)
 
 ### CounterboreHole {#primitives3d-counterbore-hole}
 
-Create a cylindrical head recess above the drill. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.
+Create a drilled hole with a flat-bottomed cylindrical recess for a fastener head.
+
+**Dimensions.** Specify exactly one of d and r for the drill and exactly one of counterbore_d and counterbore_r for the recess. The recess diameter must exceed the drill diameter. The recess depth must be positive and, for a blind hole, less than the drill depth.
+
+**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.
+
+**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.
 
 
 ```python
@@ -1969,7 +2095,7 @@ CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, count
 
 **Usage**
 
-Drill the named plate.
+Create the hole in a 10 mm thick plate.
 
 ```python
 from cbpf import Box, CounterboreHole, Vector
@@ -1987,14 +2113,14 @@ model = Box(60, 40, 10, name="Plate") + CounterboreHole(
 | counterbore_r | Scalar &#124; None | — | None | Recess radius in mm; alternative to counterbore_d.  |
 | counterbore_depth | Scalar | — | Required | Recess depth in mm.  |
 | depth | Scalar &#124; None | — | None | Positive blind drill depth in mm.  |
-| through_all | bool &#124; None | — | None | True for through-all. Omit both extent arguments for through-all; False requires a positive depth. Do not combine True with depth.  |
-| direction | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) &#124; None | — | None | Optional drilling direction. If omitted, the receiving surface determines the inward direction at execution.  |
+| through_all | bool &#124; None | — | None | True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.  |
+| direction | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) &#124; None | — | None | Drilling direction. If omitted, the receiving surface determines the inward direction.  |
 
-**Returns:** Hole. A hole operation awaiting placement.
+**Returns:** Hole. A hole definition that must be positioned before it is applied to a body.
 
 **Complete examples**
 
-**hole_counterbore**
+**Counterbored hole**
 
 ```python
 from cbpf import Box, CounterboreHole, Vector
@@ -2019,7 +2145,13 @@ model = Box(60, 40, 10, name="Plate") + CounterboreHole(
 
 ### CountersinkHole {#primitives3d-countersink-hole}
 
-Create a conical head recess above the drill. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.
+Create a drilled hole with a conical recess at its entry, for example to accommodate a countersunk screw.
+
+**Dimensions.** Specify exactly one of d and r for the drill and exactly one of countersink_d and countersink_r for the recess. The recess diameter must exceed the drill diameter. The included angle of the cone must be greater than zero and less than 180 degrees; the default is 90 degrees.
+
+**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.
+
+**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.
 
 
 ```python
@@ -2028,7 +2160,7 @@ CountersinkHole(*, d=None, r=None, countersink_d=None, countersink_r=None, count
 
 **Usage**
 
-Drill the named plate.
+Create the hole in a 10 mm thick plate.
 
 ```python
 from cbpf import Box, CountersinkHole, Vector
@@ -2046,14 +2178,14 @@ model = Box(60, 40, 10, name="Plate") + CountersinkHole(
 | countersink_r | Scalar &#124; None | — | None | Recess radius in mm; alternative to countersink_d.  |
 | countersink_angle | Scalar | — | 90 | Included angle in degrees.  |
 | depth | Scalar &#124; None | — | None | Positive blind drill depth in mm.  |
-| through_all | bool &#124; None | — | None | True for through-all. Omit both extent arguments for through-all; False requires a positive depth. Do not combine True with depth.  |
-| direction | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) &#124; None | — | None | Optional drilling direction. If omitted, the receiving surface determines the inward direction at execution.  |
+| through_all | bool &#124; None | — | None | True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.  |
+| direction | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) &#124; None | — | None | Drilling direction. If omitted, the receiving surface determines the inward direction.  |
 
-**Returns:** Hole. A hole operation awaiting placement.
+**Returns:** Hole. A hole definition that must be positioned before it is applied to a body.
 
 **Complete examples**
 
-**hole_countersink**
+**Countersunk hole**
 
 ```python
 from cbpf import Box, CountersinkHole, Vector
@@ -2078,9 +2210,15 @@ model = Box(60, 40, 10, name="Plate") + CountersinkHole(
 
 ### Cylinder {#primitives3d-cylinder}
 
-Create a cylinder centered on its local XYZ origin. The height is along its axis, not necessarily Z. Supply exactly one of d (diameter) or r (radius); both are equivalent size specifications. Axis.X, Axis.Y and Axis.Z select principal directions; Vector(x, y, z) selects an arbitrary direction.
+Create a circular cylinder. Specify its height h and either its diameter d or radius r, but not both. All dimensions are in millimeters.
 
-A Vector contains Cartesian components, not angles. Its magnitude does not affect the cylinder height; a zero vector is not a valid axis. Uppercase string tokens X, Y and Z retain production Forge compatibility. Anchor selects the oriented XYZ bounds datum. Angle constructors are deferred. Dimensions may be literal or symbolic with any constructor anchor. The selected bounds datum remains invariant when editable dimensions change; native coordinates preserve the dimension dependencies.
+**Axis.** The height is measured along the cylinder axis. The default axis is Axis.Z. Use Axis.X, Axis.Y or Axis.Z for a principal direction, or Vector(x, y, z) for another direction. The uppercase strings X, Y and Z are also accepted.
+
+A Vector specifies Cartesian direction components, not angles. Its length does not affect the cylinder height, and it must not be zero. An axis specified by angles is not supported by this constructor.
+
+**Origin.** By default, the origin is the center of the cylinder. Anchor selects a point on the XYZ bounding box after the axis direction has been applied.
+
+**Resizing.** Dimensions can be numbers or parameter expressions. The selected bounding-box point remains fixed when dimensions change and placement remains unchanged. The position retains its dependency on the dimension parameters.
 
 
 ```python
@@ -2111,10 +2249,10 @@ model = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))
 | r | Scalar &#124; None | mm | None | Positive radius; alternative to d.  |
 | h | Scalar | mm | Required | Height along the axis, finite and positive.  |
 | axis | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) &#124; str | — | Axis.Z | Principal axis or nonzero Cartesian direction.  |
-| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Bounds datum after applying the axis direction.  |
-| name | str &#124; None | — | None | Optional authored body name.  |
+| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box after applying the axis direction.  |
+| name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A new solid shape without backend execution.
+**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
 
 **Complete examples**
 
@@ -2214,7 +2352,11 @@ Cylinder(r=5, h=20)
 
 ### Hole {#primitives3d-hole}
 
-Create a simple blind or through-all hole. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.
+Define a cylindrical drilled hole. Specify exactly one of diameter d or radius r. The chosen dimension must be positive.
+
+**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.
+
+**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.
 
 
 ```python
@@ -2223,7 +2365,7 @@ Hole(*, d=None, r=None, depth=None, through_all=None, direction=None)
 
 **Usage**
 
-Drill the named plate.
+Create the hole in a 10 mm thick plate.
 
 ```python
 from cbpf import Box, Hole, Vector
@@ -2238,14 +2380,14 @@ model = Box(60, 40, 10, name="Plate") + Hole(
 | d | Scalar &#124; None | — | None | Drill diameter in mm; alternative to r.  |
 | r | Scalar &#124; None | — | None | Drill radius in mm; alternative to d.  |
 | depth | Scalar &#124; None | — | None | Positive blind drill depth in mm.  |
-| through_all | bool &#124; None | — | None | True for through-all. Omit both extent arguments for through-all; False requires a positive depth. Do not combine True with depth.  |
-| direction | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) &#124; None | — | None | Optional drilling direction. If omitted, the receiving surface determines the inward direction at execution.  |
+| through_all | bool &#124; None | — | None | True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.  |
+| direction | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) &#124; None | — | None | Drilling direction. If omitted, the receiving surface determines the inward direction.  |
 
-**Returns:** Hole. A hole operation awaiting placement.
+**Returns:** Hole. A hole definition that must be positioned before it is applied to a body.
 
 **Complete examples**
 
-**hole_simple**
+**Drilled hole**
 
 ```python
 from cbpf import Box, Hole, Vector
@@ -2270,7 +2412,13 @@ model = Box(60, 40, 10, name="Plate") + Hole(d=6, direction=Vector(0, 0, -1)).at
 
 ### at {#primitives3d-hole-at}
 
-Return a placed hole operation at the XYZ point in receiver-owner coordinates. The point must lie on the actual receiving surface. When direction is omitted, the CAD backend resolves the inward surface normal. Native through-all depth starts at this entry. Initial inferred-direction execution requires one actual planar face interior. Missing or ambiguous edge/corner entries fail explicitly. Native saved-design edits retain original coordinate expressions; Forge's initial query guard is not rerun by independent CAD edits.
+Set the hole entry point at coordinates x, y and z in the coordinate system owning the receiving body. The point must lie on the actual surface of that body.
+
+**Direction.** If the drilling direction is omitted, the initial model evaluation requires an entry in the interior of one identifiable planar face. The hole extends into the body along its inward normal. Missing surface entries and ambiguous edge or corner entries are rejected. A through-all hole starts at the specified entry.
+
+**Parameter changes.** The saved SolidCraft model retains the original coordinate expressions. If the model is edited directly in SolidCraft, Forge does not repeat its initial entry-point validation.
+
+Apply the placed hole to the body using +.
 
 
 ```python
@@ -2293,7 +2441,7 @@ model = Box(60, 40, 10) + Hole(d=6, through_all=True).at(0, 0, 5)
 | y | Scalar | — | Required | Absolute entry Y in mm.  |
 | z | Scalar | — | Required | Absolute entry Z in mm.  |
 
-**Returns:** PlacedHole. Placed operation; apply it using + to a Shape.
+**Returns:** PlacedHole. A positioned hole or group of holes, to apply to a body using +.
 
 **Complete examples**
 
@@ -2322,7 +2470,11 @@ model = Box(60, 40, 10, name="Plate") + Hole(d=6, direction=Vector(0, 0, -1)).at
 
 ### Composition {#primitives3d-hole-compose}
 
-Compose two placed holes into an ordered, reusable drilling intent. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Use + between two freely placed holes or groups to form one reusable group. Holes retain their order, and the first entry is the reference point for subsequent positioning and rotation. The original operands are unchanged.
+
+Use the resulting group with + on a body to drill the holes in order. The group itself does not create material or remove material before application.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 
 
 ```python
@@ -2331,7 +2483,7 @@ a + b
 
 **Usage**
 
-Author one reusable pair.
+Position and reuse a pair of holes 10 mm apart.
 
 ```python
 from cbpf import Axis, Box, Hole
@@ -2347,7 +2499,7 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | a | PlacedHole | — | Required | First placed operation; determines pivot.  |
 | b | PlacedHole | — | Required | Next placed operation or composition.  |
 
-**Returns:** PlacedHole. Independent immutable placed drilling intent with preserved operation order.
+**Returns:** PlacedHole. A positioned hole or group of holes, to apply to a body using +.
 
 **Complete examples**
 
@@ -2377,7 +2529,11 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 
 ### copy {#primitives3d-hole-copy}
 
-Copy the complete ordered drilling intent with independent operation identities. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Create an independent copy of a freely placed hole or ordered group of holes. Entry positions, drilling directions and parameter dependencies are retained. The original remains unchanged and each copied hole has its own operation identity.
+
+Apply the copy to a body using + when it is positioned correctly.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 
 
 ```python
@@ -2386,7 +2542,7 @@ placed_hole.copy()
 
 **Usage**
 
-Author one reusable pair.
+Position and reuse a pair of holes 10 mm apart.
 
 ```python
 from cbpf import Box, Hole, Vector
@@ -2400,7 +2556,7 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** PlacedHole. Independent immutable placed drilling intent with preserved operation order.
+**Returns:** PlacedHole. A positioned hole or group of holes, to apply to a body using +.
 
 **Complete examples**
 
@@ -2430,7 +2586,11 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 
 ### move {#primitives3d-hole-move}
 
-Translate all entry points relatively without changing drill directions. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Move all entries of a freely placed hole or group by the specified X, Y and Z displacements in the owning coordinate system. Relative spacing and drilling directions remain unchanged. The original hole or group is unchanged.
+
+Apply the moved hole or group to a body using +.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 
 
 ```python
@@ -2439,7 +2599,7 @@ placed_hole.move(x=0, y=0, z=0)
 
 **Usage**
 
-Author one reusable pair.
+Position and reuse a pair of holes 10 mm apart.
 
 ```python
 from cbpf import Box, Hole, Vector
@@ -2456,7 +2616,7 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | y | Scalar | — | 0 | Relative Y displacement in mm.  |
 | z | Scalar | — | 0 | Relative Z displacement in mm.  |
 
-**Returns:** PlacedHole. Independent immutable placed drilling intent with preserved operation order.
+**Returns:** PlacedHole. A positioned hole or group of holes, to apply to a body using +.
 
 **Complete examples**
 
@@ -2486,7 +2646,17 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 
 ### on {#primitives3d-hole-on}
 
-Select the exact receiver's Face, or its unambiguous cardinal datum. Offsets x and y are local to the attached native face sketch. By default drill into the face; an explicit direction is passed to the native single hole. The sketch point follows upstream face and parameter changes. A local TOP datum on a composed receiver selects the unique highest outward planar support in its authored local direction, as observed by the backend. Explicit Face selection still requires a unique normal match. Equal-height highest faces, missing support and different receiver snapshots are rejected. Independent sketches on Plane.XY support local top and bottom after positive or negative extrusion. The selected outward cap determines the inward drilling direction, not the sign of the extrusion. A bottom face has reversed local Y relative to XY; use y=-world_y for a matching point on an unshifted XY extrusion. Other extrusion planes and general rotated local references remain unqualified. Keep the placed Hole in a variable to use it directly as a pattern source.
+Position a hole on a planar face of the body, using a Face or a supported reference such as plate.top. Use x and y to specify offsets in the coordinate system of that face. The default drilling direction is into the face; an explicit direction can be supplied to the hole constructor.
+
+**Parameter changes.** The hole position follows changes to the supporting face and its position parameters.
+
+**Face selection.** On a combined body, a local top reference selects the unique highest outward-facing planar surface in the body's local top direction. A Face selector requires a unique face matching its normal. Missing faces, equal-height highest faces and references to a different body version are rejected.
+
+**Extruded plates.** For independent sketches in Plane.XY, both the top and bottom faces of positive and negative extrusions can be used. The selected face determines the drilling direction. On the bottom face, the local Y direction is reversed relative to the XY plane. For an unshifted extrusion, a hole at XY coordinates (10, 5) therefore uses x=10 and y=-5 on its bottom face.
+
+Other extrusion planes and general rotated local references have not yet been verified.
+
+**Repeated holes.** Keep the placed hole in a variable if it will be used as the source of a feature pattern. Apply the hole using + to the same body from which the face was selected.
 
 
 ```python
@@ -2520,11 +2690,11 @@ plate = plate + CountersinkHole(
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| target | Face &#124; [Reference](#geometry-reference) | — | Required | Exact receiver face or cardinal datum.  |
-| x | Scalar | — | 0 | Face-local X offset in mm.  |
-| y | Scalar | — | 0 | Face-local Y offset in mm.  |
+| target | Face &#124; [Reference](#geometry-reference) | — | Required | Planar face or supported reference of the body being drilled.  |
+| x | Scalar | — | 0 | X offset in the face coordinate system in mm.  |
+| y | Scalar | — | 0 | Y offset in the face coordinate system in mm.  |
 
-**Returns:** PlacedHole. Placed operation; apply it using + to the exact receiver.
+**Returns:** PlacedHole. A positioned hole to apply with + to the body from which the face was selected.
 
 **Complete examples**
 
@@ -2567,7 +2737,11 @@ model = plate + CountersinkHole(
 
 ### at {#primitives3d-hole-placed-at}
 
-Place the first entry at an absolute owner-coordinate point. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Set the first entry of a freely placed hole or group of holes to the specified XYZ coordinates in the owning coordinate system. Other entries retain their positions relative to the first. The original hole or group is unchanged.
+
+The new hole or group does not remove material until it is added to a receiving body with +.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 
 
 ```python
@@ -2576,7 +2750,7 @@ placed_hole.at(x, y, z)
 
 **Usage**
 
-Author one reusable pair.
+Position and reuse a pair of holes 10 mm apart.
 
 ```python
 from cbpf import Box, Hole, Vector
@@ -2593,7 +2767,7 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | y | Scalar | — | Required | Absolute Y coordinate in mm.  |
 | z | Scalar | — | Required | Absolute Z coordinate in mm.  |
 
-**Returns:** PlacedHole. Independent immutable placed drilling intent with preserved operation order.
+**Returns:** PlacedHole. A positioned hole or group of holes, to apply to a body using +.
 
 **Complete examples**
 
@@ -2623,7 +2797,11 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 
 ### rotate {#primitives3d-hole-rotate}
 
-Rotate all entries and drill directions about the first entry in XYZ order. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Rotate a freely placed hole or group about its first entry. The first entry stays fixed, and other entries and all drilling directions rotate with it. When multiple angles are supplied, the rotations are applied in X, Y and Z order in the owning coordinate system. The original hole or group is unchanged.
+
+Specify either a principal axis and angle or the individual axis angles in degrees. Apply the resulting hole or group to a body using +.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
 
 
 ```python
@@ -2632,7 +2810,7 @@ placed_hole.rotate(axis=None, angle=None, *, x=None, y=None, z=None)
 
 **Usage**
 
-Author one reusable pair.
+Position and reuse a pair of holes 10 mm apart.
 
 ```python
 from cbpf import Box, Hole, Vector
@@ -2645,13 +2823,13 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| axis | [Axis](#geometry-axis) &#124; None | — | None | Principal owner axis.  |
-| angle | float &#124; None | — | None | Fixed degrees with axis.  |
-| x | float &#124; None | — | None | Fixed degrees around owner X.  |
-| y | float &#124; None | — | None | Fixed degrees around owner Y.  |
-| z | float &#124; None | — | None | Fixed degrees around owner Z.  |
+| axis | [Axis](#geometry-axis) &#124; None | — | None | Principal axis in the owning coordinate system.  |
+| angle | float &#124; None | — | None | Fixed rotation angle in degrees about axis.  |
+| x | float &#124; None | — | None | Fixed rotation angle in degrees about the owning X axis.  |
+| y | float &#124; None | — | None | Fixed rotation angle in degrees about the owning Y axis.  |
+| z | float &#124; None | — | None | Fixed rotation angle in degrees about the owning Z axis.  |
 
-**Returns:** PlacedHole. Independent immutable placed drilling intent with preserved operation order.
+**Returns:** PlacedHole. A positioned hole or group of holes, to apply to a body using +.
 
 **Complete examples**
 
@@ -2681,7 +2859,13 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 
 ### OvalTube {#primitives3d-oval-tube}
 
-Compose an exact ellipse extrusion with an inward native shell. Width must exceed depth, and wall must be below the minimum radius of curvature. Use Tube for equal diameters.
+Create a hollow section with an elliptical outer cross-section and a constant inward wall thickness. Both ends are open along Z.
+
+**Dimensions.** Width and depth are the full outer dimensions along X and Y. Width must exceed depth; use Tube for a circular section. All dimensions must be positive.
+
+The wall thickness must be less than the smallest radius of curvature of the outer ellipse, calculated as depth² / (2 × width). This prevents the inward offset from collapsing at the ends of the major axis. The inner boundary is an inward offset of the ellipse, not a smaller ellipse.
+
+**Origin.** Anchor selects a point on the outer bounding box as the local origin.
 
 
 ```python
@@ -2690,7 +2874,7 @@ OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER)
 
 **Usage**
 
-Create a hollow section.
+Create an elliptical tube with constant wall thickness.
 
 ```python
 from cbpf import OvalTube
@@ -2704,13 +2888,13 @@ model = OvalTube(60, 40, 2, 30)
 | depth | Scalar | mm | Required | Outer Y dimension.  |
 | wall | Scalar | mm | Required | Positive wall thickness.  |
 | h | Scalar | mm | Required | Axial length.  |
-| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Outer bounds datum at the authored origin.  |
+| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 
-**Returns:** Shape. One hollow solid with editable native history.
+**Returns:** Shape. One hollow solid with editable dimensions.
 
 **Complete examples**
 
-**OvalTube example**
+**Elliptical tube**
 
 ```python
 from cbpf import OvalTube
@@ -2730,7 +2914,13 @@ model = OvalTube(60, 40, 2, 30)
 
 ### RectTube {#primitives3d-rect-tube}
 
-Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.
+Create a hollow rectangular section with sharp corners, constant wall thickness and openings at both ends.
+
+**Dimensions.** Width and depth are the outer dimensions along X and Y. The length h is measured along Z. All dimensions must be positive, and the wall thickness must be less than half the smaller outer dimension.
+
+For an 80 × 50 mm section with a 2 mm wall, the opening measures 76 × 46 mm. The outside dimensions are unchanged by forming the wall inward.
+
+**Origin.** Anchor selects a point on the outer bounding box as the local origin.
 
 
 ```python
@@ -2739,7 +2929,7 @@ RectTube(width, depth, wall, h, *, anchor=Anchor.CENTER)
 
 **Usage**
 
-Create a hollow section.
+Create a rectangular tube with both ends open.
 
 ```python
 from cbpf import RectTube
@@ -2753,13 +2943,13 @@ model = RectTube(80, 50, 2, 30)
 | depth | Scalar | mm | Required | Outer Y dimension.  |
 | wall | Scalar | mm | Required | Positive wall thickness.  |
 | h | Scalar | mm | Required | Axial length.  |
-| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Outer bounds datum at the authored origin.  |
+| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 
-**Returns:** Shape. One hollow solid with editable native history.
+**Returns:** Shape. One hollow solid with editable dimensions.
 
 **Complete examples**
 
-**RectTube example**
+**Rectangular tube**
 
 ```python
 from cbpf import RectTube
@@ -2779,7 +2969,13 @@ model = RectTube(80, 50, 2, 30)
 
 ### Sphere {#primitives3d-sphere}
 
-Create a sphere centered on the local XYZ origin with a finite positive radius in millimeters. Supply exactly one of legacy radius (positional or keyword), r or d. Sphere(10), Sphere(radius=10), Sphere(r=10) and Sphere(d=20) are equivalent. No change to positional semantics. Anchor selects a bounds datum, which may be outside the curved surface. The sphere has no orientation axis. Dimensions may be literal or symbolic with any constructor anchor. The selected bounds datum remains invariant when editable dimensions change; native coordinates preserve the dimension dependencies.
+Create a sphere. Specify exactly one of radius, r or d. The radius or diameter must be finite and greater than zero, in millimeters.
+
+Sphere(10), Sphere(radius=10), Sphere(r=10) and Sphere(d=20) all describe a sphere with a radius of 10 mm.
+
+**Origin.** By default, the origin is at the center of the sphere. Anchor selects a point on the XYZ bounding box, which may lie outside the spherical surface. A sphere does not have a preferred axis.
+
+**Resizing.** Dimensions can be numbers or parameter expressions. The selected bounding-box point remains fixed when dimensions change and placement remains unchanged. The position retains its dependency on the dimension parameters.
 
 
 ```python
@@ -2798,13 +2994,13 @@ model = Sphere(10)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| radius | Scalar &#124; None | mm | None | Legacy positional or keyword radius, finite and positive.  |
+| radius | Scalar &#124; None | mm | None | Radius, supplied positionally or by keyword; finite and positive.  |
 | r | Scalar &#124; None | mm | None | Positive radius; alternative to radius and d.  |
 | d | Scalar &#124; None | mm | None | Positive diameter; alternative to radius and r.  |
-| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Bounds datum placed at the local origin.  |
-| name | str &#124; None | — | None | Optional authored body name.  |
+| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box placed at the local origin.  |
+| name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A new solid shape without backend execution.
+**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
 
 **Complete examples**
 
@@ -2859,7 +3055,15 @@ Sphere(d=20)
 
 ### TaperedBox {#primitives3d-tapered-box}
 
-The transition is measured from the bottom. The inset is the inward offset of each side at the top. Compose a straight extrusion and a native tapered extrusion joined to the exact lower body.
+Create a rectangular solid with a constant cross-section at the bottom and four inward-sloping sides above a specified height.
+
+**Dimensions.** Length and width describe the lower section along X and Y. Height is the total dimension along Z. The transition from_z is measured upward from the bottom, regardless of the selected anchor. It must lie strictly between zero and height.
+
+Inset is the inward offset of each side at the top. It must be positive and less than half the smaller of length and width. The top dimensions are length − 2 × inset and width − 2 × inset.
+
+For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain the full cross-section, and the top measures 50 × 30 mm.
+
+**Origin.** Anchor selects a point on the outer bounding box as the local origin. The two sections form one solid.
 
 
 ```python
@@ -2883,14 +3087,14 @@ model = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name="Dr
 | height | Scalar | mm | Required | Total height.  |
 | from_z | Scalar | mm | Required | Transition height from the bottom.  |
 | inset | Scalar | mm | Required | Top inset per side.  |
-| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Outer bounds datum.  |
+| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 | name | str &#124; None | — | None | Optional body name.  |
 
-**Returns:** Shape. One editable native solid.
+**Returns:** Shape. One solid with editable dimensions.
 
 **Complete examples**
 
-**TaperedBox example**
+**Rectangular solid with tapered top**
 
 ```python
 from cbpf import Anchor, TaperedBox
@@ -2913,7 +3117,13 @@ model = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name="Dr
 
 ### ThreadedHole {#primitives3d-threaded-hole}
 
-Create a native tapped hole; cosmetic unless modeled. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair, or omit both for the standard drill. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.
+Define a tapped hole using a thread designation such as M6. The standard drill diameter is selected from the thread designation when neither d nor r is supplied. To specify a different drill diameter, supply exactly one of d and r.
+
+**Thread.** The default thread is right-handed. Specify thread_depth to set a separate positive thread length; for a blind hole it must not exceed the drill depth. By default the thread is represented as a cosmetic thread rather than a physical helical groove. Set modeled=True to request the groove. The ease_out option controls its runout and requires modeled=True; specify a positive length or the supported standard or short option.
+
+**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.
+
+**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.
 
 
 ```python
@@ -2922,7 +3132,7 @@ ThreadedHole(*, thread, d=None, r=None, depth=None, through_all=None, direction=
 
 **Usage**
 
-Drill the named plate.
+Create the hole in a 10 mm thick plate.
 
 ```python
 from cbpf import Box, ThreadedHole, Vector
@@ -2934,22 +3144,22 @@ model = Box(60, 40, 10, name="Plate") + ThreadedHole(
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| thread | str | — | Required | Native standard designation.  |
+| thread | str | — | Required | Thread designation, for example M6.  |
 | d | Scalar &#124; None | — | None | Drill diameter in mm; alternative to r.  |
 | r | Scalar &#124; None | — | None | Drill radius in mm; alternative to d.  |
 | depth | Scalar &#124; None | — | None | Positive blind drill depth in mm.  |
-| through_all | bool &#124; None | — | None | True for through-all. Omit both extent arguments for through-all; False requires a positive depth. Do not combine True with depth.  |
-| direction | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) &#124; None | — | None | Optional drilling direction. If omitted, the receiving surface determines the inward direction at execution.  |
-| hand | Literal&#91;'right', 'left'&#93; | — | right | Thread handedness.  |
+| through_all | bool &#124; None | — | None | True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.  |
+| direction | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) &#124; None | — | None | Drilling direction. If omitted, the receiving surface determines the inward direction.  |
+| hand | Literal&#91;'right', 'left'&#93; | — | right | Right-handed or left-handed thread.  |
 | thread_depth | Scalar &#124; None | — | None | Optional independent thread depth in mm.  |
 | modeled | bool | — | False | Cut a physical thread groove.  |
-| ease_out | Scalar &#124; Literal&#91;'standard', 'short'&#93; &#124; None | — | None | Modeled groove runout length or standard option.  |
+| ease_out | Scalar &#124; Literal&#91;'standard', 'short'&#93; &#124; None | — | None | Positive groove runout length in mm, or the standard or short option; requires modeled=True.  |
 
-**Returns:** Hole. A hole operation awaiting placement.
+**Returns:** Hole. A hole definition that must be positioned before it is applied to a body.
 
 **Complete examples**
 
-**hole_threaded**
+**Tapped hole**
 
 ```python
 from cbpf import Box, ThreadedHole, Vector
@@ -2974,7 +3184,15 @@ model = Box(60, 40, 10, name="Plate") + ThreadedHole(
 
 ### Torus {#primitives3d-torus}
 
-A native ring torus around Z. Both dimensions are radii, with 0 &lt; minor &lt; major. Use rotate to change orientation. The anchor selects the Cartesian bounds. Literal and symbolic dimensions retain the anchor during parameter edits. Relative datum attachment is not yet qualified for this primitive.
+Create a ring-shaped solid with a circular cross-section around the Z axis.
+
+**Dimensions.** The major radius is the distance from the axis to the center of the circular cross-section. The minor radius is the radius of that cross-section. Both are in millimeters, and the minor radius must be greater than zero and smaller than the major radius.
+
+**Orientation and origin.** Use rotate to change the orientation. Anchor selects the origin from the XYZ bounding box.
+
+**Resizing.** Dimensions can be numbers or parameter expressions. The selected anchor remains fixed during dimension changes.
+
+**Limitations.** Attachment to another body using a relative datum has not yet been verified for this shape.
 
 
 ```python
@@ -2995,10 +3213,10 @@ model = Torus(major=30, minor=5)
 | --- | --- | --- | --- | --- |
 | major | Scalar | mm | Required | Radius from axis to tube center.  |
 | minor | Scalar | mm | Required | Positive tube radius smaller than major.  |
-| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Bounds datum.  |
-| name | str &#124; None | — | None | Optional authored body name.  |
+| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box placed at the local origin.  |
+| name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A new solid shape without backend execution.
+**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
 
 **Complete examples**
 
@@ -3025,7 +3243,11 @@ Torus(major=30, minor=5)
 
 ### Tube {#primitives3d-tube}
 
-Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.
+Create a round hollow section with a constant wall thickness and both ends open. The outer diameter and axial length define the outside of the tube; the wall thickness is measured radially inward.
+
+**Dimensions.** All dimensions are in millimeters and must be positive. The wall thickness must be less than half the outer diameter. For example, an outer diameter of 40 mm and a wall thickness of 2 mm give an inner diameter of 36 mm.
+
+**Axis and origin.** Select Axis.X, Axis.Y or Axis.Z to orient the tube. Anchor selects a point on the outer bounding box as the local origin. The wall is formed inward without changing the outside dimensions or the selected origin.
 
 
 ```python
@@ -3034,7 +3256,7 @@ Tube(*, d, wall, h, axis=Axis.Z, anchor=Anchor.CENTER)
 
 **Usage**
 
-Create a hollow section.
+Create a circular tube with both ends open.
 
 ```python
 from cbpf import Tube
@@ -3048,13 +3270,13 @@ model = Tube(d=40, wall=2, h=30)
 | wall | Scalar | mm | Required | Radial wall thickness.  |
 | h | Scalar | mm | Required | Axial length.  |
 | axis | [Axis](#geometry-axis) | — | Axis.Z | Principal cylinder axis.  |
-| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Outer bounds datum at the authored origin.  |
+| anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 
-**Returns:** Shape. One hollow solid with editable native history.
+**Returns:** Shape. One hollow solid with editable dimensions.
 
 **Complete examples**
 
-**Tube example**
+**Circular tube**
 
 ```python
 from cbpf import Tube
@@ -3076,7 +3298,9 @@ model = Tube(d=40, wall=2, h=30)
 
 ### chain {#sketch-chain}
 
-Only one standalone unmixed sketch chain; no explicit origin or rotation. Start inside the Sketch context.
+Start an open chain at the specified local XY coordinates in millimeters, inside an active, empty standalone sketch.
+
+Append connected straight lines and supported tangent arcs using line_to and tangent_arc_to. Call finish before leaving the with block. The sketch may contain only one open chain; it cannot contain other curves or patterns. Use a standard plane without explicit origin or rotation.
 
 
 ```python
@@ -3108,7 +3332,7 @@ model = contour.contour_flange(
 | --- | --- | --- | --- | --- |
 | start | tuple&#91;Scalar, Scalar&#93; | — | Required | Initial local XY point in mm.  |
 
-**Returns:** SketchChain. The authored SketchChain result.
+**Returns:** SketchChain. The active chain for appending more segments.
 
 **Complete examples**
 
@@ -3146,7 +3370,9 @@ model = contour.contour_flange(
 
 ### finish {#sketch-chain-finish}
 
-Complete inside the active Sketch context. The first and last points must differ; no closing segment is inserted.
+Complete the chain while its sketch is active. The starting and ending points must be different. No line is added to close the contour.
+
+The resulting OpenSketchChain can be used after the sketch is completed, for example to define a sheet-metal contour flange.
 
 
 ```python
@@ -3177,7 +3403,7 @@ model = contour.contour_flange(
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** OpenSketchChain. The authored OpenSketchChain result.
+**Returns:** OpenSketchChain. The completed open chain.
 
 **Complete examples**
 
@@ -3215,7 +3441,9 @@ model = contour.contour_flange(
 
 ### line_to {#sketch-chain-line-to}
 
-Preserve the authored absolute endpoint. The segment begins at the preceding endpoint.
+Draw a straight segment from the current endpoint to the specified absolute local XY endpoint in millimeters. The segment must have nonzero length. Endpoint coordinates can contain parameter expressions.
+
+The returned chain is the same chain, ready for another segment or finish.
 
 
 ```python
@@ -3247,7 +3475,7 @@ model = contour.contour_flange(
 | --- | --- | --- | --- | --- |
 | end | tuple&#91;Scalar, Scalar&#93; | — | Required | Absolute local XY endpoint in mm.  |
 
-**Returns:** SketchChain. The authored SketchChain result.
+**Returns:** SketchChain. The active chain for appending more segments.
 
 **Complete examples**
 
@@ -3285,7 +3513,9 @@ model = contour.contour_flange(
 
 ### tangent_arc_to {#sketch-chain-tangent-arc-to}
 
-The preceding segment must be straight. The endpoint must be fixed numeric geometry; the arc starts at the preceding line endpoint.
+Draw a circular arc beginning at the current endpoint, tangent to the preceding straight line, and ending at the specified absolute local XY point in millimeters.
+
+The preceding segment must be a line. The new endpoint must be fixed numeric coordinates and must differ from the arc start. Return the same chain for further segments or finish.
 
 
 ```python
@@ -3317,7 +3547,7 @@ model = contour.contour_flange(
 | --- | --- | --- | --- | --- |
 | end | tuple&#91;Scalar, Scalar&#93; | — | Required | Fixed local XY endpoint in mm.  |
 
-**Returns:** SketchChain. The authored SketchChain result.
+**Returns:** SketchChain. The active chain for appending more segments.
 
 **Complete examples**
 
@@ -3355,7 +3585,13 @@ model = contour.contour_flange(
 
 ### circular_pattern {#sketch-circular-pattern}
 
-Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. The original is included. Full rotations divide the angle by count; partial rotations divide it by count minus one. Center is fixed XY.
+Create a circular pattern of earlier geometry in the same sketch. Count includes the original and must evaluate to an integer from 2 to 500. The center is a fixed local XY point; by default it is the sketch origin.
+
+**Angle.** Specify a nonzero signed angular extent in degrees, with magnitude at most 360. For a full circle, the angle between copies is 360 degrees divided by count. For a partial circle, divide the specified extent by count minus one, so the first and last instances span the full extent. For example, four instances over 360 degrees are spaced 90 degrees apart; four over 180 degrees are spaced 60 degrees apart.
+
+**Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
+
+The returned pattern includes the original geometry and its copies.
 
 
 ```python
@@ -3384,13 +3620,13 @@ model = plate - sketch.extrude(through_all=True)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
-| count | Scalar | — | Required | Original-inclusive count.  |
+| count | Scalar | — | Required | Number of instances including the original.  |
 | center | tuple&#91;float, float&#93; &#124; None | — | None | Fixed local center; omitted means origin.  |
 | angle | Scalar | — | 360 | Signed angular extent in degrees.  |
 | alignment | str | — | start | Source alignment.  |
 | reversed | bool | — | False | Reverse direction.  |
 
-**Returns:** SketchPattern. Owner-local source and generated curves for later sketch operations.
+**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
 
 **Complete examples**
 
@@ -3426,7 +3662,13 @@ model = plate - sketch.extrude(through_all=True)
 
 ### exclude {#sketch-exclude}
 
-Select exact normal disk regions from a rectangular single-circle grid. Indices are zero-based in the initial grid along authored directions. This selects fixed native curve identities, not pattern suppression. Newly generated positions are not added after edits. Deleting selected curves can invalidate the extrusion.
+Choose every circular region in the initial grid except the positions listed in indices.
+
+The grid must be a rectangular pattern of one circle. Indices (i, j) are zero-based positions in the original grid, along the specified local pattern directions.
+
+The selection identifies the circular regions to extrude. It does not remove or suppress curves in the sketch. Pass the result to the profiles argument of Sketch.extrude.
+
+**Parameter changes.** The selected regions are fixed to the initial set of curves. New grid positions created by a count change are not automatically included. Deleting a selected curve can invalidate the extrusion.
 
 
 ```python
@@ -3464,11 +3706,11 @@ model = plate - sketch.extrude(through_all=True, profiles=grid.exclude([(0, 0), 
 | --- | --- | --- | --- | --- |
 | indices | list&#91;tuple&#91;int, int&#93;&#93; | — | Required | Initial grid positions.  |
 
-**Returns:** SketchProfileSelection. Owner-local profile selection for Sketch.extrude.
+**Returns:** SketchProfileSelection. Selected regions for Sketch.extrude in the same sketch.
 
 **Complete examples**
 
-**profile_grid_exclude**
+**Cut the grid except selected circular regions**
 
 ```python
 from cbpf import Box, Circle2D, Faces, Sketch, cadmath
@@ -3510,7 +3752,9 @@ model = plate - sketch.extrude(
 
 ### line {#sketch-line}
 
-Reuse the open chain lifecycle. Finish inside the standalone Sketch context and consume the exact completed sketch in a native fold.
+Create an open chain consisting of one straight segment from start to end. Both points are absolute local XY coordinates in millimeters and must differ.
+
+This is equivalent to starting a chain, appending one line and finishing it. Complete the standalone Sketch before using the returned line as the fold line of a sheet-metal body.
 
 
 ```python
@@ -3540,11 +3784,11 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 | start | tuple&#91;Scalar, Scalar&#93; | — | Required | Initial local XY point in mm.  |
 | end | tuple&#91;Scalar, Scalar&#93; | — | Required | Final local XY point in mm.  |
 
-**Returns:** OpenSketchChain. The exact finished owner-local line.
+**Returns:** OpenSketchChain. The completed open line.
 
 **Complete examples**
 
-**Native fold**
+**Sheet-metal fold**
 
 ```python
 from cbpf import Rectangle2D, Sketch
@@ -3575,7 +3819,15 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 
 ### linear_pattern {#sketch-linear-pattern}
 
-Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Count includes the original. Count and pitch may be symbolic. Direction is local to the sketch, independent of its world plane. Axis.X and Axis.Y are principal directions; Vector(x, y, 0) permits arbitrary nonzero in-plane directions. Alignment locates the original. For a two-direction grid use rectangular_pattern instead. With auto_suppress=True, a later zero count suppresses the exclusive applied cut and a positive count restores it. Initial count must be positive. Supports a final ordinary cut or an eligible pre-fold sheet cut only; mixed sketches, chained patterns and explicit profile selections are rejected.
+Create a row of equally spaced copies of earlier geometry in the same sketch. Count includes the original and must initially evaluate to an integer from 1 to 500. Spacing is the nonzero pitch between adjacent instances, in millimeters. Both count and pitch may contain parameter expressions.
+
+**Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions.
+
+**Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
+
+**Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression.
+
+The returned pattern includes the original geometry and its copies.
 
 
 ```python
@@ -3626,14 +3878,14 @@ model = plate - sketch.extrude(through_all=True)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
-| count | Scalar | — | Required | Original-inclusive number of instances.  |
+| count | Scalar | — | Required | Number of instances including the original.  |
 | spacing | Scalar | — | Required | Pitch in mm.  |
 | direction | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) | — | Axis.X | Local in-plane direction.  |
 | alignment | str | — | start | Start (default), center or end position of the original.  |
 | reversed | bool | — | False | Reverse the row direction.  |
 | auto_suppress | bool | — | False | Suppress the exclusive applied cut when a later count becomes zero.  |
 
-**Returns:** SketchPattern. Owner-local source and generated curves for later sketch operations.
+**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
 
 **Complete examples**
 
@@ -3674,7 +3926,11 @@ model = plate - sketch.extrude(through_all=True)
 
 ### mirror {#sketch-mirror}
 
-Creates constrained copies across local Axis.X or Axis.Y. Source geometry and generated curves remain distinct. The returned handle refers only to the reflected copies; a linear, rectangular or circular pattern handle includes its original source. Mirroring an earlier mirror therefore does not mirror the earlier original again. Native chained operations bind initial observed curve identities; newly added instances after count edits are not implied.
+Reflect earlier geometry in the same sketch across its local X or Y axis. The reflected curves are linked to the source by symmetry constraints, and the original curves remain in the sketch.
+
+The returned pattern refers only to the reflected copies. Unlike a linear, rectangular or circular pattern, it excludes the original source. Mirroring the result of an earlier mirror therefore does not mirror that earlier original again.
+
+**Parameter changes.** When a mirror or another pattern uses an earlier pattern, it refers to that pattern's initial set of curves. Curves newly created by a later count change are not automatically included.
 
 
 ```python
@@ -3683,7 +3939,7 @@ sketch.mirror(source, axis)
 
 **Usage**
 
-Mirror sketch curves with native symmetry constraints.
+Create linked reflected sketch curves.
 
 ```python
 from cbpf import Axis, Box, Circle2D, Faces, Sketch
@@ -3704,11 +3960,11 @@ model = plate - sketch.extrude(through_all=True)
 | source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
 | axis | [Axis](#geometry-axis) | — | Required | Local X or Y axis.  |
 
-**Returns:** SketchPattern. Owner-local reflected copies for later sketch operations.
+**Returns:** SketchPattern. The reflected curves for subsequent sketch operations.
 
 **Complete examples**
 
-**Mirror sketch curves with native symmetry constraints.**
+**Create linked reflected sketch curves.**
 
 ```python
 from cbpf import Axis, Box, Circle2D, Faces, Sketch
@@ -3739,7 +3995,17 @@ model = plate - sketch.extrude(through_all=True)
 
 ### rectangular_pattern {#sketch-rectangular-pattern}
 
-Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Count=(nx, ny) follows local X/Y of the existing Sketch plane. Counts include the original and may be symbolic. A scalar spacing uses the same pitch in both directions; spacing=(dx, dy) sets unequal pitches. Alignment and reversal accept a shared value or an X/Y pair. For one direction use linear_pattern. Later operations bind initial curves. suppress omits selected generated circle instances via construction geometry. Initial zero-based indices increase along the authored local directions. Surviving instances retain construction across native edits. Deleted and recreated instances lose suppression. Seed suppression and chaining a suppressed grid are rejected. This is not a dynamic complement.
+Create a grid of copies of earlier geometry in the same sketch. Count=(nx, ny) gives the number of instances along the sketch's local X and Y directions. Both include the original position, may contain parameter expressions and must initially be positive integers. The total must not exceed 500.
+
+**Spacing.** A scalar spacing sets the same pitch in both directions. Use spacing=(dx, dy) for different pitches. Pitches are nonzero distances in millimeters.
+
+**Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. Alignment and reversal can each be supplied once for both axes or as an X/Y pair.
+
+**Omitting instances.** Use suppress with a list of zero-based (i, j) indices to change selected generated circles to construction geometry. Indices refer to the initial grid along the specified directions. The original circle cannot be suppressed, and a suppressed grid cannot be chained into another pattern.
+
+Surviving instances retain their construction status when parameters change. Deleted and later recreated instances lose that status. Suppression is not a dynamic complement of the selected positions. Later pattern operations refer to the initial set of curves.
+
+The returned pattern includes the original geometry and its copies.
 
 
 ```python
@@ -3776,13 +4042,13 @@ model = plate - sketch.extrude(through_all=True)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
-| count | tuple&#91;Scalar, Scalar&#93; | — | Required | Original-inclusive counts along local X and Y.  |
+| count | tuple&#91;Scalar, Scalar&#93; | — | Required | Counts along local X and Y including the original.  |
 | spacing | Scalar &#124; tuple&#91;Scalar, Scalar&#93; | — | Required | Shared pitch or X/Y pitches in mm.  |
 | alignment | str &#124; tuple&#91;str, str&#93; | — | start | Shared or X/Y original alignment.  |
 | reversed | bool &#124; tuple&#91;bool, bool&#93; | — | False | Shared or X/Y reversal.  |
 | suppress | list&#91;tuple&#91;int, int&#93;&#93; &#124; None | — | None | Initial generated circle positions to suppress.  |
 
-**Returns:** SketchPattern. Owner-local source and generated curves for later sketch operations.
+**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
 
 **Complete examples**
 
@@ -3826,7 +4092,13 @@ model = plate - sketch.extrude(through_all=True)
 
 ### select {#sketch-select}
 
-Select exact normal disk regions from a rectangular single-circle grid. Indices are zero-based in the initial grid along authored directions. This selects fixed native curve identities, not pattern suppression. Newly generated positions are not added after edits. Deleting selected curves can invalidate the extrusion.
+Choose the circular regions at the specified initial grid indices. Other regions are not selected.
+
+The grid must be a rectangular pattern of one circle. Indices (i, j) are zero-based positions in the original grid, along the specified local pattern directions.
+
+The selection identifies the circular regions to extrude. It does not remove or suppress curves in the sketch. Pass the result to the profiles argument of Sketch.extrude.
+
+**Parameter changes.** The selected regions are fixed to the initial set of curves. New grid positions created by a count change are not automatically included. Deleting a selected curve can invalidate the extrusion.
 
 
 ```python
@@ -3864,11 +4136,11 @@ model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (
 | --- | --- | --- | --- | --- |
 | indices | list&#91;tuple&#91;int, int&#93;&#93; | — | Required | Initial grid positions.  |
 
-**Returns:** SketchProfileSelection. Owner-local profile selection for Sketch.extrude.
+**Returns:** SketchProfileSelection. Selected regions for Sketch.extrude in the same sketch.
 
 **Complete examples**
 
-**profile_grid_select**
+**Cut only two selected circular regions**
 
 ```python
 from cbpf import Box, Circle2D, Faces, Sketch, cadmath
@@ -3908,7 +4180,19 @@ model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (
 
 ### Sketch {#sketch-sketch}
 
-Collect ordered 2D geometry on a named plane. Sketch coordinates are local to the selected plane. A cardinal Shape datum supplies a construction frame; Shape.face(Faces.TOP) supplies an actual native support. Face sketch coordinates use the native attachment frame. No implicit modification or Boolean. For finite standard-plane extrusions, the normal-axis cap datums retain the authored scalar extent: XY top/bottom, XZ front/back, YZ right/left. A historical cap remains owned by the original extrusion when a later finite join or cut modifies the exact same material history. It does not select a current outer face. Single unpatterned rectangle, rounded rectangle and circle extrusions also retain exact side extrema. Literal rigid rotation carries the authored cardinal frame with the body. For extrusion-derived unions of supported operands with matching support normals, the current datum uses the exact symbolic outer support of both operands. Arbitrary contour sides, symbolic angular bases and general cut extrema remain unsupported. Entities can be changed only inside their active owner; the sketch freezes on exit. No solid is produced. Standard-plane offset follows the right-handed normal (XZ normal is -Y). Reusable transformed Plane values retain authored XYZ moves and rotation dependencies; do not combine them with the legacy offset, origin or rotation keywords. Explicit origin is an owner-local XYZ length tuple; rotation is a fixed XYZ degree tuple applied X then Y then Z about that origin. Both require a standard plane and zero offset. Explicit frames support sketch, finite extrusion and revolution with fixed rotation and a coplanar axis. Loft and path patterns are deferred.
+Use Sketch with a Python with statement to collect planar curves in a local coordinate system. The sketch may contain profiles, lines or supported pattern operations. It does not create a solid or modify another body until a modeling operation is applied.
+
+**Sketch lifetime.** Create and change the entities inside the with block. Leaving the block successfully completes the sketch. A completed sketch cannot be modified or opened again. Do not nest sketch contexts.
+
+**Plane.** Use Plane.XY, Plane.XZ or Plane.YZ, a ConstructionPlane, a named body reference or a Face. All curve coordinates are local to the selected plane. A standard-plane offset moves the sketch along its positive normal; for XZ this is the negative Y direction. A body reference supplies its coordinate system, whereas a Face attaches the sketch to an actual planar face in SolidCraft.
+
+**Extruded body references.** For finite standard-plane extrusions, the original extent determines the cap references: top and bottom for XY, front and back for XZ, and right and left for YZ. A reference taken from an earlier extrusion retains its original extent and orientation after a later finite join or cut on the same body. It does not automatically select a new exterior face.
+
+Single unpatterned rectangle, rounded rectangle and circle extrusions also support exact side references. Fixed rotations carry the reference coordinate system with the body. For supported joined extrusions with matching support normals, the current outer reference follows the outer extent of both operands. Arbitrary contour-side references, parameter-dependent angular reference frames and general extreme points after cuts are not supported.
+
+**Custom planes.** A reusable ConstructionPlane retains its translations and rotations, including parameter dependencies. Do not combine it with offset, origin or rotation. Alternatively, specify an explicit origin in owning XYZ coordinates and a fixed rotation tuple in degrees, applied X then Y then Z about that origin. These keywords require a standard plane and zero offset.
+
+Explicit coordinate systems support sketching, finite extrusion and revolution around a coplanar axis with fixed rotation. Loft and path patterns remain outside this supported scope.
 
 
 ```python
@@ -3917,7 +4201,7 @@ Sketch(name='Sketch', plane=Plane.XY, *, offset=0, origin=None, rotation=None)
 
 **Usage**
 
-Author one plate sketch.
+Draw a rectangular plate with two circular holes.
 
 ```python
 from cbpf import Circle2D, Plane, Rectangle2D, Sketch
@@ -3933,12 +4217,12 @@ model = sketch
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | name | str | — | Sketch | User-facing name.  |
-| plane | [Plane](#geometry-plane) &#124; [ConstructionPlane](#geometry-constructionplane) &#124; [Reference](#geometry-reference) &#124; Face | — | Plane.XY | Named plane, datum or native face reference.  |
+| plane | [Plane](#geometry-plane) &#124; [ConstructionPlane](#geometry-constructionplane) &#124; [Reference](#geometry-reference) &#124; Face | — | Plane.XY | Standard plane, construction plane, body reference or planar face.  |
 | offset | Scalar | mm | 0 | Signed standard-plane normal displacement.  |
-| origin | tuple&#91;Scalar, Scalar, Scalar&#93; &#124; None | mm | None | Explicit owner-local XYZ coordinates.  |
-| rotation | tuple&#91;float, float, float&#93; &#124; None | deg | None | Fixed owner-axis XYZ rotation.  |
+| origin | tuple&#91;Scalar, Scalar, Scalar&#93; &#124; None | mm | None | Explicit XYZ coordinates in the owning coordinate system.  |
+| rotation | tuple&#91;float, float, float&#93; &#124; None | deg | None | Fixed XYZ angles about the owning axes.  |
 
-**Returns:** Sketch. The authored object.
+**Returns:** Sketch. A completed planar sketch.
 
 **Complete examples**
 
@@ -3998,7 +4282,13 @@ model = sketch.extrude(4, name="Prism")
 
 ### align {#components-align-component}
 
-Translate the receiving occurrence only along the target normal. Retain its orientation and tangential coordinates. The child datum must belong to this exact receiving root, and the support must be another root in the active owner. A nested named group can expose a member datum using child().datum(). Editable translation uses the bounded first-placement contract.
+Translate the receiving occurrence along the target datum's normal until the two parallel datum planes coincide. Its orientation and coordinates within the plane remain unchanged.
+
+The child datum must belong to the receiving occurrence; the target must belong to another occurrence in the same active owner. A named nested assembly can expose a member datum using child().datum().
+
+This changes placement only; it creates no material union or mechanical joint.
+
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
 
 
 ```python
@@ -4018,7 +4308,7 @@ part.align(base.datum(Anchor.TOP), part.datum(Anchor.BOTTOM))
 | target | OccurrenceDatum | — | Required | Datum on another root in the current owner.  |
 | child | OccurrenceDatum | — | Required | Exact datum belonging to the receiver.  |
 
-**Returns:** Component. The same placed occurrence handle.
+**Returns:** Component. The same occurrence with its updated placement.
 
 **Complete examples**
 
@@ -4054,7 +4344,13 @@ with Assembly("Fixture") as model:
 
 ### align {#components-align-occurrence}
 
-Translate the receiving occurrence only along the target normal. Retain its orientation and tangential coordinates. The child datum must belong to this exact receiving root, and the support must be another root in the active owner. A nested named group can expose a member datum using child().datum(). Editable translation uses the bounded first-placement contract.
+Translate the receiving occurrence along the target datum's normal until the two parallel datum planes coincide. Its orientation and coordinates within the plane remain unchanged.
+
+The child datum must belong to the receiving occurrence; the target must belong to another occurrence in the same active owner. A named nested assembly can expose a member datum using child().datum().
+
+This changes placement only; it creates no material union or mechanical joint.
+
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
 
 
 ```python
@@ -4074,7 +4370,7 @@ linked.align(base.datum(Anchor.TOP), linked.datum(Anchor.BOTTOM))
 | target | OccurrenceDatum | — | Required | Datum on another root in the current owner.  |
 | child | OccurrenceDatum | — | Required | Exact datum belonging to the receiver.  |
 
-**Returns:** Occurrence. The same placed occurrence handle.
+**Returns:** Occurrence. The same occurrence with its updated placement.
 
 **Complete examples**
 
@@ -4110,7 +4406,11 @@ with Assembly("Fixture") as model:
 
 ### Assembly {#components-assembly}
 
-Collect only component occurrences and nested assemblies in a named owner. No implicit material union or mechanical joint is created. Named assemblies use existing component placement and linked-copy behavior. Adding sibling components or assemblies produces an unnamed selection; addition chains do not introduce a native folder for each operator. Name a reusable assembly through an explicit scope or the assembly decorator before moving or copying the whole group.
+Use an Assembly context to collect component occurrences and nested assemblies under one name. Their geometry remains separate; neither Boolean union nor mechanical joints are created automatically.
+
+**Hierarchy.** Adding sibling components or assemblies creates an unnamed selection. A chain of additions remains flat rather than creating a separate assembly for each +. Named assemblies preserve their hierarchy.
+
+To move or copy a group as one reusable unit, define a named assembly with a context or the assembly decorator. Named assemblies support the same placement and linked-copy operations as components.
 
 
 ```python
@@ -4135,7 +4435,7 @@ with Assembly("Frame") as model:
 | name | str | — | Required | User-facing assembly definition name.  |
 | occurrence_name | str &#124; None | — | None | Optional first occurrence label.  |
 
-**Returns:** Assembly. Named assembly owner.
+**Returns:** Assembly. The named assembly definition.
 
 **Complete examples**
 
@@ -4166,7 +4466,11 @@ with Assembly("Frame") as model:
 
 ### assembly {#components-assembly-decorator}
 
-Decorate a class with build() that authors local component occurrences. Return None, a single local member, or the complete local composition. The named assembly is a reusable hierarchy boundary. It can contain other named assemblies, and it does not create mechanical joints automatically. Explicit selected local and imported factories share component parameter binding; child defaults stay fixed unless explicitly published. The callable factory also exposes instance() for reusable definitions and immutable with_material()/with_appearance() variants. Each instance starts at identity; copy() retains its source pose. Reuse is local to the authored owner. Presentation defaults do not override independently owned child geometry.
+Decorate a class whose build() creates local component occurrences. Return None to retain the local members, return one local member, or return their complete local composition. The resulting named assembly is a reusable hierarchy that may contain other named assemblies. It does not create mechanical joints automatically.
+
+**Parameters.** Explicitly selected local and imported factories use the component root parameter binding. Child defaults remain fixed unless explicitly published.
+
+**Reuse and variants.** The callable factory also exposes instance(), with_material() and with_appearance(). Reuse compatible definitions within the same owning context with instance(); each occurrence starts at the origin without rotation. Use copy() to inherit an existing occurrence's pose. Presentation variants are separate callable factories, and their defaults do not override independently owned child geometry.
 
 
 ```python
@@ -4241,7 +4545,11 @@ model = Frame()
 
 ### at {#components-at-component}
 
-Set the absolute origin; preserve orientation unless explicitly supplied. The component definition remains unchanged; returns the same handle. Editable length expressions require the first placement of an identity occurrence. Fixed dimensioned constants are also accepted; later symbolic composition is deferred.
+Set the occurrence origin to the specified XYZ coordinates in millimeters, measured in the parent coordinate system. Omitted coordinates are zero. Without rotation, preserve the current orientation. Otherwise supply an absolute XYZ rotation tuple in degrees.
+
+The method changes the occurrence placement, not the shared component definition, and returns the same occurrence.
+
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
 
 
 ```python
@@ -4269,12 +4577,12 @@ bracket.at(x=-120)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | Scalar | mm | 0 | X coordinate.  |
-| y | Scalar | mm | 0 | Y coordinate.  |
-| z | Scalar | mm | 0 | Z coordinate.  |
+| x | Scalar | mm | 0 | Absolute X coordinate.  |
+| y | Scalar | mm | 0 | Absolute Y coordinate.  |
+| z | Scalar | mm | 0 | Absolute Z coordinate.  |
 | rotation | tuple&#91;float, float, float&#93; &#124; None | — | None | Absolute XYZ degrees or preserve orientation.  |
 
-**Returns:** Component. The same placement handle.
+**Returns:** Component. The same occurrence with its updated placement.
 
 **Complete examples**
 
@@ -4311,7 +4619,11 @@ bracket.at(x=-120)
 
 ### at {#components-at-occurrence}
 
-Set the absolute origin; preserve orientation unless explicitly supplied. The component definition remains unchanged; returns the same handle. Editable length expressions require the first placement of an identity occurrence. Fixed dimensioned constants are also accepted; later symbolic composition is deferred.
+Set the occurrence origin to the specified XYZ coordinates in millimeters, measured in the parent coordinate system. Omitted coordinates are zero. Without rotation, preserve the current orientation. Otherwise supply an absolute XYZ rotation tuple in degrees.
+
+The method changes the occurrence placement, not the shared component definition, and returns the same occurrence.
+
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
 
 
 ```python
@@ -4339,12 +4651,12 @@ bracket.at(x=-120)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | Scalar | mm | 0 | X coordinate.  |
-| y | Scalar | mm | 0 | Y coordinate.  |
-| z | Scalar | mm | 0 | Z coordinate.  |
+| x | Scalar | mm | 0 | Absolute X coordinate.  |
+| y | Scalar | mm | 0 | Absolute Y coordinate.  |
+| z | Scalar | mm | 0 | Absolute Z coordinate.  |
 | rotation | tuple&#91;float, float, float&#93; &#124; None | — | None | Absolute XYZ degrees or preserve orientation.  |
 
-**Returns:** Occurrence. The same placement handle.
+**Returns:** Occurrence. The same occurrence with its updated placement.
 
 **Complete examples**
 
@@ -4381,7 +4693,13 @@ bracket.at(x=-120)
 
 ### attach {#components-attach-component}
 
-Use fixed local AnchorFrame values or named frames supplied by a component's anchors() method. The parent stays fixed; the receiver moves natively. Currently only explicit kind="revolute" is supported. Joint chains, copying attached assemblies, symbolic frames, topology references and explicit child placements are deferred. align and on remain geometric placement.
+Create a mechanical joint between two completed sibling occurrences. The target stays stationary during attachment and the receiving occurrence is the moving member. Specify kind="revolute" explicitly; this is the only supported joint type.
+
+**Joint frames.** Supply fixed AnchorFrame values in the local coordinate systems of the two components, or names of frames provided by their anchors() methods. Parent identifies the stationary frame; child identifies the moving frame.
+
+**Angle and limits.** Value is the initial angle in degrees. Optional limits specify the minimum and maximum permitted angles. Flip reverses the mating orientation. The joint name must be unique within its owner.
+
+Unlike align and on, attach creates a persistent revolute joint in SolidCraft. Joint chains, copying attached assemblies, parameter-dependent frames, topology references and explicitly placed moving members are not supported.
 
 
 ```python
@@ -4390,7 +4708,7 @@ component.attach(target, *, parent, child, kind, value=0, limits=None, flip=Fals
 
 **Usage**
 
-Create the original native hinge relationship.
+Create a hinge with a revolute joint.
 
 ```python
 moving.attach(
@@ -4404,17 +4722,17 @@ moving.attach(
 | target | Component &#124; Occurrence | — | Required | Stationary sibling occurrence.  |
 | parent | str &#124; [AnchorFrame](#geometry-anchorframe) | — | Required | Target component-local frame.  |
 | child | str &#124; [AnchorFrame](#geometry-anchorframe) | — | Required | Moving component-local frame.  |
-| kind | str | — | Required | Explicit revolute kind.  |
+| kind | str | — | Required | Joint type; use revolute.  |
 | value | float | — | 0 | Initial angle in degrees.  |
-| limits | tuple&#91;float, float&#93; &#124; None | — | None | Optional ordered angular limits.  |
-| flip | bool | — | False | Override native mating orientation.  |
+| limits | tuple&#91;float, float&#93; &#124; None | — | None | Optional minimum and maximum angles in degrees.  |
+| flip | bool | — | False | Reverse the mating orientation.  |
 | name | str | — | Revolute | Unique joint name.  |
 
-**Returns:** Component. The same moving occurrence handle.
+**Returns:** Component. The same moving occurrence with its joint.
 
 **Complete examples**
 
-**Native Hinge**
+**Hinge with revolute joint**
 
 ```python
 from cbpf import Anchor, AnchorFrame, Axis, Box, Cylinder, component
@@ -4478,7 +4796,13 @@ model = leaf_a + leaf_b
 
 ### attach {#components-attach-occurrence}
 
-Use fixed local AnchorFrame values or named frames supplied by a component's anchors() method. The parent stays fixed; the receiver moves natively. Currently only explicit kind="revolute" is supported. Joint chains, copying attached assemblies, symbolic frames, topology references and explicit child placements are deferred. align and on remain geometric placement.
+Create a mechanical joint between two completed sibling occurrences. The target stays stationary during attachment and the receiving occurrence is the moving member. Specify kind="revolute" explicitly; this is the only supported joint type.
+
+**Joint frames.** Supply fixed AnchorFrame values in the local coordinate systems of the two components, or names of frames provided by their anchors() methods. Parent identifies the stationary frame; child identifies the moving frame.
+
+**Angle and limits.** Value is the initial angle in degrees. Optional limits specify the minimum and maximum permitted angles. Flip reverses the mating orientation. The joint name must be unique within its owner.
+
+Unlike align and on, attach creates a persistent revolute joint in SolidCraft. Joint chains, copying attached assemblies, parameter-dependent frames, topology references and explicitly placed moving members are not supported.
 
 
 ```python
@@ -4487,7 +4811,7 @@ occurrence.attach(target, *, parent, child, kind, value=0, limits=None, flip=Fal
 
 **Usage**
 
-Create the original native hinge relationship.
+Create a hinge with a revolute joint.
 
 ```python
 moving.attach(
@@ -4501,17 +4825,17 @@ moving.attach(
 | target | Component &#124; Occurrence | — | Required | Stationary sibling occurrence.  |
 | parent | str &#124; [AnchorFrame](#geometry-anchorframe) | — | Required | Target component-local frame.  |
 | child | str &#124; [AnchorFrame](#geometry-anchorframe) | — | Required | Moving component-local frame.  |
-| kind | str | — | Required | Explicit revolute kind.  |
+| kind | str | — | Required | Joint type; use revolute.  |
 | value | float | — | 0 | Initial angle in degrees.  |
-| limits | tuple&#91;float, float&#93; &#124; None | — | None | Optional ordered angular limits.  |
-| flip | bool | — | False | Override native mating orientation.  |
+| limits | tuple&#91;float, float&#93; &#124; None | — | None | Optional minimum and maximum angles in degrees.  |
+| flip | bool | — | False | Reverse the mating orientation.  |
 | name | str | — | Revolute | Unique joint name.  |
 
-**Returns:** Occurrence. The same moving occurrence handle.
+**Returns:** Occurrence. The same moving occurrence with its joint.
 
 **Complete examples**
 
-**Linked native Hinge**
+**Linked hinge with revolute joint**
 
 ```python
 from cbpf import Anchor, AnchorFrame, Axis, Box, Cylinder, component
@@ -4575,7 +4899,9 @@ model = leaf_a + leaf_b
 
 ### child {#components-child-component}
 
-Return a read-only child path reference. Ambiguous or absent names fail. Native names and IDs are not used; no model mutation is performed.
+Find one direct child occurrence by its explicit occurrence label or, if unnamed, its unique definition name. Missing and ambiguous names are rejected.
+
+The returned ChildReference is a read-only reference to the selected occurrence within the hierarchy. Use child() again to descend through nested assemblies, or select a datum or named feature. The lookup does not modify the model and does not rely on automatically generated CAD names or identifiers.
 
 
 ```python
@@ -4666,7 +4992,9 @@ assert second.child("Right").name == "Right"
 
 ### child {#components-child-occurrence}
 
-Return a read-only child path reference. Ambiguous or absent names fail. Native names and IDs are not used; no model mutation is performed.
+Find one direct child occurrence by its explicit occurrence label or, if unnamed, its unique definition name. Missing and ambiguous names are rejected.
+
+The returned ChildReference is a read-only reference to the selected occurrence within the hierarchy. Use child() again to descend through nested assemblies, or select a datum or named feature. The lookup does not modify the model and does not rely on automatically generated CAD names or identifiers.
 
 
 ```python
@@ -4757,7 +5085,9 @@ assert second.child("Right").name == "Right"
 
 ### child {#components-child-reference}
 
-Return a read-only child path reference. Ambiguous or absent names fail. Native names and IDs are not used; no model mutation is performed.
+Find one direct child occurrence by its explicit occurrence label or, if unnamed, its unique definition name. Missing and ambiguous names are rejected.
+
+The returned ChildReference is a read-only reference to the selected occurrence within the hierarchy. Use child() again to descend through nested assemblies, or select a datum or named feature. The lookup does not modify the model and does not rely on automatically generated CAD names or identifiers.
 
 
 ```python
@@ -4848,7 +5178,13 @@ assert second.child("Right").name == "Right"
 
 ### Component {#components-component}
 
-Collect local solids and child components without implicit Boolean union. Independent native sheet roots may coexist with ordinary solids in one component; each sheet retains its own rule, history and flat pattern. One initial occurrence is created at identity placement. The optional occurrence_name is a semantic label; grounding is deferred. Optional material and appearance are defaults for directly owned final bodies.
+Use a Component context to collect solids and child components in its local coordinate system. Bodies remain independent unless you explicitly join them with a Boolean operation.
+
+A component may contain multiple sheet-metal and solid bodies. Each sheet retains its own sheet rule, operation history and flat pattern.
+
+**Placement.** The first occurrence starts at the origin with no rotation. Use occurrence_name to give it a distinct label. Grounding is not supported by this constructor.
+
+**Properties.** Optional material and appearance supply defaults for directly owned final bodies. They do not automatically change independently owned child geometry.
 
 
 ```python
@@ -4871,10 +5207,10 @@ with Component("Bracket"):
 | --- | --- | --- | --- | --- |
 | name | str | — | Required | User-facing component name.  |
 | occurrence_name | str &#124; None | — | None | Optional first occurrence label.  |
-| material | MaterialIR &#124; None | — | None | Optional immutable Material value.  |
-| appearance | str &#124; None | — | None | Optional explicit RGB default.  |
+| material | MaterialIR &#124; None | — | None | Optional default physical material.  |
+| appearance | str &#124; None | — | None | Optional default RGB appearance.  |
 
-**Returns:** Component. The authored component definition.
+**Returns:** Component. The completed component definition.
 
 **Complete examples**
 
@@ -4906,7 +5242,11 @@ Box(10, 10, 10).move(x=-50)
 
 ### ComponentProperties {#components-component-properties}
 
-Immutable complete profile. Declare properties = ComponentProperties() on a decorated model class to opt in. Factory with_properties(profile) replaces all fields; with_material, with_appearance and with_compensation each replace one. Material and appearance retain existing presentation semantics; compensation only affects dimensions explicitly adjusted by the author. No implicit child inheritance or new native parameter.
+Create an immutable profile of component properties. Declare properties = ComponentProperties() on a decorated model class to opt in.
+
+**Variants.** Factory with_properties(profile) replaces all fields. with_material, with_appearance and with_compensation each replace only one property and retain the other fields.
+
+**Geometry and appearance.** Material and appearance retain their normal presentation behavior. Compensation is a per-side dimensional correction that affects only dimensions explicitly adjusted in build(). It does not automatically modify geometry, propagate to children or introduce a CAD parameter. Omit compensation for zero correction.
 
 
 ```python
@@ -4977,7 +5317,9 @@ model = PrintedPin()
 
 ### Composition {#components-compose}
 
-Component, Occurrence and named Assembly members may be composed in their common owner. A chain of unnamed sums stays flat; named assembly boundaries remain nested. Authored copy and placement order is preserved. Raw Shapes use the separate Boolean addition operation.
+Use + to collect independent Component, Occurrence or named Assembly members within their common owning context. An addition chain of unnamed selections remains flat. Explicitly named assemblies retain their nested hierarchy.
+
+The operation preserves the defined copy and placement order. It does not join material, create a CAD group for each addition or establish a mechanical joint. Raw Shape operands use the separate Boolean addition operation.
 
 
 ```python
@@ -5010,7 +5352,7 @@ model = Frame()
 | a | Component &#124; Occurrence | — | Required | First independent occurrence or composition.  |
 | b | Component &#124; Occurrence | — | Required | Another sibling occurrence or composition.  |
 
-**Returns:** Assembly. Unnamed assembly selection, not a native group or joint.
+**Returns:** Assembly. An unnamed selection of sibling occurrences.
 
 **Complete examples**
 
@@ -5052,7 +5394,13 @@ model = Frame()
 
 ### configure {#components-configure}
 
-Configure editable parameters and named history features on a completed final component. Parameter columns can change occurrence positions. Linked occurrences share definition history; independent occurrence suppression is not supported. An independent single-Box component may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence record.
+Define named configuration rows that set editable parameters and suppress or restore named modeling features. Supply the actual Parameter and Feature references as columns, and provide row values in the same order. The active row selects the initial configuration.
+
+Use drives to define independent checkbox overrides of configured parameters. Parameter columns can also change occurrence positions.
+
+**Shared definitions.** Linked occurrences share the feature history of their component definition; suppressing each occurrence independently is not supported. An independent component consisting of one Box may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence itself.
+
+Apply the configuration to the completed final component. Only one configuration is attached to that component.
 
 
 ```python
@@ -5086,9 +5434,9 @@ model.configure(active="Medium", columns=(size_mm, pin),
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | active | str | — | Required | Default named row.  |
-| columns | tuple&#91;Parameter &#124; Feature, ...&#93; | — | Required | Exact parameter and feature handles.  |
-| rows | dict&#91;str, tuple&#91;Cell, ...&#93;&#93; | — | Required | Ordered row values.  |
-| drives | dict&#91;str, tuple&#91;Parameter, Cell&#93;&#93; &#124; None | — | None | Independent checkbox overrides.  |
+| columns | tuple&#91;Parameter &#124; Feature, ...&#93; | — | Required | Editable parameters and completed named features, in column order.  |
+| rows | dict&#91;str, tuple&#91;Cell, ...&#93;&#93; | — | Required | Named rows with one value per column.  |
+| drives | dict&#91;str, tuple&#91;Parameter, Cell&#93;&#93; &#124; None | — | None | Independent checkbox controls for parameter overrides.  |
 
 **Returns:** Component. Same completed component.
 
@@ -5204,7 +5552,9 @@ model.configure(
 
 ### copy {#components-copy}
 
-Create a separate placement sharing the existing component definition. The source occurrence pose is inherited; no geometry is rebuilt. Subsequent placement changes are independent. The label is not a native rename.
+Create a new occurrence that refers to the same component definition as the source. It starts at the source's current position and orientation; geometry is not rebuilt.
+
+Subsequent placement changes affect only the selected occurrence. Geometry edits to the shared definition affect its linked occurrences. An optional unique name identifies the occurrence in its owner without renaming the CAD component definition.
 
 
 ```python
@@ -5227,7 +5577,7 @@ third = second.copy()
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str &#124; None | — | None | Optional unique semantic occurrence name.  |
+| name | str &#124; None | — | None | Optional unique occurrence label.  |
 
 **Returns:** Occurrence. The new linked placement.
 
@@ -5261,7 +5611,9 @@ third = second.copy()
 
 ### copy {#components-copy-occurrence}
 
-Create a separate placement sharing the existing component definition. The source occurrence pose is inherited; no geometry is rebuilt. Subsequent placement changes are independent. The label is not a native rename.
+Create a new occurrence that refers to the same component definition as the source. It starts at the source's current position and orientation; geometry is not rebuilt.
+
+Subsequent placement changes affect only the selected occurrence. Geometry edits to the shared definition affect its linked occurrences. An optional unique name identifies the occurrence in its owner without renaming the CAD component definition.
 
 
 ```python
@@ -5284,7 +5636,7 @@ third = second.copy()
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str &#124; None | — | None | Optional unique semantic occurrence name.  |
+| name | str &#124; None | — | None | Optional unique occurrence label.  |
 
 **Returns:** Occurrence. The new linked placement.
 
@@ -5318,7 +5670,9 @@ third = second.copy()
 
 ### datum {#components-datum-child}
 
-Select an authored cardinal reference using Anchor.TOP, BOTTOM, LEFT, RIGHT, FRONT or BACK. A single final body is unambiguous; body= names a final local body when there is more than one. The reference preserves the exact occurrence path, not a native body name or guessed bounding box.
+Choose one of Anchor.TOP, BOTTOM, LEFT, RIGHT, FRONT or BACK to identify a reference on the final body. If the component contains one final body, no body name is needed. Otherwise supply the unique local body name.
+
+The returned OccurrenceDatum identifies the exact body and occurrence path, including any nested assembly members. It does not depend on automatically generated CAD names or a guessed assembly bounding box. Use this reference for geometric placement with align or on.
 
 
 ```python
@@ -5335,10 +5689,10 @@ datum = group.child("Base").datum(Anchor.TOP)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| anchor | [Anchor](#geometry-anchor) | — | Required | Cardinal selector on the authored body.  |
-| body | str &#124; None | — | None | Exact local body name when needed.  |
+| anchor | [Anchor](#geometry-anchor) | — | Required | Cardinal reference direction on the selected body.  |
+| body | str &#124; None | — | None | Unique final body name if more than one body exists.  |
 
-**Returns:** OccurrenceDatum. Exact authored datum with semantic occurrence path.
+**Returns:** OccurrenceDatum. A datum reference to the selected body and occurrence path.
 
 **Complete examples**
 
@@ -5374,7 +5728,9 @@ with Assembly("Fixture") as model:
 
 ### datum {#components-datum-component}
 
-Select an authored cardinal reference using Anchor.TOP, BOTTOM, LEFT, RIGHT, FRONT or BACK. A single final body is unambiguous; body= names a final local body when there is more than one. The reference preserves the exact occurrence path, not a native body name or guessed bounding box.
+Choose one of Anchor.TOP, BOTTOM, LEFT, RIGHT, FRONT or BACK to identify a reference on the final body. If the component contains one final body, no body name is needed. Otherwise supply the unique local body name.
+
+The returned OccurrenceDatum identifies the exact body and occurrence path, including any nested assembly members. It does not depend on automatically generated CAD names or a guessed assembly bounding box. Use this reference for geometric placement with align or on.
 
 
 ```python
@@ -5391,10 +5747,10 @@ datum = part.datum(Anchor.TOP)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| anchor | [Anchor](#geometry-anchor) | — | Required | Cardinal selector on the authored body.  |
-| body | str &#124; None | — | None | Exact local body name when needed.  |
+| anchor | [Anchor](#geometry-anchor) | — | Required | Cardinal reference direction on the selected body.  |
+| body | str &#124; None | — | None | Unique final body name if more than one body exists.  |
 
-**Returns:** OccurrenceDatum. Exact authored datum with semantic occurrence path.
+**Returns:** OccurrenceDatum. A datum reference to the selected body and occurrence path.
 
 **Complete examples**
 
@@ -5430,7 +5786,9 @@ with Assembly("Fixture") as model:
 
 ### datum {#components-datum-occurrence}
 
-Select an authored cardinal reference using Anchor.TOP, BOTTOM, LEFT, RIGHT, FRONT or BACK. A single final body is unambiguous; body= names a final local body when there is more than one. The reference preserves the exact occurrence path, not a native body name or guessed bounding box.
+Choose one of Anchor.TOP, BOTTOM, LEFT, RIGHT, FRONT or BACK to identify a reference on the final body. If the component contains one final body, no body name is needed. Otherwise supply the unique local body name.
+
+The returned OccurrenceDatum identifies the exact body and occurrence path, including any nested assembly members. It does not depend on automatically generated CAD names or a guessed assembly bounding box. Use this reference for geometric placement with align or on.
 
 
 ```python
@@ -5447,10 +5805,10 @@ datum = linked.datum(Anchor.TOP)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| anchor | [Anchor](#geometry-anchor) | — | Required | Cardinal selector on the authored body.  |
-| body | str &#124; None | — | None | Exact local body name when needed.  |
+| anchor | [Anchor](#geometry-anchor) | — | Required | Cardinal reference direction on the selected body.  |
+| body | str &#124; None | — | None | Unique final body name if more than one body exists.  |
 
-**Returns:** OccurrenceDatum. Exact authored datum with semantic occurrence path.
+**Returns:** OccurrenceDatum. A datum reference to the selected body and occurrence path.
 
 **Complete examples**
 
@@ -5486,7 +5844,23 @@ with Assembly("Fixture") as model:
 
 ### component {#components-decorator}
 
-Decorate a class with build(). Calling the decorated class authors a fresh Component. Return None for independent roots or the single locally authored final Shape. An explicitly selected model = Plate(...) root exposes reachable public numeric constructor arguments or plain class fields, including when Plate is imported using from module import Plate or import module followed by model = module.Plate() (including import aliases). The same root binding applies through with_material and with_appearance chains. Helper and child calls outside the selected root keep numeric inputs fixed; existing symbolic inputs stay symbolic. Inherited class fields are resolved without changing the class. Explicit Parameter inputs can publish independent child dimensions. Ordinary Python Enum members are create-time choices, including IntEnum. Defaults, overrides and constructors preserve member identity. Only the selected branch authors features; no native enum parameter is created. Optional decorator name sets the definition name; invocation name sets the occurrence label. The decorated callable also exposes instance(), with_material(Material), and with_appearance(color). Repeated instance() calls with compatible arguments and presentation in one authoring owner share one definition; every fresh occurrence starts at identity. copy() instead inherits the source pose. Ordinary Part() calls remain independent definitions. Literal types, defaults, immutable tuples, enums and symbolic binding identities are significant; mutable/custom arguments and variadic constructors are not reusable instance inputs. Explicit model = Part.instance(...) (also imported or variant roots) retains editable parameter binding. A selected standalone editable root is authored independently of any earlier fixed instance. Declare properties = ComponentProperties() on a model class to opt in to reusable property profiles. Read self.properties.compensation in build() and explicitly apply grow or shrink. Factory with_properties(profile) replaces the entire profile; with_compensation(policy) changes only the correction. Other with_* methods preserve remaining fields. No implicit geometry changes, child inheritance or additional native parameter. The selected profile is bound after __init__ and before build(). A local property variant assigned to model or called as a direct factory chain retains standalone root parameter binding. A non-opted-in model may use grouped presentation but cannot select a nonzero compensation policy. Factory presentation methods return new callable variants without building geometry or mutating the original. Factory colors accept opaque #RRGGBB and Red/Blue (case-insensitive). Completed Component methods retain their original pre-exposure behavior. Separate presentation variants are separate definitions.
+Decorate a model class with component. Calling the decorated class creates a fresh component definition. In build(), create local geometry and return None to retain independent roots, or return the single locally authored final Shape.
+
+**Model parameters.** When a factory call is explicitly selected as the model root, its reachable public numeric constructor arguments or plain class fields become editable inputs. This works for local classes, imported classes, qualified module calls and import aliases. The root binding is retained through supported presentation and property variants. Helper and child calls outside that selected root keep numeric inputs fixed; existing parameter expressions retain their dependencies. Inherited class fields are resolved without modifying the class. Explicit Parameter inputs can expose independent child dimensions.
+
+**Create-time choices.** Python Enum and IntEnum members retain their identity in defaults, overrides and constructors. Only the chosen branch creates geometry. An enum choice does not create an editable CAD parameter.
+
+**Names.** The optional decorator name sets the component definition name. The name supplied when calling the factory labels its occurrence.
+
+**Independent and linked definitions.** Ordinary Part() calls create separate definitions. Use Part.instance() to reuse a compatible definition within one owning context. Repeated compatible instance calls start each occurrence at the origin with no rotation. In contrast, copy() starts at the source occurrence's pose.
+
+Reuse depends on literal types, defaults, immutable tuples, enums, presentation properties and the identities of parameter bindings. Mutable or custom arguments and variadic constructors are not supported for instance reuse. An explicitly selected model = Part.instance(...) root also retains editable parameter binding, including imported and variant factories. That editable root is independent of earlier fixed instances.
+
+**Property profiles.** Declare properties = ComponentProperties() on the class to opt in. In build(), read self.properties.compensation and explicitly apply grow or shrink to the dimensions requiring correction. with_properties(profile) replaces the entire profile; with_compensation(policy) changes only the correction. The other with_* methods retain the remaining fields.
+
+The selected profile is bound after __init__ and before build(). Property variants assigned to model or called as a direct factory chain retain standalone root parameter binding. A class that has not opted in can use grouped presentation but cannot select a nonzero compensation policy. Compensation does not automatically alter geometry, propagate to children or create additional CAD parameters.
+
+**Presentation variants.** The factory methods with_material(Material) and with_appearance(color) return new callable variants without building geometry or changing the original. Colors accept opaque #RRGGBB and the names Red and Blue without case sensitivity. Distinct presentation variants create distinct definitions. These factory methods do not change the behavior of presentation methods on completed components.
 
 
 ```python
@@ -5601,7 +5975,13 @@ right = RedPart.instance().at(x=40)
 
 ### DrawingDimension {#components-drawing-dimension}
 
-Construct an immutable drawing dimension presentation value.
+Describe a measurement to include in a drawing of the completed model. Select the front, top, right or iso view.
+
+**Measurement type.** Use linear for two model points, faces for two parallel planar faces, or radial for a circular edge seen face-on. Linear and faces require a and b and accept aligned, horizontal or vertical direction. Radial requires edge instead and can request radius or diameter. The selection coordinates refer to the 3D model, not to the drawing sheet.
+
+**Drawing layout.** The offset_mm value is a signed distance in paper millimeters. Alternatively, supply line_through_mm to specify a paper XY point through which the dimension line or leader passes; it takes precedence over offset_mm. Decimals sets the displayed precision from 0 to 6. Optional override_text replaces the displayed number, but the CAD measurement is still evaluated.
+
+The definition records an annotation; it does not change model geometry. Pass it to with_drawing(dimensions=...). The linear(), faces() and radial() factories provide shorter forms for the corresponding measurements.
 
 
 ```python
@@ -5629,9 +6009,9 @@ width = DrawingDimension(
 | b | XYZ &#124; None | — | None | Second model-space XYZ pick for a linear or face dimension.  |
 | edge | XYZ &#124; None | — | None | Model-space XYZ pick on a circular edge for a radial dimension.  |
 | direction | str | — | aligned | Dimension orientation: aligned, horizontal or vertical (linear and face dimensions).  |
-| diameter | bool &#124; None | — | None | For a radial dimension: request diameter (True), radius (False), or leave the native choice (None).  |
+| diameter | bool &#124; None | — | None | For a radial dimension: request diameter (True), radius (False), or use the SolidCraft default (None).  |
 | offset_mm | float | — | 10 | Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.  |
-| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the native measurement is still evaluated.  |
+| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the CAD measurement is still evaluated.  |
 | decimals | int | — | 2 | Number of decimal places, 0 to 6.  |
 | line_through_mm | XY &#124; None | — | None | Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.  |
 
@@ -5695,7 +6075,13 @@ model.with_drawing(
 
 ### faces {#components-drawing-faces}
 
-Declare a native associative faces dimension from model-space picks.
+Select two parallel planar faces by supplying one XYZ point on each face in model coordinates. Choose the drawing view in which the dimension should appear and use aligned, horizontal or vertical orientation.
+
+The dimension measures the selected model geometry rather than a distance between paper points. It is associated with the model measurement.
+
+**Drawing layout.** The offset_mm value is a signed distance in paper millimeters. Alternatively, supply line_through_mm to specify a paper XY point through which the dimension line or leader passes; it takes precedence over offset_mm. Decimals sets the displayed precision from 0 to 6. Optional override_text replaces the displayed number, but the CAD measurement is still evaluated.
+
+Pass the returned definition to with_drawing(dimensions=...).
 
 
 ```python
@@ -5722,7 +6108,7 @@ width = DrawingDimension.faces(
 | b | XYZ | — | Required | Model-space XYZ point on the second parallel planar face.  |
 | direction | str | — | aligned | Dimension orientation: aligned, horizontal or vertical.  |
 | offset_mm | float | — | 10 | Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.  |
-| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the native measurement is still evaluated.  |
+| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the CAD measurement is still evaluated.  |
 | decimals | int | — | 2 | Number of decimal places, 0 to 6.  |
 | line_through_mm | XY &#124; None | — | None | Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.  |
 
@@ -5786,7 +6172,13 @@ model.with_drawing(
 
 ### linear {#components-drawing-linear}
 
-Declare a native associative linear dimension from model-space picks.
+Supply two XYZ points in the model coordinate system and choose the drawing view. Use aligned, horizontal or vertical orientation to specify how the dimension is displayed in that view.
+
+The points identify the model geometry to measure, not positions on the drawing sheet.
+
+**Drawing layout.** The offset_mm value is a signed distance in paper millimeters. Alternatively, supply line_through_mm to specify a paper XY point through which the dimension line or leader passes; it takes precedence over offset_mm. Decimals sets the displayed precision from 0 to 6. Optional override_text replaces the displayed number, but the CAD measurement is still evaluated.
+
+Pass the returned definition to with_drawing(dimensions=...).
 
 
 ```python
@@ -5813,7 +6205,7 @@ width = DrawingDimension.linear(
 | b | XYZ | — | Required | Second model-space XYZ point.  |
 | direction | str | — | aligned | Dimension orientation: aligned, horizontal or vertical.  |
 | offset_mm | float | — | 10 | Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.  |
-| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the native measurement is still evaluated.  |
+| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the CAD measurement is still evaluated.  |
 | decimals | int | — | 2 | Number of decimal places, 0 to 6.  |
 | line_through_mm | XY &#124; None | — | None | Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.  |
 
@@ -5877,7 +6269,11 @@ model.with_drawing(
 
 ### DrawingNote {#components-drawing-note}
 
-Construct an immutable drawing note presentation value.
+Create a nonempty text annotation positioned at an XY coordinate in paper millimeters. The coordinate is on the drawing sheet, not in the 3D model.
+
+Cap_mm specifies the printed capital-letter height, from 0.5 to 100 mm. Use left, centre or right to align the text relative to the given point.
+
+Pass the returned DrawingNote value to with_drawing(notes=...). This describes an annotation without modifying model geometry.
 
 
 ```python
@@ -5961,7 +6357,11 @@ model.with_drawing(
 
 ### radial {#components-drawing-radial}
 
-Declare a native associative radial dimension from model-space picks.
+Specify a point on the circular edge in model XYZ coordinates. Choose a drawing view that sees the circle face-on. Set diameter=True to request a diameter, False for a radius, or omit it to use the SolidCraft choice.
+
+**Drawing layout.** The offset_mm value is a signed distance in paper millimeters. Alternatively, supply line_through_mm to specify a paper XY point through which the dimension line or leader passes; it takes precedence over offset_mm. Decimals sets the displayed precision from 0 to 6. Optional override_text replaces the displayed number, but the CAD measurement is still evaluated.
+
+The returned definition identifies a measurement on the existing model, not a geometric change. Pass it to with_drawing(dimensions=...).
 
 
 ```python
@@ -5985,9 +6385,9 @@ bore = DrawingDimension.radial(
 | --- | --- | --- | --- | --- |
 | view | str | — | Required | Standard drawing view: front, top, right or iso.  |
 | edge | XYZ | — | Required | Model-space XYZ point on a circular edge seen face-on in the selected view.  |
-| diameter | bool &#124; None | — | None | For a radial dimension: request diameter (True), radius (False), or leave the native choice (None).  |
+| diameter | bool &#124; None | — | None | For a radial dimension: request diameter (True), radius (False), or use the SolidCraft default (None).  |
 | offset_mm | float | — | 10 | Signed distance of the dimension line from what it measures, in paper mm. Ignored when line_through_mm is supplied.  |
-| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the native measurement is still evaluated.  |
+| override_text | str &#124; None | — | None | Optional displayed text instead of the measured number; the CAD measurement is still evaluated.  |
 | decimals | int | — | 2 | Number of decimal places, 0 to 6.  |
 | line_through_mm | XY &#124; None | — | None | Paper XY coordinate in mm through which the dimension line or leader passes; takes precedence over offset_mm.  |
 
@@ -6051,7 +6451,9 @@ model.with_drawing(
 
 ### DrawingRevision {#components-drawing-revision}
 
-Construct an immutable drawing revision presentation value.
+Record the revision identifier, description, designer, checker and date as text. Supply at least one nonempty field. Set hidden=True if the row should be retained but not displayed on the sheet.
+
+Pass the returned DrawingRevision to with_drawing(revision=...). These values describe drawing revision information, not a change to the part geometry.
 
 
 ```python
@@ -6137,7 +6539,11 @@ model.with_drawing(
 
 ### DrawingView {#components-drawing-view}
 
-Construct an immutable drawing view presentation value.
+Define presentation settings for one standard view. Supply at as a paper XY position in millimeters, or leave it unset for automatic placement.
+
+Scale is the paper-to-model ratio, such as 1:1 or 1:2. An omitted scale inherits the drawing setting. Use visual_style="shaded" for an explicitly shaded view; omit it to retain the inherited style. Tangent_edges can explicitly show or hide tangent edges, or inherit the drawing setting when omitted.
+
+Pass the value through with_drawing(views=...) under the desired view name: front, top, right or iso.
 
 
 ```python
@@ -6224,7 +6630,9 @@ model.with_drawing(
 
 ### feature {#components-feature-component}
 
-Read-only semantic reference to an exact local history cut. Linked occurrences share the same definition feature.
+Find a named local modeling feature in the referenced component definition. Use the exact name assigned when defining the operation. Missing or ambiguous feature names are rejected.
+
+The returned Feature is a read-only reference, suitable for configuration columns. Linked occurrences refer to the same definition feature; this does not select independent geometry for each occurrence.
 
 
 ```python
@@ -6257,9 +6665,9 @@ model.configure(active="Medium", columns=(size_mm, pin),
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str | — | Required | Exact local authored feature name.  |
+| name | str | — | Required | Exact feature name in the component definition.  |
 
-**Returns:** Feature. Exact named history reference.
+**Returns:** Feature. A reference to the named modeling feature.
 
 **Complete examples**
 
@@ -6303,7 +6711,9 @@ model.configure(
 
 ### feature {#components-feature-occurrence}
 
-Read-only semantic reference to an exact local history cut. Linked occurrences share the same definition feature.
+Find a named local modeling feature in the referenced component definition. Use the exact name assigned when defining the operation. Missing or ambiguous feature names are rejected.
+
+The returned Feature is a read-only reference, suitable for configuration columns. Linked occurrences refer to the same definition feature; this does not select independent geometry for each occurrence.
 
 
 ```python
@@ -6336,9 +6746,9 @@ model.configure(active="Medium", columns=(size_mm, pin),
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str | — | Required | Exact local authored feature name.  |
+| name | str | — | Required | Exact feature name in the component definition.  |
 
-**Returns:** Feature. Exact named history reference.
+**Returns:** Feature. A reference to the named modeling feature.
 
 **Complete examples**
 
@@ -6382,7 +6792,9 @@ model.configure(
 
 ### feature {#components-feature-reference}
 
-Read-only semantic reference to an exact local history cut. Linked occurrences share the same definition feature.
+Find a named local modeling feature in the referenced component definition. Use the exact name assigned when defining the operation. Missing or ambiguous feature names are rejected.
+
+The returned Feature is a read-only reference, suitable for configuration columns. Linked occurrences refer to the same definition feature; this does not select independent geometry for each occurrence.
 
 
 ```python
@@ -6415,9 +6827,9 @@ model.configure(active="Medium", columns=(size_mm, pin),
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str | — | Required | Exact local authored feature name.  |
+| name | str | — | Required | Exact feature name in the component definition.  |
 
-**Returns:** Feature. Exact named history reference.
+**Returns:** Feature. A reference to the named modeling feature.
 
 **Complete examples**
 
@@ -6461,7 +6873,11 @@ model.configure(
 
 ### Material {#components-material}
 
-Create a reusable design-owned material value without publishing a CAD parameter or creating native geometry. Use a distinct authored name, not the name of a built-in native material.
+Create an immutable material value to assign to bodies or component definitions. The name must contain 1 to 128 characters after trimming spaces. Choose a design-specific name rather than the name of a built-in CAD material.
+
+**Density.** Specify a finite positive value in grams per cubic centimeter, at most 1000. Density determines mass from material volume. For example, 2.7 g/cm³ represents 2700 kg/m³.
+
+**Color.** An optional opaque RGB value such as "#A0A0A0" defines the default display color independently of density. A material value does not create geometry or an editable model parameter.
 
 
 ```python
@@ -6482,11 +6898,11 @@ with Component("Bracket", material=petg):
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str | — | Required | Design-owned material name.  |
-| density_g_cm3 | float | — | Required | Density in g/cm³.  |
+| name | str | — | Required | Design-specific material name.  |
+| density_g_cm3 | float | — | Required | Positive density in g/cm³; maximum 1000.  |
 | color | str &#124; None | — | None | Optional opaque RGB default.  |
 
-**Returns:** MaterialIR. Immutable material value for reuse by component definitions.
+**Returns:** MaterialIR. A reusable immutable material value.
 
 **Complete examples**
 
@@ -6534,7 +6950,9 @@ model.with_material(Material("Unused", density_g_cm3=1.0))
 
 ### move {#components-move-component}
 
-Translate the same occurrence in parent axes, in mm. The component definition remains unchanged; returns the same handle. Editable length expressions require the first placement of an identity occurrence. Fixed dimensioned constants are also accepted; later symbolic composition is deferred.
+Move the occurrence by the specified XYZ displacements in millimeters along its parent coordinate axes. Omitted displacements are zero. The orientation and shared component definition remain unchanged. The method returns the same occurrence with its updated placement.
+
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
 
 
 ```python
@@ -6562,11 +6980,11 @@ bracket.at(x=-120)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | Scalar | mm | 0 | X coordinate.  |
-| y | Scalar | mm | 0 | Y coordinate.  |
-| z | Scalar | mm | 0 | Z coordinate.  |
+| x | Scalar | mm | 0 | Relative X displacement.  |
+| y | Scalar | mm | 0 | Relative Y displacement.  |
+| z | Scalar | mm | 0 | Relative Z displacement.  |
 
-**Returns:** Component. The same placement handle.
+**Returns:** Component. The same occurrence with its updated placement.
 
 **Complete examples**
 
@@ -6603,7 +7021,9 @@ bracket.at(x=-120)
 
 ### move {#components-move-occurrence}
 
-Translate the same occurrence in parent axes, in mm. The component definition remains unchanged; returns the same handle. Editable length expressions require the first placement of an identity occurrence. Fixed dimensioned constants are also accepted; later symbolic composition is deferred.
+Move the occurrence by the specified XYZ displacements in millimeters along its parent coordinate axes. Omitted displacements are zero. The orientation and shared component definition remain unchanged. The method returns the same occurrence with its updated placement.
+
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
 
 
 ```python
@@ -6631,11 +7051,11 @@ bracket.at(x=-120)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | Scalar | mm | 0 | X coordinate.  |
-| y | Scalar | mm | 0 | Y coordinate.  |
-| z | Scalar | mm | 0 | Z coordinate.  |
+| x | Scalar | mm | 0 | Relative X displacement.  |
+| y | Scalar | mm | 0 | Relative Y displacement.  |
+| z | Scalar | mm | 0 | Relative Z displacement.  |
 
-**Returns:** Occurrence. The same placement handle.
+**Returns:** Occurrence. The same occurrence with its updated placement.
 
 **Complete examples**
 
@@ -6672,7 +7092,13 @@ bracket.at(x=-120)
 
 ### on {#components-on-component}
 
-Place the receiver's local bottom on the target datum, with optional offsets in the target tangent plane. A named assembly may supply an explicit member bottom datum using child=. The operation changes placement only; no native joint or material union is created. Editable translation uses the bounded first-placement contract.
+Position the receiver's bottom datum on the target datum. Optional X and Y offsets are measured in millimeters along the target's local tangent axes.
+
+For a component with one body, the default child datum is its bottom reference. For a named assembly or a component with several bodies, supply the specific bottom datum using child; a nested member reference can be obtained with child().datum().
+
+The target must belong to another root in the active owning context. This changes placement only, without creating a mechanical joint or joining material.
+
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
 
 
 ```python
@@ -6694,7 +7120,7 @@ part.on(base.datum(Anchor.TOP), x=8, y=4)
 | y | Scalar | — | 0 | Offset along target local Y.  |
 | child | OccurrenceDatum &#124; None | — | None | Explicit receiving bottom datum or default single-body bottom.  |
 
-**Returns:** Component. The same placed occurrence handle.
+**Returns:** Component. The same occurrence with its updated placement.
 
 **Complete examples**
 
@@ -6730,7 +7156,13 @@ with Assembly("Fixture") as model:
 
 ### on {#components-on-occurrence}
 
-Place the receiver's local bottom on the target datum, with optional offsets in the target tangent plane. A named assembly may supply an explicit member bottom datum using child=. The operation changes placement only; no native joint or material union is created. Editable translation uses the bounded first-placement contract.
+Position the receiver's bottom datum on the target datum. Optional X and Y offsets are measured in millimeters along the target's local tangent axes.
+
+For a component with one body, the default child datum is its bottom reference. For a named assembly or a component with several bodies, supply the specific bottom datum using child; a nested member reference can be obtained with child().datum().
+
+The target must belong to another root in the active owning context. This changes placement only, without creating a mechanical joint or joining material.
+
+**Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported.
 
 
 ```python
@@ -6752,7 +7184,7 @@ linked.on(base.datum(Anchor.TOP), x=8, y=4)
 | y | Scalar | — | 0 | Offset along target local Y.  |
 | child | OccurrenceDatum &#124; None | — | None | Explicit receiving bottom datum or default single-body bottom.  |
 
-**Returns:** Occurrence. The same placed occurrence handle.
+**Returns:** Occurrence. The same occurrence with its updated placement.
 
 **Complete examples**
 
@@ -6788,7 +7220,11 @@ with Assembly("Fixture") as model:
 
 ### rotate {#components-rotate-component}
 
-Rotate about its own origin in parent X, Y, Z order, in degrees. Use either a principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. The component definition remains unchanged; returns the same handle. Unlike Shape.rotate, this changes placement, not body geometry.
+Rotate the occurrence about its own origin, using the axes of its parent coordinate system. Angles are in degrees. For multiple angles in one call, apply rotations about X, Y and Z in that order.
+
+Use either rotate(Axis.Z, 90) for a principal-axis rotation or rotate(z=90) for the corresponding keyword form. Do not mix the two forms.
+
+The origin position and the shared component definition remain unchanged. Unlike Shape.rotate, this changes occurrence placement rather than body geometry.
 
 
 ```python
@@ -6823,7 +7259,7 @@ bracket.at(x=-120)
 | y | float &#124; None | degrees | None | Rotation about parent Y; omitted means zero.  |
 | z | float &#124; None | degrees | None | Rotation about parent Z; omitted means zero.  |
 
-**Returns:** Component. The same placement handle.
+**Returns:** Component. The same occurrence with its updated orientation.
 
 **Complete examples**
 
@@ -6860,7 +7296,11 @@ bracket.at(x=-120)
 
 ### rotate {#components-rotate-occurrence}
 
-Rotate about its own origin in parent X, Y, Z order, in degrees. Use either a principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. The component definition remains unchanged; returns the same handle. Unlike Shape.rotate, this changes placement, not body geometry.
+Rotate the occurrence about its own origin, using the axes of its parent coordinate system. Angles are in degrees. For multiple angles in one call, apply rotations about X, Y and Z in that order.
+
+Use either rotate(Axis.Z, 90) for a principal-axis rotation or rotate(z=90) for the corresponding keyword form. Do not mix the two forms.
+
+The origin position and the shared component definition remain unchanged. Unlike Shape.rotate, this changes occurrence placement rather than body geometry.
 
 
 ```python
@@ -6895,7 +7335,7 @@ bracket.at(x=-120)
 | y | float &#124; None | degrees | None | Rotation about parent Y; omitted means zero.  |
 | z | float &#124; None | degrees | None | Rotation about parent Z; omitted means zero.  |
 
-**Returns:** Occurrence. The same placement handle.
+**Returns:** Occurrence. The same occurrence with its updated orientation.
 
 **Complete examples**
 
@@ -6932,7 +7372,9 @@ bracket.at(x=-120)
 
 ### set {#components-set}
 
-Apply one final-model batch after geometry has been constructed. Numeric values use declared units; symbolic values retain native dependencies. The source construction values remain intact.
+Specify new values for existing named parameters as keyword arguments. The changes are applied as one batch to the completed model after its geometry has been constructed.
+
+Numeric values use the declared parameter units. Expressions retain their relationships to other parameters. The original construction values remain intact. This method returns the same completed model and does not rerun Python.
 
 
 ```python
@@ -6941,7 +7383,7 @@ component.set(**changes)
 
 **Usage**
 
-Construct at 250 mm, then change the same native input.
+Construct at 250 mm and then change the existing input parameter.
 
 ```python
 from cbpf import Box, Component
@@ -6987,7 +7429,9 @@ model.set(length_mm=50, width_mm=30)
 
 ### show_assembled {#components-show-assembled}
 
-Select assembled presentation without removing named view definitions.
+Select the original physical assembly placement for display. Previously defined exploded views are retained and can be selected again by name.
+
+This changes presentation only; the geometry, occurrence placements and mechanical joints are not changed.
 
 
 ```python
@@ -7005,7 +7449,7 @@ model = assembly.show_assembled()
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** Assembly. The same final Assembly handle.
+**Returns:** Assembly. The same final assembly.
 
 **Complete examples**
 
@@ -7042,7 +7486,9 @@ model = assembly.show_exploded("Manual")
 
 ### show_exploded {#components-show-exploded}
 
-Select one declared view as the final displayed presentation. Physical assembly placements are unchanged.
+Select a previously declared exploded view by its exact name. The final model is displayed with that view's presentation displacements.
+
+The original physical assembly placements are unchanged. Use show_assembled() to return to the assembled presentation without removing the view definitions.
 
 
 ```python
@@ -7061,7 +7507,7 @@ model = assembly.show_exploded("Manual")
 | --- | --- | --- | --- | --- |
 | name | str | — | Required | Previously declared exploded view name.  |
 
-**Returns:** Assembly. The same final Assembly handle.
+**Returns:** Assembly. The same final assembly.
 
 **Complete examples**
 
@@ -7098,7 +7544,9 @@ model = assembly.show_exploded("Manual")
 
 ### with_appearance {#components-with-appearance}
 
-Set before exposing the definition. Explicit body appearance overrides the default color. Density and mass remain unchanged.
+Set an opaque hexadecimal RGB display color, such as "#336699", on a completed component before exposing its definition.
+
+A body's explicit appearance takes precedence over this default. The operation changes display color only; density, mass and geometry remain unchanged. The method returns the same component.
 
 
 ```python
@@ -7121,7 +7569,7 @@ bracket.with_appearance("#FF8000")
 | --- | --- | --- | --- | --- |
 | color | str | — | Required | Opaque hex RGB display color.  |
 
-**Returns:** Component. The same component handle.
+**Returns:** Component. The same completed component.
 
 **Complete examples**
 
@@ -7169,7 +7617,13 @@ model.with_material(Material("Unused", density_g_cm3=1.0))
 
 ### with_drawing {#components-with-drawing}
 
-Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model).
+Declare a drawing of the completed model. For a standalone component, omit target to draw that component. For an unnamed assembly selection, supply the exact final member to draw.
+
+**Sheet and views.** Specify the sheet template, sheet name and default paper-to-model scale. The default template is iso-a4-part. Automatic view placement uses gap_mm in paper millimeters, from 0 to 1000. Use views to provide settings for front, top, right or iso views. Tangent_edges controls display of tangent edges unless overridden by a view.
+
+**Drawing information.** Supply supported properties such as project, part_number, revision, author, organization, description and license. Use title_block to provide text for named title block cells; select built-in or compact style, or retain the template style. Optional revision, notes and dimensions describe annotations and model measurements.
+
+**Creation and export.** This method records the drawing definition; it does not immediately create a sheet or change the reusable component geometry. Build the model first, then explicitly create its drawings using Forge.create_drawings(model). The drawing name identifies the drawing and determines its artifact filename.
 
 
 ```python
@@ -7196,20 +7650,20 @@ model.with_drawing(
 | --- | --- | --- | --- | --- |
 | target | Component &#124; Occurrence &#124; None | — | None | Exact final root occurrence; omit for a standalone component.  |
 | name | str &#124; None | — | None | Drawing name, used to identify the drawing and derive its artifact filename.  |
-| template | str | — | iso-a4-part | Native sheet template identifier.  |
+| template | str | — | iso-a4-part | SolidCraft drawing sheet template identifier.  |
 | sheet_name | str | — | Sheet 1 | Name of the drawing sheet.  |
 | scale | str &#124; None | — | None | Default paper-to-model scale, for example 1:1.  |
 | gap_mm | float | — | 20 | Gap for automatic view placement, in paper mm (0 to 1000).  |
 | views | dict&#91;str, DrawingView&#93; &#124; None | — | None | Standard view names mapped to DrawingView settings.  |
 | properties | dict&#91;str, str&#93; &#124; None | — | None | Drawing properties, such as project, part_number, revision or author.  |
 | title_block | dict&#91;str, str &#124; None&#93; &#124; None | — | None | Title block cells mapped to text or None.  |
-| title_block_style | str &#124; None | — | None | Native title block style: built-in, compact or None for the template setting.  |
+| title_block_style | str &#124; None | — | None | Title block style: built-in, compact or None for the template setting.  |
 | revision | DrawingRevision &#124; None | — | None | Optional DrawingRevision value.  |
 | notes | Iterable&#91;DrawingNote&#93; &#124; None | — | None | DrawingNote values to place on the sheet.  |
-| dimensions | Iterable&#91;DrawingDimension&#93; &#124; None | — | None | DrawingDimension values identifying native model measurements.  |
+| dimensions | Iterable&#91;DrawingDimension&#93; &#124; None | — | None | DrawingDimension values identifying measurements on the model.  |
 | tangent_edges | bool &#124; None | — | None | Show or hide tangent edges for the drawing; None preserves the template setting.  |
 
-**Returns:** Component. The Component value.
+**Returns:** Component. The same component or assembly with its drawing declaration.
 
 **Complete examples**
 
@@ -7270,7 +7724,15 @@ model.with_drawing(
 
 ### with_exploded_view {#components-with-exploded-view}
 
-Declare a native presentation view on the final assembly. Compose and copy before declaring views. Explicit moves are absolute world-space displacements relative to physical positions, not replacement transforms. Select the view-bearing assembly as model. Shared nested occurrence targets are ambiguous and rejected.
+Define a view that separates the displayed positions of assembly members without changing their physical placement. Complete the assembly, including copies, before defining its views. Select the assembly carrying the views as the final model. The assembly must contain at least two occurrences.
+
+**Automatic spacing.** Supply a positive scale not exceeding 100, or omit it to use the SolidCraft default.
+
+**Explicit displacements.** Instead of scale, supply a nonempty moves iterable of exact occurrence references paired with XYZ displacements in millimeters. The displacements are measured in world coordinates relative to the physical positions; they are not absolute replacement positions. Each displacement must be finite and nonzero with magnitude less than 10,000,000 mm. Each occurrence may be displaced once per view, with at most 10,000 moves.
+
+Use exact member references or unambiguous ChildReference paths. A shared nested target that identifies more than one physical occurrence is rejected. Do not move the named document root itself. Each view name must be unique.
+
+Use show_exploded(name) to select a defined view or show_assembled() to display the assembled positions.
 
 
 ```python
@@ -7296,10 +7758,10 @@ assembly.with_exploded_view(
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | name | str | — | Required | Unique view name.  |
-| scale | float &#124; None | — | None | Positive automatic scale, at most 100. Omit for native default.  |
-| moves | Iterable&#91;tuple&#91;Component &#124; Occurrence &#124; ChildReference, tuple&#91;float, float, float&#93;&#93;&#93; &#124; None | — | None | Exact occurrences and nonzero fixed world XYZ offsets in mm, instead of automatic scale.  |
+| scale | float &#124; None | — | None | Positive automatic scale at most 100; omit for the SolidCraft default.  |
+| moves | Iterable&#91;tuple&#91;Component &#124; Occurrence &#124; ChildReference, tuple&#91;float, float, float&#93;&#93;&#93; &#124; None | — | None | Occurrence references and fixed nonzero world-coordinate XYZ displacements in mm; use instead of scale.  |
 
-**Returns:** Assembly. The same final Assembly handle.
+**Returns:** Assembly. The same final assembly.
 
 **Complete examples**
 
@@ -7336,7 +7798,11 @@ model = assembly.show_exploded("Manual")
 
 ### with_material {#components-with-material}
 
-Set after build and before copying, placing or exposing the component. Explicit body material takes precedence. Nested definitions remain independent.
+Assign a Material value after the component has been built and before copying, placing or otherwise exposing the definition.
+
+The material applies to directly owned final bodies. An explicit material on a body takes precedence. Independently owned nested components retain their own materials.
+
+This changes the completed component and returns it without rebuilding geometry.
 
 
 ```python
@@ -7359,7 +7825,7 @@ bracket.with_material(Material("PETG", density_g_cm3=1.27))
 | --- | --- | --- | --- | --- |
 | material | MaterialIR | — | Required | Immutable Material value.  |
 
-**Returns:** Component. The same component handle.
+**Returns:** Component. The same completed component.
 
 **Complete examples**
 
@@ -7409,7 +7875,9 @@ model.with_material(Material("Unused", density_g_cm3=1.0))
 
 ### Boss {#features-boss}
 
-Target-dependent native feature. Apply a placed feature with + to one receiving body. Absolute support position is literal; dimensions may be symbolic. Use on() for a Boss on the explicit shell inner bottom with literal owner XY coordinates.
+Create a cylindrical support with a positive outside diameter and height in millimeters. Supply hole_d to form a blind screw bore. Its diameter must be positive and smaller than d. The optional direction specifies the boss axis as a nonzero XYZ vector.
+
+**Placement.** The result is a feature definition, not an independent solid. Place it with at(x, y, z) on the receiving surface and apply it to that body with +. For a boss on the inner bottom face of a shell, use on() with the actual face reference. The placement coordinates must be fixed numbers; dimensions may depend on parameters.
 
 
 ```python
@@ -7418,7 +7886,7 @@ Boss(*, d, h, hole_d=None, direction=None)
 
 **Usage**
 
-Create a native screw boss.
+Create a cylindrical screw boss on an existing body.
 
 ```python
 from cbpf import BOTTOM, Box, Boss
@@ -7428,16 +7896,16 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| d | Scalar | — | Required | d.  |
-| h | Scalar | — | Required | h.  |
-| hole_d | Scalar &#124; None | — | None | hole d.  |
-| direction | XYZ &#124; None | — | None | direction.  |
+| d | Scalar | — | Required | Positive outside boss diameter in mm.  |
+| h | Scalar | — | Required | Positive boss height in mm.  |
+| hole_d | Scalar &#124; None | — | None | Optional positive blind-bore diameter in mm; smaller than d.  |
+| direction | XYZ &#124; None | — | None | Optional nonzero XYZ vector defining feature direction.  |
 
-**Returns:** PlasticFeature. Feature awaiting placement.
+**Returns:** PlasticFeature. Feature definition awaiting placement on a receiving body.
 
 **Complete examples**
 
-**Create a native screw boss.**
+**Create a cylindrical screw boss on an existing body.**
 
 ```python
 from cbpf import BOTTOM, Box, Boss
@@ -7457,7 +7925,11 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
 
 ### chamfer {#features-chamfer}
 
-Uses the same semantic owner-local selection as fillet. distance2 specifies a second adjacent-face setback. The neutral flip intent is retained but SolidCraft 0.50.0 rejects flip=True pending native orientation qualification (#184). Exact edges by default; opt in to native tangent propagation with tangent_chain=True.
+Remove material along selected edges to create a bevel. Distance is a positive setback measured in millimeters on the adjacent faces. Supply distance2 for a second, unequal setback. The flip argument requests the opposite ordering of the two setbacks, but flip=True is not supported by the qualified SolidCraft implementation.
+
+**Edge selection.** Use Edges to select groups of edges by direction, face boundary or original profile names. Two cardinal directions can identify a shared edge. A list of XYZ points in the owning component's coordinates selects fixed locations. Curved edges qualify as horizontal only when their actual geometry confirms that they lie in a horizontal plane.
+
+By default, only the selected edges are modified. Set tangent_chain=True to include their tangent continuations. The optional name labels the operation for later edge selection; it does not rename the body.
 
 
 ```python
@@ -7484,9 +7956,9 @@ model = Box(80, 50, 15).chamfer(2, distance2=4, edges=FRONT + LEFT)
 | --- | --- | --- | --- | --- |
 | distance | Scalar | — | Required | Positive setback in mm.  |
 | distance2 | Scalar &#124; None | — | None | Optional second positive setback in mm.  |
-| flip | bool | — | False | Request reversed setback order; not yet qualified on SolidCraft 0.50.0.  |
+| flip | bool | — | False | Request reversed setback order; unsupported in the qualified SolidCraft implementation.  |
 | edges | [Edges](#geometry-edges) &#124; [Anchor](#geometry-anchor) &#124; list&#91;tuple&#91;float, float, float&#93;&#93; | — | Edges.VERTICAL | Semantic selection or fixed XYZ picks.  |
-| tangent_chain | bool | — | False | Include native tangent continuations of selected edges.  |
+| tangent_chain | bool | — | False | Include tangent continuations of the selected edges.  |
 | name | str &#124; None | — | None | Optional operation name for generated edge selection.  |
 
 **Returns:** Shape. One beveled body.
@@ -7530,7 +8002,13 @@ model = plate.chamfer(distance_mm, distance2=distance2_mm, edges=FRONT + LEFT)
 
 ### contour_flange {#features-contour-flange}
 
-Consume the exact completed open chain after leaving the Sketch context. One standalone sheet root; explicit named rule. No ordinary extrusion fallback.
+Complete an open sketch chain and leave the Sketch context before applying this operation. The chain defines the contour of the sheet, and distance is the positive sweep length in millimeters.
+
+**Sheet rule.** Specify positive material thickness and inside bend radius, together with a K-factor strictly between zero and one. The K-factor defines the neutral-axis distance from the inside surface as a fraction of sheet thickness. Supply a rule name.
+
+**Orientation.** Flip places the material on the other side of the chain; reverse changes the sweep direction.
+
+The completed chain is used to create one standalone sheet body with its sheet rule. It is not converted into an ordinary solid extrusion.
 
 
 ```python
@@ -7568,7 +8046,7 @@ model = contour.contour_flange(
 | flip | bool | — | False | Put sheet material on the other side of the chain.  |
 | reverse | bool | — | False | Reverse the sweep direction.  |
 
-**Returns:** Shape. The authored Shape result.
+**Returns:** Shape. The formed sheet body.
 
 **Complete examples**
 
@@ -7606,7 +8084,19 @@ model = contour.contour_flange(
 
 ### extrude {#features-extrude}
 
-Create a solid Shape from the original planar intent. A scalar distance follows the sketch normal (negative reverses it). Direction.BOTH splits total thickness equally. A tuple defines independent signed extent bounds spanning zero. No public coordinate-based region pick. Independent profiles use XY. Explicit Sketch preserves the authored plane. Native support is restricted to simple closed sketch regions and strictly nested pairs of rectangles/circles until general planar regions are proven. Scalar extrusion distance may retain a parameter expression; tuple bounds currently remain literal. Nonzero or symbolic taper_deg supports one finite one-sided rectangle or circle; positive expands, negative contracts. The initial scope excludes through-all, symmetric/interval, explicit region selection and patterned taper. Zero preserves straight extrusion.
+Create a solid directly from an independent planar profile.
+
+**Distance and direction.** Measure the extrusion along the positive normal of the XY plane. The distance is in millimeters and must be finite and nonzero. A positive value extends along +Z; a negative value extends along -Z. If you specify dir, the distance must be positive.
+
+For example, extrude(10) extends from Z=0 to Z=10, extrude(-10) from Z=-10 to Z=0, and extrude(10, dir=Direction.BOTH) from Z=-5 to Z=5. Direction.BOTH uses the total thickness, not the thickness on each side.
+
+**Extent bounds.** Instead of a single distance, use a tuple (lower, upper) with lower &lt;= 0 &lt;= upper and lower &lt; upper. For example, extrude((-2, 8)) extends from Z=-2 to Z=8. Do not combine a tuple with dir. The scalar distance may contain parameter expressions; tuple bounds must be fixed numbers.
+
+**Plane and profile selection.** Independent profiles use Plane.XY. Use Sketch.extrude for a sketch on another plane or when selecting particular closed regions by points inside them.
+
+**Supported regions.** SolidCraft extrusion is verified for simple closed sketch regions and strictly nested pairs of rectangles or circles. General planar regions have not yet been verified.
+
+**Taper.** A nonzero or symbolic taper_deg is supported for one finite, one-sided rectangle or circle. Positive angles expand the extrusion; negative angles contract it. Zero produces a straight extrusion. Taper currently excludes through-all, symmetric or interval extents, explicit region selection and patterned taper. A parameter-driven signed distance must initially be positive when taper is used.
 
 
 ```python
@@ -7615,7 +8105,7 @@ profile.extrude(distance, *, dir=None, name=None, taper_deg=0)
 
 **Usage**
 
-Extrude the source into a solid.
+Extrude a 60 × 40 mm rectangle by 40 mm.
 
 ```python
 from cbpf import Rectangle2D
@@ -7627,14 +8117,14 @@ model = Rectangle2D(60, 40).extrude(40)
 | --- | --- | --- | --- | --- |
 | distance | Scalar &#124; tuple&#91;float, float&#93; | mm | Required | Signed scalar distance or ordered signed extent bounds.  |
 | dir | [Direction](#geometry-direction) &#124; None | — | None | Explicit direction for positive scalar magnitude; BOTH is total thickness.  |
-| name | str &#124; None | — | None | Optional authored body name.  |
+| name | str &#124; None | — | None | Optional name of the resulting body.  |
 | taper_deg | Scalar | deg | 0 | Signed draft angle away from the start plane, strictly between -90 and 90.  |
 
 **Returns:** Shape. A new solid preserving the original planar source and extent.
 
 **Complete examples**
 
-**extrude_positive**
+**Extrusion in the positive direction**
 
 ```python
 from cbpf import Rectangle2D
@@ -7642,7 +8132,7 @@ from cbpf import Rectangle2D
 model = Rectangle2D(60, 40).extrude(40)
 ```
 
-**extrude_negative**
+**Extrusion in the negative direction**
 
 ```python
 from cbpf import Rectangle2D
@@ -7650,7 +8140,7 @@ from cbpf import Rectangle2D
 model = Rectangle2D(60, 40).extrude(-40)
 ```
 
-**extrude_symmetric**
+**Symmetric extrusion about the sketch plane**
 
 ```python
 from cbpf import Direction, Rectangle2D
@@ -7658,7 +8148,7 @@ from cbpf import Direction, Rectangle2D
 model = Rectangle2D(60, 40).extrude(40, dir=Direction.BOTH)
 ```
 
-**extrude_interval**
+**Extrusion between two signed extent bounds**
 
 ```python
 from cbpf import Rectangle2D
@@ -7666,7 +8156,7 @@ from cbpf import Rectangle2D
 model = Rectangle2D(60, 40).extrude((-10, 30))
 ```
 
-**extrude_cut**
+**Remove material with an extruded profile**
 
 ```python
 from cbpf import Circle2D, Rectangle2D
@@ -7674,7 +8164,7 @@ from cbpf import Circle2D, Rectangle2D
 model = (Rectangle2D(60, 40) - Circle2D(d=20)).extrude(40)
 ```
 
-**extrude_union**
+**Join an extruded profile to a body**
 
 ```python
 from cbpf import Circle2D, Rectangle2D
@@ -7682,7 +8172,7 @@ from cbpf import Circle2D, Rectangle2D
 model = (Rectangle2D(60, 40) + Circle2D(d=20)).extrude(40)
 ```
 
-**extrude_intersection**
+**Retain the overlapping volume of two solids**
 
 ```python
 from cbpf import Circle2D, Rectangle2D
@@ -7733,7 +8223,33 @@ profile.extrude(10)
 
 ### extrude {#features-extrude-sketch}
 
-Create a solid Shape from the original planar intent. Explicit + or - selects the geometric operation. For through_all=True, subtract from the exact support body; no independent infinite solid. Explicit Face support remains unchanged. The bounded cardinal datum path preserves its authored frame, with native face history when equivalent or an associative explicit datum plane when qualified. See the Step0073 design log. Finite joins and cuts on a supported extrusion's historical datum use its original associative frame and the current exact material receiver. Exact simple-profile side datums, literal rotation and bounded union supports follow the Sketch contract. This is distinct from through-all. General cut/intersection extrema and arbitrary contour-side support are not inferred from initial native geometry. A scalar distance follows the sketch normal (negative reverses it). Direction.BOTH splits total thickness equally. A tuple defines independent signed extent bounds spanning zero. Explicit profiles select the closed material region containing each local XY point; a point is not a radius or a selection area. Nested boundaries divide the sketch into distinct regions. In a centered 60 x 40 rectangle with a centered diameter-8 circle, (-20, 0) selects the outer region (plate with hole), (0, 0) selects the disk, and both points select the entire rectangle. Pattern handles select fixed initial grid identities; unlike suppress, they do not change the sketch. Independent profiles use XY. Explicit Sketch preserves the authored plane. Native support is restricted to simple closed sketch regions and strictly nested pairs of rectangles/circles until general planar regions are proven. Keep a through-all cut extrusion in a variable, subtract it from its receiver, then pass that exact variable to the body pattern to repeat the native cut. A finite cut can apply multiple independent closed regions from one detached explicit standard-plane sketch directly to the receiver, when the tool is unnamed, unshifted, not copied and has no sketch patterns. Standalone multi-body extrusion, named/copied tools, and split receiver results are not implied by this contract. Scalar extrusion distance may retain a parameter expression; tuple bounds currently remain literal. Nonzero or symbolic taper_deg supports one finite one-sided rectangle or circle; positive expands, negative contracts. The initial scope excludes through-all, symmetric/interval, explicit region selection and patterned taper. Zero preserves straight extrusion.
+Extrude a completed sketch along its plane normal. Use the resulting solid on its own, add it to another body with +, or subtract it with -. A through-all extrusion is a cutting tool, not a standalone solid.
+
+**Distance and direction.** Measure the extrusion along the positive normal of the sketch plane. The distance is in millimeters and must be finite and nonzero. A positive value follows the normal; a negative value reverses it. If you specify dir, the distance must be positive.
+
+Measured along the sketch normal, extrude(10) spans 0 to 10 mm, extrude(-10) spans -10 to 0 mm, and extrude(10, dir=Direction.BOTH) spans -5 to 5 mm. Direction.BOTH uses the total thickness, not the thickness on each side.
+
+**Extent bounds.** Instead of a single distance, use a tuple (lower, upper) with lower &lt;= 0 &lt;= upper and lower &lt; upper. For example, extrude((-2, 8)) spans -2 to 8 mm along the normal. Do not combine a tuple with dir. The scalar distance may contain parameter expressions; tuple bounds must be fixed numbers.
+
+**Profile selection.** Use local XY points to select the closed material regions to extrude. Each point identifies a region, not a radius or selection area. Nested boundaries form distinct regions.
+
+For a centered 60 x 40 mm rectangle containing a centered circle of diameter 8 mm, select (-20, 0) for the plate with a hole, (0, 0) for the circular disk, or both points for the entire rectangle.
+
+To extrude only selected members of a sketch pattern, pass a selection from that pattern. The selection refers to positions in the original grid. It does not suppress or remove curves from the sketch.
+
+**Through-all cuts.** Define the sketch on an actual Face or a supported cardinal body reference such as plate.top, not the origin or center reference. Set through_all=True and subtract the resulting tool from that same support body. This creates a through cut, not an independent infinite solid. To repeat the cut with a body pattern, retain the extrusion in a variable and pass that exact variable as the pattern source after subtraction. Omit distance, dir and name when using through_all=True.
+
+**Sketch plane and attached geometry.** An explicit Sketch retains its defined plane. A sketch defined on a Face remains attached to that face. A sketch on a supported top, bottom, front, back, left or right datum retains the coordinate system of that datum. SolidCraft uses the corresponding face or a construction plane linked to the source geometry, where supported.
+
+A finite extrusion used to add or remove material from a body can refer to a supported datum of an earlier extrusion. Its position and orientation follow that datum, while the Boolean operation acts on the current body. This is separate from through-all cutting.
+
+See the Sketch definition for supported side datums on simple profiles, fixed rotations and datums on joined bodies. Forge does not derive arbitrary contour-side datums or general extreme points of a cut or intersection from the initial SolidCraft geometry.
+
+**Supported regions.** SolidCraft extrusion is verified for simple closed sketch regions and strictly nested pairs of rectangles or circles. General planar regions have not yet been verified.
+
+A finite cut may use several separate closed regions in a sketch on a standard plane that is not attached to another body. The cutting tool must be unnamed, must not be moved or copied, and the sketch must not contain patterns. This does not establish support for standalone extrusion into multiple bodies, named or copied tools with multiple regions, or cuts that split the target body.
+
+**Taper.** A nonzero or symbolic taper_deg is supported for one finite, one-sided rectangle or circle. Positive angles expand the extrusion; negative angles contract it. Zero produces a straight extrusion. Taper currently excludes through-all, symmetric or interval extents, explicit region selection and patterned taper. A parameter-driven signed distance must initially be positive when taper is used.
 
 
 ```python
@@ -7742,7 +8258,7 @@ sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profile
 
 **Usage**
 
-Extrude the source into a solid.
+Extrude an annular sketch into a 40 mm long tube.
 
 ```python
 from cbpf import Circle2D, Sketch
@@ -7799,13 +8315,13 @@ model = sketch.extrude(10, profiles=[(-20, 0), (0, 0)])
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | distance | Scalar &#124; tuple&#91;float, float&#93; &#124; None | mm | None | Signed scalar distance or ordered signed extent bounds.  |
-| through_all | bool | — | False | Native through cut in exact source subtraction; no distance or dir.  |
+| through_all | bool | — | False | Cut through the entire support body. Use only in subtraction; omit distance, dir and name.  |
 | dir | [Direction](#geometry-direction) &#124; None | — | None | Explicit direction for positive scalar magnitude; BOTH is total thickness.  |
-| name | str &#124; None | — | None | Optional authored body name.  |
-| profiles | list&#91;tuple&#91;float, float&#93;&#93; &#124; SketchProfileSelection &#124; None | — | None | Exact local XY points or a fixed owner-local grid subset.  |
+| name | str &#124; None | — | None | Optional name of the resulting body.  |
+| profiles | list&#91;tuple&#91;float, float&#93;&#93; &#124; SketchProfileSelection &#124; None | — | None | Points in the sketch XY plane identifying closed regions, or a selection from a pattern in the same sketch.  |
 | taper_deg | Scalar | deg | 0 | Signed draft angle away from the start plane, strictly between -90 and 90.  |
 
-**Returns:** Shape. An extrusion Shape or deferred through-all tool.
+**Returns:** Shape. A solid Shape or a cutting tool to subtract from the support body.
 
 **Complete examples**
 
@@ -7821,7 +8337,7 @@ with Sketch(plane=plate.face(Faces.TOP)) as sketch:
 model = plate - sketch.extrude(through_all=True)
 ```
 
-**extrude_tube**
+**Tube extruded from two concentric circles**
 
 ```python
 from cbpf import Circle2D, Sketch
@@ -7833,7 +8349,7 @@ with Sketch(name="Tube") as sketch:
 model = sketch.extrude(40)
 ```
 
-**extrude_xz**
+**Extrusion from the XZ sketch plane**
 
 ```python
 from cbpf import Plane, Rectangle2D, Sketch
@@ -7926,7 +8442,13 @@ model = sketch.extrude(10, profiles=[(-20, 0), (0, 0)])
 
 ### feature {#features-feature}
 
-A Feature is an optional semantic history label, not a body or a requirement for patterns. Prefer direct applied Hole/cutter references for patterns. This context retains explicit naming for configuration columns. A cut may start suppressed via suppressed=True; native history remains available to restore it. Completed component definitions expose exact named features with feature(name). A named Box can be an explicit configuration column when it is the sole direct body of a component. Initial suppression remains cut-only. Exactly one supported operation is permitted.
+Use feature as a context manager to assign a name to exactly one supported operation, such as a Box, cut or revolve join. It returns a Feature reference, not a separate body. Contexts cannot be nested or reused.
+
+**Configurations.** Use the completed Feature as a configuration column. A named Box may be used when it is the component's sole direct body. A completed component also exposes its named features through feature(name).
+
+**Initial state.** Set suppressed=True for a cut that should initially be inactive. Its operation remains in the model so it can be restored. Initial suppression is available only for cuts.
+
+For feature patterns, prefer passing the original applied hole or cutter directly rather than introducing a name solely for repetition.
 
 
 ```python
@@ -7949,9 +8471,9 @@ with feature("installed"):
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | name | str | — | Required | Owner-local feature label.  |
-| suppressed | bool | — | False | Initial native suppression state for cuts.  |
+| suppressed | bool | — | False | Initial suppression state for cuts.  |
 
-**Returns:** Feature. Named history context.
+**Returns:** Feature. A reference to the named modeling operation.
 
 **Complete examples**
 
@@ -7988,7 +8510,11 @@ model = plate.linear_pattern(
 
 ### fillet {#features-fillet}
 
-Select owner-relative vertical, horizontal, parallel or all edges, a cardinal pair, face boundaries or explicit XYZ picks. Curved horizontal membership requires exact native planar evidence. Exact edges by default; opt in to native tangent propagation with tangent_chain=True.
+Replace sharp edges with rounded surfaces of the specified positive radius in millimeters.
+
+**Edge selection.** Use Edges to select groups of edges by direction, face boundary or original profile names. Two cardinal directions can identify a shared edge. A list of XYZ points in the owning component's coordinates selects fixed locations. Curved edges qualify as horizontal only when their actual geometry confirms that they lie in a horizontal plane.
+
+By default, only the selected edges are modified. Set tangent_chain=True to include their tangent continuations. The optional name labels the operation for later edge selection; it does not rename the body.
 
 
 ```python
@@ -8016,7 +8542,7 @@ model = plate.fillet(2, edges=[(6, 0, 7.5)])
 | --- | --- | --- | --- | --- |
 | radius | Scalar | — | Required | Positive radius in mm.  |
 | edges | [Edges](#geometry-edges) &#124; [Anchor](#geometry-anchor) &#124; list&#91;tuple&#91;float, float, float&#93;&#93; | — | Edges.VERTICAL | Semantic edge selection or fixed XYZ picks.  |
-| tangent_chain | bool | — | False | Include native tangent continuations of selected edges.  |
+| tangent_chain | bool | — | False | Include tangent continuations of the selected edges.  |
 | name | str &#124; None | — | None | Optional operation name for generated edge selection.  |
 
 **Returns:** Shape. One rounded body.
@@ -8071,7 +8597,11 @@ model = plate.fillet(radius_mm, edges=[(6, 0, 7.5)])
 
 ### flange {#features-flange}
 
-Select straight sheet boundaries with a cardinal pair such as Anchor.TOP + Anchor.RIGHT, or combine pairs with Edges.from_anchor. Each pair must resolve to one exact skin/rim edge on the current sheet. Named original straight profile segments use Edges.from_profile with sides="top" or sides="bottom" relative to the source sketch normal. Both skins of the same rim cannot be selected in one operation. Ambiguous or unsupported selections fail; fixed XYZ picks remain valid. Native edge angles must be positive in this qualified backend slice; unprovided options retain native defaults.
+Select straight boundaries on the current sheet, then specify the positive flange height in millimeters and the bend angle. The supported SolidCraft bend angle is greater than zero and less than 180 degrees. Flip reverses the bend direction.
+
+**Edge selection.** Use a fixed XYZ point, a cardinal pair such as Anchor.TOP + Anchor.RIGHT, or Edges.from_anchor to combine pairs. Each selection must identify exactly one straight boundary. Edges.from_profile can select a surviving named straight segment of the original sketch, with sides="top" or sides="bottom" relative to the sketch normal. Do not select both surfaces of the same rim in one operation.
+
+**Height and position.** Choose outer, inner or tangent for the height reference. Position controls the placement relative to the original boundary; the accepted values are inside, outside, middle, material_outside and tangent. Omitted options retain the SolidCraft defaults. Ambiguous or unsupported edge selections are rejected.
 
 
 ```python
@@ -8127,7 +8657,7 @@ model = sheet.flange(edges=Edges.from_profile("right", sides="top"), height=20)
 | position | str &#124; None | — | None | Inside, outside, middle, material_outside or tangent.  |
 | flip | bool | — | False | Reverse bend direction.  |
 
-**Returns:** Shape. The sheet with its native edge flange history.
+**Returns:** Shape. The sheet with its added edge flanges.
 
 **Complete examples**
 
@@ -8159,7 +8689,11 @@ model = sheet.flange(edges=[(40, 0, 2)], height=height_mm)
 
 ### fold {#features-fold}
 
-Consume a completed standalone Sketch.line or two fixed XY/XYZ points. Retain the native sheet rule and exact source body; angle is editable. Each sheet retains its own linear history, including direct flat cuts with independent linear sketch patterns or the existing rectangular feature pattern. General Boolean combinations of sheet bodies remain deferred.
+Supply a completed standalone Sketch.line or two distinct fixed XY or XYZ points to define the fold line. The sheet retains its original sheet rule and operation history. Angle is a signed, nonzero bend angle in degrees with magnitude less than 180; it may depend on parameters.
+
+**Fixed side.** Supply a fixed XY or XYZ point on the side that should remain in place. Position selects the bend-zone reference: centerline, start, end or mould. Flip reverses the bend direction.
+
+**Supported history.** Each sheet retains its own sequence of cuts and forming operations, including supported direct flat cuts with independent linear sketch patterns or a rectangular feature pattern. General Boolean combinations of sheet bodies are not supported.
 
 
 ```python
@@ -8192,11 +8726,11 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 | position | str | — | centerline | Centerline, start, end or mould.  |
 | flip | bool | — | False | Reverse bend direction.  |
 
-**Returns:** Shape. The sheet with its native fold history.
+**Returns:** Shape. The sheet with its added bend.
 
 **Complete examples**
 
-**Native fold**
+**Sheet-metal fold**
 
 ```python
 from cbpf import Rectangle2D, Sketch
@@ -8227,7 +8761,9 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 
 ### hem {#features-hem}
 
-Use fixed XYZ picks or exact straight cardinal sheet boundary selectors, such as Anchor.TOP + Anchor.RIGHT. Each pair must resolve uniquely on the current sheet; ambiguous or unsupported selections fail. Edges.from_profile with an explicit top or bottom skin selects a surviving straight original named profile boundary. The optional gap is twice the inner bend radius; omitted gap retains the native sheet rule default.
+Create a hem of positive length in millimeters on the selected straight sheet boundaries. The gap, when supplied, is positive and equals twice the inner bend radius. If omitted, the sheet rule supplies the default. Flip reverses the hem direction.
+
+**Edge selection.** Use fixed XYZ picks, a cardinal pair such as Anchor.TOP + Anchor.RIGHT, or Edges.from_profile with an explicit top or bottom surface of a surviving straight original sketch segment. Each selection must resolve to one supported edge of the current sheet. Missing or ambiguous edges are rejected.
 
 
 ```python
@@ -8236,7 +8772,7 @@ shape.hem(*, edges, length, gap=None, flip=False)
 
 **Usage**
 
-Hem a native sheet with fixed XYZ picks.
+Hem a sheet using fixed XYZ edge picks.
 
 ```python
 from cbpf import Rectangle2D, Sketch
@@ -8281,7 +8817,7 @@ model = sheet.hem(edges=Edges.from_profile("right", sides="top"), length=8)
 | gap | Scalar &#124; None | mm | None | Optional positive gap.  |
 | flip | bool | — | False | Reverse hem direction.  |
 
-**Returns:** Shape. The sheet with its native hem history.
+**Returns:** Shape. The sheet with its added hems.
 
 **Complete examples**
 
@@ -8313,7 +8849,9 @@ model = sheet.hem(edges=[(40, 0, 2)], length=length_mm, gap=4)
 
 ### Lip {#features-lip}
 
-Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Add a band to an actual shell opening rim. Width and height are positive dimensions in millimeters and may depend on parameters.
+
+Place the feature with at(x, y, z) at a fixed point on the receiving rim. Apply it to that body with +. This is a feature of the receiving shell, not a separate solid to position or combine independently.
 
 
 ```python
@@ -8322,7 +8860,7 @@ Lip(*, width, height)
 
 **Usage**
 
-Create a native shell rim lip.
+Create a lip along the opening rim of a shell.
 
 ```python
 from cbpf import BOTTOM, Box, Lip, Faces
@@ -8333,14 +8871,14 @@ model = body + Lip(width=2, height=3).at(0, -18.5, 20)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| width | Scalar | — | Required | width.  |
-| height | Scalar | — | Required | height.  |
+| width | Scalar | — | Required | Positive feature width in mm.  |
+| height | Scalar | — | Required | Positive feature height in mm.  |
 
-**Returns:** PlasticFeature. Feature awaiting placement.
+**Returns:** PlasticFeature. Feature definition awaiting placement on a receiving body.
 
 **Complete examples**
 
-**Create a native shell rim lip.**
+**Create a lip along the opening rim of a shell.**
 
 ```python
 from cbpf import BOTTOM, Box, Lip, Faces
@@ -8361,7 +8899,11 @@ model = body + Lip(width=2, height=3).at(0, -18.5, 20)
 
 ### Loft {#features-loft}
 
-Pass two distinct completed sketches from the same owner, on parallel principal planes at distinct signed normal offsets. Each must define a single closed region. Authored section order and symbolic offsets remain editable. An unnamed untransformed tool can join or cut an exact receiver using + or -. No rails, open sections or sampled extrusions.
+Create a solid connecting two closed cross-sections. Pass exactly two distinct completed standalone sketches, in section order, belonging to the same owning context.
+
+The sketches must lie on parallel principal planes with different signed normal offsets. Each must define one closed region. Parameter-dependent section offsets remain editable.
+
+Use an optional name for a standalone body. An unnamed loft without additional transformations can also be added to or subtracted from the receiving body using + or -. Guide rails, open sections and approximations using sampled extrusions are not supported by this operation.
 
 
 ```python
@@ -8387,7 +8929,7 @@ model = Loft([foot, tip], name="Frustum")
 | sections | list&#91;Sketch&#93; | — | Required | Exactly two ordered completed standalone sketches.  |
 | name | str &#124; None | — | None | New standalone body label.  |
 
-**Returns:** Shape. The authored loft shape.
+**Returns:** Shape. The solid between the sections.
 
 **Complete examples**
 
@@ -8418,7 +8960,9 @@ model = Loft([foot, tip], name="Frustum")
 
 ### path_flange {#features-path-flange}
 
-Consume the exact completed owned line-only open Sketch chain. The native backend supports 1 to 64 connected straight lines; arcs are not supported. Omitted radius uses the native sheet rule.
+Select a source sheet edge with a fixed XYZ point. Supply a completed open sketch chain belonging to the same owning context. SolidCraft supports one to 64 connected straight segments in this chain; circular arcs are not supported.
+
+The optional radius is a positive inside bend radius in millimeters. If omitted, the sheet rule supplies the bend radius. The path is consumed by the operation, which adds the flange to the existing sheet.
 
 
 ```python
@@ -8427,7 +8971,7 @@ shape.path_flange(*, edge, path, radius=None)
 
 **Usage**
 
-Path flange a native sheet.
+Add a path flange to a sheet.
 
 ```python
 from cbpf import Plane, Rectangle2D, Sketch
@@ -8449,7 +8993,7 @@ model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
 | path | OpenSketchChain | — | Required | Completed owned line-only chain.  |
 | radius | Scalar &#124; None | mm | None | Optional positive bend radius.  |
 
-**Returns:** Shape. The sheet with its native path flange history.
+**Returns:** Shape. The sheet with its added path flange.
 
 **Complete examples**
 
@@ -8484,7 +9028,9 @@ model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
 
 ### perforate {#features-perforate}
 
-The production default annotate operation affects the flat pattern, DXF and reported net material volume, not the physical 3D boundary representation. Native pitch must exceed diameter. Physical model cuts are not exposed by this parity API.
+Define round perforations by their positive diameter and center-to-center pitch in millimeters. The pitch must exceed the diameter. Choose staggered or square spacing and optionally specify a positive edge clearance.
+
+**Manufacturing output.** The operation affects the flat pattern, DXF and reported net material volume. It does not create physical holes in the 3D boundary representation of the sheet. Use supported cutting operations when actual 3D openings are required.
 
 
 ```python
@@ -8493,7 +9039,7 @@ shape.perforate(*, diameter, pitch, margin=None, pattern='staggered')
 
 **Usage**
 
-Perforate a native sheet.
+Specify a sheet perforation pattern.
 
 ```python
 from cbpf import Rectangle2D, Sketch
@@ -8513,7 +9059,7 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="squar
 | margin | Scalar &#124; None | mm | None | Optional positive edge clearance.  |
 | pattern | str | — | staggered | Staggered or square pattern.  |
 
-**Returns:** Shape. The sheet with its native perforate history.
+**Returns:** Shape. The sheet with its manufacturing perforation pattern.
 
 **Complete examples**
 
@@ -8545,7 +9091,9 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="squar
 
 ### at {#features-plastic-at}
 
-Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().
+Specify a fixed XYZ point in millimeters in the owning component's coordinate system. The point must lie on the actual receiving surface. The returned feature is ready to apply with + to the receiving body; it is not an independent solid.
+
+Feature dimensions may depend on parameters even though the position is fixed. For a screw boss that follows the inner bottom of a shell, use on() instead.
 
 
 ```python
@@ -8563,11 +9111,11 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | float | — | Required | Support X coordinate in mm.  |
-| y | float | — | Required | Support Y coordinate in mm.  |
-| z | float | — | Required | Support Z coordinate in mm.  |
+| x | float | — | Required | Fixed X coordinate in the owning component in mm.  |
+| y | float | — | Required | Fixed Y coordinate in the owning component in mm.  |
+| z | float | — | Required | Fixed Z coordinate in the owning component in mm.  |
 
-**Returns:** PlacedPlasticFeature. Placed feature to apply with +.
+**Returns:** PlacedPlasticFeature. Placed feature to apply to its receiving body with +.
 
 **Complete examples**
 
@@ -8590,7 +9138,11 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)
 
 ### on {#features-plastic-on}
 
-Select the exact receiving shell's Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.
+Use the actual Faces.INNER_BOTTOM reference of the receiving shell. The fixed X and Y coordinates in millimeters are measured in the owning component's XY coordinate system, not relative to the center of the face.
+
+SolidCraft determines the height of the inner floor and checks that the point belongs to the selected face. The boss follows the floor when the saved shell wall thickness is edited.
+
+Apply the placed boss with + to the same shell from which the face was obtained. Only Boss with its default or positive Z direction is supported here. Other faces, feature types and parameter-dependent placement coordinates are not supported.
 
 
 ```python
@@ -8610,11 +9162,11 @@ model = tray + Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| target | Face | — | Required | Exact current receiver's inner-bottom Face.  |
-| x | float | — | 0 | Literal owner X in mm.  |
-| y | float | — | 0 | Literal owner Y in mm.  |
+| target | Face | — | Required | Actual inner-bottom face of the receiving shell.  |
+| x | float | — | 0 | Fixed X coordinate in the owning component in mm.  |
+| y | float | — | 0 | Fixed Y coordinate in the owning component in mm.  |
 
-**Returns:** PlacedPlasticFeature. Placed Boss; apply with + to its exact receiver.
+**Returns:** PlacedPlasticFeature. Placed feature to apply to its receiving body with +.
 
 **Complete examples**
 
@@ -8639,7 +9191,9 @@ model = tray + Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)
 
 ### Rest {#features-rest}
 
-Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Create a support pad with positive width and height in millimeters. Supply length for an elongated pad. The optional along and direction arguments are nonzero XYZ vectors specifying orientation along the support and its growth direction.
+
+Place the feature with at(x, y, z) at a fixed point on the receiving surface. Apply it to that body with +. Dimensions may depend on parameters; the placement point must be fixed.
 
 
 ```python
@@ -8648,7 +9202,7 @@ Rest(*, width, height, length=None, along=None, direction=None)
 
 **Usage**
 
-Create a native support pad.
+Create a round or elongated support pad on an existing body.
 
 ```python
 from cbpf import BOTTOM, Box, Rest
@@ -8658,17 +9212,17 @@ model = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, alon
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| width | Scalar | — | Required | width.  |
-| height | Scalar | — | Required | height.  |
-| length | Scalar &#124; None | — | None | length.  |
-| along | XYZ &#124; None | — | None | along.  |
-| direction | XYZ &#124; None | — | None | direction.  |
+| width | Scalar | — | Required | Positive feature width in mm.  |
+| height | Scalar | — | Required | Positive feature height in mm.  |
+| length | Scalar &#124; None | — | None | Optional positive length in mm for an elongated pad.  |
+| along | XYZ &#124; None | — | None | Optional nonzero XYZ vector defining the longitudinal direction.  |
+| direction | XYZ &#124; None | — | None | Optional nonzero XYZ vector defining feature direction.  |
 
-**Returns:** PlasticFeature. Feature awaiting placement.
+**Returns:** PlasticFeature. Feature definition awaiting placement on a receiving body.
 
 **Complete examples**
 
-**Create a native support pad.**
+**Create a round or elongated support pad on an existing body.**
 
 ```python
 from cbpf import BOTTOM, Box, Rest
@@ -8688,13 +9242,17 @@ model = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, alon
 
 ### revolve {#features-revolve}
 
-Create a solid by revolving one completed standalone closed sketch profile.
+Rotate the region of a completed standalone sketch around an axis lying in its plane. The sketch must contain one closed profile.
 
-**Axis placement.** On a reusable plane positioned with Plane.move or Plane.rotate, or a Sketch with explicit origin or rotation, Axis.X, Axis.Y and Axis.Z denote owner-local Cartesian directions through the authored sketch origin. The translation may contain parameters. The selected axis must lie in the sketch plane; rotation must be fixed. On a legacy standard-plane sketch with offset, use an explicit AxisLine with the matching normal coordinate.
+**Axis placement.** On a positioned or rotated construction plane, Axis.X, Axis.Y and Axis.Z select a direction in the owning coordinate system through the sketch origin. The same applies to a Sketch with explicit origin or rotation. The origin may depend on parameters; the rotation must be fixed. The axis must lie in the sketch plane.
+
+For a standard-plane Sketch using offset, specify an AxisLine whose normal coordinate matches the sketch offset, including its parameter relationship.
 
 Use AxisLine for an intentionally different coplanar axis. The axis position must remain provably coplanar when parameters change.
 
-**Sweep and application.** The angle must be positive and at most 360 degrees. Use sym to split the total sweep equally to both sides of the sketch. Apply an unnamed, untransformed tool with + or - for one direct SolidCraft join or cut. The existing pattern source can select that applied feature.
+**Sweep.** Angle is the total positive rotation in degrees, up to 360. With sym=True, half the requested angle is swept in each direction.
+
+An unnamed and untransformed revolve can be applied directly to a body with + to add material or - to remove it. The original applied revolve can subsequently be selected as a feature pattern source within the supported histories.
 
 
 ```python
@@ -8731,7 +9289,7 @@ model = profile.revolve(axis=Axis.X, name="Turned")
 | sym | bool | — | False | Sweep equally to both sides.  |
 | name | str &#124; None | — | None | New standalone body label.  |
 
-**Returns:** Shape. The authored revolution shape.
+**Returns:** Shape. The revolved solid.
 
 **Complete examples**
 
@@ -8774,7 +9332,13 @@ model = profile.revolve(axis=Axis.X, name="Turned")
 
 ### circular_pattern {#features-shape-circular-pattern}
 
-Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Counts include the original. Omit the source to copy the whole body (distinct terminal bodies). Pass the exact previously applied Hole or cut tool as the first argument to repeat that native operation. A named feature context is not required. Qualified SolidCraft feature repetition uses the documented Hole/Boolean histories. Other modifier histories, copied bodies, multiple-source patterns and per-instance suppression are not qualified. An exact applied fillet or chamfer result can be selected in model intent. SolidCraft repetition of these modifiers remains unsupported in this step. Other source/receiver combinations require separate CAD qualification. SolidCraft 0.54.1 does not support native Boss patterns; no geometric substitute is performed.
+**Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source.
+
+**Count and angle.** Count includes the original and must evaluate to an integer from 2 to 500. Angle is a nonzero signed angular extent with magnitude at most 360 degrees. The axis passes through the origin of the owning component.
+
+**Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
+
+**Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
 
 
 ```python
@@ -8797,8 +9361,8 @@ seed = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; None | — | None | Exact applied operand or operation result; omit for body pattern. Native capability limits apply.  |
-| count | Scalar | — | Required | Original-inclusive count.  |
+| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; None | — | None | Previously applied tool or operation result; omit to repeat the whole body.  |
+| count | Scalar | — | Required | Number of instances including the original.  |
 | angle | Scalar | — | 360 | Angular extent in degrees.  |
 | axis | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) | — | Axis.Z | Axis through owner origin.  |
 | alignment | str | — | start | Start (default), center or end position of the original.  |
@@ -8836,7 +9400,13 @@ model = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
 
 ### linear_pattern {#features-shape-linear-pattern}
 
-Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Counts include the original; one retains the editable native pattern with no additional copies. Omit the source to copy the whole body (distinct terminal bodies). Pass the exact previously applied Hole or cut tool as the first argument to repeat that native operation. A named feature context is not required. Qualified SolidCraft feature repetition uses the documented Hole/Boolean histories. Other modifier histories, copied bodies, multiple-source patterns and per-instance suppression are not qualified. An exact applied fillet or chamfer result can be selected in model intent. SolidCraft repetition of these modifiers remains unsupported in this step. Other source/receiver combinations require separate CAD qualification. SolidCraft 0.54.1 does not support native Boss patterns; no geometric substitute is performed.
+**Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source.
+
+**Count and pitch.** Count includes the original and must evaluate to an integer from 1 to 500. A count of one retains an editable pattern with no additional copies. Spacing is a positive center-to-center pitch in millimeters. Direction is relative to the owning component.
+
+**Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
+
+**Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
 
 
 ```python
@@ -8870,10 +9440,10 @@ seed = seed.linear_pattern(count=count_count, spacing=pitch_mm, direction=Axis.X
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; None | — | None | Exact applied operand or operation result; omit for body pattern. Native capability limits apply.  |
-| count | Scalar | — | Required | Original-inclusive count.  |
-| spacing | Scalar | — | Required | Pitch in mm.  |
-| direction | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) | — | Axis.X | Owner-local direction.  |
+| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; None | — | None | Previously applied tool or operation result; omit to repeat the whole body.  |
+| count | Scalar | — | Required | Number of instances including the original.  |
+| spacing | Scalar | — | Required | Positive center-to-center pitch in mm.  |
+| direction | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) | — | Axis.X | Direction in the owning component.  |
 | alignment | str | — | start | Start (default), center or end position of the original.  |
 | reversed | bool | — | False | Reverse direction.  |
 | feature | Feature &#124; None | — | None | Optional legacy named context reference; mutually exclusive with source.  |
@@ -8928,7 +9498,13 @@ model = plate.linear_pattern(
 
 ### path_pattern {#features-shape-path-pattern}
 
-Path must be a completed principal-plane Sketch with one unrounded closed Polygon2D or Path2D contour. Native curves are bound in authored order. Copies keep identical orientation. Count includes the original. Omit source for whole-body copies; pass an exact applied cut in the current Hole/Boolean history to repeat that operation. Arbitrary modifier and multiple-source histories are deferred. Open paths and other orientation modes are deferred. An exact applied fillet or chamfer result can be selected in model intent. SolidCraft repetition of these modifiers remains unsupported in this step. Other source/receiver combinations require separate CAD qualification. SolidCraft 0.54.1 does not support native Boss patterns; no geometric substitute is performed.
+**Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source.
+
+**Path.** Supply a completed sketch on a principal plane containing exactly one closed Polygon2D or Path2D contour without corner rounding, explicit origin, rotation or sketch patterns. Its curves are followed in definition order. All copies retain the original orientation.
+
+**Count and pitch.** Count includes the original and must evaluate to an integer from 2 to 500. Spacing is a positive distance in millimeters measured along the path.
+
+**Limitations.** Open paths and other orientation modes are not supported. Repetition of cuts is restricted to the documented hole and Boolean histories; arbitrary modifiers and multiple selected operations have not been verified. Fillet and chamfer can be selected in the Python definition but cannot be repeated in SolidCraft. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
 
 
 ```python
@@ -8954,13 +9530,13 @@ seed = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; None | — | None | Exact applied operand or operation result; omit for body pattern. Native capability limits apply.  |
+| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; None | — | None | Previously applied tool or operation result; omit to repeat the whole body.  |
 | path | Sketch | — | Required | Completed one-contour path sketch.  |
-| count | Scalar | — | Required | Original-inclusive number of instances.  |
+| count | Scalar | — | Required | Number of instances including the original.  |
 | spacing | Scalar | — | Required | Pitch along the path in mm.  |
 | feature | Feature &#124; None | — | None | Optional legacy named context reference; mutually exclusive with source.  |
 
-**Returns:** Shape. Native pattern result.
+**Returns:** Shape. The repeated bodies or features.
 
 **Complete examples**
 
@@ -8994,7 +9570,17 @@ model = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 
 ### rectangular_pattern {#features-shape-rectangular-pattern}
 
-Alignment is start, center or end; the original stays fixed. Reversal flips placement and the extra side of an even centered count. Counts include the original; one retains the editable native pattern with no additional copies. Omit the source to copy the whole body (distinct terminal bodies). Pass the exact previously applied Hole, cut tool or supported additive tool as the first argument to repeat that native operation. A named feature context is not required. Immediate direct cylinder joins and exact face-attached sketch extrusion joins are qualified; no temporary tool bodies are created. A selected unnamed union of Cylinder and Cone cutters with relative moves is lowered as ordered direct cuts and patterned together, preserving symbolic placement, dimensions, count and pitch. Other composed tools are not qualified. A direct multi-profile cut on an original flat sheet can be repeated before native folding; use one sketch for disjoint physical openings. For SolidCraft repetition, legacy cut sources use the existing Hole/Boolean history. New additive sources must be the immediate applied join. Arbitrary intervening modifier, copied-body or independently selected multiple-source histories and per-instance suppression are not qualified. An exact applied fillet or chamfer result can be selected in model intent. SolidCraft repetition of these modifiers remains unsupported in this step. Other source/receiver combinations require separate CAD qualification. SolidCraft 0.54.1 does not support native Boss patterns; no geometric substitute is performed.
+**Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source. An eligible applied additive tool may also be selected.
+
+**Grid.** Count is a pair of positive integers for the two named axes of plane, with at most 500 total instances including the original. A count of one on an axis introduces no additional copies along that axis. Use one positive pitch in millimeters for both axes or supply a pair of pitches.
+
+**Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. Alignment and reversal can be set independently for the two axes.
+
+**Supported additive features.** The immediate direct join of a cylinder or a sketch extrusion attached to an actual face can be repeated without creating temporary tool bodies. Other intervening operations are not covered by this support.
+
+**Supported cutting features.** In addition to holes and direct cuts, an unnamed union of relatively moved Cylinder and Cone cutters can be applied as ordered cuts and repeated together, retaining parameter-dependent placement, dimensions, counts and pitches. Other compound tools have not been verified. A direct cut of multiple profiles in one sketch can be repeated on the original flat sheet before folding; use separate closed regions in that sketch for disjoint openings.
+
+**Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
 
 
 ```python
@@ -9003,7 +9589,7 @@ shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignm
 
 **Usage**
 
-Repeat an applied native hole directly, without a feature context.
+Repeat an applied hole directly without a feature context.
 
 ```python
 from cbpf import Box, Hole
@@ -9030,7 +9616,7 @@ plate = plate.rectangular_pattern(
 )
 ```
 
-Repeat a joined annular sketch extrusion as a native feature.
+Repeat a joined annular sketch extrusion.
 
 ```python
 from cbpf import Anchor, Box, Circle2D, Faces, Sketch
@@ -9060,10 +9646,10 @@ seed = seed.rectangular_pattern(
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; None | — | None | Exact applied operand or operation result; omit for body pattern. Native capability limits apply.  |
-| count | tuple&#91;Scalar, Scalar&#93; | — | Required | Counts along plane letters.  |
-| spacing | Scalar &#124; tuple&#91;Scalar, Scalar&#93; | — | Required | Shared or paired pitches.  |
-| plane | [Plane](#geometry-plane) | — | Plane.XY | Owner-local grid plane.  |
+| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; None | — | None | Previously applied tool or operation result; omit to repeat the whole body.  |
+| count | tuple&#91;Scalar, Scalar&#93; | — | Required | Instance counts along the two plane axes.  |
+| spacing | Scalar &#124; tuple&#91;Scalar, Scalar&#93; | — | Required | Shared pitch or two pitches in mm.  |
+| plane | [Plane](#geometry-plane) | — | Plane.XY | Grid plane in the owning component.  |
 | alignment | str &#124; tuple&#91;str, str&#93; | — | start | Start (default), center or end position of the original.  |
 | reversed | bool &#124; tuple&#91;bool, bool&#93; | — | False | Reverse direction.  |
 | feature | Feature &#124; None | — | None | Optional legacy named context reference; mutually exclusive with source.  |
@@ -9132,7 +9718,13 @@ body = body.rectangular_pattern(
 
 ### sheet_metal {#features-sheet-metal}
 
-Create a sheet body with its explicit native sheet rule, not an ordinary solid extrusion. Use a completed unrotated and unshifted XY Sketch with one closed profile and no patterns, as a standalone sheet root or an independent local sheet root of a component. A component may own multiple native sheets and ordinary solids. Thickness and bend radius are positive lengths; K-factor is a unitless ratio strictly between zero and one. Rule dimensions preserve editable parameters. Fold and other continuation features are separate capabilities. Standard Hole and CounterboreHole operations and direct finite sketch and cylinder cuts can be applied in the qualified linear sheet history; the native sheet is retained. Independent linear sketch patterns in full-depth XY cuts on the flat blank use the ordinary cut API; each count includes its original. Final body move/rotate is supported in a component, without further forming.
+Create sheet material with an explicit sheet rule rather than a solid extrusion. Use a completed, unshifted and unrotated XY sketch containing exactly one closed profile and no sketch patterns.
+
+**Sheet rule.** Thickness and inside bend radius are positive dimensions in millimeters. The K-factor is the ratio of the neutral-axis distance from the inside surface to the material thickness; it must lie strictly between zero and one. These dimensions and the K-factor may depend on parameters. Give the rule an explicit name.
+
+**Body ownership.** A sheet can be a standalone body or one of several independent sheet or solid bodies within a component.
+
+**Subsequent operations.** Standard Hole and CounterboreHole operations and supported direct finite sketch and cylinder cuts retain the sheet body. Full-depth XY cuts on the original flat blank can use independent linear sketch patterns with the original included in each count. Folding and other forming operations are separate methods. A final move or rotation within a component is supported without further forming.
 
 
 ```python
@@ -9159,7 +9751,7 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2)
 | k_factor | Scalar | — | 0.5 | Unitless neutral-axis ratio.  |
 | rule_name | str | — | Forge Sheet | Explicit sheet rule name.  |
 
-**Returns:** Shape. The authored sheet blank.
+**Returns:** Shape. The flat sheet body with its sheet rule.
 
 **Complete examples**
 
@@ -9191,7 +9783,9 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
 
 ### shell {#features-shell}
 
-Remove one or more distinct cardinal faces and retain a constant native inward wall thickness. Openings must resolve to unique actual planar faces.
+Create a hollow body by offsetting its walls inward. Thickness is the positive wall thickness in millimeters. The outer dimensions are retained.
+
+Use open to specify one or more distinct planar faces to remove. By default, the top face is removed. Face directions are relative to the owning component. Every selected direction must resolve to one actual planar face; missing or ambiguous selections are rejected.
 
 
 ```python
@@ -9240,7 +9834,11 @@ model = Box(80, 50, 30, name="Tray").shell(2, open=Faces.TOP)
 
 ### SnapFit {#features-snap-fit}
 
-Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Define a cantilever arm by its positive length, thickness and width in millimeters. Catch depth and catch length define the hook dimensions and must be positive. Catch length must be shorter than the arm.
+
+The hook is a nonzero XYZ vector specifying its direction. If the optional feature direction is supplied, the two vectors must be perpendicular.
+
+Place the feature with at(x, y, z) at a fixed point on the receiving surface and apply it to that body with +. Dimensions may depend on parameters; the placement coordinates must be fixed.
 
 
 ```python
@@ -9249,7 +9847,7 @@ SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=
 
 **Usage**
 
-Create a native cantilever snap fit.
+Create a cantilever snap fit with a directed hook.
 
 ```python
 from cbpf import BOTTOM, Box, SnapFit
@@ -9259,19 +9857,19 @@ model = Box(40, 40, 4, anchor=BOTTOM) + SnapFit(length=15, thickness=1.5, width=
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| length | Scalar | — | Required | length.  |
-| thickness | Scalar | — | Required | thickness.  |
-| width | Scalar | — | Required | width.  |
-| catch_depth | Scalar | — | Required | catch depth.  |
-| catch_length | Scalar | — | Required | catch length.  |
-| hook | XYZ | — | Required | hook.  |
-| direction | XYZ &#124; None | — | None | direction.  |
+| length | Scalar | — | Required | Positive length in mm.  |
+| thickness | Scalar | — | Required | Positive arm thickness in mm.  |
+| width | Scalar | — | Required | Positive feature width in mm.  |
+| catch_depth | Scalar | — | Required | Positive catch depth in mm.  |
+| catch_length | Scalar | — | Required | Positive catch length in mm; shorter than the arm.  |
+| hook | XYZ | — | Required | Nonzero XYZ vector defining the hook direction.  |
+| direction | XYZ &#124; None | — | None | Optional nonzero XYZ vector defining feature direction.  |
 
-**Returns:** PlasticFeature. Feature awaiting placement.
+**Returns:** PlasticFeature. Feature definition awaiting placement on a receiving body.
 
 **Complete examples**
 
-**Create a native cantilever snap fit.**
+**Create a cantilever snap fit with a directed hook.**
 
 ```python
 from cbpf import BOTTOM, Box, SnapFit
@@ -9293,7 +9891,11 @@ model = Box(40, 40, 4, anchor=BOTTOM) + SnapFit(length=15, thickness=1.5, width=
 
 ### align {#transformations-align}
 
-Translate only along the target normal. Retain the child's orientation and tangential coordinates. Parallel and antiparallel normals are supported; nonparallel normals and noncardinal references are rejected. The target need not be realized as a body. Symbolic relative reference coordinates are not yet qualified; the backend reports a placement limitation rather than invalid dimensions.
+Use align to place a reference plane of one body at the same position along the normal as a reference plane of another body. Only translation perpendicular to the target plane is performed. The body's orientation and position along the plane remain unchanged.
+
+For example, b.align(a.top, b.top) places the two top planes at the same height without changing the horizontal position of b. It does not join the bodies.
+
+**Requirements.** The references must be cardinal references of the respective primitives, and the two normals must be parallel or opposite. The child reference must belong to the body on which align is called. The target need not be created as a separate solid. Relative positions driven by parameters have not yet been verified for this method.
 
 
 ```python
@@ -9315,9 +9917,9 @@ model = b.align(a.top, b.top)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | target | [Reference](#geometry-reference) | — | Required | Cardinal reference on the target primitive.  |
-| child | [Reference](#geometry-reference) | — | Required | Cardinal reference on this exact child shape.  |
+| child | [Reference](#geometry-reference) | — | Required | Cardinal reference belonging to this child body.  |
 
-**Returns:** Shape. A newly positioned child, without an implicit Boolean.
+**Returns:** Shape. A positioned body without joining or cutting.
 
 **Complete examples**
 
@@ -9347,7 +9949,13 @@ model = b.align(a.top, b.top)
 
 ### at {#transformations-at}
 
-Place the local origin at the requested XYZ position. For a primitive an explicit anchor selects another bounds datum without changing the local origin. A Boolean result inherits the authored left operand's origin, regardless of the native target body. Composite at emits a body move from that origin; explicit composite anchors are deferred. Unspecified coordinates are zero. Shape-to-shape alignment is deferred. Symbolic coordinates or angles retain native parameter dependencies. Primitive absolute placement (including an explicit alternate anchor) and ordered moves/rotations preserve the authored origin and its dependencies. Numeric-only relative reference frames remain a separate limitation.
+Place the body's local origin at the specified X, Y and Z coordinates in millimeters in the owning coordinate system. Unlike move, at specifies the final position, not a displacement from the current position. Unspecified coordinates are zero.
+
+**Alternative anchor.** For a primitive, an explicit anchor selects another point on its bounding box to place at the given coordinates. This does not redefine the body's local origin. For example, at(z=20, anchor=Anchor.BOTTOM) places the bottom bounding-box point at Z=20.
+
+**Combined bodies.** A Boolean result retains the local origin of its left operand, even if SolidCraft chooses a different body internally. Positioning a combined body translates it from that inherited origin. Explicit alternate anchors are not supported for combined bodies.
+
+Coordinates may contain parameter expressions. Primitive placement and ordered translations and rotations preserve the chosen origin and its parameter dependencies. For relative placement against another body, use the separately documented reference methods; their support for parameter-dependent positions is more limited.
 
 
 ```python
@@ -9379,9 +9987,9 @@ model = (a + b).at(z=20)
 | x | Scalar | mm | 0 | Absolute X coordinate.  |
 | y | Scalar | mm | 0 | Absolute Y coordinate.  |
 | z | Scalar | mm | 0 | Absolute Z coordinate.  |
-| anchor | [Anchor](#geometry-anchor) &#124; str &#124; None | — | None | Primitive datum; None uses the inherited local origin.  |
+| anchor | [Anchor](#geometry-anchor) &#124; str &#124; None | — | None | Primitive bounding-box point; None uses the local origin.  |
 
-**Returns:** Shape. A positioned shape preserving its local datum.
+**Returns:** Shape. A positioned body retaining its local origin.
 
 **Complete examples**
 
@@ -9430,11 +10038,13 @@ model = (a + (b + c)).at(x=12, z=20)
 
 ### attach {#transformations-attach}
 
-A primitive supplies named local references: origin, center, top, bottom, left, right, front and back. They follow the object's authored orientation and position. Unlike Anchor.BOTTOM, cylinder.bottom remains the original cylinder end when its axis changes.
+Use attach to make a named reference on the child coincide with a named reference on the target. The two outward normals point in opposite directions and the reference X axes align. Neither input is modified. Use + or - separately to join or cut the resulting body.
 
-Attach returns the child with its selected point coincident with the target point, outward normals opposed and X tangents aligned. The inputs are unchanged. Use Boolean operators separately to join or cut. A cutter can use its center to straddle the target surface.
+**Reference points.** Primitive references include origin, center, top, bottom, left, right, front and back. They follow the body's position and orientation. For example, cylinder.bottom remains the original cylinder end when the cylinder axis changes, unlike Anchor.BOTTOM, which identifies a bounding-box point.
 
-Verified cases cover primitives and Box rotations aligned with the X, Y or Z axes. Each reference keeps the original shape's geometry and frame. SolidCraft resolves placement when it prepares the commands. General symbolic relative coordinates, composite attachment with attach, custom references and persistent constraints in saved CAD models are not established.
+**Example.** cyl.attach(box.right, cyl.bottom) places the bottom end of the cylinder on the right face reference of the box and orients its axis accordingly. A cutter can also be attached by its center to extend on both sides of the target plane.
+
+**Limitations.** Verified cases cover primitives and Box rotations aligned with the X, Y or Z axes. The child reference must belong to the body on which attach is called. General parameter-dependent relative coordinates, attachment of combined bodies, custom references and persistent constraints between saved SolidCraft bodies have not yet been verified.
 
 
 ```python
@@ -9466,7 +10076,7 @@ model = box - cutter.attach(box.top, cutter.center)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | target | [Reference](#geometry-reference) | — | Required | Named reference on the target primitive.  |
-| child | [Reference](#geometry-reference) | — | Required | Named reference on this exact child shape.  |
+| child | [Reference](#geometry-reference) | — | Required | Named reference belonging to this child body.  |
 
 **Returns:** Shape. A new oriented and positioned child. No Boolean operation is performed.
 
@@ -9520,7 +10130,9 @@ model = box - cutter.attach(box.top, cutter.center)
 
 ### move {#transformations-construction-plane-move}
 
-Translate along the owner-local XYZ axes without rotating the plane. Return a new immutable construction-plane value. Literal and symbolic inputs are retained; the original plane remains unchanged.
+Translate the plane by the specified X, Y and Z distances in millimeters, measured in the owning coordinate system. These are not the axes of a rotated plane. Translation does not change the plane's orientation. Each omitted distance is zero.
+
+The result is a new construction plane; the original is unchanged. Use numbers or parameter expressions. Successive translations are added, and the plane can be reused for several sketches.
 
 
 ```python
@@ -9539,11 +10151,11 @@ plane = Plane.XY.move(z=20).rotate(x=30)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | PlaneArgument | mm | 0 | Owner X component.  |
-| y | PlaneArgument | mm | 0 | Owner Y component.  |
-| z | PlaneArgument | mm | 0 | Owner Z component.  |
+| x | PlaneArgument | mm | 0 | Translation along the owning X axis.  |
+| y | PlaneArgument | mm | 0 | Translation along the owning Y axis.  |
+| z | PlaneArgument | mm | 0 | Translation along the owning Z axis.  |
 
-**Returns:** ConstructionPlane. New reusable plane with the authored transform retained.
+**Returns:** ConstructionPlane. A new reusable construction plane.
 
 **Complete examples**
 
@@ -9570,7 +10182,9 @@ model = sketch.extrude(4, name="Prism")
 
 ### rotate {#transformations-construction-plane-rotate}
 
-Rotate about the plane's own origin using owner X, Y, Z axes in that order. Return a new immutable construction-plane value. Literal and symbolic inputs are retained; the original plane remains unchanged.
+Rotate the plane about its current origin using the owning coordinate system's X, Y and Z axes, in that order. Angles are in degrees. The origin remains at the same position; each omitted angle is zero.
+
+The result is a new construction plane; the original is unchanged. Use numbers or parameter expressions. Successive rotation calls retain their order.
 
 
 ```python
@@ -9589,11 +10203,11 @@ plane = Plane.XY.move(z=20).rotate(x=30)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | PlaneArgument | deg | 0 | Owner X component.  |
-| y | PlaneArgument | deg | 0 | Owner Y component.  |
-| z | PlaneArgument | deg | 0 | Owner Z component.  |
+| x | PlaneArgument | deg | 0 | Rotation about the owning X axis.  |
+| y | PlaneArgument | deg | 0 | Rotation about the owning Y axis.  |
+| z | PlaneArgument | deg | 0 | Rotation about the owning Z axis.  |
 
-**Returns:** ConstructionPlane. New reusable plane with the authored transform retained.
+**Returns:** ConstructionPlane. A new reusable construction plane.
 
 **Complete examples**
 
@@ -9620,7 +10234,11 @@ model = sketch.extrude(4, name="Prism")
 
 ### mirror {#transformations-mirror}
 
-Reflect one body across a plane in its owning component's coordinates. The source remains in native feature history but not in final geometry. Component and occurrence placements are not reflected.
+Reflect one solid across a standard Plane or a ConstructionPlane. The reflection plane is defined in the body's owning component coordinate system. For example, Plane.YZ reflects the X coordinate while leaving Y and Z unchanged.
+
+The reflected solid replaces the source in the final model. The source remains in the SolidCraft feature history. To retain both solids, copy the source before reflecting it.
+
+The operation reflects body geometry, not the placement of a component or occurrence.
 
 
 ```python
@@ -9649,7 +10267,7 @@ model = seed.copy(name="Reflected").mirror(diagonal)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| plane | [Plane](#geometry-plane) &#124; [ConstructionPlane](#geometry-constructionplane) | — | Required | Owner-local reflection plane. Standard or transformed Plane. |
+| plane | [Plane](#geometry-plane) &#124; [ConstructionPlane](#geometry-constructionplane) | — | Required | Reflection plane in the owning coordinate system. Standard or transformed Plane. |
 
 **Returns:** Shape. The reflected shape with source history preserved.
 
@@ -9679,9 +10297,13 @@ model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
 
 ### move {#transformations-move}
 
-Translate any primitive or composite shape in millimeters. Each offset defaults to zero. The original shape is unchanged.
+Move a primitive or combined body by the specified X, Y and Z displacements in millimeters. The displacements are measured in the owning coordinate system, and omitted values are zero. The original shape is unchanged.
 
-A primitive move changes initial placement. A nonzero move of a composite preserves an ordered body translation in IR and creates a SolidCraft Move feature after the source operations. Repeated body moves remain separate. A zero move is a no-op. No earlier geometry is rewritten. Symbolic coordinates or angles retain native parameter dependencies. Primitive absolute placement (including an explicit alternate anchor) and ordered moves/rotations preserve the authored origin and its dependencies. Numeric-only relative reference frames remain a separate limitation.
+For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the negative Y direction and 6.5 mm along Z.
+
+**Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect.
+
+Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions.
 
 
 ```python
@@ -9722,7 +10344,7 @@ model = (a + b).move(x=20)
 | y | Scalar | mm | 0 | Relative Y displacement. Finite. |
 | z | Scalar | mm | 0 | Relative Z displacement. Finite. |
 
-**Returns:** Shape. A translated shape preserving the original geometry intent.
+**Returns:** Shape. A translated body with the original geometry.
 
 **Complete examples**
 
@@ -9787,7 +10409,13 @@ model = a & (b + c).move(x=5)
 
 ### move {#transformations-move2d}
 
-Move a planar value or an entity inside its owning sketch. Sketch coordinates are local to the selected plane. Independent objects are reusable values. Sketch-owned entities can be changed only inside their active owner; the sketch freezes on exit. Symbolic offsets retain their parameter dependencies in sketch coordinates. No solid is produced.
+Move a planar profile by the specified local X and Y distances in millimeters. These distances follow the sketch plane's axes, not the owning component's global axes. Unspecified offsets are zero.
+
+**Independent profile.** The operation returns a new profile and leaves the original unchanged.
+
+**Profile inside a sketch.** The operation changes that entity and returns the same entity handle. The entity can be changed only while its sketch is active. Leaving the sketch completes its definition.
+
+Offsets may contain parameter expressions. Moving a profile does not create a solid.
 
 
 ```python
@@ -9796,7 +10424,7 @@ entity.move(x=0, y=0)
 
 **Usage**
 
-Author one plate sketch.
+Draw two holes in a rectangular plate sketch.
 
 ```python
 from cbpf import Circle2D, Plane, Rectangle2D, Sketch
@@ -9814,7 +10442,7 @@ model = sketch
 | x | Scalar | mm | 0 | Relative local X offset.  |
 | y | Scalar | mm | 0 | Relative local Y offset.  |
 
-**Returns:** Shape2D. A new independent value, or the same active sketch entity handle.
+**Returns:** Shape2D. A new independent profile or the same entity in the active sketch.
 
 **Complete examples**
 
@@ -9866,7 +10494,13 @@ sketch.extrude(height_mm)
 
 ### on {#transformations-on}
 
-Place the child's local bottom on the target reference, with opposing outward normals. The x and y offsets follow the target's tangent axes. Placement does not perform a Boolean operation. Origin and center targets are unsupported. For a composite TOP, SolidCraft resolves the actual top face when evaluating the model. The supported child is a Box or Cylinder aligned with the Cartesian axes; its target must be the same receiving shape in the same model or component. Other composite references are not supported by this placement method. SolidCraft supports symbolic dimensions and offsets for Box placement on TOP or BOTTOM when the target is an earlier, separate shape in the same model or component. Supported composite TOP placement also retains symbolic dimensions and offsets. Other relative placement paths require numeric coordinates and report a backend limitation otherwise.
+Place the child's local bottom on a target reference. The two outward normals point in opposite directions. The x and y offsets follow the target reference's in-plane axes, in millimeters. The returned body is positioned but not joined to the target.
+
+For example, pin.on(plate.top, x=10, y=5) places the pin on the top of the plate with those face-local offsets. Use + to join it to the plate.
+
+**Supported targets.** Origin and center targets are unsupported. On a combined body, a TOP reference selects the actual top face when SolidCraft evaluates the model. This case supports a Box or Cylinder aligned with the Cartesian axes; the target must be the same receiving body in the same model or component. Other references on combined bodies are not supported by this method.
+
+**Parameter changes.** SolidCraft retains parameter-dependent dimensions and offsets when placing a Box on TOP or BOTTOM of an earlier separate body in the same model or component. Supported placement on a combined body's TOP also retains these dependencies. Other relative placement cases require numeric coordinates.
 
 
 ```python
@@ -9902,7 +10536,7 @@ model = plate + pin.on(plate.top, x=10, y=5)
 | x | Scalar | mm | 0 | Local X offset.  |
 | y | Scalar | mm | 0 | Local Y offset.  |
 
-**Returns:** Shape. A newly positioned child, without an implicit Boolean.
+**Returns:** Shape. A positioned body without an implicit Boolean operation.
 
 **Complete examples**
 
@@ -9954,7 +10588,9 @@ model = plate + pin.on(plate.top)
 
 ### move {#transformations-plane-move}
 
-Translate along the owner-local XYZ axes without rotating the plane. Return a new immutable construction-plane value. Literal and symbolic inputs are retained; the original plane remains unchanged.
+Translate the plane by the specified X, Y and Z distances in millimeters, measured in the owning coordinate system. These are not the axes of a rotated plane. Translation does not change the plane's orientation. Each omitted distance is zero.
+
+The result is a new construction plane; the original is unchanged. Use numbers or parameter expressions. Successive translations are added, and the plane can be reused for several sketches.
 
 
 ```python
@@ -9973,11 +10609,11 @@ plane = Plane.XY.move(z=20).rotate(x=30)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | PlaneArgument | mm | 0 | Owner X component.  |
-| y | PlaneArgument | mm | 0 | Owner Y component.  |
-| z | PlaneArgument | mm | 0 | Owner Z component.  |
+| x | PlaneArgument | mm | 0 | Translation along the owning X axis.  |
+| y | PlaneArgument | mm | 0 | Translation along the owning Y axis.  |
+| z | PlaneArgument | mm | 0 | Translation along the owning Z axis.  |
 
-**Returns:** ConstructionPlane. New reusable plane with the authored transform retained.
+**Returns:** ConstructionPlane. A new reusable construction plane.
 
 **Complete examples**
 
@@ -10004,7 +10640,9 @@ model = sketch.extrude(4, name="Prism")
 
 ### rotate {#transformations-plane-rotate}
 
-Rotate about the plane's own origin using owner X, Y, Z axes in that order. Return a new immutable construction-plane value. Literal and symbolic inputs are retained; the original plane remains unchanged.
+Rotate the plane about its current origin using the owning coordinate system's X, Y and Z axes, in that order. Angles are in degrees. The origin remains at the same position; each omitted angle is zero.
+
+The result is a new construction plane; the original is unchanged. Use numbers or parameter expressions. Successive rotation calls retain their order.
 
 
 ```python
@@ -10023,11 +10661,11 @@ plane = Plane.XY.move(z=20).rotate(x=30)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | PlaneArgument | deg | 0 | Owner X component.  |
-| y | PlaneArgument | deg | 0 | Owner Y component.  |
-| z | PlaneArgument | deg | 0 | Owner Z component.  |
+| x | PlaneArgument | deg | 0 | Rotation about the owning X axis.  |
+| y | PlaneArgument | deg | 0 | Rotation about the owning Y axis.  |
+| z | PlaneArgument | deg | 0 | Rotation about the owning Z axis.  |
 
-**Returns:** ConstructionPlane. New reusable plane with the authored transform retained.
+**Returns:** ConstructionPlane. A new reusable construction plane.
 
 **Complete examples**
 
@@ -10054,7 +10692,15 @@ model = sketch.extrude(4, name="Prism")
 
 ### rotate {#transformations-rotate}
 
-Rotate about the Shape's own origin (including its constructor anchor and previous placement), using the owner's X, Y and Z axes in that order. The pivot stays fixed. The returned shape retains its name and native body identity; source history remains intact. Within authoring contexts the new shape replaces the source among final roots. Use either one principal Axis and its angle, or keyword-only XYZ degrees. The two forms are equivalent; do not combine them. Zero angles are a no-op. Chained calls preserve their order. Unlike Component.rotate and Occurrence.rotate, this changes geometry, not occurrence placement. Explicit pivot and rotated face references are deferred. Production Forge uses a different transform API. Symbolic coordinates or angles retain native parameter dependencies. Primitive absolute placement (including an explicit alternate anchor) and ordered moves/rotations preserve the authored origin and its dependencies. Numeric-only relative reference frames remain a separate limitation.
+Rotate the body around its own origin, including its constructor anchor and previous placement. The pivot stays fixed. Rotation uses the owning coordinate system's X, Y and Z axes, not axes that rotate with the body.
+
+**Angles.** Supply one Axis and its angle, or supply X, Y and Z angles as keyword arguments. All angles are in degrees. The two forms must not be mixed. Multiple angles are applied in X, Y and Z order; successive rotate calls retain their order. Zero angles have no effect.
+
+For example, Box(60, 40, 10).move(x=100).rotate(z=90) rotates the box around its moved origin, not around the component origin.
+
+**Result.** The shape keeps its name, body identity and existing SolidCraft feature history. In a model-building context, the rotated shape replaces the source among final bodies. This operation rotates geometry, whereas Component.rotate and Occurrence.rotate change component or occurrence placement.
+
+Angles may contain parameter expressions. Primitive placement and ordered moves and rotations preserve the origin and its dependencies. An arbitrary explicit pivot and rotated face references are not yet established. Relative reference placement has separate restrictions on parameter-dependent positions.
 
 
 ```python
@@ -10097,7 +10743,7 @@ model = Box(60, 40, 10).rotate(x=30, y=45, z=90)
 | y | Scalar &#124; None | degrees | None | Rotation about owner Y; omitted means zero.  |
 | z | Scalar &#124; None | degrees | None | Rotation about owner Z; omitted means zero.  |
 
-**Returns:** Shape. The rotated shape, with its authored origin unchanged.
+**Returns:** Shape. The rotated body with its local origin unchanged.
 
 **Complete examples**
 
@@ -10138,7 +10784,11 @@ model = plate.rotate(Axis.Z, 90)
 
 ### configure {#body-configure}
 
-One final body, ordered parameter and named Feature columns, rows and independent drives. Numeric cells use declared units; expression text is validated by the native backend. True suppresses a feature. The active row is applied after native geometry is built.
+Create a table of named design variants for one final body. Each row specifies parameter values and feature suppression states. The active row is applied after SolidCraft builds the geometry.
+
+**Columns and rows.** Supply the actual editable Parameter objects or completed named Feature objects as columns, in the intended order. Each row supplies one value per column. Numeric parameter values use the declared parameter units. Expression strings are validated by SolidCraft. A Boolean True in a feature column suppresses that feature.
+
+**Independent controls.** Use drives to define named checkboxes that override configured parameter values independently of the selected row. The configuration is attached to the completed body; it does not create separate bodies for the different rows.
 
 
 ```python
@@ -10147,7 +10797,7 @@ shape.configure(*, active, columns, rows, drives=None)
 
 **Usage**
 
-Define a native size table.
+Define an editable size table.
 
 ```python
 from cbpf import Box, Parameter
@@ -10160,9 +10810,9 @@ model.configure(active="Medium", columns=(size_mm,), rows={"Medium": (80,), "Sma
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | active | str | — | Required | Default named row.  |
-| columns | tuple&#91;Parameter &#124; Feature, ...&#93; | — | Required | Exact editable model parameters and completed named features.  |
-| rows | dict&#91;str, tuple&#91;Cell, ...&#93;&#93; | — | Required | Ordered row values.  |
-| drives | dict&#91;str, tuple&#91;Parameter, Cell&#93;&#93; &#124; None | — | None | Independent checkbox overrides.  |
+| columns | tuple&#91;Parameter &#124; Feature, ...&#93; | — | Required | Editable parameters and completed named features, in column order.  |
+| rows | dict&#91;str, tuple&#91;Cell, ...&#93;&#93; | — | Required | Named rows with one value per column.  |
+| drives | dict&#91;str, tuple&#91;Parameter, Cell&#93;&#93; &#124; None | — | None | Independent checkbox controls for parameter overrides.  |
 
 **Returns:** Shape. The same final shape.
 
@@ -10195,7 +10845,11 @@ model.configure(
 
 ### copy {#body-copy}
 
-Create an independent copy of the exact source body and retain the source in an active authoring context. The new shape can be moved or cut independently. This is not a linked occurrence. Use explicit model selection to keep only the returned copy. Source must be a current body root in its active owner.
+Copy the current body without rebuilding its source features. The source remains in the model when working inside an active model-building context.
+
+The copied body can be named, positioned and modified independently. It is not a linked component occurrence. For example, left.copy(name="Right").move(x=100) creates a separate copy displaced by 100 mm along X.
+
+The source must be a current body in the active owning context. If only the copied body is required, select it explicitly as the model result.
 
 
 ```python
@@ -10215,7 +10869,7 @@ right = left.copy(name="Right").move(x=100)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str &#124; None | — | None | Optional authored copy name.  |
+| name | str &#124; None | — | None | Optional name of the copied body.  |
 
 **Returns:** Shape. A new independent body shape.
 
@@ -10250,7 +10904,11 @@ assert right.name == "RightPlate"
 
 ### face {#body-face}
 
-Return a neutral reference to the exact Shape snapshot, not a native face index or a bounds datum. Resolution requires one planar match in the owning component frame. Ambiguous and missing matches fail. Unlike a local TOP datum (body.top), this selector does not choose the highest of multiple parallel faces. Use as Sketch(plane=plate.face(Faces.TOP)) for exact native attachment. After an inward shell, INNER_* identifies the offset of the original source face, OUTER_* its surviving exterior, and RIM_* the opening rim. These require observed exact native lineage; missing or changed lineage fails rather than falling back to an arbitrary parallel face.
+Select a planar face by its outward direction in the owning component's coordinate system, or by its relationship to an earlier shell operation. The result is a Face reference to the particular body version, not a bounding-box point or a CAD face number.
+
+**Cardinal faces.** A standard Faces selector requires one matching planar face. Missing or ambiguous matches are rejected. Unlike body.top, face(Faces.TOP) does not choose the highest of several parallel faces. Use the reference as the support for a sketch, for example Sketch(plane=plate.face(Faces.TOP)).
+
+**Shell surfaces.** INNER_* selects the offset surface of the corresponding original face; OUTER_* selects its surviving exterior surface; RIM_* selects the opening rim. The relationship to the original face must still be identifiable in SolidCraft. Missing or changed relationships are rejected rather than selecting another parallel face.
 
 
 ```python
@@ -10270,9 +10928,9 @@ face = plate.face(Faces.TOP)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| selector | [Faces](#geometry-faces) | — | Required | Cardinal outward normal or explicit shell-relative lineage.  |
+| selector | [Faces](#geometry-faces) | — | Required | Outward face direction or a shell surface selector.  |
 
-**Returns:** Face. An unresolved native topology reference.
+**Returns:** Face. A face reference resolved when the model is evaluated.
 
 **Complete examples**
 
@@ -10288,7 +10946,7 @@ with Sketch(plane=plate.face(Faces.TOP)) as sketch:
 model = plate - sketch.extrude(through_all=True)
 ```
 
-**Native planar face selection**
+**Planar face selection**
 
 ```python
 from cbpf import Box, Faces
@@ -10316,7 +10974,17 @@ model = plate
 
 ### feature_suppress_when {#body-feature-suppress-when}
 
-Pass the exact previously applied cutter or placed Hole, just as for applied feature patterns. No explicit feature context or name is needed. On an ordinary solid, the cut must be the final direct operation and active in the nominal design. On native sheet metal, an ordinary full-depth XY cut on flat stock may precede folds; declare the switch on the completed sheet, including within a reusable component. Initially absent sheet cuts are recorded suppressed at the requested length. Independent sheet definitions can each declare one automatic switch; linked occurrences share the definition. A fixed numeric or parameter-free length expression for sheet metal selects the native feature's nominal state without adding an editable parameter or a rule. The threshold is in the editable input's declared unit, or canonical millimeters for a fixed length. Derived parameter-dependent expressions are not supported as switch drivers. Below it the cut is suppressed; at or above it the same native cut is restored. Keep pattern counts positive. For editable inputs SolidCraft stores complementary native rules and a nominal row; normal edits rebuild without Python replay. Combined with set, the final edit happens after the rules are installed. Combining automatic switches with manual configurations remains deferred.
+Use this method to switch a cut off automatically when a dimension becomes too small for it. Pass the original cutter or placed Hole that was already applied to the body; no explicit feature name or Feature context is required.
+
+**Threshold.** Below the threshold the cut is suppressed. At or above it the same cut is restored. The threshold uses the editable input's declared unit. Keep pattern counts positive.
+
+**Ordinary solids.** The cut must be the final direct operation and must be active in the nominal design.
+
+**Sheet metal.** A full-depth cut in XY on the flat sheet may precede folds. Declare the switch on the completed sheet, including a sheet defined inside a reusable component. If the cut is initially absent at the requested length, it is stored in the suppressed state. Each independent sheet definition may declare one automatic switch; linked occurrences share that definition.
+
+**Input dimension.** Use an editable input parameter. Derived expressions depending on parameters cannot drive the switch. For sheet metal only, a fixed numeric length or a parameter-free length expression can select the nominal state without creating an editable parameter or a switching rule. The threshold for such a fixed length is in millimeters.
+
+**Model updates.** For editable inputs, SolidCraft stores complementary switching rules and a nominal configuration row. Editing the input updates the cut without rerunning Python. When used with set, the final parameter change occurs after the rules are installed. Combining automatic switches with manual configurations is not yet supported.
 
 
 ```python
@@ -10396,15 +11064,15 @@ model.set(length_mm=50)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole | — | Required | Exact previously applied cutter or placed Hole.  |
-| parameter | Scalar | — | Required | Editable input or parameter-free fixed sheet length.  |
+| source | Shape &#124; PlacedHole | — | Required | Original cutter or placed hole previously applied to the body.  |
+| parameter | Scalar | — | Required | Editable input parameter or a fixed sheet length.  |
 | below | float | — | Required | Threshold in the editable input's declared unit, or mm for fixed lengths.  |
 
 **Returns:** Shape. The same final body.
 
 **Complete examples**
 
-**Optional native cut**
+**Optional cut**
 
 ```python
 from cbpf import Box, Cylinder
@@ -10433,7 +11101,9 @@ model.set(size_mm=50)
 
 ### name {#body-name}
 
-Read the explicitly authored body name, or None when no name was provided. Native automatically assigned body identities remain backend-owned.
+Return the body name specified in the constructor or assigned through rename. If no name was provided, return None.
+
+This property does not query SolidCraft. Names generated automatically by the CAD system are not returned here.
 
 
 ```python
@@ -10454,7 +11124,7 @@ assert plate.name == "BasePlate"
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** str &#124; None. The authored name, or None.
+**Returns:** str &#124; None. The assigned name or None.
 
 **Complete examples**
 
@@ -10487,7 +11157,9 @@ assert right.name == "RightPlate"
 
 ### rename {#body-rename}
 
-Return a new immutable handle with a different name. Within authoring contexts the new handle replaces the source among final roots. Assign the result when using it in subsequent Python expressions.
+Return a body with the specified nonempty name and unchanged geometry. The corresponding SolidCraft body name changes when the model is evaluated.
+
+Inside a model-building context, the renamed body replaces the source among the final bodies. Assign the returned value to a variable if it is needed in subsequent Python expressions.
 
 
 ```python
@@ -10496,7 +11168,7 @@ shape.rename(name)
 
 **Usage**
 
-Rename a body and use its new handle.
+Rename a body and retain the result.
 
 ```python
 from cbpf import Box
@@ -10542,7 +11214,9 @@ assert right.name == "RightPlate"
 
 ### segments {#body-segments}
 
-Ordered read-only mapping. Use .names for the immutable name tuple, or &#91;"name"&#93; for a typed reference. These are authored contour references, not live native topology. A removed edge may no longer be selectable.
+Read an ordered, read-only collection of the named segments in the body's original contour. Use body.segments.names to list the names, or body.segments&#91;"name"&#93; to obtain a segment reference for an edge selector.
+
+The collection describes the original contour, not the current SolidCraft edge list. A segment can remain listed even if its corresponding edge was removed by a later operation. Such an edge may no longer be selectable.
 
 
 ```python
@@ -10565,7 +11239,7 @@ model = body
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** NamedReferences&#91;SegmentReference&#93;. Named read-only collection of authored references.
+**Returns:** NamedReferences&#91;SegmentReference&#93;. A read-only collection of named geometry references.
 
 **Complete examples**
 
@@ -10605,7 +11279,11 @@ model = sketch
 
 ### set {#body-set}
 
-Apply one final-model batch after geometry has been constructed. Numeric values use declared units; symbolic values retain native dependencies. The source construction values remain intact.
+Specify new values for existing named parameters as keyword arguments. The changes are applied as one batch to the completed model after its geometry has been constructed.
+
+Numeric values use the declared unit of the parameter. Expressions retain their relationships to other parameters. The original construction values remain intact; the edits are stored as final model changes.
+
+This method returns the same completed model. It does not rerun the Python source.
 
 
 ```python
@@ -10614,7 +11292,7 @@ shape.set(**changes)
 
 **Usage**
 
-Construct at 250 mm, then change the same native input.
+Construct at 250 mm and then change the existing input parameter.
 
 ```python
 from cbpf import Box
@@ -10626,7 +11304,7 @@ model.set(length_mm=50)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| changes | Scalar | — | Required | Named numeric or symbolic parameter values.  |
+| changes | Scalar | — | Required | Parameter names and their new values or expressions.  |
 
 **Returns:** Shape. The same completed model.
 
@@ -10658,7 +11336,9 @@ model.set(length_mm=50, width_mm=30)
 
 ### vertices {#body-vertices}
 
-Ordered read-only mapping. Use .names for the immutable name tuple, or &#91;"name"&#93; for a typed reference. These are authored contour references, not live native topology. A removed edge may no longer be selectable.
+Read an ordered, read-only collection of the named theoretical vertices in the body's original contour. Use body.vertices.names to list the names, or body.vertices&#91;"name"&#93; to obtain a vertex reference for an edge selector.
+
+The collection describes the original contour before corner rounding and later solid operations, not the current SolidCraft vertex list. An edge generated from a listed vertex may no longer be selectable if later geometry removed it.
 
 
 ```python
@@ -10681,7 +11361,7 @@ model = body
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** NamedReferences&#91;VertexReference&#93;. Named read-only collection of authored references.
+**Returns:** NamedReferences&#91;VertexReference&#93;. A read-only collection of named geometry references.
 
 **Complete examples**
 
@@ -10721,7 +11401,9 @@ model = sketch
 
 ### with_appearance {#body-with-appearance}
 
-Apply an opaque RGB hex color without modifying physical material or geometry. Apply after geometry; explicit appearance wins over the material default.
+Assign an opaque RGB color using a hexadecimal string such as "#B80D0A". Apply the appearance after the modeling operations.
+
+An explicitly assigned appearance overrides the material's default color. The physical material, density and body geometry remain unchanged.
 
 
 ```python
@@ -10772,7 +11454,9 @@ body = body.with_appearance("#B80D0A")
 
 ### with_material {#body-with-material}
 
-Define a design-owned material with fixed density and optional default color. Apply after geometry. Explicit body appearance overrides the material color.
+Define the material of the body by its name and positive density in grams per cubic centimeter. An optional opaque RGB hexadecimal color specifies the material's default appearance.
+
+Apply the material after the modeling operations. An explicit body appearance takes precedence over the material color. The geometry is unchanged.
 
 
 ```python
@@ -10791,8 +11475,8 @@ body = Box(20, 10, 5).with_material("PETG prototype", density_g_cm3=1.27)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str | — | Required | Design-owned material name.  |
-| density_g_cm3 | float | — | Required | Density in g/cm³.  |
+| name | str | — | Required | Name of the material.  |
+| density_g_cm3 | float | — | Required | Positive density in g/cm³.  |
 | color | str &#124; None | — | None | Optional opaque RGB hex color.  |
 
 **Returns:** Shape. A new shape with unchanged geometry.
@@ -10827,7 +11511,11 @@ body = body.with_appearance("#B80D0A")
 
 ### Addition {#booleans-add}
 
-For two Shapes, + forms a Boolean union, with the same solid semantics as &#124;. For a placed Hole, + applies the native drilling operation to its receiver; this is not a Boolean union. The hole must be placed before application. Placed Boss, Lip, Rest and SnapFit features also apply directly to the receiver. The entire Hole family is documented under Primitives 3D.
+Use + to join two solid shapes. For solids this is the same Boolean union as &#124;.
+
+**Placed features.** When the right operand is a positioned Hole, + applies the drilling operation to the receiving body and removes material. This is not a Boolean union. Place the hole using at or on before applying it. Placed Boss, Lip, Rest and SnapFit features are also applied directly to a body.
+
+For example, plate + Hole(r=3).on(plate.top) drills a 6 mm diameter hole in the plate. The hole constructors and their placement methods are described under 3D Primitives.
 
 
 ```python
@@ -10844,7 +11532,7 @@ from cbpf import Box
 model = Box(20, 20, 10) + Box(10, 10, 20)
 ```
 
-Apply a native hole.
+Drill a hole in a plate.
 
 ```python
 from cbpf import Box, Hole
@@ -10856,9 +11544,9 @@ model = plate + Hole(r=3).on(plate.top)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | a | Shape | — | Required | Left solid receiver.  |
-| b | Shape &#124; Hole &#124; PlacedHole &#124; PlasticFeature &#124; PlacedPlasticFeature | — | Required | Right solid or placed native feature; an unplaced feature is rejected.  |
+| b | Shape &#124; Hole &#124; PlacedHole &#124; PlasticFeature &#124; PlacedPlasticFeature | — | Required | Right solid or placed feature; an unplaced feature is rejected.  |
 
-**Returns:** Shape. New authored shape retaining the operation history.
+**Returns:** Shape. A new shape retaining the modeling operations.
 
 **Complete examples**
 
@@ -10872,7 +11560,7 @@ upper = Box(20, 20, 8).move(z=6.5)
 model = lower | upper
 ```
 
-**Face-attached native hole**
+**Hole positioned on a face**
 
 ```python
 from cbpf import Box, Hole
@@ -10898,9 +11586,11 @@ model = plate + Hole(d=6).on(plate.top, x=10, y=5)
 
 ### Cut {#booleans-cut}
 
-Subtract the right shape from the left shape. The operands remain unchanged; the result is a composite Shape. Use parentheses to control the order of mixed Boolean operations.
+Use - to remove material from the left solid wherever it overlaps the right solid. Both original operands are unchanged; the returned shape represents the remaining material.
 
-SolidCraft supports cuts that leave one solid and a rectangular through-cut that splits a Box into two solids. Arbitrary subsequent operations on split solids and successful empty results are not established.
+For example, subtract a 20 × 10 × 20 mm box from a centered 60 × 40 × 10 mm box to cut a rectangular opening through the plate. Use parentheses to control the order when combining cuts, joins and intersections.
+
+**Limitations.** SolidCraft supports cuts leaving one solid and a rectangular through-cut that splits a Box into two solids. Arbitrary later operations on split solids and successful empty results have not been established. Apply positioned Hole features using + instead of -.
 
 
 ```python
@@ -10932,10 +11622,10 @@ model = (a + b) - c
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| a | Shape | — | Required | Left geometry operand.  |
+| a | Shape | — | Required | Left solid shape.  |
 | b | Shape | — | Required | Right solid shape.  |
 
-**Returns:** Shape. A new composite shape preserving operand order and nesting.
+**Returns:** Shape. A new shape retaining the order of the operations.
 
 **Complete examples**
 
@@ -11008,7 +11698,9 @@ model = Box(60, 40, 10) - Cylinder(d=10, h=20)
 
 ### Cut 2D {#booleans-cut2d}
 
-Remove the right planar material from the left. Use independent 2D values, not an active Sketch context. The operands remain unchanged. S11 preserves the authored Boolean tree; native material realization is deferred to S12 extrusion.
+Use - to remove the area of the right planar profile from the left profile. For example, subtracting a centered 20 mm diameter circle from a 60 × 40 mm rectangle defines a rectangular region with a circular opening.
+
+Use independent profiles rather than entities inside an active Sketch. The operands remain unchanged. The result describes the planar material relationship, which is evaluated when extruded within the supported profile cases.
 
 
 ```python
@@ -11017,7 +11709,7 @@ a - b
 
 **Usage**
 
-Compose independent planar material.
+Combine independent planar profiles.
 
 ```python
 from cbpf import Circle2D, Rectangle2D
@@ -11032,7 +11724,7 @@ model = rectangle - circle
 | a | Shape2D | — | Required | Left planar operand.  |
 | b | Shape2D | — | Required | Right planar operand.  |
 
-**Returns:** Shape2D. An independent planar material expression.
+**Returns:** Shape2D. An independent planar region definition.
 
 **Complete examples**
 
@@ -11058,9 +11750,9 @@ model = rectangle - circle
 
 ### Intersect {#booleans-intersect}
 
-Keep only the geometry shared by both shapes. The operands remain unchanged; the result is a composite Shape. Use parentheses to control the order of mixed Boolean operations.
+Use &amp; to retain the volume common to both solid operands. Neither original operand changes. Parentheses control the order when an intersection is combined with joins or cuts.
 
-SolidCraft supports intersections producing one closed solid. A successful empty result or arbitrary multi-solid intersection is not established. The tested disjoint intersection reports an error.
+**Limitations.** SolidCraft supports intersections producing one closed solid. An empty successful result and arbitrary intersections producing several solids have not been established. The verified disjoint intersection reports an error.
 
 
 ```python
@@ -11092,10 +11784,10 @@ model = a & (b + c)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| a | Shape | — | Required | Left geometry operand.  |
-| b | Shape | — | Required | Right geometry operand.  |
+| a | Shape | — | Required | Left solid shape.  |
+| b | Shape | — | Required | Right solid shape.  |
 
-**Returns:** Shape. A new composite shape preserving operand order and nesting.
+**Returns:** Shape. A new shape retaining the order of the operations.
 
 **Complete examples**
 
@@ -11157,7 +11849,9 @@ model = Cylinder(d=30, h=10) & Sphere(10)
 
 ### Intersect 2D {#booleans-intersect2d}
 
-Retain the planar material shared by both operands. Use independent 2D values, not an active Sketch context. The operands remain unchanged. S11 preserves the authored Boolean tree; native material realization is deferred to S12 extrusion.
+Use &amp; to keep the planar material common to both profiles. For example, intersecting a rectangle with a circle lying entirely inside it defines the circular region.
+
+Use independent profiles rather than entities inside an active Sketch. The operands remain unchanged. The planar relationship is evaluated when extruded within the supported profile cases.
 
 
 ```python
@@ -11166,7 +11860,7 @@ a & b
 
 **Usage**
 
-Compose independent planar material.
+Combine independent planar profiles.
 
 ```python
 from cbpf import Circle2D, Rectangle2D
@@ -11181,7 +11875,7 @@ model = rectangle & circle
 | a | Shape2D | — | Required | Left planar operand.  |
 | b | Shape2D | — | Required | Right planar operand.  |
 
-**Returns:** Shape2D. An independent planar material expression.
+**Returns:** Shape2D. An independent planar region definition.
 
 **Complete examples**
 
@@ -11207,13 +11901,11 @@ model = rectangle & circle
 
 ### Union {#booleans-union}
 
-Use &#124; between two Shapes to form a Boolean union. The result is a new composite Shape; neither original operand is changed. The + operator also joins two Shapes, and additionally applies placed hole primitives. The &#124; operator accepts solid operands only.
+Use &#124; or + between two solid Shapes to combine their material. Neither original operand changes. Only + also accepts placed features, such as a positioned hole; &#124; requires two solids.
 
-Chain multiple unions to build one part. Parentheses specify the composition order. The result can be moved like a primitive.
+**Operation order.** Use parentheses to control which bodies are joined first. For a + b + c, the first two bodies are joined before adding c. For a + (b + c), b and c are joined first. SolidCraft uses that completed right-hand union as the target of the final join, while Forge retains the written operand order. The result can be positioned like a primitive.
 
-Composite operands retain their Boolean relationships in the SolidCraft command plan. For a + b + c, create a, then join b, then c. For a + (b + c), create b, join c, then join a. The completed right union is the SolidCraft target in the latter case; the IR retains the authored operand order.
-
-Connected unions producing one solid are supported. A union is not a group of independent objects or an assembly. Do not assume arbitrary disconnected unions are supported.
+**Limitations.** Connected unions producing one solid are supported. Joining bodies is different from grouping independent bodies in a component or assembly. Arbitrary disconnected unions have not been established.
 
 
 ```python
@@ -11253,10 +11945,10 @@ model = a + b + c
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| a | Shape | — | Required | Left geometry operand.  |
-| b | Shape | — | Required | Right geometry operand.  |
+| a | Shape | — | Required | Left solid shape.  |
+| b | Shape | — | Required | Right solid shape.  |
 
-**Returns:** Shape. A new joined shape preserving operand order and nesting.
+**Returns:** Shape. A joined shape retaining the order of the operations.
 
 **Complete examples**
 
@@ -11328,7 +12020,9 @@ model = Box(60, 40, 10) + Cylinder(d=10, h=20).move(z=10)
 
 ### Union 2D {#booleans-union2d}
 
-Combine both planar material areas. A contained circle does not create a hole. Use independent 2D values, not an active Sketch context. The operands remain unchanged. S11 preserves the authored Boolean tree; native material realization is deferred to S12 extrusion.
+Use + or &#124; to combine the planar areas of two independent profiles. A circle lying entirely inside a rectangle does not create an opening in their union; use - to subtract its area instead.
+
+Use independent profiles rather than entities inside an active Sketch. The operands remain unchanged. The planar relationship is evaluated when extruded within the supported profile cases.
 
 
 ```python
@@ -11338,7 +12032,7 @@ a | b
 
 **Usage**
 
-Compose independent planar material.
+Combine independent planar profiles.
 
 ```python
 from cbpf import Circle2D, Rectangle2D
@@ -11353,7 +12047,7 @@ model = rectangle + circle
 | a | Shape2D | — | Required | Left planar operand.  |
 | b | Shape2D | — | Required | Right planar operand.  |
 
-**Returns:** Shape2D. An independent planar material expression.
+**Returns:** Shape2D. An independent planar region definition.
 
 **Complete examples**
 
@@ -11381,7 +12075,13 @@ model = rectangle + circle
 
 ### Compensation {#parameters-compensation}
 
-Immutable policy: fixed plus relative times nominal, clamped to optional per-side bounds. Signed values allowed. All policy fields are finite literal numbers; omitted bounds use None. The policy can be called with a scalar nominal to obtain its per-side correction. It does not set a global printer tolerance.
+Define a fixed or proportional correction for a manufactured dimension, for example to allow clearance between mating parts.
+
+The correction per side is fixed + relative × nominal. Optional minimum and maximum values limit the result before it is applied to a dimension. All four settings must be finite numeric constants; negative values are allowed. If both bounds are supplied, the minimum must not exceed the maximum.
+
+For example, Compensation(fixed=0.1) gives a correction of 0.1 mm per side. Compensation(relative=0.005, minimum=0.15) gives 0.5% of the nominal size, but never less than 0.15 mm per side.
+
+Call the correction directly with a nominal dimension, or use grow and shrink to apply it. The correction does not change global printer settings or automatically modify geometry.
 
 
 ```python
@@ -11390,7 +12090,7 @@ Compensation(fixed=0, relative=0, minimum=None, maximum=None)
 
 **Usage**
 
-Define a reusable signed per-side correction.
+Define a reusable dimensional correction per affected side.
 
 ```python
 from cbpf import Compensation
@@ -11401,12 +12101,12 @@ SLIDE = Compensation(relative=0.005, minimum=0.15)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| fixed | float | — | 0 | Fixed correction in canonical mm per side.  |
+| fixed | float | — | 0 | Fixed correction in mm per side.  |
 | relative | float | — | 0 | Dimensionless fraction of nominal length.  |
 | minimum | float &#124; None | — | None | Optional lower correction bound in mm per side.  |
 | maximum | float &#124; None | — | None | Optional upper correction bound in mm per side.  |
 
-**Returns:** Compensation. Reusable immutable policy.
+**Returns:** Compensation. A reusable correction definition.
 
 **Complete examples**
 
@@ -11437,7 +12137,11 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
 
 ### grow {#parameters-grow}
 
-Apply an explicit signed correction without choosing geometry faces, changing anchors or offsetting a contour. Preserve scalar dependencies; clamp a policy correction before multiplying by the number of sides. A negative correction reverses the direction. Geometry validity remains with the geometry constructor.
+Return nominal + faces × correction. Supply either a correction in millimeters per side or a Compensation definition. If the definition has limits, they are applied to the correction before multiplying by faces.
+
+Use faces=2 for an overall dimension affected on both sides, such as a diameter or width. Use faces=1 when correcting only one side. For example, grow(10, 0.1) returns 10.2 mm. A negative correction decreases the dimension.
+
+The result retains parameter dependencies. This function calculates a dimension; it does not select faces, move an anchor or offset a contour. The receiving geometry constructor validates the resulting dimension.
 
 
 ```python
@@ -11446,7 +12150,7 @@ grow(nominal, corr, *, faces=2)
 
 **Usage**
 
-Add a per-side correction to a chosen dimension.
+Increase a dimension by a correction per affected side.
 
 ```python
 from cbpf import Compensation, grow
@@ -11457,11 +12161,11 @@ _size = grow(10, PRINT)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| nominal | Scalar | — | Required | Nominal numeric or symbolic dimension.  |
-| corr | Compensation &#124; Scalar | — | Required | Signed scalar correction per side or reusable policy.  |
-| faces | int | — | 2 | One or two affected sides. Two for overall width or diameter.  |
+| nominal | Scalar | — | Required | Original dimension in mm.  |
+| corr | Compensation &#124; Scalar | — | Required | Correction in mm per side, or a Compensation definition.  |
+| faces | int | — | 2 | Number of affected sides: 1 or 2.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A corrected dimension, retaining parameter dependencies.
 
 **Complete examples**
 
@@ -11492,7 +12196,9 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
 
 ### half {#parameters-half}
 
-This helper preserves symbolic parameter relationships when the input is symbolic.
+Divide the input by two. For example, half(60) returns 30. The result retains the input's unit and any parameter dependency.
+
+Use this function when calculating a radius, half-width or other symmetric dimension from an editable parameter.
 
 
 ```python
@@ -11501,7 +12207,7 @@ half(value)
 
 **Usage**
 
-Return half without flattening a dependency.
+Return half of a dimension or numeric value.
 
 ```python
 from cbpf import half, Parameter
@@ -11512,7 +12218,7 @@ _value = half(width_mm)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | Scalar | — | Required | Numeric or symbolic scalar.  |
+| value | Scalar | — | Required | Number or parameter expression.  |
 
 **Returns:** Scalar. Numeric value or symbolic expression.
 
@@ -11550,7 +12256,9 @@ Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 
 ### midpoint {#parameters-midpoint}
 
-This helper preserves symbolic parameter relationships when the input is symbolic.
+Calculate (a + b) / 2. For example, midpoint(20, 60) returns 40. The values must have compatible units.
+
+Use this function to locate a point halfway between two coordinates or dimensions. Parameter dependencies are retained.
 
 
 ```python
@@ -11559,7 +12267,7 @@ midpoint(a, b)
 
 **Usage**
 
-Return the arithmetic mean of two scalars.
+Return the arithmetic mean of two values.
 
 ```python
 from cbpf import midpoint, Parameter
@@ -11609,7 +12317,11 @@ Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 
 ### num {#parameters-num}
 
-Use num() for Python control flow or an intentional concrete snapshot. The result is a plain Python number in canonical mm/degrees; it has no symbolic dependency. The input parameter is not modified. A native CAD edit never reruns Python. Forge reports concrete-only or mixed uses. Assign to a leading-underscore or uppercase name to avoid declaring a new, independent automatic parameter. Use an unsuffixed uppercase name or a leading underscore for a plain snapshot; an uppercase name with a dimension suffix binds a new non-editable dimensioned literal in module scope.
+Evaluate a parameter or expression and return an ordinary Python int or float. Lengths are returned in millimeters and angles in degrees, regardless of the parameter's display unit.
+
+Use num when a concrete value is required for Python control flow, comparisons or an intentional snapshot. The original expression is unchanged, but the returned number no longer depends on the parameter. Editing a parameter in a saved SolidCraft model does not rerun Python. Forge reports parameters used only as numeric snapshots or used in both forms.
+
+When loading a model script, assign a snapshot to a name beginning with an underscore or to an uppercase name without a unit suffix. A public numeric module assignment can otherwise create a new independent parameter. An uppercase name with a recognized dimensional suffix creates a fixed dimensioned constant instead.
 
 
 ```python
@@ -11618,7 +12330,7 @@ num(value)
 
 **Usage**
 
-Read the current numeric value explicitly.
+Read the current numeric value of an expression.
 
 ```python
 from cbpf import num, Parameter
@@ -11630,9 +12342,9 @@ print(_value)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | Scalar | — | Required | Numeric or symbolic scalar.  |
+| value | Scalar | — | Required | Number or parameter expression.  |
 
-**Returns:** int &#124; float. Concrete Python numeric value.
+**Returns:** int &#124; float. The current value as an ordinary Python number.
 
 **Complete examples**
 
@@ -11668,7 +12380,19 @@ Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 
 ### Parameter {#parameters-parameter}
 
-Direct public numeric assignments in a model script loaded by Forge become named input parameters. A symbolic right-hand side remains an unnamed expression; assigning an existing Parameter does not create an alias in the native table. Use Parameter explicitly to publish a named dependent expression, or for programmatic construction. Leading underscores suppress automatic publication, not symbolic dependencies. A lowercase name is public; uppercase constants and leading underscores are not automatically published. Only geometry-reachable declarations become native parameters. Direct uppercase numeric module assignments with a recognized length or angle suffix (for example PITCH_MM = 100) retain their unit as non-editable literals, never as native parameters. Suffix matching ignores case; unsuffixed or unitless uppercase constants remain plain Python values. Module constants can be used inside functions and classes; automatic wrapping of local variables and class attributes is not part of this contract. Geometry uses canonical mm and degrees; an explicit display unit or suffix (mm, cm, m, in, ft, deg, rad) is retained in the native parameter table. A numeric declaration uses its declared unit, whereas arithmetic literals in dimensional expressions are canonical mm or degrees. num() returns the canonical value. Unitless scaling factors use an empty unit. A plain Python model function explicitly selected by model = function(...) has its public numeric arguments bound once, including defaults and overrides. Local functions, direct imports, aliases and qualified module calls use the same binding, including supported presentation chains. Forge library primitives retain their existing argument semantics. Symbolic arguments retain their existing identity or expression rather than creating named dependent declarations. Helper calls outside the selected root, local assignments, bare calls and imported module assignments stay ordinary Python; no special import syntax is needed. An explicitly selected local or imported @component class also exposes its public numeric constructor inputs or class fields. Ordinary child calls retain literal defaults and passed symbolic inputs; use an explicit named Parameter for an independent child-local dimension.
+Use Parameter to give a number or mathematical expression a name in the model. A numeric value defines an input dimension. A value calculated from other parameters defines a named dependent expression. Only parameters used by the geometry or its dependencies appear in the CAD parameter table.
+
+**Automatic declarations.** When Forge loads a model script, direct public numeric assignments at module level become parameters. For example, width_mm = 60 declares an editable length. Assigning a mathematical expression retains its dependencies but does not automatically give the expression a new parameter name. Assigning an existing Parameter does not create another parameter. Use Parameter explicitly for a named dependent dimension or when constructing models programmatically.
+
+**Constants and temporary variables.** Names beginning with an underscore and uppercase names are not automatically published as parameters. An uppercase module constant with a recognized length or angle suffix, such as PITCH_MM = 100, retains its unit as a fixed dimension. Suffix matching is case-insensitive. Uppercase constants without a dimensional suffix remain ordinary Python values. These constants can also be used inside functions and classes. Local variables and class attributes are not automatically converted to parameters.
+
+**Units.** Lengths are calculated in millimeters and angles in degrees. Supported display units are mm, cm, m, in, ft, deg and rad. A numeric declaration uses its specified or inferred unit. Numeric literals in dimensional arithmetic use millimeters or degrees, not the display unit of another operand. Use an empty unit for a dimensionless factor. The num function returns the current value in millimeters or degrees.
+
+**Function-based models.** When a plain Python function is selected by model = function(...), its public numeric arguments become parameters, including defaults and overrides. This works for local functions, imported functions, aliases and qualified module calls, including supported presentation chains. Existing symbolic arguments retain their original identities and expressions. Forge's own modeling functions retain their documented argument behavior.
+
+Helper calls outside the selected model, local assignments, bare calls and assignments inside imported modules remain ordinary Python. No special import syntax is needed.
+
+**Components.** An explicitly selected local or imported class decorated with @component also exposes its public numeric constructor inputs or fields. Calls that construct child components retain their literal defaults and passed expressions. Use an explicit Parameter for an independent dimension inside a child component.
 
 
 ```python
@@ -11677,7 +12401,7 @@ Parameter(name, value, *, unit=None)
 
 **Usage**
 
-Declare an editable length explicitly.
+Declare a named model parameter or dependent dimension.
 
 ```python
 from cbpf import Box, Parameter
@@ -11688,11 +12412,11 @@ Box(width_mm, 40, 10)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str | — | Required | Public identifier.  |
-| value | Scalar | — | Required | Numeric default or symbolic dependency.  |
-| unit | str &#124; None | — | None | Explicit unit or infer from suffix and use.  |
+| name | str | — | Required | Name used in the model parameter table.  |
+| value | Scalar | — | Required | Initial numeric value or expression based on other parameters.  |
+| unit | str &#124; None | — | None | Display unit; if omitted, infer it from the name or use.  |
 
-**Returns:** Parameter. Named symbolic scalar, not a native geometry object.
+**Returns:** Parameter. A named scalar parameter or dependent expression.
 
 **Complete examples**
 
@@ -11728,7 +12452,7 @@ def plate(width_mm=60, depth_mm=40, height_mm=10, hole_mm=8, offset_mm=-10):
 model = plate()
 ```
 
-**Dimensioned constant in native pattern count and spacing**
+**Fixed dimension used for pattern count and spacing**
 
 ```python
 from cbpf import Axis, Box, Parameter, cadmath
@@ -11758,7 +12482,11 @@ model = Box(10, 6, 4).linear_pattern(count=count, spacing=PITCH_MM, direction=Ax
 
 ### shrink {#parameters-shrink}
 
-Apply an explicit signed correction without choosing geometry faces, changing anchors or offsetting a contour. Preserve scalar dependencies; clamp a policy correction before multiplying by the number of sides. A negative correction reverses the direction. Geometry validity remains with the geometry constructor.
+Return nominal − faces × correction. Supply either a correction in millimeters per side or a Compensation definition. If the definition has limits, they are applied to the correction before multiplying by faces.
+
+Use faces=2 for an overall dimension affected on both sides, such as a diameter or width. Use faces=1 when correcting only one side. For example, shrink(10, 0.1) returns 9.8 mm. A negative correction increases the dimension.
+
+The result retains parameter dependencies. This function calculates a dimension; it does not select faces, move an anchor or offset a contour. The receiving geometry constructor validates the resulting dimension.
 
 
 ```python
@@ -11767,7 +12495,7 @@ shrink(nominal, corr, *, faces=2)
 
 **Usage**
 
-Subtract a per-side correction from a chosen dimension.
+Decrease a dimension by a correction per affected side.
 
 ```python
 from cbpf import Compensation, shrink
@@ -11778,11 +12506,11 @@ _size = shrink(10, PRINT)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| nominal | Scalar | — | Required | Nominal numeric or symbolic dimension.  |
-| corr | Compensation &#124; Scalar | — | Required | Signed scalar correction per side or reusable policy.  |
-| faces | int | — | 2 | One or two affected sides. Two for overall width or diameter.  |
+| nominal | Scalar | — | Required | Original dimension in mm.  |
+| corr | Compensation &#124; Scalar | — | Required | Correction in mm per side, or a Compensation definition.  |
+| faces | int | — | 2 | Number of affected sides: 1 or 2.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A corrected dimension, retaining parameter dependencies.
 
 **Complete examples**
 
@@ -11815,7 +12543,9 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
 
 ### cadmath.abs {#cadmath-abs}
 
-Return the magnitude, preserving the dimensional role. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+Return the nonnegative magnitude of a number or parameter. For example, cadmath.abs(-4) returns 4. The result retains the input's unit.
+
+When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 
 
 ```python
@@ -11824,7 +12554,7 @@ cadmath.abs(value)
 
 **Usage**
 
-Return the magnitude, preserving the dimensional role.
+Return the absolute value of a scalar.
 
 ```python
 from cbpf import Parameter, cadmath
@@ -11835,13 +12565,13 @@ _result = cadmath.abs(value)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+| value | Scalar | — | Required | Number or parameter expression.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A number or expression retaining parameter dependencies.
 
 **Complete examples**
 
-**Native mathematical dependencies**
+**Mathematical relationships between parameters**
 
 ```python
 from cbpf import Box, Parameter, cadmath
@@ -11879,7 +12609,9 @@ Box(
 
 ### cadmath.atan {#cadmath-atan}
 
-Return the inverse tangent of a unitless value in degrees. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+Calculate the inverse tangent of a dimensionless value. The result is an angle in degrees, not radians. For example, cadmath.atan(1) returns 45 degrees. This is useful for calculating a draft angle from a ratio of two lengths.
+
+When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 
 
 ```python
@@ -11888,7 +12620,7 @@ cadmath.atan(value)
 
 **Usage**
 
-Return the inverse tangent of a unitless value in degrees.
+Return the inverse tangent in degrees.
 
 ```python
 from cbpf import Parameter, cadmath
@@ -11899,13 +12631,13 @@ _result = cadmath.atan(value)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+| value | Scalar | — | Required | Number or parameter expression.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A number or expression retaining parameter dependencies.
 
 **Complete examples**
 
-**Native mathematical dependencies**
+**Mathematical relationships between parameters**
 
 ```python
 from cbpf import Box, Parameter, cadmath
@@ -11943,7 +12675,9 @@ Box(
 
 ### cadmath.floor {#cadmath-floor}
 
-Round a unitless value down to an integer. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+Return the greatest integer that is less than or equal to the input. For example, cadmath.floor(3.8) returns 3 and cadmath.floor(-3.2) returns -4.
+
+The input must be dimensionless. When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 
 
 ```python
@@ -11952,7 +12686,7 @@ cadmath.floor(value)
 
 **Usage**
 
-Round a unitless value down to an integer.
+Round a dimensionless value down to an integer.
 
 ```python
 from cbpf import Parameter, cadmath
@@ -11963,13 +12697,13 @@ _result = cadmath.floor(value)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+| value | Scalar | — | Required | Number or parameter expression.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A number or expression retaining parameter dependencies.
 
 **Complete examples**
 
-**Native mathematical dependencies**
+**Mathematical relationships between parameters**
 
 ```python
 from cbpf import Box, Parameter, cadmath
@@ -12007,7 +12741,9 @@ Box(
 
 ### cadmath.max {#cadmath-max}
 
-Return the largest of at least two compatible values. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+Compare at least two scalar values and return the largest. All values must have compatible units. For example, cadmath.max(4, 8) returns 8.
+
+Use this function to maintain a minimum design dimension or clearance when a parameter changes. When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 
 
 ```python
@@ -12016,7 +12752,7 @@ cadmath.max(*values)
 
 **Usage**
 
-Return the largest of at least two compatible values.
+Return the largest of two or more values.
 
 ```python
 from cbpf import Parameter, cadmath
@@ -12029,11 +12765,11 @@ _result = cadmath.max(value, 8)
 | --- | --- | --- | --- | --- |
 | values | Scalar | — | Required | At least two compatible scalar inputs.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A number or expression retaining parameter dependencies.
 
 **Complete examples**
 
-**Native mathematical dependencies**
+**Mathematical relationships between parameters**
 
 ```python
 from cbpf import Box, Parameter, cadmath
@@ -12071,7 +12807,9 @@ Box(
 
 ### cadmath.min {#cadmath-min}
 
-Return the smallest of at least two compatible values. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+Compare at least two scalar values and return the smallest. All values must have compatible units. For example, cadmath.min(4, 8) returns 4.
+
+Use this function to limit a calculated dimension to a maximum value. When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 
 
 ```python
@@ -12080,7 +12818,7 @@ cadmath.min(*values)
 
 **Usage**
 
-Return the smallest of at least two compatible values.
+Return the smallest of two or more values.
 
 ```python
 from cbpf import Parameter, cadmath
@@ -12093,11 +12831,11 @@ _result = cadmath.min(value, 8)
 | --- | --- | --- | --- | --- |
 | values | Scalar | — | Required | At least two compatible scalar inputs.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A number or expression retaining parameter dependencies.
 
 **Complete examples**
 
-**Native mathematical dependencies**
+**Mathematical relationships between parameters**
 
 ```python
 from cbpf import Box, Parameter, cadmath
@@ -12135,7 +12873,9 @@ Box(
 
 ### cadmath.round {#cadmath-round}
 
-Round a unitless value to the nearest integer. Unlike Python's built-in round(), CADMath rounds 2.5 to 3 and -2.5 to -3. This matches the native expression evaluator. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+Round to the nearest integer, with exact halfway values rounded away from zero. For example, 2.5 becomes 3 and -2.5 becomes -3. This differs from Python's built-in round function.
+
+The input must be dimensionless. When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 
 
 ```python
@@ -12144,7 +12884,7 @@ cadmath.round(value)
 
 **Usage**
 
-Round a unitless value to the nearest integer.
+Round a dimensionless value to the nearest integer.
 
 ```python
 from cbpf import Parameter, cadmath
@@ -12155,13 +12895,13 @@ _result = cadmath.round(value)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+| value | Scalar | — | Required | Number or parameter expression.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A number or expression retaining parameter dependencies.
 
 **Complete examples**
 
-**Native mathematical dependencies**
+**Mathematical relationships between parameters**
 
 ```python
 from cbpf import Box, Parameter, cadmath
@@ -12199,7 +12939,9 @@ Box(
 
 ### cadmath.sqrt {#cadmath-sqrt}
 
-Return the square root of a unitless value. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+Calculate the nonnegative square root of a nonnegative dimensionless value. For example, cadmath.sqrt(9) returns 3. Negative values are invalid.
+
+When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 
 
 ```python
@@ -12208,7 +12950,7 @@ cadmath.sqrt(value)
 
 **Usage**
 
-Return the square root of a unitless value.
+Return the square root of a dimensionless value.
 
 ```python
 from cbpf import Parameter, cadmath
@@ -12219,13 +12961,13 @@ _result = cadmath.sqrt(value)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+| value | Scalar | — | Required | Number or parameter expression.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A number or expression retaining parameter dependencies.
 
 **Complete examples**
 
-**Native mathematical dependencies**
+**Mathematical relationships between parameters**
 
 ```python
 from cbpf import Box, Parameter, cadmath
@@ -12267,7 +13009,11 @@ Box(
 
 **Type:** Enum
 
-Select the minimum, midpoint or maximum of the oriented bounds on each axis. Primitive placement preserves this datum for literal and symbolic dimensions. Associative shape-to-shape references are a separate contract.
+Choose a point on a body's bounding box as its local origin. Along each axis, select the minimum, midpoint or maximum coordinate. These combinations identify the center, face centers, edge midpoints and corners of the bounding box.
+
+For example, Anchor.BOTTOM places the origin at the center of the bottom face. Anchor.FRONT_BOTTOM_LEFT places it at the minimum X, Y and Z coordinates. The bounding-box point need not lie on a curved surface.
+
+When a primitive is resized using parameters, its selected point remains fixed if the placement is unchanged. For relationships between two bodies, use their named references instead.
 
 | Member | Value | Meaning |
 | --- | --- | --- |
@@ -12325,7 +13071,9 @@ model = Box(60, 40, 10).fillet(1, edges=FRONT + LEFT)
 
 **Type:** Value object
 
-A fixed component-local origin, rotation axis Z and clocking axis X.
+Define a fixed attachment coordinate system in a component. Origin specifies its position in millimeters. The Z vector defines the axis of rotation; the X vector fixes the angular orientation around that axis.
+
+Supply finite numeric XYZ tuples. X and Z must be perpendicular unit vectors. Y is determined from Z cross X to form a right-handed coordinate system. For example, z=(1, 0, 0) defines a hinge axis along the component's X direction.
 
 ```python
 AnchorFrame(origin: XYZ, z: XYZ, x: XYZ)
@@ -12341,15 +13089,15 @@ AnchorFrame(origin: XYZ, z: XYZ, x: XYZ)
 AnchorFrame.to_frame() -> Frame
 ```
 
-Use the shared right-handed Cartesian frame representation.
+Return a right-handed frame with Y derived from Z cross X.
 
 ```python
 AnchorFrame.to_dict() -> dict[str, object]
 ```
 
-Serialize component-local coordinates, not native handles.
+Return the origin and axis vectors as numeric coordinates.
 
-Define the original hinge axis and clocking.
+Define the hinge rotation axis and its angular orientation.
 
 ```python
 from cbpf import AnchorFrame
@@ -12361,7 +13109,9 @@ hinge_axis = AnchorFrame(origin=(0, 33, 4), z=(1, 0, 0), x=(0, 0, -1))
 
 **Type:** Enum
 
-Select a positive Cartesian direction in the applicable frame. Unary minus returns the opposite unit Vector for operations accepting Vector. Operations requiring Axis alone retain their existing contract.
+Select one of the positive Cartesian directions in the coordinate system of the operation. Axis.X, Axis.Y and Axis.Z are unit directions.
+
+Use a leading minus sign, such as -Axis.Z, to obtain a Vector pointing in the opposite direction. This is valid for operations accepting Vector. Operations accepting only Axis require one of the three positive directions.
 
 | Member | Value | Meaning |
 | --- | --- | --- |
@@ -12399,7 +13149,9 @@ model = Box(60, 40, 10) + seat
 
 **Type:** Value object
 
-A fixed direction through a possibly parametric owner-local point.
+Define an infinite straight line by a point and a direction in the owning coordinate system. Use Axis or a fixed nonzero Vector for the direction. The origin is a tuple of three coordinates in millimeters and may contain parameter expressions.
+
+For example, AxisLine(Axis.X, origin=(0, 0, 5)) runs parallel to X through the point (0, 0, 5). It is not limited to the length of a body or sketch.
 
 ```python
 AxisLine(direction: Axis | Vector, origin: tuple[Scalar, Scalar, Scalar])
@@ -12424,7 +13176,13 @@ model = profile.revolve(axis=AxisLine(Axis.X, origin=(0, 0, 5)))
 
 **Type:** Value object
 
-Immutable authoring value; scalar inputs are normalized by the frontend.
+Define a reusable plane by translating or rotating one of the standard planes. Create it using Plane.move or Plane.rotate.
+
+**Translation.** Move offsets are measured in millimeters along the owning coordinate system's X, Y and Z axes, not along the rotated plane axes. Successive translations are added.
+
+**Rotation.** Angles are in degrees. Each rotate call applies X, then Y, then Z rotation about the plane's own origin. Successive calls retain their order.
+
+Coordinates and angles may contain parameter expressions. Each call returns a new plane without changing the original, so the same plane definition can be reused for sketches and supported body operations.
 
 ```python
 ConstructionPlane(base: Plane, moves: tuple[tuple[PlaneArgument, PlaneArgument, PlaneArgument], ...], rotations: tuple[tuple[PlaneArgument, PlaneArgument, PlaneArgument], ...])
@@ -12440,7 +13198,7 @@ ConstructionPlane(base: Plane, moves: tuple[tuple[PlaneArgument, PlaneArgument, 
 ConstructionPlane.move(x: PlaneArgument, y: PlaneArgument, z: PlaneArgument) -> ConstructionPlane
 ```
 
-Translate along owner-local axes without rotating the basis.
+Return a translated plane without changing its orientation.
 
 ```python
 ConstructionPlane.rotate(x: PlaneArgument, y: PlaneArgument, z: PlaneArgument) -> ConstructionPlane
@@ -12461,7 +13219,9 @@ plane = Plane.XZ.move(z=20).rotate(z=angle_deg)
 
 **Type:** Enum
 
-Direction of an extrusion relative to the authored sketch normal.
+Choose the direction of an extrusion relative to the normal of its sketch plane. POSITIVE follows that normal; NEGATIVE extends in the opposite direction. BOTH divides the specified total thickness equally between the two sides.
+
+For example, a 40 mm extrusion with Direction.BOTH extends 20 mm on each side of the sketch.
 
 | Member | Value | Meaning |
 | --- | --- | --- |
@@ -12481,7 +13241,17 @@ model = Rectangle2D(60, 40).extrude(40, dir=Direction.BOTH)
 
 **Type:** Value object
 
-Semantic edge selection in the owning component's coordinates.
+Select edges for modeling operations such as fillet and chamfer. Use the constants and selection methods below rather than constructing the selection directly. The selection describes geometry rather than a SolidCraft edge index. Direction-based selections use the coordinate system of the owning component.
+
+**Groups and directions.** Use VERTICAL, HORIZONTAL or ALL for groups of edges. Use parallel with an Axis or Vector to select straight edges parallel or antiparallel to that direction. Use from_faces to select the boundaries of specified planar faces.
+
+**Named profile geometry.** Use from_vertices to select edges generated from the theoretical vertices of an extruded contour. Use from_profile to select the edges generated by named segments at the extrusion ends. The sides argument selects both ends, top or bottom along the original sketch normal. Sheet flanges and hems require one explicit surface per named straight base segment.
+
+**Adjacent geometry.** Use between, at_start and at_end for shared boundaries or directed segment endpoints. The examples below distinguish original profile segments, named operations, shell surfaces and joined bodies.
+
+**Combining selections.** Use + to combine supported selectors for one operation. An edge selected more than once is used only once. Fixed coordinate-point lists cannot be combined this way.
+
+A selection must resolve to the intended surviving geometry. Missing names, removed geometry and ambiguous boundaries are rejected. The supported cases are shown below; the selectors do not identify arbitrary edges of all possible resulting shapes.
 
 ```python
 Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both', 'top', 'bottom'], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)
@@ -12516,59 +13286,59 @@ Select straight edges parallel or antiparallel to a direction.
 Edges.from_anchor(cls, anchor: Anchor) -> Edges
 ```
 
-Normalize an orthogonal two-direction edge selector.
+Select the shared edge of two perpendicular cardinal faces.
 
 ```python
 Edges.from_vertices(cls, names: str | VertexReference) -> Edges
 ```
 
-Select extrusion edges from named theoretical vertices.
+Select edges generated by named vertices of the original profile.
 
 ```python
 Edges.from_profile(cls, names: str | SegmentReference, sides: Literal['both', 'top', 'bottom']) -> Edges
 ```
 
-Select both or one original extent along the source sketch normal.
+Select named profile edges at one or both ends of an extrusion.
 
 ```python
 Edges.between(cls, first: str | Faces, second: str | Faces, faces: tuple[Faces, Faces] | None) -> Edges
 ```
 
-Select an exact boundary between named or explicit planar faces.
+Select a shared edge of named segments or selected faces.
 
-With faces, the names identify the original receiver and one separately realized join tool. Each cardinal is scoped to its operand in component coordinates, before the tool is consumed.
+With faces, supply the names of two joined bodies and their original face directions in component coordinates.
 
 ```python
 Edges.at_start(cls, segment: str) -> Edges
 ```
 
-Select the extrusion edge at the authored segment start vertex.
+Select the extrusion edge at the start of the named segment.
 
 ```python
 Edges.at_end(cls, segment: str) -> Edges
 ```
 
-Select the extrusion edge at the authored segment end vertex.
+Select the extrusion edge at the end of the named segment.
 
 ```python
 Edges.from_operation(cls, name: str, faces: tuple[Faces, ...]) -> Edges
 ```
 
-Select current generated-face boundaries of a named operation.
+Select boundaries of faces created by the named operation.
 
 ```python
 Edges.constituents() -> tuple[Edges, ...]
 ```
 
-Return the flat ordered selectors composing this selection.
+Return the individual selectors in their original order.
 
 ```python
 Edges.to_dict() -> dict[str, object]
 ```
 
-Retain the semantic selection for inspection.
+Return the edge selection as a dictionary for inspection.
 
-Select groups relative to the owning component.
+Select groups of edges by direction or face boundary.
 
 ```python
 from cbpf import Axis, Box, Edges, Faces
@@ -12586,7 +13356,7 @@ from cbpf import Box, FRONT, LEFT
 model = Box(80, 50, 15).fillet(2, edges=FRONT + LEFT)
 ```
 
-Select authored extrusion edges by names or typed references.
+Select an extrusion edge using a named vertex.
 
 ```python
 from cbpf import Edges, Polygon2D
@@ -12603,7 +13373,7 @@ body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))
 model = body.chamfer(1, edges=Edges.from_profile("a", sides="both"))
 ```
 
-Select one original extent along the sketch normal with top or bottom; the default both is unchanged for solids. Sheet flanges and hems require one explicit skin per named straight base segment.
+Select the top or bottom edge of a named profile segment along the original sketch normal. For sheet flanges and hems, choose one surface of a straight base segment.
 
 ```python
 from cbpf import Edges, Polygon2D, Sketch
@@ -12614,7 +13384,7 @@ sheet = blank.sheet_metal(thickness=2, bend_radius=2)
 model = sheet.flange(edges=Edges.from_profile("right", sides="top"), height=20)
 ```
 
-Named selections follow qualified surviving material edges, not arbitrary 3D topology. Unknown or removed names and ambiguous native lineage fail explicitly.
+Select an original extrusion edge that remains after cutting a hole. Missing, removed or ambiguous edges are rejected.
 
 ```python
 from cbpf import Cylinder, Edges, Polygon2D
@@ -12623,7 +13393,7 @@ body = body - Cylinder(d=8, h=30).move(30, 20, 7.5)
 model = body.fillet(2, edges=Edges.from_vertices("b"))
 ```
 
-Select the extrusion edge generated by the unique shared vertex of two named profile segments. Segment order is irrelevant; neither name is a wildcard. Actual surviving edge identity is resolved by the backend.
+Select the extrusion edge at the unique shared vertex of two named profile segments. Segment order does not matter; use exact names rather than wildcard patterns.
 
 ```python
 from cbpf import Edges, Polygon2D
@@ -12631,7 +13401,7 @@ body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))
 model = body.fillet(2, edges=Edges.between("a", "b"))
 ```
 
-Select the extrusion edge at a directed segment endpoint. Combine selectors with + for one native feature; overlapping selections resolve to one native edge. Exact names only. Fixed point lists are not composable.
+Select edges at the start or end of named segments. Combine selectors with + for one fillet or chamfer. Duplicate edges are selected once. Use exact names; fixed coordinate-point lists cannot be combined.
 
 ```python
 from cbpf import Edges, Polygon2D
@@ -12639,7 +13409,7 @@ body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))
 model = body.fillet(2, edges=Edges.at_start("a") + Edges.at_end("b"))
 ```
 
-Select generated cap boundaries of a named modifier operation. The body name stays unchanged.
+Select the top boundary of faces created by a named chamfer. The body name does not change.
 
 ```python
 from cbpf import Box, Edges, Faces, FRONT, RIGHT
@@ -12647,7 +13417,7 @@ body = Box(60, 40, 24).chamfer(4, edges=FRONT + RIGHT, name="outer_corner")
 model = body.chamfer(0.5, edges=Edges.from_operation("outer_corner", faces=(Faces.TOP,)))
 ```
 
-Select actual shared edges between a named modifier's generated faces and the surviving side face of an original profile segment. Both operands must resolve on the same material history; stale, colliding or nonadjacent names fail explicitly.
+Select the shared edge between a named chamfer and the surviving side face of a profile segment. Both names must identify adjacent geometry on the same body; stale or ambiguous names are rejected.
 
 ```python
 from cbpf import Edges, Polygon2D
@@ -12656,7 +13426,7 @@ body = body.chamfer(2, edges=Edges.between("a", "b"), name="bevel")
 model = body.chamfer(0.5, edges=Edges.between("bevel", "a"))
 ```
 
-Select the single outer rear rim edge of an open shell by exact source-face lineage. Both selectors are Faces values; mixing names and Faces is invalid.
+Select the outer rear rim edge of an open shell. Supply two Faces values; do not mix names and Faces.
 
 ```python
 from cbpf import Box, Edges, Faces
@@ -12664,7 +13434,7 @@ tray = Box(95, 66, 24).shell(2, open=Faces.TOP)
 model = tray.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP))
 ```
 
-Select one exact new join edge using the original named receiver and independently realized named tool. The ordered cardinal directions are scoped to the two operands in component coordinates, not to the final composite. Only an uninterrupted ordered join history of separately realized operands is supported; missing, ambiguous or split lineage fails explicitly.
+Select a new shared edge between two named bodies after joining them. The face directions correspond in order to the original bodies in component coordinates. This is supported for an uninterrupted sequence of joins of separately created bodies. Missing, ambiguous or split edges are rejected.
 
 ```python
 from cbpf import Edges, Faces, Rectangle2D
@@ -12677,7 +13447,9 @@ model = (base + lip).fillet(0.8, edges=Edges.between("Base", "Lip", faces=(Faces
 
 **Type:** Enum
 
-Select a planar cardinal surface or an explicit source-face lineage after native Shell.
+Select a planar face by its outward direction, or identify a surface produced by a shell operation. The six standard directions refer to the coordinate system used by the operation.
+
+After shelling, INNER identifies the inward-offset surface of an original face, OUTER identifies its surviving exterior surface, and RIM identifies the rim created where an original face was removed. These selectors refer to the original face, not just to the direction of the resulting surface.
 
 | Member | Value | Meaning |
 | --- | --- | --- |
@@ -12719,19 +13491,23 @@ face = plate.face(Faces.TOP)
 
 **Type:** Enum
 
-Select a right-handed standard sketch frame or derive a reusable construction plane. Sketch coordinates are local to the plane.
+Choose a standard right-handed coordinate system for a sketch. Sketch X and Y coordinates are measured within this plane. The normal is perpendicular to the plane and determines the positive extrusion direction.
+
+For Plane.XZ, local X follows the owning X axis and local Y follows the owning Z axis. Its positive normal therefore points along negative Y of the owning coordinate system. Right and Up follow the local X and Y directions, independently of the camera.
+
+Use move and rotate to derive a reusable construction plane from a standard plane.
 
 | Member | Value | Meaning |
 | --- | --- | --- |
-| `Plane.XY` | XY | Local X = world +X; local Y = world +Y; normal = world +Z. |
-| `Plane.XZ` | XZ | Local X = world +X; local Y = world +Z; normal = world -Y. |
-| `Plane.YZ` | YZ | Local X = world +Y; local Y = world +Z; normal = world +X. |
+| `Plane.XY` | XY | Local X = owning +X; local Y = owning +Y; normal = owning +Z. |
+| `Plane.XZ` | XZ | Local X = owning +X; local Y = owning +Z; normal = owning -Y. |
+| `Plane.YZ` | YZ | Local X = owning +Y; local Y = owning +Z; normal = owning +X. |
 
 ```python
 Plane.move(x: PlaneArgument, y: PlaneArgument, z: PlaneArgument) -> ConstructionPlane
 ```
 
-Return a plane translated along owner-local XYZ axes in mm.
+Return a plane translated along the owning XYZ axes in mm.
 
 ```python
 Plane.rotate(x: PlaneArgument, y: PlaneArgument, z: PlaneArgument) -> ConstructionPlane
@@ -12748,7 +13524,7 @@ with Sketch(plane=Plane.XZ) as sketch:
     pass
 ```
 
-Right and Up follow the positive named axes, not camera orientation. Positive XZ extrusion runs toward world -Y; use BOTH for symmetric width.
+Right and Up follow the positive named axes, not camera orientation. Positive XZ extrusion runs toward negative Y in the owning coordinate system; use BOTH for symmetric width.
 
 ```python
 from cbpf import Close, Direction, Path2D, Plane, Right, Sketch, Start, Up
@@ -12757,7 +13533,7 @@ with Sketch(plane=Plane.XZ) as sketch:
 model = sketch.extrude(8, dir=Direction.BOTH)
 ```
 
-Reuse an immutable translated and rotated owner-local plane.
+Reuse a translated and rotated plane.
 
 ```python
 from cbpf import Parameter, Plane, Rectangle2D, Sketch
@@ -12773,7 +13549,13 @@ model = sketch.extrude(3)
 
 **Type:** Value object
 
-An object-owned named datum; its frame follows the owner snapshot.
+Use a named point and orientation belonging to a particular body definition. Obtain references from the body, such as box.right or cylinder.bottom, rather than constructing them manually.
+
+**Placement.** References can position or orient another shape relative to the source body. Supported references retain the relationship to the source geometry.
+
+**Sketch support.** A reference can also define the coordinate system of a sketch. The selected reference belongs to the particular body version from which it was obtained. A supported historical reference can therefore remain useful after a later Boolean operation; the examples below distinguish an earlier extrusion reference from a reference on the current combined body.
+
+Not all shapes and resulting surfaces support all reference operations. Use the supported cases described by the receiving operation.
 
 ```python
 Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)
@@ -12789,33 +13571,33 @@ Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'le
 Reference.extrusion_datum() -> tuple[ScalarXYZ, Frame]
 ```
 
-Resolve an authored extrusion datum with its scalar dependencies.
+Return the extrusion reference, retaining parameter expressions.
 
 ```python
 Reference.orientation_frame() -> Frame
 ```
 
-Resolve only the orientation of a named datum.
+Return the orientation of the named reference.
 
 ```python
 Reference.primitive_datum() -> tuple[ScalarXYZ, Frame] | None
 ```
 
-Resolve a qualified bare primitive's symbolic cardinal support.
+Return the reference coordinates and orientation of a supported primitive.
 
 ```python
 Reference.frame() -> Frame
 ```
 
-Resolve the point and outward-facing frame from the owner.
+Return the reference point and its outward-facing coordinate system.
 
 ```python
 Reference.to_dict() -> dict[str, object]
 ```
 
-Serialize the semantic reference and its immutable owner.
+Return the reference name and body definition as a dictionary.
 
-Use object-owned named references without manually constructing them.
+Attach a cylinder using named references on both bodies.
 
 ```python
 from cbpf import Box, Cylinder
@@ -12825,7 +13607,7 @@ cyl = Cylinder(d=8, h=20)
 model = box + cyl.attach(box.right, cyl.bottom)
 ```
 
-Keep a historical base cap for a finite cut after a later join.
+Use an earlier extrusion's face reference for a finite cut after joining another body.
 
 ```python
 from cbpf import Circle2D, Direction, Plane, Rectangle2D, Sketch
@@ -12862,9 +13644,9 @@ model = body - cut.extrude(2, dir=Direction.NEGATIVE)
 
 **Type:** Value object
 
-A finite Cartesian vector retaining its original magnitude.
+Represent a Cartesian vector using three finite numeric components X, Y and Z. The components are not angles.
 
-Components are not angles. A zero vector is valid, but not a direction.
+For example, Vector(1, 1, 0) points diagonally in the XY plane. The vector retains its magnitude, but operations that require only a direction normalize it to unit length. Vector(2, 2, 0) therefore specifies the same direction. A zero vector is valid as a value but cannot specify a direction.
 
 ```python
 Vector(x: float, y: float, z: float)

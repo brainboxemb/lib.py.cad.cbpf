@@ -1,4 +1,4 @@
-('/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-m', 'forge_dev_tools.contract_examples', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137', '/tmp/forge-step-zjq4veqe/clean/bin/python')
+('/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-m', 'forge_dev_tools.contract_examples', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf', '/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137', '/tmp/forge-step-h7dnz_l5/clean/bin/python')
 API examples: 245 references, 161 unique sources, 1 Python build jobs
 PASS primitives2d.arc-by / Connected profile
 PASS primitives2d.arc-to / Connected profile
@@ -14,7 +14,7 @@ PASS primitives2d.line-to / Connected profile
 PASS primitives2d.path / Connected profile
 PASS primitives2d.path / Editable path width and corner radius
 PASS primitives2d.polygon / Named polygon
-PASS primitives2d.polygon / Individual native corner radii
+PASS primitives2d.polygon / Individual corner radii
 PASS primitives2d.polygon / Editable polygon width and corner radius
 PASS primitives2d.rectangle / Plate sketch
 PASS primitives2d.rectangle / Editable plate with movable hole
@@ -35,11 +35,11 @@ PASS shape2d.named-geometry.segments / Named polygon
 PASS shape2d.named-geometry.vertices / Named polygon
 PASS primitives3d.box / Simple box
 PASS primitives3d.box / Box with corner origin
-PASS primitives3d.box / Parametric bottom anchor (consumer regression)
+PASS primitives3d.box / Resize a box from its bottom face
 PASS primitives3d.cone / Cone
 PASS primitives3d.cone / Mixed diameter and radius frustum
-PASS primitives3d.counterbore-hole / hole_counterbore
-PASS primitives3d.countersink-hole / hole_countersink
+PASS primitives3d.counterbore-hole / Counterbored hole
+PASS primitives3d.countersink-hole / Countersunk hole
 PASS primitives3d.cylinder / Cylinder Z
 PASS primitives3d.cylinder / Cylinder X
 PASS primitives3d.cylinder / Cylinder Y
@@ -49,7 +49,7 @@ PASS primitives3d.cylinder / Arbitrary direction
 PASS primitives3d.cylinder / Negative direction
 PASS primitives3d.cylinder / Horizontal cylinder resting on Z zero
 PASS primitives3d.cylinder / Cylinder by radius
-PASS primitives3d.hole / hole_simple
+PASS primitives3d.hole / Drilled hole
 PASS primitives3d.hole-at / Absolute entry
 PASS primitives3d.hole-compose / Copy, rotate and place a hole composition
 PASS primitives3d.hole-copy / Copy, rotate and place a hole composition
@@ -58,27 +58,27 @@ PASS primitives3d.hole-on / Face hole
 PASS primitives3d.hole-on / Countersink on negative extrusion bottom
 PASS primitives3d.hole-placed-at / Copy, rotate and place a hole composition
 PASS primitives3d.hole-rotate / Copy, rotate and place a hole composition
-PASS primitives3d.oval-tube / OvalTube example
-PASS primitives3d.rect-tube / RectTube example
+PASS primitives3d.oval-tube / Elliptical tube
+PASS primitives3d.rect-tube / Rectangular tube
 PASS primitives3d.sphere / Sphere
 PASS primitives3d.sphere / Moved sphere
 PASS primitives3d.sphere / Absolute sphere with explicit anchor
 PASS primitives3d.sphere / Sphere by diameter
-PASS primitives3d.tapered-box / TaperedBox example
-PASS primitives3d.threaded-hole / hole_threaded
+PASS primitives3d.tapered-box / Rectangular solid with tapered top
+PASS primitives3d.threaded-hole / Tapped hole
 PASS primitives3d.torus / Torus
-PASS primitives3d.tube / Tube example
+PASS primitives3d.tube / Circular tube
 PASS sketch.chain / Contour flange
 PASS sketch.chain-finish / Contour flange
 PASS sketch.chain-line-to / Contour flange
 PASS sketch.chain-tangent-arc-to / Contour flange
 PASS sketch.circular-pattern / Create an associative circular sketch pattern.
-PASS sketch.exclude / profile_grid_exclude
-PASS sketch.line / Native fold
+PASS sketch.exclude / Cut the grid except selected circular regions
+PASS sketch.line / Sheet-metal fold
 PASS sketch.linear-pattern / Linear holes
-PASS sketch.mirror / Mirror sketch curves with native symmetry constraints.
+PASS sketch.mirror / Create linked reflected sketch curves.
 PASS sketch.rectangular-pattern / Create an associative rectangular sketch pattern.
-PASS sketch.select / profile_grid_select
+PASS sketch.select / Cut only two selected circular regions
 PASS sketch.sketch / Face-attached through cut
 PASS sketch.sketch / Plate sketch
 PASS sketch.sketch / Explicit oblique sketch frame
@@ -88,8 +88,8 @@ PASS components.assembly / Static assembly context
 PASS components.assembly-decorator / Static assembly decorator
 PASS components.at-component / Ordered occurrence placement
 PASS components.at-occurrence / Ordered occurrence placement
-PASS components.attach-component / Native Hinge
-PASS components.attach-occurrence / Linked native Hinge
+PASS components.attach-component / Hinge with revolute joint
+PASS components.attach-occurrence / Linked hinge with revolute joint
 PASS components.child-component / Nested named components
 PASS components.child-occurrence / Nested named components
 PASS components.child-reference / Nested named components
@@ -131,21 +131,21 @@ PASS components.with-appearance / Component material and appearance
 PASS components.with-drawing / Technical plate drawing
 PASS components.with-exploded-view / Three linked cubes with automatic and manual views
 PASS components.with-material / Component material and appearance
-PASS features.boss / Create a native screw boss.
+PASS features.boss / Create a cylindrical screw boss on an existing body.
 PASS features.chamfer / Vertical edges
 PASS features.chamfer / Asymmetric chamfer
 PASS features.contour-flange / Contour flange
-PASS features.extrude / extrude_positive
-PASS features.extrude / extrude_negative
-PASS features.extrude / extrude_symmetric
-PASS features.extrude / extrude_interval
-PASS features.extrude / extrude_cut
-PASS features.extrude / extrude_union
-PASS features.extrude / extrude_intersection
+PASS features.extrude / Extrusion in the positive direction
+PASS features.extrude / Extrusion in the negative direction
+PASS features.extrude / Symmetric extrusion about the sketch plane
+PASS features.extrude / Extrusion between two signed extent bounds
+PASS features.extrude / Remove material with an extruded profile
+PASS features.extrude / Join an extruded profile to a body
+PASS features.extrude / Retain the overlapping volume of two solids
 PASS features.extrude / Editable path width and corner radius
 PASS features.extrude-sketch / Face-attached through cut
-PASS features.extrude-sketch / extrude_tube
-PASS features.extrude-sketch / extrude_xz
+PASS features.extrude-sketch / Tube extruded from two concentric circles
+PASS features.extrude-sketch / Extrusion from the XZ sketch plane
 PASS features.extrude-sketch / Editable plate with movable hole
 PASS features.extrude-sketch / Plate with a hole
 PASS features.extrude-sketch / Only the circular disk
@@ -155,15 +155,15 @@ PASS features.fillet / Vertical edges
 PASS features.fillet / Top face edges
 PASS features.fillet / Hole rim
 PASS features.flange / Edge flange
-PASS features.fold / Native fold
+PASS features.fold / Sheet-metal fold
 PASS features.hem / Hem
-PASS features.lip / Create a native shell rim lip.
+PASS features.lip / Create a lip along the opening rim of a shell.
 PASS features.loft / Circular frustum
 PASS features.path-flange / Path flange
 PASS features.perforate / Perforate
 PASS features.plastic-at / Add a boss.
 PASS features.plastic-on / Face-relative boss
-PASS features.rest / Create a native support pad.
+PASS features.rest / Create a round or elongated support pad on an existing body.
 PASS features.revolve / Turned cylinder
 PASS features.revolve / Positioned cylinder
 PASS features.shape-circular-pattern / circular pattern
@@ -174,7 +174,7 @@ PASS features.shape-rectangular-pattern / rectangular pattern
 PASS features.shape-rectangular-pattern / Direct consumer Plate
 PASS features.sheet-metal / Editable sheet blank
 PASS features.shell / Open tray
-PASS features.snap-fit / Create a native cantilever snap fit.
+PASS features.snap-fit / Create a cantilever snap fit with a directed hook.
 PASS transformations.align / align top
 PASS transformations.at / Absolute box
 PASS transformations.at / Explicit sphere datum
@@ -201,8 +201,8 @@ PASS transformations.rotate / Rotate the same body using axis and angle
 PASS body.configure / Size table
 PASS body.copy / Independent named copy
 PASS body.face / Face-attached through cut
-PASS body.face / Native planar face selection
-PASS body.feature-suppress-when / Optional native cut
+PASS body.face / Planar face selection
+PASS body.feature-suppress-when / Optional cut
 PASS body.name / Independent named copy
 PASS body.rename / Independent named copy
 PASS body.segments / Named polygon
@@ -211,7 +211,7 @@ PASS body.vertices / Named polygon
 PASS body.with-appearance / Material and independent appearance
 PASS body.with-material / Material and independent appearance
 PASS booleans.add / Stack two boxes
-PASS booleans.add / Face-attached native hole
+PASS booleans.add / Hole positioned on a face
 PASS booleans.cut / cut
 PASS booleans.cut / moved cut
 PASS booleans.cut / nested cut
@@ -236,12 +236,12 @@ PASS parameters.midpoint / Editable centered box
 PASS parameters.num / Editable centered box
 PASS parameters.parameter / Editable centered box
 PASS parameters.parameter / Function-based editable plate
-PASS parameters.parameter / Dimensioned constant in native pattern count and spacing
+PASS parameters.parameter / Fixed dimension used for pattern count and spacing
 PASS parameters.shrink / Editable compensated dimensions
-PASS cadmath.abs / Native mathematical dependencies
-PASS cadmath.atan / Native mathematical dependencies
-PASS cadmath.floor / Native mathematical dependencies
-PASS cadmath.max / Native mathematical dependencies
-PASS cadmath.min / Native mathematical dependencies
-PASS cadmath.round / Native mathematical dependencies
-PASS cadmath.sqrt / Native mathematical dependencies
+PASS cadmath.abs / Mathematical relationships between parameters
+PASS cadmath.atan / Mathematical relationships between parameters
+PASS cadmath.floor / Mathematical relationships between parameters
+PASS cadmath.max / Mathematical relationships between parameters
+PASS cadmath.min / Mathematical relationships between parameters
+PASS cadmath.round / Mathematical relationships between parameters
+PASS cadmath.sqrt / Mathematical relationships between parameters

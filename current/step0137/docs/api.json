@@ -7,7 +7,7 @@
       "canonical_symbol": "cbpf.shared.geometry.anchor.Anchor",
       "source": "src/cbpf/shared/geometry/anchor.py",
       "line": 10,
-      "description": "Select the minimum, midpoint or maximum of the oriented bounds on each axis.\nPrimitive placement preserves this datum for literal and symbolic dimensions.\nAssociative shape-to-shape references are a separate contract.\n",
+      "description": "Choose a point on a body's bounding box as its local origin. Along each axis, select the minimum, midpoint or maximum coordinate. These combinations identify the center, face centers, edge midpoints and corners of the bounding box.\n\nFor example, Anchor.BOTTOM places the origin at the center of the bottom face. Anchor.FRONT_BOTTOM_LEFT places it at the minimum X, Y and Z coordinates. The bounding-box point need not lie on a curved surface.\n\nWhen a primitive is resized using parameters, its selected point remains fixed if the placement is unchanged. For relationships between two bodies, use their named references instead.\n",
       "concept": "geometry.anchor",
       "group": "Geometric values",
       "backend_execution": "not present",
@@ -190,7 +190,7 @@
       "canonical_symbol": "cbpf.shared.geometry.anchor_frame.AnchorFrame",
       "source": "src/cbpf/shared/geometry/anchor_frame.py",
       "line": 12,
-      "description": "A fixed component-local origin, rotation axis Z and clocking axis X.",
+      "description": "Define a fixed attachment coordinate system in a component. Origin specifies its position in millimeters. The Z vector defines the axis of rotation; the X vector fixes the angular orientation around that axis.\n\nSupply finite numeric XYZ tuples. X and Z must be perpendicular unit vectors. Y is determined from Z cross X to form a right-handed coordinate system. For example, z=(1, 0, 0) defines a hinge axis along the component's X direction.\n",
       "concept": "geometry.anchorframe",
       "group": "Geometric values",
       "backend_execution": "not present",
@@ -198,12 +198,12 @@
         {
           "name": "to_frame",
           "signature": "to_frame() -> Frame",
-          "description": "Use the shared right-handed Cartesian frame representation."
+          "description": "Return a right-handed frame with Y derived from Z cross X."
         },
         {
           "name": "to_dict",
           "signature": "to_dict() -> dict[str, object]",
-          "description": "Serialize component-local coordinates, not native handles."
+          "description": "Return the origin and axis vectors as numeric coordinates."
         },
         {
           "name": "__init__",
@@ -228,7 +228,7 @@
       "value_type": "dataclass",
       "usage": [
         {
-          "description": "Define the original hinge axis and clocking.",
+          "description": "Define the hinge rotation axis and its angular orientation.",
           "code": "from cbpf import AnchorFrame\n\nhinge_axis = AnchorFrame(origin=(0, 33, 4), z=(1, 0, 0), x=(0, 0, -1))\n"
         }
       ],
@@ -326,7 +326,7 @@
       "canonical_symbol": "cbpf.shared.geometry.axis.Axis",
       "source": "src/cbpf/shared/geometry/axis.py",
       "line": 8,
-      "description": "Select a positive Cartesian direction in the applicable frame. Unary minus returns the opposite unit Vector for operations accepting Vector. Operations requiring Axis alone retain their existing contract.\n",
+      "description": "Select one of the positive Cartesian directions in the coordinate system of the operation. Axis.X, Axis.Y and Axis.Z are unit directions.\n\nUse a leading minus sign, such as -Axis.Z, to obtain a Vector pointing in the opposite direction. This is valid for operations accepting Vector. Operations accepting only Axis require one of the three positive directions.\n",
       "concept": "geometry.axis",
       "group": "Geometric values",
       "backend_execution": "not present",
@@ -371,7 +371,7 @@
       "canonical_symbol": "cbpf.frontend.axis_line.AxisLine",
       "source": "src/cbpf/frontend/axis_line.py",
       "line": 12,
-      "description": "A fixed direction through a possibly parametric owner-local point.",
+      "description": "Define an infinite straight line by a point and a direction in the owning coordinate system. Use Axis or a fixed nonzero Vector for the direction. The origin is a tuple of three coordinates in millimeters and may contain parameter expressions.\n\nFor example, AxisLine(Axis.X, origin=(0, 0, 5)) runs parallel to X through the point (0, 0, 5). It is not limited to the length of a body or sketch.\n",
       "concept": "geometry.axisline",
       "group": "Geometric values",
       "backend_execution": "not present",
@@ -757,7 +757,7 @@
       "canonical_symbol": "cbpf.shared.geometry.plane.ConstructionPlane",
       "source": "src/cbpf/shared/geometry/plane.py",
       "line": 47,
-      "description": "Immutable authoring value; scalar inputs are normalized by the frontend.",
+      "description": "Define a reusable plane by translating or rotating one of the standard planes. Create it using Plane.move or Plane.rotate.\n\n**Translation.** Move offsets are measured in millimeters along the owning coordinate system's X, Y and Z axes, not along the rotated plane axes. Successive translations are added.\n\n**Rotation.** Angles are in degrees. Each rotate call applies X, then Y, then Z rotation about the plane's own origin. Successive calls retain their order.\n\nCoordinates and angles may contain parameter expressions. Each call returns a new plane without changing the original, so the same plane definition can be reused for sketches and supported body operations.\n",
       "concept": "geometry.constructionplane",
       "group": "Geometric values",
       "backend_execution": "not present",
@@ -765,7 +765,7 @@
         {
           "name": "move",
           "signature": "move(x: PlaneArgument, y: PlaneArgument, z: PlaneArgument) -> ConstructionPlane",
-          "description": "Translate along owner-local axes without rotating the basis."
+          "description": "Return a translated plane without changing its orientation."
         },
         {
           "name": "rotate",
@@ -871,7 +871,7 @@
       "canonical_symbol": "cbpf.shared.geometry.direction.Direction",
       "source": "src/cbpf/shared/geometry/direction.py",
       "line": 6,
-      "description": "Direction of an extrusion relative to the authored sketch normal.",
+      "description": "Choose the direction of an extrusion relative to the normal of its sketch plane. POSITIVE follows that normal; NEGATIVE extends in the opposite direction. BOTH divides the specified total thickness equally between the two sides.\n\nFor example, a 40 mm extrusion with Direction.BOTH extends 20 mm on each side of the sketch.\n",
       "concept": "geometry.direction",
       "group": "Geometric values",
       "backend_execution": "not present",
@@ -1136,7 +1136,7 @@
       "canonical_symbol": "cbpf.shared.geometry.edges.Edges",
       "source": "src/cbpf/shared/geometry/edges.py",
       "line": 17,
-      "description": "Semantic edge selection in the owning component's coordinates.",
+      "description": "Select edges for modeling operations such as fillet and chamfer. Use the constants and selection methods below rather than constructing the selection directly. The selection describes geometry rather than a SolidCraft edge index. Direction-based selections use the coordinate system of the owning component.\n\n**Groups and directions.** Use VERTICAL, HORIZONTAL or ALL for groups of edges. Use parallel with an Axis or Vector to select straight edges parallel or antiparallel to that direction. Use from_faces to select the boundaries of specified planar faces.\n\n**Named profile geometry.** Use from_vertices to select edges generated from the theoretical vertices of an extruded contour. Use from_profile to select the edges generated by named segments at the extrusion ends. The sides argument selects both ends, top or bottom along the original sketch normal. Sheet flanges and hems require one explicit surface per named straight base segment.\n\n**Adjacent geometry.** Use between, at_start and at_end for shared boundaries or directed segment endpoints. The examples below distinguish original profile segments, named operations, shell surfaces and joined bodies.\n\n**Combining selections.** Use + to combine supported selectors for one operation. An edge selected more than once is used only once. Fixed coordinate-point lists cannot be combined this way.\n\nA selection must resolve to the intended surviving geometry. Missing names, removed geometry and ambiguous boundaries are rejected. The supported cases are shown below; the selectors do not identify arbitrary edges of all possible resulting shapes.\n",
       "concept": "geometry.edges",
       "group": "Geometric values",
       "backend_execution": "not present",
@@ -1154,37 +1154,37 @@
         {
           "name": "from_anchor",
           "signature": "from_anchor(cls, anchor: Anchor) -> Edges",
-          "description": "Normalize an orthogonal two-direction edge selector."
+          "description": "Select the shared edge of two perpendicular cardinal faces."
         },
         {
           "name": "from_vertices",
           "signature": "from_vertices(cls, names: str | VertexReference) -> Edges",
-          "description": "Select extrusion edges from named theoretical vertices."
+          "description": "Select edges generated by named vertices of the original profile."
         },
         {
           "name": "from_profile",
           "signature": "from_profile(cls, names: str | SegmentReference, sides: Literal['both', 'top', 'bottom']) -> Edges",
-          "description": "Select both or one original extent along the source sketch normal."
+          "description": "Select named profile edges at one or both ends of an extrusion."
         },
         {
           "name": "between",
           "signature": "between(cls, first: str | Faces, second: str | Faces, faces: tuple[Faces, Faces] | None) -> Edges",
-          "description": "Select an exact boundary between named or explicit planar faces.\n\nWith faces, the names identify the original receiver and one\nseparately realized join tool. Each cardinal is scoped to its\noperand in component coordinates, before the tool is consumed."
+          "description": "Select a shared edge of named segments or selected faces.\n\nWith faces, supply the names of two joined bodies and their\noriginal face directions in component coordinates."
         },
         {
           "name": "at_start",
           "signature": "at_start(cls, segment: str) -> Edges",
-          "description": "Select the extrusion edge at the authored segment start vertex."
+          "description": "Select the extrusion edge at the start of the named segment."
         },
         {
           "name": "at_end",
           "signature": "at_end(cls, segment: str) -> Edges",
-          "description": "Select the extrusion edge at the authored segment end vertex."
+          "description": "Select the extrusion edge at the end of the named segment."
         },
         {
           "name": "from_operation",
           "signature": "from_operation(cls, name: str, faces: tuple[Faces, ...]) -> Edges",
-          "description": "Select current generated-face boundaries of a named operation."
+          "description": "Select boundaries of faces created by the named operation."
         },
         {
           "name": "__add__",
@@ -1194,12 +1194,12 @@
         {
           "name": "constituents",
           "signature": "constituents() -> tuple[Edges, ...]",
-          "description": "Return the flat ordered selectors composing this selection."
+          "description": "Return the individual selectors in their original order."
         },
         {
           "name": "to_dict",
           "signature": "to_dict() -> dict[str, object]",
-          "description": "Retain the semantic selection for inspection."
+          "description": "Return the edge selection as a dictionary for inspection."
         },
         {
           "name": "__init__",
@@ -1252,7 +1252,7 @@
       "value_type": "dataclass",
       "usage": [
         {
-          "description": "Select groups relative to the owning component.",
+          "description": "Select groups of edges by direction or face boundary.",
           "code": "from cbpf import Axis, Box, Edges, Faces\nmodel = Box(80, 50, 15).fillet(2, edges=Edges.VERTICAL)\nmodel = Box(80, 50, 15).fillet(2, edges=Edges.HORIZONTAL)\nmodel = Box(80, 50, 15).fillet(2, edges=Edges.ALL)\nmodel = Box(80, 50, 15).fillet(2, edges=Edges.parallel(Axis.X))\nmodel = Box(80, 50, 15).fillet(2, edges=Edges.from_faces(Faces.TOP))\n"
         },
         {
@@ -1260,7 +1260,7 @@
           "code": "from cbpf import Box, FRONT, LEFT\nmodel = Box(80, 50, 15).fillet(2, edges=FRONT + LEFT)\n"
         },
         {
-          "description": "Select authored extrusion edges by names or typed references.",
+          "description": "Select an extrusion edge using a named vertex.",
           "code": "from cbpf import Edges, Polygon2D\nbody = Polygon2D([(\"a\", (0, 0)), (\"b\", (60, 0)), (\"c\", (60, 40)), (\"d\", (0, 40))]).extrude(15)\nvertex = body.vertices[\"b\"]\nmodel = body.fillet(2, edges=Edges.from_vertices(vertex))\n"
         },
         {
@@ -1268,35 +1268,35 @@
           "code": "from cbpf import Edges, Polygon2D\nbody = Polygon2D([(\"a\", (0, 0)), (\"b\", (60, 0)), (\"c\", (60, 40)), (\"d\", (0, 40))]).extrude(15)\nmodel = body.chamfer(1, edges=Edges.from_profile(\"a\", sides=\"both\"))\n"
         },
         {
-          "description": "Select one original extent along the sketch normal with top or bottom; the default both is unchanged for solids. Sheet flanges and hems require one explicit skin per named straight base segment.",
+          "description": "Select the top or bottom edge of a named profile segment along the original sketch normal. For sheet flanges and hems, choose one surface of a straight base segment.",
           "code": "from cbpf import Edges, Polygon2D, Sketch\nwith Sketch(\"Blank\") as blank:\n    Polygon2D([(\"front\", (0, 0)), (\"right\", (80, 0)),\n               (\"back\", (80, 40)), (\"left\", (0, 40))])\nsheet = blank.sheet_metal(thickness=2, bend_radius=2)\nmodel = sheet.flange(edges=Edges.from_profile(\"right\", sides=\"top\"), height=20)\n"
         },
         {
-          "description": "Named selections follow qualified surviving material edges, not arbitrary 3D topology. Unknown or removed names and ambiguous native lineage fail explicitly.",
+          "description": "Select an original extrusion edge that remains after cutting a hole. Missing, removed or ambiguous edges are rejected.",
           "code": "from cbpf import Cylinder, Edges, Polygon2D\nbody = Polygon2D([(\"a\", (0, 0)), (\"b\", (60, 0)), (\"c\", (60, 40)), (\"d\", (0, 40))]).extrude(15)\nbody = body - Cylinder(d=8, h=30).move(30, 20, 7.5)\nmodel = body.fillet(2, edges=Edges.from_vertices(\"b\"))\n"
         },
         {
-          "description": "Select the extrusion edge generated by the unique shared vertex of two named profile segments. Segment order is irrelevant; neither name is a wildcard. Actual surviving edge identity is resolved by the backend.",
+          "description": "Select the extrusion edge at the unique shared vertex of two named profile segments. Segment order does not matter; use exact names rather than wildcard patterns.",
           "code": "from cbpf import Edges, Polygon2D\nbody = Polygon2D([(\"a\", (0, 0)), (\"b\", (60, 0)), (\"c\", (60, 40)), (\"d\", (0, 40))]).extrude(15)\nmodel = body.fillet(2, edges=Edges.between(\"a\", \"b\"))\n"
         },
         {
-          "description": "Select the extrusion edge at a directed segment endpoint. Combine selectors with + for one native feature; overlapping selections resolve to one native edge. Exact names only. Fixed point lists are not composable.",
+          "description": "Select edges at the start or end of named segments. Combine selectors with + for one fillet or chamfer. Duplicate edges are selected once. Use exact names; fixed coordinate-point lists cannot be combined.",
           "code": "from cbpf import Edges, Polygon2D\nbody = Polygon2D([(\"a\", (0, 0)), (\"b\", (60, 0)), (\"c\", (60, 40)), (\"d\", (0, 40))]).extrude(15)\nmodel = body.fillet(2, edges=Edges.at_start(\"a\") + Edges.at_end(\"b\"))\n"
         },
         {
-          "description": "Select generated cap boundaries of a named modifier operation. The body name stays unchanged.",
+          "description": "Select the top boundary of faces created by a named chamfer. The body name does not change.",
           "code": "from cbpf import Box, Edges, Faces, FRONT, RIGHT\nbody = Box(60, 40, 24).chamfer(4, edges=FRONT + RIGHT, name=\"outer_corner\")\nmodel = body.chamfer(0.5, edges=Edges.from_operation(\"outer_corner\", faces=(Faces.TOP,)))\n"
         },
         {
-          "description": "Select actual shared edges between a named modifier's generated faces and the surviving side face of an original profile segment. Both operands must resolve on the same material history; stale, colliding or nonadjacent names fail explicitly.",
+          "description": "Select the shared edge between a named chamfer and the surviving side face of a profile segment. Both names must identify adjacent geometry on the same body; stale or ambiguous names are rejected.",
           "code": "from cbpf import Edges, Polygon2D\nbody = Polygon2D([(\"a\", (0, 0)), (\"b\", (60, 0)), (\"c\", (60, 40)), (\"d\", (0, 40))]).extrude(15)\nbody = body.chamfer(2, edges=Edges.between(\"a\", \"b\"), name=\"bevel\")\nmodel = body.chamfer(0.5, edges=Edges.between(\"bevel\", \"a\"))\n"
         },
         {
-          "description": "Select the single outer rear rim edge of an open shell by exact source-face lineage. Both selectors are Faces values; mixing names and Faces is invalid.",
+          "description": "Select the outer rear rim edge of an open shell. Supply two Faces values; do not mix names and Faces.",
           "code": "from cbpf import Box, Edges, Faces\ntray = Box(95, 66, 24).shell(2, open=Faces.TOP)\nmodel = tray.fillet(1, edges=Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP))\n"
         },
         {
-          "description": "Select one exact new join edge using the original named receiver and independently realized named tool. The ordered cardinal directions are scoped to the two operands in component coordinates, not to the final composite. Only an uninterrupted ordered join history of separately realized operands is supported; missing, ambiguous or split lineage fails explicitly.",
+          "description": "Select a new shared edge between two named bodies after joining them. The face directions correspond in order to the original bodies in component coordinates. This is supported for an uninterrupted sequence of joins of separately created bodies. Missing, ambiguous or split edges are rejected.",
           "code": "from cbpf import Edges, Faces, Rectangle2D\nbase = Rectangle2D(10, 10).move(-5, -5).extrude(20, name=\"Base\")\nlip = Rectangle2D(6, 3).move(2, -6.5).extrude(16, name=\"Lip\").move(z=2)\nmodel = (base + lip).fillet(0.8, edges=Edges.between(\"Base\", \"Lip\", faces=(Faces.RIGHT, Faces.BACK)))\n"
         }
       ],
@@ -1375,7 +1375,7 @@
       "canonical_symbol": "cbpf.shared.geometry.faces.Faces",
       "source": "src/cbpf/shared/geometry/faces.py",
       "line": 6,
-      "description": "Select a planar cardinal surface or an explicit source-face lineage after native Shell.",
+      "description": "Select a planar face by its outward direction, or identify a surface produced by a shell operation. The six standard directions refer to the coordinate system used by the operation.\n\nAfter shelling, INNER identifies the inward-offset surface of an original face, OUTER identifies its surviving exterior surface, and RIM identifies the rim created where an original face was removed. These selectors refer to the original face, not just to the direction of the resulting surface.\n",
       "concept": "geometry.faces",
       "group": "Geometric values",
       "backend_execution": "not present",
@@ -2075,7 +2075,7 @@
       "canonical_symbol": "cbpf.shared.geometry.plane.Plane",
       "source": "src/cbpf/shared/geometry/plane.py",
       "line": 27,
-      "description": "Select a right-handed standard sketch frame or derive a reusable construction plane. Sketch coordinates are local to the plane.",
+      "description": "Choose a standard right-handed coordinate system for a sketch. Sketch X and Y coordinates are measured within this plane. The normal is perpendicular to the plane and determines the positive extrusion direction.\n\nFor Plane.XZ, local X follows the owning X axis and local Y follows the owning Z axis. Its positive normal therefore points along negative Y of the owning coordinate system. Right and Up follow the local X and Y directions, independently of the camera.\n\nUse move and rotate to derive a reusable construction plane from a standard plane.\n",
       "concept": "geometry.plane",
       "group": "Geometric values",
       "backend_execution": "not present",
@@ -2083,7 +2083,7 @@
         {
           "name": "move",
           "signature": "move(x: PlaneArgument, y: PlaneArgument, z: PlaneArgument) -> ConstructionPlane",
-          "description": "Return a plane translated along owner-local XYZ axes in mm."
+          "description": "Return a plane translated along the owning XYZ axes in mm."
         },
         {
           "name": "rotate",
@@ -2098,11 +2098,11 @@
           "code": "from cbpf import Plane, Sketch\n\nwith Sketch(plane=Plane.XZ) as sketch:\n    pass\n"
         },
         {
-          "description": "Right and Up follow the positive named axes, not camera orientation. Positive XZ extrusion runs toward world -Y; use BOTH for symmetric width.",
+          "description": "Right and Up follow the positive named axes, not camera orientation. Positive XZ extrusion runs toward negative Y in the owning coordinate system; use BOTH for symmetric width.",
           "code": "from cbpf import Close, Direction, Path2D, Plane, Right, Sketch, Start, Up\nwith Sketch(plane=Plane.XZ) as sketch:\n    Path2D([Start(0, 0), Right(20), Up(10), Close()])\nmodel = sketch.extrude(8, dir=Direction.BOTH)\n"
         },
         {
-          "description": "Reuse an immutable translated and rotated owner-local plane.",
+          "description": "Reuse a translated and rotated plane.",
           "code": "from cbpf import Parameter, Plane, Rectangle2D, Sketch\n\nangle_deg = Parameter(\"angle_deg\", 30)\nplane = Plane.XY.move(z=20).rotate(x=angle_deg)\nwith Sketch(\"Tilted\", plane=plane) as sketch:\n    Rectangle2D(40, 20)\nmodel = sketch.extrude(3)\n"
         }
       ],
@@ -2110,17 +2110,17 @@
         {
           "name": "XY",
           "value": "XY",
-          "description": "Local X = world +X; local Y = world +Y; normal = world +Z."
+          "description": "Local X = owning +X; local Y = owning +Y; normal = owning +Z."
         },
         {
           "name": "XZ",
           "value": "XZ",
-          "description": "Local X = world +X; local Y = world +Z; normal = world -Y."
+          "description": "Local X = owning +X; local Y = owning +Z; normal = owning -Y."
         },
         {
           "name": "YZ",
           "value": "YZ",
-          "description": "Local X = world +Y; local Y = world +Z; normal = world +X."
+          "description": "Local X = owning +Y; local Y = owning +Z; normal = owning +X."
         }
       ]
     },
@@ -2235,7 +2235,7 @@
       "canonical_symbol": "cbpf.ir.shape.Reference",
       "source": "src/cbpf/ir/shape.py",
       "line": 1070,
-      "description": "An object-owned named datum; its frame follows the owner snapshot.",
+      "description": "Use a named point and orientation belonging to a particular body definition. Obtain references from the body, such as box.right or cylinder.bottom, rather than constructing them manually.\n\n**Placement.** References can position or orient another shape relative to the source body. Supported references retain the relationship to the source geometry.\n\n**Sketch support.** A reference can also define the coordinate system of a sketch. The selected reference belongs to the particular body version from which it was obtained. A supported historical reference can therefore remain useful after a later Boolean operation; the examples below distinguish an earlier extrusion reference from a reference on the current combined body.\n\nNot all shapes and resulting surfaces support all reference operations. Use the supported cases described by the receiving operation.\n",
       "concept": "geometry.reference",
       "group": "Geometric values",
       "backend_execution": "not present",
@@ -2243,27 +2243,27 @@
         {
           "name": "extrusion_datum",
           "signature": "extrusion_datum() -> tuple[ScalarXYZ, Frame]",
-          "description": "Resolve an authored extrusion datum with its scalar dependencies."
+          "description": "Return the extrusion reference, retaining parameter expressions."
         },
         {
           "name": "orientation_frame",
           "signature": "orientation_frame() -> Frame",
-          "description": "Resolve only the orientation of a named datum."
+          "description": "Return the orientation of the named reference."
         },
         {
           "name": "primitive_datum",
           "signature": "primitive_datum() -> tuple[ScalarXYZ, Frame] | None",
-          "description": "Resolve a qualified bare primitive's symbolic cardinal support."
+          "description": "Return the reference coordinates and orientation of a supported primitive."
         },
         {
           "name": "frame",
           "signature": "frame() -> Frame",
-          "description": "Resolve the point and outward-facing frame from the owner."
+          "description": "Return the reference point and its outward-facing coordinate system."
         },
         {
           "name": "to_dict",
           "signature": "to_dict() -> dict[str, object]",
-          "description": "Serialize the semantic reference and its immutable owner."
+          "description": "Return the reference name and body definition as a dictionary."
         },
         {
           "name": "__init__",
@@ -2288,11 +2288,11 @@
       "value_type": "dataclass",
       "usage": [
         {
-          "description": "Use object-owned named references without manually constructing them.",
+          "description": "Attach a cylinder using named references on both bodies.",
           "code": "from cbpf import Box, Cylinder\n\nbox = Box(60, 40, 10)\ncyl = Cylinder(d=8, h=20)\nmodel = box + cyl.attach(box.right, cyl.bottom)\n"
         },
         {
-          "description": "Keep a historical base cap for a finite cut after a later join.",
+          "description": "Use an earlier extrusion's face reference for a finite cut after joining another body.",
           "code": "from cbpf import Circle2D, Direction, Plane, Rectangle2D, Sketch\n\ndepth_mm = 10\nwith Sketch(\"Base\", plane=Plane.XZ) as sketch:\n    Rectangle2D(60, 40)\nbase = sketch.extrude(depth_mm)\nwith Sketch(\"Guide\", plane=base.back) as sketch:\n    Rectangle2D(20, 10)\nbody = base + sketch.extrude(3)\nwith Sketch(\"Marks\", plane=base.front) as sketch:\n    Circle2D(d=4).move(x=15)\nmodel = body - sketch.extrude(2, dir=Direction.NEGATIVE)\n"
         },
         {
@@ -2858,7 +2858,7 @@
       "canonical_symbol": "cbpf.shared.geometry.vector.Vector",
       "source": "src/cbpf/shared/geometry/vector.py",
       "line": 9,
-      "description": "A finite Cartesian vector retaining its original magnitude.\n\nComponents are not angles. A zero vector is valid, but not a direction.",
+      "description": "Represent a Cartesian vector using three finite numeric components X, Y and Z. The components are not angles.\n\nFor example, Vector(1, 1, 0) points diagonally in the XY plane. The vector retains its magnitude, but operations that require only a direction normalize it to unit length. Vector(2, 2, 0) therefore specifies the same direction. A zero vector is valid as a value but cannot specify a direction.\n",
       "concept": "geometry.vector",
       "group": "Geometric values",
       "backend_execution": "not present",
