@@ -19,7 +19,7 @@ assembly = first + second + third
 
 def test_exploded_document_and_native_binding():
     """Bind automatic and manual exploded views to realized occurrences.
-    
+
     Given: Three cubes, an automatic scale and two manual offsets.
     When: Load the source and apply its views to scripted occurrence IDs.
     Then: IR retains the exact paths and the commands create both views
@@ -103,7 +103,7 @@ model = assembly.show_exploded("Manual")
 )
 def test_invalid_exploded_views(body):
     """Reject invalid exploded-view source declarations.
-    
+
     Given: An assembly and one invalid view declaration or selection.
     When: Load the source model.
     Then: The diagnostic code is INVALID_EXPLODED_VIEW.
@@ -115,7 +115,7 @@ def test_invalid_exploded_views(body):
 
 def test_named_assembly_child_path():
     """Resolve a named child to its exact occurrence path.
-    
+
     Given: A frame containing a cube and a named copy.
     When: Declare a manual view for Second and select assembled display.
     Then: The move uses path [0, 1] and no exploded view is active.
@@ -139,7 +139,7 @@ model.show_assembled()
 
 def test_repeated_parent_child_is_not_an_independent_target():
     """Reject a child move through a repeated parent occurrence.
-    
+
     Given: An assembly and a linked copy of its parent.
     When: Load a manual view that targets a child of that copy.
     Then: The diagnostic code is INVALID_EXPLODED_VIEW.

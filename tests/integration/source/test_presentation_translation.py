@@ -10,7 +10,7 @@ from cbpf.ir.model import ModelIR
 @pytest.mark.verifies("VER-PRES-BODY-ORDER", id="TEST-PRES-BODY-ORDER")
 def test_presentation_is_immutable_and_order_independent():
     """Compare annotation order and preserve the original body.
-    
+
     Given: A cut body with material and explicit RGB in both orders.
     When: Convert both bodies to IR and translate one to a command plan.
     Then: IR values agree, geometry identity is retained, and the final
@@ -34,7 +34,7 @@ def test_presentation_is_immutable_and_order_independent():
 @pytest.mark.verifies("VER-PRES-FINAL", id="TEST-PRES-FINAL")
 def test_presentation_before_boolean_rejected():
     """Reject appearance on a body consumed by a Boolean cut.
-    
+
     Given: An appearance-annotated Box and a cylindrical cutter.
     When: Translate the resulting Boolean body.
     Then: Translation raises ForgeError.
@@ -47,7 +47,7 @@ def test_presentation_before_boolean_rejected():
 @pytest.mark.verifies("VER-PRES-COPY-PLAN", id="TEST-PRES-COPY-PLAN")
 def test_copy_source_is_annotated_before_copy():
     """Keep source material and separate copy appearance.
-    
+
     Given: A PETG Box and its moved copy with an explicit RGB color.
     When: Translate the bodies and bind the copy command to Source.
     Then: The source retains material, the move requests a copy, and
@@ -66,7 +66,7 @@ def test_copy_source_is_annotated_before_copy():
 @pytest.mark.verifies("VER-PRES-PRECEDENCE-PLAN", id="TEST-PRES-PRECEDENCE-PLAN")
 def test_plan_explicit_copy_annotations_and_default_precedence():
     """Resolve component defaults and explicit body annotations.
-    
+
     Given: Five body roots with component defaults, overrides and a copy.
     When: Plan the component and select its root steps.
     Then: The ordered material names and RGB colors match the expected lists.
@@ -104,7 +104,7 @@ def test_plan_explicit_copy_annotations_and_default_precedence():
 @pytest.mark.verifies("VER-PRES-MULTIBODY-GUARD", id="TEST-PRES-MULTIBODY-GUARD")
 def test_multi_body_pattern_defaults_fail_before_execution():
     """Reject a component default on a multi-body pattern root.
-    
+
     Given: A PETG component containing a two-body linear pattern.
     When: Plan the component's objects.
     Then: Planning raises the single-body roots diagnostic.
