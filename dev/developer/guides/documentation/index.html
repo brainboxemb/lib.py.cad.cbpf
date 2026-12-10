@@ -8,20 +8,20 @@
 <link rel="icon" href="/lib.py.cad.cbpf/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
-<title>API documentation and discovery design – CBPF</title>
+<title>Documentation architecture – CBPF</title>
   <meta name="description" content="Developer documentation · Authoritative source
-Guidance revision: 6472617111f28d1b7ea42b2caa8f0d01824bbabe.
-Status: change 0015 supersedes the original source-only modeling reference direction.
-The normative modeling API lives in each snapshot’s api/modeling/ category tree. One operation per YAML file, with typed parameters, defaults, units, descriptions, constraints and executable examples. api-bindings.yml links those stable operation IDs to the Python implementation. Griffe validates signatures and generates the separate developer reference. Modeling reference, cheatsheet and modeling.json are projections of the same public contract." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/guides/documentation/" itemprop="url" />
+Guidance revision: 8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90.
+CBPF maintains one authoritative source for each engineering subject. The website and machine-readable records are generated views of those sources and their qualification results. Neither is an additional source of required product behavior.
+Documentation source ownership Subject Authoritative source Public modeling operations and value types api/modeling API-to-implementation relationships API bindings Public concept classification API concepts Required functional and backend behavior Specifications Verification methods and expected results Verification definitions and authoring guidance Actual executable cases and examples tests and examples Current architecture and design limits Architecture and design impact Observed qualification results Exact-revision build evidence, including manifests, JUnit and CAD results Presentation site One operation YAML describes syntax, parameters, defaults, units, usage, constraints and examples. Separate value-type definitions describe the public geometry types. Stable operation IDs and explicit bindings link them to the Python implementation. Do not copy signatures or test results into manually maintained reference tables." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/guides/documentation/" itemprop="url" />
 
-<meta property="og:title" content="API documentation and discovery design">
+<meta property="og:title" content="Documentation architecture">
 <meta
   property="og:description"
   content="
     
       Developer documentation · Authoritative source
 
-Guidance revision: 6472617111f28d1b7ea42b2caa8f0d01824bbabe.
+Guidance revision: 8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90.
 
 
 
@@ -40,8 +40,62 @@ Guidance revision: 6472617111f28d1b7ea42b2caa8f0d01824bbabe.
 
   
 
-Status: change 0015 supersedes the original source-only modeling reference direction.
-The normative modeling API lives in each snapshot&rsquo;s api/modeling/ category tree. One operation per YAML file, with typed parameters, defaults, units, descriptions, constraints and executable examples. api-bindings.yml links those stable operation IDs to the Python implementation. Griffe validates signatures and generates the separate developer reference. Modeling reference, cheatsheet and modeling.json are projections of the same public contract.
+CBPF maintains one authoritative source for each engineering subject.
+The website and machine-readable records are generated views of those
+sources and their qualification results. Neither is an additional
+source of required product behavior.
+Documentation source ownership
+    
+	
+			
+					Subject
+					Authoritative source
+			
+	
+	
+			
+					Public modeling operations and value types
+					api/modeling
+			
+			
+					API-to-implementation relationships
+					API bindings
+			
+			
+					Public concept classification
+					API concepts
+			
+			
+					Required functional and backend behavior
+					Specifications
+			
+			
+					Verification methods and expected results
+					Verification definitions and authoring guidance
+			
+			
+					Actual executable cases and examples
+					tests and examples
+			
+			
+					Current architecture and design limits
+					Architecture and design impact
+			
+			
+					Observed qualification results
+					Exact-revision build evidence, including manifests, JUnit and CAD results
+			
+			
+					Presentation
+					site
+			
+	
+
+One operation YAML describes syntax, parameters, defaults, units,
+usage, constraints and examples. Separate value-type definitions describe
+the public geometry types. Stable operation IDs and explicit bindings link
+them to the Python implementation. Do not copy signatures or test results
+into manually maintained reference tables.
     
   ">
 <meta
@@ -54,18 +108,18 @@ The normative modeling API lives in each snapshot&rsquo;s api/modeling/ category
 
 
 
-	<meta itemprop="name" content="API documentation and discovery design">
+	<meta itemprop="name" content="Documentation architecture">
 	<meta itemprop="description" content="Developer documentation · Authoritative source
-Guidance revision: 6472617111f28d1b7ea42b2caa8f0d01824bbabe.
-Status: change 0015 supersedes the original source-only modeling reference direction.
-The normative modeling API lives in each snapshot’s api/modeling/ category tree. One operation per YAML file, with typed parameters, defaults, units, descriptions, constraints and executable examples. api-bindings.yml links those stable operation IDs to the Python implementation. Griffe validates signatures and generates the separate developer reference. Modeling reference, cheatsheet and modeling.json are projections of the same public contract.">
-	<meta itemprop="wordCount" content="794">
+Guidance revision: 8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90.
+CBPF maintains one authoritative source for each engineering subject. The website and machine-readable records are generated views of those sources and their qualification results. Neither is an additional source of required product behavior.
+Documentation source ownership Subject Authoritative source Public modeling operations and value types api/modeling API-to-implementation relationships API bindings Public concept classification API concepts Required functional and backend behavior Specifications Verification methods and expected results Verification definitions and authoring guidance Actual executable cases and examples tests and examples Current architecture and design limits Architecture and design impact Observed qualification results Exact-revision build evidence, including manifests, JUnit and CAD results Presentation site One operation YAML describes syntax, parameters, defaults, units, usage, constraints and examples. Separate value-type definitions describe the public geometry types. Stable operation IDs and explicit bindings link them to the Python implementation. Do not copy signatures or test results into manually maintained reference tables.">
+	<meta itemprop="wordCount" content="960">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="API documentation and discovery design">
+	<meta name="twitter:title" content="Documentation architecture">
 	<meta name="twitter:description" content="Developer documentation · Authoritative source
-Guidance revision: 6472617111f28d1b7ea42b2caa8f0d01824bbabe.
-Status: change 0015 supersedes the original source-only modeling reference direction.
-The normative modeling API lives in each snapshot’s api/modeling/ category tree. One operation per YAML file, with typed parameters, defaults, units, descriptions, constraints and executable examples. api-bindings.yml links those stable operation IDs to the Python implementation. Griffe validates signatures and generates the separate developer reference. Modeling reference, cheatsheet and modeling.json are projections of the same public contract.">
+Guidance revision: 8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90.
+CBPF maintains one authoritative source for each engineering subject. The website and machine-readable records are generated views of those sources and their qualification results. Neither is an additional source of required product behavior.
+Documentation source ownership Subject Authoritative source Public modeling operations and value types api/modeling API-to-implementation relationships API bindings Public concept classification API concepts Required functional and backend behavior Specifications Verification methods and expected results Verification definitions and authoring guidance Actual executable cases and examples tests and examples Current architecture and design limits Architecture and design impact Observed qualification results Exact-revision build evidence, including manifests, JUnit and CAD results Presentation site One operation YAML describes syntax, parameters, defaults, units, usage, constraints and examples. Separate value-type definitions describe the public geometry types. Stable operation IDs and explicit bindings link them to the Python implementation. Do not copy signatures or test results into manually maintained reference tables.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
@@ -549,27 +603,23 @@ The normative modeling API lives in each snapshot’s api/modeling/ category tre
 <nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
     <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#tool-selection">Tool selection
-        </a>
-      </li>
-      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
         <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#documentation-source-ownership">Documentation source ownership
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#website-presentation-ownership-change-0201">Website presentation ownership (Change 0201)
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#extraction-and-verification">Extraction and verification
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#ownership-and-linkage">Ownership and linkage
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#publication-and-identity">Publication and identity
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#future-mcp-and-skills">Future MCP and skills
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#website-presentation-ownership">Website presentation ownership
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#readable-operation-definitions-change-0017">Readable operation definitions (change 0017)
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#developer-and-agent-access">Developer and agent access
         </a>
       </li></ul>
       <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
@@ -592,25 +642,23 @@ The normative modeling API lives in each snapshot’s api/modeling/ category tre
   <ol>
     <li><a href="/lib.py.cad.cbpf/dev/">Development</a></li>
     <li><a href="/lib.py.cad.cbpf/dev/developer/">Developer documentation</a></li>
-    <li aria-current="page">API documentation and discovery design</li>
+    <li aria-current="page">Documentation architecture</li>
   </ol>
 </nav>
 
         <br class="hx:mt-1.5 hx:text-sm" />
-        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">API documentation and discovery design</h1>
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Documentation architecture</h1>
         <div class="hx:mb-16"></div>
         <div class="content">
           
           
 
-<p><a href="../../">Developer documentation</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/documentation.md">Authoritative source</a></p>
+<p><a href="../../">Developer documentation</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/documentation.md">Authoritative source</a></p>
 
-<p>Guidance revision: <code>6472617111f28d1b7ea42b2caa8f0d01824bbabe</code>.</p>
-
-
+<p>Guidance revision: <code>8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90</code>.</p>
 
 
-  
+
 
   
 
@@ -624,95 +672,192 @@ The normative modeling API lives in each snapshot’s api/modeling/ category tre
 
   
 
-<p>Status: change 0015 supersedes the original source-only modeling reference direction.</p>
-<p>The normative modeling API lives in each snapshot&rsquo;s api/modeling/ category tree. One operation per YAML file, with typed parameters, defaults, units, descriptions, constraints and executable examples. api-bindings.yml links those stable operation IDs to the Python implementation. Griffe validates signatures and generates the separate developer reference. Modeling reference, cheatsheet and modeling.json are projections of the same public contract.</p>
-<h2 data-hextra-search-id="tool-selection">Tool selection<span class="hx:absolute hx:-mt-20" id="tool-selection"></span>
-    <a href="#tool-selection" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><a href="https://mkdocstrings.github.io/griffe/" target="_blank" rel="noopener">Griffe</a> is used for source-based implementation validation and developer reference extraction. Test source-only mode with runtime dependencies absent. <a href="https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html" target="_blank" rel="noopener">Sphinx autodoc</a>, <a href="https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html" target="_blank" rel="noopener">Napoleon</a> and autosummary are an alternative; conventional autodoc imports modules, which is a consideration for backend-free generation.</p>
-<p>Do not pick a second website system solely to extract API data. Canonical JSON and optional standalone Markdown are generated from source, following shared site conventions. Generated qualification output belongs in build evidence, not manually edited source. Hugo owns website presentation; new website-specific Python markup generation is not the target architecture.</p>
+  
+
+<p>CBPF maintains one authoritative source for each engineering subject.
+The website and machine-readable records are generated views of those
+sources and their qualification results. Neither is an additional
+source of required product behavior.</p>
 <h2 data-hextra-search-id="documentation-source-ownership">Documentation source ownership<span class="hx:absolute hx:-mt-20" id="documentation-source-ownership"></span>
-    <a href="#documentation-source-ownership" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The controlled product documents live in docs/dhf/ and the public API at
-root api/. See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/README.md" target="_blank" rel="noopener">DHF document control</a>. Working notes and
-proposals under docs/notes/ are not publication inputs. Generated
-build/<!-- raw HTML omitted -->/docs output is evidence, not an authored contract.</p>
-<p>Change 0197 assigns canonical API/specification generation to
-<code>modules/documentation</code> and website rendering to <code>modules/pages</code>. Build owns
-qualification and evidence collection; Pages reads those results without
-installing the build module or running CAD. See the
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/modules/README.md" target="_blank" rel="noopener">standalone module instructions</a> for independent
-installation and testing.</p>
-<p>The reader-facing presentation uses the existing Hugo/Hextra site, keeping
-API, cheatsheet, specifications and verification routes distinct. A Modeling
-Guide indexes authored tasks at the same revision and links to the existing
-family examples; it is not a second registry or duplicate source. Landing
-navigation starts with reader intent, not the qualification step table. A readable
-family page combines expected behavior, canonical API usage, backend
-realization and observed verification; the detailed IDs and evidence remain
-available without making them the main reading experience. Source paths and
-historical evidence must remain revision-bound. Change 0188 owns the visual
-redesign; live publication uses the reviewed trusted renderer.</p>
-<h2 data-hextra-search-id="website-presentation-ownership-change-0201">Website presentation ownership (Change 0201)<span class="hx:absolute hx:-mt-20" id="website-presentation-ownership-change-0201"></span>
-    <a href="#website-presentation-ownership-change-0201" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Follow the <a href="https://github.com/brainboxemb/meta.cad.solidcraft/blob/main/docs/hugo-pages-styling.md" target="_blank" rel="noopener">shared Hugo/Hextra convention</a>
-and the CAD model-project native content-adapter pattern. The current and
-history Hugo roots remain separate. Use authored content, structured
-JSON/YAML, content adapters, layouts and reusable partials; Hextra and CSS
-own the common shell and styling. Python Pages selects exact source/evidence,
-validates provenance, stages data, audits output and publishes it. Python
-Documentation may still generate standalone Markdown as a qualification
-or export format; that must not become a second website layout engine.</p>
-<p>The first native chapter is a bounded pilot. Existing family routes,
-verification matrix, API and history remain compatible until equivalent
-Hugo presentation is qualified. Next migrate current family/specification
-navigation, then verification and modeling-guide pages, API/cheatsheet
-and landings. Migrate historical presentation separately only with exact
-route/anchor/evidence equivalence. Remove old page-assembly code after each
-qualified slice; avoid parallel permanent implementations. Test current
-Hugo presentation without fetching history or running CAD, and separately
-retain the full primary and complete Pages publication checks.</p>
-<h2 data-hextra-search-id="ownership-and-linkage">Ownership and linkage<span class="hx:absolute hx:-mt-20" id="ownership-and-linkage"></span>
-    <a href="#ownership-and-linkage" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+    <a href="#documentation-source-ownership" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
 	<thead>
 			<tr>
-					<th>Data</th>
+					<th>Subject</th>
 					<th>Authoritative source</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td>Public modeling names, signatures, types, descriptions</td>
-					<td>Hierarchical API contract</td>
+					<td>Public modeling operations and value types</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/api/modeling" target="_blank" rel="noopener">api/modeling</a></td>
 			</tr>
 			<tr>
-					<td>Concept membership</td>
-					<td>Category hierarchy in API contract</td>
+					<td>API-to-implementation relationships</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/api/api-bindings.yml" target="_blank" rel="noopener">API bindings</a></td>
 			</tr>
 			<tr>
-					<td>Example source</td>
-					<td>Inline contract code or referenced executable example</td>
+					<td>Public concept classification</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/api/api-concepts.yml" target="_blank" rel="noopener">API concepts</a></td>
 			</tr>
 			<tr>
-					<td>IR operation</td>
-					<td>Actual generated IR evidence</td>
+					<td>Required functional and backend behavior</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/specifications" target="_blank" rel="noopener">Specifications</a></td>
 			</tr>
 			<tr>
-					<td>Backend execution</td>
-					<td>Actual instrumented request/result from backend test</td>
+					<td>Verification methods and expected results</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/verification" target="_blank" rel="noopener">Verification definitions</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/verification/authoring.md" target="_blank" rel="noopener">authoring guidance</a></td>
 			</tr>
 			<tr>
-					<td>Supported backend/step</td>
-					<td>Observed capability with provenance; distinguish not tested, not supported, failed and verified</td>
+					<td>Actual executable cases and examples</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/tests" target="_blank" rel="noopener">tests</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/examples" target="_blank" rel="noopener">examples</a></td>
+			</tr>
+			<tr>
+					<td>Current architecture and design limits</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/README.md" target="_blank" rel="noopener">Architecture</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/risks/design-impact.md" target="_blank" rel="noopener">design impact</a></td>
+			</tr>
+			<tr>
+					<td>Observed qualification results</td>
+					<td>Exact-revision build evidence, including manifests, JUnit and CAD results</td>
+			</tr>
+			<tr>
+					<td>Presentation</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/site" target="_blank" rel="noopener">site</a></td>
 			</tr>
 	</tbody>
 </table>
-<p>Proposed linkage: stable concept key (e.g. primitives.box), public qualified symbol, example ID, IR operation ID and execution correlation ID. A documentation join links these without asserting that one API call always maps to one backend action. Do not add runtime decorators just for documentation if static extraction suffices.</p>
-<p>S1 generates API JSON, Markdown reference and concept overview, with links to source and example IR. S2 extends the overview with actual backend traces and verified geometry. Example output may contain backend request details but neutral API docs must not duplicate backend commands. Record step and source commit for provenance; keep private or sensitive runtime data out of publication.</p>
-<h2 data-hextra-search-id="future-mcp-and-skills">Future MCP and skills<span class="hx:absolute hx:-mt-20" id="future-mcp-and-skills"></span>
-    <a href="#future-mcp-and-skills" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Forge owns API metadata and modeling guidance. An MCP adapter consumes version-compatible public discovery and execution contracts. Skills provide modeling strategy and tested examples; generate/check symbol references from the same API inventory. No MCP server or skill framework is introduced in S1.</p>
-<p>S1 examples are user-owned model.py files executed by the engine&rsquo;s public loader. The generated IR evidence comes from the actual engine CLI. The engine entry point is documented separately from the modeling API.</p>
-<h2 data-hextra-search-id="readable-operation-definitions-change-0017">Readable operation definitions (change 0017)<span class="hx:absolute hx:-mt-20" id="readable-operation-definitions-change-0017"></span>
-    <a href="#readable-operation-definitions-change-0017" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>S5 adds summary, detailed paragraph description and concrete usage snippets.
-Full executable examples and independent expected-ir.yml fixtures remain
-separate. Reference renders usage; cheatsheet uses summary and first usage.
-Historical inline examples and expectations remain supported.</p>
+<p>One operation YAML describes syntax, parameters, defaults, units,
+usage, constraints and examples. Separate value-type definitions describe
+the public geometry types. Stable operation IDs and explicit bindings link
+them to the Python implementation. Do not copy signatures or test results
+into manually maintained reference tables.</p>
+<p>Controlled sources live in <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/README.md" target="_blank" rel="noopener">docs/dhf</a>. Planning and proposals
+in <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/notes" target="_blank" rel="noopener">docs/notes</a> are not authoritative product documentation.
+Changes and historical records explain the evolution of the product;
+they are not prerequisites for reading its current architecture.</p>
+<h2 data-hextra-search-id="extraction-and-verification">Extraction and verification<span class="hx:absolute hx:-mt-20" id="extraction-and-verification"></span>
+    <a href="#extraction-and-verification" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    flowchart TD
+    A[&#34;API YAML + bindings + concepts&#34;] --&gt; D[&#34;Documentation module: source extraction&#34;]
+    P[&#34;Python implementation&#34;] --&gt; D
+    S[&#34;Specifications and verification criteria&#34;] --&gt; D
+    T[&#34;Tests and examples&#34;] --&gt; V[&#34;Verification module: traceability&#34;]
+    A --&gt; V
+    S --&gt; V
+    D --&gt; B[&#34;Build: qualification and evidence&#34;]
+    V --&gt; B
+    B --&gt; E[&#34;Qualified build branch&#34;]
+    V --&gt; G[&#34;DEV source-only agent records&#34;]
+    G --&gt; E
+    E --&gt; J[&#34;Pages: select source and evidence&#34;]
+    C[&#34;Current controlled Markdown and API source&#34;] --&gt; J
+    J --&gt; O[&#34;Document projection&#34;]
+    O --&gt; H[&#34;Hugo/Hextra static site&#34;]
+  </pre>
+</div><p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/documentation/src/forge_dev_tools/documentation.py" target="_blank" rel="noopener">Documentation extraction</a>
+uses <a href="https://mkdocstrings.github.io/griffe/" target="_blank" rel="noopener">Griffe</a> to inspect Python
+source, validate public symbols and produce JSON and Markdown without
+importing a running CAD backend.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/documentation/src/forge_dev_tools/modeling_api.py" target="_blank" rel="noopener">Modeling API validation</a>
+checks actual signatures and declared bindings and emits the public
+reference and cheatsheet from the same API definitions.
+<a href="https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html" target="_blank" rel="noopener">Sphinx autodoc</a>
+would normally import modules; this is why source extraction was chosen.
+A second documentation system is not needed to generate website HTML.</p>
+<p>The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/verification" target="_blank" rel="noopener">verification module</a> joins declared
+API, specifications, verification methods and executable test identities.
+The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/build" target="_blank" rel="noopener">build module</a> executes qualification and
+retains actual observations. Source declarations are not evidence that
+a test ran, that geometry was measured, or that a backend supports every
+declared operation. Use the <a href="../traceability/">traceability guide</a> for
+the exact relationship and evidence rules.</p>
+<h2 data-hextra-search-id="publication-and-identity">Publication and identity<span class="hx:absolute hx:-mt-20" id="publication-and-identity"></span>
+    <a href="#publication-and-identity" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Output</th>
+					<th>Role</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>build/main</code>, <code>build/dev</code></td>
+					<td>Qualification artifacts and generated reference data, tied to exact source and execution identities. DEV additionally contains source-only agent records.</td>
+			</tr>
+			<tr>
+					<td><code>doc/main</code>, <code>doc/dev</code></td>
+					<td>Selected controlled text, rendered-page inputs and a manifest of the source, renderer and build commits. DEV copies the existing agent text records without re-executing CAD.</td>
+			</tr>
+			<tr>
+					<td><code>build/test</code>, <code>doc/test</code></td>
+					<td>Shared claim-bound candidate evidence and documents, not permanent qualification.</td>
+			</tr>
+			<tr>
+					<td><code>gh-pages</code></td>
+					<td>Static HTML, navigation, search and assets for independent stable, development and test lanes.</td>
+			</tr>
+	</tbody>
+</table>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/pages/src/forge_dev_tools/pages/doc_projection.py" target="_blank" rel="noopener">Document projection</a>
+pins the selected source and build commits, copies controlled text,
+stages site data and checks that its inputs have not moved.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/pages/src/forge_dev_tools/pages/generator.py" target="_blank" rel="noopener">Pages generation</a>
+selects the current authored guides separately from retained evidence.
+A Markdown-only update can therefore appear without rerunning CAD.
+When generated evidence or agent records are older than the source,
+their original revision remains visible; do not relabel old results
+as current observations.</p>
+<p>The separate document projection is a publication boundary, not a second
+authoring system. It contains selected text and existing generated records
+rather than the entire CAD build. The same agent JSON file has the same
+content and payload size whether read from build/dev or doc/dev. Independent
+per-agent token and cost savings have not been established.</p>
+<p>The <a href="../workflow/#continuous-integration-ci">CI architecture</a> explains
+the trusted publication boundaries, failure handling and qualification
+flows. The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/site/README.md" target="_blank" rel="noopener">site instructions</a> own executable
+rendering and recovery commands. Pages must not install the build runner
+or start a CAD session.</p>
+<h2 data-hextra-search-id="website-presentation-ownership">Website presentation ownership<span class="hx:absolute hx:-mt-20" id="website-presentation-ownership"></span>
+    <a href="#website-presentation-ownership" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Use the <a href="https://github.com/brainboxemb/meta.cad.solidcraft/blob/main/docs/hugo-pages-styling.md" target="_blank" rel="noopener">shared Hugo/Hextra convention</a>.
+The current and history Hugo roots remain separate.
+The current content adapter and reusable layouts render structured
+data and authored Markdown. Hextra and CSS own navigation and styling;
+Python selects inputs, validates provenance, stages data and audits
+output. Standalone generated Markdown is useful for qualification and
+export but should not become a second website layout engine.</p>
+<p>Reader navigation separates model authoring and examples, public API
+lookup, formal behavior and verification, and developer documentation.
+Modeling Guide cards link to existing family examples instead of copying
+model scripts. The example catalog groups file-backed declarations by
+canonical source path. The Workspace is an optional reading view, not
+a model execution environment.</p>
+<p>Keep direct compatibility routes and historical anchors until an equivalent
+presentation is qualified. Existing historical pages use their own source
+and evidence, not the current source. Source-only template rendering and
+browser checks are independent of CAD qualification. Inspect the actual
+rendered output and links; passing extraction is not proof of readable
+presentation.</p>
+<h2 data-hextra-search-id="developer-and-agent-access">Developer and agent access<span class="hx:absolute hx:-mt-20" id="developer-and-agent-access"></span>
+    <a href="#developer-and-agent-access" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Start with the same <a href="../architecture/">repository architecture</a> and
+<a href="../workflow/">development guide</a> for both humans and agents.
+The public website renders these current guides. With ordinary GitHub
+file access an agent can read the relevant authored document and follow
+its pinned source links without installing development tools.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/verification/src/forge_dev_tools/developer_context.py" target="_blank" rel="noopener">Developer context extraction</a>
+derives API, implementation, specification and test relationships.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/verification/src/forge_dev_tools/agent_bundle.py" target="_blank" rel="noopener">Agent records</a>
+organize those relationships into selective file lookups;
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/verification/src/forge_dev_tools/publish_agent.py" target="_blank" rel="noopener">publication</a>
+refreshes the existing agent subtree on build/dev.
+The document projection copies it to doc/dev. Start at its manifest
+and index, check the exact source identity, and read the relevant feature
+or test record. Fetch qualification evidence separately when a decision
+depends on actual observations. Do not load the complete generated
+developer-data file for a narrow lookup.</p>
+<p>Keep one shared authored guidance surface and one generated relationship
+model. No vendor-specific agent registry or new MCP/skill framework is
+required for this access route. The existing public discovery and execution
+interfaces remain the basis for any future adapter.</p>
 
 
 
@@ -830,7 +975,55 @@ Historical inline examples and expectations remain supported.</p>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.7f2a4abad6004fd29a0ae948111fe365241a1c4a3f1f853767cfa611558522a5.js" integrity="sha256-fypKutYAT9KaCulIER/jZSQaHEo/H4U3Z8&#43;mEVWFIqU="></script>
-    <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.77e97c4395fed6841eb22c57900b4f7810ee81065fa74e552b15fd8d22f36066.js" integrity="sha256-d&#43;l8Q5X&#43;1oQesixXkAtPeBDugQZfp05VKxX9jSLzYGY="></script>
+    <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script><script defer src="/lib.py.cad.cbpf/dev/js/mermaid.min.9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820.js" integrity="sha256-m1KT/UuT7oQQENEIkUfFhdKimn&#43;WBQcNKg2NPDL5CCA=" crossorigin="anonymous"></script><script>
+  document.addEventListener("DOMContentLoaded", () => {
+    
+    document.querySelectorAll(".mermaid").forEach((el) => {
+      el.dataset.original = el.innerHTML;
+    });
+
+    
+    mermaid.initialize({ startOnLoad: false });
+
+    
+    let queue = Promise.resolve();
+    const renderVisible = () => {
+      queue = queue.then(() => {
+        const theme = document.documentElement.classList.contains("dark") ? "dark" : "default";
+        mermaid.initialize({ startOnLoad: false, theme: theme });
+        const nodes = Array.from(document.querySelectorAll(".mermaid:not([data-processed])")).filter((el) => el.offsetParent !== null);
+        if (nodes.length) return mermaid.run({ nodes }).catch(console.error);
+      });
+    };
+
+    renderVisible();
+
+    
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting && !e.target.dataset.processed)) {
+        renderVisible();
+      }
+    });
+    document.querySelectorAll(".mermaid").forEach((el) => observer.observe(el));
+
+    
+    let timeout;
+    new MutationObserver(() => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        document.querySelectorAll(".mermaid[data-processed]").forEach((el) => {
+          el.innerHTML = el.dataset.original;
+          el.removeAttribute("data-processed");
+        });
+        renderVisible();
+      }, 150);
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+  });
+</script>
+
   </body>
 </html>

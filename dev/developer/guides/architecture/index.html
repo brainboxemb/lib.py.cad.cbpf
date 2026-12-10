@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Repository architecture – CBPF</title>
   <meta name="description" content="Developer documentation · Authoritative source
-Guidance revision: 6472617111f28d1b7ea42b2caa8f0d01824bbabe.
+Guidance revision: 8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90.
 CBPF is a backend-independent Python CAD modeling library. Model authors describe geometry, parameters and assemblies; a CAD backend realizes that intent. The repository contains one active product package and independently owned development tools. Neither GitHub Actions nor the website is required to author a model.
 flowchart TD Model[&#34;User model / application&#34;] --&gt; Product[&#34;src/cbpf: author, compile, execute&#34;] Product --&gt; CAD[&#34;Selected CAD backend&#34;] Tests[&#34;tests: prove behavior&#34;] --&gt; Product API[&#34;api &#43; controlled specifications&#34;] --&gt; Docs[&#34;Documentation and verification tools&#34;] Product --&gt; Docs Tests --&gt; Docs CI[&#34;CI and build tools&#34;] --&gt; Tests CI --&gt; Evidence[&#34;Qualified build output&#34;] Docs --&gt; Evidence Evidence --&gt; Pages[&#34;Pages: document projection and HTML&#34;] Pages --&gt; Reader[&#34;Human developer&#34;] Evidence --&gt; Agent[&#34;Agent: selective file access&#34;] The software architecture describes the product layers and their dependency rules in detail. Modeling fundamentals introduces the domain vocabulary." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/guides/architecture/" itemprop="url" />
 
@@ -21,7 +21,7 @@ flowchart TD Model[&#34;User model / application&#34;] --&gt; Product[&#34;src/c
     
       Developer documentation · Authoritative source
 
-Guidance revision: 6472617111f28d1b7ea42b2caa8f0d01824bbabe.
+Guidance revision: 8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90.
 
 
 
@@ -78,14 +78,14 @@ introduces the domain vocabulary.
 
 	<meta itemprop="name" content="Repository architecture">
 	<meta itemprop="description" content="Developer documentation · Authoritative source
-Guidance revision: 6472617111f28d1b7ea42b2caa8f0d01824bbabe.
+Guidance revision: 8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90.
 CBPF is a backend-independent Python CAD modeling library. Model authors describe geometry, parameters and assemblies; a CAD backend realizes that intent. The repository contains one active product package and independently owned development tools. Neither GitHub Actions nor the website is required to author a model.
 flowchart TD Model[&#34;User model / application&#34;] --&gt; Product[&#34;src/cbpf: author, compile, execute&#34;] Product --&gt; CAD[&#34;Selected CAD backend&#34;] Tests[&#34;tests: prove behavior&#34;] --&gt; Product API[&#34;api &#43; controlled specifications&#34;] --&gt; Docs[&#34;Documentation and verification tools&#34;] Product --&gt; Docs Tests --&gt; Docs CI[&#34;CI and build tools&#34;] --&gt; Tests CI --&gt; Evidence[&#34;Qualified build output&#34;] Docs --&gt; Evidence Evidence --&gt; Pages[&#34;Pages: document projection and HTML&#34;] Pages --&gt; Reader[&#34;Human developer&#34;] Evidence --&gt; Agent[&#34;Agent: selective file access&#34;] The software architecture describes the product layers and their dependency rules in detail. Modeling fundamentals introduces the domain vocabulary.">
-	<meta itemprop="wordCount" content="916">
+	<meta itemprop="wordCount" content="898">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Repository architecture">
 	<meta name="twitter:description" content="Developer documentation · Authoritative source
-Guidance revision: 6472617111f28d1b7ea42b2caa8f0d01824bbabe.
+Guidance revision: 8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90.
 CBPF is a backend-independent Python CAD modeling library. Model authors describe geometry, parameters and assemblies; a CAD backend realizes that intent. The repository contains one active product package and independently owned development tools. Neither GitHub Actions nor the website is required to author a model.
 flowchart TD Model[&#34;User model / application&#34;] --&gt; Product[&#34;src/cbpf: author, compile, execute&#34;] Product --&gt; CAD[&#34;Selected CAD backend&#34;] Tests[&#34;tests: prove behavior&#34;] --&gt; Product API[&#34;api &#43; controlled specifications&#34;] --&gt; Docs[&#34;Documentation and verification tools&#34;] Product --&gt; Docs Tests --&gt; Docs CI[&#34;CI and build tools&#34;] --&gt; Tests CI --&gt; Evidence[&#34;Qualified build output&#34;] Docs --&gt; Evidence Evidence --&gt; Pages[&#34;Pages: document projection and HTML&#34;] Pages --&gt; Reader[&#34;Human developer&#34;] Evidence --&gt; Agent[&#34;Agent: selective file access&#34;] The software architecture describes the product layers and their dependency rules in detail. Modeling fundamentals introduces the domain vocabulary.">
 
@@ -617,9 +617,9 @@ flowchart TD Model[&#34;User model / application&#34;] --&gt; Product[&#34;src/c
           
           
 
-<p><a href="../../">Developer documentation</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/orientation.md">Authoritative source</a></p>
+<p><a href="../../">Developer documentation</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/orientation.md">Authoritative source</a></p>
 
-<p>Guidance revision: <code>6472617111f28d1b7ea42b2caa8f0d01824bbabe</code>.</p>
+<p>Guidance revision: <code>8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90</code>.</p>
 
 
 
@@ -670,8 +670,7 @@ library ownership, independent modules and website presentation. Do not copy
 unused keys or invent a second infrastructure design.</p>
 <p>CBPF currently keeps its active product, API and tests at the root rather than
 inside SCPF&rsquo;s cadlib owner, as required by the existing snapshot and package
-policy. API metadata and the active design log still have root consumers. These are existing differences, not a recommended
-new template. The complete package-owner relocation has not been qualified.
+policy. The package-owner relocation has not been qualified.
 The central runtime mapping already follows SCPF; other differences must be
 resolved against the reference and actual consumers before moving files.</p>
 <table>
@@ -683,52 +682,52 @@ resolved against the reference and actual consumers before moving files.</p>
 	</thead>
 	<tbody>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/src/cbpf" target="_blank" rel="noopener">src/cbpf</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/src/cbpf" target="_blank" rel="noopener">src/cbpf</a></td>
 					<td>The active Python product: frontend, neutral IR, compilation, execution and backend adapters.</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/api" target="_blank" rel="noopener">api</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/api-bindings.yml" target="_blank" rel="noopener">api-bindings.yml</a></td>
-					<td>Public modeling interface, usage and links to implementation.</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/api" target="_blank" rel="noopener">api</a></td>
+					<td>Public modeling interface and usage, including <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/api/api-bindings.yml" target="_blank" rel="noopener">bindings</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/api/api-concepts.yml" target="_blank" rel="noopener">concepts</a>.</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/tests" target="_blank" rel="noopener">tests</a></td>
-					<td>Product verification, including the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/tests/qualification.yml" target="_blank" rel="noopener">qualification inventory</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/tests/composition.yml" target="_blank" rel="noopener">composition criteria</a>.</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/tests" target="_blank" rel="noopener">tests</a></td>
+					<td>Product verification, including the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/tests/qualification.yml" target="_blank" rel="noopener">qualification inventory</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/tests/composition.yml" target="_blank" rel="noopener">composition criteria</a>.</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/examples" target="_blank" rel="noopener">examples</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/examples" target="_blank" rel="noopener">examples</a></td>
 					<td>Executable models and independent expected results; not a second API definition.</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf" target="_blank" rel="noopener">docs/dhf</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf" target="_blank" rel="noopener">docs/dhf</a></td>
 					<td>Controlled engineering documents, requirements, specifications, verification criteria and retained change records.</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/notes" target="_blank" rel="noopener">docs/notes</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/notes" target="_blank" rel="noopener">docs/notes</a></td>
 					<td>Current planning, proposals, handoff and research; not accepted product behavior.</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/modules" target="_blank" rel="noopener">modules</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules" target="_blank" rel="noopener">modules</a></td>
 					<td>Independently owned development and publication tools, each with its own code, tests and dependency declarations.</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/.github" target="_blank" rel="noopener">.github</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/.github" target="_blank" rel="noopener">.github</a></td>
 					<td>Workflow triggers, job permissions and orchestration. Python modules perform the work.</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/site" target="_blank" rel="noopener">site</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/site" target="_blank" rel="noopener">site</a></td>
 					<td>Hugo presentation and site tests; consumes existing documents and evidence.</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a>, <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/README.md" target="_blank" rel="noopener">README.md</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a>, <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/README.md" target="_blank" rel="noopener">README.md</a></td>
 					<td>Repository entry points.</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/model-authoring.md" target="_blank" rel="noopener">Model authoring</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/model-authoring.md" target="_blank" rel="noopener">Model authoring</a></td>
 					<td>Controlled modeling guidance for users and agents.</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/design-log.md" target="_blank" rel="noopener">design-log.md</a></td>
-					<td>Active design decisions and deferred questions.</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/design-log.md" target="_blank" rel="noopener">Milestone design summary</a></td>
+					<td>Historical index input for the active milestone; not current architecture or agent instructions.</td>
 			</tr>
 	</tbody>
 </table>
@@ -743,20 +742,16 @@ implementation:</p>
 	</thead>
 	<tbody>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/pyproject.toml" target="_blank" rel="noopener">pyproject.toml</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/pyproject.toml" target="_blank" rel="noopener">pyproject.toml</a></td>
 					<td>Product packaging and development tool configuration.</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/ci.yml" target="_blank" rel="noopener">ci.yml</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/ci.yml" target="_blank" rel="noopener">ci.yml</a></td>
 					<td>Permanent configuration: active milestone, qualification layers, independent check order and pinned runtime roles.</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/build.yml" target="_blank" rel="noopener">build.yml</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/build.yml" target="_blank" rel="noopener">build.yml</a></td>
 					<td>SCPF-style branch-local selection override; not permanent acceptance.</td>
-			</tr>
-			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/api-concepts.yml" target="_blank" rel="noopener">api-concepts.yml</a></td>
-					<td>Public API concept hierarchy.</td>
 			</tr>
 	</tbody>
 </table>
@@ -807,7 +802,7 @@ directory merely to provide a different reading view.</p>
 			</tr>
 	</tbody>
 </table>
-<p>The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/modules/README.md" target="_blank" rel="noopener">module instructions</a> own the detailed
+<p>The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/README.md" target="_blank" rel="noopener">module instructions</a> own the detailed
 dependency graph and independent installation/test commands. Qualification
 uses the common, verification, documentation and build tools. Pages consumes
 common, verification, documentation and archive tools, not the build runner or
@@ -884,15 +879,15 @@ and build identities before using evidence to support a decision.</p>
 			</tr>
 			<tr>
 					<td>How is the documentation generated and published?</td>
-					<td><a href="../documentation/">Documentation architecture</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/site/README.md" target="_blank" rel="noopener">site instructions</a></td>
+					<td><a href="../documentation/">Documentation architecture</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/site/README.md" target="_blank" rel="noopener">site instructions</a></td>
 			</tr>
 			<tr>
 					<td>What proves a feature works?</td>
-					<td><a href="../testing/">Test architecture</a>, <a href="../traceability/">traceability</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/verification/authoring.md" target="_blank" rel="noopener">verification authoring</a></td>
+					<td><a href="../testing/">Test architecture</a>, <a href="../traceability/">traceability</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/verification/authoring.md" target="_blank" rel="noopener">verification authoring</a></td>
 			</tr>
 			<tr>
 					<td>How do I make a change?</td>
-					<td><a href="../workflow/">Development workflow</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/architecture/development-policy.md" target="_blank" rel="noopener">development policy</a></td>
+					<td><a href="../workflow/">Development workflow</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/development-policy.md" target="_blank" rel="noopener">development policy</a></td>
 			</tr>
 			<tr>
 					<td>How do I find the code and tests for an API?</td>
@@ -905,7 +900,7 @@ read the responsible document, and follow only the relevant source and test
 links. Use the generated feature records for selective lookup, not as a
 replacement for the source or a complete dependency analysis.</p>
 <p>Current architecture, specifications and policy explain the implemented
-system. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/changes" target="_blank" rel="noopener">Changes</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/history" target="_blank" rel="noopener">history</a> explain how it
+system. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/changes" target="_blank" rel="noopener">Changes</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/history" target="_blank" rel="noopener">history</a> explain how it
 evolved; they are not prerequisites for understanding the current system.</p>
 
 
@@ -1024,7 +1019,7 @@ evolved; they are not prerequisites for understanding the current system.</p>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.7f2a4abad6004fd29a0ae948111fe365241a1c4a3f1f853767cfa611558522a5.js" integrity="sha256-fypKutYAT9KaCulIER/jZSQaHEo/H4U3Z8&#43;mEVWFIqU="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.77e97c4395fed6841eb22c57900b4f7810ee81065fa74e552b15fd8d22f36066.js" integrity="sha256-d&#43;l8Q5X&#43;1oQesixXkAtPeBDugQZfp05VKxX9jSLzYGY="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script><script defer src="/lib.py.cad.cbpf/dev/js/mermaid.min.9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820.js" integrity="sha256-m1KT/UuT7oQQENEIkUfFhdKimn&#43;WBQcNKg2NPDL5CCA=" crossorigin="anonymous"></script><script>
   document.addEventListener("DOMContentLoaded", () => {
     
