@@ -443,6 +443,7 @@ def test_current_reader_distinguishes_creators_and_receivers(
     assert "[Complete operation index](#modeling-api)" in root
     assert "[Cheatsheet](../cheatsheet/)" in root
     assert "[Shape operations](../shape/)" in primitive
+    assert '{{< forge-details "Complete examples" >}}' in primitive
     assert '{{< forge-details "Support and verification" >}}' in primitive
     assert "{{< /forge-details >}}" in primitive
     assert (
@@ -505,7 +506,7 @@ def test_current_reader_distinguishes_creators_and_receivers(
         assert entry.index(" — ") < entry.index("**Usage**")
         assert entry.index("**Usage**") < entry.index("**Syntax**")
         assert entry.index("**Behavior and limitations**") < entry.index(
-            "**Complete examples**"
+            '{{< forge-details "Complete examples" >}}'
         )
 
     for origin, name, legacy in (
@@ -534,6 +535,8 @@ def test_current_reader_distinguishes_creators_and_receivers(
     history = (tmp_path / "history/api/transformations/_index.md").read_text()
     assert "### on {#transformations-on}" in history
     assert "#### Shape.on" not in history
+    assert "**Complete examples**" in history
+    assert "forge-details" not in history
     assert "**Behavior and limitations**" not in history
     assert "forge-api-reference-marker" not in history
     for op in operations:

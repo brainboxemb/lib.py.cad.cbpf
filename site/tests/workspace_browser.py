@@ -286,7 +286,24 @@ def _check_api_pages(origin: str, url: str, output: Path) -> None:
                             expect(content.locator("table").first).to_be_visible()
                             box = heading.bounding_box()
                             assert box is not None and box["y"] < height
-                            support = content.locator(".forge-details").first
+                            signature = content.locator(
+                                ".hextra-code-block:has(+ table) pre"
+                            ).first
+                            expect(signature).to_be_visible()
+                            expect(signature).to_have_css("border-left-width", "3px")
+                            examples = content.locator(".forge-details").filter(
+                                has=page.get_by_text("Complete examples", exact=True)
+                            ).first
+                            expect(examples).to_have_js_property("open", False)
+                            examples.locator("summary").click()
+                            expect(examples.locator("pre").first).to_be_visible()
+                            examples.locator("summary").click()
+                            expect(examples).to_have_js_property("open", False)
+                            support = content.locator(".forge-details").filter(
+                                has=page.get_by_text(
+                                    "Support and verification", exact=True
+                                )
+                            ).first
                             expect(support).to_have_js_property("open", False)
                             expect(support.locator("summary")).to_have_text(
                                 "Support and verification"

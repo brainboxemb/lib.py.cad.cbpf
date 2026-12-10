@@ -361,7 +361,7 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
     assert "```python" not in root and "```python" not in cheat
     assert "#### Cylinder {#primitives-cylinder}" in detail
     assert "Cylinder(axis=Axis.Z)" in detail
-    assert "**Complete examples**" in detail
+    assert '{{< forge-details "Complete examples" >}}' in detail
     assert "## Reference {#modeling-api}" in detail
     assert "# Modeling API\n" not in detail
     assert "# Modeling API\n" in (api / "_index.md").read_text()

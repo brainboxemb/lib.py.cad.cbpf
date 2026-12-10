@@ -381,3 +381,18 @@ plan, keeping the complete other DEV changes (including the runtime pin
 and authoring-guide relocation). The previously qualified Path elements
 classification stays intact. The approved homepage is unchanged. Review
 the detail-page presentation next; do not extend the public API.
+
+### Detail-page reading rhythm
+
+The published Primitives 3D HTML showed a repeated Reference/Step/revision/
+qualification preamble and Box's introductory usage duplicated in the
+complete examples. Keep one short runnable usage, the exact syntax,
+parameters, return and behavior directly visible. Preserve every complete
+example and evidence link in a separate expandable section, using the
+existing disclosure shortcode. Keep step and qualification visible together,
+with the full source revision immediately below; never hide candidate status.
+Use the existing palette for a subtle syntax accent and lightweight
+disclosures rather than adding nested cards. The root navigation, historical
+rendering and API content remain intact. Browser review checks both
+disclosures, syntax, parameters and existing navigation in both themes and
+screen sizes. Visual acceptance is still required on actual TEST.

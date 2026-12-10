@@ -21,7 +21,7 @@ def render_reference(
     lines = [
         f"{heading} {section_heading or 'Modeling API'}",
         "",
-        *_provenance(data, reader=reader),
+        *_provenance(data, reader=reader, compact=reader),
     ]
     if reader:
         lines.extend([API_REFERENCE_MARKER, ""])
@@ -89,7 +89,10 @@ def render_reference(
             lines.extend(
                 ["**Behavior and limitations**", "", *_paragraphs(op["description"])]
             )
-        lines.extend(["**Complete examples**", ""])
+        if reader:
+            lines.extend(['{{< forge-details "Complete examples" >}}', ""])
+        else:
+            lines.extend(["**Complete examples**", ""])
         for example in op["examples"]:
             lines.extend(
                 [f"**{_text(example['name'])}**", "", _code(example["code"]), ""]
@@ -97,7 +100,14 @@ def render_reference(
             if link := (example_links or {}).get(example.get("file", "")):
                 lines.extend([link, ""])
         if reader:
-            lines.extend(['{{< forge-details "Support and verification" >}}', ""])
+            lines.extend(
+                [
+                    "{{< /forge-details >}}",
+                    "",
+                    '{{< forge-details "Support and verification" >}}',
+                    "",
+                ]
+            )
         lines.extend(["**Support**", "", "| Layer | Status |", "| --- | --- |"])
         for name, status in op["support"].items():
             lines.append(f"| {_text(name)} | {_text(status)} |")
@@ -320,7 +330,17 @@ def _type_links(value: str, data: dict[str, Any], geometry_path: str | None) -> 
     return "".join(parts)
 
 
-def _provenance(data: dict[str, Any], *, reader: bool = False) -> list[str]:
+def _provenance(
+    data: dict[str, Any], *, reader: bool = False, compact: bool = False
+) -> list[str]:
+    if compact:
+        status = f"Step: **{_text(data['step'])}**"
+        if "qualification" in data:
+            status += f" · Qualification: **{_text(data['qualification'])}**"
+        lines = [status, ""]
+        if "source_sha" in data:
+            lines.extend([f"Source revision: `{_text(data['source_sha'])}`", ""])
+        return lines
     step_label = "Step" if reader else "Snapshot"
     source_label = "Source revision" if reader else "Qualified source"
     lines = [f"{step_label}: **{_text(data['step'])}**", ""]
