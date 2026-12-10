@@ -20,6 +20,7 @@ from forge_dev_tools.pages.content.site_data import (
     write_developer_data,
     write_modeling_data,
 )
+from forge_dev_tools.pages.inputs.example_artifacts import example_cases
 from forge_dev_tools.verification_links import declarations
 
 
@@ -104,6 +105,10 @@ def _copy_example_previews(
     operations = {op["id"]: op for op in data["operations"]}
     captured: dict[str, tuple[list[str], str]] = {}
     evidence_root = evidence.resolve()
+    inventory = evidence / "docs/api.json"
+    cases = (
+        example_cases(_read(inventory), data["step"]) if inventory.is_file() else {}
+    )
     for family in data["specifications"]["families"]:
         selected = [operations[api] for api in family["api"] if api in operations]
         preferred = family.get("guide", {}).get("example_api")
@@ -119,7 +124,11 @@ def _copy_example_previews(
         key = family["key"]
         if not re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)*", key):
             raise ValueError(f"Invalid specification family: {key}")
-        source_folder = evidence / Path(filename).parent
+        case = cases.get(
+            filename,
+            filename.removeprefix("examples/").removesuffix("model.py").rstrip("/"),
+        )
+        source_folder = evidence / "examples" / case
         bundle_path = f"specifications/{key}"
         bundle = output / bundle_path
         names = []

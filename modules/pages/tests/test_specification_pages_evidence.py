@@ -167,6 +167,18 @@ def test_current_catalog_reuses_exact_root_model_reports(
     ]
     artifacts[path] = json.dumps(modeling)
     prefix = f"{STEP}/examples/single_box/"
+    artifacts[f"{STEP}/docs/api.json"] = json.dumps(
+        {
+            "schema": 1,
+            "step": STEP,
+            "symbols": [
+                {
+                    "example": "examples/model.py",
+                    "ir_evidence": "../examples/single_box/ir.json",
+                }
+            ],
+        }
+    )
     geometry = {"result": "passed", "observed": {"volume_mm3": 6}}
     artifacts[prefix + "verification.json"] = json.dumps(geometry)
     artifacts[prefix + "session.json"] = "{}"

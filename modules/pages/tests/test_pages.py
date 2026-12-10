@@ -69,6 +69,18 @@ def test_step_model_results_image_first(tmp_path: Path, monkeypatch) -> None:
     }
     artifacts = {
         f"{step}/manifest.json": json.dumps(manifest),
+        f"{step}/docs/api.json": json.dumps(
+            {
+                "schema": 1,
+                "step": step,
+                "symbols": [
+                    {
+                        "example": "examples/model.py",
+                        "ir_evidence": "../examples/single_box/ir.json",
+                    }
+                ],
+            }
+        ),
         f"{prefix}single_box/ir.json": "{}",
         f"{prefix}single_box/preview.png": "",
         f"{prefix}join/preview.png": "",

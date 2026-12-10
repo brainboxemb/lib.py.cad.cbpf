@@ -17,6 +17,7 @@ from forge_dev_tools.pages.content.site_data import (
 )
 from forge_dev_tools.pages.content.test_reports import TestReport, coverage_percent
 from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.inputs.example_artifacts import read_example_cases
 from forge_dev_tools.pages.inputs.qualification import QualificationInputs
 from forge_dev_tools.published_evidence import published_baseline
 
@@ -682,15 +683,19 @@ class SiteGenerator:
                     models.setdefault(case, {})[artifact] = path
 
         sources: dict[str, str] = {}
+        cases = (
+            read_example_cases(self._source, build, step, step, evidence)
+            if build
+            else {}
+        )
         source_prefix = f"{_source_prefix(step, files)}examples/"
         for path in sorted(files) if source else []:
             if path.startswith(source_prefix) and path.endswith("/model.py"):
-                case = (
-                    path.removeprefix(source_prefix)
-                    .removesuffix("model.py")
-                    .rstrip("/")
+                relative = path.removeprefix(source_prefix)
+                case = cases.get(
+                    f"examples/{relative}",
+                    relative.removesuffix("model.py").rstrip("/"),
                 )
-                case = case or "single_box"
                 sources[case] = path
                 models.setdefault(case, {})
 
@@ -703,12 +708,13 @@ class SiteGenerator:
             models,
             key=lambda name: (
                 "preview.png" not in models[name],
-                name != "single_box",
+                sources.get(name) != f"{source_prefix}model.py",
                 name,
             ),
         ):
             artifacts = models[case]
             title = case.replace("_", " ").replace("-", " ").capitalize()
+            title = title or "Root model"
             lines.extend([f"### {table_cell(title)}", ""])
             if build and "preview.png" in artifacts:
                 raw = self._repo.replace(
@@ -857,6 +863,7 @@ class SiteGenerator:
                     self._source.read(source_ref, requirements_path)
                 )
         geometry_reports: dict[str, Any] = {}
+        cases = read_example_cases(self._source, build, step, root, evidence)
         for op in data["operations"]:
             links = {}
             for name, relative in op["evidence"].items():
@@ -871,10 +878,9 @@ class SiteGenerator:
                     or re.fullmatch(r"examples/[a-zA-Z0-9_/-]+/model\.py", filename)
                 ):
                     continue
-                prefix = f"{root}/{filename.removesuffix('model.py')}"
-                if catalog and filename == "examples/model.py":
-                    # The root example has always been published as single_box.
-                    prefix = f"{root}/examples/single_box/"
+                directory = filename.removeprefix("examples/").removesuffix("model.py")
+                case = cases.get(filename, directory.rstrip("/"))
+                prefix = f"{root}/examples/{case}/" if case else f"{root}/examples/"
                 artifacts = {}
                 for name, label in (
                     ("model.sc", "Native model"),
