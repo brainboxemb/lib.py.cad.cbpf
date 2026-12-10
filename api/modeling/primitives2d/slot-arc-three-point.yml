@@ -2,32 +2,32 @@
   "id": "primitives2d.slot-arc-three-point",
   "name": "SlotArcThreePoint2D",
   "form": "constructor",
-  "summary": "Create a native curved slot profile.",
-  "description": "Three fixed local points define the centreline arc, including valid major and clockwise arcs. Width may be symbolic.\n\nEquivalent half-circle centerline of radius 20 mm and width 6 mm: SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180) and SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6). In the center form the first point is the arc center, not a point on the slot. In the three-point form all three points lie on the centerline. The inner and outer radii of this example are 17 and 23 mm.",
+  "summary": "Create a curved slot through three centerline points.",
+  "description": "Define the centerline by three fixed points in local sketch coordinates: the start, an intermediate point on the arc, and the end. The points must not be collinear. Their order determines the arc, which can run clockwise or counterclockwise and can exceed 180 degrees.\n\nThe width may be driven by a parameter.\n\n**Width and limits.** Width is the full slot width, including the diameter of each semicircular end. It must be positive. The centerline radius must exceed half the width so the inner radius remains positive. The sweep must lie strictly between 0 and 360 degrees, and the end caps must not overlap.\n\n**Example.** A semicircular slot with a centerline radius of 20 mm and a width of 6 mm has inner and outer radii of 17 and 23 mm. These two calls define the same outline:\n\n- SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180)\n- SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6)",
   "parameters": [
     {
       "name": "start",
       "type": "tuple[Scalar, Scalar]",
-      "description": "Start point."
+      "description": "First centerline point in local sketch coordinates."
     },
     {
       "name": "through",
       "type": "tuple[Scalar, Scalar]",
-      "description": "Intermediate centreline point."
+      "description": "Intermediate point on the centerline in local sketch coordinates."
     },
     {
       "name": "end",
       "type": "tuple[Scalar, Scalar]",
-      "description": "End point."
+      "description": "Last centerline point in local sketch coordinates."
     },
     {
       "name": "width",
       "type": "Scalar",
-      "description": "Full slot width."
+      "description": "Positive full slot width in mm."
     }
   ],
   "returns": "SlotArcThreePoint2D",
-  "return_description": "One closed native profile.",
+  "return_description": "One closed planar slot profile.",
   "examples": [
     {
       "name": "SlotArcThreePoint2D cut in plate",

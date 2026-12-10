@@ -2,8 +2,8 @@
   "id": "primitives2d.slot-arc-center",
   "name": "SlotArcCenter2D",
   "form": "constructor",
-  "summary": "Create a native curved slot profile.",
-  "description": "Center and start define radius; supply exactly one of end direction or positive counter-clockwise sweep in degrees. Width is full cap diameter. Symbolic support is limited to qualified native expressions.\n\nEquivalent half-circle centerline of radius 20 mm and width 6 mm: SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180) and SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6). In the center form the first point is the arc center, not a point on the slot. In the three-point form all three points lie on the centerline. The inner and outer radii of this example are 17 and 23 mm.",
+  "summary": "Create a curved slot from its arc center, start and sweep.",
+  "description": "Define the centerline of a curved slot by the center of the circular arc and a start point on the centerline. The distance between these points defines the centerline radius.\n\nSpecify exactly one of end or sweep. The end point defines a direction from the arc center; it does not have to lie on the centerline radius. The slot follows the counterclockwise arc from the start toward that direction. Alternatively, supply a positive counterclockwise sweep in degrees.\n\n**Width and limits.** Width is the full slot width, including the diameter of each semicircular end. It must be positive. The centerline radius must exceed half the width so the inner radius remains positive. The sweep must lie strictly between 0 and 360 degrees, and the end caps must not overlap.\n\n**Example.** A semicircular slot with a centerline radius of 20 mm and a width of 6 mm has inner and outer radii of 17 and 23 mm. These two calls define the same outline:\n\n- SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180)\n- SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6)\n\n**Parameter changes.** Support for parameter-driven coordinates and angles is limited to verified SolidCraft expressions.",
   "parameters": [
     {
       "name": "center",
@@ -18,27 +18,27 @@
     {
       "name": "width",
       "type": "Scalar",
-      "description": "Full slot width.",
+      "description": "Positive full slot width in mm.",
       "unit": "mm"
     },
     {
       "name": "end",
       "type": "tuple[Scalar, Scalar] | None",
-      "description": "Optional end direction.",
+      "description": "Point defining the end direction from the arc center; alternative to sweep.",
       "kind": "keyword-only",
       "default": null
     },
     {
       "name": "sweep",
       "type": "Scalar | None",
-      "description": "Optional counter-clockwise angle in degrees.",
+      "description": "Positive counterclockwise sweep in degrees; alternative to end.",
       "kind": "keyword-only",
       "default": null,
       "unit": "deg"
     }
   ],
   "returns": "SlotArcCenter2D",
-  "return_description": "One closed native profile.",
+  "return_description": "One closed planar slot profile.",
   "examples": [
     {
       "name": "SlotArcCenter2D cut in plate",
