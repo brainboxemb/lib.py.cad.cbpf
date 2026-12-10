@@ -78,6 +78,16 @@ def verify_templates(root: Path, repository: str) -> None:
         "SPEC-BOX-DIMENSIONS",
     )
     _require_page(candidate / "developer/tests/index.html", "TEST-BOX-NATIVE-GEOMETRY")
+    for key, phrase in (
+        ("architecture", "Source layout and ownership"),
+        ("software", "Package boundaries"),
+        ("workflow", "CI implementation and ownership"),
+        ("documentation", "Documentation source ownership"),
+        ("testing", "Test boundaries"),
+        ("traceability", "Authorities and relationships"),
+    ):
+        _require_page(candidate / f"developer/guides/{key}/index.html", phrase)
+    _require_page(candidate / "developer/index.html", "CI architecture")
     for subtree in ("developer", "specifications"):
         _audit_links(build, repository, f"{_CANDIDATE}/{subtree}")
 
