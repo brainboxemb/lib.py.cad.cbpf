@@ -24,12 +24,18 @@ _TARGETS = ("refs/heads/build/test", "refs/heads/doc/test")
 def main() -> None:
     """Execute one isolated stage of the existing TEST publication workflow."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("prepare", "render", "publish"))
+    parser.add_argument("operation", choices=("wake", "prepare", "render", "publish"))
     args = parser.parse_args()
     root = Path.cwd()
     repository = os.environ["GITHUB_REPOSITORY"]
     temporary = Path(os.environ["RUNNER_TEMP"])
-    if args.operation == "prepare":
+    if args.operation == "wake":
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+        claim = PROutput(repository, root).claim()
+        refresh = "true" if should_refresh(event, claim) else "false"
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+            output.write(f"refresh={refresh}\n")
+    elif args.operation == "prepare":
         context = prepare(root, repository, temporary / "test-preparation")
         with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
             output.write(f"renderer_sha={context['renderer']}\n")
@@ -43,6 +49,18 @@ def main() -> None:
             temporary / "test-documents",
             temporary / "lane-site",
         )
+
+
+def should_refresh(event: dict[str, Any], claim: dict[str, Any]) -> bool:
+    """Ignore unrelated qualification completions; notifications are wake-ups."""
+    run = event.get("workflow_run")
+    if run is None or run["name"] == "PR claim change":
+        return True
+    if run["name"] != "Step qualification" or "pr" not in claim:
+        return False
+    if run["event"] == "pull_request":
+        return run["head_sha"] == claim["head_sha"]
+    return run["head_branch"] == claim["base"]
 
 
 def prepare(root: Path, repository: str, output: Path) -> dict[str, Any]:
@@ -103,8 +121,14 @@ def render(root: Path, repository: str, preparation: Path) -> None:
     _import_evidence(root, preparation, context)
     for ref, sha in context["guards"].items():
         name = ref.removeprefix("refs/heads/")
-        _git(root, "fetch", "--depth=1", "--no-tags", "origin",
-             f"+{ref}:refs/remotes/origin/{name}")
+        _git(
+            root,
+            "fetch",
+            "--depth=1",
+            "--no-tags",
+            "origin",
+            f"+{ref}:refs/remotes/origin/{name}",
+        )
         if _git(root, "rev-parse", f"refs/remotes/origin/{name}") != sha:
             raise RuntimeError("TEST base moved before rendering")
     projection = root / "build/projection"
@@ -133,7 +157,9 @@ def publish(
     # Import the pack only from the trusted preparation job, never the renderer.
     _import_evidence(root, preparation, context)
     document = stage(
-        root, projection, context["targets"][_TARGETS[1]],
+        root,
+        projection,
+        context["targets"][_TARGETS[1]],
         "docs: refresh shared test output",
     )
     _fresh(publisher, context)
@@ -141,10 +167,9 @@ def publish(
         root, context["targets"], dict(zip(_TARGETS, (context["build"], document)))
     )
     refs = {"build/test": context["build"], "doc/test": document}
-    refs.update({
-        ref.removeprefix("refs/heads/"): sha
-        for ref, sha in context["guards"].items()
-    })
+    refs.update(
+        {ref.removeprefix("refs/heads/"): sha for ref, sha in context["guards"].items()}
+    )
     if publisher.claim() != context["claim"]:
         raise RuntimeError("TEST claim changed before static publication")
     publish_lane(root, site, "test", refs)
@@ -187,18 +212,21 @@ def _context(preparation: Path, repository: str) -> dict[str, Any]:
         context["repository"] != repository
         or set(context["targets"]) != set(_TARGETS)
         or set(context["guards"]) not in (set(), {"refs/heads/main"}, {"refs/heads/dev"})
-        or owner["status"] not in {
-            "unclaimed", "conflict", "ineligible", "waiting", "published"
-        }
+        or owner["status"]
+        not in {"unclaimed", "conflict", "ineligible", "waiting", "published"}
     ):
         raise ValueError("Invalid TEST preparation identity")
     values = [
-        context["trusted"], context["renderer"], context["build"],
+        context["trusted"],
+        context["renderer"],
+        context["build"],
         *context["guards"].values(),
         *(sha for sha in context["targets"].values() if sha is not None),
     ]
-    if any(not isinstance(sha, str) or not re.fullmatch(r"[a-f0-9]{40}", sha)
-           for sha in values):
+    if any(
+        not isinstance(sha, str) or not re.fullmatch(r"[a-f0-9]{40}", sha)
+        for sha in values
+    ):
         raise ValueError("Invalid TEST preparation revision")
     if context["renderer"] != (
         owner["merge_sha"] if owner["status"] == "published" else context["trusted"]
@@ -223,10 +251,9 @@ def _validate_projection(projection: Path, context: dict[str, Any]) -> None:
     _safe_tree(projection)
     manifest = json.loads((projection / "manifest.json").read_text(encoding="utf-8"))
     inputs = {"build/test": context["build"], "renderer": context["renderer"]}
-    inputs.update({
-        ref.removeprefix("refs/heads/"): sha
-        for ref, sha in context["guards"].items()
-    })
+    inputs.update(
+        {ref.removeprefix("refs/heads/"): sha for ref, sha in context["guards"].items()}
+    )
     if (
         manifest.get("schema") != 1
         or manifest.get("kind") != "documentation-projection"
@@ -234,13 +261,15 @@ def _validate_projection(projection: Path, context: dict[str, Any]) -> None:
         or manifest.get("lane") != "test"
         or manifest.get("inputs") != inputs
         or manifest.get("owner") != context["owner"]
-        or manifest.get("source_available") is not (
-            context["owner"]["status"] == "published"
-        )
+        or manifest.get("source_available")
+        is not (context["owner"]["status"] == "published")
     ):
         raise ValueError("TEST projection differs from prepared evidence")
     if not {path.name for path in projection.iterdir()} <= {
-        "manifest.json", "content", "data", "source"
+        "manifest.json",
+        "content",
+        "data",
+        "source",
     }:
         raise ValueError("Unexpected TEST projection root")
     content = projection / "content"
