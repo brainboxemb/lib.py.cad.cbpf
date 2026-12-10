@@ -54,3 +54,45 @@ def test_shape2d_collection_and_validation():
     assert contour.segments.names == ("line1", "line2", "line3")
     assert not hasattr(contour, "segment_names")
     assert not hasattr(contour, "vertex_names")
+
+
+@pytest.mark.parametrize("radius", [0, -1, float("inf")])
+def test_bad_radius(radius):
+    """Reject invalid polygon corner radii.
+
+    Given: A triangular polygon with a zero, negative or infinite corner radius.
+    When: Construct the polygon.
+    Then: ForgeError rejects the radius.
+    """
+    with pytest.raises(ForgeError):
+        Polygon2D([(0, 0), (10, 0, radius), (0, 10)])
+
+
+def test_generated_label_collision():
+    """Reject a user name that collides with a generated fillet label.
+
+    Given: A polygon with the explicit label fillet_vertex2 and a rounded vertex.
+    When: Construct the polygon.
+    Then: ForgeError reports the name collision.
+    """
+    with pytest.raises(ForgeError, match="collides"):
+        Polygon2D([("fillet_vertex2", (0, 0)), (10, 0, 2), (0, 10)])
+
+
+def test_mixed_inline_names_and_radii():
+    """Retain explicit names and generate names for unnamed rounded corners.
+
+    Given: A four-vertex polygon with mixed explicit names and radii.
+    When: Construct the polygon and inspect its references.
+    Then: Vertex and segment names match the expected ordered lists.
+    """
+    profile = Polygon2D([("a", (0, 0)), ("b", (60, 0, 5)), (60, 40, 2), (0, 40)])
+    assert profile.vertices.names == ("a", "b", "vertex3", "vertex4")
+    assert profile.segments.names == (
+        "a",
+        "fillet_b",
+        "b",
+        "fillet_vertex3",
+        "line3",
+        "line4",
+    )
