@@ -71,29 +71,48 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
     assert guard.count("(") == guard.count(")")
     assert "inputs.lane != 'claim'" in publisher["jobs"]["verify-publisher"]["if"]
     assert job["permissions"] == {
-        "contents": "write",
+        "contents": "read",
         "actions": "write",
         "pull-requests": "read",
     }
     steps = job["steps"]
-    notification = steps[0]
+    trusted, notification, publisher_checkout = steps[:3]
+    assert trusted["uses"].startswith("actions/checkout@")
+    assert trusted["if"] == notification["if"]
+    assert trusted["with"]["ref"] == "${{ github.sha }}"
+    assert trusted["with"]["path"] == "notification-source"
+    assert trusted["with"]["persist-credentials"] == "false"
+    assert trusted["with"]["sparse-checkout"] == (
+        "modules/pages/src/forge_dev_tools/pages/claim_notification.py"
+    )
     assert notification["id"] == "notification"
     assert "github.event.workflow_run.name == 'PR claim change'" in notification["if"]
-    assert "attempts/$ATTEMPT/jobs" in notification["run"]
-    assert '.name == "notify" and .conclusion == "success"' in notification["run"]
-    assert 'echo "reconcile=false"' in notification["run"]
+    assert notification["run"] == (
+        "python3 notification-source/modules/pages/src/forge_dev_tools/pages/"
+        "claim_notification.py"
+    )
     assert notification["env"]["RUN_ID"] == "${{ github.event.workflow_run.id }}"
-    assert steps[1]["uses"].startswith("actions/checkout@")
-    assert steps[1]["with"]["ref"] == "main"
+    assert notification["env"]["ATTEMPT"] == (
+        "${{ github.event.workflow_run.run_attempt }}"
+    )
+    assert publisher_checkout["uses"].startswith("actions/checkout@")
+    assert publisher_checkout["with"]["ref"] == "${{ github.sha }}"
+    assert publisher_checkout["with"]["persist-credentials"] == "false"
+    assert publisher_checkout["with"]["path"] == "publisher-source"
     assert all(
         "steps.notification.outputs.reconcile != 'false'" in step["if"]
-        for step in steps[1:]
+        for step in steps[2:]
     )
-    assert [step["run"] for step in steps[1:] if "run" in step] == [
-        "python -m pip install ./modules/{common,verification,documentation,archive,pages}",
-        "python -m forge_dev_tools.pr_output",
+    assert [step["run"] for step in steps[2:] if "run" in step] == [
+        "python -m pip install ./modules/common",
+        "python -m forge_dev_tools.pages.test_lane wake",
         'gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=test',
     ]
+    assert all(
+        step["working-directory"] == "publisher-source"
+        for step in steps[2:]
+        if "run" in step
+    )
     assert all(
         step.get("uses", "").split("@")[0]
         in {"", "actions/checkout", "actions/setup-python"}
@@ -101,7 +120,7 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
     )
     # No notifier artifact, claimed PR SHA or event-provided command is used
     # to determine what the privileged publisher executes or publishes.
-    assert "steps.claim.outputs.changed" in steps[-1]["if"]
+    assert "steps.claim.outputs.refresh" in steps[-1]["if"]
 
 
 def test_publication_workflow_runs_lane_tools_without_write_authority():
@@ -306,19 +325,57 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert "history" not in str(ci["request-dev-pages"]["needs"])
 
 
-def test_test_lane_publication_accepts_skipped_document_ancestors():
+def test_test_lane_uses_exact_candidate_in_read_only_job() -> None:
     jobs = _workflow("pages.yml")["jobs"]
-    render = jobs["render-lane"]
-    publish = jobs["publish-lane"]
-    assert render["if"].startswith("always() && ")
-    assert "inputs.lane == 'test'" in render["if"]
-    assert publish["needs"] == ["verify-publisher", "render-lane"]
-    assert publish["if"] == (
-        "always() && github.event_name == 'workflow_dispatch' && "
-        "github.ref_name == 'main' && inputs.lane != 'claim' && "
-        "needs.verify-publisher.result == 'success' && "
-        "needs.render-lane.result == 'success'"
+    prepare = jobs["prepare-test"]
+    render = jobs["render-test"]
+    publish = jobs["publish-test"]
+    assert prepare["permissions"] == {
+        "contents": "read",
+        "actions": "read",
+        "pull-requests": "read",
+    }
+    assert prepare["steps"][0]["with"]["ref"] == "${{ github.sha }}"
+    assert prepare["outputs"] == {
+        "renderer_sha": "${{ steps.prepare.outputs.renderer_sha }}",
+        "context_sha256": "${{ steps.prepare.outputs.context_sha256 }}",
+    }
+    assert render["needs"] == "prepare-test"
+    assert render["permissions"] == {"contents": "read"}
+    trusted, candidate = render["steps"][:2]
+    assert trusted["with"]["ref"] == "${{ github.sha }}"
+    assert candidate["with"]["ref"] == "${{ needs.prepare-test.outputs.renderer_sha }}"
+    assert all(
+        step["with"]["persist-credentials"] == "false" for step in (trusted, candidate)
     )
+    assert trusted["with"]["path"] != candidate["with"]["path"]
+    assert not any("GH_TOKEN" in step.get("env", {}) for step in render["steps"])
+    assert publish["needs"] == ["verify-publisher", "prepare-test", "render-test"]
+    assert publish["permissions"] == {
+        "contents": "write",
+        "pages": "write",
+        "pull-requests": "read",
+    }
+    assert publish["steps"][0]["with"]["ref"] == "${{ github.sha }}"
+    assert [
+        step["with"]["name"]
+        for step in publish["steps"]
+        if step.get("uses", "").startswith("actions/download-artifact@")
+    ] == ["test-preparation", "test-documents", "lane-site"]
+    assert not any("candidate-source" in str(step) for step in publish["steps"])
+    for job in (render, publish):
+        step = next(
+            s for s in job["steps"] if "TEST_CONTEXT_SHA256" in s.get("env", {})
+        )
+        assert step["env"]["TEST_CONTEXT_SHA256"] == (
+            "${{ needs.prepare-test.outputs.context_sha256 }}"
+        )
+    for name in ("prepare-test", "render-test", "publish-test"):
+        assert "github.ref_name == 'main'" in jobs[name]["if"]
+        assert "inputs.lane == 'test'" in jobs[name]["if"]
+    for name in ("render-lane", "publish-lane"):
+        assert "inputs.lane == 'test'" not in jobs[name]["if"]
+        assert "inputs.lane == 'dev'" in jobs[name]["if"]
 
 
 def test_history_publish_does_not_dispatch_another_workflow():
