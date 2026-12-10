@@ -224,3 +224,50 @@ projection manifest's agent.build_sha; no schema or locator changes.
 Replace the ambiguous descriptive runtime terminology in the same entry.
 Extend the existing publication test to verify both path bases and keep
 the unavailable-baseline behavior. No new workflow or qualification rule.
+
+## Reader-facing changelog
+
+Maintainer request 2026-12-10: restore the root CHANGELOG.md as an
+external change summary, covering all steps without engineering-history
+links. Link the changelog from README and repository orientation.
+The agent incorrectly interpreted formal step opening as a request to
+restore step.txt. The maintainer explicitly corrected this at 17:39 UTC:
+retain ci.yml active_step and its existing qualification mapping. The
+proposed marker migration is withdrawn; no step.txt, CI schema, selection
+code, qualification test or archive change belongs in this PR.
+
+## Complete external changelog and formal step opening
+
+Maintainer clarification 2026-12-10: the root CHANGELOG.md is the
+external change summary, not an engineering-history index. Cover every
+numbered step from 0000 through the current step, newest first. Describe
+public API, observable behavior, compatibility and maintenance separately;
+state when a step is research, design, parked or has unavailable evidence.
+Keep the entries concise and free of issue, PR, snapshot, test and change
+record links. Detailed history remains in the existing DHF/history and
+published History view. Do not duplicate it in another root file.
+
+For subsequent steps, record the step opening in the existing issue and
+change document before implementation: purpose, change category, exact
+external API/behavior/compatibility impact (or no intended external change),
+limits and acceptance criteria. Confirm approval before opening the step.
+Update the changelog on acceptance and identify a parked or research/design
+closure explicitly. Do not require a separate numbered milestone for an
+ordinary internal integration. Historical entries are reconstructed from
+published step summaries and the retained sources, not a retrospective
+claim of a complete signature-level audit. No new registry or workflow.
+
+## Shared changelog convention
+
+Maintainer request: apply meta.cad.solidcraft/templates/docs/CHANGELOG.md.
+Replace the provisional summary table with newest-first checkpoint headings
+and nonempty impact sections; distinguish change kinds from impact areas.
+Name changed public symbols and observable behavior, with migration or
+scope limits where supported by the historical evidence. Use actual
+checkpoint integration dates from the original history (not dates of
+retrospective archive migration or changelog edits). Clearly distinguish
+parked, design and research records and unavailable historical evidence.
+Keep all 138 step identifiers and omit engineering-history links. Update
+formal step-opening guidance to require exact API and behavior deltas in
+future changelog entries. No new history registry, generator, validator,
+workflow, CI configuration, product or milestone change.
