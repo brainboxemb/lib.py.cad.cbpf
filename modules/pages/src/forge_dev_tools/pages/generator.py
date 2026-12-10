@@ -714,10 +714,23 @@ class SiteGenerator:
         if not source:
             return False
         files = set(self._source.files(source))
-        path = f"{_source_prefix(step, files)}model-authoring.md"
-        if path not in files:
+        prefix = _source_prefix(step, files)
+        guides = [
+            path
+            for path in (
+                f"{prefix}docs/dhf/model-authoring.md",
+                f"{prefix}model-authoring.md",
+            )
+            if path in files
+        ]
+        if not guides:
             return False
-        text = self._source.read(source, path)
+        if len(guides) != 1:
+            raise ValueError("Mixed current and historical model authoring guides")
+        path = guides[0]
+        text = self._project_document_links(
+            self._source.read(source, path), source, path, files
+        )
         write_page(folder / "model-authoring/index.md", "Model Authoring Guide", text)
         return True
 

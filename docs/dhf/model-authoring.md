@@ -1,6 +1,6 @@
 # Model authoring — for people and agents
 
-**Guide baseline:** CBPF S124. Use this guide together with the API reference and examples for the selected revision. Install the active package from the repository root and import `cbpf`. Older snapshots retain their own qualified documentation.
+Use this guide together with the API reference and examples for the selected source revision. Install the active package from the repository root and import `cbpf`.
 
 ## Start here: create, position and combine
 
@@ -603,8 +603,8 @@ A completed component cannot be retroactively compensated. Select a new
 factory variant instead. Examples demonstrate the API, not a joiner
 library or a measured physical calibration.
 
-The complete examples [pin/socket](examples/compensated_pin_socket/model.py)
-and [dovetail](examples/compensated_dovetail/model.py) illustrate ordinary
+The complete examples [pin/socket](../../examples/compensated_pin_socket/model.py)
+and [dovetail](../../examples/compensated_dovetail/model.py) illustrate ordinary
 model-authored geometry. The first budgets a 0.15 mm functional radial gap
 plus 0.05 mm external and 0.10 mm internal process corrections. The
 second converts the desired normal flank gap to the horizontal correction

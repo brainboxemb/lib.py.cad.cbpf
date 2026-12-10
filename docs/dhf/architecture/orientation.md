@@ -53,7 +53,8 @@ resolved against the reference and actual consumers before moving files.
 | [modules](../../../modules/) | Independently owned development and publication tools, each with its own code, tests and dependency declarations. |
 | [.github](../../../.github/) | Workflow triggers, job permissions and orchestration. Python modules perform the work. |
 | [site](../../../site/) | Hugo presentation and site tests; consumes existing documents and evidence. |
-| [AGENTS.md](../../../AGENTS.md), [README.md](../../../README.md), [model-authoring.md](../../../model-authoring.md) | Task entry points and modeling guidance. |
+| [AGENTS.md](../../../AGENTS.md), [README.md](../../../README.md) | Repository entry points. |
+| [Model authoring](../model-authoring.md) | Controlled modeling guidance for users and agents. |
 | [design-log.md](../../../design-log.md) | Active design decisions and deferred questions. |
 
 Root configuration controls existing owners rather than creating a second

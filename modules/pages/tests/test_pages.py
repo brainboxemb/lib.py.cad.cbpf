@@ -530,6 +530,27 @@ def test_model_authoring_uses_qualified_snapshot(tmp_path: Path, monkeypatch) ->
     assert "Qualified authoring rules" in page
 
 
+def test_model_authoring_uses_current_controlled_source(
+    tmp_path: Path, monkeypatch
+) -> None:
+    reader = GitSource(tmp_path)
+    source = "a" * 40
+    guide = "docs/dhf/model-authoring.md"
+    example = "examples/box/model.py"
+    files = [guide, example]
+    monkeypatch.setattr(reader, "files", lambda ref: files if ref == source else [])
+    monkeypatch.setattr(
+        reader, "read", lambda ref, path: "[Example](../../examples/box/model.py)"
+    )
+    generator = SiteGenerator(reader, "owner/repo")
+    assert generator._authoring_page(tmp_path, "step0136", source)
+    page = (tmp_path / "model-authoring/index.md").read_text(encoding="utf-8")
+    assert f"https://github.com/owner/repo/blob/{source}/{example}" in page
+    files.append("model-authoring.md")
+    with pytest.raises(ValueError, match="Mixed current and historical"):
+        generator._authoring_page(tmp_path, "step0136", source)
+
+
 @pytest.mark.parametrize(
     "index_path",
     [

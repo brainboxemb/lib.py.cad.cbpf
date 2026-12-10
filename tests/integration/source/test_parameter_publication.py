@@ -127,7 +127,7 @@ def test_authoring_guide_examples_are_executable():
     When: Load every example through Forge.
     Then: Each has the stated parameter names and exactly one model object.
     """
-    path = Path(__file__).resolve().parents[3] / "model-authoring.md"
+    path = Path(__file__).resolve().parents[3] / "docs/dhf/model-authoring.md"
     examples = re.findall(r"```python\n(.*?)```", path.read_text(), re.DOTALL)
     expected = [
         {"size_mm"},
