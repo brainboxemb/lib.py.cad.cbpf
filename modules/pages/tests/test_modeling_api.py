@@ -379,6 +379,15 @@ def test_current_reader_distinguishes_creators_and_receivers(
     drawings = (api / "drawings/_index.md").read_text()
     materials = (api / "materials/_index.md").read_text()
     body = (api / "body/_index.md").read_text()
+    planar = (api / "shape2d/_index.md").read_text()
+    named = (api / "shape2d/named-geometry/_index.md").read_text()
+    assert 'title: "Shape2D"' in planar
+    assert "Shape2D / Named Geometry" in named
+    assert "Shape 2D" not in planar
+    assert "Shape 2D" not in named
+    assert 'title: "Shape 2D"' in (
+        tmp_path / "history/api/shape2d/_index.md"
+    ).read_text()
     assert "[Component](components/)" in root
     assert "[Components](components/)" not in root
     assert "[Drawing](drawings/)" in root

@@ -489,6 +489,7 @@ def _reader_category_presentation(data: dict[str, Any]) -> dict[str, Any]:
     }
     groups: dict[str, list[dict[str, Any]]] = {key: [] for key in titles}
     general = []
+    reader_titles = {"components": "Component", "shape2d": "Shape2D"}
     for op in data["operations"]:
         category = reader_api_category(op["id"])
         if category is not None:
@@ -500,10 +501,13 @@ def _reader_category_presentation(data: dict[str, Any]) -> dict[str, Any]:
                 }
             )
             continue
-        if op["categories"][-1]["id"] == "components":
+        if any(item["id"] in reader_titles for item in op["categories"]):
             op = {
                 **op,
-                "categories": [{**op["categories"][-1], "title": "Component"}],
+                "categories": [
+                    {**item, "title": reader_titles.get(item["id"], item["title"])}
+                    for item in op["categories"]
+                ],
             }
         general.append(op)
     for origin, keys in (

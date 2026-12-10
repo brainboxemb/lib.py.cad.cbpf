@@ -30,3 +30,10 @@ Keep the planned drawings and materials route slugs and canonical IDs.
 The preceding Pages and module checks passed, but the primary gate rejected
 a variable name reused for two types and two test formatting differences.
 Correct these without changing any evidence assertions; rerun qualification.
+
+## Current type labels
+
+The published reader inventory also exposed a mismatch between the Shape2D
+navigation label and the Shape 2D page title and named-geometry group.
+Align the current labels with the exact public type name, without modifying
+canonical category metadata, URLs, historical pages or operation IDs.
