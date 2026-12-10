@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from forge_dev_tools.pages.doc_projection import project_lane
 from forge_dev_tools.pages.content.generator import SiteGenerator
+from forge_dev_tools.pages.doc_projection import project_lane
 from forge_dev_tools.pages.git_source import GitSource
 
 

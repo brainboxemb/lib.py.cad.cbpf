@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from forge_dev_tools.archive import PARKED_STEPS
+from forge_dev_tools.pages.content.markdown import table_cell
 from forge_dev_tools.pages.history_publish import (
     _INDEX,
     _OVERVIEW,
@@ -14,7 +15,6 @@ from forge_dev_tools.pages.history_publish import (
     _tree_id,
     _write_blob,
 )
-from forge_dev_tools.pages.content.markdown import table_cell
 from forge_dev_tools.pages.publish import (
     _replace_lane_entries,
     _split_history,

@@ -11,8 +11,8 @@ from forge_dev_tools.modeling_api import _load_yaml, load_contract, validate_bin
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 from forge_dev_tools.pages.content.api_pages import write_modeling_pages
 from forge_dev_tools.pages.content.generator import SiteGenerator
-from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.content.site_data import write_modeling_data
+from forge_dev_tools.pages.git_source import GitSource
 
 ROOT = Path(__file__).resolve().parents[3]
 

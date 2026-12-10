@@ -6,7 +6,10 @@ import subprocess
 import zipfile
 from pathlib import Path
 
-from forge_dev_tools.pages.inputs.test_evidence import ClaimEvidenceSource, resolve_claim
+from forge_dev_tools.pages.inputs.test_evidence import (
+    ClaimEvidenceSource,
+    resolve_claim,
+)
 
 REPO = "owner/repo"
 SHA = "a" * 40
