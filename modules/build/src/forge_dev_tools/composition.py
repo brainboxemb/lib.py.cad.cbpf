@@ -12,6 +12,7 @@ from typing import Any
 import yaml
 
 from forge_dev_tools.layout import test_config_path
+from forge_dev_tools.modeling_api import api_metadata_path
 from forge_dev_tools.qualification_scope import load_scope, proof_scope
 from forge_dev_tools.test_layout import native_roots
 
@@ -54,9 +55,8 @@ def load_manifest(step: Path) -> dict[str, Any]:
             or not re.fullmatch(r".+@sha256:[0-9a-f]{64}", runtime["digest"])
         ):
             raise ValueError("Invalid composition runtime pin.")
-    bindings = yaml.safe_load((step / "api-bindings.yml").read_text(encoding="utf-8"))[
-        "operations"
-    ]
+    bindings_path = api_metadata_path(step, "api-bindings.yml")
+    bindings = yaml.safe_load(bindings_path.read_text(encoding="utf-8"))["operations"]
     if not _strings(data["gaps"]) or not isinstance(data["cases"], list):
         raise ValueError("Expected composition cases and explicit gaps.")
     seen: set[str] = set()
