@@ -287,3 +287,26 @@ at and move are both unavailable for face-attached hole groups.
 The changes are documentation only, except the already recorded
 generator repair and added source-contract assertions. No tests
 are weakened.
+
+## Current reader visual review
+
+The full source-only current-template-preview artifact from Pages run
+48503909824 (head db5c9432, artifact 16380988863) was downloaded and
+rendered offline in Chromium with its original compiled Hugo stylesheet.
+This resolves the earlier screenshot limitation; it is not live-site
+navigation or executed geometry evidence. Audit all 29 API/cheatsheet
+routes: 184 distinct reference headings and no missing local link targets.
+The reader overview still contains one prohibited descriptive word;
+correct that generated navigation sentence, not any public identifiers.
+
+Review desktop (1600px), intermediate (900px), and mobile (390px) layouts
+for all 29 routes (87 checks). The desktop parameter table breaks the
+word Required across lines. A scoped CSS rule for unit and default columns
+removes all 207 measured occurrences of that split across the checked
+viewports, with no new overflowing tables and no page-level horizontal
+overflow. Four previously scrollable tables retain their existing behavior.
+Keep mobile card layout, semantic table markup, and historical pages
+unchanged. Inspect the rendered extrusion desktop and mobile layouts.
+Synchronize independent I045 test ownership changes at ef575ea8; no overlap.
+Draft qualification 48503909875 and Pages 48503909824 passed before this
+small reader fix. Require fresh qualification of the resulting revision.

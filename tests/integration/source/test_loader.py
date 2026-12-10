@@ -1,3 +1,5 @@
+"""Verify file loading, diagnostics and scoped reusable-model imports."""
+
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -10,6 +12,10 @@ from cbpf.ir import BoxIR, ModelIR, ShapeIR
 
 
 def test_load_user_dimensions(tmp_path: Path) -> None:
+    """Given: A file declaring a box with a calculated length.
+    When: Load the file through Forge.
+    Then: Return the neutral box geometry of 14 by 4 by 3 mm.
+    """
     script = tmp_path / "model.py"
     script.write_text(
         "from cbpf import Box\nmodel = Box(7 * 2, 4, 3)\n",
@@ -32,6 +38,10 @@ def test_load_user_dimensions(tmp_path: Path) -> None:
     ],
 )
 def test_invalid_result(tmp_path: Path, source: str, code: str) -> None:
+    """Given: Eight model sources with missing or invalid roots, imports or dimensions.
+    When: Load each source from a file.
+    Then: Report the expected error code and the actual source path.
+    """
     script = tmp_path / "model.py"
     script.write_text(source, encoding="utf-8")
     with pytest.raises(ForgeError) as caught:
@@ -42,6 +52,10 @@ def test_invalid_result(tmp_path: Path, source: str, code: str) -> None:
 
 
 def test_missing_file(tmp_path: Path) -> None:
+    """Given: A path to an absent model file.
+    When: Load that file through Forge.
+    Then: Report MODEL_FILE_NOT_FOUND with a FileNotFoundError cause.
+    """
     with pytest.raises(ForgeError) as caught:
         Forge().load_file_model(tmp_path / "missing.py")
     assert caught.value.code == "MODEL_FILE_NOT_FOUND"
@@ -49,6 +63,10 @@ def test_missing_file(tmp_path: Path) -> None:
 
 
 def test_shape_substitution(tmp_path: Path) -> None:
+    """Given: A model defining a subclass of the public shape representation.
+    When: Load the subclass instance from a file.
+    Then: Return the specified 2 by 3 by 4 mm box at the origin.
+    """
     script = tmp_path / "model.py"
     script.write_text(
         "from cbpf.frontend.bodies.shape import Shape\n"
@@ -71,6 +89,10 @@ def test_shape_substitution(tmp_path: Path) -> None:
 
 
 def test_loader_preserves_helpers_and_python_control_flow(tmp_path: Path):
+    """Given: A script using a local helper, a loop and an editable width.
+    When: Load and evaluate the model.
+    Then: Return the specified 62 by 4 by 3 mm box.
+    """
     script = tmp_path / "model.py"
     script.write_text(
         "from cbpf import Box, num\n"
@@ -92,6 +114,10 @@ def test_loader_preserves_helpers_and_python_control_flow(tmp_path: Path):
     ["width_mm = 30", "width_mm += 2", "for width_mm in range(2):\n    pass"],
 )
 def test_loader_rejects_parameter_reassignment(tmp_path: Path, change: str):
+    """Given: An editable width followed by one of three assignments.
+    When: Load each modified script.
+    Then: Reject reassignment and report line 3.
+    """
     script = tmp_path / "model.py"
     script.write_text(
         "from cbpf import Box\nwidth_mm = 60\n" + change + "\nmodel = Box(1, 2, 3)\n",
@@ -106,6 +132,10 @@ def test_loader_rejects_parameter_reassignment(tmp_path: Path, change: str):
 def test_num_diagnostics_and_dependency(
     tmp_path: Path, caplog: pytest.LogCaptureFixture
 ):
+    """Given: Two editable dimensions used through symbolic and numeric access.
+    When: Load the box and capture diagnostic messages.
+    Then: Publish only width_mm and report partial and absent dependencies.
+    """
     script = tmp_path / "model.py"
     script.write_text(
         "from cbpf import Box, num\n"

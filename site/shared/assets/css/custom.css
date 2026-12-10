@@ -449,6 +449,14 @@ body:has(.forge-home) .hextra-hamburger-menu {
 }
 
 
+/* Keep short unit and default values intact on the current desktop reader. */
+@media (min-width: 681px) {
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) :is(th,td):nth-child(3),
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) :is(th,td):nth-child(4) {
+    overflow-wrap: normal;
+  }
+}
+
 /* Current API reader: keep semantic table markup but use readable stacked
  * rows when the desktop columns no longer fit. Historical pages have no
  * reader marker and retain their existing layout.

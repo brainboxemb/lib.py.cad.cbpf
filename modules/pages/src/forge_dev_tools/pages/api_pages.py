@@ -257,7 +257,7 @@ def _api_task_navigation(routes: dict[str, str]) -> str:
         ),
         (
             "Assemble and present",
-            "Keep component placement, native joints and presentation distinct.",
+            "Keep component placement, mechanical joints and presentation distinct.",
             ("components",),
         ),
         (
