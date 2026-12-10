@@ -8,13 +8,15 @@ not a later archive or promotion to main. Entries describe the features, fixes,
 compatibility changes and known limits of that step. Research and design steps
 without accepted software changes are marked separately. Historical entries
 are based on available source and documentation; not every old signature or
-test result has been independently verified.
+test result has been independently verified. Examples use the package name
+and API of the step in which they appear.
 
 ## [Unreleased]
 
 ### Documentation
 
-- **Added:** Record changes to the API, CAD behavior and compatibility for each numbered step. New steps must describe these changes before implementation.
+- **Added:** Record changes to the API, CAD behavior and compatibility for each numbered step. New
+  steps must describe these changes before implementation.
 
 ## [Step 0137] - 2026-12-10
 
@@ -72,13 +74,15 @@ test result has been independently verified.
 
 ### Internal implementation
 
-- Design only: review how modeling operations are combined and referenced. No software change was accepted.
+- Design only: review how modeling operations are combined and referenced. No software change was
+  accepted.
 
 ## [Step 0134] - 2026-12-09
 
 ### Internal implementation
 
-- Research only: investigate rounded-slot construction and selecting opening edges. No new API or selector was accepted.
+- Research only: investigate rounded-slot construction and selecting opening edges. No new API or
+  selector was accepted.
 
 ## [Step 0133] - 2026-12-09
 
@@ -104,13 +108,21 @@ test result has been independently verified.
 
 ### Infrastructure and tooling
 
-- **Changed:** Select tests by path in the branch's `build.yml` instead of by model group. Paths are relative to `tests/`. Invalid, duplicate and unavailable paths, or selections containing no eligible tests, are rejected. A partial SolidCraft test request runs only the selected eligible tests; it no longer adds smoke tests implicitly. Full Ready and permanent qualification still use `ci.yml`. Historical snapshots keep the original group selection. Modeling API, CAD runtime and test assertions are unchanged.
+- **Changed:** Select tests by path in the branch's `build.yml` instead of by model group. Paths are
+  relative to `tests/`. Invalid, duplicate and unavailable paths, or selections containing no
+  eligible tests, are rejected. A partial SolidCraft test request runs only the selected eligible
+  tests; it no longer adds smoke tests implicitly. Full Ready and permanent qualification still use
+  `ci.yml`. Historical snapshots keep the original group selection. Modeling API, CAD runtime and
+  test assertions are unchanged.
 
 ## [Step 0131] - 2026-12-09
 
 ### Documentation
 
-- **Changed:** Functional specifications now describe the expected product behavior and link it to the API, backend specification and tests. The original repository requirements are retained as history rather than as current product requirements. Clarify the behavior of Box and shape composition and how it is tested. Python signatures and CAD code are unchanged.
+- **Changed:** Functional specifications now describe the expected product behavior and link it to
+  the API, backend specification and tests. The original repository requirements are retained as
+  history rather than as current product requirements. Clarify the behavior of Box and shape
+  composition and how it is tested. Python signatures and CAD code are unchanged.
 
 ## [Step 0130] - 2026-12-09
 
@@ -279,11 +291,14 @@ test result has been independently verified.
 
 ### Internal implementation
 
-- **Changed:** Stabilize the S0124 implementation without changing modeling signatures, parameter dependencies, geometry or examples.
+- **Changed:** Stabilize the S0124 implementation without changing modeling signatures, parameter
+  dependencies, geometry or examples.
 
 ### Documentation
 
-- **Changed:** Organize the API reference by modeling task and object type. Show a short explanation and usage example before the complete operation description. Add drawing and presentation summaries while retaining existing links and executable examples.
+- **Changed:** Organize the API reference by modeling task and object type. Show a short explanation
+  and usage example before the complete operation description. Add drawing and presentation
+  summaries while retaining existing links and executable examples.
 
 ## [Step 0124] - 2026-12-08
 
@@ -317,6 +332,7 @@ test result has been independently verified.
   assembly.with_exploded_view(
       "Manual", moves=[(second, (0, 25, 0)), (third, (0, 50, 10))]
   )
+  assembly.show_assembled()
   model = assembly.show_exploded("Manual")
   ```
 
@@ -399,26 +415,46 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Changed:** `feature_suppress_when(source, parameter, *, below)` accepts fixed numeric inputs for sheet-metal cuts and supports a separate automatic switch in each independent sheet-metal definition, one per definition. A fixed value selects the initial cut state without creating extra parameters or rules. Editable lengths still suppress the cut below the threshold and restore it at or above the threshold. Linked occurrences share the same switch. Combining automatic switches with manual configurations has not been verified.
+- **Changed:** `feature_suppress_when(source, parameter, *, below)` accepts fixed numeric inputs for
+  sheet-metal cuts and supports a separate automatic switch in each independent sheet-metal
+  definition, one per definition. A fixed value selects the initial cut state without creating extra
+  parameters or rules. Editable lengths still suppress the cut below the threshold and restore it at
+  or above the threshold. Linked occurrences share the same switch. Combining automatic switches
+  with manual configurations has not been verified.
 
 ## [Step 0118] - 2026-12-07
 
 ### Internal implementation
 
-- **Changed:** Divide SolidCraft command execution into session, sketch, solid, assembly and parameter code. Remove repeated checks where tests confirm the same results. CAD object identification, model validation, geometry, component membership and parameter editing are unchanged.
+- **Changed:** Divide SolidCraft command execution into session, sketch, solid, assembly and
+  parameter code. Remove repeated checks where tests confirm the same results. CAD object
+  identification, model validation, geometry, component membership and parameter editing are
+  unchanged.
 
 ## [Step 0117] - 2026-12-07
 
 ### Dependencies and compatibility
 
-- **Changed:** `SolidCraftConnector(..., allowed_paths=())` accepts a keyword-only tuple of directory paths that the host allows SolidCraft to access. By default, access is limited to the workspace. Direct Python hosts that previously relied on implicit environment permissions must create and inject the configured connector. The standalone CLI still accepts those environment settings. Embedded and scripted connectors do not apply them automatically. The modeling API and geometry are unchanged.
+- **Changed:** `SolidCraftConnector(..., allowed_paths=())` accepts a keyword-only tuple of
+  directory paths that the host allows SolidCraft to access. By default, access is limited to the
+  workspace. Direct Python hosts that previously relied on implicit environment permissions must
+  create and inject the configured connector. The standalone CLI still accepts those environment
+  settings. Embedded and scripted connectors do not apply them automatically. The modeling API and
+  geometry are unchanged.
 
 ## [Step 0116] - 2026-12-07
 
 ### Public API and behavior
 
-- **Changed:** Use multiple independent `Sketch.linear_pattern()` rows in one through-cut on flat sheet metal before folding. Each count includes the original. A component can contain several separate sheet-metal bodies and ordinary solids without joining them automatically.
-- **Changed:** `feature_suppress_when(source, parameter, below=...)` also supports a through-cut made in an XY sketch on flat sheet stock before folds. Declare the switch on the completed sheet, including a sheet in a reusable component. An initially absent cut is saved as a suppressed feature and restored when its length parameter is increased. One switch per CAD document is supported; linked occurrences share it. Pattern counts must remain positive. Multiple switches and zero counts are not included.
+- **Changed:** Use multiple independent `Sketch.linear_pattern()` rows in one through-cut on flat
+  sheet metal before folding. Each count includes the original. A component can contain several
+  separate sheet-metal bodies and ordinary solids without joining them automatically.
+- **Changed:** `feature_suppress_when(source, parameter, below=...)` also supports a through-cut
+  made in an XY sketch on flat sheet stock before folds. Declare the switch on the completed sheet,
+  including a sheet in a reusable component. An initially absent cut is saved as a suppressed
+  feature and restored when its length parameter is increased. One switch per CAD document is
+  supported; linked occurrences share it. Pattern counts must remain positive. Multiple switches and
+  zero counts are not included.
 
 ## [Step 0115] - 2026-12-07
 
@@ -474,36 +510,51 @@ test result has been independently verified.
   cut active and use positive pattern counts. No later operation may
   depend on the cut.
 
-
 ## [Step 0113] - 2026-12-06
 
 ### Public API and behavior
 
-- **Changed:** `Hole`, `CounterboreHole`, subtraction of a `Cylinder`, and finite sketch-extrusion cuts can remove material from supported sheet-metal bodies before or after forming. Sheet-metal rules, component membership, flat patterns and parameter editing are preserved. No new cutting API is required. Feature patterns of cuts remain limited to the supported through-cuts on flat stock.
+- **Changed:** `Hole`, `CounterboreHole`, subtraction of a `Cylinder`, and finite sketch-extrusion
+  cuts can remove material from supported sheet-metal bodies before or after forming. Sheet-metal
+  rules, component membership, flat patterns and parameter editing are preserved. No new cutting API
+  is required. Feature patterns of cuts remain limited to the supported through-cuts on flat stock.
 
 ## [Step 0112] - 2026-12-06
 
 ### Public API and behavior
 
-- **Changed:** A reusable component definition can contain one sheet-metal body and its sequence of sheet-metal operations. Linked occurrences share the body definition and sheet-metal rule. Distinct rules with the same name are kept separate. Multiple raw sheet-metal bodies in one component and new configuration combinations are not supported yet. Public signatures are unchanged.
+- **Changed:** A reusable component definition can contain one sheet-metal body and its sequence of
+  sheet-metal operations. Linked occurrences share the body definition and sheet-metal rule.
+  Distinct rules with the same name are kept separate. Multiple raw sheet-metal bodies in one
+  component and new configuration combinations are not supported yet. Public signatures are
+  unchanged.
 
 ## [Step 0111] - 2026-12-06
 
 ### Infrastructure and tooling
 
-- **Changed:** Reuse shell measurements in tests, clarify the reusable Hole test layout and improve checks of sketch-pattern center positions after editing a saved model. The modeling API, implementation and examples are unchanged.
+- **Changed:** Reuse shell measurements in tests, clarify the reusable Hole test layout and improve
+  checks of sketch-pattern center positions after editing a saved model. The modeling API,
+  implementation and examples are unchanged.
 
 ## [Step 0110] - 2026-12-06
 
 ### Public API and behavior
 
-- **Added:** `Forge.set_import_paths()` and `get_import_paths()` configure the ordered Python module directories used to load a model. Paths support `*` and `**` globs. If several directories contain the same module name, the first match is used. Python paths and module cache are restored after loading. An empty list clears the configuration. The CLI accepts repeated `--import-path` options. There is no automatic project discovery, package manager or embedded filesystem access.
+- **Added:** `Forge.set_import_paths()` and `get_import_paths()` configure the ordered Python module
+  directories used to load a model. Paths support `*` and `**` globs. If several directories contain
+  the same module name, the first match is used. Python paths and module cache are restored after
+  loading. An empty list clears the configuration. The CLI accepts repeated `--import-path` options.
+  There is no automatic project discovery, package manager or embedded filesystem access.
 
 ## [Step 0109] - 2026-12-06
 
 ### Public API and behavior
 
-- **Changed:** Cut several separate round and slotted openings through flat sheet metal with one sketch extrusion. Repeat that cut with `rectangular_pattern()` before `fold()`. The operations retain the sheet-metal body and its rule. Unlike `perforate()`, they remove material from the 3D geometry. General sheet-metal Boolean operations and assemblies are not introduced.
+- **Changed:** Cut several separate round and slotted openings through flat sheet metal with one
+  sketch extrusion. Repeat that cut with `rectangular_pattern()` before `fold()`. The operations
+  retain the sheet-metal body and its rule. Unlike `perforate()`, they remove material from the 3D
+  geometry. General sheet-metal Boolean operations and assemblies are not introduced.
 
 ## [Step 0108] - 2026-12-06
 
@@ -551,7 +602,6 @@ test result has been independently verified.
   STEP/STL represent the current design. In embedded use, the host
   application is responsible for export.
 
-
 ## [Step 0107] - 2026-12-06
 
 ### Dependencies and compatibility
@@ -573,7 +623,6 @@ test result has been independently verified.
   The Forge class keeps its name. There is no compatibility alias
   for `import forge`. Earlier snapshots keep their package names;
   modeling behavior is unchanged.
-
 
 ## [Step 0106] - 2026-12-06
 
@@ -606,7 +655,6 @@ test result has been independently verified.
   and reported net material volume, but do not cut physical holes in
   the 3D geometry.
 
-
 ## [Step 0105] - 2026-12-05
 
 ### Public API and behavior
@@ -638,7 +686,6 @@ test result has been independently verified.
   on the right edge. Select edges with fixed XYZ points; height and
   angle must be positive. Named edge selectors, signed edge angles
   and general combinations of sheet-metal operations are not yet supported.
-
 
 ## [Step 0104] - 2026-12-05
 
@@ -690,24 +737,29 @@ test result has been independently verified.
   endpoint. General bend-allowance and direction-option combinations
   have not been verified.
 
-
 ## [Step 0103] - 2026-12-05
 
 ### Internal implementation
 
-- **Changed:** Consolidate code for paths, text in sketches, plastic features, hole options and parameter handling in components and occurrences. No change to the modeling API or supported geometry.
+- **Changed:** Consolidate code for paths, text in sketches, plastic features, hole options and
+  parameter handling in components and occurrences. No change to the modeling API or supported
+  geometry.
 
 ## [Step 0102] - 2026-12-05
 
 ### Internal implementation
 
-- **Changed:** Consolidate code for parameter units, position/orientation calculations and reference planes. Public signatures, serialized model data, placement order, object identifiers and limits on editable placement are unchanged.
+- **Changed:** Consolidate code for parameter units, position/orientation calculations and reference
+  planes. Public signatures, serialized model data, placement order, object identifiers and limits
+  on editable placement are unchanged.
 
 ## [Step 0101] - 2026-12-05
 
 ### Internal implementation
 
-- **Changed:** Reorganize the code that prepares and sends CAD commands and reads their replies. Public API, serialized model data, body and feature selection, generated geometry and CAD communication protocol are unchanged.
+- **Changed:** Reorganize the code that prepares and sends CAD commands and reads their replies.
+  Public API, serialized model data, body and feature selection, generated geometry and CAD
+  communication protocol are unchanged.
 
 ## [Step 0100] - 2026-12-05
 
@@ -745,12 +797,14 @@ test result has been independently verified.
   of added material, provided the selected face can still be identified.
   Ambiguous faces are rejected.
 
-
 ## [Step 0099] - 2026-12-05
 
 ### Internal implementation
 
-- **Changed:** Assembly generation now prepares all component definitions, creates linked occurrences in dependency order and then places them. This is an internal change: component coordinates, copy positions and orientations, public signatures and serialized model data remain unchanged. No new joint or parameter-driven placement is introduced.
+- **Changed:** Assembly generation now prepares all component definitions, creates linked
+  occurrences in dependency order and then places them. This is an internal change: component
+  coordinates, copy positions and orientations, public signatures and serialized model data remain
+  unchanged. No new joint or parameter-driven placement is introduced.
 
 ## [Step 0098] - 2026-12-05
 
@@ -782,7 +836,6 @@ test result has been independently verified.
   verified. SolidCraft 0.54.1 does not support Boss patterns; Forge
   does not substitute other geometry.
 
-
 ## [Step 0097] - 2026-12-05
 
 ### Public API and behavior
@@ -808,21 +861,38 @@ test result has been independently verified.
   the explicit model assignment apply. Placement is joint-free;
   no general assembly solver or public Placement class is included.
 
-
 ## [Step 0096] - 2026-12-05
 
 ### Public API and behavior
 
-- **Added:** `Sketch.extrude(..., taper_deg=0)` and profile `extrude(..., taper_deg=0)` support draft angles on a finite, one-sided rectangle or circle extrusion. The angle must be greater than -90° and less than 90°. Positive angles widen the extrusion; negative angles narrow it; zero gives straight walls. Through-all, symmetric and interval extrusions, explicitly selected regions and patterned tapered extrusions are excluded.
-- **Added:** `TaperedBox(length, width, height, from_z=..., inset=..., anchor=Anchor.CENTER, name=None)` makes a rectangular body with a straight base and inward-sloping top walls. `from_z` is measured from the bottom; `inset` is the reduction per side at the top. The body is made from joined extrusions rather than an approximated loft.
-- **Changed:** `Component.at()` and `move()`, and the corresponding Occurrence methods, accept fixed dimensions and parameter expressions for the first placement of an occurrence at its original position and orientation. Subsequent parameter-driven moves and copies have not been verified. In an explicit `model = ...` assignment, numeric arguments of a local or imported function or decorated class can become editable parameters, including imports through a module alias and calls with presentation settings. Ordinary helper functions and child defaults remain fixed.
-- **Fixed:** Keep different body names distinct, find the remaining mirrored body after dependent operations, and select the current end plane of a supported Box+Loft union for a subsequent sketch cut. Side and oblique reference planes of lofts and arbitrary combinations are not supported.
+- **Added:** `Sketch.extrude(..., taper_deg=0)` and profile `extrude(..., taper_deg=0)` support
+  draft angles on a finite, one-sided rectangle or circle extrusion. The angle must be greater than
+  -90° and less than 90°. Positive angles widen the extrusion; negative angles narrow it; zero gives
+  straight walls. Through-all, symmetric and interval extrusions, explicitly selected regions and
+  patterned tapered extrusions are excluded.
+- **Added:**
+  `TaperedBox(length, width, height, from_z=..., inset=..., anchor=Anchor.CENTER, name=None)` makes
+  a rectangular body with a straight base and inward-sloping top walls. `from_z` is measured from
+  the bottom; `inset` is the reduction per side at the top. The body is made from joined extrusions
+  rather than an approximated loft.
+- **Changed:** `Component.at()` and `move()`, and the corresponding Occurrence methods, accept fixed
+  dimensions and parameter expressions for the first placement of an occurrence at its original
+  position and orientation. Subsequent parameter-driven moves and copies have not been verified. In
+  an explicit `model = ...` assignment, numeric arguments of a local or imported function or
+  decorated class can become editable parameters, including imports through a module alias and calls
+  with presentation settings. Ordinary helper functions and child defaults remain fixed.
+- **Fixed:** Keep different body names distinct, find the remaining mirrored body after dependent
+  operations, and select the current end plane of a supported Box+Loft union for a subsequent sketch
+  cut. Side and oblique reference planes of lofts and arbitrary combinations are not supported.
 
 ## [Step 0095] - 2026-12-05
 
 ### Public API and behavior
 
-- **Fixed:** A finite extrusion used as a cutting tool can contain several separate closed profiles in a standard-plane sketch. The tool must be unnamed, unshifted, not copied and contain no sketch patterns. Subtract it from the intended body. This does not add support for standalone multi-body extrusions, named or copied tools, or cuts that split a body. No signature change.
+- **Fixed:** A finite extrusion used as a cutting tool can contain several separate closed profiles
+  in a standard-plane sketch. The tool must be unnamed, unshifted, not copied and contain no sketch
+  patterns. Subtract it from the intended body. This does not add support for standalone multi-body
+  extrusions, named or copied tools, or cuts that split a body. No signature change.
 
 ## [Step 0094] - 2026-12-05
 
@@ -851,24 +921,35 @@ test result has been independently verified.
   or face extrusion, intervening modifiers, split edges, cuts or
   intersections. Ambiguous selections raise an error.
 
-
 ## [Step 0093] - 2026-12-04
 
 ### Public API and behavior
 
-- **Added:** `Material(name, *, density_g_cm3, color=None)` defines a named material for the CAD model, with density in g/cm³ and optional opaque color. Choose a name distinct from built-in CAD materials. Set default material and color on a completed component with `with_material(material)` and `with_appearance(color)` before copying, placing or exposing its definition. Direct single-body components inherit these settings unless the body has its own material or color. Nested component definitions keep their own settings; linked copies share the original definition. Separate material per occurrence and defaults for multi-body patterns are not supported.
+- **Added:** `Material(name, *, density_g_cm3, color=None)` defines a named material for the CAD
+  model, with density in g/cm³ and optional opaque color. Choose a name distinct from built-in CAD
+  materials. Set default material and color on a completed component with `with_material(material)`
+  and `with_appearance(color)` before copying, placing or exposing its definition. Direct
+  single-body components inherit these settings unless the body has its own material or color.
+  Nested component definitions keep their own settings; linked copies share the original definition.
+  Separate material per occurrence and defaults for multi-body patterns are not supported.
 
 ## [Step 0092] - 2026-12-04
 
 ### Public API and behavior
 
-- **Added:** `Sketch(..., origin=None, rotation=None)` positions and rotates a standard sketch plane. The XYZ origin is expressed in component coordinates and may depend on length parameters. Rotation uses fixed XYZ angles in degrees, applied in X-Y-Z order around that origin. The existing `offset` must be zero. Sketches and finite extrusions are supported. Parameter-driven rotation, revolution, loft and path patterns on these planes are not yet supported. Existing offset, face and reference-plane sketches are unchanged.
+- **Added:** `Sketch(..., origin=None, rotation=None)` positions and rotates a standard sketch
+  plane. The XYZ origin is expressed in component coordinates and may depend on length parameters.
+  Rotation uses fixed XYZ angles in degrees, applied in X-Y-Z order around that origin. The existing
+  `offset` must be zero. Sketches and finite extrusions are supported. Parameter-driven rotation,
+  revolution, loft and path patterns on these planes are not yet supported. Existing offset, face
+  and reference-plane sketches are unchanged.
 
 ## [Step 0091] - 2026-12-04
 
 ### Internal implementation
 
-- Investigation only: asymmetric fillets after mirroring, saving and reopening a model. No software change was accepted for this step.
+- Investigation only: asymmetric fillets after mirroring, saving and reopening a model. No software
+  change was accepted for this step.
 
 ## [Step 0090] - 2026-12-04
 
@@ -904,69 +985,113 @@ test result has been independently verified.
   and cannot be suppressed independently. Arbitrary groups of CAD
   commands and joint-drive configurations are not supported.
 
-
 ## [Step 0089] - 2026-12-04
 
 ### Public API and behavior
 
-- **Changed:** Add tests for corner-radius edits and reject invalid tangent geometry. Even when the inner and outer radii are each positive, their sum can leave insufficient space for adjacent tangent regions. The reported small guide failed for this reason, not because of a Forge error. Forge does not clamp the radii, approximate the geometry or bypass the sketch solver. No public signature change.
+- **Changed:** Add tests for corner-radius edits and reject invalid tangent geometry. Even when the
+  inner and outer radii are each positive, their sum can leave insufficient space for adjacent
+  tangent regions. The reported small guide failed for this reason, not because of a Forge error.
+  Forge does not clamp the radii, approximate the geometry or bypass the sketch solver. No public
+  signature change.
 
 ## [Step 0088] - 2026-12-04
 
 ### Public API and behavior
 
-- **Added:** Create plastic-part features with `Boss(d=..., h=..., hole_d=..., direction=...)`, `Lip(width=..., height=...)`, `Rest(width=..., height=..., length=..., along=..., direction=...)` and `SnapFit(length=..., thickness=..., width=..., catch_depth=..., catch_length=..., hook=..., direction=...)`. Place a feature with `at(x,y,z)` at a fixed point on the body surface and apply it with `body + feature`. Dimensions can depend on parameters.
-- **Added:** Place a boss on the inside floor of a shell with `Boss.on(body.face(Faces.INNER_BOTTOM), x=0, y=0)`. X and Y are fixed coordinates in the component; the boss follows changes to the shell wall thickness. Other face-mounted plastic features and parameter-dependent placement coordinates have not been verified.
+- **Added:** Create plastic-part features with `Boss(d=..., h=..., hole_d=..., direction=...)`,
+  `Lip(width=..., height=...)`, `Rest(width=..., height=..., length=..., along=..., direction=...)`
+  and
+  `SnapFit(length=..., thickness=..., width=..., catch_depth=..., catch_length=..., hook=..., direction=...)`.
+  Place a feature with `at(x,y,z)` at a fixed point on the body surface and apply it with
+  `body + feature`. Dimensions can depend on parameters.
+- **Added:** Place a boss on the inside floor of a shell with
+  `Boss.on(body.face(Faces.INNER_BOTTOM), x=0, y=0)`. X and Y are fixed coordinates in the
+  component; the boss follows changes to the shell wall thickness. Other face-mounted plastic
+  features and parameter-dependent placement coordinates have not been verified.
 
 ## [Step 0087] - 2026-12-04
 
 ### Public API and behavior
 
-- **Added:** Select inner walls, outer walls and rims of shells with `Faces.INNER_*`, `Faces.OUTER_*` and `Faces.RIM_*` in `Shape.face()` and edge selectors such as `Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP)`. The requested face must still exist and be unambiguous. If a later operation splits it into several matching faces, the selector fails instead of choosing the largest face. Selection after copy, mirror or rotation and from ambiguous starting planes has not been verified. Code iterating over `Faces` now sees additional members; use the six original directions explicitly when only cardinal faces are wanted.
+- **Added:** Select inner walls, outer walls and rims of shells with `Faces.INNER_*`,
+  `Faces.OUTER_*` and `Faces.RIM_*` in `Shape.face()` and edge selectors such as
+  `Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP)`. The requested face must still exist and be
+  unambiguous. If a later operation splits it into several matching faces, the selector fails
+  instead of choosing the largest face. Selection after copy, mirror or rotation and from ambiguous
+  starting planes has not been verified. Code iterating over `Faces` now sees additional members;
+  use the six original directions explicitly when only cardinal faces are wanted.
 
 ## [Step 0086] - 2026-12-04
 
 ### Public API and behavior
 
-- **Changed:** `Shape.rectangular_pattern(source, ...)` can repeat a previously applied unnamed cutting tool made by joining Cylinder and Cone shapes with relative moves. SolidCraft applies the cuts in order and repeats them together in one feature pattern. Dimensions, placement, count and pitch may depend on parameters. Individual features and whole-body patterns still work. Mixed, named or copied compound tools, circular or path patterns of groups, and multiple separately selected features have not been verified.
+- **Changed:** `Shape.rectangular_pattern(source, ...)` can repeat a previously applied unnamed
+  cutting tool made by joining Cylinder and Cone shapes with relative moves. SolidCraft applies the
+  cuts in order and repeats them together in one feature pattern. Dimensions, placement, count and
+  pitch may depend on parameters. Individual features and whole-body patterns still work. Mixed,
+  named or copied compound tools, circular or path patterns of groups, and multiple separately
+  selected features have not been verified.
 
 ## [Step 0085] - 2026-12-04
 
 ### Public API and behavior
 
-- **Changed:** Plain numeric constants imported from Python modules can be used in expressions with length and angle parameters without becoming editable parameters themselves. In supported calculations and ratios, Forge infers mm or degrees from the other operands. Imported constant names do not trigger unit conversion based on their suffix. Expressions with conflicting units or ambiguous dimensional products still raise an error. No new import helper is required.
+- **Changed:** Plain numeric constants imported from Python modules can be used in expressions with
+  length and angle parameters without becoming editable parameters themselves. In supported
+  calculations and ratios, Forge infers mm or degrees from the other operands. Imported constant
+  names do not trigger unit conversion based on their suffix. Expressions with conflicting units or
+  ambiguous dimensional products still raise an error. No new import helper is required.
 
 ## [Step 0084] - 2026-12-04
 
 ### Internal implementation
 
-- **Changed:** Update consumer examples, historical test-result lookup and test organization after moving the package to the repository root. No public API or modeling changes. Existing suspended tests remain suspended.
+- **Changed:** Update consumer examples, historical test-result lookup and test organization after
+  moving the package to the repository root. No public API or modeling changes. Existing suspended
+  tests remain suspended.
 
 ## [Step 0083] - 2026-12-04
 
 ### Infrastructure and tooling
 
-- **Changed:** Move the active package, API, examples and tests to the repository root. Install the selected source checkout from its root rather than a step directory. Historical steps remain available under `snapshot/stepXXXX` tags and existing commit references remain valid. Regular qualification no longer rebuilds every historical step.
+- **Changed:** Move the active package, API, examples and tests to the repository root. Install the
+  selected source checkout from its root rather than a step directory. Historical steps remain
+  available under `snapshot/stepXXXX` tags and existing commit references remain valid. Regular
+  qualification no longer rebuilds every historical step.
 
 ### Dependencies and compatibility
 
-- **Changed:** Distribution name becomes `forge-dev` instead of `forge-dev-step0082` and earlier step-specific names. Update installation dependencies. `from forge import ...` and the modeling API are unchanged.
+- **Changed:** Distribution name becomes `forge-dev` instead of `forge-dev-step0082` and earlier
+  step-specific names. Update installation dependencies. `from forge import ...` and the modeling
+  API are unchanged.
 
 ## [Step 0082] - 2026-12-04
 
 ### Public API and behavior
 
-- **Changed:** `Sketch(plane=body.top)` and other named reference planes on finite standard-plane extrusions follow the extrusion dimensions: top/bottom for XY, front/back for XZ, right/left for YZ. A reference to an earlier extrusion end stays at that original end after later joins or cuts of the same body; it does not select the current outermost face. Side reference planes also follow the dimensions of simple unpatterned rectangle, rounded rectangle and circle extrusions. Fixed rotations rotate the reference planes with the body. Supported unions with matching plane normals use the outermost extent of both operands. Arbitrary profile sides, parameter-dependent rotations and general cut/intersection extents are not supported. Use `Shape.face()` when an actual CAD face is needed instead of a reference plane.
+- **Changed:** `Sketch(plane=body.top)` and other named reference planes on finite standard-plane
+  extrusions follow the extrusion dimensions: top/bottom for XY, front/back for XZ, right/left for
+  YZ. A reference to an earlier extrusion end stays at that original end after later joins or cuts
+  of the same body; it does not select the current outermost face. Side reference planes also follow
+  the dimensions of simple unpatterned rectangle, rounded rectangle and circle extrusions. Fixed
+  rotations rotate the reference planes with the body. Supported unions with matching plane normals
+  use the outermost extent of both operands. Arbitrary profile sides, parameter-dependent rotations
+  and general cut/intersection extents are not supported. Use `Shape.face()` when an actual CAD face
+  is needed instead of a reference plane.
 
 ### Infrastructure and tooling
 
-- **Changed:** Temporarily suspend Tube-family CAD tests and the ellipse Shell parameter-edit test because of their execution time. The implementation is still present, but these cases are not retested in this step.
+- **Changed:** Temporarily suspend Tube-family CAD tests and the ellipse Shell parameter-edit test
+  because of their execution time. The implementation is still present, but these cases are not
+  retested in this step.
 
 ## [Step 0081] - 2026-12-04
 
 ### Infrastructure and tooling
 
-- **Changed:** Reorganize the test suite without changing the existing modeling coverage or public API. The remaining older CAD tests are listed separately and still run during qualification.
+- **Changed:** Reorganize the test suite without changing the existing modeling coverage or public
+  API. The remaining older CAD tests are listed separately and still run during qualification.
 
 ## [Step 0080] - 2026-12-03
 
@@ -993,7 +1118,6 @@ test result has been independently verified.
   untransformed loft can be joined to or subtracted from a body
   with `+` or `-`. Additional sections, guide rails, open
   contours and arbitrary section planes are not supported.
-
 
 ## [Step 0079] - 2026-12-03
 
@@ -1024,7 +1148,6 @@ test result has been independently verified.
   as a feature-pattern source. Other transformed or attached
   revolution tools are not included.
 
-
 ## [Step 0078] - 2026-12-03
 
 ### Public API and behavior
@@ -1054,18 +1177,28 @@ test result has been independently verified.
   be copied, transformed or grouped. The group is not a pattern
   source. Parameter-dependent hole dimensions remain editable.
 
-
 ## [Step 0077] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** Create hollow profiles with open axial ends. `Tube(d=..., wall=..., h=..., axis=Axis.Z, anchor=Anchor.CENTER)` makes a round tube of constant radial wall thickness. `RectTube(width, depth, wall, h, *, anchor=Anchor.CENTER)` makes a rectangular tube. `OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER)` makes an elliptical tube with constant inward wall thickness; width must exceed depth and the wall must be thinner than the minimum radius of curvature. Use Tube for equal diameters. Dimensions may depend on parameters and the selected anchor stays fixed. See S0082 for the later suspension of tube tests.
+- **Added:** Create hollow profiles with open axial ends.
+  `Tube(d=..., wall=..., h=..., axis=Axis.Z, anchor=Anchor.CENTER)` makes a round tube of constant
+  radial wall thickness. `RectTube(width, depth, wall, h, *, anchor=Anchor.CENTER)` makes a
+  rectangular tube. `OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER)` makes an elliptical
+  tube with constant inward wall thickness; width must exceed depth and the wall must be thinner
+  than the minimum radius of curvature. Use Tube for equal diameters. Dimensions may depend on
+  parameters and the selected anchor stays fixed. See S0082 for the later suspension of tube tests.
 
 ## [Step 0076] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** `Polygon2D.copy()` and `Path2D.copy()` create independent contours, including names, circular arcs, corner radii and parameter expressions. Each copy is a separate entity in an open sketch. A closed sketch or a different sketch cannot be modified. `mirror(Axis.X)` reflects Y coordinates; `mirror(Axis.Y)` reflects X coordinates. Inside a sketch, the method changes only the selected contour; outside a sketch, it returns a new contour. Copy first if the original must remain. Unlike `Sketch.mirror()`, this does not add a mirror constraint between the contours.
+- **Added:** `Polygon2D.copy()` and `Path2D.copy()` create independent contours, including names,
+  circular arcs, corner radii and parameter expressions. Each copy is a separate entity in an open
+  sketch. A closed sketch or a different sketch cannot be modified. `mirror(Axis.X)` reflects Y
+  coordinates; `mirror(Axis.Y)` reflects X coordinates. Inside a sketch, the method changes only the
+  selected contour; outside a sketch, it returns a new contour. Copy first if the original must
+  remain. Unlike `Sketch.mirror()`, this does not add a mirror constraint between the contours.
 
 ## [Step 0075] - 2026-12-03
 
@@ -1099,43 +1232,69 @@ test result has been independently verified.
   qualification. Continued MitCAD compatibility is not verified by
   these tests.
 
-
 ## [Step 0074] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** `SlotCenterPoint2D`, `SlotCenterToCenter2D` and `SlotOverall2D` support moving a diagonal slot of fixed local shape with parameter-dependent X/Y offsets. Defining both diagonal endpoints with independent parameter expressions is still unsupported.
-- **Fixed:** `Sketch.mirror(source, axis)` returns only the mirrored curves, not the original. Mirroring the result a second time therefore no longer duplicates the original curves. Linear, rectangular and circular pattern results still include the original. A chained operation refers to the curves that existed when it was created, not to additional instances generated by later count changes.
+- **Added:** `SlotCenterPoint2D`, `SlotCenterToCenter2D` and `SlotOverall2D` support moving a
+  diagonal slot of fixed local shape with parameter-dependent X/Y offsets. Defining both diagonal
+  endpoints with independent parameter expressions is still unsupported.
+- **Fixed:** `Sketch.mirror(source, axis)` returns only the mirrored curves, not the original.
+  Mirroring the result a second time therefore no longer duplicates the original curves. Linear,
+  rectangular and circular pattern results still include the original. A chained operation refers to
+  the curves that existed when it was created, not to additional instances generated by later count
+  changes.
 
 ## [Step 0073] - 2026-12-03
 
 ### Public API and behavior
 
-- **Changed:** `Sketch.extrude(through_all=True)` supports top and bottom reference planes derived from a box in the same component, in addition to explicit `Face` references. Centered planes can use the matching CAD face; supported moved planes keep their own coordinate origin and a height that follows the box dimensions. Subtract the extrusion from the body it refers to. Arbitrarily rotated components and side reference planes are not included.
+- **Changed:** `Sketch.extrude(through_all=True)` supports top and bottom reference planes derived
+  from a box in the same component, in addition to explicit `Face` references. Centered planes can
+  use the matching CAD face; supported moved planes keep their own coordinate origin and a height
+  that follows the box dimensions. Subtract the extrusion from the body it refers to. Arbitrarily
+  rotated components and side reference planes are not included.
 
 ## [Step 0072] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** `Shape.shell(thickness, *, open=Faces.TOP)` hollows a solid with constant inward wall thickness and removes the selected faces. Pass one `Faces` value or a list/tuple of distinct directions, each matching one planar face. Thickness must be positive, in mm. Duplicate or impossible openings and invalid thickness are rejected. Outward shells and sealed cavities are not supported.
+- **Added:** `Shape.shell(thickness, *, open=Faces.TOP)` hollows a solid with constant inward wall
+  thickness and removes the selected faces. Pass one `Faces` value or a list/tuple of distinct
+  directions, each matching one planar face. Thickness must be positive, in mm. Duplicate or
+  impossible openings and invalid thickness are rejected. Outward shells and sealed cavities are not
+  supported.
 
 ## [Step 0071] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** `Text2D(text, *, height=6, font="DejaVu Sans Bold")` defines text in a sketch on a face for engraving or raised lettering of finite depth or height. Text must be one nonblank line of printable ASCII. Height is the capital-letter height in mm; `move()` offsets the baseline. Closed spaces inside characters such as O remain holes. Extruding standalone text into multiple separate bodies is not yet supported.
+- **Added:** `Text2D(text, *, height=6, font="DejaVu Sans Bold")` defines text in a sketch on a face
+  for engraving or raised lettering of finite depth or height. Text must be one nonblank line of
+  printable ASCII. Height is the capital-letter height in mm; `move()` offsets the baseline. Closed
+  spaces inside characters such as O remain holes. Extruding standalone text into multiple separate
+  bodies is not yet supported.
 
 ## [Step 0070] - 2026-12-03
 
 ### Public API and behavior
 
-- **Changed:** `Hole.on()` supports drilling and countersinking on the top or bottom of bodies extruded from independent `Plane.XY` sketches, with either positive or negative extrusion distances. The hole drills inward from the selected face, regardless of extrusion sign. On the bottom face of an unshifted XY extrusion, use `y=-world_y` to reach the corresponding world coordinate. Other extrusion planes and general rotated reference planes have not been verified.
+- **Changed:** `Hole.on()` supports drilling and countersinking on the top or bottom of bodies
+  extruded from independent `Plane.XY` sketches, with either positive or negative extrusion
+  distances. The hole drills inward from the selected face, regardless of extrusion sign. On the
+  bottom face of an unshifted XY extrusion, use `y=-world_y` to reach the corresponding world
+  coordinate. Other extrusion planes and general rotated reference planes have not been verified.
 
 ## [Step 0069] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** `Shape.with_material(name, *, density_g_cm3, color=None)` assigns a named material in the CAD model with fixed density and optional opaque RGB hex color. `Shape.with_appearance(color)` sets the body's display color without changing its material or mass. An explicit appearance overrides the material's color. Matching material definitions are reused; conflicting definitions with the same name are rejected. Independent body copies inherit these settings. Apply material and color after geometry is complete. MitCAD does not support these assignments.
+- **Added:** `Shape.with_material(name, *, density_g_cm3, color=None)` assigns a named material in
+  the CAD model with fixed density and optional opaque RGB hex color. `Shape.with_appearance(color)`
+  sets the body's display color without changing its material or mass. An explicit appearance
+  overrides the material's color. Matching material definitions are reused; conflicting definitions
+  with the same name are rejected. Independent body copies inherit these settings. Apply material
+  and color after geometry is complete. MitCAD does not support these assignments.
 
 ## [Step 0068] - 2026-12-03
 
@@ -1163,12 +1322,14 @@ test result has been independently verified.
   faces, copy/join sequences and arbitrary generated faces have
   not been verified.
 
-
 ## [Step 0067] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** `Shape.fillet(..., tangent_chain=False)` and `Shape.chamfer(..., tangent_chain=False)` accept a keyword-only option to extend the operation along tangentially connected edges. Set `True` to include those edges in SolidCraft. The default still processes only the selected edges. MitCAD rejects `True`; asymmetric chamfer flip restrictions are unchanged.
+- **Added:** `Shape.fillet(..., tangent_chain=False)` and `Shape.chamfer(..., tangent_chain=False)`
+  accept a keyword-only option to extend the operation along tangentially connected edges. Set
+  `True` to include those edges in SolidCraft. The default still processes only the selected edges.
+  MitCAD rejects `True`; asymmetric chamfer flip restrictions are unchanged.
 
 ## [Step 0066] - 2026-12-03
 
@@ -1192,7 +1353,6 @@ test result has been independently verified.
   the sign change of the normal. `Up` now points along +Z in XZ.
   Sketches on faces or named reference planes and solid mirror planes
   are unchanged.
-
 
 ## [Step 0065] - 2026-12-03
 
@@ -1221,42 +1381,61 @@ test result has been independently verified.
   cannot be combined with these selectors. Invalid names or edges
   removed by earlier features raise an error.
 
-
 ## [Step 0064] - 2026-12-03
 
 ### Public API and behavior
 
-- **Fixed:** Fillets and chamfers can find edges after earlier rounds, bevels and cuts when SolidCraft has assigned numbered or compound face names. This fixes the tested Wall Hook sequence of fillets, chamfers and holes. The selector syntax and defaults are unchanged. Ambiguous face adjacency and general selection among stepped or coplanar faces are still unsupported.
+- **Fixed:** Fillets and chamfers can find edges after earlier rounds, bevels and cuts when
+  SolidCraft has assigned numbered or compound face names. This fixes the tested Wall Hook sequence
+  of fillets, chamfers and holes. The selector syntax and defaults are unchanged. Ambiguous face
+  adjacency and general selection among stepped or coplanar faces are still unsupported.
 
 ## [Step 0063] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** Use Python `Enum` and `IntEnum` members in `@component` class fields, defaults, constructor inputs and overrides to choose a model variant when creating a component. The original enumeration member is passed to the Python code, which builds only the selected branch. This does not create an editable enumeration in the CAD parameter table or a feature suppression switch. Numeric parameter handling is unchanged.
+- **Added:** Use Python `Enum` and `IntEnum` members in `@component` class fields, defaults,
+  constructor inputs and overrides to choose a model variant when creating a component. The original
+  enumeration member is passed to the Python code, which builds only the selected branch. This does
+  not create an editable enumeration in the CAD parameter table or a feature suppression switch.
+  Numeric parameter handling is unchanged.
 
 ## [Step 0062] - 2026-12-03
 
 ### Public API and behavior
 
-- **Changed:** `Shape.on(target, x=..., y=...)` can place a Box or Cylinder aligned with the component axes on the highest planar top face of a joined body in the same component. Dimensions and offsets remain dependent on parameters. `Hole.on(body.top)` also selects the highest outward-facing planar top face. The selection fails if two faces share the greatest height or if no suitable face exists. `body.face(Faces.TOP)` still requires exactly one face with the specified normal, regardless of height. Other orientations and relative placement combinations are not added.
+- **Changed:** `Shape.on(target, x=..., y=...)` can place a Box or Cylinder aligned with the
+  component axes on the highest planar top face of a joined body in the same component. Dimensions
+  and offsets remain dependent on parameters. `Hole.on(body.top)` also selects the highest
+  outward-facing planar top face. The selection fails if two faces share the greatest height or if
+  no suitable face exists. `body.face(Faces.TOP)` still requires exactly one face with the specified
+  normal, regardless of height. Other orientations and relative placement combinations are not
+  added.
 
 ## [Step 0061] - 2026-12-03
 
 ### Infrastructure and tooling
 
-- **Changed:** The list of supported operation combinations is based on executed tests and recorded CAD runtime versions rather than manually declared results. No modeling API change; the tests do not cover every possible combination.
+- **Changed:** The list of supported operation combinations is based on executed tests and recorded
+  CAD runtime versions rather than manually declared results. No modeling API change; the tests do
+  not cover every possible combination.
 
 ## [Step 0060] - 2026-12-03
 
 ### Dependencies and compatibility
 
-- **Changed:** Upgrade from SolidCraft 0.53.0 to 0.54.1 and from runtime container v0.3.10 to v0.3.11. The modeling API is unchanged. Opening and editing a saved 0.53 model with a modeled standard thread has been verified; arbitrary custom threads have not.
+- **Changed:** Upgrade from SolidCraft 0.53.0 to 0.54.1 and from runtime container v0.3.10 to
+  v0.3.11. The modeling API is unchanged. Opening and editing a saved 0.53 model with a modeled
+  standard thread has been verified; arbitrary custom threads have not.
 
 ## [Step 0059] - 2026-12-03
 
 ### Internal implementation
 
-- **Changed:** Tests reuse one prepared CAD runtime container per runtime type rather than preparing one for each test. Each CLI process still runs separately with its own working environment. CAD sessions are not shared and tests do not run CAD commands in parallel. Product API and runtime versions are unchanged.
+- **Changed:** Tests reuse one prepared CAD runtime container per runtime type rather than preparing
+  one for each test. Each CLI process still runs separately with its own working environment. CAD
+  sessions are not shared and tests do not run CAD commands in parallel. Product API and runtime
+  versions are unchanged.
 
 ## [Step 0058] - 2026-12-03
 
@@ -1284,12 +1463,15 @@ test result has been independently verified.
   Repeating arbitrary modifiers, cuts on copied bodies, multiple separately
   selected features and suppressing individual instances have not been verified.
 
-
 ## [Step 0057] - 2026-12-03
 
 ### Dependencies and compatibility
 
-- **Added:** Experimental support for MitCAD 0.79.0. The tested model consists of an unshifted bottom-anchored Box, a fixed-radius vertical fillet and a centered through-hole on TOP. Fixed dimensions in mm and edits in the saved model are supported. MitCAD uses its own commands and CAD document handling. Screenshots and other geometry are not supported in this step. The SolidCraft API is unchanged; the two CAD systems do not yet support the same operations.
+- **Added:** Experimental support for MitCAD 0.79.0. The tested model consists of an unshifted
+  bottom-anchored Box, a fixed-radius vertical fillet and a centered through-hole on TOP. Fixed
+  dimensions in mm and edits in the saved model are supported. MitCAD uses its own commands and CAD
+  document handling. Screenshots and other geometry are not supported in this step. The SolidCraft
+  API is unchanged; the two CAD systems do not yet support the same operations.
 
 ## [Step 0056] - 2026-12-03
 
@@ -1332,18 +1514,23 @@ test result has been independently verified.
 - **Fixed:** Embedded command replies with null feature diagnostics no
   longer lose successful results. Actual errors are still reported.
 
-
 ## [Step 0055] - 2026-12-02
 
 ### Public API and behavior
 
-- **Changed:** `Shape.on(target, x=..., y=...)` can place a box on the top or bottom of another box in the same component, with parameter-dependent dimensions and face-local offsets. Editing these dimensions in SolidCraft keeps both boxes and their relative placement. Other reference-based placement still requires numeric coordinates; this does not add general parameter-driven `attach()` or `align()` support.
+- **Changed:** `Shape.on(target, x=..., y=...)` can place a box on the top or bottom of another box
+  in the same component, with parameter-dependent dimensions and face-local offsets. Editing these
+  dimensions in SolidCraft keeps both boxes and their relative placement. Other reference-based
+  placement still requires numeric coordinates; this does not add general parameter-driven
+  `attach()` or `align()` support.
 
 ## [Step 0054] - 2026-12-02
 
 ### Internal implementation
 
-- **Changed:** Share code for tracking CAD bodies and selecting planar faces between the CAD adapters. The Forge API, connectors and modeling behavior are unchanged. This does not add general reference-frame support or new MitCAD capabilities.
+- **Changed:** Share code for tracking CAD bodies and selecting planar faces between the CAD
+  adapters. The Forge API, connectors and modeling behavior are unchanged. This does not add general
+  reference-frame support or new MitCAD capabilities.
 
 ## [Step 0053] - 2026-12-02
 
@@ -1353,8 +1540,7 @@ test result has been independently verified.
   by operations, components and primitives. Public imports, origin
   conventions and serialized model data were intended to remain unchanged.
   The original PR passed qualification, but the post-merge qualification
-  failed. No new modeling capability is claimed.
-
+  workflow failed. No new modeling capability is claimed.
 
 ## [Step 0052] - 2026-12-02
 
@@ -1385,18 +1571,25 @@ test result has been independently verified.
   Boolean-result reference frames, stepped/multiple faces and hole
   groups are not yet supported.
 
-
 ## [Step 0051] - 2026-12-02
 
 ### Documentation
 
-- **Added:** A flat M8 mounting-rail example uses `SlotOverall2D`, three sketch patterns, a fixed pitch and one editable overall length. This example does not model folded sheet metal or introduce a new API.
+- **Added:** A flat M8 mounting-rail example uses `SlotOverall2D`, three sketch patterns, a fixed
+  pitch and one editable overall length. This example does not model folded sheet metal or introduce
+  a new API.
 
 ## [Step 0050] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** Create curved slots with `SlotArcCenter2D(center, start, width, *, end=None, sweep=None)`. The center and start define the centerline radius. Supply either an end direction or a positive counterclockwise sweep in degrees, not both. Parameter-driven radius and sweep have been verified with a fixed center and start along positive X. `SlotArcThreePoint2D(start, through, end, width)` uses three fixed centerline points and supports major and clockwise arcs; width may depend on a parameter. Width is the full diameter of the semicircular ends. Both produce closed profiles for extrusion and cutting.
+- **Added:** Create curved slots with
+  `SlotArcCenter2D(center, start, width, *, end=None, sweep=None)`. The center and start define the
+  centerline radius. Supply either an end direction or a positive counterclockwise sweep in degrees,
+  not both. Parameter-driven radius and sweep have been verified with a fixed center and start along
+  positive X. `SlotArcThreePoint2D(start, through, end, width)` uses three fixed centerline points
+  and supports major and clockwise arcs; width may depend on a parameter. Width is the full diameter
+  of the semicircular ends. Both produce closed profiles for extrusion and cutting.
 
 ## [Step 0049] - 2026-12-02
 
@@ -1422,31 +1615,50 @@ test result has been independently verified.
   Both parameters will then appear in the table; the width remains
   dependent on the input.
 
-
 ## [Step 0048] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** Create straight slots with semicircular ends. `SlotCenterPoint2D(center, end, width)` uses the slot midpoint and one end-circle center; `SlotCenterToCenter2D(p0, p1, width)` uses both end-circle centers; `SlotOverall2D(p0, p1, width)` uses the two outer endpoints along the slot axis, whose distance must exceed the width. Width is the full diameter of each semicircle, in mm. Fixed points may define any direction; parameter-dependent endpoints must share a horizontal or vertical axis. Editing the parameters in SolidCraft keeps the selected length convention.
+- **Added:** Create straight slots with semicircular ends. `SlotCenterPoint2D(center, end, width)`
+  uses the slot midpoint and one end-circle center; `SlotCenterToCenter2D(p0, p1, width)` uses both
+  end-circle centers; `SlotOverall2D(p0, p1, width)` uses the two outer endpoints along the slot
+  axis, whose distance must exceed the width. Width is the full diameter of each semicircle, in mm.
+  Fixed points may define any direction; parameter-dependent endpoints must share a horizontal or
+  vertical axis. Editing the parameters in SolidCraft keeps the selected length convention.
 
 ## [Step 0047] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** Uppercase numeric assignments at module level, such as `PITCH_MM = 100`, can carry length or angle units without becoming editable CAD parameters. These constants can be used in function and class model definitions. Uppercase values without a recognized unit suffix remain ordinary Python numbers. The automatic conversion does not apply to local or class assignments, or to uppercase expressions that are not numeric literals.
+- **Added:** Uppercase numeric assignments at module level, such as `PITCH_MM = 100`, can carry
+  length or angle units without becoming editable CAD parameters. These constants can be used in
+  function and class model definitions. Uppercase values without a recognized unit suffix remain
+  ordinary Python numbers. The automatic conversion does not apply to local or class assignments, or
+  to uppercase expressions that are not numeric literals.
 
 ## [Step 0046] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** `Cone(d=... | r=..., h=..., top_d=... | top_r=..., ...)` creates a cone or frustum. Omit both top dimensions, or specify zero, for a pointed cone. Base size and height must be positive. Parameter changes that turn a point into a flat top have not been verified. `Torus(major=..., minor=..., anchor=Anchor.CENTER, name=None)` creates a ring torus about Z, with `0 < minor < major`. Both shapes keep their selected bounding-box anchor when dimensions change. Placement relative to another shape's reference planes is not yet supported.
-- **Added:** Specify `d=` or `r=` for Circle2D and Cylinder. Sphere accepts `r=` or `d=` in addition to its existing positional radius or `radius=`. Do not supply both alternatives. Parameter-dependent radii and diameters remain editable.
+- **Added:** `Cone(d=... | r=..., h=..., top_d=... | top_r=..., ...)` creates a cone or frustum.
+  Omit both top dimensions, or specify zero, for a pointed cone. Base size and height must be
+  positive. Parameter changes that turn a point into a flat top have not been verified.
+  `Torus(major=..., minor=..., anchor=Anchor.CENTER, name=None)` creates a ring torus about Z, with
+  `0 < minor < major`. Both shapes keep their selected bounding-box anchor when dimensions change.
+  Placement relative to another shape's reference planes is not yet supported.
+- **Added:** Specify `d=` or `r=` for Circle2D and Cylinder. Sphere accepts `r=` or `d=` in addition
+  to its existing positional radius or `radius=`. Do not supply both alternatives.
+  Parameter-dependent radii and diameters remain editable.
 
 ## [Step 0045] - 2026-12-02
 
 ### Public API and behavior
 
-- **Fixed:** Box, Cylinder and Sphere keep their selected `anchor` at the intended position when editable dimensions change. Using `at(..., anchor=...)` with a different anchor, followed by `move()` or `rotate()`, keeps placement dependent on the dimensions instead of freezing the initial coordinates. No signature change. Relative `attach()`, `on()` and `align()` still require numeric reference positions. Unsupported geometry or placement produces a diagnostic.
+- **Fixed:** Box, Cylinder and Sphere keep their selected `anchor` at the intended position when
+  editable dimensions change. Using `at(..., anchor=...)` with a different anchor, followed by
+  `move()` or `rotate()`, keeps placement dependent on the dimensions instead of freezing the
+  initial coordinates. No signature change. Relative `attach()`, `on()` and `align()` still require
+  numeric reference positions. Unsupported geometry or placement produces a diagnostic.
 
 ## [Step 0044] - 2026-12-02
 
@@ -1475,12 +1687,18 @@ test result has been independently verified.
   profile.vertices.names
   ```
 
-
 ## [Step 0043] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** Drill a body using `Hole(d=..., depth=Depth.THROUGH_ALL, direction=None)`. Supply a positive depth for a blind hole. `CounterboreHole` adds `counterbore_d` and `counterbore_depth`; `CountersinkHole` adds `countersink_d` and `countersink_angle=90`; `ThreadedHole(thread="M6", ...)` creates a tapped hole, with a cosmetic thread unless modeled. Use `hole.at(x,y,z)` with an explicit inward direction and an entry point on the body surface, or `hole.on(target, x=0, y=0)` with face-local coordinates that follow changes to the body. Apply with `body - hole` in this step (changed in S0052). Hole operations are not standalone solid cutters. Missing or ambiguous faces and references to a different shape fail.
+- **Added:** Drill a body using `Hole(d=..., depth=Depth.THROUGH_ALL, direction=None)`. Supply a
+  positive depth for a blind hole. `CounterboreHole` adds `counterbore_d` and `counterbore_depth`;
+  `CountersinkHole` adds `countersink_d` and `countersink_angle=90`;
+  `ThreadedHole(thread="M6", ...)` creates a tapped hole, with a cosmetic thread unless modeled. Use
+  `hole.at(x,y,z)` with an explicit inward direction and an entry point on the body surface, or
+  `hole.on(target, x=0, y=0)` with face-local coordinates that follow changes to the body. Apply
+  with `body - hole` in this step (changed in S0052). Hole operations are not standalone solid
+  cutters. Missing or ambiguous faces and references to a different shape fail.
 
 ## [Step 0042] - 2026-12-02
 
@@ -1507,7 +1725,6 @@ test result has been independently verified.
   pairs of alignment values, one for each direction. Path patterns
   have no alignment argument. General feature mirrors and groups of
   multiple features are not supported.
-
 
 ## [Step 0041] - 2026-12-02
 
@@ -1538,18 +1755,26 @@ test result has been independently verified.
   single-contour extrusion has been tested. Missing or ambiguous
   edges fail; arbitrary changes to body topology are not supported.
 
-
 ## [Step 0040] - 2026-12-02
 
 ### Dependencies and compatibility
 
-- **Changed:** Upgrade from SolidCraft 0.50.0 to 0.53.0 using runtime container v0.3.10. Modeling and application APIs are unchanged. The standalone connection handles server notifications separately from command replies. Keep original 0.50.0 files if they must still open in that version: files saved by 0.53 use design format 76 and require 0.53 or newer. `chamfer(flip=True)` is still unsupported; operation inside a plugin host is tested separately.
+- **Changed:** Upgrade from SolidCraft 0.50.0 to 0.53.0 using runtime container v0.3.10. Modeling
+  and application APIs are unchanged. The standalone connection handles server notifications
+  separately from command replies. Keep original 0.50.0 files if they must still open in that
+  version: files saved by 0.53 use design format 76 and require 0.53 or newer. `chamfer(flip=True)`
+  is still unsupported; operation inside a plugin host is tested separately.
 
 ## [Step 0039] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** Run CAD commands inside a host application with `SolidCraftBackend(connector=EmbeddedConnector(host_run))`. The synchronous callback accepts a command name and JSON arguments and returns JSON. It does not start a subprocess or perform an MCP handshake. Opening or closing Forge does not create, reset or close the host's CAD document. Saving files and screenshots through this connector are not supported; the host handles saving, permissions and rollback. Full plugin-host operation has not been verified.
+- **Added:** Run CAD commands inside a host application with
+  `SolidCraftBackend(connector=EmbeddedConnector(host_run))`. The synchronous callback accepts a
+  command name and JSON arguments and returns JSON. It does not start a subprocess or perform an MCP
+  handshake. Opening or closing Forge does not create, reset or close the host's CAD document.
+  Saving files and screenshots through this connector are not supported; the host handles saving,
+  permissions and rollback. Full plugin-host operation has not been verified.
 
 ## [Step 0038] - 2026-12-02
 
@@ -1572,24 +1797,39 @@ test result has been independently verified.
   file. There is no automatic path detection or compatibility alias.
   Both loading methods compile the same Python model definition.
 
-
 ## [Step 0037] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** `Shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL)` bevels selected edges. Supply a second positive setback for an asymmetric chamfer. Both distances may be parameter expressions. Edge selection works as with fillet. SolidCraft 0.50.0 rejects `flip=True`; reversed bevel orientation has not been tested successfully. Tangent edges are not included automatically.
+- **Added:** `Shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL)` bevels
+  selected edges. Supply a second positive setback for an asymmetric chamfer. Both distances may be
+  parameter expressions. Edge selection works as with fillet. SolidCraft 0.50.0 rejects `flip=True`;
+  reversed bevel orientation has not been tested successfully. Tangent edges are not included
+  automatically.
 
 ## [Step 0036] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** `Shape.fillet(radius, *, edges=Edges.VERTICAL)` rounds selected edges. Radius is a positive dimension in mm and may be a parameter expression. Select vertical, horizontal, parallel or all edges, intersections of two named faces or the boundary of a face using `Edges` and the directions `TOP`, `BOTTOM`, `LEFT`, `RIGHT`, `FRONT`, `BACK`. Fixed XYZ points on edges are also accepted. A curved edge is selected as horizontal only if it lies on the required plane. Tangent edges are not included automatically.
+- **Added:** `Shape.fillet(radius, *, edges=Edges.VERTICAL)` rounds selected edges. Radius is a
+  positive dimension in mm and may be a parameter expression. Select vertical, horizontal, parallel
+  or all edges, intersections of two named faces or the boundary of a face using `Edges` and the
+  directions `TOP`, `BOTTOM`, `LEFT`, `RIGHT`, `FRONT`, `BACK`. Fixed XYZ points on edges are also
+  accepted. A curved edge is selected as horizontal only if it lies on the required plane. Tangent
+  edges are not included automatically.
 
 ## [Step 0035] - 2026-12-02
 
 ### Public API and behavior
 
-- **Added:** Name one cut with `feature(name)` to obtain a `Feature` reference; define the cutting tool before entering the context. Pass `feature=...` to `Shape.linear_pattern()`, `rectangular_pattern()`, `circular_pattern()` or `path_pattern()` to repeat that cut. Without this argument, the pattern creates separate bodies that cannot be used in further modeling operations. Counts include the original. `path_pattern(path=..., count=..., spacing=..., feature=None)` follows one unrounded closed Polygon2D or Path2D contour in a completed standard-plane sketch; the copies keep their orientation. Individual instance suppression and feature configuration are not supported.
+- **Added:** Name one cut with `feature(name)` to obtain a `Feature` reference; define the cutting
+  tool before entering the context. Pass `feature=...` to `Shape.linear_pattern()`,
+  `rectangular_pattern()`, `circular_pattern()` or `path_pattern()` to repeat that cut. Without this
+  argument, the pattern creates separate bodies that cannot be used in further modeling operations.
+  Counts include the original. `path_pattern(path=..., count=..., spacing=..., feature=None)`
+  follows one unrounded closed Polygon2D or Path2D contour in a completed standard-plane sketch; the
+  copies keep their orientation. Individual instance suppression and feature configuration are not
+  supported.
 
 ## [Step 0034] - 2026-12-02
 
@@ -1621,7 +1861,6 @@ test result has been independently verified.
   New positions created by later count changes are not selected
   automatically. Deleting selected curves can invalidate the extrusion.
   Circular and mixed-pattern selection is not supported.
-
 
 ## [Step 0033] - 2026-12-01
 
@@ -1674,12 +1913,17 @@ test result has been independently verified.
   pattern. Suppression is lost if an edit deletes and recreates
   the affected circles.
 
-
 ## [Step 0032] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** With `model = Plate(...)` and a locally defined `@component` class, public numeric class fields and constructor arguments used by geometry become editable parameters. Defaults in child components stay fixed; passed parameters keep their dependencies. Use `Parameter("left__depth_mm", 40)` for a separately named child dimension. Linked copies share the definition's parameters; separate parameter names must be unique across the model. Automatic include, alias and wildcard selection and class models that return only a body are not yet supported.
+- **Added:** With `model = Plate(...)` and a locally defined `@component` class, public numeric
+  class fields and constructor arguments used by geometry become editable parameters. Defaults in
+  child components stay fixed; passed parameters keep their dependencies. Use
+  `Parameter("left__depth_mm", 40)` for a separately named child dimension. Linked copies share the
+  definition's parameters; separate parameter names must be unique across the model. Automatic
+  include, alias and wildcard selection and class models that return only a body are not yet
+  supported.
 
 ## [Step 0031] - 2026-12-01
 
@@ -1711,37 +1955,59 @@ test result has been independently verified.
   parameter; use an underscore-prefixed or uppercase variable for a fixed
   Python value.
 
-
 ## [Step 0030] - 2026-12-01
 
 ### Public API and behavior
 
-- **Changed:** Use parameter expressions for sketch dimensions, polygon/path coordinates and corner radii, scalar extrusion distances and supported translations and rotations. The parameter table keeps the declared units; calculations and `pv()` use mm and degrees. Expressions for extrusion start/end intervals, anchors and origin-dependent placement after a parameter-driven move are not yet supported.
-- **Added:** `cadmath.min`, `max`, `sqrt`, `abs`, `round`, `floor` and `atan` keep calculations dependent on the input parameters. `sqrt`, `round` and `floor` require unitless input; `atan` returns degrees. Unlike Python's `round`, `cadmath.round` rounds halfway values away from zero.
+- **Changed:** Use parameter expressions for sketch dimensions, polygon/path coordinates and corner
+  radii, scalar extrusion distances and supported translations and rotations. The parameter table
+  keeps the declared units; calculations and `pv()` use mm and degrees. Expressions for extrusion
+  start/end intervals, anchors and origin-dependent placement after a parameter-driven move are not
+  yet supported.
+- **Added:** `cadmath.min`, `max`, `sqrt`, `abs`, `round`, `floor` and `atan` keep calculations
+  dependent on the input parameters. `sqrt`, `round` and `floor` require unitless input; `atan`
+  returns degrees. Unlike Python's `round`, `cadmath.round` rounds halfway values away from zero.
 
 ## [Step 0029] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Parameter(name, value, *, unit=None)` and direct public numeric assignments at module level define editable model parameters. Only values used by geometry appear in the CAD parameter table. Names beginning with an underscore and uppercase constants are not added automatically. Use `pv()` to read the current numeric value, or `half()` and `midpoint()` to keep calculations dependent on the original parameters. Centered Box, Cylinder and Sphere support length parameters in mm and unitless scale factors. Other anchors, sketches, transformations, unit conversions and component-local parameters are not yet supported. Editing a saved CAD parameter does not rerun Python.
+- **Added:** `Parameter(name, value, *, unit=None)` and direct public numeric assignments at module
+  level define editable model parameters. Only values used by geometry appear in the CAD parameter
+  table. Names beginning with an underscore and uppercase constants are not added automatically. Use
+  `pv()` to read the current numeric value, or `half()` and `midpoint()` to keep calculations
+  dependent on the original parameters. Centered Box, Cylinder and Sphere support length parameters
+  in mm and unitless scale factors. Other anchors, sketches, transformations, unit conversions and
+  component-local parameters are not yet supported. Editing a saved CAD parameter does not rerun
+  Python.
 
 ## [Step 0028] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Path2D(elements)` defines a closed contour using `Start`, `LineTo`, `LineBy`, `Left`, `Right`, `Up`, `Down`, `ArcTo`, `ArcBy` and `Close`. `ArcTo(through=..., end=..., name=None)` defines an arc through three points in absolute sketch coordinates; `ArcBy` uses relative coordinates. Named segments and corner radii work as with Polygon2D. Open paths and center- or tangent-defined arcs are not supported in this step.
+- **Added:** `Path2D(elements)` defines a closed contour using `Start`, `LineTo`, `LineBy`, `Left`,
+  `Right`, `Up`, `Down`, `ArcTo`, `ArcBy` and `Close`. `ArcTo(through=..., end=..., name=None)`
+  defines an arc through three points in absolute sketch coordinates; `ArcBy` uses relative
+  coordinates. Named segments and corner radii work as with Polygon2D. Open paths and center- or
+  tangent-defined arcs are not supported in this step.
 
 ## [Step 0027] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** Round individual `Polygon2D` corners with `(x, y, radius)` or `(name, (x, y, radius))`. Each radius defines a tangent arc between the two adjoining straight edges. Corner and edge names are kept. Existing XY points remain valid. A radius that cannot fit is rejected rather than reduced automatically.
+- **Added:** Round individual `Polygon2D` corners with `(x, y, radius)` or `(name, (x, y, radius))`.
+  Each radius defines a tangent arc between the two adjoining straight edges. Corner and edge names
+  are kept. Existing XY points remain valid. A radius that cannot fit is rejected rather than
+  reduced automatically.
 
 ## [Step 0026] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Polygon2D(points)` creates a closed polygon from ordered XY points. Use `(name, (x, y))` for a named point and its outgoing edge; named and unnamed points may be mixed. The last point connects back to the first automatically. `segment_names()` and `vertex_names()` return the names in contour order without a CAD connection.
+- **Added:** `Polygon2D(points)` creates a closed polygon from ordered XY points. Use
+  `(name, (x, y))` for a named point and its outgoing edge; named and unnamed points may be mixed.
+  The last point connects back to the first automatically. `segment_names()` and `vertex_names()`
+  return the names in contour order without a CAD connection.
 
 ## [Step 0025] - 2026-12-01
 
@@ -1770,12 +2036,14 @@ test result has been independently verified.
   It does not create an infinite standalone solid.
   Finite extrusions are unchanged.
 
-
 ## [Step 0024] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Shape.face(Faces.TOP)` selects a planar face whose outward normal matches the specified direction in component coordinates. It returns a `Face` reference to that particular shape, not a bounding-box plane or a CAD face index. The selection fails if there is no matching face or more than one match. Using the face as a sketch plane becomes available in S0025.
+- **Added:** `Shape.face(Faces.TOP)` selects a planar face whose outward normal matches the
+  specified direction in component coordinates. It returns a `Face` reference to that particular
+  shape, not a bounding-box plane or a CAD face index. The selection fails if there is no matching
+  face or more than one match. Using the face as a sketch plane becomes available in S0025.
 
 ## [Step 0023] - 2026-12-01
 
@@ -1783,7 +2051,7 @@ test result has been independently verified.
 
 - **Changed:** **Breaking change:** `Shape.rotate()`, `Component.rotate()`
   and `Occurrence.rotate()` now use the same syntax. Replace positional
-  XYZ angles with keyword arguments:
+  XYZ angles in component and occurrence calls with keyword arguments:
 
   ```python
   # Before S0023
@@ -1799,66 +2067,95 @@ test result has been independently verified.
   Shape rotation returns a new shape; component and occurrence rotation
   changes the existing occurrence's placement.
 
-
 ## [Step 0022] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Shape.rotate(Axis.Z, 45)` or `Shape.rotate(x=..., y=..., z=...)` rotates geometry in degrees around the shape's own origin. XYZ rotations use the containing component's axes in X-Y-Z order. The pivot, body name and body identifier remain unchanged; zero angles leave the shape unchanged. Arbitrary axes and custom pivots are not supported. Component placement is unaffected.
+- **Added:** `Shape.rotate(Axis.Z, 45)` or `Shape.rotate(x=..., y=..., z=...)` rotates geometry in
+  degrees around the shape's own origin. XYZ rotations use the containing component's axes in X-Y-Z
+  order. The pivot, body name and body identifier remain unchanged; zero angles leave the shape
+  unchanged. Arbitrary axes and custom pivots are not supported. Component placement is unaffected.
 
 ## [Step 0021] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Shape.copy(*, name=None)` makes an independent copy of a final body; the original is kept when working inside a model or component. `Shape.rename(name)` returns a shape with the same geometry and a new name. Assign the returned shape before using it in further operations. Primitive constructors and extrusions accept `name=...`; `Shape.name` returns the supplied name or `None`, rather than the automatically assigned CAD identifier. Unlike component copies, body copies do not share a definition.
+- **Added:** `Shape.copy(*, name=None)` makes an independent copy of a final body; the original is
+  kept when working inside a model or component. `Shape.rename(name)` returns a shape with the same
+  geometry and a new name. Assign the returned shape before using it in further operations.
+  Primitive constructors and extrusions accept `name=...`; `Shape.name` returns the supplied name or
+  `None`, rather than the automatically assigned CAD identifier. Unlike component copies, body
+  copies do not share a definition.
 
 ## [Step 0020] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Shape.mirror(plane)` reflects a body across `Plane.XY`, `Plane.XZ` or `Plane.YZ` through the local coordinate origin of the containing component. The mirrored body replaces the original in the final model, while the CAD feature history is kept. Component and occurrence placement is not mirrored.
+- **Added:** `Shape.mirror(plane)` reflects a body across `Plane.XY`, `Plane.XZ` or `Plane.YZ`
+  through the local coordinate origin of the containing component. The mirrored body replaces the
+  original in the final model, while the CAD feature history is kept. Component and occurrence
+  placement is not mirrored.
 
 ## [Step 0019] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** Components can contain other component occurrences. `Component(name, occurrence_name=...)`, `@component(name=...)`, factory `name=...` and `copy(name=...)` distinguish definition names from occurrence names. `Component.child(name)` and `Occurrence.child(name)` return read-only child references. A missing or ambiguous name raises an error. No joint solver or locking is provided.
+- **Added:** Components can contain other component occurrences.
+  `Component(name, occurrence_name=...)`, `@component(name=...)`, factory `name=...` and
+  `copy(name=...)` distinguish definition names from occurrence names. `Component.child(name)` and
+  `Occurrence.child(name)` return read-only child references. A missing or ambiguous name raises an
+  error. No joint solver or locking is provided.
 
 ## [Step 0018] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** Position components and occurrences with relative `move(x=..., y=..., z=...)`, relative `rotate(x=..., y=..., z=...)` in degrees, or absolute `at(x=0, y=0, z=0, *, rotation=None)`. Supply an XYZ rotation tuple to set the orientation, or omit it to keep the current orientation. These methods change the existing occurrence, not the shared component definition. Copies inherit the position and orientation at the time of copying and can then be moved independently.
+- **Added:** Position components and occurrences with relative `move(x=..., y=..., z=...)`, relative
+  `rotate(x=..., y=..., z=...)` in degrees, or absolute `at(x=0, y=0, z=0, *, rotation=None)`.
+  Supply an XYZ rotation tuple to set the orientation, or omit it to keep the current orientation.
+  These methods change the existing occurrence, not the shared component definition. Copies inherit
+  the position and orientation at the time of copying and can then be moved independently.
 
 ## [Step 0017] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Component.copy()` and `Occurrence.copy()` create linked copies of the same component definition without rebuilding its geometry. Copies start at the source position and orientation. Only untransformed occurrences are supported in this step.
+- **Added:** `Component.copy()` and `Occurrence.copy()` create linked copies of the same component
+  definition without rebuilding its geometry. Copies start at the source position and orientation.
+  Only untransformed occurrences are supported in this step.
 
 ## [Step 0016] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** Use `@component` on a class with a `build()` method to define a reusable component. Each call to the decorated class creates a new component; defining the class alone creates no geometry. Existing `with Component(...)` blocks still work.
+- **Added:** Use `@component` on a class with a `build()` method to define a reusable component.
+  Each call to the decorated class creates a new component; defining the class alone creates no
+  geometry. Existing `with Component(...)` blocks still work.
 
 ## [Step 0015] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `with Component(name):` groups separate solid bodies in a named component. The first occurrence is at the origin, without rotation. Bodies are not joined automatically. Copies, placement, grounding and nested components are not yet supported.
+- **Added:** `with Component(name):` groups separate solid bodies in a named component. The first
+  occurrence is at the origin, without rotation. Bodies are not joined automatically. Copies,
+  placement, grounding and nested components are not yet supported.
 
 ## [Step 0014] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Forge.configure_logging(path, level="INFO")` enables session logs before model loading. `session_directory` gives the log directory. CLI: `--log-dir` and `--log-level`. Logs separate readable messages from SolidCraft command traffic. Close Forge or leave its context to finish logging. No change to geometry or output generation.
+- **Added:** `Forge.configure_logging(path, level="INFO")` enables session logs before model
+  loading. `session_directory` gives the log directory. CLI: `--log-dir` and `--log-level`. Logs
+  separate readable messages from SolidCraft command traffic. Close Forge or leave its context to
+  finish logging. No change to geometry or output generation.
 
 ## [Step 0013] - 2026-12-01
 
 ### Public API and behavior
 
-- **Changed:** A model script no longer needs a `model` assignment to create independent bodies. Each final shape becomes a separate solid; shapes are not joined automatically. Existing scripts with an explicit `model` assignment still work.
+- **Changed:** A model script no longer needs a `model` assignment to create independent bodies.
+  Each final shape becomes a separate solid; shapes are not joined automatically. Existing scripts
+  with an explicit `model` assignment still work.
 
 ## [Step 0012] - 2026-12-01
 
@@ -1886,12 +2183,15 @@ test result has been independently verified.
   closed regions and strictly nested rectangle/circle pairs,
   not arbitrary region selection.
 
-
 ## [Step 0011] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** `Sketch(name="Sketch", plane=Plane.XY)` collects 2D geometry in sketch coordinates. Geometry can be changed inside the `with` block, but not after it closes. `Rectangle2D`, `Circle2D(d=...)`, 2D `move()` and planar Boolean operators define profiles. No solid or implicit Boolean union is created. Independent planar Boolean expressions can be inspected but cannot be generated in CAD until S0012.
+- **Added:** `Sketch(name="Sketch", plane=Plane.XY)` collects 2D geometry in sketch coordinates.
+  Geometry can be changed inside the `with` block, but not after it closes. `Rectangle2D`,
+  `Circle2D(d=...)`, 2D `move()` and planar Boolean operators define profiles. No solid or implicit
+  Boolean union is created. Independent planar Boolean expressions can be inspected but cannot be
+  generated in CAD until S0012.
 
 ## [Step 0010] - 2026-11-30
 
@@ -1910,7 +2210,6 @@ test result has been independently verified.
   or Boolean union is performed by `align()`. Neither method requires
   the target to have been created in CAD. References to Boolean results
   and non-cardinal references are not supported.
-
 
 ## [Step 0009] - 2026-11-30
 
@@ -1937,7 +2236,6 @@ test result has been independently verified.
   The original shapes are unchanged. Persistent CAD constraints,
   offsets and references to Boolean results are not supported.
 
-
 ## [Step 0008] - 2026-11-30
 
 ### Public API and behavior
@@ -1960,52 +2258,76 @@ test result has been independently verified.
   origin; `move()` and `at()` translate the entire result.
   Explicit anchors for Boolean results are not supported.
 
-
 ## [Step 0007] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** `Cylinder(*, d, h, axis=Axis.Z)` and `Sphere(radius)` create solids centered at the origin. All dimensions must be finite and positive, in mm. Set the cylinder direction with `Axis.X`, `Axis.Y`, `Axis.Z`, the strings `X`, `Y`, `Z` or a nonzero `Vector(x, y, z)`. Vector length does not affect cylinder height. Sphere has no axis argument. Origin selection with primitive anchors is not yet available.
+- **Added:** `Cylinder(*, d, h, axis=Axis.Z)` and `Sphere(radius)` create solids centered at the
+  origin. All dimensions must be finite and positive, in mm. Set the cylinder direction with
+  `Axis.X`, `Axis.Y`, `Axis.Z`, the strings `X`, `Y`, `Z` or a nonzero `Vector(x, y, z)`. Vector
+  length does not affect cylinder height. Sphere has no axis argument. Origin selection with
+  primitive anchors is not yet available.
 
 ## [Step 0006] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** `a - b` subtracts the right-hand shape from the left-hand shape; `a & b` creates their intersection. SolidCraft supports ordered, nested Boolean operations, including compound cutting tools. Operations leaving one solid have been tested; general results with multiple bodies have not.
+- **Added:** `a - b` subtracts the right-hand shape from the left-hand shape; `a & b` creates their
+  intersection. SolidCraft supports ordered, nested Boolean operations, including compound cutting
+  tools. Operations leaving one solid have been tested; general results with multiple bodies have
+  not.
 
 ## [Step 0005] - 2026-11-30
 
 ### Public API and behavior
 
-- **Changed:** SolidCraft can generate connected unions of primitives and translate them using the existing Box, `move()` and `+`/`|` syntax. A connected union produces one body.
-- **Added:** `--backend solidcraft --connector-fixture path` uses recorded command exchanges instead of connecting to SolidCraft. This mode does not produce CAD geometry or measurements.
+- **Changed:** SolidCraft can generate connected unions of primitives and translate them using the
+  existing Box, `move()` and `+`/`|` syntax. A connected union produces one body.
+- **Added:** `--backend solidcraft --connector-fixture path` uses recorded command exchanges instead
+  of connecting to SolidCraft. This mode does not produce CAD geometry or measurements.
 
 ## [Step 0004] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** `Shape.move(x=0, y=0, z=0)` translates a shape by relative distances in mm. Both `a + b` and `a | b` define a Boolean union. Box is centered on all three axes. The resulting model definition can be inspected, but neither backend can generate moved or joined bodies until S0005.
+- **Added:** `Shape.move(x=0, y=0, z=0)` translates a shape by relative distances in mm. Both
+  `a + b` and `a | b` define a Boolean union. Box is centered on all three axes. The resulting model
+  definition can be inspected, but neither backend can generate moved or joined bodies until S0005.
 
 ## [Step 0003] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** Test model execution without a CAD system using `StubBackend()` with `Forge.configure_backend()` or `--backend stub`. The stub accepts one Box and returns simulated body names and execution IDs. Read `backend.trace` after the session closes; a new session resets IDs and trace. The stub cannot measure geometry, save CAD files or produce screenshots. SolidCraft and loading without a CAD connection remain available.
+- **Added:** Test model execution without a CAD system using `StubBackend()` with
+  `Forge.configure_backend()` or `--backend stub`. The stub accepts one Box and returns simulated
+  body names and execution IDs. Read `backend.trace` after the session closes; a new session resets
+  IDs and trace. The stub cannot measure geometry, save CAD files or produce screenshots. SolidCraft
+  and loading without a CAD connection remain available.
 
 ## [Step 0002] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** Generate a box in SolidCraft with `Forge.configure_backend(SolidCraftBackend())`. Configure the backend before entering the Forge context, which opens and closes the CAD session. Call `execute(ir)` to create the box and, as needed, `measure()`, `save(path)` or `screenshot(path, view=..., width=..., height=...)`. CLI: `--backend solidcraft`, optionally `--save path`. Loading without a CAD connection is still possible. Only a single box can be generated.
+- **Added:** Generate a box in SolidCraft with `Forge.configure_backend(SolidCraftBackend())`.
+  Configure the backend before entering the Forge context, which opens and closes the CAD session.
+  Call `execute(ir)` to create the box and, as needed, `measure()`, `save(path)` or
+  `screenshot(path, view=..., width=..., height=...)`. CLI: `--backend solidcraft`, optionally
+  `--save path`. Loading without a CAD connection is still possible. Only a single box can be
+  generated.
 
 ## [Step 0001] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** `Box(60, 40, 10)` defines a 60 × 40 × 10 mm box centered at the XYZ origin. `Forge().load_model(path)` reads a trusted Python model file and returns `ModelIR` without opening a CAD session. Return a Shape directly from the script; no public `Model` wrapper is needed. Use `python -m forge path/to/model.py` to inspect the model definition. Only Box is supported in this step.
+- **Added:** `Box(60, 40, 10)` defines a 60 × 40 × 10 mm box centered at the XYZ origin.
+  `Forge().load_model(path)` reads a trusted Python model file and returns `ModelIR` without opening
+  a CAD session. Return a Shape directly from the script; no public `Model` wrapper is needed. Use
+  `python -m forge path/to/model.py` to inspect the model definition. Only Box is supported in this
+  step.
 
 ## [Step 0000] - 2026-11-30
 
 ### Infrastructure and tooling
 
-- Created the repository and shared development tools. No CAD functionality or test results are recorded for this step.
+- Created the repository and shared development tools. No CAD functionality or test results are
+  recorded for this step.
