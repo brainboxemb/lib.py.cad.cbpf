@@ -20,7 +20,27 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Changed:** `Sketch.revolve()` with `axis=Axis.X`, `axis=Axis.Y` or `axis=Axis.Z` can revolve a sketch on a positioned or fixed-rotation construction plane. The axis passes through the sketch origin and points along the specified component-coordinate direction. Position can depend on parameters; parameter-driven rotation is excluded. Face-mounted sketches, open chains, text, multiple profiles and patterned profiles are excluded. Standard planes using `offset` still require a matching `AxisLine`; explicit eccentric or oblique axes in the sketch plane remain supported. No signature change.
+- **Changed:** `Sketch.revolve(axis=...)` now accepts `Axis.X`, `Axis.Y`
+  or `Axis.Z` for a sketch placed on a translated or rotated construction
+  plane. The axis passes through the sketch origin, follows the selected
+  component axis and must lie in the sketch plane.
+
+  ```python
+  from cbpf import Axis, Plane, Rectangle2D, Sketch
+
+  plane = Plane.XZ.rotate(y=-90).move(x=3, y=4, z=8)
+  with Sketch("Radial", plane=plane) as profile:
+      Rectangle2D(4, 10).move(x=2, y=5)
+  model = profile.revolve(axis=Axis.X, name="Turned")
+  ```
+
+  This creates a turned solid around the X direction through (3, 4, 8) mm.
+  No explicit `AxisLine` is needed for this example. Translation can depend
+  on parameters; rotation must be fixed. Sketches defined using the older
+  `offset` argument still require a matching `AxisLine`. Use `AxisLine`
+  for a different coplanar axis. Sketches on body faces or reference planes,
+  open chains, text, multiple profiles and patterned profiles remain
+  unsupported for this operation. Existing revolution arguments are unchanged.
 
 ## [Step 0136] - 2026-12-09
 
@@ -64,7 +84,21 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** Negate `Axis.X`, `Axis.Y` or `Axis.Z` to obtain a negative unit `Vector`. For example, `-Axis.Z` points along negative Z wherever a direction vector is accepted. Positive axes and operations requiring a principal `Axis` are unchanged. Existing direction restrictions still apply; sketch patterns cannot use out-of-plane vectors.
+- **Added:** Negate `Axis.X`, `Axis.Y` or `Axis.Z` to obtain a negative
+  unit `Vector`. For example, drill 2 mm into a 10 mm plate from its top:
+
+  ```python
+  from cbpf import Axis, Box, Hole
+
+  model = Box(60, 40, 10) + Hole(
+      d=8, depth=2, direction=-Axis.Z
+  ).at(0, 0, 5)
+  ```
+
+  `-Axis.Z` is equivalent to `Vector(0, 0, -1)`. The negative value is
+  a Vector, not an additional Axis member. It cannot be passed to methods
+  requiring an Axis rather than a Vector. Sketch pattern directions must
+  still lie in the sketch plane. Existing positive directions are unchanged.
 
 ## [Step 0132] - 2026-12-09
 
@@ -82,33 +116,164 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Changed:** `feature()` and `Component.feature()` can identify the creation of a named single `Box` body as a feature for a `configure()` suppression column. A `True` value suppresses the body; `False` restores it. Independently defined components support Front/Rear/Both/None without patterns. Empty component definitions and occurrences remain in the model. Linked occurrences of one shared definition cannot be suppressed separately. Existing automatic cut switches and initially suppressed cuts are unchanged.
-- The original S0130 snapshot contains the rejected pattern experiment, not the corrected implementation. The corrected DEV implementation passed a separate qualification; the original snapshot was not overwritten.
+- **Changed:** `feature()` can now name a component's single directly
+  created Box, and `Component.feature(name)` can select that creation
+  feature in a `configure()` column. A configuration value of `True`
+  suppresses the body; `False` restores it.
+
+  ```python
+  from cbpf import Assembly, Box, Component, feature
+
+  with Assembly("Display") as model:
+      with Component("Screen"):
+          Box(80, 10, 50)
+      with Component("FrontPlate") as front:
+          with feature("PlateBox"):
+              Box(80, 2, 50)
+      with Component("RearPlate") as rear:
+          with feature("PlateBox"):
+              Box(80, 2, 50)
+      front.at(y=8)
+      rear.at(y=-8)
+
+  model.configure(
+      active="Front",
+      columns=(front.feature("PlateBox"), rear.feature("PlateBox")),
+      rows={
+          "Front": (False, True),
+          "Rear": (True, False),
+          "Both": (False, False),
+          "None": (True, True),
+      },
+  )
+  ```
+
+  Select the desired row in the saved SolidCraft model to show the front
+  plate, rear plate, both or neither, without rerunning Python.
+  Suppression removes the solid body, not the component or occurrence
+  entry in the assembly tree. Linked occurrences of the same component
+  definition cannot be suppressed independently. Existing cut suppression
+  is unchanged.
+
+  This describes the corrected implementation accepted on DEV; the
+  original S0130 snapshot still contains the rejected pattern-based approach.
 
 ## [Step 0129] - 2026-12-08
 
 ### Documentation
 
-- **Added:** Assembly configuration examples use `Component.configure()`, `Parameter` and `at()` to move a plate between four positions in a saved model without rerunning Python. The API and CAD behavior are unchanged. This example does not introduce independent suppression of physical components.
+- **Added:** An assembly example shows how to move a plate to four
+  predefined positions by changing two parameters in the saved model.
+  The existing `Component.at()`, `Parameter` and `configure()` API
+  is sufficient:
+
+  ```python
+  plate.at(y=plate_y_mm, z=plate_z_mm)
+  model.configure(
+      active="Front",
+      columns=(plate_y_mm, plate_z_mm),
+      rows={
+          "Front": (8, 0),
+          "Rear": (-8, 0),
+          "Below": (0, -55),
+          "Service": (25, 0),
+      },
+  )
+  ```
+
+  Here `plate_y_mm` and `plate_z_mm` are editable length Parameters.
+  Selecting a row changes position, not whether the plate exists. No new
+  API or independent component suppression is introduced in this step.
 
 ## [Step 0128] - 2026-12-08
 
 ### Public API and behavior
 
-- **Added:** `Plane.move()` and `Plane.rotate()` create reusable construction planes for sketches and `Shape.mirror()`. Translation follows the containing component's axes; rotations are applied in X-Y-Z order around the plane origin. Distances and angles can depend on parameters. Standard planes and existing explicit sketch positioning still work. Planes derived from faces and untested combinations with revolution, loft and path patterns are not included.
+- **Added:** `Plane.move(x=0, y=0, z=0)` and
+  `Plane.rotate(x=0, y=0, z=0)` create reusable construction planes for
+  sketches and `Shape.mirror()`. Translation is in mm, rotation in degrees.
+  The rotation is around the plane origin using the component's X, Y and Z
+  axes in that order. The original plane is unchanged.
+
+  ```python
+  from cbpf import Plane, Rectangle2D, Sketch
+
+  plane = Plane.XY.move(z=20).rotate(x=30)
+  with Sketch("Tilted", plane=plane) as sketch:
+      Rectangle2D(12, 6)
+  model = sketch.extrude(4, name="Prism")
+  ```
+
+  This creates a 12 × 6 mm profile on a plane 20 mm above XY, tilted
+  30 degrees around X, then extrudes it 4 mm normal to that plane.
+  Distances and angles can be parameter expressions. Face-derived planes
+  and combinations with revolution, loft and path patterns have not yet
+  been verified. Standard planes and existing sketch positioning still work.
 
 ## [Step 0127] - 2026-12-08
 
 ### Public API and behavior
 
-- **Added:** Set `auto_suppress=True` on `Sketch.linear_pattern()` to suppress the cut that uses the pattern when an editable count reaches zero, and restore it when the count becomes positive. The initial count must be positive and includes the original. The supported cases are a final cut of an ordinary solid and a through-cut before sheet-metal folding, with one independent linear pattern in the cutting sketch. Mixed sketches, chained patterns, explicit region selection and other dependencies are excluded. No separate suppression statement or additional input parameter is needed. The default behavior is unchanged.
+- **Added:** `Sketch.linear_pattern(..., auto_suppress=False)` accepts
+  `auto_suppress=True` to remove an entire optional row of holes when its
+  editable count reaches zero. The cut is restored when the count becomes
+  positive again.
+
+  ```python
+  from cbpf import Axis, Box, Circle2D, Faces, Sketch, cadmath
+
+  length_mm = 250
+  count = cadmath.max(0, cadmath.floor((length_mm - 91.7) / 100) + 1)
+  plate = Box(80, length_mm, 4)
+  with Sketch("Optional holes", plane=plate.face(Faces.TOP)) as sketch:
+      seed = Circle2D(d=4)
+      sketch.linear_pattern(
+          seed, count=count, spacing=100, direction=Axis.Y,
+          alignment="center", auto_suppress=True,
+      )
+  model = plate - sketch.extrude(through_all=True)
+  ```
+
+  At 250 mm the pattern makes two holes; at 50 mm the count is zero
+  and the cut is suppressed. Increasing the saved length restores the
+  cut without rerunning Python. Start with a positive count, including
+  the original hole. The row must be the only geometry in its cutting
+  sketch and the cut must be the final solid cut or an eligible through-cut
+  before sheet-metal folding. Mixed sketches, chained patterns and explicit
+  region selections are not supported. The default remains False.
 
 ## [Step 0126] - 2026-12-08
 
 ### Public API and behavior
 
-- **Added:** `Compensation(fixed=..., relative=..., minimum=..., maximum=...)`, `grow()` and `shrink()` calculate per-side dimensional adjustments. For example, `grow(10, 0.1)` returns 10.2 mm and `shrink(10, 0.1)` returns 9.8 mm with the default `faces=2`; use `faces=1` to adjust one side. Signed adjustments and minimum/maximum bounds are supported. Resulting dimensions must still be valid for the chosen geometry.
-- **Added:** `ComponentProperties`, `with_properties()` and `with_compensation()` allow component settings to be reused. Declare `properties = ComponentProperties()` on a decorated model class to use these settings. Compensation changes only the dimensions explicitly adjusted by the model; it does not offset geometry or change child components automatically. Existing models, materials and appearances remain supported.
+- **Added:** `Compensation(fixed=0, relative=0, minimum=None, maximum=None)`
+  calculates a dimensional correction per side: fixed mm plus the nominal
+  dimension multiplied by a unitless fraction, limited by optional bounds
+  in mm. All four settings are fixed numbers.
+  `grow()` adds the correction and `shrink()` subtracts it.
+
+  ```python
+  from cbpf import Box, Compensation, grow, shrink
+
+  nominal_mm = 10
+  SLIDE = Compensation(relative=0.005, minimum=0.15, maximum=0.2)
+  PRINT = Compensation(fixed=0.1)
+  model = Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
+  ```
+
+  At the initial nominal value the box measures 10.3 × 9.8 × 4 mm.
+  Both helpers default to `faces=2`; use `faces=1` for a one-sided
+  adjustment. Signed corrections and parameter expressions are supported.
+  The resulting dimensions must remain valid for the geometry.
+
+- **Added:** `ComponentProperties(material=None, appearance=None,
+  compensation=None)` groups reusable component settings. Declare
+  `properties = ComponentProperties()` on a decorated model class.
+  `with_properties()` replaces the complete set; `with_compensation()`,
+  `with_material()` and `with_appearance()` replace one setting.
+  Compensation changes only dimensions explicitly adjusted in the model
+  code. It does not automatically offset all surfaces, set a global printer
+  tolerance or propagate to child components. Existing models are unchanged.
 
 ## [Step 0125] - 2026-12-08
 
@@ -124,31 +289,111 @@ test result has been independently verified.
 
 ### Internal implementation
 
-- **Changed:** Reduce repeated CAD queries when finding edges generated by earlier operations and when identifying the results of supported cylinder, cone, extrusion and revolution patterns. Existing modeling operations, supported combinations and runtime versions are unchanged.
+- **Changed:** Reduce repeated SolidCraft queries when selecting edges
+  created by earlier features and when identifying a feature to pattern.
+  In ten measured model sequences, CAD command calls fell from 236 to 218
+  (7.6% fewer). This is a command-count comparison, not a measured reduction
+  in total build time. Existing modeling operations and runtime versions
+  are unchanged.
 
 ## [Step 0123] - 2026-12-07
 
 ### Public API and behavior
 
-- **Added:** Define named exploded assembly views with `Assembly.with_exploded_view(name, *, scale=None, moves=None)` and switch between them with `show_exploded(name)` and `show_assembled()`. Use automatic scaling or fixed world-coordinate XYZ displacements in mm. The view changes the displayed placement, not the physical assembly. Restore the assembled view before interference inspection. Shared nested occurrences that cannot be placed independently, MitCAD, rotation/animation and parameter-driven displacements are not supported.
+- **Added:** `Assembly.with_exploded_view(name, *, scale=None, moves=None)`
+  defines an exploded assembly view. `show_exploded(name)` selects it and
+  `show_assembled()` restores the assembled presentation.
+
+  ```python
+  from cbpf import Box, Component
+
+  with Component("Cube") as first:
+      Box(10, 10, 10)
+  second = first.copy(name="Second").at(x=30)
+  third = first.copy(name="Third").at(x=60)
+  assembly = first + second + third
+
+  assembly.with_exploded_view("Automatic", scale=1.5)
+  assembly.with_exploded_view(
+      "Manual", moves=[(second, (0, 25, 0)), (third, (0, 50, 10))]
+  )
+  model = assembly.show_exploded("Manual")
+  ```
+
+  The manual view displaces the second and third cubes by the given world
+  XYZ distances in mm. Physical assembly positions are unchanged.
+  Use a positive automatic scale up to 100, or explicit fixed displacements.
+  Complete the assembly before defining views. Restore the assembled view
+  before interference inspection. Shared nested occurrences that cannot
+  be positioned independently, rotation, animation, parameter-driven
+  displacement and MitCAD are not supported.
 
 ## [Step 0122] - 2026-12-07
 
 ### Public API and behavior
 
-- **Changed:** `Shape.flange()` and `Shape.hem()` accept `Anchor` and `Edges` selectors for combinations of sheet surfaces and rim directions. `Edges.from_profile("right", sides="top")` selects the named original profile edge on the top sheet surface; use `sides="bottom"` for the other surface. Only original, straight edges that remain unsplit can be selected. Newly formed flange edges, ambiguous and split edges are rejected. Fixed XYZ picks and the solid selector for both extrusion ends are unchanged; `path_flange()` still requires a fixed point.
+- **Changed:** `Shape.flange(edges=...)` and `Shape.hem(edges=...)`
+  can select an original sheet edge by its adjacent faces instead of an XYZ
+  point. For example, add a 20 mm flange to the top-right edge of a blank:
+
+  ```python
+  from cbpf import Anchor, Rectangle2D, Sketch
+
+  with Sketch("Blank") as blank:
+      Rectangle2D(80, 40)
+  sheet = blank.sheet_metal(thickness=2, bend_radius=2)
+  model = sheet.flange(edges=Anchor.TOP + Anchor.RIGHT, height=20)
+  ```
+
+  For a named straight profile segment, use
+  `Edges.from_profile("right", sides="top")` or `sides="bottom"`.
+  Multiple edge pairs may be combined, but not both skins of the same rim.
+  Only original straight unsplit edges are supported; newly formed flange
+  edges, curved edges, ambiguous and split edges are rejected.
+  Fixed XYZ picks still work. `path_flange()` still requires a fixed pick.
 
 ## [Step 0121] - 2026-12-07
 
 ### Public API and behavior
 
-- **Fixed:** `feature_suppress_when()` accepts fixed dimensioned constants and arithmetic expressions for sheet-metal thresholds, in addition to numeric literals and editable `Parameter` inputs. Expressions that depend on editable parameters are still unsupported as the input to the switch. No extra editable parameter is created. Fixed inputs for ordinary solid switches are not introduced.
+- **Fixed:** `Shape.feature_suppress_when(source, parameter, *, below)`
+  accepts a fixed length constant or arithmetic expression as `parameter`
+  for sheet-metal cuts. For example, with `RAIL_MM = 50`, the call
+  `sheet.feature_suppress_when(tool, RAIL_MM, below=91.7)` suppresses
+  the previously applied cut. A fixed length of 100 mm leaves it active.
+  Fixed inputs do not create an editable CAD parameter or suppression rule.
+  The threshold is in mm for a fixed length, or in the editable input's
+  declared unit. Expressions depending on editable parameters are still
+  unsupported as switch inputs; pass the editable Parameter itself instead.
+  Fixed inputs for ordinary solid cuts remain unsupported.
 
 ## [Step 0120] - 2026-12-07
 
 ### Public API and behavior
 
-- **Added:** Create a hinge with `AnchorFrame(origin, z, x)` and `Component.attach()` or `Occurrence.attach()` using `kind="revolute"`, `parent`, `child`, `value`, `limits` and `name`. The joint connects two sibling occurrences using named or supported fixed coordinate frames on leaf components. Initial angle and limits must be fixed values. Joint motion and linked occurrence identifiers are retained when a SolidCraft assembly is saved and reopened. Other joint types, parameter-driven frames, frames derived from topology, joint chains and copies of attached assemblies are not supported. Existing placement without joints is unchanged.
+- **Added:** `Component.attach(target, ...)` and
+  `Occurrence.attach(target, ...)` can create a revolute joint between
+  two sibling occurrences. Define the joint coordinate frames with
+  `AnchorFrame(origin, z, x)` or named frames returned by `anchors()`.
+
+  For two hinge leaves with a named frame "hinge_axis":
+
+  ```python
+  moving.attach(
+      fixed, parent="hinge_axis", child="hinge_axis",
+      kind="revolute", value=60, limits=(0, 180), name="Hinge",
+  )
+  model = fixed + moving
+  ```
+
+  The stationary leaf stays fixed and the moving leaf starts at 60 degrees,
+  with motion limited to 0–180 degrees in SolidCraft. The joint remains
+  available after saving and reopening. The defaults are `value=0`,
+  `limits=None`, `flip=False` and `name="Revolute"`.
+  Joint frames, initial angle and limits must be fixed. Other joint types,
+  parameter-driven or topology-derived frames, joint chains, explicit
+  child placements and copying attached assemblies are not supported.
+  Existing geometric placement with `on()` and `align()` is unchanged.
 
 ## [Step 0119] - 2026-12-07
 
@@ -179,11 +424,16 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Changed:** Verify the handling of tangent edges in SolidCraft drawings after the CAD runtime upgrade.
+- **Added:** `DrawingView(tangent_edges=None)` and
+  `Component.with_drawing(tangent_edges=None)` control tangent-edge
+  visibility. Set True to show tangent edges or False to hide them.
+  None retains the inherited setting: the drawing template setting for
+  the drawing, or the drawing setting for an individual view.
 
 ### Dependencies and compatibility
 
-- **Changed:** Upgrade from SolidCraft 0.54.1 to 0.57.0 and from runtime container v0.3.11 to v0.3.13.
+- **Changed:** Upgrade from SolidCraft 0.54.1 to 0.57.0 and from runtime
+  container v0.3.11 to v0.3.13.
 
 ## [Step 0114] - 2026-12-07
 
