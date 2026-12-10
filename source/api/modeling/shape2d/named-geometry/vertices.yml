@@ -1,0 +1,25 @@
+id: shape2d.named-geometry.vertices
+name: vertices
+form: property
+receiver: profile
+summary: Read the original named profile vertices.
+description: |
+  Read an ordered, read-only collection of theoretical vertex names and references from a Polygon2D or Path2D. Other planar primitive types do not necessarily provide this collection.
+
+  Use profile.vertices.names to list the names, or profile.vertices["name"] to obtain a vertex reference for later geometry selection. The reference identifies the original profile vertex before rounding or later solid operations, not a current SolidCraft vertex. A later operation may remove the corresponding edge.
+usage:
+  - description: Inspect named geometry.
+    code: |
+      from cbpf import Polygon2D
+      profile = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (0, 40))])
+      body = profile.extrude(15)
+      print(profile.vertices.names)
+      reference = profile.vertices["b"]
+      model = body
+parameters: []
+returns: "NamedReferences[VertexReference]"
+return_description: A read-only collection of named geometry references.
+examples:
+  - name: Named polygon
+    file: examples/polygon/model.py
+    expected_file: examples/polygon/expected-ir.yml

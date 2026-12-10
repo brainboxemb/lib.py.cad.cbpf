@@ -1,0 +1,28 @@
+id: parameters.midpoint
+name: midpoint
+form: function
+summary: Return the arithmetic mean of two values.
+description: |
+  Calculate (a + b) / 2. For example, midpoint(20, 60) returns 40. The values must have compatible units.
+
+  Use this function to locate a point halfway between two coordinates or dimensions. Parameter dependencies are retained.
+usage:
+  - description: Return the arithmetic mean of two values.
+    code: |
+      from cbpf import midpoint, Parameter
+
+      width_mm = Parameter("width_mm", 60)
+      _value = midpoint(width_mm, 40)
+parameters:
+  - name: a
+    type: Scalar
+    description: First numeric or symbolic scalar.
+  - name: b
+    type: Scalar
+    description: Second numeric or symbolic scalar.
+returns: Scalar
+return_description: Numeric value or symbolic expression.
+examples:
+  - name: Editable centered box
+    file: examples/parameter_box/model.py
+    expected_file: examples/parameter_box/expected-ir.yml

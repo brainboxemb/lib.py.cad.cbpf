@@ -1,0 +1,39 @@
+verifications:
+  - id: VER-ROUND-SPHERE-ALIAS
+    verifies: [SPEC-ROUND-ALIASES, primitives3d.sphere]
+    owner: unit.frontend
+    method: Construct a sphere using each of the four equivalent public forms.
+    criteria:
+      - Positional radius 10 serializes radius 10.
+      - Keyword radius, r and d produce the same neutral dictionary.
+  - id: VER-ROUND-EQUIVALENT
+    verifies: [SPEC-ROUND-ALIASES, SPEC-ROUND-CONE-TIP]
+    owner: unit.frontend
+    method: Compare neutral Circle2D, Cylinder and Cone size alternatives.
+    criteria:
+      - Circle and cylinder radius and diameter alternatives produce equal IR.
+      - All four positive base and top convention combinations produce equal Cone IR.
+      - Explicit zero top radius or diameter is equivalent to an omitted top.
+  - id: VER-ROUND-INVALID
+    verifies: [SPEC-ROUND-VALIDATION, SPEC-ROUND-CONE-TIP]
+    owner: unit.frontend
+    method: Exercise existing invalid size selections across the four constructors.
+    criteria:
+      - All 18 missing, conflicting, boolean or invalid size cases raise INVALID_DIMENSION in model_definition.
+  - id: VER-ROUND-SYMBOLIC
+    verifies: [SPEC-ROUND-SYMBOLIC]
+    owner: unit.frontend
+    method: Construct four round primitives using one named size parameter.
+    criteria:
+      - The neutral model publishes exactly one parameter name.
+      - Evaluated sphere radius and cylinder and cone diameters match independent values.
+      - Sphere and cylinder converted dimensions retain binary expression IR.
+  - id: VER-SC-ROUND-SAVED-EDIT
+    verifies: [BKS-SC-ROUND-SAVED-EDIT]
+    owner: integration.forge
+    method: Save and reopen five round-size models and set the one parameter to 10 then 14.
+    criteria:
+      - The native user parameter table contains only size_mm and reports no cycles before and after edits.
+      - Native edits report no errors and return exactly one closed body.
+      - Independent analytic circle-extrusion, cylinder, sphere and frustum volumes and bounds agree at both sizes.
+      - The bottom remains at Z zero and the edited native document is saved.
