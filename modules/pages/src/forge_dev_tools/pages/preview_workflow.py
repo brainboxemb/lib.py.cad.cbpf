@@ -88,6 +88,11 @@ def verify_templates(root: Path, repository: str) -> None:
     ):
         _require_page(candidate / f"developer/guides/{key}/index.html", phrase)
     _require_page(candidate / "developer/index.html", "CI architecture")
+    _require_page(
+        candidate / "developer/guides/architecture/index.html",
+        'href="../software/"',
+        'href="../workflow/#continuous-integration-ci"',
+    )
     for subtree in ("developer", "specifications"):
         _audit_links(build, repository, f"{_CANDIDATE}/{subtree}")
 
