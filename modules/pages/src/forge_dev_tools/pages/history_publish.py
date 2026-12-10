@@ -13,7 +13,7 @@ from forge_dev_tools.pages.git_snapshot import (
     remote_refs,
     stage,
 )
-from forge_dev_tools.pages.history_projection import append_record
+from forge_dev_tools.pages.history_projection import append_record, fill_records
 from forge_dev_tools.pages.publish import (
     _replace_lane_entries,
     _split_history,
@@ -43,18 +43,36 @@ def publish_append(
     overview. A changed history requires recomposition, but a disjoint
     current publication can be retried against the new Pages parent.
     """
-    if lane not in {"main", "dev"}:
-        raise ValueError("Invalid history lane")
-    append_record({}, record)
+    return _publish_records(repo, rendered, lane, [record], expected_history, fill=False)
+
+
+def publish_stable_fill(
+    repo: Path,
+    rendered: Path,
+    additions: list[dict[str, str]],
+    expected_history: tuple[str, str],
+) -> bool:
+    """Publish a complete Stable gap repair under the existing history lease."""
+    return _publish_records(repo, rendered, "main", additions, expected_history, fill=True)
+
+
+def _publish_records(repo, rendered, lane, additions, expected_history, *, fill):
+    if lane not in {"main", "dev"} or not additions or (fill and lane != "main"):
+        raise ValueError("Invalid history lane or additions")
+    for record in additions:
+        append_record({}, record)
     if len(expected_history) != 2 or not all(
         re.fullmatch(r"[0-9a-f]{40}", sha) for sha in expected_history
     ):
         raise ValueError("Invalid history lease")
     target = "refs/heads/gh-pages"
-    tag = f"refs/tags/snapshot/{record['step']}"
-    delta = stage(repo, rendered, None, "pages: stage new history step")
+    tags = {
+        f"refs/tags/snapshot/{record['step']}": record["snapshot"]
+        for record in additions
+    }
+    delta = stage(repo, rendered, None, "pages: stage history steps")
     for _ in range(3):
-        if remote_refs(repo, (tag,))[tag] != record["snapshot"]:
+        if remote_refs(repo, tuple(tags)) != tags:
             raise RuntimeError("Accepted snapshot tag moved or is missing")
         observed = remote_refs(repo, (target,))
         parent = observed[target]
@@ -69,7 +87,11 @@ def publish_append(
         actual = history_identity(repo, parent, lane)
         if actual != expected_history:
             raise RuntimeError("History moved; recompose the overview")
-        combined = compose_append(repo, parent, lane, delta, record)
+        combined = (
+            compose_stable_fill(repo, parent, delta, additions)
+            if fill
+            else compose_append(repo, parent, lane, delta, additions[0])
+        )
         if combined == _git(repo, "rev-parse", f"{parent}^{{tree}}"):
             return False
         env = {
@@ -87,13 +109,13 @@ def publish_append(
                 "-p",
                 parent,
                 "-m",
-                f"pages: append {lane} history {record['step']}",
+                f"pages: update {lane} history ({len(additions)} steps)",
             ],
             cwd=repo,
             env=env,
             text=True,
         ).strip()
-        if remote_refs(repo, (tag,))[tag] != record["snapshot"]:
+        if remote_refs(repo, tuple(tags)) != tags:
             raise RuntimeError("Accepted snapshot tag moved before publication")
         try:
             return push_snapshots(repo, observed, {target: commit})
@@ -129,25 +151,40 @@ def compose_append(
     still enforce the captured history lease and exact archive authority
     before pushing this tree.
     """
-    if lane not in {"main", "dev"}:
-        raise ValueError("Invalid history lane")
+    return _compose_records(repo, parent, lane, delta, [record], fill=False)
+
+
+def compose_stable_fill(
+    repo: Path, parent: str, delta: str, additions: list[dict[str, str]]
+) -> str:
+    """Add missing stable step trees, preserving existing objects exactly."""
+    return _compose_records(repo, parent, "main", delta, additions, fill=True)
+
+
+def _compose_records(repo, parent, lane, delta, additions, *, fill):
+    if lane not in {"main", "dev"} or not additions or (fill and lane != "main"):
+        raise ValueError("Invalid history lane or additions")
     previous = _tree_entries(repo, parent)
     current, history = _split_history(repo, parent, previous, lane)
     old = _tree_entries(repo, _tree_id(history[b"history"]))
     old_alias = _tree_entries(repo, _tree_id(history[b"steps"]))
     records = _validated_records(repo, old, old_alias)
-    updated = append_record(records, record, contiguous=lane == "dev")
+    updated = (
+        fill_records(records, additions)
+        if fill
+        else append_record(records, additions[0], contiguous=lane == "dev")
+    )
     if updated is records:
         return _write_tree(repo, previous)
-    step = record["step"].encode()
+    steps = {step.encode() for step in set(updated) - set(records)}
     staged = _tree_entries(repo, delta)
     if set(staged) != {b"history", b"steps"}:
         raise ValueError("History append contains another publication scope")
     new = _tree_entries(repo, _tree_id(staged[b"history"]))
     new_alias = _tree_entries(repo, _tree_id(staged[b"steps"]))
     if (
-        {name for name in new if _STEP.fullmatch(name)} != {step}
-        or set(new_alias) != {step, _OVERVIEW}
+        {name for name in new if _STEP.fullmatch(name)} != steps
+        or set(new_alias) != steps | {_OVERVIEW}
         or _INDEX in new
         or _OVERVIEW not in new
         or _OVERVIEW not in old
@@ -155,9 +192,10 @@ def compose_append(
     ):
         raise ValueError("Expected one new step, overview and compatibility aliases")
     # Ensure both rendered step trees exist, rather than accepting arbitrary blobs.
-    for entry in (new[step], new_alias[step]):
-        if not entry.startswith(b"040000 tree "):
-            raise ValueError("History step output must be a Git tree")
+    for step in steps:
+        for entry in (new[step], new_alias[step]):
+            if not entry.startswith(b"040000 tree "):
+                raise ValueError("History step output must be a Git tree")
 
     result = dict(old)
     for name, entry in new.items():
@@ -172,7 +210,8 @@ def compose_append(
     result[_INDEX] = _write_blob(
         repo, _INDEX, (json.dumps(updated, sort_keys=True) + "\n").encode()
     )
-    old_alias[step] = new_alias[step]
+    for step in steps:
+        old_alias[step] = new_alias[step]
     history[b"history"] = _tree_entry(b"history", _write_tree(repo, result))
     history[b"steps"] = _tree_entry(b"steps", _write_tree(repo, old_alias))
     combined_lane = _write_tree(repo, {**current, **history})
