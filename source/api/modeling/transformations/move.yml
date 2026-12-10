@@ -1,0 +1,49 @@
+id: transformations.move
+name: move
+form: method
+summary: Translate a body by relative XYZ distances.
+description: |
+  Move a primitive or combined body by the specified X, Y and Z displacements in millimeters. The displacements are measured in the owning coordinate system, and omitted values are zero. The original shape is unchanged.
+
+  For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the negative Y direction and 6.5 mm along Z.
+
+  **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect.
+
+  Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions.
+usage:
+  - description: Move a box 6.5 mm upwards along Z.
+    code: |
+      from cbpf import Box
+
+      model = Box(20, 20, 8).move(z=6.5)
+  - description: Move in all three axes, including a negative Y offset.
+    code: |
+      from cbpf import Box
+
+      model = Box(10, 10, 5).move(x=3, y=-2, z=6.5)
+  - description: Translate a joined body after the Boolean operation.
+    code: |
+      from cbpf import Box
+
+      a = Box(60, 40, 10)
+      b = Box(20, 20, 10).move(z=10)
+      model = (a + b).move(x=20)
+parameters:
+  - {name: x, type: Scalar, default: 0, unit: mm, description: Relative X displacement., constraint: Finite.}
+  - {name: y, type: Scalar, default: 0, unit: mm, description: Relative Y displacement., constraint: Finite.}
+  - {name: z, type: Scalar, default: 0, unit: mm, description: Relative Z displacement., constraint: Finite.}
+returns: Shape
+return_description: A translated body with the original geometry.
+examples:
+  - name: Move a box
+    file: examples/move/model.py
+    expected_file: examples/move/expected-ir.yml
+  - name: Move the result of a nested union
+    file: examples/moved_join/model.py
+    expected_file: examples/moved_join/expected-ir.yml
+  - name: Move, cut, then move again
+    file: examples/move_cut_move/model.py
+    expected_file: examples/move_cut_move/expected-ir.yml
+  - name: Move a composite Boolean tool
+    file: examples/moved_composite_tool/model.py
+    expected_file: examples/moved_composite_tool/expected-ir.yml

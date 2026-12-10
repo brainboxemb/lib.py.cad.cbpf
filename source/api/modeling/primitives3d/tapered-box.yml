@@ -1,0 +1,71 @@
+{
+  "id": "primitives3d.tapered-box",
+  "name": "TaperedBox",
+  "form": "function",
+  "summary": "Create a rectangular solid with a straight base and inward-sloping upper sides.",
+  "description": "Create a rectangular solid with a constant cross-section at the bottom and four inward-sloping sides above a specified height.\n\n**Dimensions.** Length and width describe the lower section along X and Y. Height is the total dimension along Z. The transition from_z is measured upward from the bottom, regardless of the selected anchor. It must lie strictly between zero and height.\n\nInset is the inward offset of each side at the top. It must be positive and less than half the smaller of length and width. The top dimensions are length − 2 × inset and width − 2 × inset.\n\nFor a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain the full cross-section, and the top measures 50 × 30 mm.\n\n**Origin.** Anchor selects a point on the outer bounding box as the local origin. The two sections form one solid.",
+  "usage": [
+    {
+      "description": "Create a bottom-anchored tapered box.",
+      "code": "from cbpf import Anchor, TaperedBox\n\nmodel = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name=\"DraftBox\")\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "length",
+      "type": "Scalar",
+      "unit": "mm",
+      "description": "Outer X dimension."
+    },
+    {
+      "name": "width",
+      "type": "Scalar",
+      "unit": "mm",
+      "description": "Outer Y dimension."
+    },
+    {
+      "name": "height",
+      "type": "Scalar",
+      "unit": "mm",
+      "description": "Total height."
+    },
+    {
+      "name": "from_z",
+      "type": "Scalar",
+      "kind": "keyword-only",
+      "unit": "mm",
+      "description": "Transition height from the bottom."
+    },
+    {
+      "name": "inset",
+      "type": "Scalar",
+      "kind": "keyword-only",
+      "unit": "mm",
+      "description": "Top inset per side."
+    },
+    {
+      "name": "anchor",
+      "type": "Anchor | str",
+      "kind": "keyword-only",
+      "default": "Anchor.CENTER",
+      "default_kind": "symbol",
+      "description": "Point on the outer bounding box placed at the local origin."
+    },
+    {
+      "name": "name",
+      "type": "str | None",
+      "kind": "keyword-only",
+      "default": null,
+      "description": "Optional body name."
+    }
+  ],
+  "returns": "Shape",
+  "return_description": "One solid with editable dimensions.",
+  "examples": [
+    {
+      "name": "Rectangular solid with tapered top",
+      "file": "examples/tapered_box/model.py",
+      "expected_file": "examples/tapered_box/expected-ir.yml"
+    }
+  ]
+}

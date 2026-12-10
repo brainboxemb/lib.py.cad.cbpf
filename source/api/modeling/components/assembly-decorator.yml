@@ -1,0 +1,36 @@
+id: components.assembly-decorator
+name: assembly
+form: decorator
+summary: Turn a class with build() into a named assembly factory.
+description: |
+  Decorate a class whose build() creates local component occurrences. Return None to retain the local members, return one local member, or return their complete local composition. The resulting named assembly is a reusable hierarchy that may contain other named assemblies. It does not create mechanical joints automatically.
+
+  **Parameters.** Explicitly selected local and imported factories use the component root parameter binding. Child defaults remain fixed unless explicitly published.
+
+  **Reuse and variants.** The callable factory also exposes instance(), with_material() and with_appearance(). Reuse compatible definitions within the same owning context with instance(); each occurrence starts at the origin without rotation. Use copy() to inherit an existing occurrence's pose. Presentation variants are separate callable factories, and their defaults do not override independently owned child geometry.
+usage:
+  - description: Compose reusable linked component occurrences.
+    code: |
+      from cbpf import Box, assembly, component
+
+      @component
+      class Plate:
+          def build(self):
+              return Box(60, 40, 10)
+
+      @assembly
+      class Frame:
+          def build(self):
+              first = Plate()
+              return first + first.copy().at(x=80)
+
+      model = Frame()
+parameters:
+  - {name: cls, type: "type | None", default: null, description: Model class with build().}
+  - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional definition name.}
+returns: Assembly
+return_description: The decorator returns a factory; calling it returns a completed named Assembly.
+examples:
+  - name: Static assembly decorator
+    file: examples/assembly_decorator/model.py
+    expected_file: examples/assembly_decorator/expected-ir.yml
