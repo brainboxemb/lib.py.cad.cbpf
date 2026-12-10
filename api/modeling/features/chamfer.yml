@@ -1,12 +1,13 @@
 id: features.chamfer
 name: chamfer
 form: method
-summary: Bevel selected edges with native equal or unequal setbacks.
+summary: Bevel selected edges with equal or unequal setbacks.
 description: |
-  Uses the same semantic owner-local selection as fillet.
-  distance2 specifies a second adjacent-face setback. The neutral flip
-  intent is retained but SolidCraft 0.50.0 rejects flip=True pending native
-  orientation qualification (#184). Exact edges by default; opt in to native tangent propagation with tangent_chain=True.
+  Remove material along selected edges to create a bevel. Distance is a positive setback measured in millimeters on the adjacent faces. Supply distance2 for a second, unequal setback. The flip argument requests the opposite ordering of the two setbacks, but flip=True is not supported by the qualified SolidCraft implementation.
+
+  **Edge selection.** Use Edges to select groups of edges by direction, face boundary or original profile names. Two cardinal directions can identify a shared edge. A list of XYZ points in the owning component's coordinates selects fixed locations. Curved edges qualify as horizontal only when their actual geometry confirms that they lie in a horizontal plane.
+
+  By default, only the selected edges are modified. Set tangent_chain=True to include their tangent continuations. The optional name labels the operation for later edge selection; it does not rename the body.
 usage:
   - description: Bevel all vertical edges.
     code: |
@@ -19,9 +20,9 @@ usage:
 parameters:
   - {name: distance, type: Scalar, description: Positive setback in mm.}
   - {name: distance2, type: "Scalar | None", kind: keyword-only, default: null, description: Optional second positive setback in mm.}
-  - {name: flip, type: bool, kind: keyword-only, default: false, description: Request reversed setback order; not yet qualified on SolidCraft 0.50.0.}
+  - {name: flip, type: bool, kind: keyword-only, default: false, description: Request reversed setback order; unsupported in the qualified SolidCraft implementation.}
   - {name: edges, type: "Edges | Anchor | list[tuple[float, float, float]]", kind: keyword-only, default: Edges.VERTICAL, default_kind: symbol, description: Semantic selection or fixed XYZ picks.}
-  - {name: tangent_chain, type: bool, kind: keyword-only, default: false, description: Include native tangent continuations of selected edges.}
+  - {name: tangent_chain, type: bool, kind: keyword-only, default: false, description: Include tangent continuations of the selected edges.}
   - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional operation name for generated edge selection.}
 returns: Shape
 return_description: One beveled body.

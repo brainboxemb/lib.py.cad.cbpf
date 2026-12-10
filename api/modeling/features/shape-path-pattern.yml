@@ -1,18 +1,15 @@
 id: features.shape-path-pattern
 name: path_pattern
 form: method
-summary: Create native copies along an authored contour sketch.
+summary: Repeat a body or applied cut along a closed sketch path.
 description: |
-  Path must be a completed principal-plane Sketch with one unrounded
-  closed Polygon2D or Path2D contour. Native curves are bound in authored
-  order. Copies keep identical orientation. Count includes the original.
-  Omit source for whole-body copies; pass an exact applied cut in the current Hole/Boolean
-  history to repeat that operation. Arbitrary modifier and multiple-source histories are deferred.
-  Open paths and other orientation modes are deferred.
-  An exact applied fillet or chamfer result can be selected in model intent.
-  SolidCraft repetition of these modifiers remains unsupported in this step.
-  Other source/receiver combinations require separate CAD qualification. SolidCraft
-  0.54.1 does not support native Boss patterns; no geometric substitute is performed.
+  **Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source.
+
+  **Path.** Supply a completed sketch on a principal plane containing exactly one closed Polygon2D or Path2D contour without corner rounding, explicit origin, rotation or sketch patterns. Its curves are followed in definition order. All copies retain the original orientation.
+
+  **Count and pitch.** Count includes the original and must evaluate to an integer from 2 to 500. Spacing is a positive distance in millimeters measured along the path.
+
+  **Limitations.** Open paths and other orientation modes are not supported. Repetition of cuts is restricted to the documented hole and Boolean histories; arbitrary modifiers and multiple selected operations have not been verified. Fillet and chamfer can be selected in the Python definition but cannot be repeated in SolidCraft. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
 usage:
   - description: Repeat a body along a closed path.
     code: |
@@ -27,13 +24,13 @@ usage:
       seed = Box(10, 6, 4)
       seed = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 parameters:
-  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Exact applied operand or operation result; omit for body pattern. Native capability limits apply.}
+  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Previously applied tool or operation result; omit to repeat the whole body.}
   - {name: path, type: Sketch, kind: keyword-only, description: Completed one-contour path sketch.}
-  - {name: count, type: Scalar, kind: keyword-only, description: Original-inclusive number of instances.}
+  - {name: count, type: Scalar, kind: keyword-only, description: Number of instances including the original.}
   - {name: spacing, type: Scalar, kind: keyword-only, description: Pitch along the path in mm.}
   - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
 returns: Shape
-return_description: Native pattern result.
+return_description: The repeated bodies or features.
 examples:
   - name: Closed contour pattern
     file: examples/shape_pattern_path/model.py

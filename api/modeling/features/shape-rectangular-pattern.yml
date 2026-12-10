@@ -1,32 +1,21 @@
 id: features.shape-rectangular-pattern
 name: rectangular_pattern
 form: method
-summary: Create a native rectangular body or feature pattern.
+summary: Repeat a body or applied feature in a rectangular grid.
 description: |
-  Alignment is start, center or end; the original stays fixed. Reversal
-  flips placement and the extra side of an even centered count.
-  Counts include the original; one retains the editable native pattern with
-  no additional copies. Omit the source to copy the whole body (distinct terminal bodies).
-  Pass the exact previously applied Hole, cut tool or supported additive tool as
-  the first argument to repeat that native operation. A named feature context is
-  not required. Immediate direct cylinder joins and exact face-attached sketch
-  extrusion joins are qualified; no temporary tool bodies are created.
-  A selected unnamed union of Cylinder and Cone cutters with relative moves
-  is lowered as ordered direct cuts and patterned together, preserving symbolic
-  placement, dimensions, count and pitch. Other composed tools are not qualified.
-  A direct multi-profile cut on an original flat sheet can be repeated
-  before native folding; use one sketch for disjoint physical openings.
-  For SolidCraft repetition, legacy cut sources use the existing Hole/Boolean
-  history. New additive sources
-  must be the immediate applied join. Arbitrary intervening modifier, copied-body
-  or independently selected multiple-source histories and per-instance suppression
-  are not qualified.
-  An exact applied fillet or chamfer result can be selected in model intent.
-  SolidCraft repetition of these modifiers remains unsupported in this step.
-  Other source/receiver combinations require separate CAD qualification. SolidCraft
-  0.54.1 does not support native Boss patterns; no geometric substitute is performed.
+  **Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source. An eligible applied additive tool may also be selected.
+
+  **Grid.** Count is a pair of positive integers for the two named axes of plane, with at most 500 total instances including the original. A count of one on an axis introduces no additional copies along that axis. Use one positive pitch in millimeters for both axes or supply a pair of pitches.
+
+  **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. Alignment and reversal can be set independently for the two axes.
+
+  **Supported additive features.** The immediate direct join of a cylinder or a sketch extrusion attached to an actual face can be repeated without creating temporary tool bodies. Other intervening operations are not covered by this support.
+
+  **Supported cutting features.** In addition to holes and direct cuts, an unnamed union of relatively moved Cylinder and Cone cutters can be applied as ordered cuts and repeated together, retaining parameter-dependent placement, dimensions, counts and pitches. Other compound tools have not been verified. A direct cut of multiple profiles in one sketch can be repeated on the original flat sheet before folding; use separate closed regions in that sketch for disjoint openings.
+
+  **Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
 usage:
-  - description: Repeat an applied native hole directly, without a feature context.
+  - description: Repeat an applied hole directly without a feature context.
     code: |
       from cbpf import Box, Hole
 
@@ -47,7 +36,7 @@ usage:
       plate = plate.rectangular_pattern(
           bore, count=(3, 2), spacing=20, plane=Plane.XZ
       )
-  - description: Repeat a joined annular sketch extrusion as a native feature.
+  - description: Repeat a joined annular sketch extrusion.
     code: |
       from cbpf import Anchor, Box, Circle2D, Faces, Sketch
 
@@ -70,10 +59,10 @@ usage:
           count=(count_count, 2), spacing=(pitch_mm, 20), plane=Plane.XY
       )
 parameters:
-  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Exact applied operand or operation result; omit for body pattern. Native capability limits apply.}
-  - {name: count, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Counts along plane letters.}
-  - {name: spacing, type: "Scalar | tuple[Scalar, Scalar]", kind: keyword-only, description: Shared or paired pitches.}
-  - {name: plane, type: Plane, kind: keyword-only, default: Plane.XY, default_kind: symbol, description: Owner-local grid plane.}
+  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Previously applied tool or operation result; omit to repeat the whole body.}
+  - {name: count, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Instance counts along the two plane axes.}
+  - {name: spacing, type: "Scalar | tuple[Scalar, Scalar]", kind: keyword-only, description: Shared pitch or two pitches in mm.}
+  - {name: plane, type: Plane, kind: keyword-only, default: Plane.XY, default_kind: symbol, description: Grid plane in the owning component.}
   - {name: alignment, type: "str | tuple[str, str]", kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: "bool | tuple[bool, bool]", kind: keyword-only, default: false, description: Reverse direction.}
   - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
