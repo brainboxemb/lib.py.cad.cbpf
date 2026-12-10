@@ -1,7 +1,7 @@
 schema: 1
-branch: issue/889-i055-legacy-runtime-fixtures
-steps: [step0136]
-layers: [backend]
+branch: issue/734-step0132-test-paths
+steps: [step0132]
+layers: [static, unit, docs, integration, backend]
 library_tests:
-  - native_legacy/test_modeled_thread_native.py
-  - native_legacy/test_cardinal_datum_through_all_native.py
+  - integration/forge/test_composite_reference_native.py
+  - native_legacy/test_parametric_placement_native.py
