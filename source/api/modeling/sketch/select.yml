@@ -1,0 +1,44 @@
+id: sketch.select
+name: select
+form: method
+receiver: grid
+summary: Select specified regions from the initial grid.
+description: |
+  Choose the circular regions at the specified initial grid indices. Other regions are not selected.
+
+  The grid must be a rectangular pattern of one circle. Indices (i, j) are zero-based positions in the original grid, along the specified local pattern directions.
+
+  The selection identifies the circular regions to extrude. It does not remove or suppress curves in the sketch. Pass the result to the profiles argument of Sketch.extrude.
+
+  **Parameter changes.** The selected regions are fixed to the initial set of curves. New grid positions created by a count change are not automatically included. Deleting a selected curve can invalidate the extrusion.
+usage:
+  - description: Choose two holes.
+    code: |
+      from cbpf import Box, Circle2D, Faces, Sketch, cadmath
+      
+      width_cm = 70
+      margin_mm = 40
+      pitch_mm = 76
+      ny_count = 7
+      nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) + 1
+      hole_mm = 20
+      
+      plate = Box(width_cm, 540, 15)
+      with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
+          seed = Circle2D(d=hole_mm)
+          grid = sketch.rectangular_pattern(
+              seed,
+              count=(nx_count, ny_count),
+              spacing=pitch_mm,
+              alignment="center",
+          )
+      
+      model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (8, 6)]))
+parameters:
+  - {name: indices, type: "list[tuple[int, int]]", description: Initial grid positions.}
+returns: SketchProfileSelection
+return_description: Selected regions for Sketch.extrude in the same sketch.
+examples:
+  - name: Cut only two selected circular regions
+    file: examples/profile_grid_select/model.py
+    expected_file: examples/profile_grid_select/expected-ir.yml

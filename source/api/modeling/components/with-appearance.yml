@@ -1,0 +1,25 @@
+id: components.with-appearance
+name: with_appearance
+form: method
+receiver: component
+summary: Assign a default display color independently of physical material.
+description: |
+  Set an opaque hexadecimal RGB display color, such as "#336699", on a completed component before exposing its definition.
+
+  A body's explicit appearance takes precedence over this default. The operation changes display color only; density, mass and geometry remain unchanged. The method returns the same component.
+usage:
+  - description: Give a completed component a default display color.
+    code: |
+      from cbpf import Box, Component
+
+      with Component("Bracket") as bracket:
+          Box(10, 10, 5)
+      bracket.with_appearance("#FF8000")
+parameters:
+  - {name: color, type: str, description: Opaque hex RGB display color.}
+returns: Component
+return_description: The same completed component.
+examples:
+  - name: Component material and appearance
+    file: examples/component_presentation/model.py
+    expected_file: examples/component_presentation/expected-ir.yml

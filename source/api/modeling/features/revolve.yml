@@ -1,0 +1,30 @@
+id: features.revolve
+name: revolve
+form: method
+receiver: sketch
+summary: Create a solid by revolving a closed sketch around an axis.
+description: |
+  Rotate the region of a completed standalone sketch around an axis lying in its plane. The sketch must contain one closed profile. For a shifted sketch plane, specify an AxisLine whose normal coordinate matches the sketch offset, including any parameter relationship.
+
+  **Sweep.** Angle is the total positive rotation in degrees, up to 360. With sym=True, half the requested angle is swept in each direction.
+
+  An unnamed and untransformed revolve can be applied directly to a body with + to add material or - to remove it. The original applied revolve can subsequently be selected as a feature pattern source within the supported histories.
+usage:
+  - description: Turn a cylinder around X.
+    code: |
+      from cbpf import Axis, Plane, Rectangle2D, Sketch
+
+      with Sketch("Radial", plane=Plane.XZ) as profile:
+          Rectangle2D(10, 4).move(x=5, y=2)
+      model = profile.revolve(axis=Axis.X, name="Turned")
+parameters:
+  - {name: axis, type: "Axis | AxisLine", kind: keyword-only, description: Coplanar owner-local axis.}
+  - {name: angle, type: Scalar, kind: keyword-only, default: 360, unit: deg, description: Positive total sweep.}
+  - {name: sym, type: bool, kind: keyword-only, default: false, description: Sweep equally to both sides.}
+  - {name: name, type: "str | None", kind: keyword-only, default: null, description: New standalone body label.}
+returns: Shape
+return_description: The revolved solid.
+examples:
+  - name: Turned cylinder
+    file: examples/revolve_cylinder/model.py
+    expected_file: examples/revolve_cylinder/expected-ir.yml
