@@ -161,3 +161,14 @@ rejected revised Shape.on wording because two existing assertions
 expect literal sentences for an unsupported target and the absence of
 an implicit Boolean operation. Retain the asserted wording, which is
 compatible with the revised explanation; no test change is needed.
+
+## Sketches and planar contour operations
+
+Review the twelve Sketch entries and four Shape2D contour entries.
+Explain sketch lifetime, coordinate systems, body references, open
+chains, pattern count and spacing limits, suppression, fixed initial
+profile selection, and independent contour transformations. Review the
+public sketch, contour and pattern validation implementations. Distinguish
+unsupported cases from cases not yet verified. The candidate contains 116
+revised entries of 184 non-category files; 68 remain. All final page and
+qualification checks remain required.
