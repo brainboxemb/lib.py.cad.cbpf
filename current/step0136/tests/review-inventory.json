@@ -3917,6 +3917,15 @@
   {
     "owner": "unit.frontend",
     "scope": "source",
+    "source": "tests/unit/frontend/test_cadmath.py",
+    "line": 91,
+    "test": "test_no_legacy_numeric_snapshot_alias",
+    "contract": "Given: The public CBPF facade.\nWhen: Inspect its attributes and exported names.\nThen: The obsolete pv alias is absent from both.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.frontend",
+    "scope": "source",
     "source": "tests/unit/frontend/test_compensation.py",
     "line": 32,
     "test": "test_compensation_arithmetic",
@@ -7868,42 +7877,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_parameter_publication.py",
-    "line": 9,
-    "test": "test_derived_and_private_values_keep_dependencies",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_parameter_publication.py",
-    "line": 26,
-    "test": "test_explicit_dependent_and_alias_identity",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_parameter_publication.py",
-    "line": 37,
-    "test": "test_dimensioned_constant_alias_is_not_an_input",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_parameter_publication.py",
-    "line": 46,
-    "test": "test_authoring_guide_examples_are_executable",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_parameter_sketch_move.py",
     "line": 8,
     "test": "test_parametric_sketch_entity_move",
@@ -7916,33 +7889,6 @@
     "source": "tests/unit/test_parameter_sketch_move.py",
     "line": 21,
     "test": "test_independent_rectangle_move_retains_corner_dependency",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_parameters.py",
-    "line": 15,
-    "test": "test_preprocessor_keeps_ordinary_python_scopes",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_parameters.py",
-    "line": 50,
-    "test": "test_preprocessor_evaluates_rhs_once",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_parameters.py",
-    "line": 64,
-    "test": "test_no_legacy_numeric_snapshot_alias",
     "contract": "",
     "documentation_status": "legacy-pending"
   },
@@ -8313,87 +8259,6 @@
     "line": 75,
     "test": "test_legacy_revolve_history_indices_follow_cuts_before_joins",
     "contract": "Given: A direct authored revolve join after an earlier Boolean cut.\nWhen: Select either exact applied operation for a pattern.\nThen: Preserve the legacy cuts-first indices, not chronological offsets.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_root_parameter_binding.py",
-    "line": 11,
-    "test": "test_defaults_overrides_and_helpers",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_root_parameter_binding.py",
-    "line": 28,
-    "test": "test_existing_parameter_identity",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_root_parameter_binding.py",
-    "line": 42,
-    "test": "test_ordinary_bare_call_and_private_arguments",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_root_parameter_binding.py",
-    "line": 59,
-    "test": "test_arguments_and_root_called_once",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_root_parameter_binding.py",
-    "line": 75,
-    "test": "test_root_diagnostics",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_root_parameter_binding.py",
-    "line": 115,
-    "test": "test_invalid_root",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_root_parameter_binding.py",
-    "line": 122,
-    "test": "test_decorated_functions_are_not_rewritten",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_root_parameter_binding.py",
-    "line": 133,
-    "test": "test_imported_public_function_is_not_a_parameterized_root",
-    "contract": "Given: A public CBPF factory implemented as an ordinary function.\nWhen: Compile an explicit model assignment using literal arguments.\nThen: Preserve the literal geometry instead of binding its signature.",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_root_parameter_binding.py",
-    "line": 146,
-    "test": "test_imported_user_function_retains_parameter_binding",
-    "contract": "Given: A separately imported ordinary model-author function.\nWhen: Compile it as the explicit model root.\nThen: Publish only its authored editable argument.",
     "documentation_status": "legacy-pending"
   },
   {
@@ -9236,6 +9101,60 @@
   {
     "owner": "integration.source",
     "scope": "source",
+    "source": "tests/integration/source/test_parameter_publication.py",
+    "line": 19,
+    "test": "test_preprocessor_keeps_ordinary_python_scopes",
+    "contract": "Given: A script with editable inputs, derived values and ordinary Python scopes.\nWhen: Parse, preprocess and execute the script with the parameter binder.\nThen: Six candidates are found; derived values, constants and local values retain the asserted types and values.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_parameter_publication.py",
+    "line": 58,
+    "test": "test_preprocessor_evaluates_rhs_once",
+    "contract": "Given: An assignment whose right-hand side records each invocation.\nWhen: Preprocess and execute the assignment.\nThen: The callable runs once and the editable width evaluates to 12.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_parameter_publication.py",
+    "line": 76,
+    "test": "test_derived_and_private_values_keep_dependencies",
+    "contract": "Given: A model with aliases, derived dimensions and a numeric snapshot.\nWhen: Load the public model source.\nThen: Only size_mm is published; the box dimensions evaluate to 50, 25 and 5.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_parameter_publication.py",
+    "line": 97,
+    "test": "test_explicit_dependent_and_alias_identity",
+    "contract": "Given: An independent size and an explicitly named dependent parameter with an alias.\nWhen: Load the public model source.\nThen: Publish size_mm and radius_mm once each.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_parameter_publication.py",
+    "line": 112,
+    "test": "test_dimensioned_constant_alias_is_not_an_input",
+    "contract": "Given: A 10 cm uppercase constant assigned to a lowercase dimension name.\nWhen: Load a box using the alias.\nThen: No editable parameter is published and the length is 100 mm.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_parameter_publication.py",
+    "line": 125,
+    "test": "test_authoring_guide_examples_are_executable",
+    "contract": "Given: The Python examples in the model authoring guide and their expected parameter sets.\nWhen: Load every example through Forge.\nThen: Each has the stated parameter names and exactly one model object.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
     "source": "tests/integration/source/test_parameter_translation.py",
     "line": 17,
     "test": "test_function_roles_and_native_expressions",
@@ -9303,6 +9222,87 @@
     "line": 22,
     "test": "test_persistent_native_roles_and_failure_cleanup",
     "contract": "Given: A controlled native adapter and worker evidence tree.\nWhen: Reuse build, reopen separately, fail a phase, and request isolation.\nThen: Reset and trace ownership are per case, roles are independent,\n      failures retire the role, and isolated mode always closes.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_root_parameter_binding.py",
+    "line": 11,
+    "test": "test_defaults_overrides_and_helpers",
+    "contract": "Given: A root function with positional-only, default and keyword-only dimensions and a helper.\nWhen: Load a model calling it with explicit width and height.\nThen: Publish width 80, wall 3 and height 15.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_root_parameter_binding.py",
+    "line": 32,
+    "test": "test_existing_parameter_identity",
+    "contract": "Given: An editable outer dimension passed directly and as a derived expression.\nWhen: Load the explicit root call.\nThen: Publish only outer_mm at 60 and evaluate the height to 30.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_root_parameter_binding.py",
+    "line": 50,
+    "test": "test_ordinary_bare_call_and_private_arguments",
+    "contract": "Given: A root-like function with editable, private, constant and label arguments.\nWhen: Load a bare call, then an explicitly assigned call.\nThen: The bare call publishes nothing; the assigned call publishes only width_mm.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_root_parameter_binding.py",
+    "line": 71,
+    "test": "test_arguments_and_root_called_once",
+    "contract": "Given: A root and argument function recording their calls.\nWhen: Load the explicit model assignment.\nThen: The script observes one argument call followed by one root call; the parameter is 40.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_root_parameter_binding.py",
+    "line": 91,
+    "test": "test_root_diagnostics",
+    "contract": "Given: A root with a used width, numeric snapshot depth and unused dimension.\nWhen: Load the model and inspect captured diagnostics.\nThen: Only width is published; the snapshot and unused-parameter messages are retained.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_root_parameter_binding.py",
+    "line": 135,
+    "test": "test_invalid_root",
+    "contract": "Given: Five source inputs with invalid root signatures, arguments, names or assignments.\nWhen: Load each source and capture the error.\nThen: The expected diagnostic code and a source location are present.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_root_parameter_binding.py",
+    "line": 146,
+    "test": "test_decorated_functions_are_not_rewritten",
+    "contract": "Given: A decorated function with a default dimension.\nWhen: Load an explicit model assignment calling it.\nThen: No editable parameters are published.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_root_parameter_binding.py",
+    "line": 161,
+    "test": "test_imported_public_function_is_not_a_parameterized_root",
+    "contract": "Given: A public CBPF factory implemented as an ordinary function.\nWhen: Compile an explicit model assignment using literal arguments.\nThen: Preserve the literal geometry instead of binding its signature.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_root_parameter_binding.py",
+    "line": 174,
+    "test": "test_imported_user_function_retains_parameter_binding",
+    "contract": "Given: A separately imported ordinary model-author function.\nWhen: Compile it as the explicit model root.\nThen: Publish only its authored editable argument.",
     "documentation_status": "documented"
   },
   {
