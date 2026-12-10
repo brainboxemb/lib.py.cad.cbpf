@@ -1,0 +1,26 @@
+id: booleans.cut2d
+name: Cut 2D
+form: binary
+operators: ["-"]
+summary: Subtract one planar region from another.
+description: |
+  Use - to remove the area of the right planar profile from the left profile. For example, subtracting a centered 20 mm diameter circle from a 60 × 40 mm rectangle defines a rectangular region with a circular opening.
+
+  Use independent profiles rather than entities inside an active Sketch. The operands remain unchanged. The result describes the planar material relationship, which is evaluated when extruded within the supported profile cases.
+usage:
+  - description: Combine independent planar profiles.
+    code: |
+      from cbpf import Circle2D, Rectangle2D
+
+      rectangle = Rectangle2D(60, 40)
+      circle = Circle2D(d=20)
+      model = rectangle - circle
+parameters:
+  - {name: a, type: Shape2D, description: Left planar operand.}
+  - {name: b, type: Shape2D, description: Right planar operand.}
+returns: Shape2D
+return_description: An independent planar region definition.
+examples:
+  - name: Cut 2D
+    file: examples/cut2d/model.py
+    expected_file: examples/cut2d/expected-ir.yml

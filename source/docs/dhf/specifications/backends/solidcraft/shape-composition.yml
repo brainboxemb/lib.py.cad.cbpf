@@ -1,0 +1,29 @@
+backend: solidcraft
+specifications:
+  - id: BKS-SC-SHAPE-SPLIT-CUT
+    title: Cut a rectangular solid into two solids
+    realizes: [SPEC-SHAPE-CUT-INTERSECT]
+    statement: >-
+      SolidCraft supports a rectangular through-cut that separates one
+      Box into two closed solids. Return both measured solids. This
+      does not establish support for arbitrary subsequent operations
+      on multi-solid results. A disjoint intersection is not a
+      qualified successful empty result.
+  - id: BKS-SC-SHAPE-TOP-SELECTION
+    title: Resolve the selected planar support
+    realizes: [SPEC-SHAPE-COMPOSITE-TOP, SPEC-SHAPE-REFERENCE-OWNER]
+    statement: >-
+      Select from observed planar faces of the exact receiving solid.
+      Match the outward normal in the authored local frame and compare
+      the projected plane positions for a local top reference. Reject
+      missing observations or tied highest faces. Do not infer the
+      support plane from the authored bounding box.
+  - id: BKS-SC-SHAPE-TOP-ATTACHMENT
+    title: Attach to the exact joined receiver
+    realizes: [SPEC-SHAPE-PLACE-ON, SPEC-SHAPE-TOP-OFFSET-EDIT]
+    statement: >-
+      For supported composite top placement, resolve the existing receiving
+      solid in the same model or component. Join the placed child to that solid.
+      Preserve supported symbolic tangent offsets in the saved SolidCraft
+      model. Do not substitute an unrelated solid or fall back to a
+      numeric frame when the required support is unavailable.

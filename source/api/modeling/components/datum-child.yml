@@ -1,0 +1,22 @@
+id: components.datum-child
+name: datum
+form: method
+receiver: child
+summary: Select a cardinal datum on a specific final body.
+description: |
+  Choose one of Anchor.TOP, BOTTOM, LEFT, RIGHT, FRONT or BACK to identify a reference on the final body. If the component contains one final body, no body name is needed. Otherwise supply the unique local body name.
+
+  The returned OccurrenceDatum identifies the exact body and occurrence path, including any nested assembly members. It does not depend on automatically generated CAD names or a guessed assembly bounding box. Use this reference for geometric placement with align or on.
+usage:
+  - description: Select or position an exact component occurrence datum.
+    code: |
+      datum = group.child("Base").datum(Anchor.TOP)
+parameters:
+  - {name: anchor, type: Anchor, description: Cardinal reference direction on the selected body.}
+  - {name: body, type: "str | None", kind: keyword-only, default: null, description: Unique final body name if more than one body exists.}
+returns: OccurrenceDatum
+return_description: A datum reference to the selected body and occurrence path.
+examples:
+  - name: Nested assembly placement
+    file: examples/assembly_alignment/model.py
+    expected_file: examples/assembly_alignment/expected-ir.yml

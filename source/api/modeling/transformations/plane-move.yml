@@ -1,0 +1,25 @@
+id: transformations.plane-move
+name: move
+form: method
+receiver: plane
+summary: Translate a plane along the owning X, Y and Z axes.
+description: |
+  Translate the plane by the specified X, Y and Z distances in millimeters, measured in the owning coordinate system. These are not the axes of a rotated plane. Translation does not change the plane's orientation. Each omitted distance is zero.
+
+  The result is a new construction plane; the original is unchanged. Use numbers or parameter expressions. Successive translations are added, and the plane can be reused for several sketches.
+usage:
+  - description: Define a reusable translated and rotated sketch support.
+    code: |
+      from cbpf import Plane
+
+      plane = Plane.XY.move(z=20).rotate(x=30)
+parameters:
+  - {name: x, type: PlaneArgument, default: 0, unit: mm, description: Translation along the owning X axis.}
+  - {name: y, type: PlaneArgument, default: 0, unit: mm, description: Translation along the owning Y axis.}
+  - {name: z, type: PlaneArgument, default: 0, unit: mm, description: Translation along the owning Z axis.}
+returns: ConstructionPlane
+return_description: A new reusable construction plane.
+examples:
+  - name: Reusable angled sketch support
+    file: examples/reusable_construction_plane/model.py
+    expected_file: examples/reusable_construction_plane/expected-ir.yml
