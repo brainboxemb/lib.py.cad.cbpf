@@ -174,3 +174,20 @@ import the adapter lazily. The real candidate-render proof denies the
 new trusted adapter and Git write module imports in addition to the claim
 reader. Keep all Git-origin tests, artifact protocol, authority, job
 commands and freshness checks. No change to the publication sequence.
+
+## Twelfth bounded implementation slice — data-driven example previews
+
+Maintainer direction 2026-12-10: example counts, identities and preview
+variants must be discovered, not enumerated in Pages. The current generator
+only attaches secondary previews to configured_body and requires two named
+files. The configuration qualification already writes previews named
+preview-<row>.png for several models. Discover all matching direct-child
+preview artifacts for each declared example in the exact build inventory,
+ordered by filename. Do not infer a verification relationship, inspect
+other examples' artifacts or require a particular number of variants.
+Keep the primary preview, drawing exports, links, schema and routes unchanged.
+Add a focused test with arbitrary example and variant names, one variant,
+multiple variants, absent variants and unrelated/nested artifacts. Qualify
+Pages and preview rendering at the exact candidate revision. Investigate
+legacy root-example artifact identity separately before removing its mapping;
+accepted historical snapshots and old artifact layouts must remain readable.
