@@ -8,13 +8,13 @@ Claim this single slot using the pr-output label on an open PR.
 
 Claim status: **waiting**
 
-Evidence revision: `1ab5ee6aed00954b66cb8ee915fa4f9faaa3e95b`
+Evidence revision: `64de965cc509a4ca0748d315344dcd76733c69b0`
 
 Owner: [PR #846](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/846)
 
-Head: `606bd85aed1e3880f0ae5f4ec6b0120e26551b0b`
+Head: `67321d231eb56e76c1be89e6c7ad48498a64cc6d`
 
-Tested merge revision: `0d606f317b68848193cd09efb4aa6416efca9908`
+Tested merge revision: `140611136efc2591871ffb0130c7aa56cab1c9ed`
 
 No current candidate evidence is published.
 
