@@ -12,7 +12,8 @@ from cbpf.forge import Forge
 def test_dimensioned_constant_pattern_count():
     """Given: A fixed 100 mm pitch and an editable 250 mm length.
     When: Load a box pattern and translate its parameters.
-    Then: Only length and count are editable; count is two and its expression retains the pitch.
+    Then: Only length and count are editable; count is two and its expression
+          retains the pitch.
     """
     model = Forge().load_model(
         "from cbpf import Box, Parameter, cadmath\n"
