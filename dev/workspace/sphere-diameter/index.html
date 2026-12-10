@@ -10,16 +10,16 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Sphere by diameter – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/sphere_diameter/model.py
 from cbpf import Sphere Sphere(d=20) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;radius&#34;: 10, &#34;type&#34;: &#34;sphere&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0136 · passed (adopted)
-Source revision: 6327d9855773593886a6780d7fa180ab93bd1bbd
-Original execution: 95a65ed31e8e61020e85e3ebc6528e119d164d13 · Adoption evidence.
+Qualification context step0137 · passed (adopted)
+Source revision: 6472617111f28d1b7ea42b2caa8f0d01824bbabe
+Original execution: 95569a31b47a048f145070721e1007da04a92c82 · Adoption evidence.
 Related record Overview API Reference Sphere Create a spherical solid with a selectable origin.
 Sphere(radius=None, *, r=None, d=None, anchor=Anchor.CENTER, name=None)
 Create a sphere centered on the local XYZ origin with a finite positive radius in millimeters. Supply exactly one of legacy radius (positional or keyword), r or d. Sphere(10), Sphere(radius=10), Sphere(r=10) and Sphere(d=20) are equivalent. No change to positional semantics. Anchor selects a bounds datum, which may be outside the curved surface. The sphere has no orientation axis. Dimensions may be literal or symbolic with any constructor anchor. The selected bounds datum remains invariant when editable dimensions change; native coordinates preserve the dimension dependencies. Parameters radius · Scalar | None (mm) Legacy positional or keyword radius, finite and positive. r · Scalar | None (mm) Positive radius; alternative to radius and d. d · Scalar | None (mm) Positive diameter; alternative to radius and r. anchor · Anchor | str Bounds datum placed at the local origin. name · str | None Optional authored body name. Full API Reference
@@ -291,6 +291,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Simple box
             
           
@@ -385,6 +387,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
         
       
         
+          
+            
           
             
           
@@ -929,6 +933,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               profile_grid_exclude
             
           
@@ -1298,6 +1304,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Named polygon
+            
+          
+            
+              Positioned cylinder
             
           
             
@@ -1671,6 +1681,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               round boss
             
           
@@ -1916,6 +1928,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Mirror an asymmetric body
+            
+          
             
           
             
@@ -2412,6 +2426,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
+            
+          
         
       
         
@@ -2618,6 +2634,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Ordered occurrence placement
+            
+          
             
           
             
@@ -3009,6 +3027,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Rotate the same body using axis and angle
             
           
@@ -3292,6 +3312,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               on top
+            
+          
             
           
             
@@ -3734,9 +3756,13 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
+            
+          
         
       
         
+          
+            
           
             
           
@@ -4061,6 +4087,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
         
       
         
+          
+            
           
             
           
@@ -4866,9 +4894,9 @@ Sphere(d=20)
     No native files are linked in this projection.
   
   Qualification context
-  step0136 · passed (adopted)
-  Source revision: 6327d9855773593886a6780d7fa180ab93bd1bbd
-  Original execution: 95a65ed31e8e61020e85e3ebc6528e119d164d13 · Adoption evidence.
+  step0137 · passed (adopted)
+  Source revision: 6472617111f28d1b7ea42b2caa8f0d01824bbabe
+  Original execution: 95569a31b47a048f145070721e1007da04a92c82 · Adoption evidence.
   
 
 
@@ -4936,35 +4964,35 @@ change; native coordinates preserve the dimension dependencies.
 
 	<meta itemprop="name" content="Sphere by diameter">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/sphere_diameter/model.py
 from cbpf import Sphere Sphere(d=20) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;radius&#34;: 10, &#34;type&#34;: &#34;sphere&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0136 · passed (adopted)
-Source revision: 6327d9855773593886a6780d7fa180ab93bd1bbd
-Original execution: 95a65ed31e8e61020e85e3ebc6528e119d164d13 · Adoption evidence.
+Qualification context step0137 · passed (adopted)
+Source revision: 6472617111f28d1b7ea42b2caa8f0d01824bbabe
+Original execution: 95569a31b47a048f145070721e1007da04a92c82 · Adoption evidence.
 Related record Overview API Reference Sphere Create a spherical solid with a selectable origin.
 Sphere(radius=None, *, r=None, d=None, anchor=Anchor.CENTER, name=None)
 Create a sphere centered on the local XYZ origin with a finite positive radius in millimeters. Supply exactly one of legacy radius (positional or keyword), r or d. Sphere(10), Sphere(radius=10), Sphere(r=10) and Sphere(d=20) are equivalent. No change to positional semantics. Anchor selects a bounds datum, which may be outside the curved surface. The sphere has no orientation axis. Dimensions may be literal or symbolic with any constructor anchor. The selected bounds datum remains invariant when editable dimensions change; native coordinates preserve the dimension dependencies. Parameters radius · Scalar | None (mm) Legacy positional or keyword radius, finite and positive. r · Scalar | None (mm) Positive radius; alternative to radius and d. d · Scalar | None (mm) Positive diameter; alternative to radius and r. anchor · Anchor | str Bounds datum placed at the local origin. name · str | None Optional authored body name. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="774">
+	<meta itemprop="wordCount" content="776">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Sphere by diameter">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter TaperedBox example Torus OvalTube example RectTube example Tube example Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile profile_grid_exclude profile_grid_select RegularPolygon2D Individual native corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges extrude_cut extrude_intersection extrude_interval extrude_negative extrude_positive extrude_symmetric extrude_tube extrude_union extrude_xz Countersink on negative extrusion bottom Native planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition hole_counterbore hole_countersink hole_simple hole_threaded Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Mirror sketch curves with native symmetry constraints. Create an associative rectangular sketch pattern. Editable compensated dimensions Dimensioned constant in native pattern count and spacing Post-construction length Post-construction length Editable centered box Native mathematical dependencies Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Native Hinge Linked native Hinge Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Parametric bottom anchor (consumer regression) Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional native cut Editable sheet blank Contour flange Edge flange Native fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/sphere_diameter/model.py
 from cbpf import Sphere Sphere(d=20) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;radius&#34;: 10, &#34;type&#34;: &#34;sphere&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0136 · passed (adopted)
-Source revision: 6327d9855773593886a6780d7fa180ab93bd1bbd
-Original execution: 95a65ed31e8e61020e85e3ebc6528e119d164d13 · Adoption evidence.
+Qualification context step0137 · passed (adopted)
+Source revision: 6472617111f28d1b7ea42b2caa8f0d01824bbabe
+Original execution: 95569a31b47a048f145070721e1007da04a92c82 · Adoption evidence.
 Related record Overview API Reference Sphere Create a spherical solid with a selectable origin.
 Sphere(radius=None, *, r=None, d=None, anchor=Anchor.CENTER, name=None)
 Create a sphere centered on the local XYZ origin with a finite positive radius in millimeters. Supply exactly one of legacy radius (positional or keyword), r or d. Sphere(10), Sphere(radius=10), Sphere(r=10) and Sphere(d=20) are equivalent. No change to positional semantics. Anchor selects a bounds datum, which may be outside the curved surface. The sphere has no orientation axis. Dimensions may be literal or symbolic with any constructor anchor. The selected bounds datum remains invariant when editable dimensions change; native coordinates preserve the dimension dependencies. Parameters radius · Scalar | None (mm) Legacy positional or keyword radius, finite and positive. r · Scalar | None (mm) Positive radius; alternative to radius and d. d · Scalar | None (mm) Positive diameter; alternative to radius and r. anchor · Anchor | str Bounds datum placed at the local origin. name · str | None Optional authored body name. Full API Reference
@@ -5749,6 +5777,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="root-model">Simple box</option>
             
           
@@ -5843,6 +5873,8 @@ No explicit example-to-verification evidence link in this projection.">
         </optgroup>
       
         <optgroup label="Transformations">
+          
+            
           
             
           
@@ -6387,6 +6419,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="profile-grid-exclude">profile_grid_exclude</option>
             
           
@@ -6756,6 +6790,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="polygon">Named polygon</option>
+            
+          
+            
+              <option value="positioned-revolve">Positioned cylinder</option>
             
           
             
@@ -7129,6 +7167,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="round-boss">round boss</option>
             
           
@@ -7374,6 +7414,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="mirror-shape">Mirror an asymmetric body</option>
+            
+          
             
           
             
@@ -7870,6 +7912,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
           
+            
+          
         </optgroup>
       
         <optgroup label="Components and assemblies">
@@ -8076,6 +8120,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="occurrence-placement">Ordered occurrence placement</option>
+            
+          
             
           
             
@@ -8467,6 +8513,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="rotate-axis-angle">Rotate the same body using axis and angle</option>
             
           
@@ -8750,6 +8798,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="on-top">on top</option>
+            
+          
             
           
             
@@ -9192,9 +9242,13 @@ No explicit example-to-verification evidence link in this projection.">
           
             
           
+            
+          
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
           
             
           
@@ -9519,6 +9573,8 @@ No explicit example-to-verification evidence link in this projection.">
         </optgroup>
       
         <optgroup label="Drawings">
+          
+            
           
             
           
@@ -10284,7 +10340,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6327d9855773593886a6780d7fa180ab93bd1bbd/examples/sphere_diameter/model.py"><code>examples/sphere_diameter/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/examples/sphere_diameter/model.py"><code>examples/sphere_diameter/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Sphere</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">Sphere</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
@@ -10324,9 +10380,9 @@ No explicit example-to-verification evidence link in this projection.">
     <p>No native files are linked in this projection.</p>
   
   <h2>Qualification context</h2>
-  <p>step0136 · passed (adopted)</p>
-  <p>Source revision: <code>6327d9855773593886a6780d7fa180ab93bd1bbd</code></p>
-  <p>Original execution: <code>95a65ed31e8e61020e85e3ebc6528e119d164d13</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/83c8df2e0120916a37d58598d18e41f655245e3d/current/step0136/adoption.json">Adoption evidence</a>.</p>
+  <p>step0137 · passed (adopted)</p>
+  <p>Source revision: <code>6472617111f28d1b7ea42b2caa8f0d01824bbabe</code></p>
+  <p>Original execution: <code>95569a31b47a048f145070721e1007da04a92c82</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a09761d4cd2c7327afd866844aea206d13e7fe20/current/step0137/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -10499,7 +10555,7 @@ change; native coordinates preserve the dimension dependencies.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.65df11954a99053aae9dec725b580e1ff55441ab20859b762214420ba3746fbe.js" integrity="sha256-Zd8RlUqZBTqunexyW1gOH/VUQasghZt2IhRCC6N0b74="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.7f2a4abad6004fd29a0ae948111fe365241a1c4a3f1f853767cfa611558522a5.js" integrity="sha256-fypKutYAT9KaCulIER/jZSQaHEo/H4U3Z8&#43;mEVWFIqU="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
