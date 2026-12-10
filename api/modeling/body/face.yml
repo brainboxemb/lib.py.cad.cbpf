@@ -1,22 +1,17 @@
 id: body.face
 name: face
 form: method
-summary: Select an actual planar cardinal or shell-relative surface.
+summary: Select a planar face of a body.
 description: |
-  Return a neutral reference to the exact Shape snapshot, not a native
-  face index or a bounds datum. Resolution requires one planar match
-  in the owning component frame. Ambiguous and missing matches fail. Unlike
-  a local TOP datum (body.top), this selector does not choose the highest
-  of multiple parallel faces.
-  Use as Sketch(plane=plate.face(Faces.TOP)) for exact native attachment.
-  After an inward shell, INNER_* identifies the offset of the original
-  source face, OUTER_* its surviving exterior, and RIM_* the opening rim.
-  These require observed exact native lineage; missing or changed lineage
-  fails rather than falling back to an arbitrary parallel face.
+  Select a planar face by its outward direction in the owning component's coordinate system, or by its relationship to an earlier shell operation. The result is a Face reference to the particular body version, not a bounding-box point or a CAD face number.
+
+  **Cardinal faces.** A standard Faces selector requires one matching planar face. Missing or ambiguous matches are rejected. Unlike body.top, face(Faces.TOP) does not choose the highest of several parallel faces. Use the reference as the support for a sketch, for example Sketch(plane=plate.face(Faces.TOP)).
+
+  **Shell surfaces.** INNER_* selects the offset surface of the corresponding original face; OUTER_* selects its surviving exterior surface; RIM_* selects the opening rim. The relationship to the original face must still be identifiable in SolidCraft. Missing or changed relationships are rejected rather than selecting another parallel face.
 parameters:
-  - {name: selector, type: Faces, description: Cardinal outward normal or explicit shell-relative lineage.}
+  - {name: selector, type: Faces, description: Outward face direction or a shell surface selector.}
 returns: Face
-return_description: An unresolved native topology reference.
+return_description: A face reference resolved when the model is evaluated.
 usage:
   - description: Select the top of a moved plate.
     code: |
@@ -28,6 +23,6 @@ examples:
   - name: Face-attached through cut
     file: examples/face_through/model.py
     expected_file: examples/face_through/expected-ir.yml
-  - name: Native planar face selection
+  - name: Planar face selection
     file: examples/face_selection/model.py
     expected_file: examples/face_selection/expected-ir.yml

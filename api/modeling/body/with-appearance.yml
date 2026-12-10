@@ -1,10 +1,11 @@
 id: body.with-appearance
 name: with_appearance
 form: method
-summary: Set an independent final-body display color.
+summary: Set the display color of a completed body.
 description: |
-  Apply an opaque RGB hex color without modifying physical material or geometry.
-  Apply after geometry; explicit appearance wins over the material default.
+  Assign an opaque RGB color using a hexadecimal string such as "#B80D0A". Apply the appearance after the modeling operations.
+
+  An explicitly assigned appearance overrides the material's default color. The physical material, density and body geometry remain unchanged.
 usage:
   - description: Color a body red.
     code: |

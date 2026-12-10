@@ -1,13 +1,13 @@
 id: body.rename
 name: rename
 form: method
-summary: Change the authored and native body name.
+summary: Assign a new name to a body.
 description: |
-  Return a new immutable handle with a different name. Within authoring
-  contexts the new handle replaces the source among final roots. Assign
-  the result when using it in subsequent Python expressions.
+  Return a body with the specified nonempty name and unchanged geometry. The corresponding SolidCraft body name changes when the model is evaluated.
+
+  Inside a model-building context, the renamed body replaces the source among the final bodies. Assign the returned value to a variable if it is needed in subsequent Python expressions.
 usage:
-  - description: Rename a body and use its new handle.
+  - description: Rename a body and retain the result.
     code: |
       from cbpf import Box
 

@@ -1,10 +1,11 @@
 id: body.with-material
 name: with_material
 form: method
-summary: Assign a physical material to the final body.
+summary: Assign a physical material to a completed body.
 description: |
-  Define a design-owned material with fixed density and optional default color.
-  Apply after geometry. Explicit body appearance overrides the material color.
+  Define the material of the body by its name and positive density in grams per cubic centimeter. An optional opaque RGB hexadecimal color specifies the material's default appearance.
+
+  Apply the material after the modeling operations. An explicit body appearance takes precedence over the material color. The geometry is unchanged.
 usage:
   - description: Assign PETG to a body.
     code: |
@@ -12,8 +13,8 @@ usage:
 
       body = Box(20, 10, 5).with_material("PETG prototype", density_g_cm3=1.27)
 parameters:
-  - {name: name, type: str, description: Design-owned material name.}
-  - {name: density_g_cm3, type: float, kind: keyword-only, description: Density in g/cm³.}
+  - {name: name, type: str, description: Name of the material.}
+  - {name: density_g_cm3, type: float, kind: keyword-only, description: Positive density in g/cm³.}
   - {name: color, type: "str | None", kind: keyword-only, default: null, description: Optional opaque RGB hex color.}
 returns: Shape
 return_description: A new shape with unchanged geometry.
