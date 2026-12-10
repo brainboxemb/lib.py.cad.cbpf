@@ -385,9 +385,8 @@ def test_current_reader_distinguishes_creators_and_receivers(
     assert "Shape2D / Named Geometry" in named
     assert "Shape 2D" not in planar
     assert "Shape 2D" not in named
-    assert 'title: "Shape 2D"' in (
-        tmp_path / "history/api/shape2d/_index.md"
-    ).read_text()
+    historical_planar = (tmp_path / "history/api/shape2d/_index.md").read_text()
+    assert 'title: "Shape 2D"' in historical_planar
     assert "[Component](components/)" in root
     assert "[Components](components/)" not in root
     assert "[Drawing](drawings/)" in root
