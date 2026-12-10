@@ -16,7 +16,7 @@ authoritative documents and live work records relevant to your task.
 | Understand how CI works | [CI flow and execution](dhf/architecture/development.md#continuous-integration-ci) |
 | Understand what is tested and why | [Test architecture](dhf/architecture/testing.md) and [traceability](dhf/architecture/traceability.md) |
 | Develop, test and verify Forge | [Fundamentals](dhf/architecture/fundamentals.md), [developer workflow](dhf/architecture/development.md), [development policy](dhf/architecture/development-policy.md) |
-| Understand the software architecture | [Architecture](dhf/architecture/README.md) |
+| Understand the repository and software architecture | [Repository architecture](dhf/architecture/orientation.md), [software architecture](dhf/architecture/software-architecture.md) |
 | Understand what Forge must do | [Functional specifications](dhf/specifications/) |
 | Author or review a test | [Test architecture](dhf/architecture/testing.md), [traceability](dhf/architecture/traceability.md), and [verification authoring](dhf/verification/authoring.md) |
 | Review constraints and deferred risks | [Design impact](dhf/risks/design-impact.md) |
@@ -30,18 +30,8 @@ The current functional specifications, API and architecture must agree; escalate
 
 ## Root layout
 
-| Location | Responsibility |
-| --- | --- |
-| `.github/` | GitHub triggers, job permissions and orchestration |
-| `src/`, `tests/`, `examples/`, `api/` | Product code, verification, examples and public contract |
-| `modules/` | Independent infrastructure owners, each with source, tests and configuration |
-| `site/` | Hugo presentation; not a second contract |
-| `docs/dhf/` | Current controlled engineering documents and historical change records |
-| `docs/notes/` | Active plan, research and archived working records |
-| `AGENTS.md`, `README.md`, `model-authoring.md` | Entry points and model-authoring guide |
-| `design-log.md` | Active milestone design decisions, required by development policy |
-| `ci.yml`, `build.yml`, `qualification.yml`, `runtime.yml`, `composition.yml` | Qualification, selection, runtime and composition configuration |
-| `api-bindings.yml`, `api-concepts.yml`, `pyproject.toml` | API implementation links, concept hierarchy and package configuration |
+The [repository architecture](dhf/architecture/orientation.md#source-layout-and-ownership)
+is the authoritative directory and configuration map.
 
 Do not create a new root report for a change. Update the responsible current
 document; retain historical records in their established archive. A new root

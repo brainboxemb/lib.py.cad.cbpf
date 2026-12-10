@@ -10,7 +10,8 @@ from forge_dev_tools.runtime import prepare
 IMAGE = "ghcr.io/brainboxemb/cad-solidcraft:v0.3.8"
 
 
-def test_reuse_is_job_local_and_preserves_step_evidence(tmp_path, monkeypatch):
+@pytest.mark.parametrize("central", [False, True])
+def test_reuse_is_job_local_and_preserves_step_evidence(tmp_path, monkeypatch, central):
     pull = Mock()
     command = Mock(
         side_effect=[
@@ -24,9 +25,9 @@ def test_reuse_is_job_local_and_preserves_step_evidence(tmp_path, monkeypatch):
     monkeypatch.setattr("forge_dev_tools.runtime.subprocess.check_output", command)
     cache = tmp_path / "cache"
     cache.mkdir()
-    first = _step(tmp_path, "first", IMAGE, "0.50.0")
-    second = _step(tmp_path, "second", IMAGE, "0.50.0")
-    third = _step(tmp_path, "third", IMAGE + "-other", "0.51.0")
+    first = _step(tmp_path, "first", IMAGE, "0.50.0", central=central)
+    second = _step(tmp_path, "second", IMAGE, "0.50.0", central=central)
+    third = _step(tmp_path, "third", IMAGE + "-other", "0.51.0", central=central)
     for step in (first, second, third):
         prepare(step, step, cache=cache)
     assert pull.call_count == 2
@@ -157,10 +158,19 @@ def test_failed_version_does_not_populate_cache(tmp_path, monkeypatch):
     assert not (wrong / "runtime.json").exists()
 
 
-def _step(root: Path, name: str, image: str, version: str) -> Path:
+def _step(
+    root: Path, name: str, image: str, version: str, *, central: bool = False
+) -> Path:
     step = root / name
     step.mkdir()
-    (step / "runtime.yml").write_text(
-        f"image: {image}\nsolidcraft_version: {version}\n", encoding="utf-8"
-    )
+    if central:
+        (step / "ci.yml").write_text(
+            f'schema: 1\nruntimes:\n  solidcraft: {{image: "{image}", '
+            f'version: "{version}"}}\n',
+            encoding="utf-8",
+        )
+    else:
+        (step / "runtime.yml").write_text(
+            f"image: {image}\nsolidcraft_version: {version}\n", encoding="utf-8"
+        )
     return step

@@ -3,6 +3,7 @@
 import re
 import subprocess
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -17,6 +18,46 @@ def documentation_root(step: Path) -> Path:
             raise ValueError("Mixed DHF and legacy documentation sources")
         return dhf
     return docs
+
+
+def runtime_config(step: Path) -> dict[str, dict[str, Any]]:
+    """Read the SCPF runtime mapping or normalize an immutable older layout."""
+    legacy_path = step / "runtime.yml"
+    ci = step / "ci.yml"
+    if ci.is_file():
+        data = yaml.safe_load(ci.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and "runtimes" in data:
+            if legacy_path.exists():
+                raise ValueError("Mixed central and legacy runtime configuration")
+            runtimes = data["runtimes"]
+            if (
+                data.get("schema") != 1
+                or not isinstance(runtimes, dict)
+                or "solidcraft" not in runtimes
+                or not all(isinstance(pin, dict) for pin in runtimes.values())
+            ):
+                raise ValueError("Invalid runtime mapping in ci.yml")
+            solidcraft = runtimes["solidcraft"]
+            if not all(
+                isinstance(solidcraft.get(key), str) and solidcraft[key]
+                for key in ("image", "version")
+            ):
+                raise ValueError("Missing SolidCraft runtime image or version")
+            return runtimes
+    legacy = yaml.safe_load(legacy_path.read_text(encoding="utf-8"))
+    if not isinstance(legacy, dict):
+        raise ValueError("Invalid historical runtime configuration")
+    result = {
+        "solidcraft": {
+            "image": legacy.get("image"),
+            "version": legacy.get("solidcraft_version"),
+            "allowed_paths": legacy.get("solidcraft_allowed_paths", []),
+            "path_policy": legacy.get("solidcraft_path_policy", "connector-env"),
+        }
+    }
+    if "mitcad" in legacy:
+        result["mitcad"] = legacy["mitcad"]
+    return result
 
 
 def active_step_from_config(content: str) -> str:
