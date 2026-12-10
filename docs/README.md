@@ -13,6 +13,7 @@ authoritative documents and live work records relevant to your task.
 
 | Task | Start with |
 | --- | --- |
+| Author a CAD model | [Model authoring](dhf/model-authoring.md) and [public API](../api/) |
 | Understand how CI works | [CI flow and execution](dhf/architecture/development.md#continuous-integration-ci) |
 | Understand what is tested and why | [Test architecture](dhf/architecture/testing.md) and [traceability](dhf/architecture/traceability.md) |
 | Develop, test and verify Forge | [Fundamentals](dhf/architecture/fundamentals.md), [developer workflow](dhf/architecture/development.md), [development policy](dhf/architecture/development-policy.md) |

@@ -80,3 +80,19 @@ the test ID and its ten parameter combinations, choosing the noncoplanar
 Axis.Z for the translated XY case and retaining the oblique Axis.X rejection.
 Align the existing sketch-frame specification and verification wording.
 The new positive tests retain exact origin and direction assertions.
+
+## First complete Ready qualification
+
+Run 48575825408, head 1da93373, base 0f5cc57e, tested merge
+fa255751, completed successfully on 2026-12-10. Static and API checks,
+1397 unit tests, 474 source integration tests, 516 tooling tests and
+547 SolidCraft cases passed. The positioned cylinder and both
+orthogonal direct cut/pattern saved-edit cases passed. The backend
+phase took 155.7 seconds with four workers. Artifact 16419691894
+contains exact qualification evidence.
+
+DEV subsequently advanced to 6327d985 through PR #899 (guide relocation
+and related projection/source tests). The complete diffs are disjoint.
+Synchronize onto that accepted base without modifying the S137 feature
+or tests; qualify the exact new combined tree before owner integration.
+No accepted S137 snapshot or consumer acceptance is claimed yet.

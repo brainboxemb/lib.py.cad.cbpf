@@ -47,4 +47,26 @@ keys or relocate the package merely to match the reference's file count.
 Document the remaining differences and their owners. Broader structural
 migration is not part of this bounded correction.
 
-Status: candidate implementation; exact qualification and rendered verification pending.
+PR #897 passed exact Ready qualification (run 48572625837) and Pages
+(run 48572625862); integrated at 0f5cc57ea2c74ef18685284f07952404f7eb1595.
+Permanent qualification run 48575354155 is independent and still pending
+at the start of this follow-up.
+
+## Root document relocation
+
+Continue the maintainer's root cleanup in #896. Move the existing
+model-authoring guide from the root to docs/dhf/model-authoring.md,
+where it is maintained as one controlled document. Keep public website
+routes and executable examples unchanged. Correct the guide's relative
+source links and remove the obsolete step-baseline label. Use existing
+Pages source lookup and projection; retain older root or step-local guide
+paths only for reading accepted revisions. Reject two competing guide
+sources. Update the existing integration test path, documentation link
+audit, projection tests and rendering tests. No new document hierarchy,
+modeling behavior or qualification gate. Do not edit the parallel
+S137 branch's ci.yml or design-log.md, or the API review's owned files.
+
+Acceptance: root guide absent on the current source, exact examples pass,
+current and historical projections select only their own revision, and
+rendered authoring links point to the exact source. Integrate only after
+the required current-head qualification and preceding permanent run.
