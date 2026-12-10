@@ -19,7 +19,7 @@ def render_reference(
     lines = [
         f"{heading} {section_heading or 'Modeling API'}",
         "",
-        *_provenance(data),
+        *_provenance(data, reader=reader),
     ]
     if reader:
         lines.extend(['{{< forge-anchor "forge-api-reference-marker" "" >}}', ""])
@@ -125,14 +125,10 @@ def render_cheatsheet(
     compact_destinations: dict[str, str] | None = None,
 ) -> str:
     """Render syntax rows; current Pages link to examples in the detailed API."""
-    heading = (
-        "## Syntax {#modeling-cheatsheet}"
-        if compact_destinations is not None
-        else "# Modeling cheatsheet"
-    )
-    lines = [heading, "", *_provenance(data)]
-    current = None
     compact = compact_destinations is not None
+    heading = "## Syntax {#modeling-cheatsheet}" if compact else "# Modeling cheatsheet"
+    lines = [heading, "", *_provenance(data, reader=compact)]
+    current = None
     if compact:
         lines.extend(['{{< forge-anchor "forge-api-cheatsheet-marker" "" >}}', ""])
     table_header = (
@@ -316,10 +312,12 @@ def _type_links(value: str, data: dict[str, Any], geometry_path: str | None) -> 
     return "".join(parts)
 
 
-def _provenance(data: dict[str, Any]) -> list[str]:
-    lines = [f"Snapshot: **{_text(data['step'])}**", ""]
+def _provenance(data: dict[str, Any], *, reader: bool = False) -> list[str]:
+    step_label = "Step" if reader else "Snapshot"
+    source_label = "Source revision" if reader else "Qualified source"
+    lines = [f"{step_label}: **{_text(data['step'])}**", ""]
     if "source_sha" in data:
-        lines.extend([f"Qualified source: `{_text(data['source_sha'])}`", ""])
+        lines.extend([f"{source_label}: `{_text(data['source_sha'])}`", ""])
     if "qualification" in data:
         lines.extend([f"Qualification: **{_text(data['qualification'])}**", ""])
     return lines

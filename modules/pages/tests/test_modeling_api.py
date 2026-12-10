@@ -443,3 +443,33 @@ def test_current_reader_distinguishes_creators_and_receivers(
         anchor = op["id"].replace(".", "-")
         assert root.count(f'forge-anchor "{anchor}"') == 1
         assert f"/#{anchor})" in cheat
+
+@pytest.mark.parametrize(
+    "qualification",
+    [
+        "Source-only candidate preview; no executed test evidence.",
+        "Candidate qualification: failed; not an accepted release.",
+        "passed",
+    ],
+)
+def test_current_api_provenance_does_not_claim_qualified_source(qualification):
+    data = {
+        "step": "step0136",
+        "source_sha": "a" * 40,
+        "qualification": qualification,
+        "operations": [],
+    }
+    for text in (
+        render_reference(data, reader=True),
+        render_cheatsheet(data, compact_destinations={}),
+    ):
+        assert "Step: **step0136**" in text
+        assert f"Source revision: `{data['source_sha']}`" in text
+        assert f"Qualification: **{qualification}**" in text
+        assert "Qualified source:" not in text
+        assert "Snapshot:" not in text
+
+    # Retain the historical presentation; do not rewrite frozen output.
+    for text in (render_reference(data), render_cheatsheet(data)):
+        assert "Snapshot: **step0136**" in text
+        assert f"Qualified source: `{data['source_sha']}`" in text

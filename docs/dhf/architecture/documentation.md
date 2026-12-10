@@ -78,7 +78,9 @@ family page combines expected behavior, canonical API usage, backend
 realization and observed verification; the detailed IDs and evidence remain
 available without making them the main reading experience. Source paths and
 historical evidence must remain revision-bound. Change 0188 owns the visual
-redesign; live publication uses the reviewed trusted renderer.
+redesign. Change 0242 requires each publication lane to generate its own
+site from its exact source revision; the trusted publisher accepts static
+output without interpreting the candidate's documentation.
 
 ## Website presentation ownership (Change 0201)
 

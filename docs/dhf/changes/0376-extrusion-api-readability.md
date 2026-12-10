@@ -310,3 +310,22 @@ unchanged. Inspect the rendered extrusion desktop and mobile layouts.
 Synchronize independent I045 test ownership changes at ef575ea8; no overlap.
 Draft qualification 48503909875 and Pages 48503909824 passed before this
 small reader fix. Require fresh qualification of the resulting revision.
+
+## Candidate reader review after independent producer integration
+
+The candidate artifact 16393756326 (Pages run 48522716901, tested merge
+ef7b730a) is a source-only rendered preview. All 29 API/cheatsheet routes
+were inspected, with 1,343 intra-candidate links resolved and no prohibited
+descriptive term in the visible API text. The 3D primitive groups and
+qualified method names are present. The published TEST site at gh-pages
+da13a0b8 still uses the MAIN renderer: 12 of 13 inspected API category
+routes have two H1s, and the landing page has no reader cards. The candidate
+artifact is not proof of the live TEST cutover; Change 0391 remains open.
+
+The preview labels its source as qualified despite explicitly having no
+executed test evidence (17 API/cheatsheet pages). Use `Step` and `Source
+revision` in the current reader, with the separate existing qualification
+status. Keep the historical labels and output unchanged. Verify source-only,
+failed and passed status text in the existing renderer test. No modeling
+contract or evidence format changes. Synchronize I050 and I051 without
+changing their test ownership or accepted files.

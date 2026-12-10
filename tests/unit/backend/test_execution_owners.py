@@ -403,6 +403,61 @@ def test_reused_prior_faces_reject_foreign_receiver():
         context.session.close()
 
 
+def test_component_rename_reserves_free_physical_name():
+    """Allocate a free physical name for a component body.
+
+    Given: Two occupied names differing by case and a current body named Stock.
+    When: Request Corner or retain Stock through the solid executor.
+    Then: Corner receives suffix (3) and Stock retains its name.
+    """
+    logger = get_logger(__name__)
+    context = ExecutionContext(SolidCraftSession(StubConnector([]), logger), logger)
+    executor = SolidExecutor(
+        context, ShapeTranslator(), SketchExecutor(context, SketchTranslator())
+    )
+    context.completed_body_names.update({"Corner", "corner (2)"})
+    assert executor._available_body_name("Corner", "Stock", {"Stock"}) == "Corner (3)"
+    assert executor._available_body_name("Stock", "Stock", {"Stock"}) == "Stock"
+
+
+def test_component_fallback_checks_exact_native_owner():
+    """Validate body membership against the observed component list.
+
+    Given: A scripted component list containing Corner and Body8 in distinct components.
+    When: Verify the expected body owner through the solid executor.
+    Then: Correct ownership passes; foreign and missing body identities are rejected.
+    """
+
+    class Session:
+        def call(self, name, arguments):
+            assert name == "execute"
+            assert arguments == {"command": "component.list", "params": {}}
+            return {
+                "content": [
+                    {
+                        "type": "text",
+                        "text": json.dumps(
+                            {
+                                "components": [
+                                    {"id": 1, "bodies": ["Corner"]},
+                                    {"id": 2, "bodies": ["Body8"]},
+                                ],
+                            }
+                        ),
+                    }
+                ]
+            }
+
+    context = ExecutionContext(Session(), get_logger(__name__))
+    executor = SolidExecutor(
+        context, ShapeTranslator(), SketchExecutor(context, SketchTranslator())
+    )
+    executor._verify_native_body_owner(2, "Body8")
+    for owner, body in [(1, "Body8"), (2, "Corner"), (2, "Missing")]:
+        with pytest.raises(ForgeError, match="does not belong"):
+            executor._verify_native_body_owner(owner, body)
+
+
 def _exchange(identity, command, params, response):
     return {
         "request": {
