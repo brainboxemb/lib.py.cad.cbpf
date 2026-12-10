@@ -1,0 +1,33 @@
+id: sketch.chain-finish
+name: finish
+form: method
+receiver: chain
+summary: Complete an open sequence of connected segments.
+description: |
+  Complete the chain while its sketch is active. The starting and ending points must be different. No line is added to close the contour.
+
+  The resulting OpenSketchChain can be used after the sketch is completed, for example to define a sheet-metal contour flange.
+usage:
+  - description: Create an open contour flange.
+    code: |
+      from cbpf import Plane, Sketch
+      
+      end_height_mm = 30
+      
+      with Sketch("Contour", plane=Plane.XZ) as sketch:
+          chain = sketch.chain(start=(0, 0))
+          chain.line_to((35, 0))
+          chain.tangent_arc_to((40, 5))
+          chain.line_to((40, end_height_mm))
+          contour = chain.finish()
+      
+      model = contour.contour_flange(
+          distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+      )
+parameters: []
+returns: OpenSketchChain
+return_description: The completed open chain.
+examples:
+  - name: Contour flange
+    file: examples/sheet_contour/model.py
+    expected_file: examples/sheet_contour/expected-ir.yml
