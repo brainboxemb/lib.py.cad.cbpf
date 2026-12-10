@@ -7,7 +7,7 @@ excludeSearch: true
 
 Compose two placed holes into an ordered, reusable drilling intent.
 
-Snapshot **step0136** · passed (adopted)
+Snapshot **step0136** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -46,7 +46,7 @@ Snapshot: **step0136**
 
 Qualified source: `5c8ce232722aed4d46582ffeeebe8c835f01517c`
 
-Qualification: **passed (adopted)**
+Qualification: **passed (stale)**
 
 ### Primitives 3D
 
@@ -345,7 +345,7 @@ Realizes: [`SPEC-HOLE-COMPOSITION-ORDER`](#spec-hole-composition-order), [`SPEC-
 
 **8 verification obligations** · 5 functional specifications · 1 backend specifications
 
-Snapshot: **step0136** · Qualification: **passed (adopted)**
+Snapshot: **step0136** · Qualification: **passed (stale)**
 
 Qualified source: `5c8ce232722aed4d46582ffeeebe8c835f01517c`
 

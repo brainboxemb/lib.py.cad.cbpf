@@ -7,7 +7,7 @@ excludeSearch: true
 
 Create a native linear body or feature pattern.
 
-Snapshot **step0136** · passed (adopted)
+Snapshot **step0136** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -50,7 +50,7 @@ Snapshot: **step0136**
 
 Qualified source: `5c8ce232722aed4d46582ffeeebe8c835f01517c`
 
-Qualification: **passed (adopted)**
+Qualification: **passed (stale)**
 
 ### Features
 
@@ -515,7 +515,7 @@ Realizes: [`SPEC-SOLPAT-COUNT-ONE`](#spec-solpat-count-one)
 
 **31 verification obligations** · 8 functional specifications · 5 backend specifications
 
-Snapshot: **step0136** · Qualification: **passed (adopted)**
+Snapshot: **step0136** · Qualification: **passed (stale)**
 
 Qualified source: `5c8ce232722aed4d46582ffeeebe8c835f01517c`
 

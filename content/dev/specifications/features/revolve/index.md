@@ -7,7 +7,7 @@ excludeSearch: true
 
 Revolve one closed sketch profile around a coplanar axis.
 
-Snapshot **step0136** · passed (adopted)
+Snapshot **step0136** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -45,7 +45,7 @@ Snapshot: **step0136**
 
 Qualified source: `5c8ce232722aed4d46582ffeeebe8c835f01517c`
 
-Qualification: **passed (adopted)**
+Qualification: **passed (stale)**
 
 ### Features
 
@@ -128,7 +128,7 @@ Realizes: [`SPEC-REVOLVE-APPLIED`](#spec-revolve-applied)
 
 **6 verification obligations** · 4 functional specifications · 2 backend specifications
 
-Snapshot: **step0136** · Qualification: **passed (adopted)**
+Snapshot: **step0136** · Qualification: **passed (stale)**
 
 Qualified source: `5c8ce232722aed4d46582ffeeebe8c835f01517c`
 

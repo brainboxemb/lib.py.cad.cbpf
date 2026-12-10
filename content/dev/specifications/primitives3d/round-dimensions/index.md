@@ -7,7 +7,7 @@ excludeSearch: true
 
 Create a centered circle independently or in the active sketch.
 
-Snapshot **step0136** · passed (adopted)
+Snapshot **step0136** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -47,7 +47,7 @@ Snapshot: **step0136**
 
 Qualified source: `5c8ce232722aed4d46582ffeeebe8c835f01517c`
 
-Qualification: **passed (adopted)**
+Qualification: **passed (stale)**
 
 ### Primitives 2D
 
@@ -451,7 +451,7 @@ Realizes: [`SPEC-ROUND-ALIASES`](#spec-round-aliases), [`SPEC-ROUND-SYMBOLIC`](#
 
 **5 verification obligations** · 4 functional specifications · 1 backend specifications
 
-Snapshot: **step0136** · Qualification: **passed (adopted)**
+Snapshot: **step0136** · Qualification: **passed (stale)**
 
 Qualified source: `5c8ce232722aed4d46582ffeeebe8c835f01517c`
 

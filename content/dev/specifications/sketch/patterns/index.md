@@ -7,7 +7,7 @@ excludeSearch: true
 
 Create an associative row of sketch geometry.
 
-Snapshot **step0136** · passed (adopted)
+Snapshot **step0136** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -60,7 +60,7 @@ Snapshot: **step0136**
 
 Qualified source: `5c8ce232722aed4d46582ffeeebe8c835f01517c`
 
-Qualification: **passed (adopted)**
+Qualification: **passed (stale)**
 
 ### Sketch
 
@@ -421,7 +421,7 @@ Realizes: [`SPEC-SKPAT-AUTO-SUPPRESSION`](#spec-skpat-auto-suppression)
 
 **26 verification obligations** · 8 functional specifications · 4 backend specifications
 
-Snapshot: **step0136** · Qualification: **passed (adopted)**
+Snapshot: **step0136** · Qualification: **passed (stale)**
 
 Qualified source: `5c8ce232722aed4d46582ffeeebe8c835f01517c`
 
