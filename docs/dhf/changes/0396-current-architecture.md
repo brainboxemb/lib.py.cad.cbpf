@@ -105,5 +105,9 @@ unmerged until the design summary relocation and its permanent qualification
 are complete. Coordinate the non-overlapping edits to documentation.py and
 existing API tests with the API reader PR #846. Preserve that PR's separately
 reviewed presentation and writing requirements; do not merge it here.
+Replace the historical narration in the existing documentation architecture
+with the actual current source ownership, extraction, publication and agent
+access flow. Keep the existing tool-choice rationale and current limitations.
+No extra document, registry or benchmark.
 Acceptance: unchanged metadata blobs, current and historical extraction,
 composition validation, projection and exact Ready/Pages qualification.
