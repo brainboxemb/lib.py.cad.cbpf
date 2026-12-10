@@ -2,7 +2,7 @@
 title: "Development"
 ---
 
-[Developer workflow](developer/) — change, review and debug the library.
+[Developer documentation](developer/) — architecture, development, tests and evidence.
 
 ## Documentation
 
@@ -30,19 +30,19 @@ title: "Development"
 
 Lane: **Development**
 
-Source revision: `77837d00380bc58b9dafd57c6c14e73ae3040c6f`
+Source revision: `0f5cc57ea2c74ef18685284f07952404f7eb1595`
 
-Evidence revision: `5b0dfa12180d21a1d7b40c9ae360e5ca183852de`
+Evidence revision: `34f6bc4635a8a6184eccc71ac233a13d5e337672`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 
 Latest source step: **step0136**
 
-Original execution: `15c5bfe16557c1fe276ecf785a4b8b830463f839` (adopted evidence; no tests re-executed).
+Original execution: `3ef77197f8120485c744ef0f6cd4c51e842e302d` (adopted evidence; no tests re-executed).
 
 Latest published qualification: **step0136 (current revision)**
 
-Qualified source: `77837d00380bc58b9dafd57c6c14e73ae3040c6f`
+Qualified source: `0f5cc57ea2c74ef18685284f07952404f7eb1595`
 
 History is published independently.
 
