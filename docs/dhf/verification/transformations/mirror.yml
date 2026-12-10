@@ -43,7 +43,7 @@ verifications:
       - "Occurrence placement stays unchanged and reflected local geometry is measured. No mapped existing test proves this independently."
   - id: VER-BMIRROR-DEPENDENT-RESULT
     verifies: [BKS-SC-BMIRROR-HISTORY]
-    owner: unit.legacy
+    owner: unit.backend
     method: "Validate a native remove observation with an exact surviving dependent mirror."
     criteria:
       - "Accept only the known live mirror change; reject unrelated changed, removed or newly created bodies and invalid dependencies."
