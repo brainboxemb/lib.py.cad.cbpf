@@ -374,7 +374,9 @@ def _pin_guide_links(
         if "://" in target or target.startswith("#"):
             return match.group(0)
         relative, separator, fragment = target.partition("#")
-        destination = posixpath.normpath(posixpath.join(posixpath.dirname(path), relative))
+        destination = posixpath.normpath(
+            posixpath.join(posixpath.dirname(path), relative)
+        )
         kind = path_kind(destination)
         if kind is None or destination == ".." or destination.startswith(("../", "/")):
             raise ValueError(f"Missing authored guide link: {path} -> {target}")
