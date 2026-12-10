@@ -7,7 +7,7 @@ excludeSearch: true
 
 Create a native round hollow section.
 
-Snapshot **step0136** · passed (adopted)
+Snapshot **step0136** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -39,7 +39,7 @@ Snapshot: **step0136**
 
 Qualified source: `5140baa470bfa927a6ef4d9ce3c668baf25a367b`
 
-Qualification: **passed (adopted)**
+Qualification: **passed (stale)**
 
 ### Primitives 3D
 
@@ -207,7 +207,7 @@ Realizes: [`SPEC-TUBE-ROUND`](#spec-tube-round), [`SPEC-TUBE-RECT`](#spec-tube-r
 
 **6 verification obligations** · 5 functional specifications · 1 backend specifications
 
-Snapshot: **step0136** · Qualification: **passed (adopted)**
+Snapshot: **step0136** · Qualification: **passed (stale)**
 
 Qualified source: `5140baa470bfa927a6ef4d9ce3c668baf25a367b`
 

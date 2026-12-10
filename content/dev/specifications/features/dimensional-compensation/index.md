@@ -7,7 +7,7 @@ excludeSearch: true
 
 Define a reusable signed per-side correction.
 
-Snapshot **step0136** · passed (adopted)
+Snapshot **step0136** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -46,7 +46,7 @@ Snapshot: **step0136**
 
 Qualified source: `5140baa470bfa927a6ef4d9ce3c668baf25a367b`
 
-Qualification: **passed (adopted)**
+Qualification: **passed (stale)**
 
 ### Parameters
 
@@ -421,7 +421,7 @@ Realizes: [`SPEC-COMPENSATION-DEPENDENCIES`](#spec-compensation-dependencies)
 
 **11 verification obligations** · 4 functional specifications · 1 backend specifications
 
-Snapshot: **step0136** · Qualification: **passed (adopted)**
+Snapshot: **step0136** · Qualification: **passed (stale)**
 
 Qualified source: `5140baa470bfa927a6ef4d9ce3c668baf25a367b`
 

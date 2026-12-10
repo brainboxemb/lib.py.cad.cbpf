@@ -17,3 +17,7 @@ No product code, fixture, runtime command, verification marker, scope, workflow 
 ## Acceptance
 
 Check ownership, formatting and exact case mapping, then qualify all five layers on current DEV before integration. Compare published JUnit identity and outcome inventories with the previous build using only these path mappings. No performance gain is expected or claimed.
+
+## Accepted result
+
+[PR #854](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/854) merged at `5140baa4`. Ready [48498059073](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48498059073) passed all five layers. Permanent 48498598664 adopted original evidence, published build `1f445c84` and recorded 26.757 s validation with zero test executions. Compared all twelve source function blocks and parametrizations after removing only docstrings: executable statements identical. Compared all eight JUnit reports against I042 build e0ff210b, normalizing the 13 frontend paths and the 10 source-integration path/layer moves only: 2,934 identical identities and outcomes. Unit 1,669; source integration 199; backend 544; other counts unchanged. Review inventory 1,070 functions, 634 documented and 436 legacy-pending (previously 622 / 448). Four former flat modules consolidated into two. Manifest 145.595 s, backend 92.465 s, summary 146.4 s. The large variation in unrelated checks is not a controlled performance result.

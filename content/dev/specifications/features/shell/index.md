@@ -7,7 +7,7 @@ excludeSearch: true
 
 Create an inward shell with exact selected open faces.
 
-Snapshot **step0136** · passed (adopted)
+Snapshot **step0136** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -44,7 +44,7 @@ Snapshot: **step0136**
 
 Qualified source: `5140baa470bfa927a6ef4d9ce3c668baf25a367b`
 
-Qualification: **passed (adopted)**
+Qualification: **passed (stale)**
 
 ### Features
 
@@ -434,7 +434,7 @@ Realizes: [`SPEC-SHELL-FACE-LINEAGE`](#spec-shell-face-lineage), [`SPEC-SHELL-FA
 
 **14 verification obligations** · 6 functional specifications · 3 backend specifications
 
-Snapshot: **step0136** · Qualification: **passed (adopted)**
+Snapshot: **step0136** · Qualification: **passed (stale)**
 
 Qualified source: `5140baa470bfa927a6ef4d9ce3c668baf25a367b`
 
