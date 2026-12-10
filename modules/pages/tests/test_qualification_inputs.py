@@ -119,3 +119,62 @@ def test_step_with_missing_tested_source_does_not_substitute(
     selected = inputs.step(ACTIVE, HEAD, BUILD, {path})
     assert selected.status == "passed (stale)"
     assert selected.source is None
+
+
+def test_candidate_without_owner_keeps_evidence_unavailable(reader) -> None:
+    inputs, _, refs = reader
+    assert inputs.candidate().owner is None
+    refs["refs/remotes/origin/build/test"] = BUILD
+    selected = inputs.candidate()
+    assert selected.build == BUILD
+    assert selected.owner is None
+    assert selected.steps == ()
+
+
+def test_waiting_candidate_never_resolves_tested_source(reader, monkeypatch) -> None:
+    inputs, manifests, _ = reader
+    manifests["owner.json"] = {"status": "waiting", "pr": "7", "base": "dev"}
+
+    def unexpected(*args):
+        pytest.fail("Waiting candidate resolved source")
+
+    monkeypatch.setattr(inputs._source, "candidate_revision", unexpected)
+    selected = inputs.candidate(BUILD)
+    assert selected.status == "waiting"
+    assert selected.number == 7
+    assert selected.run is None
+    assert selected.steps == ()
+
+
+@pytest.mark.parametrize("stale", [False, True])
+def test_published_candidate_resolves_only_exact_merge(
+    reader, monkeypatch, stale
+) -> None:
+    inputs, manifests, _ = reader
+    merge = "c" * 40
+    manifests["owner.json"] = {
+        "status": "published",
+        "pr": 7,
+        "run_id": "42",
+        "base": "dev",
+        "base_sha": "d" * 40 if stale else HEAD,
+        "merge_sha": merge,
+    }
+    manifests["step0137/manifest.json"] = {}
+    manifests["step0135/manifest.json"] = {}
+    manifests["step0136/other.json"] = {}
+    calls = []
+
+    def resolve(number, expected):
+        calls.append((number, expected))
+        return None
+
+    monkeypatch.setattr(inputs._source, "candidate_revision", resolve)
+    selected = inputs.candidate(BUILD)
+    assert selected.owner == manifests["owner.json"]
+    assert selected.status == "published"
+    assert selected.number == 7
+    assert selected.run == 42
+    assert selected.stale is stale
+    assert selected.steps == ("step0135", "step0137")
+    assert calls == [(7, merge)]

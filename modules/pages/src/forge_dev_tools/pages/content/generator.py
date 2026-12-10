@@ -86,17 +86,16 @@ class SiteGenerator:
         )
 
     def _pr_lane(self, folder: Path, *, build: str | None = None) -> None:
-        build = build or self._source.revision("refs/remotes/origin/build/test")
-        evidence = set(self._source.files(build)) if build else set()
+        selected = self._inputs.candidate(build)
+        build, evidence, owner = selected.build, selected.evidence, selected.owner
         lines = [
             "{{< forge-home-info >}}",
             "",
             "Claim this single slot using the pr-output label on an open PR.",
             "",
         ]
-        if build and "owner.json" in evidence:
-            owner = json.loads(self._source.read(build, "owner.json"))
-            status = owner.get("status", "unavailable")
+        if build and owner is not None:
+            status = selected.status
             lines.extend(
                 [
                     f"Claim status: **{table_cell(status)}**",
@@ -105,8 +104,8 @@ class SiteGenerator:
                     "",
                 ]
             )
-            if "pr" in owner:
-                number = int(owner["pr"])
+            if selected.number is not None:
+                number = selected.number
                 lines.extend(
                     [
                         f"Owner: [PR #{number}]({self._repo.removesuffix('/blob')}/pull/{number})",
@@ -118,12 +117,10 @@ class SiteGenerator:
                     ]
                 )
             if status == "published":
-                base = owner["base"]
-                current_base = self._source.revision(f"refs/remotes/origin/{base}")
-                if current_base != owner.get("base_sha"):
+                if selected.stale:
                     lines.extend(["**Stale: the target branch has changed.**", ""])
                 conclusion = table_cell(owner.get("conclusion", "unavailable"))
-                run = int(owner["run_id"])
+                run = selected.run
                 lines.extend(
                     [
                         f"Qualification: **{conclusion}**",
@@ -138,15 +135,8 @@ class SiteGenerator:
                         "| --- | --- | ---: | ---: | ---: |",
                     ]
                 )
-                self._source.candidate_revision(int(owner["pr"]), owner["merge_sha"])
                 candidate_folder = None
-                for step in sorted(
-                    {
-                        path.split("/")[0]
-                        for path in evidence
-                        if re.match(r"^step[0-9]{4}/manifest\.json$", path)
-                    }
-                ):
+                for step in selected.steps:
                     result = self._step(
                         step,
                         owner["merge_sha"],

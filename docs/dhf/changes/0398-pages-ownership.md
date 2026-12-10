@@ -152,3 +152,13 @@ scripts stay in place; a candidate checkout may predate the new package.
 Do not change workflow commands, permissions, scheduling or the producer
 and publisher boundary. Prove the existing command paths dispatch to
 the grouped adapters.
+
+## Tenth bounded implementation slice
+
+Transfer the published TEST metadata selection to QualificationInputs.
+Read the same owner record, parse the same PR and run identities, compare
+the same base revision, request only the exact tested merge and select
+only manifest-bearing step IDs. The generator retains its reader text
+and links. The separate project_test validation remains unchanged. Add
+focused absent, waiting, published and stale cases, including unavailable
+exact tested source. No candidate substitution, publication or CI change.

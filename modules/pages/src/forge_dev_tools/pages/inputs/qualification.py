@@ -34,6 +34,20 @@ class StepInputs:
     files: set[str]
 
 
+@dataclass(frozen=True)
+class CandidateInputs:
+    """Published TEST metadata and exact source/evidence selection."""
+
+    build: str | None
+    evidence: set[str]
+    owner: dict[str, Any] | None = None
+    status: str = "unavailable"
+    number: int | None = None
+    run: int | None = None
+    stale: bool = False
+    steps: tuple[str, ...] = ()
+
+
 class QualificationInputs:
     """Read exact historical and current qualification identities."""
 
@@ -87,6 +101,33 @@ class QualificationInputs:
         return LaneInputs(
             head, build, source_files, evidence, steps, latest, current_root, manifest
         )
+
+    def candidate(self, build: str | None = None) -> CandidateInputs:
+        """Read the published claim and select only its exact tested source."""
+        build = build or self._source.revision("refs/remotes/origin/build/test")
+        evidence = set(self._source.files(build)) if build else set()
+        if not build or "owner.json" not in evidence:
+            return CandidateInputs(build, evidence)
+        owner = json.loads(self._source.read(build, "owner.json"))
+        status = owner.get("status", "unavailable")
+        number = int(owner["pr"]) if "pr" in owner else None
+        if status != "published":
+            return CandidateInputs(build, evidence, owner, status, number)
+        base = owner["base"]
+        current_base = self._source.revision(f"refs/remotes/origin/{base}")
+        stale = current_base != owner.get("base_sha")
+        run = int(owner["run_id"])
+        self._source.candidate_revision(int(owner["pr"]), owner["merge_sha"])
+        steps = tuple(
+            sorted(
+                {
+                    path.split("/")[0]
+                    for path in evidence
+                    if re.match(r"^step[0-9]{4}/manifest\.json$", path)
+                }
+            )
+        )
+        return CandidateInputs(build, evidence, owner, status, number, run, stale, steps)
 
     def step(
         self,
