@@ -1,11 +1,13 @@
 id: primitives2d.right
 name: Right
 form: constructor
-summary: Draw a positive-length line right along a local sketch axis.
-description: Draw a positive-length line right along a local sketch axis.
-  Coordinates, dimensions and corner radii accept symbolic scalars.
+summary: Draw a line in the positive local X direction.
+description: |
+  Draw a straight line rightward from the current point along local positive X. Distance must be positive and is measured in millimeters.
+
+  Use radius to round the corner at the beginning of this line, where it meets the preceding segment. The optional name identifies the line for later geometry selection. Dimensions and radii can be numbers or parameter expressions.
 usage:
-  - description: Author a connected contour.
+  - description: Create a closed profile using connected lines and an arc.
     code: |
       from cbpf import ArcBy, Close, Left, Path2D, Right, Start, Up
       
@@ -25,16 +27,16 @@ parameters:
     description: Positive distance in mm.
   - name: radius
     type: "Scalar | None"
-    description: Optional tangent rounding at the theoretical transition.
+    description: Optional corner radius at the start of this line in mm.
     kind: keyword-only
     default: null
   - name: name
     type: "str | None"
-    description: Optional contour-local semantic name.
+    description: Optional name of the line.
     kind: keyword-only
     default: null
 returns: Right
-return_description: The authored path element.
+return_description: A path element for use in Path2D.
 examples:
   - name: Connected profile
     file: examples/path_mixed/model.py

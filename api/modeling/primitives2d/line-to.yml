@@ -1,11 +1,13 @@
 id: primitives2d.line-to
 name: LineTo
 form: constructor
-summary: Draw a straight line to an absolute sketch-local endpoint.
-description: Draw a straight line to an absolute sketch-local endpoint.
-  Coordinates, dimensions and corner radii accept symbolic scalars.
+summary: Draw a straight line to an absolute XY point.
+description: |
+  Draw a straight line from the current point to the specified absolute X and Y coordinates in the local sketch coordinate system. Coordinates are in millimeters. Unlike LineBy, the arguments are not offsets from the previous point.
+
+  Use radius to round the corner at the beginning of this line, where it meets the preceding segment. The optional name identifies the line for later geometry selection. Dimensions and radii can be numbers or parameter expressions.
 usage:
-  - description: Author a connected contour.
+  - description: Create a closed profile using connected lines and an arc.
     code: |
       from cbpf import ArcTo, Close, Down, LineBy, LineTo, Path2D, Start
       
@@ -21,22 +23,22 @@ usage:
 parameters:
   - name: x
     type: "Scalar"
-    description: Local X coordinate.
+    description: Local X coordinate in mm.
   - name: y
     type: "Scalar"
-    description: Local Y coordinate.
+    description: Local Y coordinate in mm.
   - name: radius
     type: "Scalar | None"
-    description: Optional tangent rounding at the theoretical transition.
+    description: Optional corner radius at the start of this line in mm.
     kind: keyword-only
     default: null
   - name: name
     type: "str | None"
-    description: Optional contour-local semantic name.
+    description: Optional name of the line.
     kind: keyword-only
     default: null
 returns: LineTo
-return_description: The authored path element.
+return_description: A path element for use in Path2D.
 examples:
   - name: Connected profile
     file: examples/path_absolute/model.py

@@ -94,3 +94,18 @@ Synchronize DEV 5c8ce232; the intervening four files from the independent
 branch-retirement work do not overlap this API change. Earlier draft
 48392213244 passed for the seven-entry revision. Current qualification
 and visual review remain required.
+
+## Planar profiles and path elements
+
+Review all 23 entries in primitives2d, including closed profiles,
+lettering, all five slot constructions and all path elements. Read
+existing path normalization, path elements, polygon and slot source,
+and the planar primitive validation definitions. Explain actual
+coordinate conventions, dimensional restrictions, parameter behavior,
+corner rounding, naming and closure. In particular, distinguish
+slot cap centers, overall ends and the arc center; distinguish absolute
+and relative path coordinates and rounding at the beginning of a line.
+The existing signatures and example code are unchanged. No product
+implementation or test assertion changed. The candidate now has 45 of
+184 non-category API entries rewritten; 139 remain. Final qualification
+and visual review are still required.

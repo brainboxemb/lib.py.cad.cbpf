@@ -1,11 +1,15 @@
 id: primitives2d.arc-to
 name: ArcTo
 form: constructor
-summary: Define an exact three-point arc with through and end points absolute in sketch coordinates.
-description: Define an exact three-point arc with through and end points absolute in sketch coordinates.
-  Coordinates, dimensions and corner radii accept symbolic scalars.
+summary: Draw a circular arc through absolute XY points.
+description: |
+  Define a circular arc beginning at the current path point. The through and end arguments specify absolute XY points in the sketch coordinate system. The three points determine the arc.
+
+  For example, from (60, 0), through=(65, 10) and end=(60, 20) define the arc through those two points. Use ArcBy when the points should be relative to the arc start instead.
+
+  Coordinates may contain parameter expressions. The optional name identifies the arc for later geometry selection.
 usage:
-  - description: Author a connected contour.
+  - description: Create a closed profile using connected lines and an arc.
     code: |
       from cbpf import ArcTo, Close, Down, LineBy, LineTo, Path2D, Start
       
@@ -21,19 +25,19 @@ usage:
 parameters:
   - name: through
     type: "tuple[Scalar, Scalar]"
-    description: Point on arc.
+    description: Absolute XY point on the arc in mm.
     kind: keyword-only
   - name: end
     type: "tuple[Scalar, Scalar]"
-    description: Arc endpoint.
+    description: Absolute XY endpoint in mm.
     kind: keyword-only
   - name: name
     type: "str | None"
-    description: Optional semantic arc name.
+    description: Optional name of the arc.
     kind: keyword-only
     default: null
 returns: ArcTo
-return_description: The authored path element.
+return_description: A path element for use in Path2D.
 examples:
   - name: Connected profile
     file: examples/path_absolute/model.py
