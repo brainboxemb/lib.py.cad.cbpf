@@ -5,13 +5,13 @@ sidebar:
 excludeSearch: true
 ---
 
-Create a native round hollow section.
+Create a circular tube with both ends open.
 
-Snapshot **step0125** · passed
+Snapshot **step0137** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
-## Tube example
+## Circular tube
 
 ```python
 from cbpf import Tube
@@ -35,9 +35,9 @@ model = Tube(d=40, wall=2, h=30)
 
 ## API definition
 
-Snapshot: **step0125**
+Snapshot: **step0137**
 
-Qualified source: `2d129e2f296d9e218824bec5bba8e9fb6ac0bad0`
+Qualified source: `02e316728cc0a35bb02a12c6a527f342ea24436b`
 
 Qualification: **passed**
 
@@ -45,7 +45,11 @@ Qualification: **passed**
 
 #### Tube {#primitives3d-tube}
 
-Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.
+Create a round hollow section with a constant wall thickness and both ends open. The outer diameter and axial length define the outside of the tube; the wall thickness is measured radially inward.
+
+**Dimensions.** All dimensions are in millimeters and must be positive. The wall thickness must be less than half the outer diameter. For example, an outer diameter of 40 mm and a wall thickness of 2 mm give an inner diameter of 36 mm.
+
+**Axis and origin.** Select Axis.X, Axis.Y or Axis.Z to orient the tube. Anchor selects a point on the outer bounding box as the local origin. The wall is formed inward without changing the outside dimensions or the selected origin.
 
 
 ```python
@@ -54,7 +58,7 @@ Tube(*, d, wall, h, axis=Axis.Z, anchor=Anchor.CENTER)
 
 **Usage**
 
-Create a hollow section.
+Create a circular tube with both ends open.
 
 ```python
 from cbpf import Tube
@@ -68,13 +72,13 @@ model = Tube(d=40, wall=2, h=30)
 | wall | Scalar | mm | Required | Radial wall thickness.  |
 | h | Scalar | mm | Required | Axial length.  |
 | axis | [Axis](../../../api/geometry/#geometry-axis) | — | Axis.Z | Principal cylinder axis.  |
-| anchor | [Anchor](../../../api/geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Outer bounds datum at the authored origin.  |
+| anchor | [Anchor](../../../api/geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 
-**Returns:** Shape. One hollow solid with editable native history.
+**Returns:** Shape. One hollow solid with editable dimensions.
 
 **Complete examples**
 
-**Tube example**
+**Circular tube**
 
 ```python
 from cbpf import Tube
@@ -90,11 +94,17 @@ model = Tube(d=40, wall=2, h=30)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.tube/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.tube/1.json)
 
 #### RectTube {#primitives3d-rect-tube}
 
-Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.
+Create a hollow rectangular section with sharp corners, constant wall thickness and openings at both ends.
+
+**Dimensions.** Width and depth are the outer dimensions along X and Y. The length h is measured along Z. All dimensions must be positive, and the wall thickness must be less than half the smaller outer dimension.
+
+For an 80 × 50 mm section with a 2 mm wall, the opening measures 76 × 46 mm. The outside dimensions are unchanged by forming the wall inward.
+
+**Origin.** Anchor selects a point on the outer bounding box as the local origin.
 
 
 ```python
@@ -103,7 +113,7 @@ RectTube(width, depth, wall, h, *, anchor=Anchor.CENTER)
 
 **Usage**
 
-Create a hollow section.
+Create a rectangular tube with both ends open.
 
 ```python
 from cbpf import RectTube
@@ -117,13 +127,13 @@ model = RectTube(80, 50, 2, 30)
 | depth | Scalar | mm | Required | Outer Y dimension.  |
 | wall | Scalar | mm | Required | Positive wall thickness.  |
 | h | Scalar | mm | Required | Axial length.  |
-| anchor | [Anchor](../../../api/geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Outer bounds datum at the authored origin.  |
+| anchor | [Anchor](../../../api/geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 
-**Returns:** Shape. One hollow solid with editable native history.
+**Returns:** Shape. One hollow solid with editable dimensions.
 
 **Complete examples**
 
-**RectTube example**
+**Rectangular tube**
 
 ```python
 from cbpf import RectTube
@@ -139,11 +149,17 @@ model = RectTube(80, 50, 2, 30)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.rect-tube/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.rect-tube/1.json)
 
 #### OvalTube {#primitives3d-oval-tube}
 
-Compose an exact ellipse extrusion with an inward native shell. Width must exceed depth, and wall must be below the minimum radius of curvature. Use Tube for equal diameters.
+Create a hollow section with an elliptical outer cross-section and a constant inward wall thickness. Both ends are open along Z.
+
+**Dimensions.** Width and depth are the full outer dimensions along X and Y. Width must exceed depth; use Tube for a circular section. All dimensions must be positive.
+
+The wall thickness must be less than the smallest radius of curvature of the outer ellipse, calculated as depth² / (2 × width). This prevents the inward offset from collapsing at the ends of the major axis. The inner boundary is an inward offset of the ellipse, not a smaller ellipse.
+
+**Origin.** Anchor selects a point on the outer bounding box as the local origin.
 
 
 ```python
@@ -152,7 +168,7 @@ OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER)
 
 **Usage**
 
-Create a hollow section.
+Create an elliptical tube with constant wall thickness.
 
 ```python
 from cbpf import OvalTube
@@ -166,13 +182,13 @@ model = OvalTube(60, 40, 2, 30)
 | depth | Scalar | mm | Required | Outer Y dimension.  |
 | wall | Scalar | mm | Required | Positive wall thickness.  |
 | h | Scalar | mm | Required | Axial length.  |
-| anchor | [Anchor](../../../api/geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Outer bounds datum at the authored origin.  |
+| anchor | [Anchor](../../../api/geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 
-**Returns:** Shape. One hollow solid with editable native history.
+**Returns:** Shape. One hollow solid with editable dimensions.
 
 **Complete examples**
 
-**OvalTube example**
+**Elliptical tube**
 
 ```python
 from cbpf import OvalTube
@@ -188,7 +204,7 @@ model = OvalTube(60, 40, 2, 30)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.oval-tube/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.oval-tube/1.json)
 
 
 {{< /forge-details >}}
@@ -207,9 +223,9 @@ Realizes: [`SPEC-TUBE-ROUND`](#spec-tube-round), [`SPEC-TUBE-RECT`](#spec-tube-r
 
 **6 verification obligations** · 5 functional specifications · 1 backend specifications
 
-Snapshot: **step0125** · Qualification: **passed**
+Snapshot: **step0137** · Qualification: **passed**
 
-Qualified source: `2d129e2f296d9e218824bec5bba8e9fb6ac0bad0`
+Qualified source: `02e316728cc0a35bb02a12c6a527f342ea24436b`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -232,13 +248,13 @@ Verifies: [`SPEC-TUBE-ROUND`](#spec-tube-round)
 
 Owner: unit.frontend
 
-Test: **[TEST-TUBE-ROUND-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/frontend/test_tube_family.py#L20)**
+Test: **[TEST-TUBE-ROUND-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_tube_family.py#L20)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies&#91;X-faces0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies&#91;Y-faces1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies&#91;Z-faces2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies&#91;X-faces0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies&#91;Y-faces1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_round_tube_axis_and_parameter_dependencies&#91;Z-faces2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -257,11 +273,11 @@ Verifies: [`SPEC-TUBE-RECT`](#spec-tube-rect)
 
 Owner: unit.frontend
 
-Test: **[TEST-TUBE-RECT-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/frontend/test_tube_family.py#L105)**
+Test: **[TEST-TUBE-RECT-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_tube_family.py#L105)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_tube_family.py::test_rect_tube_keeps_box_anchor_and_parameters | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_rect_tube_keeps_box_anchor_and_parameters | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -280,11 +296,11 @@ Verifies: [`SPEC-TUBE-OVAL`](#spec-tube-oval)
 
 Owner: unit.frontend
 
-Test: **[TEST-TUBE-OVAL-ANCHOR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/frontend/test_tube_family.py#L81)**
+Test: **[TEST-TUBE-OVAL-ANCHOR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_tube_family.py#L81)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_tube_family.py::test_oval_keeps_own_origin_and_symbolic_anchor | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_oval_keeps_own_origin_and_symbolic_anchor | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -302,16 +318,16 @@ Verifies: [`SPEC-TUBE-VALIDATION`](#spec-tube-validation)
 
 Owner: unit.frontend
 
-Test: **[TEST-TUBE-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/frontend/test_tube_family.py#L69)**
+Test: **[TEST-TUBE-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_tube_family.py#L69)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;circular-ellipse&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;oval-curvature-limit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;rect-wall-limit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;round-wall-limit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;swapped-ellipse-axes&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;zero-height&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;circular-ellipse&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;oval-curvature-limit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;rect-wall-limit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;round-wall-limit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;swapped-ellipse-axes&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_tube_family.py::test_invalid_tube_dimensions&#91;zero-height&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -358,11 +374,11 @@ Evidence: **Unmapped**.
 
 | Identity | Contract | Refines / realizes |
 | --- | --- | --- |
-| [`SPEC-TUBE-ROUND`](#spec-tube-round) | Round | `REQ-013` |
-| [`SPEC-TUBE-RECT`](#spec-tube-rect) | Rect | `REQ-013` |
-| [`SPEC-TUBE-OVAL`](#spec-tube-oval) | Oval | `REQ-013` |
+| [`SPEC-TUBE-ROUND`](#spec-tube-round) | Round | — |
+| [`SPEC-TUBE-RECT`](#spec-tube-rect) | Rect | — |
+| [`SPEC-TUBE-OVAL`](#spec-tube-oval) | Oval | — |
 | [`SPEC-TUBE-VALIDATION`](#spec-tube-validation) | Validation | — |
-| [`SPEC-TUBE-SAVED-GEOMETRY`](#spec-tube-saved-geometry) | Saved geometry | `REQ-013` |
+| [`SPEC-TUBE-SAVED-GEOMETRY`](#spec-tube-saved-geometry) | Saved geometry | — |
 | [`BKS-SC-TUBE-SHELL`](#bks-sc-tube-shell) | Shell | [`SPEC-TUBE-ROUND`](#spec-tube-round), [`SPEC-TUBE-RECT`](#spec-tube-rect), [`SPEC-TUBE-OVAL`](#spec-tube-oval), [`SPEC-TUBE-SAVED-GEOMETRY`](#spec-tube-saved-geometry) |
 
 {{< /forge-details >}}

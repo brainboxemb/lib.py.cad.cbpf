@@ -5,9 +5,9 @@ sidebar:
 excludeSearch: true
 ---
 
-Assign a physical material to the final body.
+Assign a physical material to a completed body.
 
-Snapshot **step0125** · passed
+Snapshot **step0137** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -22,9 +22,9 @@ body = Box(20, 10, 5, name="Part").with_material(
 body = body.with_appearance("#B80D0A")
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/presentation/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/presentation/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/presentation/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/presentation/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/presentation/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/presentation/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/presentation/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/presentation/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/presentation/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/presentation/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/presentation/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/presentation/preview.png)
 
 ## Expected behavior
 
@@ -46,9 +46,9 @@ body = body.with_appearance("#B80D0A")
 
 ## API definition
 
-Snapshot: **step0125**
+Snapshot: **step0137**
 
-Qualified source: `2d129e2f296d9e218824bec5bba8e9fb6ac0bad0`
+Qualified source: `02e316728cc0a35bb02a12c6a527f342ea24436b`
 
 Qualification: **passed**
 
@@ -56,7 +56,9 @@ Qualification: **passed**
 
 #### with_material {#body-with-material}
 
-Define a design-owned material with fixed density and optional default color. Apply after geometry. Explicit body appearance overrides the material color.
+Define the material of the body by its name and positive density in grams per cubic centimeter. An optional opaque RGB hexadecimal color specifies the material's default appearance.
+
+Apply the material after the modeling operations. An explicit body appearance takes precedence over the material color. The geometry is unchanged.
 
 
 ```python
@@ -75,8 +77,8 @@ body = Box(20, 10, 5).with_material("PETG prototype", density_g_cm3=1.27)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str | — | Required | Design-owned material name.  |
-| density_g_cm3 | float | — | Required | Density in g/cm³.  |
+| name | str | — | Required | Name of the material.  |
+| density_g_cm3 | float | — | Required | Positive density in g/cm³.  |
 | color | str &#124; None | — | None | Optional opaque RGB hex color.  |
 
 **Returns:** Shape. A new shape with unchanged geometry.
@@ -102,14 +104,16 @@ body = body.with_appearance("#B80D0A")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/body.with-material/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/body.with-material/1.json)
 
 #### with_appearance {#body-with-appearance}
 
-Apply an opaque RGB hex color without modifying physical material or geometry. Apply after geometry; explicit appearance wins over the material default.
+Assign an opaque RGB color using a hexadecimal string such as "#B80D0A". Apply the appearance after the modeling operations.
+
+An explicitly assigned appearance overrides the material's default color. The physical material, density and body geometry remain unchanged.
 
 
 ```python
@@ -153,16 +157,20 @@ body = body.with_appearance("#B80D0A")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/body.with-appearance/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/body.with-appearance/1.json)
 
 ### Components
 
 #### Material {#components-material}
 
-Create a reusable design-owned material value without publishing a CAD parameter or creating native geometry. Use a distinct authored name, not the name of a built-in native material.
+Create an immutable material value to assign to bodies or component definitions. The name must contain 1 to 128 characters after trimming spaces. Choose a design-specific name rather than the name of a built-in CAD material.
+
+**Density.** Specify a finite positive value in grams per cubic centimeter, at most 1000. Density determines mass from material volume. For example, 2.7 g/cm³ represents 2700 kg/m³.
+
+**Color.** An optional opaque RGB value such as "#A0A0A0" defines the default display color independently of density. A material value does not create geometry or an editable model parameter.
 
 
 ```python
@@ -183,11 +191,11 @@ with Component("Bracket", material=petg):
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str | — | Required | Design-owned material name.  |
-| density_g_cm3 | float | — | Required | Density in g/cm³.  |
+| name | str | — | Required | Design-specific material name.  |
+| density_g_cm3 | float | — | Required | Positive density in g/cm³; maximum 1000.  |
 | color | str &#124; None | — | None | Optional opaque RGB default.  |
 
-**Returns:** MaterialIR. Immutable material value for reuse by component definitions.
+**Returns:** MaterialIR. A reusable immutable material value.
 
 **Complete examples**
 
@@ -228,14 +236,18 @@ model.with_material(Material("Unused", density_g_cm3=1.0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/component_presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/component_presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/component_presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/components.material/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/component_presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/component_presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/component_presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/components.material/1.json)
 
 #### with_material {#components-with-material}
 
-Set after build and before copying, placing or exposing the component. Explicit body material takes precedence. Nested definitions remain independent.
+Assign a Material value after the component has been built and before copying, placing or otherwise exposing the definition.
+
+The material applies to directly owned final bodies. An explicit material on a body takes precedence. Independently owned nested components retain their own materials.
+
+This changes the completed component and returns it without rebuilding geometry.
 
 
 ```python
@@ -258,7 +270,7 @@ bracket.with_material(Material("PETG", density_g_cm3=1.27))
 | --- | --- | --- | --- | --- |
 | material | MaterialIR | — | Required | Immutable Material value.  |
 
-**Returns:** Component. The same component handle.
+**Returns:** Component. The same completed component.
 
 **Complete examples**
 
@@ -299,14 +311,16 @@ model.with_material(Material("Unused", density_g_cm3=1.0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/component_presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/component_presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/component_presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/components.with-material/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/component_presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/component_presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/component_presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/components.with-material/1.json)
 
 #### with_appearance {#components-with-appearance}
 
-Set before exposing the definition. Explicit body appearance overrides the default color. Density and mass remain unchanged.
+Set an opaque hexadecimal RGB display color, such as "#336699", on a completed component before exposing its definition.
+
+A body's explicit appearance takes precedence over this default. The operation changes display color only; density, mass and geometry remain unchanged. The method returns the same component.
 
 
 ```python
@@ -329,7 +343,7 @@ bracket.with_appearance("#FF8000")
 | --- | --- | --- | --- | --- |
 | color | str | — | Required | Opaque hex RGB display color.  |
 
-**Returns:** Component. The same component handle.
+**Returns:** Component. The same completed component.
 
 **Complete examples**
 
@@ -370,10 +384,10 @@ model.with_material(Material("Unused", density_g_cm3=1.0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/component_presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/component_presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/component_presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/components.with-appearance/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/component_presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/component_presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/component_presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/components.with-appearance/1.json)
 
 
 {{< /forge-details >}}
@@ -416,9 +430,9 @@ Realizes: [`SPEC-PRES-BODY`](#spec-pres-body), [`SPEC-PRES-COMPONENT`](#spec-pre
 
 **27 verification obligations** · 9 functional specifications · 5 backend specifications
 
-Snapshot: **step0125** · Qualification: **passed**
+Snapshot: **step0137** · Qualification: **passed**
 
-Qualified source: `2d129e2f296d9e218824bec5bba8e9fb6ac0bad0`
+Qualified source: `02e316728cc0a35bb02a12c6a527f342ea24436b`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -426,7 +440,7 @@ Native runtime: solidcraft-cli 0.57.0.
 
 [Full verification matrix](../../verification-matrix/)
 
-{{< forge-record "ver-pres-body-order" "Body order" "Legacy unit" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-body-order" "Body order" "Source integration" "ok" "1 passed" >}}
 
 Construct both annotation orders on the same Boolean body and translate.
 
@@ -438,17 +452,17 @@ Verification ID: `VER-PRES-BODY-ORDER`
 
 Verifies: [`SPEC-PRES-BODY`](#spec-pres-body), [`BKS-SC-PRES-ORDER`](#bks-sc-pres-order)
 
-Owner: unit.legacy
+Owner: integration.source
 
-Test: **[TEST-PRES-BODY-ORDER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_presentation.py#L11)**
+Test: **[TEST-PRES-BODY-ORDER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/source/test_presentation_translation.py#L11)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_presentation.py::test_presentation_is_immutable_and_order_independent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/integration/source/test_presentation_translation.py::test_presentation_is_immutable_and_order_independent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-density" "Density" "Legacy unit" "ok" "5 passed" >}}
+{{< forge-record "ver-pres-density" "Density" "Frontend unit" "ok" "5 passed" >}}
 
 Try five invalid body material densities.
 
@@ -460,21 +474,21 @@ Verification ID: `VER-PRES-DENSITY`
 
 Verifies: [`SPEC-PRES-VALUE`](#spec-pres-value)
 
-Owner: unit.legacy
+Owner: unit.frontend
 
-Test: **[TEST-PRES-DENSITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_presentation.py#L29)**
+Test: **[TEST-PRES-DENSITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_body_presentation_intent.py#L10)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_presentation.py::test_invalid_density&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/test_presentation.py::test_invalid_density&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/test_presentation.py::test_invalid_density&#91;1001&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/test_presentation.py::test_invalid_density&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/test_presentation.py::test_invalid_density&#91;nan&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density&#91;1001&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_body_presentation_intent.py::test_invalid_density&#91;nan&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-rgb" "Rgb" "Legacy unit" "ok" "4 passed" >}}
+{{< forge-record "ver-pres-rgb" "Rgb" "Frontend unit" "ok" "4 passed" >}}
 
 Try four invalid explicit body colors.
 
@@ -486,20 +500,20 @@ Verification ID: `VER-PRES-RGB`
 
 Verifies: [`SPEC-PRES-VALUE`](#spec-pres-value)
 
-Owner: unit.legacy
+Owner: unit.frontend
 
-Test: **[TEST-PRES-RGB](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_presentation.py#L36)**
+Test: **[TEST-PRES-RGB](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_body_presentation_intent.py#L21)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_presentation.py::test_invalid_appearance&#91;#12345678&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/test_presentation.py::test_invalid_appearance&#91;#123&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/test_presentation.py::test_invalid_appearance&#91;None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/test_presentation.py::test_invalid_appearance&#91;red&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_body_presentation_intent.py::test_invalid_appearance&#91;#12345678&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_body_presentation_intent.py::test_invalid_appearance&#91;#123&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_body_presentation_intent.py::test_invalid_appearance&#91;None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_body_presentation_intent.py::test_invalid_appearance&#91;red&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-final" "Final" "Legacy unit" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-final" "Final" "Source integration" "ok" "1 passed" >}}
 
 Annotate a body before consuming it with a Boolean cut and translate.
 
@@ -511,17 +525,17 @@ Verification ID: `VER-PRES-FINAL`
 
 Verifies: [`SPEC-PRES-BODY`](#spec-pres-body)
 
-Owner: unit.legacy
+Owner: integration.source
 
-Test: **[TEST-PRES-FINAL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_presentation.py#L42)**
+Test: **[TEST-PRES-FINAL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/source/test_presentation_translation.py#L35)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_presentation.py::test_presentation_before_boolean_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/integration/source/test_presentation_translation.py::test_presentation_before_boolean_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-copy-plan" "Copy plan" "Legacy unit" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-copy-plan" "Copy plan" "Source integration" "ok" "1 passed" >}}
 
 Translate a material-annotated source and a moved copy with explicit appearance.
 
@@ -533,17 +547,17 @@ Verification ID: `VER-PRES-COPY-PLAN`
 
 Verifies: [`SPEC-PRES-COPY`](#spec-pres-copy), [`BKS-SC-PRES-ORDER`](#bks-sc-pres-order)
 
-Owner: unit.legacy
+Owner: integration.source
 
-Test: **[TEST-PRES-COPY-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_presentation.py#L49)**
+Test: **[TEST-PRES-COPY-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/source/test_presentation_translation.py#L48)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_presentation.py::test_copy_source_is_annotated_before_copy | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/integration/source/test_presentation_translation.py::test_copy_source_is_annotated_before_copy | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-replace" "Replace" "Legacy unit" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-replace" "Replace" "Frontend unit" "ok" "1 passed" >}}
 
 Replace the material twice on an appearance-annotated body.
 
@@ -555,17 +569,17 @@ Verification ID: `VER-PRES-REPLACE`
 
 Verifies: [`SPEC-PRES-BODY`](#spec-pres-body)
 
-Owner: unit.legacy
+Owner: unit.frontend
 
-Test: **[TEST-PRES-REPLACE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_presentation.py#L61)**
+Test: **[TEST-PRES-REPLACE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_body_presentation_intent.py#L31)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_presentation.py::test_repeated_annotation_replaces_only_its_category | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_body_presentation_intent.py::test_repeated_annotation_replaces_only_its_category | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-context" "Context" "Legacy unit" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-context" "Context" "Frontend unit" "ok" "1 passed" >}}
 
 Compare context defaults and fluent defaults.
 
@@ -577,17 +591,17 @@ Verification ID: `VER-PRES-CONTEXT`
 
 Verifies: [`SPEC-PRES-COMPONENT`](#spec-pres-component), [`SPEC-PRES-VALUE`](#spec-pres-value)
 
-Owner: unit.legacy
+Owner: unit.frontend
 
-Test: **[TEST-PRES-CONTEXT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_component_presentation.py#L12)**
+Test: **[TEST-PRES-CONTEXT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_component_presentation_intent.py#L11)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_context_and_fluent_defaults_match | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_component_presentation_intent.py::test_context_and_fluent_defaults_match | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-factory" "Factory" "Legacy unit" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-factory" "Factory" "Frontend unit" "ok" "1 passed" >}}
 
 Pass material and appearance arguments to a decorated class factory.
 
@@ -599,17 +613,17 @@ Verification ID: `VER-PRES-FACTORY`
 
 Verifies: [`SPEC-PRES-FACTORY`](#spec-pres-factory)
 
-Owner: unit.legacy
+Owner: unit.frontend
 
-Test: **[TEST-PRES-FACTORY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_component_presentation.py#L26)**
+Test: **[TEST-PRES-FACTORY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_component_presentation_intent.py#L29)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_existing_factory_fields_not_intercepted | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_component_presentation_intent.py::test_existing_factory_fields_not_intercepted | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-exposure" "Exposure" "Legacy unit" "ok" "5 passed" >}}
+{{< forge-record "ver-pres-exposure" "Exposure" "Frontend unit" "ok" "5 passed" >}}
 
 Expose a completed component by copy, move, to_ir, child or feature access.
 
@@ -621,21 +635,21 @@ Verification ID: `VER-PRES-EXPOSURE`
 
 Verifies: [`SPEC-PRES-SEAL`](#spec-pres-seal)
 
-Owner: unit.legacy
+Owner: unit.frontend
 
-Test: **[TEST-PRES-EXPOSURE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_component_presentation.py#L49)**
+Test: **[TEST-PRES-EXPOSURE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_component_presentation_intent.py#L57)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;child&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;feature&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;move&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/test_component_presentation.py::test_assignment_after_exposure_rejected&#91;to_ir&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected&#91;child&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected&#91;copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected&#91;feature&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected&#91;move&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_component_presentation_intent.py::test_assignment_after_exposure_rejected&#91;to_ir&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-link-intent" "Link intent" "Legacy unit" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-link-intent" "Link intent" "Frontend unit" "ok" "1 passed" >}}
 
 Annotate a nested child then create a linked copy.
 
@@ -647,17 +661,17 @@ Verification ID: `VER-PRES-LINK-INTENT`
 
 Verifies: [`SPEC-PRES-SEAL`](#spec-pres-seal), [`SPEC-PRES-OWNERSHIP`](#spec-pres-ownership)
 
-Owner: unit.legacy
+Owner: unit.frontend
 
-Test: **[TEST-PRES-LINK-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_component_presentation.py#L71)**
+Test: **[TEST-PRES-LINK-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_component_presentation_intent.py#L83)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_frozen_child_and_linked_definition_identity | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_component_presentation_intent.py::test_frozen_child_and_linked_definition_identity | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-precedence-plan" "Precedence plan" "Legacy unit" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-precedence-plan" "Precedence plan" "Source integration" "ok" "1 passed" >}}
 
 Plan five directly owned roots with defaults, explicit categories and a copy.
 
@@ -669,17 +683,17 @@ Verification ID: `VER-PRES-PRECEDENCE-PLAN`
 
 Verifies: [`SPEC-PRES-COMPONENT`](#spec-pres-component), [`SPEC-PRES-COPY`](#spec-pres-copy), [`BKS-SC-PRES-ROOTS`](#bks-sc-pres-roots)
 
-Owner: unit.legacy
+Owner: integration.source
 
-Test: **[TEST-PRES-PRECEDENCE-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_component_presentation.py#L86)**
+Test: **[TEST-PRES-PRECEDENCE-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/source/test_presentation_translation.py#L67)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_plan_explicit_copy_annotations_and_default_precedence | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/integration/source/test_presentation_translation.py::test_plan_explicit_copy_annotations_and_default_precedence | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-invalid-component" "Invalid component" "Legacy unit" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-invalid-component" "Invalid component" "Frontend unit" "ok" "1 passed" >}}
 
 Try invalid typed component material, named appearance and zero material density.
 
@@ -691,17 +705,17 @@ Verification ID: `VER-PRES-INVALID-COMPONENT`
 
 Verifies: [`SPEC-PRES-VALUE`](#spec-pres-value), [`SPEC-PRES-COMPONENT`](#spec-pres-component)
 
-Owner: unit.legacy
+Owner: unit.frontend
 
-Test: **[TEST-PRES-INVALID-COMPONENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_component_presentation.py#L118)**
+Test: **[TEST-PRES-INVALID-COMPONENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_component_presentation_intent.py#L102)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_invalid_component_defaults_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_component_presentation_intent.py::test_invalid_component_defaults_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-config-seal" "Config seal" "Legacy unit" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-config-seal" "Config seal" "Frontend unit" "ok" "1 passed" >}}
 
 Configure a material-annotated component and attempt later appearance assignment.
 
@@ -713,17 +727,17 @@ Verification ID: `VER-PRES-CONFIG-SEAL`
 
 Verifies: [`SPEC-PRES-SEAL`](#spec-pres-seal)
 
-Owner: unit.legacy
+Owner: unit.frontend
 
-Test: **[TEST-PRES-CONFIG-SEAL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_component_presentation.py#L128)**
+Test: **[TEST-PRES-CONFIG-SEAL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_component_presentation_intent.py#L116)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_configuration_seals_component_defaults | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_component_presentation_intent.py::test_configuration_seals_component_defaults | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-multibody-guard" "Multibody guard" "Legacy unit" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-multibody-guard" "Multibody guard" "Source integration" "ok" "1 passed" >}}
 
 Plan a component default with a two-body linear pattern root.
 
@@ -735,17 +749,17 @@ Verification ID: `VER-PRES-MULTIBODY-GUARD`
 
 Verifies: [`SPEC-PRES-SCOPE`](#spec-pres-scope), [`BKS-SC-PRES-ROOTS`](#bks-sc-pres-roots)
 
-Owner: unit.legacy
+Owner: integration.source
 
-Test: **[TEST-PRES-MULTIBODY-GUARD](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/test_component_presentation.py#L140)**
+Test: **[TEST-PRES-MULTIBODY-GUARD](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/source/test_presentation_translation.py#L105)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_component_presentation.py::test_multi_body_pattern_defaults_fail_before_execution | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/integration/source/test_presentation_translation.py::test_multi_body_pattern_defaults_fail_before_execution | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/integration.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-body-native" "Body native" "Legacy native" "ok" "2 passed" >}}
+{{< forge-record "ver-pres-body-native" "Body native" "Forge native" "ok" "2 passed" >}}
 
 Execute both annotation orders on a cut body alongside an independent unassigned body.
 
@@ -757,18 +771,18 @@ Verification ID: `VER-PRES-BODY-NATIVE`
 
 Verifies: [`SPEC-PRES-BODY`](#spec-pres-body), [`BKS-SC-PRES-ORDER`](#bks-sc-pres-order)
 
-Owner: native.legacy
+Owner: integration.forge
 
-Test: **[TEST-PRES-BODY-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/native_legacy/test_presentation_native.py#L19)**
+Test: **[TEST-PRES-BODY-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_presentation_native.py#L17)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_presentation_native.py::test_public_final_body_presentation&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-1/tests/backend.xml) |
-| tests/native_legacy/test_presentation_native.py::test_public_final_body_presentation&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_presentation_native.py::test_public_final_body_presentation&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_presentation_native.py::test_public_final_body_presentation&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-copy-native" "Copy native" "Legacy native" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-copy-native" "Copy native" "Forge native" "ok" "1 passed" >}}
 
 Create annotated source, differently colored copy and case-insensitive material reuse; reopen and edit height.
 
@@ -780,17 +794,17 @@ Verification ID: `VER-PRES-COPY-NATIVE`
 
 Verifies: [`SPEC-PRES-COPY`](#spec-pres-copy), [`BKS-SC-PRES-MATERIAL`](#bks-sc-pres-material), [`BKS-SC-PRES-PERSIST`](#bks-sc-pres-persist)
 
-Owner: native.legacy
+Owner: integration.forge
 
-Test: **[TEST-PRES-COPY-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/native_legacy/test_presentation_native.py#L53)**
+Test: **[TEST-PRES-COPY-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_presentation_native.py#L55)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_presentation_native.py::test_public_copy_material_reuse_and_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_presentation_native.py::test_public_copy_material_reuse_and_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-body-conflict" "Body conflict" "Legacy native" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-body-conflict" "Body conflict" "Forge native" "ok" "1 passed" >}}
 
 Execute two body material definitions sharing a case-insensitive name with different densities.
 
@@ -802,17 +816,17 @@ Verification ID: `VER-PRES-BODY-CONFLICT`
 
 Verifies: [`BKS-SC-PRES-MATERIAL`](#bks-sc-pres-material)
 
-Owner: native.legacy
+Owner: integration.forge
 
-Test: **[TEST-PRES-BODY-CONFLICT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/native_legacy/test_presentation_native.py#L95)**
+Test: **[TEST-PRES-BODY-CONFLICT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_presentation_native.py#L101)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_presentation_native.py::test_public_conflicting_materials_fail_before_geometry | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_presentation_native.py::test_public_conflicting_materials_fail_before_geometry | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-body-example" "Body example" "Legacy native" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-body-example" "Body example" "Forge native" "ok" "1 passed" >}}
 
 Execute the canonical body presentation example.
 
@@ -824,17 +838,17 @@ Verification ID: `VER-PRES-BODY-EXAMPLE`
 
 Verifies: [`SPEC-PRES-BODY`](#spec-pres-body), [`BKS-SC-PRES-ORDER`](#bks-sc-pres-order)
 
-Owner: native.legacy
+Owner: integration.forge
 
-Test: **[TEST-PRES-BODY-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/native_legacy/test_presentation_native.py#L110)**
+Test: **[TEST-PRES-BODY-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_presentation_native.py#L120)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_presentation_native.py::test_public_presentation_documented_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_presentation_native.py::test_public_presentation_documented_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-pres-body-link" "Body link" "Legacy native" "ok" "1 passed" >}}
+{{< forge-record "ver-pres-body-link" "Body link" "Forge native" "ok" "1 passed" >}}
 
 Execute one explicitly annotated component and two linked copies.
 
@@ -846,13 +860,13 @@ Verification ID: `VER-PRES-BODY-LINK`
 
 Verifies: [`SPEC-PRES-OWNERSHIP`](#spec-pres-ownership), [`BKS-SC-PRES-ROOTS`](#bks-sc-pres-roots)
 
-Owner: native.legacy
+Owner: integration.forge
 
-Test: **[TEST-PRES-BODY-LINK](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/native_legacy/test_presentation_native.py#L152)**
+Test: **[TEST-PRES-BODY-LINK](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_presentation_native.py#L166)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_presentation_native.py::test_public_linked_component_presentation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_presentation_native.py::test_public_linked_component_presentation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -870,11 +884,11 @@ Verifies: [`SPEC-PRES-COMPONENT`](#spec-pres-component), [`SPEC-PRES-OWNERSHIP`]
 
 Owner: integration.forge
 
-Test: **[TEST-PRES-COMPONENT-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_component_presentation_native.py#L14)**
+Test: **[TEST-PRES-COMPONENT-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_component_presentation_native.py#L14)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_component_presentation_native.py::test_component_presentation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_component_presentation_native.py::test_component_presentation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -892,11 +906,11 @@ Verifies: [`BKS-SC-PRES-MATERIAL`](#bks-sc-pres-material)
 
 Owner: integration.forge
 
-Test: **[TEST-PRES-COMPONENT-CONFLICT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_component_presentation_native.py#L77)**
+Test: **[TEST-PRES-COMPONENT-CONFLICT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_component_presentation_native.py#L77)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_component_presentation_native.py::test_component_material_conflict_before_native_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_component_presentation_native.py::test_component_material_conflict_before_native_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -914,11 +928,11 @@ Verifies: [`SPEC-PRES-COPY`](#spec-pres-copy), [`SPEC-PRES-COMPONENT`](#spec-pre
 
 Owner: integration.forge
 
-Test: **[TEST-PRES-COMPONENT-COPY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_component_presentation_native.py#L99)**
+Test: **[TEST-PRES-COMPONENT-COPY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_component_presentation_native.py#L99)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_component_presentation_native.py::test_component_copy_default_override | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_component_presentation_native.py::test_component_copy_default_override | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -936,17 +950,17 @@ Verifies: [`SPEC-PRES-VALUE`](#spec-pres-value)
 
 Owner: unit.frontend
 
-Test: **[TEST-PRES-NAME-BOUNDS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/frontend/test_material_name_bounds.py#L22)**
+Test: **[TEST-PRES-NAME-BOUNDS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_material_name_bounds.py#L22)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;blank&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;bool&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;empty&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;max&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;min&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;none&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;too-long&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;blank&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;bool&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;empty&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;max&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;min&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;none&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_material_name_bounds.py::test_material_name_bounds&#91;too-long&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -964,11 +978,11 @@ Verifies: [`BKS-SC-PRES-MATERIAL`](#bks-sc-pres-material)
 
 Owner: integration.forge
 
-Test: **[TEST-PRES-EXISTING-CONFLICT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_component_presentation_native.py#L142)**
+Test: **[TEST-PRES-EXISTING-CONFLICT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_component_presentation_native.py#L142)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_component_presentation_native.py::test_existing_document_material_conflict | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_component_presentation_native.py::test_existing_document_material_conflict | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -986,15 +1000,15 @@ Verifies: [`BKS-SC-PRES-OBSERVATION`](#bks-sc-pres-observation)
 
 Owner: unit.backend
 
-Test: **[TEST-PRES-BAD-OBSERVATION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/backend/test_presentation_observation.py#L28)**
+Test: **[TEST-PRES-BAD-OBSERVATION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/backend/test_presentation_observation.py#L28)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;appearance-body&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;color&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;material-body&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;material&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;missing-look&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;appearance-body&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;color&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;material-body&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;material&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/backend/test_presentation_observation.py::test_invalid_assignment_observation&#91;missing-look&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1012,11 +1026,11 @@ Verifies: [`SPEC-PRES-IMMUTABLE-FACTORY`](#spec-pres-immutable-factory)
 
 Owner: unit.frontend
 
-Test: **[TEST-PRES-IMMUTABLE-FACTORY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/frontend/test_component_instances.py#L53)**
+Test: **[TEST-PRES-IMMUTABLE-FACTORY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_component_instances.py#L53)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_component_instances.py::test_variants_are_immutable_and_normalized | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_component_instances.py::test_variants_are_immutable_and_normalized | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1034,11 +1048,11 @@ Verifies: `SPEC-OCCURRENCE-INSTANCE`, `BKS-SC-OCCURRENCE-INSTANCE`, [`SPEC-PRES-
 
 Owner: integration.forge
 
-Test: **[TEST-OCCURRENCE-INSTANCE-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_component_instances_native.py#L11)**
+Test: **[TEST-OCCURRENCE-INSTANCE-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_component_instances_native.py#L11)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_component_instances_native.py::test_fresh_mirrored_instances_and_variants | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_component_instances_native.py::test_fresh_mirrored_instances_and_variants | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1046,15 +1060,15 @@ Test: **[TEST-OCCURRENCE-INSTANCE-NATIVE](https://github.com/brainboxemb/lib.py.
 
 | Identity | Contract | Refines / realizes |
 | --- | --- | --- |
-| [`SPEC-PRES-VALUE`](#spec-pres-value) | Value | `REQ-002` |
-| [`SPEC-PRES-BODY`](#spec-pres-body) | Body | `REQ-002`, `REQ-010` |
-| [`SPEC-PRES-COPY`](#spec-pres-copy) | Copy | `REQ-010` |
-| [`SPEC-PRES-COMPONENT`](#spec-pres-component) | Component | `REQ-016` |
-| [`SPEC-PRES-SEAL`](#spec-pres-seal) | Seal | `REQ-016` |
-| [`SPEC-PRES-OWNERSHIP`](#spec-pres-ownership) | Ownership | `REQ-016` |
-| [`SPEC-PRES-FACTORY`](#spec-pres-factory) | Factory | `REQ-016` |
-| [`SPEC-PRES-SCOPE`](#spec-pres-scope) | Scope | `REQ-012`, `REQ-016` |
-| [`SPEC-PRES-IMMUTABLE-FACTORY`](#spec-pres-immutable-factory) | Immutable factory | `REQ-016` |
+| [`SPEC-PRES-VALUE`](#spec-pres-value) | Value | — |
+| [`SPEC-PRES-BODY`](#spec-pres-body) | Body | — |
+| [`SPEC-PRES-COPY`](#spec-pres-copy) | Copy | — |
+| [`SPEC-PRES-COMPONENT`](#spec-pres-component) | Component | — |
+| [`SPEC-PRES-SEAL`](#spec-pres-seal) | Seal | — |
+| [`SPEC-PRES-OWNERSHIP`](#spec-pres-ownership) | Ownership | — |
+| [`SPEC-PRES-FACTORY`](#spec-pres-factory) | Factory | — |
+| [`SPEC-PRES-SCOPE`](#spec-pres-scope) | Scope | — |
+| [`SPEC-PRES-IMMUTABLE-FACTORY`](#spec-pres-immutable-factory) | Immutable factory | — |
 | [`BKS-SC-PRES-ORDER`](#bks-sc-pres-order) | Order | [`SPEC-PRES-BODY`](#spec-pres-body), [`SPEC-PRES-COPY`](#spec-pres-copy) |
 | [`BKS-SC-PRES-ROOTS`](#bks-sc-pres-roots) | Roots | [`SPEC-PRES-COMPONENT`](#spec-pres-component), [`SPEC-PRES-OWNERSHIP`](#spec-pres-ownership), [`SPEC-PRES-SCOPE`](#spec-pres-scope) |
 | [`BKS-SC-PRES-MATERIAL`](#bks-sc-pres-material) | Material | [`SPEC-PRES-VALUE`](#spec-pres-value), [`SPEC-PRES-BODY`](#spec-pres-body), [`SPEC-PRES-COMPONENT`](#spec-pres-component) |

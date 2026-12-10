@@ -5,19 +5,160 @@ title: "Parameters"
 
 ## Reference {#modeling-api}
 
-Snapshot: **step0125**
+Step: **step0137** · Qualification: **passed**
 
-Qualified source: `2d129e2f296d9e218824bec5bba8e9fb6ac0bad0`
-
-Qualification: **passed**
+Source revision: `02e316728cc0a35bb02a12c6a527f342ea24436b`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
-### Parameters
+### Operations {#parameters}
+
+#### Compensation {#parameters-compensation}
+
+**Constructor** — Define a reusable dimensional correction per affected side.
+
+**Usage**
+
+```python
+from cbpf import Compensation
+
+PRINT = Compensation(fixed=0.1)
+SLIDE = Compensation(relative=0.005, minimum=0.15)
+```
+
+**Syntax**
+
+```python
+Compensation(fixed=0, relative=0, minimum=None, maximum=None)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| fixed | float | — | 0 | Fixed correction in mm per side.  |
+| relative | float | — | 0 | Dimensionless fraction of nominal length.  |
+| minimum | float &#124; None | — | None | Optional lower correction bound in mm per side.  |
+| maximum | float &#124; None | — | None | Optional upper correction bound in mm per side.  |
+
+**Returns:** Compensation. A reusable correction definition.
+
+**Behavior and limitations**
+
+Define a fixed or proportional correction for a manufactured dimension, for example to allow clearance between mating parts.
+
+The correction per side is fixed + relative × nominal. Optional minimum and maximum values limit the result before it is applied to a dimension. All four settings must be finite numeric constants; negative values are allowed. If both bounds are supplied, the minimum must not exceed the maximum.
+
+For example, Compensation(fixed=0.1) gives a correction of 0.1 mm per side. Compensation(relative=0.005, minimum=0.15) gives 0.5% of the nominal size, but never less than 0.15 mm per side.
+
+Call the correction directly with a nominal dimension, or use grow and shrink to apply it. The correction does not change global printer settings or automatically modify geometry.
+
+{{< forge-details "Complete examples" >}}
+
+**Editable compensated dimensions**
+
+```python
+from cbpf import Box, Compensation, grow, shrink
+
+nominal_mm = 10
+SLIDE = Compensation(relative=0.005, minimum=0.15, maximum=0.2)
+PRINT = Compensation(fixed=0.1)
+
+Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
+```
+
+{{< /forge-details >}}
+
+**Editable compensated dimensions:** {{< forge-example-link "main" "examples/dimensional_compensation/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/dimensional_compensation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/dimensional_compensation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/dimensional_compensation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/parameters.compensation/1.json)
+
+{{< /forge-details >}}
+
+#### grow {#parameters-grow}
+
+**Function** — Increase a dimension by a correction per affected side.
+
+**Usage**
+
+```python
+from cbpf import Compensation, grow
+
+PRINT = Compensation(fixed=0.1)
+_size = grow(10, PRINT)
+```
+
+**Syntax**
+
+```python
+grow(nominal, corr, *, faces=2)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| nominal | Scalar | — | Required | Original dimension in mm.  |
+| corr | Compensation &#124; Scalar | — | Required | Correction in mm per side, or a Compensation definition.  |
+| faces | int | — | 2 | Number of affected sides: 1 or 2.  |
+
+**Returns:** Scalar. A corrected dimension, retaining parameter dependencies.
+
+**Behavior and limitations**
+
+Return nominal + faces × correction. Supply either a correction in millimeters per side or a Compensation definition. If the definition has limits, they are applied to the correction before multiplying by faces.
+
+Use faces=2 for an overall dimension affected on both sides, such as a diameter or width. Use faces=1 when correcting only one side. For example, grow(10, 0.1) returns 10.2 mm. A negative correction decreases the dimension.
+
+The result retains parameter dependencies. This function calculates a dimension; it does not select faces, move an anchor or offset a contour. The receiving geometry constructor validates the resulting dimension.
+
+{{< forge-details "Complete examples" >}}
+
+**Editable compensated dimensions**
+
+```python
+from cbpf import Box, Compensation, grow, shrink
+
+nominal_mm = 10
+SLIDE = Compensation(relative=0.005, minimum=0.15, maximum=0.2)
+PRINT = Compensation(fixed=0.1)
+
+Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
+```
+
+{{< /forge-details >}}
+
+**Editable compensated dimensions:** {{< forge-example-link "main" "examples/dimensional_compensation/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/dimensional_compensation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/dimensional_compensation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/dimensional_compensation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/parameters.grow/1.json)
+
+{{< /forge-details >}}
 
 #### half {#parameters-half}
 
-**Function** — Return half without flattening a dependency.
+**Function** — Return half of a dimension or numeric value.
 
 **Usage**
 
@@ -36,15 +177,17 @@ half(value)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | Scalar | — | Required | Numeric or symbolic scalar.  |
+| value | Scalar | — | Required | Number or parameter expression.  |
 
 **Returns:** Scalar. Numeric value or symbolic expression.
 
 **Behavior and limitations**
 
-This helper preserves symbolic parameter relationships when the input is symbolic.
+Divide the input by two. For example, half(60) returns 30. The result retains the input's unit and any parameter dependency.
 
-**Complete examples**
+Use this function when calculating a radius, half-width or other symmetric dimension from an editable parameter.
+
+{{< forge-details "Complete examples" >}}
 
 **Editable centered box**
 
@@ -62,7 +205,11 @@ _count = num(scale_ratio)
 Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 ```
 
-{{< forge-example-link "main" "examples/parameter_box/model.py" >}}
+{{< /forge-details >}}
+
+**Editable centered box:** {{< forge-example-link "main" "examples/parameter_box/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -72,15 +219,17 @@ Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/stub_parameter_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/parameters.half/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/parameters.half/1.json)
+
+{{< /forge-details >}}
 
 #### midpoint {#parameters-midpoint}
 
-**Function** — Return the arithmetic mean of two scalars.
+**Function** — Return the arithmetic mean of two values.
 
 **Usage**
 
@@ -106,9 +255,11 @@ midpoint(a, b)
 
 **Behavior and limitations**
 
-This helper preserves symbolic parameter relationships when the input is symbolic.
+Calculate (a + b) / 2. For example, midpoint(20, 60) returns 40. The values must have compatible units.
 
-**Complete examples**
+Use this function to locate a point halfway between two coordinates or dimensions. Parameter dependencies are retained.
+
+{{< forge-details "Complete examples" >}}
 
 **Editable centered box**
 
@@ -126,7 +277,11 @@ _count = num(scale_ratio)
 Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 ```
 
-{{< forge-example-link "main" "examples/parameter_box/model.py" >}}
+{{< /forge-details >}}
+
+**Editable centered box:** {{< forge-example-link "main" "examples/parameter_box/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -136,15 +291,17 @@ Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/stub_parameter_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/parameters.midpoint/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/parameters.midpoint/1.json)
+
+{{< /forge-details >}}
 
 #### num {#parameters-num}
 
-**Function** — Read the current numeric value explicitly.
+**Function** — Read the current numeric value of an expression.
 
 **Usage**
 
@@ -164,15 +321,19 @@ num(value)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | Scalar | — | Required | Numeric or symbolic scalar.  |
+| value | Scalar | — | Required | Number or parameter expression.  |
 
-**Returns:** int &#124; float. Concrete Python numeric value.
+**Returns:** int &#124; float. The current value as an ordinary Python number.
 
 **Behavior and limitations**
 
-Use num() for Python control flow or an intentional concrete snapshot. The result is a plain Python number in canonical mm/degrees; it has no symbolic dependency. The input parameter is not modified. A native CAD edit never reruns Python. Forge reports concrete-only or mixed uses. Assign to a leading-underscore or uppercase name to avoid declaring a new, independent automatic parameter. Use an unsuffixed uppercase name or a leading underscore for a plain snapshot; an uppercase name with a dimension suffix binds a new non-editable dimensioned literal in module scope.
+Evaluate a parameter or expression and return an ordinary Python int or float. Lengths are returned in millimeters and angles in degrees, regardless of the parameter's display unit.
 
-**Complete examples**
+Use num when a concrete value is required for Python control flow, comparisons or an intentional snapshot. The original expression is unchanged, but the returned number no longer depends on the parameter. Editing a parameter in a saved SolidCraft model does not rerun Python. Forge reports parameters used only as numeric snapshots or used in both forms.
+
+When loading a model script, assign a snapshot to a name beginning with an underscore or to an uppercase name without a unit suffix. A public numeric module assignment can otherwise create a new independent parameter. An uppercase name with a recognized dimensional suffix creates a fixed dimensioned constant instead.
+
+{{< forge-details "Complete examples" >}}
 
 **Editable centered box**
 
@@ -190,7 +351,11 @@ _count = num(scale_ratio)
 Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 ```
 
-{{< forge-example-link "main" "examples/parameter_box/model.py" >}}
+{{< /forge-details >}}
+
+**Editable centered box:** {{< forge-example-link "main" "examples/parameter_box/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -200,19 +365,19 @@ Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/stub_parameter_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/parameters.num/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/parameters.num/1.json)
+
+{{< /forge-details >}}
 
 #### Parameter {#parameters-parameter}
 
-**Constructor** — Declare an explicit named scalar.
+**Constructor** — Declare a named model parameter or dependent dimension.
 
 **Usage**
-
-Declare an editable length explicitly.
 
 ```python
 from cbpf import Box, Parameter
@@ -229,17 +394,29 @@ Parameter(name, value, *, unit=None)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| name | str | — | Required | Public identifier.  |
-| value | Scalar | — | Required | Numeric default or symbolic dependency.  |
-| unit | str &#124; None | — | None | Explicit unit or infer from suffix and use.  |
+| name | str | — | Required | Name used in the model parameter table.  |
+| value | Scalar | — | Required | Initial numeric value or expression based on other parameters.  |
+| unit | str &#124; None | — | None | Display unit; if omitted, infer it from the name or use.  |
 
-**Returns:** Parameter. Named symbolic scalar, not a native geometry object.
+**Returns:** Parameter. A named scalar parameter or dependent expression.
 
 **Behavior and limitations**
 
-Direct public numeric assignments in a model script loaded by Forge become named input parameters. A symbolic right-hand side remains an unnamed expression; assigning an existing Parameter does not create an alias in the native table. Use Parameter explicitly to publish a named dependent expression, or for programmatic construction. Leading underscores suppress automatic publication, not symbolic dependencies. A lowercase name is public; uppercase constants and leading underscores are not automatically published. Only geometry-reachable declarations become native parameters. Direct uppercase numeric module assignments with a recognized length or angle suffix (for example PITCH_MM = 100) retain their unit as non-editable literals, never as native parameters. Suffix matching ignores case; unsuffixed or unitless uppercase constants remain plain Python values. Module constants can be used inside functions and classes; automatic wrapping of local variables and class attributes is not part of this contract. Geometry uses canonical mm and degrees; an explicit display unit or suffix (mm, cm, m, in, ft, deg, rad) is retained in the native parameter table. A numeric declaration uses its declared unit, whereas arithmetic literals in dimensional expressions are canonical mm or degrees. num() returns the canonical value. Unitless scaling factors use an empty unit. A plain Python model function explicitly selected by model = function(...) has its public numeric arguments bound once, including defaults and overrides. Local functions, direct imports, aliases and qualified module calls use the same binding, including supported presentation chains. Forge library primitives retain their existing argument semantics. Symbolic arguments retain their existing identity or expression rather than creating named dependent declarations. Helper calls outside the selected root, local assignments, bare calls and imported module assignments stay ordinary Python; no special import syntax is needed. An explicitly selected local or imported @component class also exposes its public numeric constructor inputs or class fields. Ordinary child calls retain literal defaults and passed symbolic inputs; use an explicit named Parameter for an independent child-local dimension.
+Use Parameter to give a number or mathematical expression a name in the model. A numeric value defines an input dimension. A value calculated from other parameters defines a named dependent expression. Only parameters used by the geometry or its dependencies appear in the CAD parameter table.
 
-**Complete examples**
+**Automatic declarations.** When Forge loads a model script, direct public numeric assignments at module level become parameters. For example, width_mm = 60 declares an editable length. Assigning a mathematical expression retains its dependencies but does not automatically give the expression a new parameter name. Assigning an existing Parameter does not create another parameter. Use Parameter explicitly for a named dependent dimension or when constructing models programmatically.
+
+**Constants and temporary variables.** Names beginning with an underscore and uppercase names are not automatically published as parameters. An uppercase module constant with a recognized length or angle suffix, such as PITCH_MM = 100, retains its unit as a fixed dimension. Suffix matching is case-insensitive. Uppercase constants without a dimensional suffix remain ordinary Python values. These constants can also be used inside functions and classes. Local variables and class attributes are not automatically converted to parameters.
+
+**Units.** Lengths are calculated in millimeters and angles in degrees. Supported display units are mm, cm, m, in, ft, deg and rad. A numeric declaration uses its specified or inferred unit. Numeric literals in dimensional arithmetic use millimeters or degrees, not the display unit of another operand. Use an empty unit for a dimensionless factor. The num function returns the current value in millimeters or degrees.
+
+**Function-based models.** When a plain Python function is selected by model = function(...), its public numeric arguments become parameters, including defaults and overrides. This works for local functions, imported functions, aliases and qualified module calls, including supported presentation chains. Existing symbolic arguments retain their original identities and expressions. Forge's own modeling functions retain their documented argument behavior.
+
+Helper calls outside the selected model, local assignments, bare calls and assignments inside imported modules remain ordinary Python. No special import syntax is needed.
+
+**Components.** An explicitly selected local or imported class decorated with @component also exposes its public numeric constructor inputs or fields. Calls that construct child components retain their literal defaults and passed expressions. Use an explicit Parameter for an independent dimension inside a child component.
+
+{{< forge-details "Complete examples" >}}
 
 **Editable centered box**
 
@@ -256,8 +433,6 @@ _count = num(scale_ratio)
 
 Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 ```
-
-{{< forge-example-link "main" "examples/parameter_box/model.py" >}}
 
 **Function-based editable plate**
 
@@ -275,9 +450,7 @@ def plate(width_mm=60, depth_mm=40, height_mm=10, hole_mm=8, offset_mm=-10):
 model = plate()
 ```
 
-{{< forge-example-link "main" "examples/parameter_plate_function/model.py" >}}
-
-**Dimensioned constant in native pattern count and spacing**
+**Fixed dimension used for pattern count and spacing**
 
 ```python
 from cbpf import Axis, Box, Parameter, cadmath
@@ -289,7 +462,15 @@ count = Parameter("count", cadmath.floor(length_mm / PITCH_MM))
 model = Box(10, 6, 4).linear_pattern(count=count, spacing=PITCH_MM, direction=Axis.X)
 ```
 
-{{< forge-example-link "main" "examples/dimensioned_constants/model.py" >}}
+{{< /forge-details >}}
+
+**Editable centered box:** {{< forge-example-link "main" "examples/parameter_box/model.py" >}}
+
+**Function-based editable plate:** {{< forge-example-link "main" "examples/parameter_plate_function/model.py" >}}
+
+**Fixed dimension used for pattern count and spacing:** {{< forge-example-link "main" "examples/dimensioned_constants/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -299,11 +480,83 @@ model = Box(10, 6, 4).linear_pattern(count=count, spacing=PITCH_MM, direction=Ax
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/stub_parameter_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/parameters.parameter/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/parameters.parameter/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/parameters.parameter/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/parameters.parameter/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/parameters.parameter/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/parameters.parameter/3.json)
+
+{{< /forge-details >}}
+
+#### shrink {#parameters-shrink}
+
+**Function** — Decrease a dimension by a correction per affected side.
+
+**Usage**
+
+```python
+from cbpf import Compensation, shrink
+
+PRINT = Compensation(fixed=0.1)
+_size = shrink(10, PRINT)
+```
+
+**Syntax**
+
+```python
+shrink(nominal, corr, *, faces=2)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| nominal | Scalar | — | Required | Original dimension in mm.  |
+| corr | Compensation &#124; Scalar | — | Required | Correction in mm per side, or a Compensation definition.  |
+| faces | int | — | 2 | Number of affected sides: 1 or 2.  |
+
+**Returns:** Scalar. A corrected dimension, retaining parameter dependencies.
+
+**Behavior and limitations**
+
+Return nominal − faces × correction. Supply either a correction in millimeters per side or a Compensation definition. If the definition has limits, they are applied to the correction before multiplying by faces.
+
+Use faces=2 for an overall dimension affected on both sides, such as a diameter or width. Use faces=1 when correcting only one side. For example, shrink(10, 0.1) returns 9.8 mm. A negative correction increases the dimension.
+
+The result retains parameter dependencies. This function calculates a dimension; it does not select faces, move an anchor or offset a contour. The receiving geometry constructor validates the resulting dimension.
+
+{{< forge-details "Complete examples" >}}
+
+**Editable compensated dimensions**
+
+```python
+from cbpf import Box, Compensation, grow, shrink
+
+nominal_mm = 10
+SLIDE = Compensation(relative=0.005, minimum=0.15, maximum=0.2)
+PRINT = Compensation(fixed=0.1)
+
+Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
+```
+
+{{< /forge-details >}}
+
+**Editable compensated dimensions:** {{< forge-example-link "main" "examples/dimensional_compensation/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/dimensional_compensation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/dimensional_compensation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/dimensional_compensation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/parameters.shrink/1.json)
+
+{{< /forge-details >}}
 

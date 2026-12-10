@@ -1,12 +1,17 @@
 ---
 title: "AxisLine"
+type: "docs"
 ---
+
+{{< forge-anchor "forge-api-reference-marker" "" >}}
 
 ### AxisLine {#geometry-axisline}
 
 **Type:** Value object
 
-A fixed direction through a possibly parametric owner-local point.
+Define an infinite straight line by a point and a direction in the owning coordinate system. Use Axis or a fixed nonzero Vector for the direction. The origin is a tuple of three coordinates in millimeters and may contain parameter expressions.
+
+For example, AxisLine(Axis.X, origin=(0, 0, 5)) runs parallel to X through the point (0, 0, 5). It is not limited to the length of a body or sketch.
 
 ```python
 AxisLine(direction: Axis | Vector, origin: tuple[Scalar, Scalar, Scalar])

@@ -23,7 +23,6 @@ api:
 specifications:
   - id: SPEC-CONFIG-FINAL-OWNER
     title: Attach to the finished model
-    refines: [REQ-014, REQ-017]
     statement: >
       Attach one configuration to a completed final body or component.
       Refer to actual editable model parameters and exact completed history
@@ -31,7 +30,6 @@ specifications:
       that would silently discard the configuration.
   - id: SPEC-CONFIG-ROWS
     title: Switch named variants
-    refines: [REQ-013, REQ-017]
     statement: >
       Define ordered named rows with a declared active row and one cell per
       column. Parameter cells accept finite numbers in declared display units
@@ -39,27 +37,33 @@ specifications:
       Selecting a row applies its parameter and suppression values.
   - id: SPEC-CONFIG-DRIVE
     title: Override a dimension independently
-    refines: [REQ-013, REQ-017]
     statement: >
       An independent checkbox overrides one configured parameter when enabled.
       Disabling the drive and activating a row restores that row's base value.
       The drive is independent of the named row and does not create alternate bodies.
   - id: SPEC-CONFIG-SUPPRESSION
     title: Turn a named cut off and on
-    refines: [REQ-014, REQ-017]
     statement: >
       Name one supported authored history cut; True means suppressed.
       An initially suppressed cut retains its history and can be restored.
       This contract does not cover arbitrary feature groups.
+  - id: SPEC-CONFIG-COMPONENT-BOX
+    title: Configure independent single-Box components
+    statement: >-
+      A named Box that is the sole direct body of a component may be an explicit
+      configuration suppression column. True suppresses its native creation
+      feature; False restores it. Independent definitions retain independent
+      states even with identical local labels. Linked occurrences share their
+      definition. The initially selected row is applied after ordinary creation.
+      This does not suppress arbitrary occurrences, feature groups or automatic
+      cut switches.
   - id: SPEC-CONFIG-DEFINITION
     title: Configure reusable components
-    refines: [REQ-016, REQ-017]
     statement: >
       Resolve named features against their exact component definition.
       Linked occurrences share definition history; independent definitions
       may have the same local feature name without sharing suppression state.
   - id: SPEC-CONFIG-SHEET-PRE-FOLD-SWITCH
-    refines: [REQ-014, REQ-016, REQ-017]
     statement: >-
       An automatic switch may target an exact full-depth flat sheet cut
       before folding, including in a reusable component. Linked occurrences
@@ -67,7 +71,6 @@ specifications:
       history.
   - id: SPEC-CONFIG-SHEET-INDEPENDENT-SWITCHES
     title: Switch independent sheet definitions
-    refines: [REQ-014, REQ-016, REQ-017]
     statement: >-
       Each independently authored sheet definition may declare an automatic
       cut switch with an exact editable parameter or finite parameter-free fixed

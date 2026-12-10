@@ -1,17 +1,13 @@
 id: features.flange
 name: flange
 form: method
-summary: Add native edge flanges to existing sheet material.
+summary: Add bent flanges along straight edges of a sheet.
 description: |
-  Select straight sheet boundaries with a cardinal pair such as
-  Anchor.TOP + Anchor.RIGHT, or combine pairs with Edges.from_anchor.
-  Each pair must resolve to one exact skin/rim edge on the current sheet.
-  Named original straight profile segments use Edges.from_profile with
-  sides="top" or sides="bottom" relative to the source sketch normal.
-  Both skins of the same rim cannot be selected in one operation.
-  Ambiguous or unsupported selections fail; fixed XYZ picks remain valid.
-  Native edge angles must be positive in this qualified backend slice;
-  unprovided options retain native defaults.
+  Select straight boundaries on the current sheet, then specify the positive flange height in millimeters and the bend angle. The supported SolidCraft bend angle is greater than zero and less than 180 degrees. Flip reverses the bend direction.
+
+  **Edge selection.** Use a fixed XYZ point, a cardinal pair such as Anchor.TOP + Anchor.RIGHT, or Edges.from_anchor to combine pairs. Each selection must identify exactly one straight boundary. Edges.from_profile can select a surviving named straight segment of the original sketch, with sides="top" or sides="bottom" relative to the sketch normal. Do not select both surfaces of the same rim in one operation.
+
+  **Height and position.** Choose outer, inner or tangent for the height reference. Position controls the placement relative to the original boundary; the accepted values are inside, outside, middle, material_outside and tangent. Omitted options retain the SolidCraft defaults. Ambiguous or unsupported edge selections are rejected.
 usage:
   - description: Add an edge flange with fixed XYZ picks.
     code: |
@@ -50,7 +46,7 @@ parameters:
   - {name: position, type: "str | None", kind: keyword-only, default: null, description: "Inside, outside, middle, material_outside or tangent."}
   - {name: flip, type: bool, kind: keyword-only, default: false, description: "Reverse bend direction."}
 returns: Shape
-return_description: The sheet with its native edge flange history.
+return_description: The sheet with its added edge flanges.
 examples:
   - name: Edge flange
     file: examples/sheet_edge_flange/model.py

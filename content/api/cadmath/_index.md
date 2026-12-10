@@ -5,19 +5,17 @@ title: "CADMath"
 
 ## Reference {#modeling-api}
 
-Snapshot: **step0125**
+Step: **step0137** · Qualification: **passed**
 
-Qualified source: `2d129e2f296d9e218824bec5bba8e9fb6ac0bad0`
-
-Qualification: **passed**
+Source revision: `02e316728cc0a35bb02a12c6a527f342ea24436b`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
-### CADMath
+### Operations {#cadmath}
 
 #### cadmath.abs {#cadmath-abs}
 
-**Function** — Return the magnitude, preserving the dimensional role.
+**Function** — Return the absolute value of a scalar.
 
 **Usage**
 
@@ -36,17 +34,19 @@ cadmath.abs(value)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+| value | Scalar | — | Required | Number or parameter expression.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A number or expression retaining parameter dependencies.
 
 **Behavior and limitations**
 
-Return the magnitude, preserving the dimensional role. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+Return the nonnegative magnitude of a number or parameter. For example, cadmath.abs(-4) returns 4. The result retains the input's unit.
 
-**Complete examples**
+When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 
-**Native mathematical dependencies**
+{{< forge-details "Complete examples" >}}
+
+**Mathematical relationships between parameters**
 
 ```python
 from cbpf import Box, Parameter, cadmath
@@ -69,7 +69,11 @@ Box(
 ).rotate(z=angle_deg)
 ```
 
-{{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+{{< /forge-details >}}
+
+**Mathematical relationships between parameters:** {{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -79,14 +83,16 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/cadmath.abs/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/cadmath.abs/1.json)
+
+{{< /forge-details >}}
 
 #### cadmath.atan {#cadmath-atan}
 
-**Function** — Return the inverse tangent of a unitless value in degrees.
+**Function** — Return the inverse tangent in degrees.
 
 **Usage**
 
@@ -105,17 +111,19 @@ cadmath.atan(value)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+| value | Scalar | — | Required | Number or parameter expression.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A number or expression retaining parameter dependencies.
 
 **Behavior and limitations**
 
-Return the inverse tangent of a unitless value in degrees. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+Calculate the inverse tangent of a dimensionless value. The result is an angle in degrees, not radians. For example, cadmath.atan(1) returns 45 degrees. This is useful for calculating a draft angle from a ratio of two lengths.
 
-**Complete examples**
+When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 
-**Native mathematical dependencies**
+{{< forge-details "Complete examples" >}}
+
+**Mathematical relationships between parameters**
 
 ```python
 from cbpf import Box, Parameter, cadmath
@@ -138,7 +146,11 @@ Box(
 ).rotate(z=angle_deg)
 ```
 
-{{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+{{< /forge-details >}}
+
+**Mathematical relationships between parameters:** {{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -148,14 +160,16 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/cadmath.atan/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/cadmath.atan/1.json)
+
+{{< /forge-details >}}
 
 #### cadmath.floor {#cadmath-floor}
 
-**Function** — Round a unitless value down to an integer.
+**Function** — Round a dimensionless value down to an integer.
 
 **Usage**
 
@@ -174,17 +188,19 @@ cadmath.floor(value)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+| value | Scalar | — | Required | Number or parameter expression.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A number or expression retaining parameter dependencies.
 
 **Behavior and limitations**
 
-Round a unitless value down to an integer. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+Return the greatest integer that is less than or equal to the input. For example, cadmath.floor(3.8) returns 3 and cadmath.floor(-3.2) returns -4.
 
-**Complete examples**
+The input must be dimensionless. When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 
-**Native mathematical dependencies**
+{{< forge-details "Complete examples" >}}
+
+**Mathematical relationships between parameters**
 
 ```python
 from cbpf import Box, Parameter, cadmath
@@ -207,7 +223,11 @@ Box(
 ).rotate(z=angle_deg)
 ```
 
-{{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+{{< /forge-details >}}
+
+**Mathematical relationships between parameters:** {{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -217,14 +237,16 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/cadmath.floor/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/cadmath.floor/1.json)
+
+{{< /forge-details >}}
 
 #### cadmath.max {#cadmath-max}
 
-**Function** — Return the largest of at least two compatible values.
+**Function** — Return the largest of two or more values.
 
 **Usage**
 
@@ -245,15 +267,17 @@ cadmath.max(*values)
 | --- | --- | --- | --- | --- |
 | values | Scalar | — | Required | At least two compatible scalar inputs.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A number or expression retaining parameter dependencies.
 
 **Behavior and limitations**
 
-Return the largest of at least two compatible values. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+Compare at least two scalar values and return the largest. All values must have compatible units. For example, cadmath.max(4, 8) returns 8.
 
-**Complete examples**
+Use this function to maintain a minimum design dimension or clearance when a parameter changes. When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 
-**Native mathematical dependencies**
+{{< forge-details "Complete examples" >}}
+
+**Mathematical relationships between parameters**
 
 ```python
 from cbpf import Box, Parameter, cadmath
@@ -276,7 +300,11 @@ Box(
 ).rotate(z=angle_deg)
 ```
 
-{{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+{{< /forge-details >}}
+
+**Mathematical relationships between parameters:** {{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -286,14 +314,16 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/cadmath.max/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/cadmath.max/1.json)
+
+{{< /forge-details >}}
 
 #### cadmath.min {#cadmath-min}
 
-**Function** — Return the smallest of at least two compatible values.
+**Function** — Return the smallest of two or more values.
 
 **Usage**
 
@@ -314,15 +344,17 @@ cadmath.min(*values)
 | --- | --- | --- | --- | --- |
 | values | Scalar | — | Required | At least two compatible scalar inputs.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A number or expression retaining parameter dependencies.
 
 **Behavior and limitations**
 
-Return the smallest of at least two compatible values. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+Compare at least two scalar values and return the smallest. All values must have compatible units. For example, cadmath.min(4, 8) returns 4.
 
-**Complete examples**
+Use this function to limit a calculated dimension to a maximum value. When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 
-**Native mathematical dependencies**
+{{< forge-details "Complete examples" >}}
+
+**Mathematical relationships between parameters**
 
 ```python
 from cbpf import Box, Parameter, cadmath
@@ -345,7 +377,11 @@ Box(
 ).rotate(z=angle_deg)
 ```
 
-{{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+{{< /forge-details >}}
+
+**Mathematical relationships between parameters:** {{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -355,18 +391,18 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/cadmath.min/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/cadmath.min/1.json)
+
+{{< /forge-details >}}
 
 #### cadmath.round {#cadmath-round}
 
-**Function** — Round a unitless value to the nearest integer, with ties away from zero.
+**Function** — Round a dimensionless value to the nearest integer.
 
 **Usage**
-
-Round a unitless value to the nearest integer.
 
 ```python
 from cbpf import Parameter, cadmath
@@ -383,17 +419,19 @@ cadmath.round(value)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+| value | Scalar | — | Required | Number or parameter expression.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A number or expression retaining parameter dependencies.
 
 **Behavior and limitations**
 
-Round a unitless value to the nearest integer. Unlike Python's built-in round(), CADMath rounds 2.5 to 3 and -2.5 to -3. This matches the native expression evaluator. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+Round to the nearest integer, with exact halfway values rounded away from zero. For example, 2.5 becomes 3 and -2.5 becomes -3. This differs from Python's built-in round function.
 
-**Complete examples**
+The input must be dimensionless. When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 
-**Native mathematical dependencies**
+{{< forge-details "Complete examples" >}}
+
+**Mathematical relationships between parameters**
 
 ```python
 from cbpf import Box, Parameter, cadmath
@@ -416,7 +454,11 @@ Box(
 ).rotate(z=angle_deg)
 ```
 
-{{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+{{< /forge-details >}}
+
+**Mathematical relationships between parameters:** {{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -426,14 +468,16 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/cadmath.round/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/cadmath.round/1.json)
+
+{{< /forge-details >}}
 
 #### cadmath.sqrt {#cadmath-sqrt}
 
-**Function** — Return the square root of a unitless value.
+**Function** — Return the square root of a dimensionless value.
 
 **Usage**
 
@@ -452,17 +496,19 @@ cadmath.sqrt(value)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| value | Scalar | — | Required | Numeric or symbolic scalar input.  |
+| value | Scalar | — | Required | Number or parameter expression.  |
 
-**Returns:** Scalar. Numeric value or symbolic scalar expression.
+**Returns:** Scalar. A number or expression retaining parameter dependencies.
 
 **Behavior and limitations**
 
-Return the square root of a unitless value. Numeric inputs return a number. Symbolic inputs retain an expression tree and native parameter dependencies.
+Calculate the nonnegative square root of a nonnegative dimensionless value. For example, cadmath.sqrt(9) returns 3. Negative values are invalid.
 
-**Complete examples**
+When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 
-**Native mathematical dependencies**
+{{< forge-details "Complete examples" >}}
+
+**Mathematical relationships between parameters**
 
 ```python
 from cbpf import Box, Parameter, cadmath
@@ -485,7 +531,11 @@ Box(
 ).rotate(z=angle_deg)
 ```
 
-{{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+{{< /forge-details >}}
+
+**Mathematical relationships between parameters:** {{< forge-example-link "main" "examples/parameter_math/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -495,8 +545,10 @@ Box(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/parameter_math/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/cadmath.sqrt/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/parameter_math/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/cadmath.sqrt/1.json)
+
+{{< /forge-details >}}
 

@@ -8,19 +8,16 @@ api:
   - features.plastic-on
 specifications:
   - id: SPEC-PLASTIC-RECEIVER
-    refines: [REQ-014]
     statement: >
       Boss, Lip, Rest and SnapFit are typed receiver-dependent features,
       not independent solid tools. Apply a placed feature with + to one
       exact receiving body and preserve its authored identity.
   - id: SPEC-PLASTIC-PLACEMENT
-    refines: [REQ-012]
     statement: >
       Absolute placement uses a finite literal owner-frame XYZ point on
       the receiving surface. Lip uses a point on the actual opening rim.
       Reject unplaced features and symbolic support coordinates.
   - id: SPEC-PLASTIC-DIMENSIONS
-    refines: [REQ-013]
     statement: >
       Feature dimensions are finite positive lengths, retaining supported
       symbolic expressions. A Boss bore is smaller than the boss diameter;
@@ -32,7 +29,6 @@ specifications:
       a round or elongated support pad, or a cantilever with hook.
       Preserve one closed receiving material body in the supported cases.
   - id: SPEC-PLASTIC-INNER-FLOOR
-    refines: [REQ-012, REQ-013, REQ-014]
     statement: >
       Boss.on accepts the exact current receiver's nonlocal shell inner
       bottom with literal owner XY and supported upward direction.

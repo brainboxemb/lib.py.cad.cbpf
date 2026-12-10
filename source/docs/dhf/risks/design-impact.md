@@ -1,6 +1,7 @@
 # Design impact analysis
 
-Status: accepted baseline. This records present constraints and deferred decisions. It does not duplicate the requirement list.
+Status: accumulated design history, including constraints and deferred decisions.
+The REQ identifiers below refer to the [initial repository requirements](../../notes/archive/repository-requirements.md), retired from current product traceability in Change 0334. The table and earlier reviews record decisions in their original context; current product behavior is specified in the functional specifications.
 
 | Requirements | Impact now | Risk / future trigger | Deferred design |
 | --- | --- | --- | --- |

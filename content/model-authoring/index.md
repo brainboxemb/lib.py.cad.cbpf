@@ -2,9 +2,7 @@
 title: "Model Authoring Guide"
 ---
 
-# Model authoring — for people and agents
-
-**Guide baseline:** CBPF S124. Use this guide together with the API reference and examples for the selected revision. Install the active package from the repository root and import `cbpf`. Older snapshots retain their own qualified documentation.
+Use this guide together with the API reference and examples for the selected source revision. Install the active package from the repository root and import `cbpf`.
 
 ## Start here: create, position and combine
 
@@ -61,13 +59,13 @@ Only size_mm is published. The radius expressions are associative, not separatel
 | size_mm = 50 | Automatic input if reachable from geometry |
 | radius_mm = size_mm / 2 | Symbolic derived expression, no new name |
 | radius_mm = Parameter("radius_mm", size_mm / 2) | Explicit named dependent parameter |
-| PITCH_MM = 100 | Fixed unit-bearing literal, not a native input |
+| PITCH_MM = 100 | Fixed unit-bearing literal, not an editable CAD parameter |
 | CLEARANCE = 2 | Ordinary fixed Python constant |
 | _count = 3 | Ordinary internal Python variable |
 | _radius = size_mm / 2 | Internal symbolic expression, still associative |
 | _count = num(size_mm / 2) | Concrete Python snapshot; not associative at that use |
 
-Use suffixes mm/cm/m/in/ft and deg/rad for explicit unit intent, count/ratio for unitless intent; unsuffixed parameters infer units from use. Geometry uses canonical mm and degrees. Do not call float/int or use symbolic values directly in Python control flow; num() is explicit and may make geometry non-associative. A public assignment of a plain numeric result (including num()) creates an independent input, so keep build-only results local/private. Native parameter changes do not rerun Python loops or branches; use qualified native patterns for variable instance counts.
+Use suffixes mm/cm/m/in/ft and deg/rad for explicit unit intent, count/ratio for unitless intent; unsuffixed parameters infer units from use. Geometry uses canonical mm and degrees. Do not call float/int or use symbolic values directly in Python control flow; num() is explicit and may make geometry non-associative. A public assignment of a plain numeric result (including num()) creates an independent input, so keep build-only results local/private. Editing CAD parameters does not rerun Python loops or branches; use qualified feature and sketch patterns for variable instance counts.
 
 ## Function and component roots
 
@@ -100,7 +98,7 @@ model = Plate()
 
 Selected standalone component public numeric constructor inputs or class fields may publish, whether the factory is local or imported by name, alias or module qualification. Supported material/appearance chains preserve this binding. Nested defaults stay fixed unless explicitly published, while passed parent expressions remain linked. Do not invent automatic child publication.
 
-## Configured reusable files (S110)
+## Configured reusable files
 
 A reusable model library can be a single Python file. Keep the existing
 catalog directories, for example
@@ -146,7 +144,7 @@ python -m cbpf model.py --import-path "models/**/cbpf"
 
 ## Before selecting API commands
 
-Forge loads trusted Python source, parses and preprocesses eligible declarations, executes once to build frontend objects and a backend-neutral IR, resolves reachable parameters and units, then the Forge engine translates to backend commands and executes them. The backend owns native topology and command vocabulary. Author Forge calls, not raw SolidCraft JSON or guessed native IDs. Inspect the selected snapshot's API reference/cheatsheet for signatures, placement, supported operations and native evidence; do not infer support from a newer snapshot. Keep booleans explicit with parentheses; distinguish relative move from absolute at; use the qualified sketch/extrusion and reference contracts. Validate the generated model by compiling/loading, examining IR and parameter names, then running native geometry and save/reopen/edit checks where available. Do not claim qualification from schema or stub alone.
+Forge loads trusted Python source, parses and preprocesses eligible declarations, executes once to build frontend objects and a backend-neutral IR, resolves reachable parameters and units, then the Forge engine translates to backend commands and executes them. The CAD backend owns topology and command vocabulary. Author Forge calls, not raw SolidCraft JSON or guessed backend IDs. Inspect the selected snapshot's API reference/cheatsheet for signatures, placement, supported operations and qualification evidence; do not infer support from a newer snapshot. Keep booleans explicit with parentheses; distinguish relative move from absolute at; use the qualified sketch/extrusion and reference contracts. Validate the generated model by compiling/loading, examining IR and parameter names, then measuring CAD geometry and checking save, reopen and parameter edits where available. Do not claim qualification from schema or stub alone.
 
 ## Positioning and mechanical relationships
 
@@ -159,12 +157,12 @@ has a placement; an Occurrence is a linked placement of a definition.
 | at / move / rotate | Position geometry; return a new Shape | Position the instance; return the same handle |
 | align | Translate along a parallel datum normal, keep orientation | Align occurrence datums; keep orientation and tangential coordinates |
 | on | Place the local bottom on a target datum | Place the local bottom on another occurrence datum |
-| attach | Mate two reference frames geometrically | Create an explicit native revolute joint |
+| attach | Mate two reference frames geometrically | Create an explicit CAD revolute joint |
 | copy | Independent geometry copy | New linked occurrence, sharing its definition |
 
 For separate components, use a named Assembly scope. The following
 example positions a second component without joining its material
-or creating a native joint:
+or creating a CAD joint:
 
 In `with Assembly("Fixture") as model:`, create the two named Component
 scopes and their Box geometry. Then use
@@ -177,16 +175,16 @@ create a second definition. Linked copies have independent placements.
 See the nested assembly placement example for explicit child datums.
 Editable placement is limited to the qualified first-placement cases.
 
-Use Component.attach or Occurrence.attach only for a native mechanical
+Use Component.attach or Occurrence.attach only for a CAD mechanical
 relationship. The qualified joint kind is explicitly `kind="revolute"`,
-using fixed local AnchorFrame values or named frames. The native Hinge
+using fixed local AnchorFrame values or named frames. The Hinge
 example shows the supported initial angle and limits. Joint chains,
 symbolic frames, topology references and copying attached assemblies
 are not established. Shape.attach remains purely geometric.
 
 ## Sheet metal and assembly presentation
 
-Create a native sheet blank from a completed, unrotated and unshifted
+Create a sheet-metal blank from a completed, unrotated and unshifted
 XY Sketch containing one closed profile. For example:
 
 In the **Sketch.sheet_metal** example, draw `Rectangle2D(80, 40)` inside
@@ -210,11 +208,11 @@ See the complete exploded views example.
 
 A slot is a closed planar profile, not an automatic subtractive feature. To make a physical slot, use a sketch on an existing body and subtract the extrusion. A standalone positive extrusion is valid for a matching key or an independent Boolean tool, so it is not an error or warning. Through-all requires a target. Public slot examples use real cutouts; standalone extrusions are retained as analytic verification fixtures.
 
-## Parametric mounting rail (S51)
+## Parametric mounting rail
 
-The mounting rail uses a fixed start anchor, a single length_mm input and three native sketch patterns. Count expressions derive from the last complete opening, not from the number of complete repeat units. See the mounting_rail_m8 example. No Python loop creates hole copies.
+The mounting rail uses a fixed start anchor, a single length_mm input and three associative sketch patterns. Count expressions derive from the last complete opening, not from the number of complete repeat units. See the mounting_rail_m8 example. No Python loop creates hole copies.
 
-## Native Hole primitives
+## Hole features
 
 Apply a placed Hole using +, not -. For example `body = body + Hole(r=4).on(body.top)`. The Hole family is target-dependent, not a standalone solid. Use d or r, not both; recesses also accept diameter or radius. Keep the placed Hole in a variable when you want to repeat it. Pass it directly to the body pattern after application; no named feature context is required. Cardinal face intent is resolved on the actual receiver by the backend; ambiguous or unsupported local frames fail explicitly. Use solid subtraction for cutting with a Cylinder or extruded tool.
 
@@ -253,7 +251,7 @@ body, as distinct bodies.
 Rectangular patterns also support qualified immediate additive cylinder
 joins and face-attached sketch extrusion joins: add the source to the
 body, then pass it to the pattern. Other source types and pattern
-families have their own native capability limits; a successful body
+families have their own backend support limits; a successful body
 pattern does not prove that the same feature can be patterned.
 A bounded composed Cylinder/Cone cutter can be patterned together.
 Arbitrary intervening modifiers, copied-body histories and independent
@@ -262,7 +260,7 @@ names history but is not required for these patterns.
 
 
 For a vent, author one rectangle in the exact receiver's face sketch, not a
-grid of duplicate rectangles when a native history pattern is desired:
+grid of duplicate rectangles when an associative feature pattern is desired:
 
 ```python
 from cbpf import Anchor, Box, Faces, Rectangle2D, Sketch
@@ -276,8 +274,8 @@ plate = plate - vent_cut
 plate = plate.rectangular_pattern(vent_cut, count=(6, 3), spacing=(16, 22))
 ```
 
-This is one source cut followed by one native pattern. The face sketch uses
-the native attachment frame, not an automatically centered face origin.
+This is one source cut followed by one feature pattern. The face sketch uses
+the CAD face attachment frame, not an automatically centered face origin.
 For this corner-anchored, unrotated plate on SolidCraft, the top sketch uses
 the XY origin at the plate corner. Use positive offsets from that origin;
 do not subtract half the plate dimensions. Other face orientations and
@@ -285,7 +283,7 @@ backend frames must be verified independently. A sketch pattern is a
 separate useful operation when repeating planar geometry is actually intended.
 
 
-## Composite TOP references (S62)
+## Composite TOP references
 
 Use the actual body after its preceding features, not a calculated stack of
 heights. For example, the catalog Bolted Flange first applies the bolt pattern,
@@ -320,19 +318,19 @@ flange = flange + Hole(d=bore_diameter_mm, through_all=True).on(flange.top)
 
 The exact authored receiver snapshot is retained in neutral IR. The backend
 selects the unique highest outward planar support along the inherited local
-TOP direction from actual topology, and uses native associative history.
+TOP direction from actual topology, and uses associative CAD feature history.
 A literal height sum is not a substitute. `face(Faces.TOP)` remains the
 explicit unique-normal selector and does not choose the highest match.
-Distinct equally high faces are ambiguous. This step qualifies the bounded
-Cartesian Box/Cylinder placement and joined-body TOP hole; arbitrary rotated
+Distinct equally high faces are ambiguous. Qualified cases cover bounded
+Cartesian Box/Cylinder placement and joined-body TOP holes; arbitrary rotated
 history, other composite datums and broader backend parity remain deferred.
-Native parameter edits follow the selected persistent support; automatic
+CAD parameter edits follow the selected persistent support; automatic
 reselection when an edit reverses the order of competing surfaces is not
 qualified.
 
-## Create-time Enum choices (S63)
+## Create-time Enum choices
 
-Standard Python Enum members can select a branch in component build(). They are ordinary Python values, not editable native parameters. Only numeric dimensions actually used by the selected feature are published. Changing the enum choice requires authoring a new model; native feature suppression and configuration tables are separate contracts.
+Standard Python Enum members can select a branch in component build(). They are ordinary Python values, not editable CAD parameters. Only numeric dimensions actually used by the selected feature are published. Changing the enum choice requires authoring a new model; CAD feature suppression and configuration tables are separate contracts.
 
 ```python
 from enum import Enum
@@ -368,11 +366,11 @@ class CornerBracket:
 model = CornerBracket(inner_corner_type=CornerType.CHAMFER)
 ```
 
-## Composed edge selections and directed segment endpoints (S65)
+## Composed edge selections and directed segment endpoints
 
-Use `Edges.at_start("segment")` or `Edges.at_end("segment")` for the solid extrusion edge generated by the corresponding authored vertex. In a closed contour, one segment's end is the next segment's start. `Edges.between(a, b)` remains available. Combine semantic selections with `+`, including named and current face/axis selectors. A single fillet or chamfer resolves all members against the same receiver and deduplicates native indices. Unknown, removed or ambiguous members fail, including rounded theoretical vertices. Fixed XYZ point lists retain their separate native pick contract, not composition. Mitcad support remains bounded to its existing slice.
+Use `Edges.at_start("segment")` or `Edges.at_end("segment")` for the solid extrusion edge generated by the corresponding authored vertex. In a closed contour, one segment's end is the next segment's start. `Edges.between(a, b)` remains available. Combine semantic selections with `+`, including named and current face/axis selectors. A single fillet or chamfer resolves all members against the same receiver and deduplicates CAD edge indices. Unknown, removed or ambiguous members fail, including rounded theoretical vertices. Fixed XYZ point lists retain their separate coordinate-based selection behavior, not composition. MitCAD support remains limited to the cases established in its qualification.
 
-## Standard sketch planes (S66)
+## Standard sketch planes
 
 | Plane | Right (+u) | Up (+v) | Positive extrusion |
 | --- | --- | --- | --- |
@@ -390,31 +388,37 @@ Left and Down reverse the local directions. They never mean global 3D translatio
        +-----+---+--> +u / +X
 ```
 
-Migration from S65 or earlier: for a geometry-preserving XZ conversion, negate local v (including arc through/end and profile-pick v coordinates), swap Up/Down, and negate signed extrusion or swap explicit positive/negative direction. For a signed interval (lo, hi), use (-hi, -lo). Direction.BOTH is unchanged. Do not negate world coordinates, or remap attached or reference sketch frames. XY/YZ remain unchanged. Review geometry and native saved-edit behavior; do not silently repin old models.
+**Migration of older XZ models (S65 or earlier):** for a geometry-preserving XZ conversion, negate local v (including arc through/end and profile-pick v coordinates), swap Up/Down, and negate signed extrusion or swap explicit positive/negative direction. For a signed interval (lo, hi), use (-hi, -lo). Direction.BOTH is unchanged. Do not negate world coordinates, or remap attached or reference sketch frames. XY/YZ remain unchanged. Review geometry and saved parameter-edit behavior; do not silently repin old models.
 
-## Native tangent propagation (S67)
+## Tangent edge propagation
 
-By default fillet and chamfer modify exactly the selected edges. Add `tangent_chain=True` to request native propagation along smooth continuations, e.g. around a pre-existing inside-corner fillet. This is separate from composing explicit selections with +. Sharp joins stop the tangent chain. Native feasibility depends on geometry; Mitcad does not yet support the opt-in. Production Forge relied on the native default true, so opt in when migrating that behavior.
+By default fillet and chamfer modify exactly the selected edges. Add `tangent_chain=True` to request CAD edge propagation along smooth continuations, e.g. around a pre-existing inside-corner fillet. This is separate from composing explicit selections with +. Sharp joins stop the tangent chain. Feasibility depends on geometry; MitCAD does not yet support the opt-in. Production Forge relied on the CAD default of true, so opt in when migrating that behavior.
 
-## Named operations (S68)
+## Named operations
 
 Fillet and chamfer accept an optional `name=` for the operation, not the body. `Edges.from_operation("outer_corner", faces=(Faces.FRONT, Faces.BACK))` selects current boundaries of exact generated faces adjoining either specified cardinal face. Omit faces to select all generated-face boundaries. Compose with +. Labels are exact and unique in the receiver history; no new meaning for Feature or feature patterns. The SolidCraft adapter captures exact generated face names only when referenced, and resolves current edge indices on demand. Missing/renamed/split lineage is rejected conservatively. General vertex identity, cut-generated topology, copy/join and Mitcad named operations are not qualified.
 
-Step0073: same-owner through-all subtraction may use a Box-derived top/bottom datum. Preserve the datum's local origin and axes; do not silently substitute a Face with a different frame. Other owner histories and unsupported moved literal support require an explicit Face or a separately qualified contract.
+### Through-all cuts on body datums
 
-Step0074: fixed-direction straight native slots may move by symbolic X/Y offsets. Native mirror handles contain only the reflected copies, while repeating pattern handles include the seed and generated instances. This avoids duplicate regions in mirror-of-mirror chains.
+Same-owner through-all subtraction may use a Box-derived top/bottom datum. Preserve the datum's local origin and axes; do not silently substitute a Face with a different frame. Other owner histories and unsupported moved literal support require an explicit Face or a separately qualified contract.
 
-Step0075: `Edges.between` also accepts an earlier named modifier and an original profile segment, or two named modifiers. The backend intersects their exact observed current face lineages. Existing two-profile shared-vertex semantics remain unchanged; stale, colliding or nonadjacent provenance fails explicitly.
+### Moving slots and repeating features
 
-## Tube family (S77)
+Fixed-direction straight slot features may move by symbolic X/Y offsets. Mirror handles contain only the reflected copies, while repeating pattern handles include the seed and generated instances. This avoids duplicate regions in mirror-of-mirror chains.
 
-`Tube(d=40, wall=2, h=30)` uses an exact cylinder and native shell with both axial ends open. `RectTube(80, 50, 2, 30)` uses an exact box and native shell. `OvalTube(60, 40, 2, 30)` uses a true ellipse, extrusion and constant inward shell; it is not an approximation with two scaled ellipses. Use `Tube` for equal axes. All three retain the approved outer-bounds anchor convention; use the qualified examples for parameter-edit evidence. Consult the selected revision's Verification entries for observed native and saved-edit evidence; an API declaration alone does not establish that a case ran in the primary gate.
+### Edges between named operations
 
-## Reusable drilling compositions (#333)
+`Edges.between` also accepts an earlier named modifier and an original profile segment, or two named modifiers. The backend intersects their exact observed current face lineages. Existing two-profile shared-vertex semantics remain unchanged; stale, colliding or nonadjacent provenance fails explicitly.
 
-Compose placed native holes using `+`, then copy, rotate and position the
+## Tube family
+
+`Tube(d=40, wall=2, h=30)` uses an exact cylinder and CAD shell with both axial ends open. `RectTube(80, 50, 2, 30)` uses an exact box and CAD shell. `OvalTube(60, 40, 2, 30)` uses a true ellipse, extrusion and constant inward shell; it is not an approximation with two scaled ellipses. Use `Tube` for equal axes. All three retain the approved outer-bounds anchor convention; use the qualified examples for parameter-edit evidence. Consult the selected revision's Verification entries for measured geometry and saved-edit evidence; an API declaration alone does not establish that a case ran in the primary gate.
+
+## Reusable drilling compositions
+
+Compose placed Hole features using `+`, then copy, rotate and position the
 complete intent before adding it to a receiver. The first entry is the pivot.
-Each native hole retains its type, symbolic dimensions and authored order.
+Each Hole feature retains its type, symbolic dimensions and authored order.
 
 ```python
 from cbpf import Box, Hole, Vector
@@ -426,13 +430,13 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 ```
 
 A group is not an independent body or a single named feature-pattern source.
-Exact face-bound groups and symbolic rotation angles remain outside this slice.
+Exact face-bound groups and symbolic rotation angles remain outside the established support.
 
-## Historical and current cardinal datums (S82)
+## Historical and current cardinal datums
 
 A cardinal Reference such as `base.front` is authored against that exact
 immutable body intent. An explicit `face(Faces.FRONT)` requests a unique
-native planar face and can fail when several parallel faces exist. Do not
+CAD planar face and can fail when several parallel faces exist. Do not
 substitute one for the other. The XZ base can retain its original front and
 back even after later material changes:
 
@@ -459,15 +463,15 @@ rounded rectangle and circle profiles. Literal rigid rotation carries the
 authored frame. For bounded extrusion-derived unions with matching support
 normals, a current-body datum uses the exact symbolic outer support of both
 operands and can switch supports after a saved edit. This differs from
-a historical owner datum and the S62 observed highest-face path.
+a historical owner datum and the highest-face selection described above.
 
 General contour-side extrema, arbitrary cut/intersection extrema, symbolic
 angular bases and unsupported attached/rotated combinations must fail
 rather than invent a frozen numeric support. The HUB75 Center Coupler is
-qualified using historical XZ cap datums and native saved size edits;
-native configuration tables remain a separate capability.
+qualified using historical XZ cap datums and saved size edits;
+CAD configuration tables remain a separate capability.
 
-## Native plastic features (S88)
+## Plastic part features
 
 Apply `Boss`, `Lip`, `Rest` or `SnapFit` using `body + feature.at(x, y, z)`.
 Absolute placement is literal owner XYZ, and feature dimensions may be
@@ -486,9 +490,9 @@ tray = tray + Boss(d=6, h=boss_height_mm, hole_d=2.5).on(
 ```
 
 Each successive Boss binds the current receiver. Other face-relative plastic
-operations and symbolic placement coordinates are not supported by this slice.
+operations and symbolic placement coordinates are not currently supported.
 
-## Native configurations and feature suppression (S90)
+## Configurations and feature suppression
 
 Configure the final authored root, after its geometry has been defined.
 Use a manual configuration table for named variants:
@@ -515,8 +519,8 @@ body.configure(
 ```
 
 Columns refer to the exact editable parameter or named history feature.
-Numeric cells use the parameter's declared display unit; native expression
-strings are also accepted subject to native validation. True in a feature
+Numeric cells use the parameter's declared display unit; CAD expression
+strings are also accepted subject to backend validation. True in a feature
 column means suppressed; False means enabled. A drive starts disabled and
 overrides one parameter when enabled; activation applies the selected row
 and the current drive state, without rerunning the Python model.
@@ -528,7 +532,7 @@ component build() method. A completed component or occurrence supports
 `feature("panel_pin")`; use `model.child("Right").feature("panel_pin")`
 for a selected child. Linked occurrences share their definition's feature
 history; independent suppression requires independent definitions.
-Native timeline joins, multi-operation feature groups, MitCAD configuration,
+CAD timeline joins, multi-operation feature groups, MitCAD configuration,
 and GUI automation are outside this scope. Check the matching qualification before consuming this revision.
 
 ### Automatically suppress a cut below a length
@@ -544,7 +548,7 @@ Cylinder as `model = body - cutter`. Declare the threshold with
 the input with `model.set(size_mm=50)`. The complete cut-switch example
 is available in the API Reference.
 
-Below the threshold the cut is suppressed; at or above it the native
+Below the threshold the cut is suppressed; at or above it the CAD
 cut is restored. The supported sheet case permits independent
 definitions and parameter-free fixed length expressions without
 creating an editable input. Parameter-dependent derived drivers and
@@ -552,13 +556,75 @@ combining automatic switches with manual configurations remain
 outside the established contract. See the API reference for the
 exact solid and sheet history limits.
 
+
+## Explicit manufacturing compensation and component profiles
+
+Use `grow` and `shrink` on an individual nominal size. A correction is
+per affected side; the default `faces=2` changes the total width or
+diameter by twice the correction. Use `faces=1` for a single surface.
+This is scalar arithmetic, not a shape offset or a printer tolerance.
+
+```python
+from cbpf import Box, Compensation, shrink
+
+PRINT = Compensation(fixed=0.1)
+width_mm = 100
+Box(shrink(width_mm, PRINT), 50, 20)
+```
+
+Here the initial width is 99.8 mm; the nominal remains editable.
+A relative policy can be bounded with `minimum` and `maximum`, in mm
+per side. Functional clearance is a design input, separate from the
+process correction. Do not prescribe universal compensation values.
+
+For reusable components, declare a typed profile explicitly on the class.
+The factory binds the selected profile before build (after construction).
+A complete profile replaces all fields; individual with_* methods preserve
+the others. Material and appearance retain their existing final-body
+defaults, and compensation is used only at explicit scalar calls.
+
+```python
+from cbpf import Box, Compensation, ComponentProperties, Material, component, shrink
+
+
+@component
+class Pin:
+    diameter_mm = 10
+    properties = ComponentProperties()
+
+    def build(self):
+        return Box(shrink(self.diameter_mm, self.properties.compensation), 6, 4)
+
+
+PRINT = ComponentProperties(
+    material=Material("PETG", density_g_cm3=1.27),
+    appearance="#404040",
+    compensation=Compensation(fixed=0.1),
+)
+PrintedPin = Pin.with_properties(PRINT)
+model = PrintedPin()
+```
+
+Only `diameter_mm` is published as the editable input; the fixed policy
+does not introduce another parameter. Child definitions are independent.
+A completed component cannot be retroactively compensated. Select a new
+factory variant instead. Examples demonstrate the API, not a joiner
+library or a measured physical calibration.
+
+The complete examples [pin/socket](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/examples/compensated_pin_socket/model.py)
+and [dovetail](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/examples/compensated_dovetail/model.py) illustrate ordinary
+model-authored geometry. The first budgets a 0.15 mm functional radial gap
+plus 0.05 mm external and 0.10 mm internal process corrections. The
+second converts the desired normal flank gap to the horizontal correction
+using a slope factor; it does not offset unrelated surfaces.
+
 ## Check the selected revision
 
 - `snapshot/step0083` and later contain the installable library at their root.
   Keep older commit-based subdirectory pins if maintaining an older consumer.
 - Read the matching generated API, authoring examples and qualification
   evidence. The source-only path and simulated connector do not demonstrate
-  native CAD geometry.
+  measured CAD geometry.
 - Check actual saved parameters, geometry and persistence against independent
   expectations for a new model. A successful command alone is not validation.
 

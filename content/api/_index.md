@@ -2,21 +2,31 @@
 title: "API Reference"
 ---
 
-Choose what you want to do. Method names include the receiver type, such as Shape.on. A method is not another kind of primitive.
+Find constructors, functions and methods by modeling task.
+
+[Complete operation index](#modeling-api) [Cheatsheet](../cheatsheet/)
 
 ## Categories
 
+{{< forge-api-categories >}}
+
+{{< forge-api-category >}}
+
 ### Create geometry
 
-Start with a constructor or factory, or draw a profile in a sketch.
+Create solid and planar geometry or draw a sketch.
 
 - [Primitives 2D](primitives2d/)
 - [Primitives 3D](primitives3d/)
 - [Sketch](sketch/)
 
+{{< /forge-api-category >}}
+
+{{< forge-api-category >}}
+
 ### Work with existing geometry
 
-Use methods on a Shape or Shape2D to position, modify or repeat it. Use operators to combine solid shapes.
+Position, modify, combine and repeat geometry.
 
 - [Shape](shape/)
 - [Shape2D](shape2d/)
@@ -25,34 +35,53 @@ Use methods on a Shape or Shape2D to position, modify or repeat it. Use operator
 - [Booleans](booleans/)
 - [Body operations](body/)
 
+{{< /forge-api-category >}}
+
+{{< forge-api-category >}}
+
 ### Model specialized parts
 
-Use material-specific modeling operations.
+Sheet metal and plastic features.
 
 - [Sheet Metal](sheet-metal/)
 - [Plastic](plastic/)
 
+{{< /forge-api-category >}}
+
+{{< forge-api-category >}}
+
 ### Assemble and present
 
-Keep component placement, native joints and presentation distinct.
+Components, joints, drawings and material properties.
 
-- [Components](components/)
+- [Component](components/)
+- [Drawing](drawings/)
+- [Material](materials/)
 
-### Define parameters and references
+{{< /forge-api-category >}}
 
-Use dimensions, math, anchors, axes and other supporting values.
+{{< forge-api-category >}}
+
+### Supporting values and elements
+
+Dimensions, math, reference geometry and path elements.
 
 - [Parameters](parameters/)
 - [CADMath](cadmath/)
 - [Geometry](geometry/)
+- [Path elements](path-elements/)
+
+{{< /forge-api-category >}}
+
+{{< /forge-api-categories >}}
 
 ## Complete operation index {#modeling-api}
 
-Snapshot: **step0125**
+Step: **step0137** · Qualification: **passed**
 
-Qualified source: `2d129e2f296d9e218824bec5bba8e9fb6ac0bad0`
+Source revision: `02e316728cc0a35bb02a12c6a527f342ea24436b`
 
-Qualification: **passed**
+{{< forge-anchor "forge-api-reference-marker" "" >}}
 
 
 Use this index for exact operations. Constructors and functions are standalone calls; methods and properties belong to their receiver.
@@ -60,36 +89,39 @@ Use this index for exact operations. Constructors and functions are standalone c
 
 ### Primitives 2D
 
-- {{< forge-anchor "primitives2d-arc-by" "" >}} [ArcBy](primitives2d/#primitives2d-arc-by) — Constructor
-- {{< forge-anchor "primitives2d-arc-to" "" >}} [ArcTo](primitives2d/#primitives2d-arc-to) — Constructor
 - {{< forge-anchor "primitives2d-circle" "" >}} [Circle2D](primitives2d/#primitives2d-circle) — Constructor
-- {{< forge-anchor "primitives2d-close" "" >}} [Close](primitives2d/#primitives2d-close) — Constructor
-- {{< forge-anchor "primitives2d-down" "" >}} [Down](primitives2d/#primitives2d-down) — Constructor
 - {{< forge-anchor "primitives2d-ellipse" "" >}} [Ellipse2D](primitives2d/#primitives2d-ellipse) — Constructor
-- {{< forge-anchor "primitives2d-left" "" >}} [Left](primitives2d/#primitives2d-left) — Constructor
-- {{< forge-anchor "primitives2d-line-by" "" >}} [LineBy](primitives2d/#primitives2d-line-by) — Constructor
-- {{< forge-anchor "primitives2d-line-to" "" >}} [LineTo](primitives2d/#primitives2d-line-to) — Constructor
 - {{< forge-anchor "primitives2d-path" "" >}} [Path2D](primitives2d/#primitives2d-path) — Constructor
 - {{< forge-anchor "primitives2d-polygon" "" >}} [Polygon2D](primitives2d/#primitives2d-polygon) — Constructor
 - {{< forge-anchor "primitives2d-rectangle" "" >}} [Rectangle2D](primitives2d/#primitives2d-rectangle) — Constructor
 - {{< forge-anchor "primitives2d-regular-polygon" "" >}} [RegularPolygon2D](primitives2d/#primitives2d-regular-polygon) — Constructor
-- {{< forge-anchor "primitives2d-right" "" >}} [Right](primitives2d/#primitives2d-right) — Constructor
 - {{< forge-anchor "primitives2d-rounded-rectangle" "" >}} [RoundedRectangle2D](primitives2d/#primitives2d-rounded-rectangle) — Constructor
 - {{< forge-anchor "primitives2d-slot-arc-center" "" >}} [SlotArcCenter2D](primitives2d/#primitives2d-slot-arc-center) — Constructor
 - {{< forge-anchor "primitives2d-slot-arc-three-point" "" >}} [SlotArcThreePoint2D](primitives2d/#primitives2d-slot-arc-three-point) — Constructor
 - {{< forge-anchor "primitives2d-slot-center-point" "" >}} [SlotCenterPoint2D](primitives2d/#primitives2d-slot-center-point) — Constructor
 - {{< forge-anchor "primitives2d-slot-center-to-center" "" >}} [SlotCenterToCenter2D](primitives2d/#primitives2d-slot-center-to-center) — Constructor
 - {{< forge-anchor "primitives2d-slot-overall" "" >}} [SlotOverall2D](primitives2d/#primitives2d-slot-overall) — Constructor
-- {{< forge-anchor "primitives2d-start" "" >}} [Start](primitives2d/#primitives2d-start) — Constructor
 - {{< forge-anchor "primitives2d-text" "" >}} [Text2D](primitives2d/#primitives2d-text) — Constructor
-- {{< forge-anchor "primitives2d-up" "" >}} [Up](primitives2d/#primitives2d-up) — Constructor
 
-### Shape 2D
+### Path elements
+
+- {{< forge-anchor "primitives2d-arc-by" "" >}} [ArcBy](path-elements/#primitives2d-arc-by) — Path element
+- {{< forge-anchor "primitives2d-arc-to" "" >}} [ArcTo](path-elements/#primitives2d-arc-to) — Path element
+- {{< forge-anchor "primitives2d-close" "" >}} [Close](path-elements/#primitives2d-close) — Path element
+- {{< forge-anchor "primitives2d-down" "" >}} [Down](path-elements/#primitives2d-down) — Path element
+- {{< forge-anchor "primitives2d-left" "" >}} [Left](path-elements/#primitives2d-left) — Path element
+- {{< forge-anchor "primitives2d-line-by" "" >}} [LineBy](path-elements/#primitives2d-line-by) — Path element
+- {{< forge-anchor "primitives2d-line-to" "" >}} [LineTo](path-elements/#primitives2d-line-to) — Path element
+- {{< forge-anchor "primitives2d-right" "" >}} [Right](path-elements/#primitives2d-right) — Path element
+- {{< forge-anchor "primitives2d-start" "" >}} [Start](path-elements/#primitives2d-start) — Path element
+- {{< forge-anchor "primitives2d-up" "" >}} [Up](path-elements/#primitives2d-up) — Path element
+
+### Shape2D
 
 - {{< forge-anchor "shape2d-copy" "" >}} [Contour2D.copy](shape2d/#shape2d-copy) — Method
 - {{< forge-anchor "shape2d-mirror" "" >}} [Contour2D.mirror](shape2d/#shape2d-mirror) — Method
 
-### Shape 2D / Named Geometry
+### Shape2D / Named Geometry
 
 - {{< forge-anchor "shape2d-named-geometry-segments" "" >}} [Contour2D.segments](shape2d/named-geometry/#shape2d-named-geometry-segments) — Property
 - {{< forge-anchor "shape2d-named-geometry-vertices" "" >}} [Contour2D.vertices](shape2d/named-geometry/#shape2d-named-geometry-vertices) — Property
@@ -138,19 +170,15 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "sketch-rectangular-pattern" "" >}} [Sketch.rectangular_pattern](sketch/#sketch-rectangular-pattern) — Method
 - {{< forge-anchor "sketch-select" "" >}} [SketchPattern.select](sketch/#sketch-select) — Method
 
-### Components — Standalone calls
+### Component — Standalone calls
 
 - {{< forge-anchor "components-assembly" "" >}} [Assembly](components/#components-assembly) — Constructor
 - {{< forge-anchor "components-assembly-decorator" "" >}} [assembly](components/#components-assembly-decorator) — Decorator
 - {{< forge-anchor "components-component" "" >}} [Component](components/#components-component) — Constructor
+- {{< forge-anchor "components-component-properties" "" >}} [ComponentProperties](components/#components-component-properties) — Constructor
 - {{< forge-anchor "components-decorator" "" >}} [component](components/#components-decorator) — Decorator
-- {{< forge-anchor "components-drawing-dimension" "" >}} [DrawingDimension](components/#components-drawing-dimension) — Constructor
-- {{< forge-anchor "components-drawing-note" "" >}} [DrawingNote](components/#components-drawing-note) — Constructor
-- {{< forge-anchor "components-drawing-revision" "" >}} [DrawingRevision](components/#components-drawing-revision) — Constructor
-- {{< forge-anchor "components-drawing-view" "" >}} [DrawingView](components/#components-drawing-view) — Constructor
-- {{< forge-anchor "components-material" "" >}} [Material](components/#components-material) — Function
 
-### Components — Methods and operators
+### Component — Methods and operators
 
 - {{< forge-anchor "components-align-component" "" >}} [Component.align](components/#components-align-component) — Method
 - {{< forge-anchor "components-align-occurrence" "" >}} [Occurrence.align](components/#components-align-occurrence) — Method
@@ -168,9 +196,6 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "components-datum-child" "" >}} [ChildReference.datum](components/#components-datum-child) — Method
 - {{< forge-anchor "components-datum-component" "" >}} [Component.datum](components/#components-datum-component) — Method
 - {{< forge-anchor "components-datum-occurrence" "" >}} [Occurrence.datum](components/#components-datum-occurrence) — Method
-- {{< forge-anchor "components-drawing-faces" "" >}} [DrawingDimension.faces](components/#components-drawing-faces) — Method
-- {{< forge-anchor "components-drawing-linear" "" >}} [DrawingDimension.linear](components/#components-drawing-linear) — Method
-- {{< forge-anchor "components-drawing-radial" "" >}} [DrawingDimension.radial](components/#components-drawing-radial) — Method
 - {{< forge-anchor "components-feature-component" "" >}} [Component.feature](components/#components-feature-component) — Method
 - {{< forge-anchor "components-feature-occurrence" "" >}} [Occurrence.feature](components/#components-feature-occurrence) — Method
 - {{< forge-anchor "components-feature-reference" "" >}} [ChildReference.feature](components/#components-feature-reference) — Method
@@ -184,9 +209,30 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "components-show-assembled" "" >}} [Assembly.show_assembled](components/#components-show-assembled) — Method
 - {{< forge-anchor "components-show-exploded" "" >}} [Assembly.show_exploded](components/#components-show-exploded) — Method
 - {{< forge-anchor "components-with-appearance" "" >}} [Component.with_appearance](components/#components-with-appearance) — Method
-- {{< forge-anchor "components-with-drawing" "" >}} [Component.with_drawing](components/#components-with-drawing) — Method
 - {{< forge-anchor "components-with-exploded-view" "" >}} [Assembly.with_exploded_view](components/#components-with-exploded-view) — Method
-- {{< forge-anchor "components-with-material" "" >}} [Component.with_material](components/#components-with-material) — Method
+
+### Drawing — Standalone calls
+
+- {{< forge-anchor "components-drawing-dimension" "" >}} [DrawingDimension](drawings/#components-drawing-dimension) — Constructor
+- {{< forge-anchor "components-drawing-note" "" >}} [DrawingNote](drawings/#components-drawing-note) — Constructor
+- {{< forge-anchor "components-drawing-revision" "" >}} [DrawingRevision](drawings/#components-drawing-revision) — Constructor
+- {{< forge-anchor "components-drawing-view" "" >}} [DrawingView](drawings/#components-drawing-view) — Constructor
+
+### Drawing — Methods and operators
+
+- {{< forge-anchor "components-drawing-faces" "" >}} [DrawingDimension.faces](drawings/#components-drawing-faces) — Method
+- {{< forge-anchor "components-drawing-linear" "" >}} [DrawingDimension.linear](drawings/#components-drawing-linear) — Method
+- {{< forge-anchor "components-drawing-radial" "" >}} [DrawingDimension.radial](drawings/#components-drawing-radial) — Method
+- {{< forge-anchor "components-with-drawing" "" >}} [Component.with_drawing](drawings/#components-with-drawing) — Method
+
+### Material — Standalone calls
+
+- {{< forge-anchor "components-material" "" >}} [Material](materials/#components-material) — Function
+
+### Material — Methods and operators
+
+- {{< forge-anchor "components-with-material" "" >}} [Component.with_material](materials/#components-with-material) — Method
+- {{< forge-anchor "body-with-material" "" >}} [Shape.with_material](materials/#body-with-material) — Method
 
 ### Features — Standalone calls
 
@@ -233,10 +279,14 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "transformations-align" "" >}} [Shape.align](transformations/#transformations-align) — Method
 - {{< forge-anchor "transformations-at" "" >}} [Shape.at](transformations/#transformations-at) — Method
 - {{< forge-anchor "transformations-attach" "" >}} [Shape.attach](transformations/#transformations-attach) — Method
+- {{< forge-anchor "transformations-construction-plane-move" "" >}} [ConstructionPlane.move](transformations/#transformations-construction-plane-move) — Method
+- {{< forge-anchor "transformations-construction-plane-rotate" "" >}} [ConstructionPlane.rotate](transformations/#transformations-construction-plane-rotate) — Method
 - {{< forge-anchor "transformations-mirror" "" >}} [Shape.mirror](transformations/#transformations-mirror) — Method
 - {{< forge-anchor "transformations-move" "" >}} [Shape.move](transformations/#transformations-move) — Method
 - {{< forge-anchor "transformations-move2d" "" >}} [Shape2D.move](transformations/#transformations-move2d) — Method
 - {{< forge-anchor "transformations-on" "" >}} [Shape.on](transformations/#transformations-on) — Method
+- {{< forge-anchor "transformations-plane-move" "" >}} [Plane.move](transformations/#transformations-plane-move) — Method
+- {{< forge-anchor "transformations-plane-rotate" "" >}} [Plane.rotate](transformations/#transformations-plane-rotate) — Method
 - {{< forge-anchor "transformations-rotate" "" >}} [Shape.rotate](transformations/#transformations-rotate) — Method
 
 ### Body operations
@@ -251,7 +301,6 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "body-set" "" >}} [Shape.set](body/#body-set) — Method
 - {{< forge-anchor "body-vertices" "" >}} [Shape.vertices](body/#body-vertices) — Property
 - {{< forge-anchor "body-with-appearance" "" >}} [Shape.with_appearance](body/#body-with-appearance) — Method
-- {{< forge-anchor "body-with-material" "" >}} [Shape.with_material](body/#body-with-material) — Method
 
 ### Booleans
 
@@ -265,10 +314,13 @@ Use this index for exact operations. Constructors and functions are standalone c
 
 ### Parameters
 
+- {{< forge-anchor "parameters-compensation" "" >}} [Compensation](parameters/#parameters-compensation) — Constructor
+- {{< forge-anchor "parameters-grow" "" >}} [grow](parameters/#parameters-grow) — Function
 - {{< forge-anchor "parameters-half" "" >}} [half](parameters/#parameters-half) — Function
 - {{< forge-anchor "parameters-midpoint" "" >}} [midpoint](parameters/#parameters-midpoint) — Function
 - {{< forge-anchor "parameters-num" "" >}} [num](parameters/#parameters-num) — Function
 - {{< forge-anchor "parameters-parameter" "" >}} [Parameter](parameters/#parameters-parameter) — Constructor
+- {{< forge-anchor "parameters-shrink" "" >}} [shrink](parameters/#parameters-shrink) — Function
 
 ### CADMath
 
@@ -286,6 +338,7 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "geometry-anchorframe" "" >}} [AnchorFrame](geometry/anchorframe/#geometry-anchorframe)
 - {{< forge-anchor "geometry-axis" "" >}} [Axis](geometry/axis/#geometry-axis)
 - {{< forge-anchor "geometry-axisline" "" >}} [AxisLine](geometry/axisline/#geometry-axisline)
+- {{< forge-anchor "geometry-constructionplane" "" >}} [ConstructionPlane](geometry/constructionplane/#geometry-constructionplane)
 - {{< forge-anchor "geometry-direction" "" >}} [Direction](geometry/direction/#geometry-direction)
 - {{< forge-anchor "geometry-edges" "" >}} [Edges](geometry/edges/#geometry-edges)
 - {{< forge-anchor "geometry-faces" "" >}} [Faces](geometry/faces/#geometry-faces)

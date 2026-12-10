@@ -2,16 +2,12 @@ title: Tube family
 api: [primitives3d.tube, primitives3d.rect-tube, primitives3d.oval-tube]
 specifications:
   - id: SPEC-TUBE-ROUND
-    refines: [REQ-013]
     statement: Round Tube composes a cylinder with an inward shell, opens both axial ends along the chosen principal axis and retains the authored outer bounds datum and symbolic dimensions.
   - id: SPEC-TUBE-RECT
-    refines: [REQ-013]
     statement: RectTube composes a sharp-corner box with an inward shell opening both Z ends, preserving the outer dimensions, symbolic wall and selected datum.
   - id: SPEC-TUBE-OVAL
-    refines: [REQ-013]
     statement: OvalTube composes a true ellipse extrusion with a constant inward wall. The selected bounds datum remains at the authored origin and the signed extrusion and profile placement follow that datum.
   - id: SPEC-TUBE-VALIDATION
     statement: Outer dimensions, height and wall must be positive. Round and rectangular wall thickness is below half the smallest outer section dimension. Oval width exceeds depth and wall is below the minimum radius of curvature.
   - id: SPEC-TUBE-SAVED-GEOMETRY
-    refines: [REQ-013]
     statement: The closed material of a hollow section retains its outer bounds datum and correct wall geometry after supported saved parameter edits.

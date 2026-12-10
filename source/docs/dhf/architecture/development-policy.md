@@ -5,7 +5,7 @@ governance previously maintained in root AGENTS.md; its existing approvals
 and constraints are preserved. Start with [AGENTS.md](../../../AGENTS.md).
 The active working track is dev unless explicitly selected otherwise.
 Inspect live issues and PRs, the current README, plan and handoff, the
-relevant requirements, architecture and design-impact records. If a
+relevant functional specifications, architecture and design-impact records. If a
 selected track is not initialized, read its approved baseline proposal.
 
 Follow [meta.cad.solidcraft](https://github.com/brainboxemb/meta.cad.solidcraft/tree/main):
@@ -18,7 +18,8 @@ Engineering text is English; user interaction follows the user's language.
 - Public/high-level definitions first; private helpers later. No unnecessary wrappers or speculative managers. Use type hints and Google-style public docstrings.
 - Keep frontend and IR free of engine/backend dependencies. Forge Engine owns execution, not frontend semantics.
 - Maintain exactly one active root package (`src/cbpf`, `tests`, `examples`, `api`); `ci.yml` identifies its milestone through `active_step` (historical snapshots retain their original marker). Never create a new step directory. Each accepted milestone is an immutable standalone Git snapshot on `archive/steps`, tagged `snapshot/stepXXXX`; never merge that lane back or rewrite tags.
-- Maintain root `design-log.md` for the active milestone, separating accepted decisions, temporary limitations and deferred questions. Link unresolved items to issues and review triggers in the active-track plan; carry them forward explicitly until resolved or superseded. Historical logs are retrospective documentation, not permission to change frozen implementation.
+- Maintain the concise [active milestone design summary](../design-log.md), separating accepted decisions, temporary limitations and deferred questions. Link unresolved items to issues and review triggers in the active-track plan; carry them forward explicitly until resolved or superseded. It is a historical index input, not a second architecture or specification. Historical logs are retrospective documentation, not permission to change frozen implementation.
+- Before opening a numbered step, record its number, title, objective, change category, intended public API, observable behavior and compatibility impact (or explicitly no external impact), limitations and acceptance criteria in the existing issue and change record. Obtain approval before implementation; update `ci.yml` only for an approved new milestone. On acceptance, update `CHANGELOG.md` using the [shared changelog convention](https://github.com/brainboxemb/meta.cad.solidcraft/blob/main/templates/docs/CHANGELOG.md): actual checkpoint date, nonempty impact sections and meaningful change-kind prefixes. Name the affected public symbols, arguments or defaults, describe the observable behavior and limits, and state required consumer migration. Explicitly identify research, design or parked closures without claiming qualified behavior. Write for the CAD model designer. Name the affected public methods, arguments and defaults; explain what works, what does not work, and whether existing models must change. Include a short Python example for new or changed modeling usage whenever it makes the change clearer. If the example can be defined but cannot generate a SolidCraft model, state that explicitly next to the code, including the error when known. Classify preparation that changes public API behavior under Public API and behavior; purely internal preparation belongs under Internal implementation. Do not link internal files, issues, PRs or test evidence from CHANGELOG.md. Keep implementation details, reasons and evidence in the existing history and change records, where links to internal files and evidence are appropriate. Ordinary internal integrations do not require new numbered steps.
 - Each new step's design log must compare public contracts against a pinned production Forge revision: preserved behavior, extensions, deferred compatibility gaps and breaking changes. Do not silently equate deferred features with compatibility or change production Forge.
 - Prove contracts at the cheapest reliable layer. Use executable user examples and retain useful evidence. Batch compatible expensive runtime tests.
 - Follow [test architecture and review guidance](testing.md) for new tests. A backend integration test consumes neutral IR/native commands, not frontend constructors or the Forge engine. Describe the test contract in code before adding expensive native coverage.
@@ -32,7 +33,9 @@ infrastructure as independently owned `modules/<id>/{ci.yml,pyproject.toml,src,t
 items, matching Production Forge and the CAD project. Keep the product package
 `src/cbpf`, API, examples and product tests at root. Workflow YAML only
 bootstraps the owning module; do not put implementation or duplicate tests
-in .github. Explicit module dependencies, no hidden CAD dependency in Pages,
+in .github. Use concise comments to explain non-obvious decisions,
+constraints and dependencies, as in Python code. Keep broader architecture
+and usage documentation with the owning module. Explicit module dependencies, no hidden CAD dependency in Pages,
 public/high-level definitions first. Keep current and history Hugo roots
 separate. Migrate incrementally with preserved test contracts and historical
 checkout compatibility; don't invent empty modules or combine this with an

@@ -7,19 +7,17 @@ Create geometry here. For methods on existing objects, see [Shape operations](..
 
 ## Reference {#modeling-api}
 
-Snapshot: **step0125**
+Step: **step0137** · Qualification: **passed**
 
-Qualified source: `2d129e2f296d9e218824bec5bba8e9fb6ac0bad0`
-
-Qualification: **passed**
+Source revision: `02e316728cc0a35bb02a12c6a527f342ea24436b`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
-### Primitives 3D — Standalone calls
+### Standalone calls {#primitives-3d--standalone-calls}
 
 #### Box {#primitives3d-box}
 
-**Constructor** — Create a rectangular solid with a selectable local origin.
+**Constructor** — Create a rectangular solid with a selectable origin.
 
 **Usage**
 
@@ -42,18 +40,20 @@ Box(length, width, height, *, anchor=Anchor.CENTER, name=None)
 | length | Scalar | mm | Required | Dimension along X. Finite and positive. |
 | width | Scalar | mm | Required | Dimension along Y. Finite and positive. |
 | height | Scalar | mm | Required | Dimension along Z. Finite and positive. |
-| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Bounds datum placed at the local origin.  |
-| name | str &#124; None | — | None | Optional authored body name.  |
+| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box placed at the local origin.  |
+| name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A new solid shape; no backend is executed during construction.
+**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
 
 **Behavior and limitations**
 
-Create a rectangular solid with length along X, width along Y and height along Z. All dimensions are in millimeters.
+Create a rectangular solid with length along the local X axis, width along Y and height along Z. All three dimensions must be finite and greater than zero. Dimensions are specified in millimeters.
 
-The default origin is the center; Anchor selects min/mid/max on each axis. Dimensions must be finite and strictly positive. Dimensions may be literal or symbolic with any constructor anchor. The selected bounds datum remains invariant when editable dimensions change; native coordinates preserve the dimension dependencies.
+**Origin.** The default origin is the center of the solid. Use Anchor to place the origin at a face center, edge midpoint or corner instead. For example, Anchor.BOTTOM places the origin at the center of the bottom face.
 
-**Complete examples**
+**Resizing.** Each dimension can be a number or a parameter expression. When dimensions change and the placement remains unchanged, the selected point on the bounding box stays at the same position in the owning coordinate system.
+
+{{< forge-details "Complete examples" >}}
 
 **Simple box**
 
@@ -63,8 +63,6 @@ from cbpf import Box
 model = Box(60, 40, 10)
 ```
 
-{{< forge-example-link "main" "examples/model.py" >}}
-
 **Box with corner origin**
 
 ```python
@@ -73,9 +71,7 @@ from cbpf import Anchor, Box
 model = Box(60, 40, 10, anchor=Anchor.FRONT_BOTTOM_LEFT)
 ```
 
-{{< forge-example-link "main" "examples/anchor_corner/model.py" >}}
-
-**Parametric bottom anchor (consumer regression)**
+**Resize a box from its bottom face**
 
 ```python
 from cbpf import BOTTOM, Box
@@ -86,7 +82,15 @@ height_mm = 10.0
 Box(length_mm, width_mm, height_mm, anchor=BOTTOM)
 ```
 
-{{< forge-example-link "main" "examples/parametric_bottom_box/model.py" >}}
+{{< /forge-details >}}
+
+**Simple box:** {{< forge-example-link "main" "examples/model.py" >}}
+
+**Box with corner origin:** {{< forge-example-link "main" "examples/anchor_corner/model.py" >}}
+
+**Resize a box from its bottom face:** {{< forge-example-link "main" "examples/parametric_bottom_box/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -96,17 +100,19 @@ Box(length_mm, width_mm, height_mm, anchor=BOTTOM)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/single_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/single_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/single_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/stub_single_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.box/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.box/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.box/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/single_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/single_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/single_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/stub_single_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.box/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.box/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.box/3.json)
+
+{{< /forge-details >}}
 
 #### Cone {#primitives3d-cone}
 
-**Constructor** — Create a native cone with a selectable origin.
+**Constructor** — Create a cone or truncated cone with a selectable origin.
 
 **Usage**
 
@@ -140,16 +146,24 @@ Cone(*, d=None, r=None, h, top_d=None, top_r=None, axis=Axis.Z, anchor=Anchor.CE
 | top_d | Scalar &#124; None | mm | None | Nonnegative top diameter; alternative to top_r; omitted top defaults to zero.  |
 | top_r | Scalar &#124; None | mm | None | Nonnegative top radius; alternative to top_d.  |
 | axis | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) &#124; str | — | Axis.Z | Direction from base to top.  |
-| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Bounds datum.  |
-| name | str &#124; None | — | None | Optional authored body name.  |
+| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box placed at the local origin.  |
+| name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A new solid shape without backend execution.
+**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
 
 **Behavior and limitations**
 
-A native cone or frustum. Equal base and top diameters are allowed; either may be wider. The anchor selects the oriented Cartesian bounds, not the axial midpoint. The base diameter and height must be positive. Parameter edits that change an apex into a planar face are not yet qualified. Literal and symbolic dimensions retain the anchor during parameter edits. Relative datum attachment is not yet qualified for this primitive. Supply exactly one of d and r for the base; supply at most one of top_d and top_r for the top. Either top measure may be mixed with either base measure. Omission of both top measures gives an apex. Explicit zero is valid, including top_r=0. Radius-to-diameter conversion retains symbolic dependencies.
+Create a cone with a circular base, or a truncated cone with a circular top face. Either end may be wider, and equal end diameters produce a cylinder.
 
-**Complete examples**
+**Dimensions.** Specify exactly one of d and r for the base and at most one of top_d and top_r for the top. Base diameter and height must be greater than zero. Omitting both top dimensions, or specifying zero, creates a pointed end. Radius and diameter can be mixed between the two ends.
+
+**Axis and origin.** The axis points from the base toward the top. Anchor selects a point on the oriented XYZ bounding box, not the midpoint of the cone axis.
+
+**Resizing.** Dimensions can be numbers or parameter expressions. The selected anchor remains fixed during dimension changes. A radius-to-diameter conversion retains its parameter dependencies.
+
+**Limitations.** Parameter changes that turn a pointed end into a planar top face have not yet been verified. Attachment to another body using a relative datum has not yet been verified for this shape.
+
+{{< forge-details "Complete examples" >}}
 
 **Cone**
 
@@ -159,8 +173,6 @@ from cbpf import Cone
 Cone(d=40, h=30, top_d=20)
 ```
 
-{{< forge-example-link "main" "examples/cone/model.py" >}}
-
 **Mixed diameter and radius frustum**
 
 ```python
@@ -169,7 +181,13 @@ from cbpf import Cone
 Cone(d=40, top_r=10, h=30)
 ```
 
-{{< forge-example-link "main" "examples/cone_mixed_radius/model.py" >}}
+{{< /forge-details >}}
+
+**Cone:** {{< forge-example-link "main" "examples/cone/model.py" >}}
+
+**Mixed diameter and radius frustum:** {{< forge-example-link "main" "examples/cone_mixed_radius/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -179,19 +197,21 @@ Cone(d=40, top_r=10, h=30)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/cone/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/cone/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/cone/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.cone/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.cone/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/cone/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/cone/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/cone/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.cone/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.cone/2.json)
+
+{{< /forge-details >}}
 
 #### CounterboreHole {#primitives3d-counterbore-hole}
 
-**Constructor** — Create a cylindrical head recess above the drill.
+**Constructor** — Create a drilled hole with a larger cylindrical head recess.
 
 **Usage**
 
-Drill the named plate.
+Create the hole in a 10 mm thick plate.
 
 ```python
 from cbpf import Box, CounterboreHole, Vector
@@ -215,18 +235,24 @@ CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, count
 | counterbore_r | Scalar &#124; None | — | None | Recess radius in mm; alternative to counterbore_d.  |
 | counterbore_depth | Scalar | — | Required | Recess depth in mm.  |
 | depth | Scalar &#124; None | — | None | Positive blind drill depth in mm.  |
-| through_all | bool &#124; None | — | None | True for through-all. Omit both extent arguments for through-all; False requires a positive depth. Do not combine True with depth.  |
-| direction | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) &#124; None | — | None | Optional drilling direction. If omitted, the receiving surface determines the inward direction at execution.  |
+| through_all | bool &#124; None | — | None | True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.  |
+| direction | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) &#124; None | — | None | Drilling direction. If omitted, the receiving surface determines the inward direction.  |
 
-**Returns:** Hole. A hole operation awaiting placement.
+**Returns:** Hole. A hole definition that must be positioned before it is applied to a body.
 
 **Behavior and limitations**
 
-Create a cylindrical head recess above the drill. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.
+Create a drilled hole with a flat-bottomed cylindrical recess for a fastener head.
 
-**Complete examples**
+**Dimensions.** Specify exactly one of d and r for the drill and exactly one of counterbore_d and counterbore_r for the recess. The recess diameter must exceed the drill diameter. The recess depth must be positive and, for a blind hole, less than the drill depth.
 
-**hole_counterbore**
+**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.
+
+**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.
+
+{{< forge-details "Complete examples" >}}
+
+**Counterbored hole**
 
 ```python
 from cbpf import Box, CounterboreHole, Vector
@@ -236,7 +262,11 @@ model = Box(60, 40, 10, name="Plate") + CounterboreHole(
 ).at(0, 0, 5)
 ```
 
-{{< forge-example-link "main" "examples/hole_counterbore/model.py" >}}
+{{< /forge-details >}}
+
+**Counterbored hole:** {{< forge-example-link "main" "examples/hole_counterbore/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -246,18 +276,20 @@ model = Box(60, 40, 10, name="Plate") + CounterboreHole(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_counterbore/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_counterbore/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_counterbore/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.counterbore-hole/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_counterbore/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_counterbore/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_counterbore/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.counterbore-hole/1.json)
+
+{{< /forge-details >}}
 
 #### CountersinkHole {#primitives3d-countersink-hole}
 
-**Constructor** — Create a conical head recess above the drill.
+**Constructor** — Create a drilled hole with a conical head recess.
 
 **Usage**
 
-Drill the named plate.
+Create the hole in a 10 mm thick plate.
 
 ```python
 from cbpf import Box, CountersinkHole, Vector
@@ -281,18 +313,24 @@ CountersinkHole(*, d=None, r=None, countersink_d=None, countersink_r=None, count
 | countersink_r | Scalar &#124; None | — | None | Recess radius in mm; alternative to countersink_d.  |
 | countersink_angle | Scalar | — | 90 | Included angle in degrees.  |
 | depth | Scalar &#124; None | — | None | Positive blind drill depth in mm.  |
-| through_all | bool &#124; None | — | None | True for through-all. Omit both extent arguments for through-all; False requires a positive depth. Do not combine True with depth.  |
-| direction | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) &#124; None | — | None | Optional drilling direction. If omitted, the receiving surface determines the inward direction at execution.  |
+| through_all | bool &#124; None | — | None | True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.  |
+| direction | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) &#124; None | — | None | Drilling direction. If omitted, the receiving surface determines the inward direction.  |
 
-**Returns:** Hole. A hole operation awaiting placement.
+**Returns:** Hole. A hole definition that must be positioned before it is applied to a body.
 
 **Behavior and limitations**
 
-Create a conical head recess above the drill. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.
+Create a drilled hole with a conical recess at its entry, for example to accommodate a countersunk screw.
 
-**Complete examples**
+**Dimensions.** Specify exactly one of d and r for the drill and exactly one of countersink_d and countersink_r for the recess. The recess diameter must exceed the drill diameter. The included angle of the cone must be greater than zero and less than 180 degrees; the default is 90 degrees.
 
-**hole_countersink**
+**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.
+
+**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.
+
+{{< forge-details "Complete examples" >}}
+
+**Countersunk hole**
 
 ```python
 from cbpf import Box, CountersinkHole, Vector
@@ -302,7 +340,11 @@ model = Box(60, 40, 10, name="Plate") + CountersinkHole(
 ).at(0, 0, 5)
 ```
 
-{{< forge-example-link "main" "examples/hole_countersink/model.py" >}}
+{{< /forge-details >}}
+
+**Countersunk hole:** {{< forge-example-link "main" "examples/hole_countersink/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -312,14 +354,16 @@ model = Box(60, 40, 10, name="Plate") + CountersinkHole(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_countersink/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_countersink/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_countersink/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.countersink-hole/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_countersink/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_countersink/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_countersink/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.countersink-hole/1.json)
+
+{{< /forge-details >}}
 
 #### Cylinder {#primitives3d-cylinder}
 
-**Constructor** — Create an oriented cylindrical solid with a selectable origin.
+**Constructor** — Create a circular cylinder with a selectable axis and origin.
 
 **Usage**
 
@@ -351,18 +395,24 @@ Cylinder(*, d=None, r=None, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)
 | r | Scalar &#124; None | mm | None | Positive radius; alternative to d.  |
 | h | Scalar | mm | Required | Height along the axis, finite and positive.  |
 | axis | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) &#124; str | — | Axis.Z | Principal axis or nonzero Cartesian direction.  |
-| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Bounds datum after applying the axis direction.  |
-| name | str &#124; None | — | None | Optional authored body name.  |
+| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box after applying the axis direction.  |
+| name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A new solid shape without backend execution.
+**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
 
 **Behavior and limitations**
 
-Create a cylinder centered on its local XYZ origin. The height is along its axis, not necessarily Z. Supply exactly one of d (diameter) or r (radius); both are equivalent size specifications. Axis.X, Axis.Y and Axis.Z select principal directions; Vector(x, y, z) selects an arbitrary direction.
+Create a circular cylinder. Specify its height h and either its diameter d or radius r, but not both. All dimensions are in millimeters.
 
-A Vector contains Cartesian components, not angles. Its magnitude does not affect the cylinder height; a zero vector is not a valid axis. Uppercase string tokens X, Y and Z retain production Forge compatibility. Anchor selects the oriented XYZ bounds datum. Angle constructors are deferred. Dimensions may be literal or symbolic with any constructor anchor. The selected bounds datum remains invariant when editable dimensions change; native coordinates preserve the dimension dependencies.
+**Axis.** The height is measured along the cylinder axis. The default axis is Axis.Z. Use Axis.X, Axis.Y or Axis.Z for a principal direction, or Vector(x, y, z) for another direction. The uppercase strings X, Y and Z are also accepted.
 
-**Complete examples**
+A Vector specifies Cartesian direction components, not angles. Its length does not affect the cylinder height, and it must not be zero. An axis specified by angles is not supported by this constructor.
+
+**Origin.** By default, the origin is the center of the cylinder. Anchor selects a point on the XYZ bounding box after the axis direction has been applied.
+
+**Resizing.** Dimensions can be numbers or parameter expressions. The selected bounding-box point remains fixed when dimensions change and placement remains unchanged. The position retains its dependency on the dimension parameters.
+
+{{< forge-details "Complete examples" >}}
 
 **Cylinder Z**
 
@@ -372,8 +422,6 @@ from cbpf import Cylinder
 model = Cylinder(d=10, h=20)
 ```
 
-{{< forge-example-link "main" "examples/cylinder_z/model.py" >}}
-
 **Cylinder X**
 
 ```python
@@ -381,8 +429,6 @@ from cbpf import Axis, Cylinder
 
 model = Cylinder(d=10, h=20, axis=Axis.X)
 ```
-
-{{< forge-example-link "main" "examples/cylinder_x/model.py" >}}
 
 **Cylinder Y**
 
@@ -392,8 +438,6 @@ from cbpf import Axis, Cylinder
 model = Cylinder(d=10, h=20, axis=Axis.Y)
 ```
 
-{{< forge-example-link "main" "examples/cylinder_y/model.py" >}}
-
 **Diagonal cylinder**
 
 ```python
@@ -401,8 +445,6 @@ from cbpf import Cylinder, Vector
 
 model = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))
 ```
-
-{{< forge-example-link "main" "examples/cylinder_diagonal/model.py" >}}
 
 **Scaled vector**
 
@@ -412,8 +454,6 @@ from cbpf import Cylinder, Vector
 model = Cylinder(d=10, h=20, axis=Vector(2, 2, 0))
 ```
 
-{{< forge-example-link "main" "examples/cylinder_scaled/model.py" >}}
-
 **Arbitrary direction**
 
 ```python
@@ -421,8 +461,6 @@ from cbpf import Cylinder, Vector
 
 model = Cylinder(d=10, h=20, axis=Vector(1, 2, 3))
 ```
-
-{{< forge-example-link "main" "examples/cylinder_arbitrary/model.py" >}}
 
 **Negative direction**
 
@@ -432,8 +470,6 @@ from cbpf import Cylinder, Vector
 model = Cylinder(d=10, h=20, axis=Vector(0, 0, -1))
 ```
 
-{{< forge-example-link "main" "examples/cylinder_negative/model.py" >}}
-
 **Horizontal cylinder resting on Z zero**
 
 ```python
@@ -441,8 +477,6 @@ from cbpf import Anchor, Axis, Cylinder
 
 model = Cylinder(d=10, h=20, axis=Axis.X, anchor=Anchor.BOTTOM)
 ```
-
-{{< forge-example-link "main" "examples/anchored_cylinder/model.py" >}}
 
 **Cylinder by radius**
 
@@ -452,7 +486,27 @@ from cbpf import Cylinder
 Cylinder(r=5, h=20)
 ```
 
-{{< forge-example-link "main" "examples/cylinder_radius/model.py" >}}
+{{< /forge-details >}}
+
+**Cylinder Z:** {{< forge-example-link "main" "examples/cylinder_z/model.py" >}}
+
+**Cylinder X:** {{< forge-example-link "main" "examples/cylinder_x/model.py" >}}
+
+**Cylinder Y:** {{< forge-example-link "main" "examples/cylinder_y/model.py" >}}
+
+**Diagonal cylinder:** {{< forge-example-link "main" "examples/cylinder_diagonal/model.py" >}}
+
+**Scaled vector:** {{< forge-example-link "main" "examples/cylinder_scaled/model.py" >}}
+
+**Arbitrary direction:** {{< forge-example-link "main" "examples/cylinder_arbitrary/model.py" >}}
+
+**Negative direction:** {{< forge-example-link "main" "examples/cylinder_negative/model.py" >}}
+
+**Horizontal cylinder resting on Z zero:** {{< forge-example-link "main" "examples/anchored_cylinder/model.py" >}}
+
+**Cylinder by radius:** {{< forge-example-link "main" "examples/cylinder_radius/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -462,27 +516,29 @@ Cylinder(r=5, h=20)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/cylinder_diagonal/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/cylinder_diagonal/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/cylinder_diagonal/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/stub_cylinder_diagonal/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.cylinder/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.cylinder/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.cylinder/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.cylinder/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.cylinder/5.json)
-- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.cylinder/6.json)
-- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.cylinder/7.json)
-- [Example 8 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.cylinder/8.json)
-- [Example 9 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.cylinder/9.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/cylinder_diagonal/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/cylinder_diagonal/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/cylinder_diagonal/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/stub_cylinder_diagonal/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.cylinder/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.cylinder/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.cylinder/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.cylinder/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.cylinder/5.json)
+- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.cylinder/6.json)
+- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.cylinder/7.json)
+- [Example 8 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.cylinder/8.json)
+- [Example 9 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.cylinder/9.json)
+
+{{< /forge-details >}}
 
 #### Hole {#primitives3d-hole}
 
-**Constructor** — Create a simple blind or through-all hole.
+**Constructor** — Create a drilled through-hole or blind hole.
 
 **Usage**
 
-Drill the named plate.
+Create the hole in a 10 mm thick plate.
 
 ```python
 from cbpf import Box, Hole, Vector
@@ -503,18 +559,22 @@ Hole(*, d=None, r=None, depth=None, through_all=None, direction=None)
 | d | Scalar &#124; None | — | None | Drill diameter in mm; alternative to r.  |
 | r | Scalar &#124; None | — | None | Drill radius in mm; alternative to d.  |
 | depth | Scalar &#124; None | — | None | Positive blind drill depth in mm.  |
-| through_all | bool &#124; None | — | None | True for through-all. Omit both extent arguments for through-all; False requires a positive depth. Do not combine True with depth.  |
-| direction | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) &#124; None | — | None | Optional drilling direction. If omitted, the receiving surface determines the inward direction at execution.  |
+| through_all | bool &#124; None | — | None | True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.  |
+| direction | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) &#124; None | — | None | Drilling direction. If omitted, the receiving surface determines the inward direction.  |
 
-**Returns:** Hole. A hole operation awaiting placement.
+**Returns:** Hole. A hole definition that must be positioned before it is applied to a body.
 
 **Behavior and limitations**
 
-Create a simple blind or through-all hole. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.
+Define a cylindrical drilled hole. Specify exactly one of diameter d or radius r. The chosen dimension must be positive.
 
-**Complete examples**
+**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.
 
-**hole_simple**
+**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.
+
+{{< forge-details "Complete examples" >}}
+
+**Drilled hole**
 
 ```python
 from cbpf import Box, Hole, Vector
@@ -524,7 +584,11 @@ model = Box(60, 40, 10, name="Plate") + Hole(d=6, direction=Vector(0, 0, -1)).at
 )
 ```
 
-{{< forge-example-link "main" "examples/hole_simple/model.py" >}}
+{{< /forge-details >}}
+
+**Drilled hole:** {{< forge-example-link "main" "examples/hole_simple/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -534,18 +598,18 @@ model = Box(60, 40, 10, name="Plate") + Hole(d=6, direction=Vector(0, 0, -1)).at
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_simple/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_simple/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_simple/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.hole/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_simple/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_simple/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_simple/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.hole/1.json)
+
+{{< /forge-details >}}
 
 #### OvalTube {#primitives3d-oval-tube}
 
-**Function** — Create a native elliptical hollow section.
+**Function** — Create an elliptical tube with constant wall thickness.
 
 **Usage**
-
-Create a hollow section.
 
 ```python
 from cbpf import OvalTube
@@ -565,17 +629,23 @@ OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER)
 | depth | Scalar | mm | Required | Outer Y dimension.  |
 | wall | Scalar | mm | Required | Positive wall thickness.  |
 | h | Scalar | mm | Required | Axial length.  |
-| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Outer bounds datum at the authored origin.  |
+| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 
-**Returns:** Shape. One hollow solid with editable native history.
+**Returns:** Shape. One hollow solid with editable dimensions.
 
 **Behavior and limitations**
 
-Compose an exact ellipse extrusion with an inward native shell. Width must exceed depth, and wall must be below the minimum radius of curvature. Use Tube for equal diameters.
+Create a hollow section with an elliptical outer cross-section and a constant inward wall thickness. Both ends are open along Z.
 
-**Complete examples**
+**Dimensions.** Width and depth are the full outer dimensions along X and Y. Width must exceed depth; use Tube for a circular section. All dimensions must be positive.
 
-**OvalTube example**
+The wall thickness must be less than the smallest radius of curvature of the outer ellipse, calculated as depth² / (2 × width). This prevents the inward offset from collapsing at the ends of the major axis. The inner boundary is an inward offset of the ellipse, not a smaller ellipse.
+
+**Origin.** Anchor selects a point on the outer bounding box as the local origin.
+
+{{< forge-details "Complete examples" >}}
+
+**Elliptical tube**
 
 ```python
 from cbpf import OvalTube
@@ -583,7 +653,11 @@ from cbpf import OvalTube
 model = OvalTube(60, 40, 2, 30)
 ```
 
-{{< forge-example-link "main" "examples/tube_oval/model.py" >}}
+{{< /forge-details >}}
+
+**Elliptical tube:** {{< forge-example-link "main" "examples/tube_oval/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -593,15 +667,15 @@ model = OvalTube(60, 40, 2, 30)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.oval-tube/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.oval-tube/1.json)
+
+{{< /forge-details >}}
 
 #### RectTube {#primitives3d-rect-tube}
 
-**Function** — Create a native rectangular hollow section.
+**Function** — Create a rectangular tube with both ends open.
 
 **Usage**
-
-Create a hollow section.
 
 ```python
 from cbpf import RectTube
@@ -621,17 +695,23 @@ RectTube(width, depth, wall, h, *, anchor=Anchor.CENTER)
 | depth | Scalar | mm | Required | Outer Y dimension.  |
 | wall | Scalar | mm | Required | Positive wall thickness.  |
 | h | Scalar | mm | Required | Axial length.  |
-| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Outer bounds datum at the authored origin.  |
+| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 
-**Returns:** Shape. One hollow solid with editable native history.
+**Returns:** Shape. One hollow solid with editable dimensions.
 
 **Behavior and limitations**
 
-Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.
+Create a hollow rectangular section with sharp corners, constant wall thickness and openings at both ends.
 
-**Complete examples**
+**Dimensions.** Width and depth are the outer dimensions along X and Y. The length h is measured along Z. All dimensions must be positive, and the wall thickness must be less than half the smaller outer dimension.
 
-**RectTube example**
+For an 80 × 50 mm section with a 2 mm wall, the opening measures 76 × 46 mm. The outside dimensions are unchanged by forming the wall inward.
+
+**Origin.** Anchor selects a point on the outer bounding box as the local origin.
+
+{{< forge-details "Complete examples" >}}
+
+**Rectangular tube**
 
 ```python
 from cbpf import RectTube
@@ -639,7 +719,11 @@ from cbpf import RectTube
 model = RectTube(80, 50, 2, 30)
 ```
 
-{{< forge-example-link "main" "examples/tube_rect/model.py" >}}
+{{< /forge-details >}}
+
+**Rectangular tube:** {{< forge-example-link "main" "examples/tube_rect/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -649,11 +733,13 @@ model = RectTube(80, 50, 2, 30)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.rect-tube/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.rect-tube/1.json)
+
+{{< /forge-details >}}
 
 #### Sphere {#primitives3d-sphere}
 
-**Constructor** — Create a spherical solid with a selectable origin.
+**Constructor** — Create a sphere with a selectable origin.
 
 **Usage**
 
@@ -673,19 +759,25 @@ Sphere(radius=None, *, r=None, d=None, anchor=Anchor.CENTER, name=None)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| radius | Scalar &#124; None | mm | None | Legacy positional or keyword radius, finite and positive.  |
+| radius | Scalar &#124; None | mm | None | Radius, supplied positionally or by keyword; finite and positive.  |
 | r | Scalar &#124; None | mm | None | Positive radius; alternative to radius and d.  |
 | d | Scalar &#124; None | mm | None | Positive diameter; alternative to radius and r.  |
-| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Bounds datum placed at the local origin.  |
-| name | str &#124; None | — | None | Optional authored body name.  |
+| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box placed at the local origin.  |
+| name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A new solid shape without backend execution.
+**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
 
 **Behavior and limitations**
 
-Create a sphere centered on the local XYZ origin with a finite positive radius in millimeters. Supply exactly one of legacy radius (positional or keyword), r or d. Sphere(10), Sphere(radius=10), Sphere(r=10) and Sphere(d=20) are equivalent. No change to positional semantics. Anchor selects a bounds datum, which may be outside the curved surface. The sphere has no orientation axis. Dimensions may be literal or symbolic with any constructor anchor. The selected bounds datum remains invariant when editable dimensions change; native coordinates preserve the dimension dependencies.
+Create a sphere. Specify exactly one of radius, r or d. The radius or diameter must be finite and greater than zero, in millimeters.
 
-**Complete examples**
+Sphere(10), Sphere(radius=10), Sphere(r=10) and Sphere(d=20) all describe a sphere with a radius of 10 mm.
+
+**Origin.** By default, the origin is at the center of the sphere. Anchor selects a point on the XYZ bounding box, which may lie outside the spherical surface. A sphere does not have a preferred axis.
+
+**Resizing.** Dimensions can be numbers or parameter expressions. The selected bounding-box point remains fixed when dimensions change and placement remains unchanged. The position retains its dependency on the dimension parameters.
+
+{{< forge-details "Complete examples" >}}
 
 **Sphere**
 
@@ -695,8 +787,6 @@ from cbpf import Sphere
 model = Sphere(10)
 ```
 
-{{< forge-example-link "main" "examples/sphere/model.py" >}}
-
 **Moved sphere**
 
 ```python
@@ -704,8 +794,6 @@ from cbpf import Sphere
 
 model = Sphere(10).move(x=3, y=-2, z=6)
 ```
-
-{{< forge-example-link "main" "examples/moved_sphere/model.py" >}}
 
 **Absolute sphere with explicit anchor**
 
@@ -715,8 +803,6 @@ from cbpf import Anchor, Sphere
 model = Sphere(10, anchor=Anchor.BOTTOM).at(5, 6, 20, anchor=Anchor.TOP)
 ```
 
-{{< forge-example-link "main" "examples/absolute_sphere/model.py" >}}
-
 **Sphere by diameter**
 
 ```python
@@ -725,7 +811,17 @@ from cbpf import Sphere
 Sphere(d=20)
 ```
 
-{{< forge-example-link "main" "examples/sphere_diameter/model.py" >}}
+{{< /forge-details >}}
+
+**Sphere:** {{< forge-example-link "main" "examples/sphere/model.py" >}}
+
+**Moved sphere:** {{< forge-example-link "main" "examples/moved_sphere/model.py" >}}
+
+**Absolute sphere with explicit anchor:** {{< forge-example-link "main" "examples/absolute_sphere/model.py" >}}
+
+**Sphere by diameter:** {{< forge-example-link "main" "examples/sphere_diameter/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -735,18 +831,20 @@ Sphere(d=20)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/sphere/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/sphere/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/sphere/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/stub_sphere/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.sphere/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.sphere/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.sphere/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.sphere/4.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/sphere/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/sphere/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/sphere/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/stub_sphere/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.sphere/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.sphere/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.sphere/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.sphere/4.json)
+
+{{< /forge-details >}}
 
 #### TaperedBox {#primitives3d-tapered-box}
 
-**Function** — Create a straight rectangular base and inward drafted top.
+**Function** — Create a rectangular solid with a straight base and inward-sloping upper sides.
 
 **Usage**
 
@@ -771,18 +869,26 @@ TaperedBox(length, width, height, *, from_z, inset, anchor=Anchor.CENTER, name=N
 | height | Scalar | mm | Required | Total height.  |
 | from_z | Scalar | mm | Required | Transition height from the bottom.  |
 | inset | Scalar | mm | Required | Top inset per side.  |
-| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Outer bounds datum.  |
+| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 | name | str &#124; None | — | None | Optional body name.  |
 
-**Returns:** Shape. One editable native solid.
+**Returns:** Shape. One solid with editable dimensions.
 
 **Behavior and limitations**
 
-The transition is measured from the bottom. The inset is the inward offset of each side at the top. Compose a straight extrusion and a native tapered extrusion joined to the exact lower body.
+Create a rectangular solid with a constant cross-section at the bottom and four inward-sloping sides above a specified height.
 
-**Complete examples**
+**Dimensions.** Length and width describe the lower section along X and Y. Height is the total dimension along Z. The transition from_z is measured upward from the bottom, regardless of the selected anchor. It must lie strictly between zero and height.
 
-**TaperedBox example**
+Inset is the inward offset of each side at the top. It must be positive and less than half the smaller of length and width. The top dimensions are length − 2 × inset and width − 2 × inset.
+
+For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain the full cross-section, and the top measures 50 × 30 mm.
+
+**Origin.** Anchor selects a point on the outer bounding box as the local origin. The two sections form one solid.
+
+{{< forge-details "Complete examples" >}}
+
+**Rectangular solid with tapered top**
 
 ```python
 from cbpf import Anchor, TaperedBox
@@ -790,7 +896,11 @@ from cbpf import Anchor, TaperedBox
 model = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name="DraftBox")
 ```
 
-{{< forge-example-link "main" "examples/tapered_box/model.py" >}}
+{{< /forge-details >}}
+
+**Rectangular solid with tapered top:** {{< forge-example-link "main" "examples/tapered_box/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -800,18 +910,20 @@ model = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name="Dr
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/tapered_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/tapered_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/tapered_box/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.tapered-box/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/tapered_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/tapered_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/tapered_box/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.tapered-box/1.json)
+
+{{< /forge-details >}}
 
 #### ThreadedHole {#primitives3d-threaded-hole}
 
-**Constructor** — Create a native tapped hole; cosmetic unless modeled.
+**Constructor** — Create a drilled hole with an internal thread.
 
 **Usage**
 
-Drill the named plate.
+Create the hole in a 10 mm thick plate.
 
 ```python
 from cbpf import Box, ThreadedHole, Vector
@@ -829,26 +941,32 @@ ThreadedHole(*, thread, d=None, r=None, depth=None, through_all=None, direction=
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| thread | str | — | Required | Native standard designation.  |
+| thread | str | — | Required | Thread designation, for example M6.  |
 | d | Scalar &#124; None | — | None | Drill diameter in mm; alternative to r.  |
 | r | Scalar &#124; None | — | None | Drill radius in mm; alternative to d.  |
 | depth | Scalar &#124; None | — | None | Positive blind drill depth in mm.  |
-| through_all | bool &#124; None | — | None | True for through-all. Omit both extent arguments for through-all; False requires a positive depth. Do not combine True with depth.  |
-| direction | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) &#124; None | — | None | Optional drilling direction. If omitted, the receiving surface determines the inward direction at execution.  |
-| hand | Literal&#91;'right', 'left'&#93; | — | right | Thread handedness.  |
+| through_all | bool &#124; None | — | None | True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.  |
+| direction | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) &#124; None | — | None | Drilling direction. If omitted, the receiving surface determines the inward direction.  |
+| hand | Literal&#91;'right', 'left'&#93; | — | right | Right-handed or left-handed thread.  |
 | thread_depth | Scalar &#124; None | — | None | Optional independent thread depth in mm.  |
 | modeled | bool | — | False | Cut a physical thread groove.  |
-| ease_out | Scalar &#124; Literal&#91;'standard', 'short'&#93; &#124; None | — | None | Modeled groove runout length or standard option.  |
+| ease_out | Scalar &#124; Literal&#91;'standard', 'short'&#93; &#124; None | — | None | Positive groove runout length in mm, or the standard or short option; requires modeled=True.  |
 
-**Returns:** Hole. A hole operation awaiting placement.
+**Returns:** Hole. A hole definition that must be positioned before it is applied to a body.
 
 **Behavior and limitations**
 
-Create a native tapped hole; cosmetic unless modeled. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair, or omit both for the standard drill. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.
+Define a tapped hole using a thread designation such as M6. The standard drill diameter is selected from the thread designation when neither d nor r is supplied. To specify a different drill diameter, supply exactly one of d and r.
 
-**Complete examples**
+**Thread.** The default thread is right-handed. Specify thread_depth to set a separate positive thread length; for a blind hole it must not exceed the drill depth. By default the thread is represented as a cosmetic thread rather than a physical helical groove. Set modeled=True to request the groove. The ease_out option controls its runout and requires modeled=True; specify a positive length or the supported standard or short option.
 
-**hole_threaded**
+**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.
+
+**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.
+
+{{< forge-details "Complete examples" >}}
+
+**Tapped hole**
 
 ```python
 from cbpf import Box, ThreadedHole, Vector
@@ -858,7 +976,11 @@ model = Box(60, 40, 10, name="Plate") + ThreadedHole(
 ).at(0, 0, 5)
 ```
 
-{{< forge-example-link "main" "examples/hole_threaded/model.py" >}}
+{{< /forge-details >}}
+
+**Tapped hole:** {{< forge-example-link "main" "examples/hole_threaded/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -868,14 +990,16 @@ model = Box(60, 40, 10, name="Plate") + ThreadedHole(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_threaded/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_threaded/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_threaded/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.threaded-hole/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_threaded/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_threaded/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_threaded/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.threaded-hole/1.json)
+
+{{< /forge-details >}}
 
 #### Torus {#primitives3d-torus}
 
-**Constructor** — Create a native torus with a selectable origin.
+**Constructor** — Create a ring-shaped solid with a circular cross-section.
 
 **Usage**
 
@@ -897,16 +1021,24 @@ Torus(*, major, minor, anchor=Anchor.CENTER, name=None)
 | --- | --- | --- | --- | --- |
 | major | Scalar | mm | Required | Radius from axis to tube center.  |
 | minor | Scalar | mm | Required | Positive tube radius smaller than major.  |
-| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Bounds datum.  |
-| name | str &#124; None | — | None | Optional authored body name.  |
+| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box placed at the local origin.  |
+| name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A new solid shape without backend execution.
+**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
 
 **Behavior and limitations**
 
-A native ring torus around Z. Both dimensions are radii, with 0 &lt; minor &lt; major. Use rotate to change orientation. The anchor selects the Cartesian bounds. Literal and symbolic dimensions retain the anchor during parameter edits. Relative datum attachment is not yet qualified for this primitive.
+Create a ring-shaped solid with a circular cross-section around the Z axis.
 
-**Complete examples**
+**Dimensions.** The major radius is the distance from the axis to the center of the circular cross-section. The minor radius is the radius of that cross-section. Both are in millimeters, and the minor radius must be greater than zero and smaller than the major radius.
+
+**Orientation and origin.** Use rotate to change the orientation. Anchor selects the origin from the XYZ bounding box.
+
+**Resizing.** Dimensions can be numbers or parameter expressions. The selected anchor remains fixed during dimension changes.
+
+**Limitations.** Attachment to another body using a relative datum has not yet been verified for this shape.
+
+{{< forge-details "Complete examples" >}}
 
 **Torus**
 
@@ -916,7 +1048,11 @@ from cbpf import Torus
 Torus(major=30, minor=5)
 ```
 
-{{< forge-example-link "main" "examples/torus/model.py" >}}
+{{< /forge-details >}}
+
+**Torus:** {{< forge-example-link "main" "examples/torus/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -926,18 +1062,18 @@ Torus(major=30, minor=5)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/torus/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/torus/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/torus/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.torus/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/torus/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/torus/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/torus/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.torus/1.json)
+
+{{< /forge-details >}}
 
 #### Tube {#primitives3d-tube}
 
-**Function** — Create a native round hollow section.
+**Function** — Create a circular tube with both ends open.
 
 **Usage**
-
-Create a hollow section.
 
 ```python
 from cbpf import Tube
@@ -957,17 +1093,21 @@ Tube(*, d, wall, h, axis=Axis.Z, anchor=Anchor.CENTER)
 | wall | Scalar | mm | Required | Radial wall thickness.  |
 | h | Scalar | mm | Required | Axial length.  |
 | axis | [Axis](../geometry/#geometry-axis) | — | Axis.Z | Principal cylinder axis.  |
-| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Outer bounds datum at the authored origin.  |
+| anchor | [Anchor](../geometry/#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 
-**Returns:** Shape. One hollow solid with editable native history.
+**Returns:** Shape. One hollow solid with editable dimensions.
 
 **Behavior and limitations**
 
-Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.
+Create a round hollow section with a constant wall thickness and both ends open. The outer diameter and axial length define the outside of the tube; the wall thickness is measured radially inward.
 
-**Complete examples**
+**Dimensions.** All dimensions are in millimeters and must be positive. The wall thickness must be less than half the outer diameter. For example, an outer diameter of 40 mm and a wall thickness of 2 mm give an inner diameter of 36 mm.
 
-**Tube example**
+**Axis and origin.** Select Axis.X, Axis.Y or Axis.Z to orient the tube. Anchor selects a point on the outer bounding box as the local origin. The wall is formed inward without changing the outside dimensions or the selected origin.
+
+{{< forge-details "Complete examples" >}}
+
+**Circular tube**
 
 ```python
 from cbpf import Tube
@@ -975,7 +1115,11 @@ from cbpf import Tube
 model = Tube(d=40, wall=2, h=30)
 ```
 
-{{< forge-example-link "main" "examples/tube_round/model.py" >}}
+{{< /forge-details >}}
+
+**Circular tube:** {{< forge-example-link "main" "examples/tube_round/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -985,13 +1129,15 @@ model = Tube(d=40, wall=2, h=30)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.tube/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.tube/1.json)
 
-### Primitives 3D — Methods and operators
+{{< /forge-details >}}
+
+### Methods and operators {#primitives-3d--methods-and-operators}
 
 #### Hole.at {#primitives3d-hole-at}
 
-**Method** — Place a hole at an absolute surface entry.
+**Method** — Position a hole using an absolute surface entry point.
 
 **Usage**
 
@@ -1015,13 +1161,19 @@ hole.at(x, y, z)
 | y | Scalar | — | Required | Absolute entry Y in mm.  |
 | z | Scalar | — | Required | Absolute entry Z in mm.  |
 
-**Returns:** PlacedHole. Placed operation; apply it using + to a Shape.
+**Returns:** PlacedHole. A positioned hole or group of holes, to apply to a body using +.
 
 **Behavior and limitations**
 
-Return a placed hole operation at the XYZ point in receiver-owner coordinates. The point must lie on the actual receiving surface. When direction is omitted, the CAD backend resolves the inward surface normal. Native through-all depth starts at this entry. Initial inferred-direction execution requires one actual planar face interior. Missing or ambiguous edge/corner entries fail explicitly. Native saved-design edits retain original coordinate expressions; Forge's initial query guard is not rerun by independent CAD edits.
+Set the hole entry point at coordinates x, y and z in the coordinate system owning the receiving body. The point must lie on the actual surface of that body.
 
-**Complete examples**
+**Direction.** If the drilling direction is omitted, the initial model evaluation requires an entry in the interior of one identifiable planar face. The hole extends into the body along its inward normal. Missing surface entries and ambiguous edge or corner entries are rejected. A through-all hole starts at the specified entry.
+
+**Parameter changes.** The saved SolidCraft model retains the original coordinate expressions. If the model is edited directly in SolidCraft, Forge does not repeat its initial entry-point validation.
+
+Apply the placed hole to the body using +.
+
+{{< forge-details "Complete examples" >}}
 
 **Absolute entry**
 
@@ -1033,7 +1185,11 @@ model = Box(60, 40, 10, name="Plate") + Hole(d=6, direction=Vector(0, 0, -1)).at
 )
 ```
 
-{{< forge-example-link "main" "examples/hole_simple/model.py" >}}
+{{< /forge-details >}}
+
+**Absolute entry:** {{< forge-example-link "main" "examples/hole_simple/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1043,25 +1199,27 @@ model = Box(60, 40, 10, name="Plate") + Hole(d=6, direction=Vector(0, 0, -1)).at
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_simple/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_simple/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_simple/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.hole-at/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_simple/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_simple/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_simple/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.hole-at/1.json)
+
+{{< /forge-details >}}
 
 #### Composition {#primitives3d-hole-compose}
 
-**Operator** — Compose two placed holes into an ordered, reusable drilling intent.
+**Operator** — Combine placed holes into an ordered group for reuse.
 
 **Usage**
 
-Author one reusable pair.
+Position and reuse a pair of holes 10 mm apart.
 
 ```python
-from cbpf import Box, Hole, Vector
+from cbpf import Axis, Box, Hole
 
-seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(
-    d=6, direction=Vector(0, 0, -1)
-).at(10, 0, 0)
+seat = Hole(d=6, direction=-Axis.Z).at(0, 0, 0) + Hole(d=6, direction=-Axis.Z).at(
+    10, 0, 0
+)
 model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)
 ```
 
@@ -1076,26 +1234,34 @@ a + b
 | a | PlacedHole | — | Required | First placed operation; determines pivot.  |
 | b | PlacedHole | — | Required | Next placed operation or composition.  |
 
-**Returns:** PlacedHole. Independent immutable placed drilling intent with preserved operation order.
+**Returns:** PlacedHole. A positioned hole or group of holes, to apply to a body using +.
 
 **Behavior and limitations**
 
-Compose two placed holes into an ordered, reusable drilling intent. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Use + between two freely placed holes or groups to form one reusable group. Holes retain their order, and the first entry is the reference point for subsequent positioning and rotation. The original operands are unchanged.
 
-**Complete examples**
+Use the resulting group with + on a body to drill the holes in order. The group itself does not create material or remove material before application.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
+
+{{< forge-details "Complete examples" >}}
 
 **Copy, rotate and place a hole composition**
 
 ```python
-from cbpf import Box, Hole, Vector
+from cbpf import Axis, Box, Hole
 
-seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(
-    d=6, direction=Vector(0, 0, -1)
-).at(10, 0, 0)
+seat = Hole(d=6, direction=-Axis.Z).at(0, 0, 0) + Hole(d=6, direction=-Axis.Z).at(
+    10, 0, 0
+)
 model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)
 ```
 
-{{< forge-example-link "main" "examples/hole_composition/model.py" >}}
+{{< /forge-details >}}
+
+**Copy, rotate and place a hole composition:** {{< forge-example-link "main" "examples/hole_composition/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1105,18 +1271,20 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.hole-compose/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.hole-compose/1.json)
+
+{{< /forge-details >}}
 
 #### PlacedHole.copy {#primitives3d-hole-copy}
 
-**Method** — Copy the complete ordered drilling intent with independent operation identities.
+**Method** — Copy a placed hole or group of holes.
 
 **Usage**
 
-Author one reusable pair.
+Position and reuse a pair of holes 10 mm apart.
 
 ```python
 from cbpf import Box, Hole, Vector
@@ -1136,26 +1304,34 @@ placed_hole.copy()
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** PlacedHole. Independent immutable placed drilling intent with preserved operation order.
+**Returns:** PlacedHole. A positioned hole or group of holes, to apply to a body using +.
 
 **Behavior and limitations**
 
-Copy the complete ordered drilling intent with independent operation identities. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Create an independent copy of a freely placed hole or ordered group of holes. Entry positions, drilling directions and parameter dependencies are retained. The original remains unchanged and each copied hole has its own operation identity.
 
-**Complete examples**
+Apply the copy to a body using + when it is positioned correctly.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
+
+{{< forge-details "Complete examples" >}}
 
 **Copy, rotate and place a hole composition**
 
 ```python
-from cbpf import Box, Hole, Vector
+from cbpf import Axis, Box, Hole
 
-seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(
-    d=6, direction=Vector(0, 0, -1)
-).at(10, 0, 0)
+seat = Hole(d=6, direction=-Axis.Z).at(0, 0, 0) + Hole(d=6, direction=-Axis.Z).at(
+    10, 0, 0
+)
 model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)
 ```
 
-{{< forge-example-link "main" "examples/hole_composition/model.py" >}}
+{{< /forge-details >}}
+
+**Copy, rotate and place a hole composition:** {{< forge-example-link "main" "examples/hole_composition/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1165,18 +1341,20 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.hole-copy/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.hole-copy/1.json)
+
+{{< /forge-details >}}
 
 #### PlacedHole.move {#primitives3d-hole-move}
 
-**Method** — Translate all entry points relatively without changing drill directions.
+**Method** — Translate hole entry points without changing drilling directions.
 
 **Usage**
 
-Author one reusable pair.
+Position and reuse a pair of holes 10 mm apart.
 
 ```python
 from cbpf import Box, Hole, Vector
@@ -1199,26 +1377,34 @@ placed_hole.move(x=0, y=0, z=0)
 | y | Scalar | — | 0 | Relative Y displacement in mm.  |
 | z | Scalar | — | 0 | Relative Z displacement in mm.  |
 
-**Returns:** PlacedHole. Independent immutable placed drilling intent with preserved operation order.
+**Returns:** PlacedHole. A positioned hole or group of holes, to apply to a body using +.
 
 **Behavior and limitations**
 
-Translate all entry points relatively without changing drill directions. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Move all entries of a freely placed hole or group by the specified X, Y and Z displacements in the owning coordinate system. Relative spacing and drilling directions remain unchanged. The original hole or group is unchanged.
 
-**Complete examples**
+Apply the moved hole or group to a body using +.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
+
+{{< forge-details "Complete examples" >}}
 
 **Copy, rotate and place a hole composition**
 
 ```python
-from cbpf import Box, Hole, Vector
+from cbpf import Axis, Box, Hole
 
-seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(
-    d=6, direction=Vector(0, 0, -1)
-).at(10, 0, 0)
+seat = Hole(d=6, direction=-Axis.Z).at(0, 0, 0) + Hole(d=6, direction=-Axis.Z).at(
+    10, 0, 0
+)
 model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)
 ```
 
-{{< forge-example-link "main" "examples/hole_composition/model.py" >}}
+{{< /forge-details >}}
+
+**Copy, rotate and place a hole composition:** {{< forge-example-link "main" "examples/hole_composition/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1228,14 +1414,16 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.hole-move/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.hole-move/1.json)
+
+{{< /forge-details >}}
 
 #### Hole.on {#primitives3d-hole-on}
 
-**Method** — Place a native hole on an actual planar face.
+**Method** — Position a hole on a planar face.
 
 **Usage**
 
@@ -1270,17 +1458,27 @@ hole.on(target, *, x=0, y=0)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| target | Face &#124; [Reference](../geometry/#geometry-reference) | — | Required | Exact receiver face or cardinal datum.  |
-| x | Scalar | — | 0 | Face-local X offset in mm.  |
-| y | Scalar | — | 0 | Face-local Y offset in mm.  |
+| target | Face &#124; [Reference](../geometry/#geometry-reference) | — | Required | Planar face or supported reference of the body being drilled.  |
+| x | Scalar | — | 0 | X offset in the face coordinate system in mm.  |
+| y | Scalar | — | 0 | Y offset in the face coordinate system in mm.  |
 
-**Returns:** PlacedHole. Placed operation; apply it using + to the exact receiver.
+**Returns:** PlacedHole. A positioned hole to apply with + to the body from which the face was selected.
 
 **Behavior and limitations**
 
-Select the exact receiver's Face, or its unambiguous cardinal datum. Offsets x and y are local to the attached native face sketch. By default drill into the face; an explicit direction is passed to the native single hole. The sketch point follows upstream face and parameter changes. A local TOP datum on a composed receiver selects the unique highest outward planar support in its authored local direction, as observed by the backend. Explicit Face selection still requires a unique normal match. Equal-height highest faces, missing support and different receiver snapshots are rejected. Independent sketches on Plane.XY support local top and bottom after positive or negative extrusion. The selected outward cap determines the inward drilling direction, not the sign of the extrusion. A bottom face has reversed local Y relative to XY; use y=-world_y for a matching point on an unshifted XY extrusion. Other extrusion planes and general rotated local references remain unqualified. Keep the placed Hole in a variable to use it directly as a pattern source.
+Position a hole on a planar face of the body, using a Face or a supported reference such as plate.top. Use x and y to specify offsets in the coordinate system of that face. The default drilling direction is into the face; an explicit direction can be supplied to the hole constructor.
 
-**Complete examples**
+**Parameter changes.** The hole position follows changes to the supporting face and its position parameters.
+
+**Face selection.** On a combined body, a local top reference selects the unique highest outward-facing planar surface in the body's local top direction. A Face selector requires a unique face matching its normal. Missing faces, equal-height highest faces and references to a different body version are rejected.
+
+**Extruded plates.** For independent sketches in Plane.XY, both the top and bottom faces of positive and negative extrusions can be used. The selected face determines the drilling direction. On the bottom face, the local Y direction is reversed relative to the XY plane. For an unshifted extrusion, a hole at XY coordinates (10, 5) therefore uses x=10 and y=-5 on its bottom face.
+
+Other extrusion planes and general rotated local references have not yet been verified.
+
+**Repeated holes.** Keep the placed hole in a variable if it will be used as the source of a feature pattern. Apply the hole using + to the same body from which the face was selected.
+
+{{< forge-details "Complete examples" >}}
 
 **Face hole**
 
@@ -1290,8 +1488,6 @@ from cbpf import Box, Hole
 plate = Box(60, 40, 10, name="Plate")
 model = plate + Hole(d=6).on(plate.top, x=10, y=5)
 ```
-
-{{< forge-example-link "main" "examples/hole_face/model.py" >}}
 
 **Countersink on negative extrusion bottom**
 
@@ -1307,7 +1503,13 @@ model = plate + CountersinkHole(
 ).on(plate.bottom, x=10, y=-5)
 ```
 
-{{< forge-example-link "main" "examples/extrusion_hole_bottom/model.py" >}}
+{{< /forge-details >}}
+
+**Face hole:** {{< forge-example-link "main" "examples/hole_face/model.py" >}}
+
+**Countersink on negative extrusion bottom:** {{< forge-example-link "main" "examples/extrusion_hole_bottom/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1317,19 +1519,21 @@ model = plate + CountersinkHole(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_face/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_face/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_face/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.hole-on/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.hole-on/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_face/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_face/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_face/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.hole-on/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.hole-on/2.json)
+
+{{< /forge-details >}}
 
 #### PlacedHole.at {#primitives3d-hole-placed-at}
 
-**Method** — Place the first entry at an absolute owner-coordinate point.
+**Method** — Move the first hole entry to an absolute position.
 
 **Usage**
 
-Author one reusable pair.
+Position and reuse a pair of holes 10 mm apart.
 
 ```python
 from cbpf import Box, Hole, Vector
@@ -1352,26 +1556,34 @@ placed_hole.at(x, y, z)
 | y | Scalar | — | Required | Absolute Y coordinate in mm.  |
 | z | Scalar | — | Required | Absolute Z coordinate in mm.  |
 
-**Returns:** PlacedHole. Independent immutable placed drilling intent with preserved operation order.
+**Returns:** PlacedHole. A positioned hole or group of holes, to apply to a body using +.
 
 **Behavior and limitations**
 
-Place the first entry at an absolute owner-coordinate point. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Set the first entry of a freely placed hole or group of holes to the specified XYZ coordinates in the owning coordinate system. Other entries retain their positions relative to the first. The original hole or group is unchanged.
 
-**Complete examples**
+The new hole or group does not remove material until it is added to a receiving body with +.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
+
+{{< forge-details "Complete examples" >}}
 
 **Copy, rotate and place a hole composition**
 
 ```python
-from cbpf import Box, Hole, Vector
+from cbpf import Axis, Box, Hole
 
-seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(
-    d=6, direction=Vector(0, 0, -1)
-).at(10, 0, 0)
+seat = Hole(d=6, direction=-Axis.Z).at(0, 0, 0) + Hole(d=6, direction=-Axis.Z).at(
+    10, 0, 0
+)
 model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)
 ```
 
-{{< forge-example-link "main" "examples/hole_composition/model.py" >}}
+{{< /forge-details >}}
+
+**Copy, rotate and place a hole composition:** {{< forge-example-link "main" "examples/hole_composition/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1381,18 +1593,20 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.hole-placed-at/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.hole-placed-at/1.json)
+
+{{< /forge-details >}}
 
 #### PlacedHole.rotate {#primitives3d-hole-rotate}
 
-**Method** — Rotate all entries and drill directions about the first entry in XYZ order.
+**Method** — Rotate hole entries and drilling directions around the first entry.
 
 **Usage**
 
-Author one reusable pair.
+Position and reuse a pair of holes 10 mm apart.
 
 ```python
 from cbpf import Box, Hole, Vector
@@ -1411,32 +1625,40 @@ placed_hole.rotate(axis=None, angle=None, *, x=None, y=None, z=None)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| axis | [Axis](../geometry/#geometry-axis) &#124; None | — | None | Principal owner axis.  |
-| angle | float &#124; None | — | None | Fixed degrees with axis.  |
-| x | float &#124; None | — | None | Fixed degrees around owner X.  |
-| y | float &#124; None | — | None | Fixed degrees around owner Y.  |
-| z | float &#124; None | — | None | Fixed degrees around owner Z.  |
+| axis | [Axis](../geometry/#geometry-axis) &#124; None | — | None | Principal axis in the owning coordinate system.  |
+| angle | float &#124; None | — | None | Fixed rotation angle in degrees about axis.  |
+| x | float &#124; None | — | None | Fixed rotation angle in degrees about the owning X axis.  |
+| y | float &#124; None | — | None | Fixed rotation angle in degrees about the owning Y axis.  |
+| z | float &#124; None | — | None | Fixed rotation angle in degrees about the owning Z axis.  |
 
-**Returns:** PlacedHole. Independent immutable placed drilling intent with preserved operation order.
+**Returns:** PlacedHole. A positioned hole or group of holes, to apply to a body using +.
 
 **Behavior and limitations**
 
-Rotate all entries and drill directions about the first entry in XYZ order. The original is unchanged. The result remains unapplied until added to a receiver Shape. Composition and rotation require explicit directions; exact face-attached holes cannot be copied, transformed or composed. Rotation uses fixed numeric angles only; symbolic lengths and hole options remain editable. A composed intent is not a native feature-pattern source.
+Rotate a freely placed hole or group about its first entry. The first entry stays fixed, and other entries and all drilling directions rotate with it. When multiple angles are supplied, the rotations are applied in X, Y and Z order in the owning coordinate system. The original hole or group is unchanged.
 
-**Complete examples**
+Specify either a principal axis and angle or the individual axis angles in degrees. Apply the resulting hole or group to a body using +.
+
+**Limitations.** Holes attached to a particular face cannot be copied, repositioned with at or move, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.
+
+{{< forge-details "Complete examples" >}}
 
 **Copy, rotate and place a hole composition**
 
 ```python
-from cbpf import Box, Hole, Vector
+from cbpf import Axis, Box, Hole
 
-seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(
-    d=6, direction=Vector(0, 0, -1)
-).at(10, 0, 0)
+seat = Hole(d=6, direction=-Axis.Z).at(0, 0, 0) + Hole(d=6, direction=-Axis.Z).at(
+    10, 0, 0
+)
 model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)
 ```
 
-{{< forge-example-link "main" "examples/hole_composition/model.py" >}}
+{{< /forge-details >}}
+
+**Copy, rotate and place a hole composition:** {{< forge-example-link "main" "examples/hole_composition/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
 
 **Support**
 
@@ -1446,8 +1668,10 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/primitives3d.hole-rotate/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/primitives3d.hole-rotate/1.json)
+
+{{< /forge-details >}}
 

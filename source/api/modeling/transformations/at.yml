@@ -1,18 +1,15 @@
 id: transformations.at
 name: at
 form: method
-summary: Place a shape at absolute XYZ coordinates.
+summary: Position a body at absolute coordinates.
 description: |
-  Place the local origin at the requested XYZ position. For a primitive an
-  explicit anchor selects another bounds datum without changing the local
-  origin. A Boolean result inherits the authored left operand's origin,
-  regardless of the native target body. Composite at emits a body move from
-  that origin; explicit composite anchors are deferred. Unspecified
-  coordinates are zero. Shape-to-shape alignment is deferred.
-  Symbolic coordinates or angles retain native parameter dependencies.
-  Primitive absolute placement (including an explicit alternate anchor) and
-  ordered moves/rotations preserve the authored origin and its dependencies.
-  Numeric-only relative reference frames remain a separate limitation.
+  Place the body's local origin at the specified X, Y and Z coordinates in millimeters in the owning coordinate system. Unlike move, at specifies the final position, not a displacement from the current position. Unspecified coordinates are zero.
+
+  **Alternative anchor.** For a primitive, an explicit anchor selects another point on its bounding box to place at the given coordinates. This does not redefine the body's local origin. For example, at(z=20, anchor=Anchor.BOTTOM) places the bottom bounding-box point at Z=20.
+
+  **Combined bodies.** A Boolean result retains the local origin of its left operand, even if SolidCraft chooses a different body internally. Positioning a combined body translates it from that inherited origin. Explicit alternate anchors are not supported for combined bodies.
+
+  Coordinates may contain parameter expressions. Primitive placement and ordered translations and rotations preserve the chosen origin and its parameter dependencies. For relative placement against another body, use the separately documented reference methods; their support for parameter-dependent positions is more limited.
 usage:
   - description: Put the bottom origin at Z=20, ignoring the previous move.
     code: |
@@ -34,9 +31,9 @@ parameters:
     type: Anchor | str | None
     kind: keyword-only
     default: null
-    description: Primitive datum; None uses the inherited local origin.
+    description: Primitive bounding-box point; None uses the local origin.
 returns: Shape
-return_description: A positioned shape preserving its local datum.
+return_description: A positioned body retaining its local origin.
 examples:
   - name: Absolute box
     file: examples/absolute_box/model.py

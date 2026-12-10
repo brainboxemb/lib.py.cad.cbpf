@@ -2,11 +2,11 @@
   "id": "primitives3d.threaded-hole",
   "name": "ThreadedHole",
   "form": "constructor",
-  "summary": "Create a native tapped hole; cosmetic unless modeled.",
-  "description": "Create a native tapped hole; cosmetic unless modeled. A hole is a target-dependent operation, not a standalone solid. Place the entry and apply using + to the receiving body. Absolute entry must lie on its actual surface. Specify exactly one of each radius/diameter pair, or omit both for the standard drill. Omit depth and through_all for a through-all hole, or specify through_all=True. A blind hole needs a positive depth.",
+  "summary": "Create a drilled hole with an internal thread.",
+  "description": "Define a tapped hole using a thread designation such as M6. The standard drill diameter is selected from the thread designation when neither d nor r is supplied. To specify a different drill diameter, supply exactly one of d and r.\n\n**Thread.** The default thread is right-handed. Specify thread_depth to set a separate positive thread length; for a blind hole it must not exceed the drill depth. By default the thread is represented as a cosmetic thread rather than a physical helical groove. Set modeled=True to request the groove. The ease_out option controls its runout and requires modeled=True; specify a positive length or the supported standard or short option.\n\n**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.\n\n**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.",
   "usage": [
     {
-      "description": "Drill the named plate.",
+      "description": "Create the hole in a 10 mm thick plate.",
       "code": "from cbpf import Box, ThreadedHole, Vector\n\nmodel = Box(60, 40, 10, name=\"Plate\") + ThreadedHole(\n    thread=\"M6\", direction=Vector(0, 0, -1)\n).at(0, 0, 5)\n"
     }
   ],
@@ -15,7 +15,7 @@
       "name": "thread",
       "type": "str",
       "kind": "keyword-only",
-      "description": "Native standard designation."
+      "description": "Thread designation, for example M6."
     },
     {
       "name": "d",
@@ -42,21 +42,21 @@
       "name": "through_all",
       "type": "bool | None",
       "kind": "keyword-only",
-      "description": "True for through-all. Omit both extent arguments for through-all; False requires a positive depth. Do not combine True with depth.",
+      "description": "True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.",
       "default": null
     },
     {
       "name": "direction",
       "type": "Axis | Vector | None",
       "kind": "keyword-only",
-      "description": "Optional drilling direction. If omitted, the receiving surface determines the inward direction at execution.",
+      "description": "Drilling direction. If omitted, the receiving surface determines the inward direction.",
       "default": null
     },
     {
       "name": "hand",
       "type": "Literal['right', 'left']",
       "kind": "keyword-only",
-      "description": "Thread handedness.",
+      "description": "Right-handed or left-handed thread.",
       "default": "right"
     },
     {
@@ -77,15 +77,15 @@
       "name": "ease_out",
       "type": "Scalar | Literal['standard', 'short'] | None",
       "kind": "keyword-only",
-      "description": "Modeled groove runout length or standard option.",
+      "description": "Positive groove runout length in mm, or the standard or short option; requires modeled=True.",
       "default": null
     }
   ],
   "returns": "Hole",
-  "return_description": "A hole operation awaiting placement.",
+  "return_description": "A hole definition that must be positioned before it is applied to a body.",
   "examples": [
     {
-      "name": "hole_threaded",
+      "name": "Tapped hole",
       "file": "examples/hole_threaded/model.py",
       "expected_file": "examples/hole_threaded/expected-ir.yml"
     }

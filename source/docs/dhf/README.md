@@ -5,7 +5,7 @@ documentation convention, not a claim of regulatory compliance.
 
 | Location | Role |
 | --- | --- |
-| [requirements](requirements/README.md) | Current system requirements (REQ) |
+| [model authoring](model-authoring.md) | Current modeling guidance and executable examples |
 | [architecture](architecture/README.md) | Current ownership and dependency boundaries |
 | [testing](architecture/testing.md) | Current test ownership and review rules |
 | [traceability](architecture/traceability.md) | Current specification-led relationship model |
@@ -13,8 +13,12 @@ documentation convention, not a claim of regulatory compliance.
 | [specifications](specifications/) | Functional SPEC and backend BKS contracts |
 | [verification](verification/authoring.md) | VER methods and acceptance criteria |
 | [risks](risks/design-impact.md) | Design impact, constraints and deferred decisions |
+| [Milestone design summary](design-log.md) | Concise active milestone description for the historical index; not a second design authority |
 | [changes](changes/) | Numbered controlled change records, approval, scope, verification and acceptance |
 | [history](history/) | Completed product milestone reviews and accepted historical product/verification design records; not live authority |
+
+The [initial repository requirements](../notes/archive/repository-requirements.md)
+are historical development records, not current functional specifications.
 
 The public API remains at [root api/](../../api/). It is formal and not
 duplicated here. TEST identities live in test source, observed outcomes

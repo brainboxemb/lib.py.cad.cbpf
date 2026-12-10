@@ -1,11 +1,13 @@
 id: primitives2d.start
 name: Start
 form: constructor
-summary: Set the initial point; its radius rounds the final-to-first transition.
-description: Set the initial point; its radius rounds the final-to-first transition.
-  Coordinates, dimensions and corner radii accept symbolic scalars.
+summary: Set the starting point of a closed path.
+description: |
+  Set the initial XY point in millimeters in the local sketch coordinate system. Use Start as the first element in Path2D.
+
+  The optional radius rounds the theoretical starting vertex where the final segment meets the first segment. The optional name identifies that vertex. Coordinates and radius can be numbers or parameter expressions.
 usage:
-  - description: Author a connected contour.
+  - description: Create a closed profile using connected lines and an arc.
     code: |
       from cbpf import ArcBy, Close, Left, Path2D, Right, Start, Up
       
@@ -22,22 +24,22 @@ usage:
 parameters:
   - name: x
     type: "Scalar"
-    description: Local X coordinate.
+    description: Local X coordinate in mm.
   - name: y
     type: "Scalar"
-    description: Local Y coordinate.
+    description: Local Y coordinate in mm.
   - name: radius
     type: "Scalar | None"
-    description: Optional tangent rounding at the theoretical transition.
+    description: Optional corner radius at the initial vertex in mm.
     kind: keyword-only
     default: null
   - name: name
     type: "str | None"
-    description: Optional contour-local semantic name.
+    description: Optional name of the initial vertex.
     kind: keyword-only
     default: null
 returns: Start
-return_description: The authored path element.
+return_description: A path element for use in Path2D.
 examples:
   - name: Connected profile
     file: examples/path_mixed/model.py

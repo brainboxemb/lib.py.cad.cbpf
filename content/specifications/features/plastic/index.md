@@ -5,13 +5,13 @@ sidebar:
 excludeSearch: true
 ---
 
-Create a native screw boss.
+Create a cylindrical screw boss on an existing body.
 
-Snapshot **step0125** · passed
+Snapshot **step0137** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
-## Create a native screw boss.
+## Create a cylindrical screw boss on an existing body.
 
 ```python
 from cbpf import BOTTOM, Box, Boss
@@ -35,9 +35,9 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
 
 ## API definition
 
-Snapshot: **step0125**
+Snapshot: **step0137**
 
-Qualified source: `2d129e2f296d9e218824bec5bba8e9fb6ac0bad0`
+Qualified source: `02e316728cc0a35bb02a12c6a527f342ea24436b`
 
 Qualification: **passed**
 
@@ -45,7 +45,9 @@ Qualification: **passed**
 
 #### Boss {#features-boss}
 
-Target-dependent native feature. Apply a placed feature with + to one receiving body. Absolute support position is literal; dimensions may be symbolic. Use on() for a Boss on the explicit shell inner bottom with literal owner XY coordinates.
+Create a cylindrical support with a positive outside diameter and height in millimeters. Supply hole_d to form a blind screw bore. Its diameter must be positive and smaller than d. The optional direction specifies the boss axis as a nonzero XYZ vector.
+
+**Placement.** The result is a feature definition, not an independent solid. Place it with at(x, y, z) on the receiving surface and apply it to that body with +. For a boss on the inner bottom face of a shell, use on() with the actual face reference. The placement coordinates must be fixed numbers; dimensions may depend on parameters.
 
 
 ```python
@@ -54,7 +56,7 @@ Boss(*, d, h, hole_d=None, direction=None)
 
 **Usage**
 
-Create a native screw boss.
+Create a cylindrical screw boss on an existing body.
 
 ```python
 from cbpf import BOTTOM, Box, Boss
@@ -64,16 +66,16 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| d | Scalar | — | Required | d.  |
-| h | Scalar | — | Required | h.  |
-| hole_d | Scalar &#124; None | — | None | hole d.  |
-| direction | XYZ &#124; None | — | None | direction.  |
+| d | Scalar | — | Required | Positive outside boss diameter in mm.  |
+| h | Scalar | — | Required | Positive boss height in mm.  |
+| hole_d | Scalar &#124; None | — | None | Optional positive blind-bore diameter in mm; smaller than d.  |
+| direction | XYZ &#124; None | — | None | Optional nonzero XYZ vector defining feature direction.  |
 
-**Returns:** PlasticFeature. Feature awaiting placement.
+**Returns:** PlasticFeature. Feature definition awaiting placement on a receiving body.
 
 **Complete examples**
 
-**Create a native screw boss.**
+**Create a cylindrical screw boss on an existing body.**
 
 ```python
 from cbpf import BOTTOM, Box, Boss
@@ -89,11 +91,13 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/features.boss/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/features.boss/1.json)
 
 #### Lip {#features-lip}
 
-Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Add a band to an actual shell opening rim. Width and height are positive dimensions in millimeters and may depend on parameters.
+
+Place the feature with at(x, y, z) at a fixed point on the receiving rim. Apply it to that body with +. This is a feature of the receiving shell, not a separate solid to position or combine independently.
 
 
 ```python
@@ -102,7 +106,7 @@ Lip(*, width, height)
 
 **Usage**
 
-Create a native shell rim lip.
+Create a lip along the opening rim of a shell.
 
 ```python
 from cbpf import BOTTOM, Box, Lip, Faces
@@ -113,14 +117,14 @@ model = body + Lip(width=2, height=3).at(0, -18.5, 20)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| width | Scalar | — | Required | width.  |
-| height | Scalar | — | Required | height.  |
+| width | Scalar | — | Required | Positive feature width in mm.  |
+| height | Scalar | — | Required | Positive feature height in mm.  |
 
-**Returns:** PlasticFeature. Feature awaiting placement.
+**Returns:** PlasticFeature. Feature definition awaiting placement on a receiving body.
 
 **Complete examples**
 
-**Create a native shell rim lip.**
+**Create a lip along the opening rim of a shell.**
 
 ```python
 from cbpf import BOTTOM, Box, Lip, Faces
@@ -137,11 +141,13 @@ model = body + Lip(width=2, height=3).at(0, -18.5, 20)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/features.lip/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/features.lip/1.json)
 
 #### Rest {#features-rest}
 
-Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Create a support pad with positive width and height in millimeters. Supply length for an elongated pad. The optional along and direction arguments are nonzero XYZ vectors specifying orientation along the support and its growth direction.
+
+Place the feature with at(x, y, z) at a fixed point on the receiving surface. Apply it to that body with +. Dimensions may depend on parameters; the placement point must be fixed.
 
 
 ```python
@@ -150,7 +156,7 @@ Rest(*, width, height, length=None, along=None, direction=None)
 
 **Usage**
 
-Create a native support pad.
+Create a round or elongated support pad on an existing body.
 
 ```python
 from cbpf import BOTTOM, Box, Rest
@@ -160,17 +166,17 @@ model = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, alon
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| width | Scalar | — | Required | width.  |
-| height | Scalar | — | Required | height.  |
-| length | Scalar &#124; None | — | None | length.  |
-| along | XYZ &#124; None | — | None | along.  |
-| direction | XYZ &#124; None | — | None | direction.  |
+| width | Scalar | — | Required | Positive feature width in mm.  |
+| height | Scalar | — | Required | Positive feature height in mm.  |
+| length | Scalar &#124; None | — | None | Optional positive length in mm for an elongated pad.  |
+| along | XYZ &#124; None | — | None | Optional nonzero XYZ vector defining the longitudinal direction.  |
+| direction | XYZ &#124; None | — | None | Optional nonzero XYZ vector defining feature direction.  |
 
-**Returns:** PlasticFeature. Feature awaiting placement.
+**Returns:** PlasticFeature. Feature definition awaiting placement on a receiving body.
 
 **Complete examples**
 
-**Create a native support pad.**
+**Create a round or elongated support pad on an existing body.**
 
 ```python
 from cbpf import BOTTOM, Box, Rest
@@ -186,11 +192,15 @@ model = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, alon
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/features.rest/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/features.rest/1.json)
 
 #### SnapFit {#features-snap-fit}
 
-Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.
+Define a cantilever arm by its positive length, thickness and width in millimeters. Catch depth and catch length define the hook dimensions and must be positive. Catch length must be shorter than the arm.
+
+The hook is a nonzero XYZ vector specifying its direction. If the optional feature direction is supplied, the two vectors must be perpendicular.
+
+Place the feature with at(x, y, z) at a fixed point on the receiving surface and apply it to that body with +. Dimensions may depend on parameters; the placement coordinates must be fixed.
 
 
 ```python
@@ -199,7 +209,7 @@ SnapFit(*, length, thickness, width, catch_depth, catch_length, hook, direction=
 
 **Usage**
 
-Create a native cantilever snap fit.
+Create a cantilever snap fit with a directed hook.
 
 ```python
 from cbpf import BOTTOM, Box, SnapFit
@@ -209,19 +219,19 @@ model = Box(40, 40, 4, anchor=BOTTOM) + SnapFit(length=15, thickness=1.5, width=
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| length | Scalar | — | Required | length.  |
-| thickness | Scalar | — | Required | thickness.  |
-| width | Scalar | — | Required | width.  |
-| catch_depth | Scalar | — | Required | catch depth.  |
-| catch_length | Scalar | — | Required | catch length.  |
-| hook | XYZ | — | Required | hook.  |
-| direction | XYZ &#124; None | — | None | direction.  |
+| length | Scalar | — | Required | Positive length in mm.  |
+| thickness | Scalar | — | Required | Positive arm thickness in mm.  |
+| width | Scalar | — | Required | Positive feature width in mm.  |
+| catch_depth | Scalar | — | Required | Positive catch depth in mm.  |
+| catch_length | Scalar | — | Required | Positive catch length in mm; shorter than the arm.  |
+| hook | XYZ | — | Required | Nonzero XYZ vector defining the hook direction.  |
+| direction | XYZ &#124; None | — | None | Optional nonzero XYZ vector defining feature direction.  |
 
-**Returns:** PlasticFeature. Feature awaiting placement.
+**Returns:** PlasticFeature. Feature definition awaiting placement on a receiving body.
 
 **Complete examples**
 
-**Create a native cantilever snap fit.**
+**Create a cantilever snap fit with a directed hook.**
 
 ```python
 from cbpf import BOTTOM, Box, SnapFit
@@ -237,11 +247,13 @@ model = Box(40, 40, 4, anchor=BOTTOM) + SnapFit(length=15, thickness=1.5, width=
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/features.snap-fit/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/features.snap-fit/1.json)
 
 #### at {#features-plastic-at}
 
-Literal XYZ point on the actual receiver surface; dimensions remain editable. For the shell inner-bottom Boss placement, use on().
+Specify a fixed XYZ point in millimeters in the owning component's coordinate system. The point must lie on the actual receiving surface. The returned feature is ready to apply with + to the receiving body; it is not an independent solid.
+
+Feature dimensions may depend on parameters even though the position is fixed. For a screw boss that follows the inner bottom of a shell, use on() instead.
 
 
 ```python
@@ -259,11 +271,11 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| x | float | — | Required | Support X coordinate in mm.  |
-| y | float | — | Required | Support Y coordinate in mm.  |
-| z | float | — | Required | Support Z coordinate in mm.  |
+| x | float | — | Required | Fixed X coordinate in the owning component in mm.  |
+| y | float | — | Required | Fixed Y coordinate in the owning component in mm.  |
+| z | float | — | Required | Fixed Z coordinate in the owning component in mm.  |
 
-**Returns:** PlacedPlasticFeature. Placed feature to apply with +.
+**Returns:** PlacedPlasticFeature. Placed feature to apply to its receiving body with +.
 
 **Complete examples**
 
@@ -282,11 +294,15 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/features.plastic-at/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/features.plastic-at/1.json)
 
 #### on {#features-plastic-on}
 
-Select the exact receiving shell's Faces.INNER_BOTTOM. Literal X and Y are owner XY coordinates; the native floor height and unique face membership are observed at execution. The native support follows saved shell wall edits. Other faces, features and symbolic position coordinates are outside this contract.
+Use the actual Faces.INNER_BOTTOM reference of the receiving shell. The fixed X and Y coordinates in millimeters are measured in the owning component's XY coordinate system, not relative to the center of the face.
+
+SolidCraft determines the height of the inner floor and checks that the point belongs to the selected face. The boss follows the floor when the saved shell wall thickness is edited.
+
+Apply the placed boss with + to the same shell from which the face was obtained. Only Boss with its default or positive Z direction is supported here. Other faces, feature types and parameter-dependent placement coordinates are not supported.
 
 
 ```python
@@ -306,11 +322,11 @@ model = tray + Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| target | Face | — | Required | Exact current receiver's inner-bottom Face.  |
-| x | float | — | 0 | Literal owner X in mm.  |
-| y | float | — | 0 | Literal owner Y in mm.  |
+| target | Face | — | Required | Actual inner-bottom face of the receiving shell.  |
+| x | float | — | 0 | Fixed X coordinate in the owning component in mm.  |
+| y | float | — | 0 | Fixed Y coordinate in the owning component in mm.  |
 
-**Returns:** PlacedPlasticFeature. Placed Boss; apply with + to its exact receiver.
+**Returns:** PlacedPlasticFeature. Placed feature to apply to its receiving body with +.
 
 **Complete examples**
 
@@ -331,7 +347,7 @@ model = tray + Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/api-examples/features.plastic-on/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/api-examples/features.plastic-on/1.json)
 
 
 {{< /forge-details >}}
@@ -356,9 +372,9 @@ Realizes: [`SPEC-PLASTIC-INNER-FLOOR`](#spec-plastic-inner-floor)
 
 **8 verification obligations** · 5 functional specifications · 2 backend specifications
 
-Snapshot: **step0125** · Qualification: **passed**
+Snapshot: **step0137** · Qualification: **passed**
 
-Qualified source: `2d129e2f296d9e218824bec5bba8e9fb6ac0bad0`
+Qualified source: `02e316728cc0a35bb02a12c6a527f342ea24436b`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -380,14 +396,14 @@ Verifies: [`SPEC-PLASTIC-RECEIVER`](#spec-plastic-receiver), `features.plastic-a
 
 Owner: unit.frontend
 
-Test: **[TEST-PLASTIC-RECEIVER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/frontend/test_plastic.py#L26)**
+Test: **[TEST-PLASTIC-RECEIVER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_plastic.py#L26)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -406,11 +422,11 @@ Verifies: [`SPEC-PLASTIC-DIMENSIONS`](#spec-plastic-dimensions), [`SPEC-PLASTIC-
 
 Owner: unit.frontend
 
-Test: **[TEST-PLASTIC-SYMBOLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/frontend/test_plastic.py#L41)**
+Test: **[TEST-PLASTIC-SYMBOLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_plastic.py#L41)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_plastic.py::test_symbolic_boss_dimension_and_literal_position | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_symbolic_boss_dimension_and_literal_position | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -429,11 +445,11 @@ Verifies: [`SPEC-PLASTIC-INNER-FLOOR`](#spec-plastic-inner-floor), `features.pla
 
 Owner: unit.frontend
 
-Test: **[TEST-PLASTIC-INNER-FLOOR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/frontend/test_plastic.py#L62)**
+Test: **[TEST-PLASTIC-INNER-FLOOR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_plastic.py#L62)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_plastic.py::test_boss_exact_inner_bottom_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_boss_exact_inner_bottom_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -453,16 +469,16 @@ Verifies: [`SPEC-PLASTIC-DIMENSIONS`](#spec-plastic-dimensions)
 
 Owner: unit.frontend
 
-Test: **[TEST-PLASTIC-DIMENSIONS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/frontend/test_plastic.py#L130)**
+Test: **[TEST-PLASTIC-DIMENSIONS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/frontend/test_plastic.py#L130)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Boss-kwargs0-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Lip-kwargs1-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Rest-kwargs2-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs3-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs4-INVALID_PLASTIC_FEATURE&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs5-INVALID_PLASTIC_FEATURE&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Boss-kwargs0-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Lip-kwargs1-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Rest-kwargs2-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs3-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs4-INVALID_PLASTIC_FEATURE&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs5-INVALID_PLASTIC_FEATURE&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -481,11 +497,11 @@ Verifies: [`BKS-SC-PLASTIC-FLOOR`](#bks-sc-plastic-floor)
 
 Owner: unit.backend
 
-Test: **[TEST-SC-PLASTIC-POINT-LINEAGE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/backend/test_plastic_binding.py#L20)**
+Test: **[TEST-SC-PLASTIC-POINT-LINEAGE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/backend/test_plastic_binding.py#L20)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_plastic_binding.py::test_plastic_point_selects_exact_coplanar_descendant | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/backend/test_plastic_binding.py::test_plastic_point_selects_exact_coplanar_descendant | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -503,12 +519,12 @@ Verifies: [`BKS-SC-PLASTIC-FLOOR`](#bks-sc-plastic-floor)
 
 Owner: unit.backend
 
-Test: **[TEST-SC-PLASTIC-INVALID-LINEAGE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/unit/backend/test_plastic_binding.py#L54)**
+Test: **[TEST-SC-PLASTIC-INVALID-LINEAGE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/unit/backend/test_plastic_binding.py#L54)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_plastic_binding.py::test_invalid_plastic_support&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
-| tests/unit/backend/test_plastic_binding.py::test_invalid_plastic_support&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/tests/unit.xml) |
+| tests/unit/backend/test_plastic_binding.py::test_invalid_plastic_support&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
+| tests/unit/backend/test_plastic_binding.py::test_invalid_plastic_support&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -528,14 +544,14 @@ Verifies: [`SPEC-PLASTIC-GEOMETRY`](#spec-plastic-geometry), [`SPEC-PLASTIC-DIME
 
 Owner: integration.forge
 
-Test: **[TEST-SC-PLASTIC-SAVED-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_plastic_native.py#L63)**
+Test: **[TEST-SC-PLASTIC-SAVED-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_plastic_native.py#L63)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;boss&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;lip&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;rest&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;snap_fit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;boss&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;lip&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;rest&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;snap_fit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -555,12 +571,12 @@ Verifies: [`SPEC-PLASTIC-INNER-FLOOR`](#spec-plastic-inner-floor), [`BKS-SC-PLAS
 
 Owner: integration.forge
 
-Test: **[TEST-SC-PLASTIC-SHELL-SUPPORT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2d129e2f296d9e218824bec5bba8e9fb6ac0bad0/tests/integration/forge/test_plastic_native.py#L108)**
+Test: **[TEST-SC-PLASTIC-SHELL-SUPPORT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/02e316728cc0a35bb02a12c6a527f342ea24436b/tests/integration/forge/test_plastic_native.py#L110)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/839a3be5283ec6fc023bf21a91aacd9be4e2d041/current/step0125/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cd5c9e796b31cab05a45421e850eb122b8ada623/step0137/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -568,11 +584,11 @@ Test: **[TEST-SC-PLASTIC-SHELL-SUPPORT](https://github.com/brainboxemb/lib.py.ca
 
 | Identity | Contract | Refines / realizes |
 | --- | --- | --- |
-| [`SPEC-PLASTIC-RECEIVER`](#spec-plastic-receiver) | Receiver | `REQ-014` |
-| [`SPEC-PLASTIC-PLACEMENT`](#spec-plastic-placement) | Placement | `REQ-012` |
-| [`SPEC-PLASTIC-DIMENSIONS`](#spec-plastic-dimensions) | Dimensions | `REQ-013` |
+| [`SPEC-PLASTIC-RECEIVER`](#spec-plastic-receiver) | Receiver | — |
+| [`SPEC-PLASTIC-PLACEMENT`](#spec-plastic-placement) | Placement | — |
+| [`SPEC-PLASTIC-DIMENSIONS`](#spec-plastic-dimensions) | Dimensions | — |
 | [`SPEC-PLASTIC-GEOMETRY`](#spec-plastic-geometry) | Geometry | — |
-| [`SPEC-PLASTIC-INNER-FLOOR`](#spec-plastic-inner-floor) | Inner floor | `REQ-012`, `REQ-013`, `REQ-014` |
+| [`SPEC-PLASTIC-INNER-FLOOR`](#spec-plastic-inner-floor) | Inner floor | — |
 | [`BKS-SC-PLASTIC-NATIVE`](#bks-sc-plastic-native) | Native | [`SPEC-PLASTIC-RECEIVER`](#spec-plastic-receiver), [`SPEC-PLASTIC-DIMENSIONS`](#spec-plastic-dimensions), [`SPEC-PLASTIC-GEOMETRY`](#spec-plastic-geometry), [`SPEC-PLASTIC-PLACEMENT`](#spec-plastic-placement) |
 | [`BKS-SC-PLASTIC-FLOOR`](#bks-sc-plastic-floor) | Floor | [`SPEC-PLASTIC-INNER-FLOOR`](#spec-plastic-inner-floor) |
 

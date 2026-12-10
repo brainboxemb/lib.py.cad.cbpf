@@ -2,8 +2,8 @@
   "id": "body.feature-suppress-when",
   "name": "feature_suppress_when",
   "form": "method",
-  "summary": "Automatically suppress an applied cut below an input threshold.",
-  "description": "Pass the exact previously applied cutter or placed Hole, just as for applied feature patterns. No explicit feature context or name is needed. On an ordinary solid, the cut must be the final direct operation and active in the nominal design. On native sheet metal, an ordinary full-depth XY cut on flat stock may precede folds; declare the switch on the completed sheet, including within a reusable component. Initially absent sheet cuts are recorded suppressed at the requested length. Independent sheet definitions can each declare one automatic switch; linked occurrences share the definition. A fixed numeric or parameter-free length expression for sheet metal selects the native feature's nominal state without adding an editable parameter or a rule. The threshold is in the editable input's declared unit, or canonical millimeters for a fixed length. Derived parameter-dependent expressions are not supported as switch drivers. Below it the cut is suppressed; at or above it the same native cut is restored. Keep pattern counts positive. For editable inputs SolidCraft stores complementary native rules and a nominal row; normal edits rebuild without Python replay. Combined with set, the final edit happens after the rules are installed. Combining automatic switches with manual configurations remains deferred.",
+  "summary": "Suppress an applied cut when an input is below a threshold.",
+  "description": "Use this method to switch a cut off automatically when a dimension becomes too small for it. Pass the original cutter or placed Hole that was already applied to the body; no explicit feature name or Feature context is required.\n\n**Threshold.** Below the threshold the cut is suppressed. At or above it the same cut is restored. The threshold uses the editable input's declared unit. Keep pattern counts positive.\n\n**Ordinary solids.** The cut must be the final direct operation and must be active in the nominal design.\n\n**Sheet metal.** A full-depth cut in XY on the flat sheet may precede folds. Declare the switch on the completed sheet, including a sheet defined inside a reusable component. If the cut is initially absent at the requested length, it is stored in the suppressed state. Each independent sheet definition may declare one automatic switch; linked occurrences share that definition.\n\n**Input dimension.** Use an editable input parameter. Derived expressions depending on parameters cannot drive the switch. For sheet metal only, a fixed numeric length or a parameter-free length expression can select the nominal state without creating an editable parameter or a switching rule. The threshold for such a fixed length is in millimeters.\n\n**Model updates.** For editable inputs, SolidCraft stores complementary switching rules and a nominal configuration row. Editing the input updates the cut without rerunning Python. When used with set, the final parameter change occurs after the rules are installed. Combining automatic switches with manual configurations is not yet supported.",
   "usage": [
     {
       "description": "Construct with the cut present, then set the length below its threshold.",
@@ -18,12 +18,12 @@
     {
       "name": "source",
       "type": "Shape | PlacedHole",
-      "description": "Exact previously applied cutter or placed Hole."
+      "description": "Original cutter or placed hole previously applied to the body."
     },
     {
       "name": "parameter",
       "type": "Scalar",
-      "description": "Editable input or parameter-free fixed sheet length."
+      "description": "Editable input parameter or a fixed sheet length."
     },
     {
       "name": "below",
@@ -36,7 +36,7 @@
   "return_description": "The same final body.",
   "examples": [
     {
-      "name": "Optional native cut",
+      "name": "Optional cut",
       "file": "examples/optional_cut_set/model.py",
       "expected_file": "examples/optional_cut_set/expected-ir.yml"
     }

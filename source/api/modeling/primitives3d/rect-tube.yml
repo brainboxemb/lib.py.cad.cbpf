@@ -2,11 +2,11 @@
   "id": "primitives3d.rect-tube",
   "name": "RectTube",
   "form": "function",
-  "summary": "Create a native rectangular hollow section.",
-  "description": "Compose one existing solid primitive with a native inward shell, opening both axial ends. Keep the original bounds datum.",
+  "summary": "Create a rectangular tube with both ends open.",
+  "description": "Create a hollow rectangular section with sharp corners, constant wall thickness and openings at both ends.\n\n**Dimensions.** Width and depth are the outer dimensions along X and Y. The length h is measured along Z. All dimensions must be positive, and the wall thickness must be less than half the smaller outer dimension.\n\nFor an 80 × 50 mm section with a 2 mm wall, the opening measures 76 × 46 mm. The outside dimensions are unchanged by forming the wall inward.\n\n**Origin.** Anchor selects a point on the outer bounding box as the local origin.",
   "usage": [
     {
-      "description": "Create a hollow section.",
+      "description": "Create a rectangular tube with both ends open.",
       "code": "from cbpf import RectTube\n\nmodel = RectTube(80, 50, 2, 30)\n"
     }
   ],
@@ -41,14 +41,14 @@
       "kind": "keyword-only",
       "default": "Anchor.CENTER",
       "default_kind": "symbol",
-      "description": "Outer bounds datum at the authored origin."
+      "description": "Point on the outer bounding box placed at the local origin."
     }
   ],
   "returns": "Shape",
-  "return_description": "One hollow solid with editable native history.",
+  "return_description": "One hollow solid with editable dimensions.",
   "examples": [
     {
-      "name": "RectTube example",
+      "name": "Rectangular tube",
       "file": "examples/tube_rect/model.py",
       "expected_file": "examples/tube_rect/expected-ir.yml"
     }

@@ -3,7 +3,7 @@
   "name": "with_drawing",
   "form": "method",
   "receiver": "component",
-  "summary": "Declare a technical drawing of a completed component or selected occurrence.",
+  "summary": "Define a technical drawing of a completed component or selected occurrence.",
   "parameters": [
     {
       "name": "target",
@@ -21,7 +21,7 @@
     {
       "name": "template",
       "type": "str",
-      "description": "Native sheet template identifier.",
+      "description": "SolidCraft drawing sheet template identifier.",
       "kind": "keyword-only",
       "default": "iso-a4-part"
     },
@@ -70,7 +70,7 @@
     {
       "name": "title_block_style",
       "type": "str | None",
-      "description": "Native title block style: built-in, compact or None for the template setting.",
+      "description": "Title block style: built-in, compact or None for the template setting.",
       "kind": "keyword-only",
       "default": null
     },
@@ -91,7 +91,7 @@
     {
       "name": "dimensions",
       "type": "Iterable[DrawingDimension] | None",
-      "description": "DrawingDimension values identifying native model measurements.",
+      "description": "DrawingDimension values identifying measurements on the model.",
       "kind": "keyword-only",
       "default": null
     },
@@ -104,8 +104,8 @@
     }
   ],
   "returns": "Component",
-  "description": "Declare a drawing on a completed final occurrence. Execute geometry first, then explicitly create the sheet using Forge.create_drawings(model).",
-  "return_description": "The Component value.",
+  "description": "Declare a drawing of the completed model. For a standalone component, omit target to draw that component. For an unnamed assembly selection, supply the exact final member to draw.\n\n**Sheet and views.** Specify the sheet template, sheet name and default paper-to-model scale. The default template is iso-a4-part. Automatic view placement uses gap_mm in paper millimeters, from 0 to 1000. Use views to provide settings for front, top, right or iso views. Tangent_edges controls display of tangent edges unless overridden by a view.\n\n**Drawing information.** Supply supported properties such as project, part_number, revision, author, organization, description and license. Use title_block to provide text for named title block cells; select built-in or compact style, or retain the template style. Optional revision, notes and dimensions describe annotations and model measurements.\n\n**Creation and export.** This method records the drawing definition; it does not immediately create a sheet or change the reusable component geometry. Build the model first, then explicitly create its drawings using Forge.create_drawings(model). The drawing name identifies the drawing and determines its artifact filename.",
+  "return_description": "The same component or assembly with its drawing declaration.",
   "usage": [
     {
       "description": "Build the part first, then declare its sheet and views. This records drawing intent; actual sheet creation and export are separate Forge operations.",
