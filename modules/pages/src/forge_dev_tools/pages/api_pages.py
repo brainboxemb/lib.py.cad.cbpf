@@ -14,7 +14,7 @@ from forge_dev_tools.modeling_render import (
     render_reference,
 )
 from forge_dev_tools.pages.markdown import table_cell, write_page
-from forge_dev_tools.pages.site_data import material_api_category
+from forge_dev_tools.pages.site_data import reader_api_category
 from forge_dev_tools.pages.specification_pages import write_specification_pages
 
 
@@ -32,8 +32,25 @@ def write_modeling_pages(
     if data.get("specifications"):
         write_specification_pages(folder, data, native=native_specifications)
         walkthroughs = _modeling_guide(folder, data, native=native_specifications)
+    legacy_links: dict[str, list[str]] = {}
+    legacy_titles: dict[str, str] = {}
     if compact_reference:
-        data = _material_feature_presentation(data)
+        # Capture the original routes before applying reader-only categories.
+        for op in data["operations"]:
+            if category := reader_api_category(op["id"]):
+                source = op["categories"][-1]
+                origin = source["id"]
+                legacy_titles[origin] = (
+                    "Component" if origin == "components" else source["title"]
+                )
+                anchor = operation_anchor(op["id"])
+                marker = f'{{{{< forge-anchor "{anchor}" "" >}}}}'
+                target = f"../{category}/#{anchor}"
+                label = table_cell(operation_label(op))
+                legacy_links.setdefault(origin, []).append(
+                    f"- {marker} [{label}]({target})"
+                )
+        data = _reader_category_presentation(data)
     example_links = {}
     if example_lane is not None and data.get("specifications"):
         for operation in data["operations"]:
@@ -114,16 +131,6 @@ def write_modeling_pages(
             reader_routes["geometry"] = "Geometry"
         navigation = _api_task_navigation(reader_routes)
     write_page(folder / "api/_index.md", "API Reference", navigation + "\n" + reference)
-    legacy_features = []
-    if compact_reference:
-        for op in data["operations"]:
-            if material_category := material_api_category(op["id"]):
-                anchor = operation_anchor(op["id"])
-                marker = f'{{{{< forge-anchor "{anchor}" "" >}}}}'
-                target = f"../{material_category}/#{anchor}"
-                legacy_features.append(
-                    f"- {marker} [{table_cell(op['name'])}]({target})"
-                )
     for key, operations in categories.items():
         subset = {**data, "operations": operations}
         children = [
@@ -163,15 +170,24 @@ def write_modeling_pages(
             )
         if key in overviews:
             body = overviews[key][1] + "\n\n" + body
-        if key == "features" and legacy_features:
-            body += "\n\n## Material-specific features\n\n" + "\n".join(legacy_features)
+        if key == "components" and compact_reference:
+            body = (
+                "Define a Component, combine parts in an Assembly and work with "
+                "linked Occurrence objects.\n\n" + body
+            )
+        if key in legacy_links:
+            heading = (
+                "Material-specific features" if key == "features" else "Related API"
+            )
+            body += f"\n\n## {heading}\n\n" + "\n".join(legacy_links[key])
         write_page(folder / "api" / key / "_index.md", titles[key], body)
-    if legacy_features and "features" not in categories:
-        write_page(
-            folder / "api/features/_index.md",
-            "Features",
-            "## Material-specific features\n\n" + "\n".join(legacy_features),
-        )
+    for origin, links in legacy_links.items():
+        if origin not in categories:
+            write_page(
+                folder / "api" / origin / "_index.md",
+                legacy_titles[origin],
+                "## Related API\n\n" + "\n".join(links),
+            )
     write_page(
         folder / "cheatsheet/index.md",
         "Cheatsheet",
@@ -264,7 +280,7 @@ def _api_task_navigation(routes: dict[str, str]) -> str:
         (
             "Assemble and present",
             "Keep component placement, mechanical joints and presentation distinct.",
-            ("components",),
+            ("components", "drawings", "materials"),
         ),
         (
             "Define parameters and references",
@@ -463,33 +479,44 @@ def _modeling_presentation(data: dict[str, Any]) -> dict[str, Any]:
     return {**data, "operations": grouped}
 
 
-def _material_feature_presentation(data: dict[str, Any]) -> dict[str, Any]:
-    """Group material features beside general Features in the current reader."""
-    groups: dict[str, list[dict[str, Any]]] = {"sheet-metal": [], "plastic": []}
-    titles = {"sheet-metal": "Sheet Metal", "plastic": "Plastic"}
+def _reader_category_presentation(data: dict[str, Any]) -> dict[str, Any]:
+    """Group current API details by functional domain, preserving canonical IDs."""
+    titles = {
+        "sheet-metal": "Sheet Metal",
+        "plastic": "Plastic",
+        "drawings": "Drawings",
+        "materials": "Materials",
+    }
+    groups: dict[str, list[dict[str, Any]]] = {key: [] for key in titles}
     general = []
     for op in data["operations"]:
-        category = material_api_category(op["id"])
-        if category is None:
-            general.append(op)
+        category = reader_api_category(op["id"])
+        if category is not None:
+            groups[category].append(
+                {
+                    **op,
+                    "presentation_id": f"{category}.{op['id'].split('.')[-1]}",
+                    "categories": [{"id": category, "title": titles[category]}],
+                }
+            )
             continue
-        groups[category].append(
-            {
+        if op["categories"][-1]["id"] == "components":
+            op = {
                 **op,
-                "presentation_id": f"{category}.{op['id'].split('.')[-1]}",
-                "categories": [{"id": category, "title": titles[category]}],
+                "categories": [{**op["categories"][-1], "title": "Component"}],
             }
+        general.append(op)
+    for origin, keys in (
+        ("features", ("sheet-metal", "plastic")),
+        ("components", ("drawings", "materials")),
+    ):
+        position = next(
+            (
+                index + 1
+                for index in reversed(range(len(general)))
+                if general[index]["id"].startswith(origin + ".")
+            ),
+            len(general),
         )
-    position = next(
-        (
-            index + 1
-            for index in reversed(range(len(general)))
-            if general[index]["id"].startswith("features.")
-        ),
-        len(general),
-    )
-    material = [op for group in groups.values() for op in group]
-    return {
-        **data,
-        "operations": general[:position] + material + general[position:],
-    }
+        general[position:position] = [op for key in keys for op in groups[key]]
+    return {**data, "operations": general}

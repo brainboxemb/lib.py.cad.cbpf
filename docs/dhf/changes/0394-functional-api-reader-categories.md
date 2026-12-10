@@ -17,3 +17,10 @@ The 184 canonical definitions span body, Booleans, CAD mathematics, components, 
 1. Extend the existing reader mapping; preserve legacy source-category anchors and link to the new details. Ensure the root index, cheatsheet, examples and rendered audit use the same classification.
 2. Test the actual canonical inventory, new groups, method names, compatibility anchors, candidate/current parity and unchanged historical output; retain all previous usage/contract assertions at the new destinations.
 3. Run exact current candidate primary and Pages qualification; inspect the published TEST HTML and verify MAIN/DEV site trees are unchanged by TEST publication. Keep the existing #846 claim so the maintainer can inspect the result. No direct generated-branch edits.
+
+## Component reference naming
+
+Maintainer follow-up: use Component (singular) as the current reference title,
+consistent with Shape and Shape2D. Preserve the existing components route and
+canonical IDs; the page also covers Assembly and Occurrence, with explicit
+receiver names. Historical reader titles remain unchanged.

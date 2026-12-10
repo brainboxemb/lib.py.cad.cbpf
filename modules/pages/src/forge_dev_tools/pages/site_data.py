@@ -6,24 +6,46 @@ from pathlib import Path
 from typing import Any
 
 # Reader classification is intentionally independent of canonical operation IDs.
-_MATERIAL_CATEGORIES = {
+_READER_CATEGORIES = {
     "sheet-metal": (
-        "sheet-metal",
-        "contour-flange",
-        "flange",
-        "fold",
-        "hem",
-        "path-flange",
-        "perforate",
+        "features.sheet-metal",
+        "features.contour-flange",
+        "features.flange",
+        "features.fold",
+        "features.hem",
+        "features.path-flange",
+        "features.perforate",
     ),
-    "plastic": ("boss", "lip", "rest", "snap-fit", "plastic-at", "plastic-on"),
+    "plastic": (
+        "features.boss",
+        "features.lip",
+        "features.rest",
+        "features.snap-fit",
+        "features.plastic-at",
+        "features.plastic-on",
+    ),
+    "drawings": (
+        "components.drawing-dimension",
+        "components.drawing-faces",
+        "components.drawing-linear",
+        "components.drawing-note",
+        "components.drawing-radial",
+        "components.drawing-revision",
+        "components.drawing-view",
+        "components.with-drawing",
+    ),
+    "materials": (
+        "components.material",
+        "components.with-material",
+        "body.with-material",
+    ),
 }
 
 
-def material_api_category(identifier: str) -> str | None:
-    """Return a dedicated reader category for an existing material feature."""
-    for category, names in _MATERIAL_CATEGORIES.items():
-        if identifier in {f"features.{name}" for name in names}:
+def reader_api_category(identifier: str) -> str | None:
+    """Return a dedicated functional reader category for an existing API ID."""
+    for category, identifiers in _READER_CATEGORIES.items():
+        if identifier in identifiers:
             return category
     return None
 
@@ -39,7 +61,7 @@ def write_modeling_data(root: Path, lane: str, data: dict[str, Any]) -> None:
     categories = {
         op["id"]: category
         for op in data.get("operations", [])
-        if (category := material_api_category(op["id"])) is not None
+        if (category := reader_api_category(op["id"])) is not None
     }
     staged = {**data, "api_reader_categories": categories} if categories else data
     path.parent.mkdir(parents=True, exist_ok=True)

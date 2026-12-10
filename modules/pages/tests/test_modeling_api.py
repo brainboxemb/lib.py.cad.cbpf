@@ -376,6 +376,16 @@ def test_current_reader_distinguishes_creators_and_receivers(
     primitive = (api / "primitives3d/_index.md").read_text()
     positioning = (api / "transformations/_index.md").read_text()
     components = (api / "components/_index.md").read_text()
+    drawings = (api / "drawings/_index.md").read_text()
+    materials = (api / "materials/_index.md").read_text()
+    body = (api / "body/_index.md").read_text()
+    assert "[Component](components/)" in root
+    assert "[Components](components/)" not in root
+    assert "[Drawings](drawings/)" in root
+    assert "[Materials](materials/)" in root
+    assert "Component — Standalone calls" in components
+    assert "Drawings — Standalone calls" in drawings
+    assert "Drawings — Methods and operators" in drawings
     assert root.index("### Create geometry") < root.index(
         "### Work with existing geometry"
     )
@@ -426,13 +436,48 @@ def test_current_reader_distinguishes_creators_and_receivers(
         "show-exploded",
         "show-assembled",
     ):
-        entry = components.split(f"{{#components-{name}}}", 1)[1]
+        if name.startswith("drawing-") or name == "with-drawing":
+            anchor = f"components-{name}"
+            assert f'forge-anchor "{anchor}"' in components
+            assert f"../drawings/#{anchor}" in components
+            assert f"drawings/#{anchor}" in root
+            assert f"../api/drawings/#{anchor}" in cheat
+            assert f"{{#{anchor}}}" not in components
+            page = drawings
+        else:
+            page = components
+        entry = page.split(f"{{#components-{name}}}", 1)[1]
         entry = entry.split("\n#### ", 1)[0]
         assert entry.index(" — ") < entry.index("**Usage**")
         assert entry.index("**Usage**") < entry.index("**Syntax**")
         assert entry.index("**Behavior and limitations**") < entry.index(
             "**Complete examples**"
         )
+
+    for origin, name, legacy in (
+        ("components", "material", components),
+        ("components", "with-material", components),
+        ("body", "with-material", body),
+    ):
+        anchor = f"{origin}-{name}"
+        assert f"{{#{anchor}}}" in materials
+        assert f"{{#{anchor}}}" not in legacy
+        assert f'forge-anchor "{anchor}"' in legacy
+        assert f"../materials/#{anchor}" in legacy
+        assert f"materials/#{anchor}" in root
+        assert f"../api/materials/#{anchor}" in cheat
+    assert "#### Component.with_drawing {#components-with-drawing}" in drawings
+    assert "#### DrawingDimension.linear {#components-drawing-linear}" in drawings
+    assert not (tmp_path / "history/api/drawings").exists()
+    assert not (tmp_path / "history/api/materials").exists()
+    historical_components = (
+        tmp_path / "history/api/components/_index.md"
+    ).read_text()
+    assert "{{< forge-anchor" not in historical_components
+    assert "{#components-drawing-dimension}" in historical_components
+    assert "[Components](components/)" in (
+        tmp_path / "history/api/_index.md"
+    ).read_text()
 
     history = (tmp_path / "history/api/transformations/_index.md").read_text()
     assert "### on {#transformations-on}" in history
