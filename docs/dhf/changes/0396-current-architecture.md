@@ -256,3 +256,18 @@ closure explicitly. Do not require a separate numbered milestone for an
 ordinary internal integration. Historical entries are reconstructed from
 published step summaries and the retained sources, not a retrospective
 claim of a complete signature-level audit. No new registry or workflow.
+
+## Shared changelog convention
+
+Maintainer request: apply meta.cad.solidcraft/templates/docs/CHANGELOG.md.
+Replace the provisional summary table with newest-first checkpoint headings
+and nonempty impact sections; distinguish change kinds from impact areas.
+Name changed public symbols and observable behavior, with migration or
+scope limits where supported by the historical evidence. Use actual
+checkpoint integration dates from the original history (not dates of
+retrospective archive migration or changelog edits). Clearly distinguish
+parked, design and research records and unavailable historical evidence.
+Keep all 138 step identifiers and omit engineering-history links. Update
+formal step-opening guidance to require exact API and behavior deltas in
+future changelog entries. No new history registry, generator, validator,
+workflow, CI configuration, product or milestone change.
