@@ -21,6 +21,7 @@ def test_opt_in_and_collision(tmp_path, monkeypatch):
     When: Configure logging concurrently and load a model in one session.
     Then: Directories are unique, logs are isolated and root handlers are unchanged.
     """
+
     class FixedClock:
         @staticmethod
         def now():
@@ -48,7 +49,7 @@ def test_opt_in_and_collision(tmp_path, monkeypatch):
 def test_load_failure_keeps_diagnostic(tmp_path):
     """Given: A session at warning level and an unsupported Shell model.
     When: Attempt to load the model.
-    Then: The error is recorded in diagnostics and the log excludes informational messages.
+    Then: Diagnostics record the error and the log excludes informational messages.
     """
     forge = Forge()
     forge.configure_logging(tmp_path, level="WARNING")
