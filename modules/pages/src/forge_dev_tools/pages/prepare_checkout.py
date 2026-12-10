@@ -11,8 +11,9 @@ from forge_dev_tools.archive import archive_index_path
 from forge_dev_tools.evidence import adopted_qualification
 from forge_dev_tools.pages.evidence_fetch import prefetch_evidence_text
 from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.lane_identity import SOURCE_REFS
 
-_BRANCHES = ("main", "dev", "build/main", "build/dev", "build/test", "gh-pages")
+_BRANCHES = (*SOURCE_REFS, "gh-pages")
 _SHA = re.compile(r"[0-9a-f]{40}")
 _MANIFEST = re.compile(r"(?:current/)?step[0-9]{4}/manifest\.json")
 

@@ -12,18 +12,8 @@ from typing import Any
 
 from forge_dev_tools.pages.git_snapshot import remote_refs as snapshot_refs
 from forge_dev_tools.pages.git_source import GitSource
-
-LANES = ("main", "dev", "test")
-REFS = (
-    "main",
-    "dev",
-    "build/main",
-    "build/dev",
-    "build/test",
-    "doc/main",
-    "doc/dev",
-    "doc/test",
-)
+from forge_dev_tools.pages.lane_identity import DOCUMENT_REFS as REFS
+from forge_dev_tools.pages.lane_identity import LANES
 
 
 def main() -> None:

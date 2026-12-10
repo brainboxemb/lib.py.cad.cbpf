@@ -40,3 +40,16 @@ No new package, dependency, workflow, runtime, public CAD behavior,
 data schema, page route or historical publication rule. No ref
 publication in a read-only job; no candidate execution in a write job.
 No change to the required qualification gates.
+
+## Second bounded implementation slice
+
+The trusted static publisher imports the complete document composer
+solely for its list of input refs. The same source refs are independently
+declared in checkout preparation. Place the existing shared lane names,
+source/document ref inventories and pure input identity checks in
+`lane_identity.py`. Composition, publication and checkout preparation
+consume this shared vocabulary directly. Preserve ref order, optional
+stable build identities, required TEST evidence, all rejection messages
+and the existing per-lane freshness checks. The Git ref write functions
+remain unchanged. Add explicit unit cases and retain every existing
+publisher/checkout test. No new dependency or workflow path.

@@ -13,15 +13,18 @@ from pathlib import Path
 from time import perf_counter
 from urllib.parse import quote
 
-from forge_dev_tools.pages.doc_compose import REFS as _DOCUMENT_REFS
 from forge_dev_tools.pages.git_snapshot import (
     fetch_tips,
     push_snapshots,
     remote_refs,
     stage,
 )
+from forge_dev_tools.pages.lane_identity import (
+    SOURCE_REFS,
+    validate_lane_refs,
+    validate_publication_refs,
+)
 
-_INPUT_REFS = ("main", "dev", "build/main", "build/dev", "build/test")
 _HISTORY_ROUTES = {b"history", b"steps"}
 _HISTORY_INDEX = ".forge-history-records.json"
 
@@ -51,7 +54,7 @@ def main() -> None:
     expected = None
     if args.expected_refs_json is not None:
         expected = json.loads(args.expected_refs_json)
-        _validate_refs(expected)
+        validate_publication_refs(expected)
     publish(args.repo.resolve(), args.site.resolve(), expected)
 
 
@@ -70,7 +73,7 @@ def publish(
         ):
             raise ValueError(f"Unsafe generated site entry: {entry}")
     expected = _local_refs(repo) if expected_refs is None else expected_refs
-    _validate_refs(expected)
+    validate_publication_refs(expected)
     _require_fresh(repo, expected)
     target = _git(repo, "ls-remote", "--heads", "origin", "refs/heads/gh-pages")
     with tempfile.TemporaryDirectory(prefix="forge-pages-") as directory:
@@ -162,7 +165,7 @@ def publish_lane(
     current_only: bool = False,
 ) -> bool:
     """Replace a static lane, or only its current pages after history bootstrap."""
-    _validate_lane_refs(lane, expected_refs)
+    validate_lane_refs(lane, expected_refs)
     repo, site = repo.resolve(), site.absolute()
     if site.is_symlink() or not (site / "index.html").is_file():
         raise ValueError("Missing lane landing page")
@@ -258,25 +261,6 @@ def publish_lane(
             if attempt == 2:
                 break
     raise RuntimeError("Pages target moved repeatedly; retry this lane")
-
-
-def _validate_lane_refs(lane: str, expected: dict[str, str]) -> None:
-    if lane not in {"main", "dev", "test"}:
-        raise ValueError("Unknown publication lane")
-    required = {f"build/{lane}", f"doc/{lane}"}
-    if lane != "test":
-        required.add(lane)
-    allowed = [required]
-    if lane == "test":
-        allowed.extend(required | {base} for base in ("main", "dev"))
-    if set(expected) not in allowed:
-        raise ValueError("Invalid lane input refs")
-    for name, sha in expected.items():
-        if not isinstance(sha, str) or (
-            not re.fullmatch(r"[a-f0-9]{40}", sha)
-            and not (sha == "" and name == f"build/{lane}" and lane != "test")
-        ):
-            raise ValueError(f"Invalid lane input identity: {name}")
 
 
 def _tree_entries(
@@ -436,7 +420,7 @@ def _test_alias_tree(repo: Path, site: Path) -> str:
 
 def _local_refs(repo: Path) -> dict[str, str]:
     expected = {}
-    for ref in _INPUT_REFS:
+    for ref in SOURCE_REFS:
         result = subprocess.run(
             ["git", "rev-parse", "--verify", f"refs/remotes/origin/{ref}"],
             cwd=repo,
@@ -446,23 +430,6 @@ def _local_refs(repo: Path) -> dict[str, str]:
         )
         expected[ref] = result.stdout.strip() if result.returncode == 0 else ""
     return expected
-
-
-def _validate_refs(expected: dict[str, str]) -> None:
-    if not isinstance(expected, dict) or set(expected) not in (
-        set(_INPUT_REFS),
-        set(_DOCUMENT_REFS),
-    ):
-        raise ValueError("Invalid Pages input refs: expected a complete input set")
-    required = {"main", "dev"}
-    if set(expected) == set(_DOCUMENT_REFS):
-        required.update(("build/test", "doc/main", "doc/dev", "doc/test"))
-    for ref, sha in expected.items():
-        if not isinstance(sha, str) or (
-            not re.fullmatch(r"[0-9a-f]{40}", sha)
-            and not (sha == "" and ref not in required)
-        ):
-            raise ValueError(f"Invalid Pages input identity: {ref}")
 
 
 def _require_fresh(repo: Path, expected: dict[str, str]) -> None:

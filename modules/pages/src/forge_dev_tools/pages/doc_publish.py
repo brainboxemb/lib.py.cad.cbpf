@@ -14,9 +14,9 @@ from forge_dev_tools.pages.git_snapshot import (
     stage,
 )
 from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.lane_identity import PERMANENT_LANES as LANES
 from forge_dev_tools.pages.prepare_checkout import prepare_checkout
 
-LANES = ("main", "dev")
 INPUTS = tuple(
     f"refs/heads/{name}" for name in ("main", "dev", "build/main", "build/dev")
 )

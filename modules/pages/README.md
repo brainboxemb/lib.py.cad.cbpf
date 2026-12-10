@@ -72,6 +72,13 @@ Preserve those interfaces until a coordinated promotion proves the
 replacement. Do not put read-only rendering or candidate code into a
 write job to simplify a refactor.
 
+## Shared lane identities
+
+The new `lane_identity.py` owns the pure input-name and SHA validation
+rules shared by composition and publication. The trusted static
+publisher no longer imports the document composer simply to obtain
+its ref list. This does not change any allowed ref set or permission.
+
 ## Organization direction
 
 Proposed direction for #910, not an accepted new module architecture:
@@ -105,8 +112,7 @@ boundaries and historical input handling remain unchanged.
 
 Next, review the shared TEST claim/evidence path and the older
 `PROutput` entrypoint before separating adapters from publication.
-Review `publish.py`'s import of `doc_compose.REFS` and the mixed
-selection/content responsibilities in `SiteGenerator`. For each move,
+Review the mixed selection/content responsibilities in `SiteGenerator`. For each move,
 enumerate imports, workflow commands, tests and trusted cross-revision
 callers first; verify equal generated output and existing failure
 behavior. A broad file move is not itself proof of a cleaner design.
