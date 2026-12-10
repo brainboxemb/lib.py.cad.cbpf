@@ -427,6 +427,7 @@ def test_component_fallback_checks_exact_native_owner():
     When: Verify the expected body owner through the solid executor.
     Then: Correct ownership passes; foreign and missing body identities are rejected.
     """
+
     class Session:
         def call(self, name, arguments):
             assert name == "execute"
