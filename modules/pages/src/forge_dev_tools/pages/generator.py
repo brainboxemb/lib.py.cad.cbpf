@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+from forge_dev_tools.agent_bundle import guide_records
 from forge_dev_tools.archive import PARKED_STEPS
 from forge_dev_tools.evidence import adopted_qualification
 from forge_dev_tools.pages.api_pages import reader_routes, write_modeling_pages
@@ -365,9 +366,32 @@ class SiteGenerator:
                         developer["accepted_baseline"]["index_link"] = self._link(
                             build, "agent/evidence/index.json"
                         )
+            if head:
+                # The authored guidance is current source, not observed test data.
+                # A Markdown-only change must not require a new CAD build.
+                directories = {
+                    parent.as_posix()
+                    for path in source_files
+                    for parent in Path(path).parents
+                }
+
+                def path_kind(path: str) -> str | None:
+                    if path in source_files:
+                        return "blob"
+                    return "tree" if path in directories else None
+
+                guides = guide_records(
+                    f"{self._repo}/{head}",
+                    lambda path: self._source.read(head, path),
+                    path_kind,
+                )
+                if guides:
+                    developer["guides"] = guides
+                    developer["guidance_source_sha"] = head
             write_developer_data(data_root, lane, developer, head=head, build=build)
             lines[0:0] = [
-                "[Developer workflow](developer/) — change, review and debug the library.",
+                "[Developer documentation](developer/) — architecture, development, "
+                "tests and evidence.",
                 "",
             ]
         if latest is None:

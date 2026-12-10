@@ -1,11 +1,9 @@
 # Software architecture
 
-**S135 architecture description, updated by Changes 0366, 0368, 0372 and 0373.**
-The original review baseline is product source `9a0900da24c7ba1a045ec890f1c3857aa93a5851` (S133).
-The S136 change below concerns neutral source identification, not new
-SolidCraft pattern support. See the [S135 design proposal](../../notes/proposals/s135-operation-composition.md)
-for changes still requiring review. The previous architecture text is
-retained at its exact [source revision](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9a0900da24c7ba1a045ec890f1c3857aa93a5851/docs/dhf/architecture/README.md).
+This document describes the implemented CBPF product, its ownership boundaries,
+execution flows and known limitations. For repository structure, build and
+publication ownership see [Repository architecture](orientation.md). The
+[functional specifications](../specifications/) define required behavior.
 
 ## 1. System context
 
@@ -93,7 +91,7 @@ The active package is `src/cbpf`, not the historical `forge/forge.py`.
 Historical snapshots are independent source trees; they are not imported
 by the active product.
 
-### 2.1 Scalar authoring (Change 0368)
+### 2.1 Scalar authoring
 
 ```text
 frontend/parameters/
@@ -131,7 +129,7 @@ the export identity test in
 [tests/unit/frontend/test_cadmath.py](../../../tests/unit/frontend/test_cadmath.py)
 checks the facade against the owning implementation.
 
-### 2.2 Compilation flow (Change 0372)
+### 2.2 Compilation flow
 
 The five compilation modules now have a single owner: `compilation/`.
 The parser selects source candidates; the preprocessor inserts binding calls;
@@ -175,7 +173,7 @@ and [ModelIR](../../../src/cbpf/ir/model.py).
 The parameter and ownership tracking contexts are scoped to model authoring.
 The return value retains declared dependencies, not runtime body handles.
 
-### 2.3 Body ownership (Change 0373)
+### 2.3 Body ownership
 
 The single common Shape facade lives under `frontend/bodies/`, not
 `primitives3d/`. Primitive constructors, sketch extrusion, loft and
@@ -239,14 +237,12 @@ exists.
 
 Exact operation matching is independent of the requesting use.
 Pattern selection uses either a legacy index/name or a receiver-history
-offset. Change 0366 adds exact fillet/chamfer result eligibility in neutral
-pattern intent; other MODIFIER relations are not admitted. The same policy
+offset. Exact fillet/chamfer results are eligible in neutral pattern intent;
+other MODIFIER relations are not admitted. The same policy
 governs source selection and offset encoding/decoding. Naming for
 configuration, cut suppression and geometric references retain their own
 rules. SolidCraft still rejects modifier repetition until separately
-qualified. See
-[solid patterns](../specifications/features/solid-patterns.yml) and
-[the S135 review](../../notes/proposals/s135-operation-composition.md).
+qualified. See the [solid patterns specification](../specifications/features/solid-patterns.yml).
 
 ### 3.1 Applied-source selection
 
@@ -273,7 +269,7 @@ flowchart TD
 ```
 
 The distinct material-only default used by suppression is not replaced
-by pattern eligibility. S136 identifies a modifier result, but the
+by pattern eligibility. Neutral intent identifies a modifier result, but the
 SolidCraft planner still rejects its repetition. This is a deliberate
 limit, not a fully implemented feature-pattern extension.
 
@@ -479,28 +475,22 @@ historical decisions in Changes and immutable accepted records.
 
 ## 8. Source organization improvement program
 
-The current architecture separates the major layers, but physical
-module ownership is not yet consistent within them. S136's product tree
-contains 233 Python files, including 15 directly in the frontend root
-and 25 directly in the IR root. The general frontend Shape class has been moved out of primitives3d
-into bodies, but its implementation still has multiple responsibilities.
-The ir/shape.py module still combines body,
-operation, placement and reference responsibilities. These are known
-structural debts, not evidence that the desired decomposition is already
-implemented.
+The current architecture separates the major layers, but physical module
+ownership is not yet consistent within them. The frontend Shape
+implementation in bodies still has multiple responsibilities.
+The ir/shape.py module still combines body, operation, placement and
+reference responsibilities. These are known structural debts, not evidence
+that the desired decomposition is already implemented.
 
-The approved program in [issue #809](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/809)
-first reorganizes scalar authoring (A01), then examines compilation,
-frontend body/feature/sketch/component ownership, matching neutral IR
-domains and backend responsibilities. The implementation and the
-architecture diagrams must be updated together. The target directory
-map must be derived from actual dependencies before each migration;
-avoid generic mixins, duplicate registries, compatibility modules
-without a real consumer, and directories without an identifiable owner.
+The [active source-organization issue](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/809)
+owns the migration plan. Update the implementation and the architecture
+description together when a boundary changes. Derive each target directory
+map from actual dependencies, not from a hypothetical class hierarchy.
+Avoid generic mixins, duplicate registries, compatibility modules without
+a real consumer and directories without an identifiable owner.
 
-Each slice must retain the existing public authored API, serialized
-intent, diagnostics, test IDs, CAD command sequences and qualified
-geometry. Establish a source-level proof of moved definitions and
-object identity before final exact-head qualification. Do not mix new
-modeling behavior with the organization work. Existing snapshots are
-not changed.
+Preserve public authored API, serialized intent, diagnostics, test IDs, CAD
+command sequences and qualified geometry during a source relocation.
+Check moved definitions and object identity before exact-head qualification.
+Do not mix new modeling behavior with a structural migration. Accepted
+snapshots are not changed.
