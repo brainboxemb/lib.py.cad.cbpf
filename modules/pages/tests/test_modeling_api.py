@@ -453,7 +453,9 @@ def test_current_reader_distinguishes_creators_and_receivers(
         "passed",
     ],
 )
-def test_current_api_provenance_does_not_claim_qualified_source(tmp_path, qualification):
+def test_current_api_provenance_does_not_claim_qualified_source(
+    tmp_path, qualification
+):
     data = {
         "step": "step0136",
         "source_sha": "a" * 40,
