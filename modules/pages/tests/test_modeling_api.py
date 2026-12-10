@@ -407,9 +407,10 @@ def test_current_reader_distinguishes_creators_and_receivers(
     assert "[Shape operations](../shape/)" in primitive
     assert '{{< forge-details "Support and verification" >}}' in primitive
     assert "{{< /forge-details >}}" in primitive
-    assert "forge-details" not in (
-        tmp_path / "history/api/primitives3d/_index.md"
-    ).read_text()
+    assert (
+        "forge-details"
+        not in (tmp_path / "history/api/primitives3d/_index.md").read_text()
+    )
     assert "#### Box {#primitives3d-box}" in primitive
     assert "**Constructor** —" in primitive
     assert '{{< forge-anchor "forge-api-reference-marker" "" >}}' in primitive
