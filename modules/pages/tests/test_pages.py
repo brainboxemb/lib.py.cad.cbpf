@@ -1137,6 +1137,4 @@ def test_example_variants_follow_exact_build_inventory(
     example = data["operations"][0]["examples"][0]
     raw = f"https://raw.githubusercontent.com/owner/repo/{build}/{prefix}"
     assert example["preview"] == raw + "preview.png"
-    assert example.get("variant_previews", []) == [
-        raw + name for name in sorted(names)
-    ]
+    assert example.get("variant_previews", []) == [raw + name for name in sorted(names)]

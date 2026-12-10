@@ -19,9 +19,7 @@ def example_cases(data: dict[str, Any], step: str) -> dict[str, str]:
             continue
         if not re.fullmatch(r"examples/(?:[A-Za-z0-9_-]+/)*model\.py", filename):
             continue
-        match = re.fullmatch(
-            r"\.\./examples/((?:[A-Za-z0-9_-]+/)*)ir\.json", target
-        )
+        match = re.fullmatch(r"\.\./examples/((?:[A-Za-z0-9_-]+/)*)ir\.json", target)
         if match is None:
             continue
         case = match[1].rstrip("/")

@@ -98,17 +98,13 @@ def render_preview(
     )
 
 
-def _copy_example_previews(
-    data: dict[str, Any], evidence: Path, output: Path
-) -> None:
+def _copy_example_previews(data: dict[str, Any], evidence: Path, output: Path) -> None:
     """Copy exact-run captures for the examples selected by family metadata."""
     operations = {op["id"]: op for op in data["operations"]}
     captured: dict[str, tuple[list[str], str]] = {}
     evidence_root = evidence.resolve()
     inventory = evidence / "docs/api.json"
-    cases = (
-        example_cases(_read(inventory), data["step"]) if inventory.is_file() else {}
-    )
+    cases = example_cases(_read(inventory), data["step"]) if inventory.is_file() else {}
     for family in data["specifications"]["families"]:
         selected = [operations[api] for api in family["api"] if api in operations]
         preferred = family.get("guide", {}).get("example_api")

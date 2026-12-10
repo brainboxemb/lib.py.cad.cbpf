@@ -944,9 +944,7 @@ class SiteGenerator:
                     path
                     for path in evidence
                     if path.startswith(prefix)
-                    and re.fullmatch(
-                        r"preview-[^/]+\.png", path.removeprefix(prefix)
-                    )
+                    and re.fullmatch(r"preview-[^/]+\.png", path.removeprefix(prefix))
                 )
                 if variants:
                     example["variant_previews"] = [
