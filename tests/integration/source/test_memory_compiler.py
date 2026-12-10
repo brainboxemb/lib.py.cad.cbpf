@@ -139,6 +139,7 @@ def test_minimal_warning_sink():
     When: Compile the model using that sink.
     Then: Record the single expected warning.
     """
+
     class Sink:
         def __init__(self):
             self.messages = []
