@@ -181,3 +181,28 @@ correct the publisher and clarify the existing developer guide's first
 lookup route. Verify affected module tests, exact Ready qualification and
 permanent publication. Keep the parallel API presentation PR's files outside
 this change.
+
+## Source-only bundle evidence guidance
+
+PR #904 passed Ready (48590050206) and Pages/browser (48590050038),
+and was integrated at 5c527a54ccf225cad2bd1e6747053ffbcae4a7e2.
+The permanent run is tracked separately.
+
+The standalone source-only bundle generator still emits guessed milestone
+manifest and verification paths before any evidence has been read. Its
+output is also used for candidate documentation previews. These locators
+can identify unrelated historical evidence, even though the source-only
+bundle correctly identifies its own source revision. Do not emit direct
+observed-evidence locators until the existing publisher has validated the
+baseline. Retain the DEV publication branch as a discovery hint, explain
+that the standalone bundle has no observed results, and preserve the
+publisher's existing selected-baseline behavior. Direct locators are
+already optional in the published index after PR #904. No new fields,
+formats, readers, workflows, product behavior or qualification policy.
+
+First extend the existing real-bundle test to require no direct evidence
+locators in source-only output, then remove the guessed paths in the
+existing generator. Verify the source-only bundle and existing historical,
+current and unavailable publication cases with the affected verification
+module. Require the exact Ready and permanent checks before acceptance;
+keep the independent API presentation PR outside this change.
