@@ -1,6 +1,6 @@
 # Forge developer context
 
-Source revision: `0a79c65e3f5cd5e9dd3c5d2e9cd609ab3c04317a` (step0137)
+Source revision: `77af543129a3efc9949cc60c45f479effea1b7b6` (step0137)
 
 Agents: start with [index.json](index.json).
 New to Forge? Read [fundamentals](fundamentals/index.md), then [architecture](architecture/index.md).
@@ -12,6 +12,6 @@ Use the [development workflow](workflows/index.md) and [architecture](architectu
 Generated source context is not qualification evidence.
 Edit the authoritative source, never this bundle.
 
-[Published baseline evidence](evidence/index.json) — compare source identities before interpreting results.
+[Published baseline evidence](evidence/index.json) — read generated records relative to agent/ and retained raw evidence relative to the build revision root. In a document projection, use `agent.build_sha` from its manifest. Compare source and execution identities before interpreting results.
 
-Known observed TEST-ID: `evidence/tests/<TEST-ID lowercase>.json`. Native results may link the retained primary runtime; compare source identities before treating any result as current.
+Known observed TEST-ID: `evidence/tests/<TEST-ID lowercase>.json`. SolidCraft test results may link the retained primary runtime; compare source identities before treating any result as current.

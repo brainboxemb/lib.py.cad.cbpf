@@ -206,3 +206,21 @@ existing generator. Verify the source-only bundle and existing historical,
 current and unavailable publication cases with the affected verification
 module. Require the exact Ready and permanent checks before acceptance;
 keep the independent API presentation PR outside this change.
+
+## Clarify published path bases
+
+PR #905 passed Ready (48592841096) and Pages (48592841001),
+and was integrated at 0a79c65e3f5cd5e9dd3c5d2e9cd609ab3c04317a.
+Permanent qualification and publication remain separate.
+
+The published root index currently instructs readers to resolve paths
+relative to agent/ unless they are source paths. However, the selected
+manifest and verification locators are relative to the build branch root,
+not agent/. The observed DEV projection at 60fc6d4f contains both kinds
+of paths. Clarify the existing published rule and Markdown entry so readers
+can distinguish the generated evidence index from retained raw evidence,
+including when reading the copied doc/dev projection. Use the existing
+projection manifest's agent.build_sha; no schema or locator changes.
+Replace the ambiguous descriptive runtime terminology in the same entry.
+Extend the existing publication test to verify both path bases and keep
+the unavailable-baseline behavior. No new workflow or qualification rule.
