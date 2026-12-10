@@ -1,0 +1,40 @@
+{
+  "id": "primitives3d.hole-placed-at",
+  "name": "at",
+  "form": "method",
+  "receiver": "placed_hole",
+  "summary": "Move the first hole entry to an absolute position.",
+  "description": "Set the first entry of a freely placed hole or group of holes to the specified XYZ coordinates in the owning coordinate system. Other entries retain their positions relative to the first. The original hole or group is unchanged.\n\nThe new hole or group does not remove material until it is added to a receiving body with +.\n\n**Limitations.** Holes attached to a particular face cannot be copied, moved, rotated or combined. Combining or rotating freely placed holes requires an explicit drilling direction for each hole. Rotation angles must be fixed numbers; dimensions and other hole parameters can remain editable. A group of holes cannot be used as the source of a feature pattern.",
+  "usage": [
+    {
+      "description": "Position and reuse a pair of holes 10 mm apart.",
+      "code": "from cbpf import Box, Hole, Vector\n\nseat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(\n    d=6, direction=Vector(0, 0, -1)\n).at(10, 0, 0)\nmodel = Box(60, 40, 10, name=\"Plate\") + seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)\n"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "x",
+      "type": "Scalar",
+      "description": "Absolute X coordinate in mm."
+    },
+    {
+      "name": "y",
+      "type": "Scalar",
+      "description": "Absolute Y coordinate in mm."
+    },
+    {
+      "name": "z",
+      "type": "Scalar",
+      "description": "Absolute Z coordinate in mm."
+    }
+  ],
+  "returns": "PlacedHole",
+  "return_description": "A positioned hole or group of holes, to apply to a body using +.",
+  "examples": [
+    {
+      "name": "Copy, rotate and place a hole composition",
+      "file": "examples/hole_composition/model.py",
+      "expected_file": "examples/hole_composition/expected-ir.yml"
+    }
+  ]
+}

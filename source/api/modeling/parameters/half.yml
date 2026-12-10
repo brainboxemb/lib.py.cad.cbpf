@@ -1,0 +1,25 @@
+id: parameters.half
+name: half
+form: function
+summary: Return half of a dimension or numeric value.
+description: |
+  Divide the input by two. For example, half(60) returns 30. The result retains the input's unit and any parameter dependency.
+
+  Use this function when calculating a radius, half-width or other symmetric dimension from an editable parameter.
+usage:
+  - description: Return half of a dimension or numeric value.
+    code: |
+      from cbpf import half, Parameter
+
+      width_mm = Parameter("width_mm", 60)
+      _value = half(width_mm)
+parameters:
+  - name: value
+    type: Scalar
+    description: Number or parameter expression.
+returns: Scalar
+return_description: Numeric value or symbolic expression.
+examples:
+  - name: Editable centered box
+    file: examples/parameter_box/model.py
+    expected_file: examples/parameter_box/expected-ir.yml
