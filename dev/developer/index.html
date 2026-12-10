@@ -8,14 +8,11 @@
 <link rel="icon" href="/lib.py.cad.cbpf/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
-<title>Developer workflow – CBPF</title>
-  <meta name="description" content="Source-only developer context — 77837d00380bc58b9dafd57c6c14e73ae3040c6f (step0136). Declarations are not test results.
-Exact documentation projection manifest.
-Published qualification baseline — step0136 · 77837d00380bc58b9dafd57c6c14e73ae3040c6f. Adopted qualification; original execution 15c5bfe16557c1fe276ecf785a4b8b830463f839, no tests repeated. Manifest · Observed verification · Selective test evidence index.
-Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
-New to Forge? Learn the domain and architecture first. Returning developers can start with the task. This view uses the same authored guidance and structured reference as agents." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/" itemprop="url" />
+<title>Developer documentation – CBPF</title>
+  <meta name="description" content="Start with the current architecture and development procedure, or look up a feature or test directly. Humans and agents use the same authored guidance.
+Architecture and development Modeling fundamentals →CAD intent, components, parameters and measurements. Repository architecture →Source layout, module ownership, branches and publication. Software architecture →Product layers, dependencies, compilation and execution. CI architecture →Job flows, code owners, qualification and publication. Development guide →Setup, executable feedback, changes and acceptance. Documentation architecture →Authoritative sources, extraction and website presentation. Test architecture →Test owners, boundaries and independent acceptance criteria. Traceability →Connect API, specifications, tests and actual evidence. Feature and test evidence Source-only developer context — 0f5cc57ea2c74ef18685284f07952404f7eb1595 (step0136). Declarations are not test results." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/" itemprop="url" />
 
-<meta property="og:title" content="Developer workflow">
+<meta property="og:title" content="Developer documentation">
 <meta
   property="og:description"
   content="
@@ -31,20 +28,14 @@ New to Forge? Learn the domain and architecture first. Returning developers can 
 <meta property="og:url" content="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/">
 
 
-	<meta itemprop="name" content="Developer workflow">
-	<meta itemprop="description" content="Source-only developer context — 77837d00380bc58b9dafd57c6c14e73ae3040c6f (step0136). Declarations are not test results.
-Exact documentation projection manifest.
-Published qualification baseline — step0136 · 77837d00380bc58b9dafd57c6c14e73ae3040c6f. Adopted qualification; original execution 15c5bfe16557c1fe276ecf785a4b8b830463f839, no tests repeated. Manifest · Observed verification · Selective test evidence index.
-Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
-New to Forge? Learn the domain and architecture first. Returning developers can start with the task. This view uses the same authored guidance and structured reference as agents.">
-	<meta itemprop="wordCount" content="252">
+	<meta itemprop="name" content="Developer documentation">
+	<meta itemprop="description" content="Start with the current architecture and development procedure, or look up a feature or test directly. Humans and agents use the same authored guidance.
+Architecture and development Modeling fundamentals →CAD intent, components, parameters and measurements. Repository architecture →Source layout, module ownership, branches and publication. Software architecture →Product layers, dependencies, compilation and execution. CI architecture →Job flows, code owners, qualification and publication. Development guide →Setup, executable feedback, changes and acceptance. Documentation architecture →Authoritative sources, extraction and website presentation. Test architecture →Test owners, boundaries and independent acceptance criteria. Traceability →Connect API, specifications, tests and actual evidence. Feature and test evidence Source-only developer context — 0f5cc57ea2c74ef18685284f07952404f7eb1595 (step0136). Declarations are not test results.">
+	<meta itemprop="wordCount" content="246">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Developer workflow">
-	<meta name="twitter:description" content="Source-only developer context — 77837d00380bc58b9dafd57c6c14e73ae3040c6f (step0136). Declarations are not test results.
-Exact documentation projection manifest.
-Published qualification baseline — step0136 · 77837d00380bc58b9dafd57c6c14e73ae3040c6f. Adopted qualification; original execution 15c5bfe16557c1fe276ecf785a4b8b830463f839, no tests repeated. Manifest · Observed verification · Selective test evidence index.
-Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
-New to Forge? Learn the domain and architecture first. Returning developers can start with the task. This view uses the same authored guidance and structured reference as agents.">
+	<meta name="twitter:title" content="Developer documentation">
+	<meta name="twitter:description" content="Start with the current architecture and development procedure, or look up a feature or test directly. Humans and agents use the same authored guidance.
+Architecture and development Modeling fundamentals →CAD intent, components, parameters and measurements. Repository architecture →Source layout, module ownership, branches and publication. Software architecture →Product layers, dependencies, compilation and execution. CI architecture →Job flows, code owners, qualification and publication. Development guide →Setup, executable feedback, changes and acceptance. Documentation architecture →Authoritative sources, extraction and website presentation. Test architecture →Test owners, boundaries and independent acceptance criteria. Traceability →Connect API, specifications, tests and actual evidence. Feature and test evidence Source-only developer context — 0f5cc57ea2c74ef18685284f07952404f7eb1595 (step0136). Declarations are not test results.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
@@ -462,10 +453,10 @@ New to Forge? Learn the domain and architecture first. Returning developers can 
             <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.cbpf/dev/developer/guides/architecture/"
+      href="/lib.py.cad.cbpf/dev/developer/guides/documentation/"
       
     >
-      <span class="hx:min-w-0 [word-break:break-word]">Architecture orientation</span>
+      <span class="hx:min-w-0 [word-break:break-word]">API documentation and discovery design</span>
     </a>
   </div></li>
             <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
@@ -503,6 +494,42 @@ New to Forge? Learn the domain and architecture first. Returning developers can 
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Investigate a test</span>
+    </a>
+  </div></li>
+            <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/developer/guides/architecture/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Repository architecture</span>
+    </a>
+  </div></li>
+            <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/developer/guides/software/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Software architecture</span>
+    </a>
+  </div></li>
+            <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/developer/guides/traceability/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Specification-led traceability</span>
+    </a>
+  </div></li>
+            <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/developer/guides/testing/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Test architecture</span>
     </a>
   </div></li>
         
@@ -578,11 +605,15 @@ New to Forge? Learn the domain and architecture first. Returning developers can 
 <nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
     <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#review">Review a change
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#architecture">Architecture and development
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
-        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#architecture">Architecture and design decisions
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#evidence">Feature and test evidence
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#review">Review a change
         </a>
       </li></ul>
       <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
@@ -604,45 +635,64 @@ New to Forge? Learn the domain and architecture first. Returning developers can 
 <nav aria-label="Breadcrumb" class="forge-breadcrumb">
   <ol>
     <li><a href="/lib.py.cad.cbpf/dev/">Development</a></li>
-    <li aria-current="page">Developer workflow</li>
+    <li aria-current="page">Developer documentation</li>
   </ol>
 </nav>
 
         <div class="content">
-          <h1>Developer workflow</h1>
+          <h1>Developer documentation</h1>
           
           
-<p><strong>Source-only developer context</strong> — <code>77837d00380bc58b9dafd57c6c14e73ae3040c6f</code> (step0136). Declarations are not test results.</p>
+<p>Start with the current architecture and development procedure, or look up a feature or test directly. Humans and agents use the same authored guidance.</p>
+<h2 id="architecture">Architecture and development</h2>
+
+<nav class="forge-route-grid" aria-label="Architecture and development">
+  
+  <a class="forge-route" href="guides/fundamentals/"><span class="forge-route-title">Modeling fundamentals →</span><span class="forge-route-description">CAD intent, components, parameters and measurements.</span></a>
+  
+  
+  <a class="forge-route" href="guides/architecture/"><span class="forge-route-title">Repository architecture →</span><span class="forge-route-description">Source layout, module ownership, branches and publication.</span></a>
+  
+  
+  <a class="forge-route" href="guides/software/"><span class="forge-route-title">Software architecture →</span><span class="forge-route-description">Product layers, dependencies, compilation and execution.</span></a>
+  
+  
+  <a class="forge-route" href="guides/workflow/#continuous-integration-ci"><span class="forge-route-title">CI architecture →</span><span class="forge-route-description">Job flows, code owners, qualification and publication.</span></a>
+  <a class="forge-route" href="guides/workflow/"><span class="forge-route-title">Development guide →</span><span class="forge-route-description">Setup, executable feedback, changes and acceptance.</span></a>
+  
+  
+  <a class="forge-route" href="guides/documentation/"><span class="forge-route-title">Documentation architecture →</span><span class="forge-route-description">Authoritative sources, extraction and website presentation.</span></a>
+  
+  
+  <a class="forge-route" href="guides/testing/"><span class="forge-route-title">Test architecture →</span><span class="forge-route-description">Test owners, boundaries and independent acceptance criteria.</span></a>
+  
+  
+  <a class="forge-route" href="guides/traceability/"><span class="forge-route-title">Traceability →</span><span class="forge-route-description">Connect API, specifications, tests and actual evidence.</span></a>
+  
+</nav>
+
+<h2 id="evidence">Feature and test evidence</h2>
+<p><strong>Source-only developer context</strong> — <code>0f5cc57ea2c74ef18685284f07952404f7eb1595</code> (step0136). Declarations are not test results.</p>
 
 
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4436e6ba1b0ccfae80abdfb7c5786be820107f04/manifest.json">Exact documentation projection manifest</a>.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fa63653cd42d20c266e5da74274a78a58167bede/manifest.json">Exact documentation projection manifest</a>.</p>
 
 
-<p><strong>Published qualification baseline</strong> — step0136 · <code>77837d00380bc58b9dafd57c6c14e73ae3040c6f</code>.
-Adopted qualification; original execution <code>15c5bfe16557c1fe276ecf785a4b8b830463f839</code>, no tests repeated.
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5b0dfa12180d21a1d7b40c9ae360e5ca183852de/current/step0136/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5b0dfa12180d21a1d7b40c9ae360e5ca183852de/current/step0136/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4436e6ba1b0ccfae80abdfb7c5786be820107f04/agent/evidence/index.json">Selective test evidence index</a>.</p>
-<p>Relative raw paths in the copied evidence records resolve against the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5b0dfa12180d21a1d7b40c9ae360e5ca183852de">exact original build revision</a>, not the documentation branch.</p>
+<p><strong>Published qualification baseline</strong> — step0136 · <code>0f5cc57ea2c74ef18685284f07952404f7eb1595</code>.
+Adopted qualification; original execution <code>3ef77197f8120485c744ef0f6cd4c51e842e302d</code>, no tests repeated.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/34f6bc4635a8a6184eccc71ac233a13d5e337672/current/step0136/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/34f6bc4635a8a6184eccc71ac233a13d5e337672/current/step0136/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fa63653cd42d20c266e5da74274a78a58167bede/agent/evidence/index.json">Selective test evidence index</a>.</p>
+<p>Relative raw paths in the copied evidence records resolve against the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/34f6bc4635a8a6184eccc71ac233a13d5e337672">exact original build revision</a>, not the documentation branch.</p>
 
 
-<p>New to Forge? Learn the domain and architecture first. Returning developers can start with the task. This view uses the same authored guidance and structured reference as agents.</p>
 <nav class="forge-route-grid" aria-label="Developer tasks">
-  
-  <a class="forge-route" href="guides/fundamentals/"><span class="forge-route-title">1. Understand Forge →</span><span class="forge-route-description">CAD intent, components, parameters and measurements.</span></a>
-  <a class="forge-route" href="guides/architecture/"><span class="forge-route-title">2. Understand the architecture →</span><span class="forge-route-description">Owners, boundaries, entry points and tests.</span></a>
-  <a class="forge-route" href="guides/workflow/"><span class="forge-route-title">3. Develop, test and verify →</span><span class="forge-route-description">Setup, executable feedback, a concrete change route and completion rules.</span></a>
-  
-  <a class="forge-route" href="topics/"><span class="forge-route-title">Find a feature reference →</span><span class="forge-route-description">Find the affected feature, contracts, implementation and tests.</span></a>
-  <a class="forge-route" href="topics/"><span class="forge-route-title">Understand a feature →</span><span class="forge-route-description">Read the expected behavior and independent acceptance criteria.</span></a>
+  <a class="forge-route" href="topics/"><span class="forge-route-title">Find a feature →</span><span class="forge-route-description">Find its API, implementation, specifications and tests.</span></a>
   <a class="forge-route" href="#review"><span class="forge-route-title">Review a change →</span><span class="forge-route-description">Compare the approved change, actual diff and observed evidence.</span></a>
-  <a class="forge-route" href="tests/"><span class="forge-route-title">Investigate a failure →</span><span class="forge-route-description">Find the test declaration, source, related features and available reports.</span></a>
-  <a class="forge-route" href="#architecture"><span class="forge-route-title">Architecture and design →</span><span class="forge-route-description">Find the controlling architecture and design decisions.</span></a>
+  <a class="forge-route" href="tests/"><span class="forge-route-title">Investigate a test →</span><span class="forge-route-description">Find the test declaration, source, related features and available reports.</span></a>
 </nav>
 <h2 id="review">Review a change</h2>
-<p>Read the approved numbered change and actual source diff. Use the feature page to identify obligations, then inspect the exact candidate run. Historical evidence is not proof of the current revision.</p>
+<p>Read the approved change and actual source diff. Use the feature page to identify obligations, then inspect the exact candidate run. Historical evidence is not proof of the current revision.</p>
 <p><a href="../specifications/verification-matrix/">Open the verification matrix</a> (its own qualification revision is shown there).</p>
-<h2 id="architecture">Architecture and design decisions</h2>
-<ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/README.md">Readme</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/development-policy.md">Development Policy</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/development.md">Development</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/documentation.md">Documentation</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/fundamentals.md">Fundamentals</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/implementation-checklist.md">Implementation Checklist</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/orientation.md">Orientation</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/software-architecture.md">Software Architecture</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/stable-promotion-s107.md">Stable Promotion S107</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/testing.md">Testing</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/traceability.md">Traceability</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/design-log.md">Design Log</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/risks/design-impact.md">Design Impact</a></li></ul>
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4436e6ba1b0ccfae80abdfb7c5786be820107f04/agent/index.md">Open the agent reading surface</a>.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fa63653cd42d20c266e5da74274a78a58167bede/agent/index.md">Open the selective agent records</a>. Their source identity is shown above.</p>
 
 
           
@@ -697,7 +747,7 @@ Adopted qualification; original execution <code>15c5bfe16557c1fe276ecf785a4b8b83
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d5da2553a4929dd227a63d64482b821cbc51a62ba153b0979a9cf5a03ee30d2b.js" integrity="sha256-1dolU6SSndInpj1kSCuCHLxRpiuhU7CXmpz1oD7jDSs="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.11b0cb51e604dd7e3f1ac9b3c5d4a9fa9d13a49020784113947a06c79d530d7d.js" integrity="sha256-EbDLUeYE3X4/GsmzxdSp&#43;p0TpJAgeEETlHoGx51TDX0="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

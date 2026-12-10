@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/lib.py.cad.cbpf/dev/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
+<title>Software architecture – CBPF</title>
+  <meta name="description" content="Developer documentation · Authoritative source
+Guidance revision: 0f5cc57ea2c74ef18685284f07952404f7eb1595.
+This document describes the implemented CBPF product, its ownership boundaries, execution flows and known limitations. For repository structure, build and publication ownership see Repository architecture. The functional specifications define required behavior.
+1. System context CBPF is a Python CAD modeling library. A model author describes geometry, parameters, operations, components and references. CBPF constructs the model intent and delegates geometry realization to a selected CAD backend. It is not a geometric kernel. Model construction does not require an open CAD session. The client decides when to execute, measure, save, export or render a model." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/guides/software/" itemprop="url" />
+
+<meta property="og:title" content="Software architecture">
+<meta
+  property="og:description"
+  content="
+    
+      Developer documentation · Authoritative source
+
+Guidance revision: 0f5cc57ea2c74ef18685284f07952404f7eb1595.
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+This document describes the implemented CBPF product, its ownership boundaries,
+execution flows and known limitations. For repository structure, build and
+publication ownership see Repository architecture. The
+functional specifications define required behavior.
+1. System context
+    CBPF is a Python CAD modeling library. A model author describes geometry,
+parameters, operations, components and references. CBPF constructs the
+model intent and delegates geometry realization to a selected CAD backend.
+It is not a geometric kernel. Model construction does not require an open
+CAD session. The client decides when to execute, measure, save, export
+or render a model.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/guides/software/"><meta property="article:section" content="developer">
+
+
+
+
+	<meta itemprop="name" content="Software architecture">
+	<meta itemprop="description" content="Developer documentation · Authoritative source
+Guidance revision: 0f5cc57ea2c74ef18685284f07952404f7eb1595.
+This document describes the implemented CBPF product, its ownership boundaries, execution flows and known limitations. For repository structure, build and publication ownership see Repository architecture. The functional specifications define required behavior.
+1. System context CBPF is a Python CAD modeling library. A model author describes geometry, parameters, operations, components and references. CBPF constructs the model intent and delegates geometry realization to a selected CAD backend. It is not a geometric kernel. Model construction does not require an open CAD session. The client decides when to execute, measure, save, export or render a model.">
+	<meta itemprop="wordCount" content="2916">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Software architecture">
+	<meta name="twitter:description" content="Developer documentation · Authoritative source
+Guidance revision: 0f5cc57ea2c74ef18685284f07952404f7eb1595.
+This document describes the implemented CBPF product, its ownership boundaries, execution flows and known limitations. For repository structure, build and publication ownership see Repository architecture. The functional specifications define required behavior.
+1. System context CBPF is a Python CAD modeling library. A model author describes geometry, parameters, operations, components and references. CBPF constructs the model intent and delegates geometry realization to a selected CAD backend. It is not a geometric kernel. Model construction does not require an open CAD session. The client decides when to execute, measure, save, export or render a model.">
+
+    <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+    <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
+
+  
+
+
+
+
+
+
+<script src="/lib.py.cad.cbpf/dev/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/lib.py.cad.cbpf/dev/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CBPF</span>
+</a>
+<a
+  title=""
+  href="/lib.py.cad.cbpf/dev/api/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">API Reference</span>
+</a><a
+  title=""
+  href="/lib.py.cad.cbpf/dev/cheatsheet/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Cheatsheet</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Stable</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Development</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/test/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Test</span>
+</a><a
+  title=""
+  href="https://github.com/brainboxemb/lib.py.cad.cbpf"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Repository</span>
+</a><button
+    type="button"
+    class="hextra-search-trigger"
+    data-search-open
+    aria-haspopup="dialog"
+    aria-controls="hextra-search-dialog"
+    aria-label="Search..."
+  ><svg class="hextra-search-trigger-icon" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg><span class="hextra-search-trigger-label">Search...</span>
+    <kbd class="hextra-search-trigger-kbd">CTRL K</kbd>
+  </button><button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    <aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-[var(--hextra-navbar-height)] hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:hidden hx:xl:block">
+  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--hextra-navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      
+              <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">API Reference</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div><div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/body/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Body operations</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/booleans/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Booleans</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/cadmath/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">CADMath</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/components/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Components</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/features/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Features</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Geometry</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/anchor/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Anchor</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/anchorframe/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">AnchorFrame</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/axis/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Axis</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/axisline/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">AxisLine</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/constructionplane/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ConstructionPlane</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/direction/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Direction</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/edges/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Edges</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/faces/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Faces</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/plane/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Plane</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/reference/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Reference</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/vector/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Vector</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/parameters/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Parameters</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/plastic/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Plastic</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/primitives2d/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Primitives 2D</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/primitives3d/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Primitives 3D</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/shape/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Shape</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/shape2d/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Shape 2D</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div>
+              <div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/shape2d/named-geometry/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Named Geometry</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/sheet-metal/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Sheet Metal</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/sketch/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Sketch</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/transformations/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Transformations</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div></li>
+              <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/cheatsheet/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Cheatsheet</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Stable</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Development</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/test/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Test</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://github.com/brainboxemb/lib.py.cad.cbpf"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Repository</span>
+    </a>
+  </div></li>
+    </ul>
+
+    <div class="hx:max-xl:hidden hx:h-0 hx:w-64 hx:shrink-0"></div></div>
+  
+  
+    <div class="hx:md:hidden  hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show"><div class="hx:flex hx:grow hx:flex-col"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div></div></aside>
+    
+<nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
+    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#1-system-context">1. System context
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#2-package-boundaries">2. Package boundaries
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#21-scalar-authoring">2.1 Scalar authoring
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#22-compilation-flow">2.2 Compilation flow
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#23-body-ownership">2.3 Body ownership
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#3-model-intent-identity-and-history">3. Model intent, identity and history
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#31-applied-source-selection">3.1 Applied-source selection
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#4-geometry-and-references">4. Geometry and references
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#5-planning-and-execution">5. Planning and execution
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#51-backend-execution-flow">5.1 Backend execution flow
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#6-components-sheet-geometry-and-saved-models">6. Components, sheet geometry and saved models
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#61-ordered-parameter-edits">6.1 Ordered parameter edits
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#7-verification-and-design-changes">7. Verification and design changes
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#8-source-organization-improvement-program">8. Source organization improvement program
+        </a>
+      </li></ul>
+      <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
+        <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
+          <span>Scroll to top</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:inline hx:ltr:ml-1 hx:rtl:mr-1 hx:h-3.5 hx:w-3.5 hx:rounded-full hx:border hx:border-gray-500 hx:hover:border-gray-900 hx:dark:border-gray-400 hx:dark:hover:border-gray-100 hx:contrast-more:border-gray-800 hx:contrast-more:dark:border-gray-50">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8 hx:pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        
+        
+<nav aria-label="Breadcrumb" class="forge-breadcrumb">
+  <ol>
+    <li><a href="/lib.py.cad.cbpf/dev/">Development</a></li>
+    <li><a href="/lib.py.cad.cbpf/dev/developer/">Developer documentation</a></li>
+    <li aria-current="page">Software architecture</li>
+  </ol>
+</nav>
+
+        <br class="hx:mt-1.5 hx:text-sm" />
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Software architecture</h1>
+        <div class="hx:mb-16"></div>
+        <div class="content">
+          
+          
+
+<p><a href="../../">Developer documentation</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/docs/dhf/architecture/software-architecture.md">Authoritative source</a></p>
+
+<p>Guidance revision: <code>0f5cc57ea2c74ef18685284f07952404f7eb1595</code>.</p>
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+<p>This document describes the implemented CBPF product, its ownership boundaries,
+execution flows and known limitations. For repository structure, build and
+publication ownership see <a href="../architecture/">Repository architecture</a>. The
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/docs/dhf/specifications" target="_blank" rel="noopener">functional specifications</a> define required behavior.</p>
+<h2 data-hextra-search-id="1-system-context">1. System context<span class="hx:absolute hx:-mt-20" id="1-system-context"></span>
+    <a href="#1-system-context" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>CBPF is a Python CAD modeling library. A model author describes geometry,
+parameters, operations, components and references. CBPF constructs the
+model intent and delegates geometry realization to a selected CAD backend.
+It is not a geometric kernel. Model construction does not require an open
+CAD session. The client decides when to execute, measure, save, export
+or render a model.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Python model / application
+</span></span><span class="line"><span class="cl">          |
+</span></span><span class="line"><span class="cl">          v
+</span></span><span class="line"><span class="cl">  CBPF frontend --&gt; immutable ModelIR
+</span></span><span class="line"><span class="cl">                          |
+</span></span><span class="line"><span class="cl">                          v
+</span></span><span class="line"><span class="cl">                  Forge execution
+</span></span><span class="line"><span class="cl">                          |
+</span></span><span class="line"><span class="cl">                   Backend contract
+</span></span><span class="line"><span class="cl">                          |
+</span></span><span class="line"><span class="cl">               SolidCraft adapter
+</span></span><span class="line"><span class="cl">                          |
+</span></span><span class="line"><span class="cl">                  CAD runtime</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The same public modeling interface and neutral IR can be consumed without
+SolidCraft, for example to inspect intent. Support in a different CAD
+backend requires its own verification. A scripted connector is a test
+substitute for the communication boundary, not a second geometry engine.</p>
+<h2 data-hextra-search-id="2-package-boundaries">2. Package boundaries<span class="hx:absolute hx:-mt-20" id="2-package-boundaries"></span>
+    <a href="#2-package-boundaries" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The following dependency view shows allowed directions between functional
+owners, not a call sequence. An arrow means that the caller may depend
+on the target&rsquo;s interface. It does not grant blanket permission for
+every individual import.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    flowchart TD
+    Facade[&#34;Public facade: cbpf/__init__.py&#34;] --&gt; Frontend[&#34;Frontend: authored model and parameter expressions&#34;]
+    App[&#34;Application: Forge&#34;] --&gt; Compiler[&#34;Model compilation&#34;]
+    App --&gt; Contract[&#34;Backend contract&#34;]
+    Compiler --&gt; Frontend
+    Compiler --&gt; IR[&#34;Neutral IR&#34;]
+    Frontend --&gt; IR
+    Frontend --&gt; Shared[&#34;Shared values and diagnostics&#34;]
+    IR --&gt; Shared
+    Contract --&gt; IR
+    Contract --&gt; Shared
+    Adapter[&#34;SolidCraft adapter&#34;] --&gt; Contract
+    Adapter --&gt; IR
+    Adapter --&gt; Shared
+    Adapter --&gt; Runtime[&#34;SolidCraft runtime protocol&#34;]
+  </pre>
+</div><p>The backend implementation supplies the contract; the application invokes
+the configured implementation through that contract. Frontend and IR
+never depend on a concrete backend. The root facade has no CAD math
+implementation: it exports the frontend module itself.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Owner</th>
+					<th>Actual source</th>
+					<th>Responsibility</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Public modeling</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/frontend" target="_blank" rel="noopener">frontend/</a></td>
+					<td>Public objects, operation authoring, exact ownership and root registration</td>
+			</tr>
+			<tr>
+					<td>Common body facade</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/frontend/bodies/shape.py" target="_blank" rel="noopener">frontend/bodies/shape.py</a></td>
+					<td>Authored body identity, composition, placement and operation entry points; primitive constructors depend on this common class</td>
+			</tr>
+			<tr>
+					<td>Scalar authoring</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/frontend/parameters" target="_blank" rel="noopener">frontend/parameters/</a></td>
+					<td>Public symbolic expressions, declaration tracking, CAD math, compensation and conversion of authored edits</td>
+			</tr>
+			<tr>
+					<td>Neutral model</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/ir" target="_blank" rel="noopener">ir/</a></td>
+					<td>Immutable geometry and operation descriptions, parameters, references and component relations</td>
+			</tr>
+			<tr>
+					<td>Shared values</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/shared" target="_blank" rel="noopener">shared/</a></td>
+					<td>Geometry vocabulary, frames and diagnostics</td>
+			</tr>
+			<tr>
+					<td>Model loading</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/compilation" target="_blank" rel="noopener">compilation/</a></td>
+					<td>Execute trusted Python in scoped authoring, bind parameters and collect model roots</td>
+			</tr>
+			<tr>
+					<td>Application</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/forge.py" target="_blank" rel="noopener">forge.py</a></td>
+					<td>Configure backend, own session lifecycle, load/execute and expose independent result operations</td>
+			</tr>
+			<tr>
+					<td>Backend contract</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/backend/core" target="_blank" rel="noopener">backend/core/</a></td>
+					<td>Backend interface and results, neutral execution bookkeeping and assembly planning</td>
+			</tr>
+			<tr>
+					<td>SolidCraft adapter</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/backend/solidcraft" target="_blank" rel="noopener">backend/solidcraft/</a></td>
+					<td>Plan typed CAD commands, realize model intent, resolve observed topology and validate results</td>
+			</tr>
+	</tbody>
+</table>
+<p>Frontend depends on IR and shared values, never on a backend client.
+IR depends on shared values, not the frontend, execution engine or
+transport. Forge coordinates through the backend contract and does not
+dispatch on concrete geometry types. The adapter may read neutral IR and
+use backend core, but must not import frontend internals. Shared values
+do not know the adapter. The import and executor direction rules are
+enforced by <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/tests/static/test_architecture.py" target="_blank" rel="noopener">static architecture tests</a>.
+Development and documentation tooling are not required to model or
+execute a CAD design.</p>
+<p>The active package is <code>src/cbpf</code>, not the historical <code>forge/forge.py</code>.
+Historical snapshots are independent source trees; they are not imported
+by the active product.</p>
+<h3 data-hextra-search-id="21-scalar-authoring">2.1 Scalar authoring<span class="hx:absolute hx:-mt-20" id="21-scalar-authoring"></span>
+    <a href="#21-scalar-authoring" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">frontend/parameters/
+</span></span><span class="line"><span class="cl">  __init__.py       exports the existing scalar authoring interface
+</span></span><span class="line"><span class="cl">  expressions.py   Parameter, Expression, scalar conversion and tracking
+</span></span><span class="line"><span class="cl">  cadmath.py       seven symbolic math functions
+</span></span><span class="line"><span class="cl">  compensation.py  per-side manufacturing compensation
+</span></span><span class="line"><span class="cl">  edits.py         ordered set() intent, with final-root ownership check</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><code>from cbpf import cadmath</code> exposes the actual frontend module; the
+root package contains no separate cadmath.py. Component constructor and
+instance parameter binding stays in
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/frontend/components/parameters.py" target="_blank" rel="noopener">components/parameters.py</a>.
+These responsibilities are not the same as neutral expression evaluation
+or SolidCraft parameter commands.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    flowchart LR
+    API[&#34;Public Parameter / cadmath / grow / shrink&#34;] --&gt; Expr[&#34;expressions.py&#34;]
+    Math[&#34;cadmath.py&#34;] --&gt; Expr
+    Comp[&#34;compensation.py&#34;] --&gt; Expr
+    Edits[&#34;edits.py&#34;] --&gt; Expr
+    Edits --&gt; Scope[&#34;authoring: final-root check&#34;]
+    Expr --&gt; Scalar[&#34;IR: ScalarIR / ParameterIR&#34;]
+    Edits --&gt; EditIR[&#34;IR: ParameterEditIR&#34;]
+    Scalar --&gt; Model[&#34;ModelIR validation&#34;]
+    EditIR --&gt; Model
+  </pre>
+</div><p>The public interface must reference the same class and function objects,
+not parallel implementations or forwarding functions. The static
+architecture inventory enforces actual file paths and allowed imports;
+the export identity test in
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/tests/unit/frontend/test_cadmath.py" target="_blank" rel="noopener">tests/unit/frontend/test_cadmath.py</a>
+checks the facade against the owning implementation.</p>
+<h3 data-hextra-search-id="22-compilation-flow">2.2 Compilation flow<span class="hx:absolute hx:-mt-20" id="22-compilation-flow"></span>
+    <a href="#22-compilation-flow" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The five compilation modules now have a single owner: <code>compilation/</code>.
+The parser selects source candidates; the preprocessor inserts binding calls;
+the loader executes them in a scoped namespace; the compiler collects and
+validates the final model. Signature binding distinguishes library factories
+from ordinary model-author functions by their top-level package identity,
+not the location of the binding module. Compilation depends only on the
+frontend, neutral IR and shared values; it never imports Forge or a backend.</p>
+<p>The file and memory loading routes share the same compiler.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/forge.py" target="_blank" rel="noopener">Forge.load_file_model</a> reads source bytes,
+then delegates to load_model. Model compilation executes trusted Python;
+it is not a security sandbox and does not start a CAD session.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    flowchart TD
+    File[&#34;Python file&#34;] --&gt; Read[&#34;Forge.load_file_model: read bytes&#34;]
+    Read --&gt; Load[&#34;Forge.load_model: scoped imports&#34;]
+    Memory[&#34;Source text or bytes&#34;] --&gt; Load
+    Load --&gt; Compile[&#34;compiler.py: collect_roots context&#34;]
+    Compile --&gt; Parse[&#34;loader.py / parser.py: parse and find root calls&#34;]
+    Parse --&gt; Preprocess[&#34;preprocessor.py: insert parameter bindings&#34;]
+    Preprocess --&gt; Exec[&#34;Execute trusted Python with declaration and num tracking&#34;]
+    Exec --&gt; Verify{&#34;Declarations and final-root rules valid?&#34;}
+    Verify --&gt;|No| Error[&#34;ForgeError: model load or definition&#34;]
+    Verify --&gt;|Yes| Root{&#34;Explicit model?&#34;}
+    Root --&gt;|No| Implicit[&#34;Collect surviving roots; reject missing model&#34;]
+    Root --&gt;|Yes| Explicit[&#34;Validate selected root or assembly members&#34;]
+    Implicit --&gt; Validate[&#34;Construct ModelIR: owners, parameters, configurations, edits, drawings&#34;]
+    Explicit --&gt; Validate
+    Validate --&gt;|Invalid| Error
+    Validate --&gt;|Valid| Intent[&#34;Return neutral ModelIR&#34;]
+  </pre>
+</div><p>Source owners:
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/compilation/loader.py" target="_blank" rel="noopener">model_loader</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/compilation/compiler.py" target="_blank" rel="noopener">model_compiler</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/compilation/preprocessor.py" target="_blank" rel="noopener">model_preprocessor</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/compilation/root_parameter_binding.py" target="_blank" rel="noopener">root_parameter_binding</a>
+and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/ir/model.py" target="_blank" rel="noopener">ModelIR</a>.
+The parameter and ownership tracking contexts are scoped to model authoring.
+The return value retains declared dependencies, not runtime body handles.</p>
+<h3 data-hextra-search-id="23-body-ownership">2.3 Body ownership<span class="hx:absolute hx:-mt-20" id="23-body-ownership"></span>
+    <a href="#23-body-ownership" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The single common Shape facade lives under <code>frontend/bodies/</code>, not
+<code>primitives3d/</code>. Primitive constructors, sketch extrusion, loft and
+components use the same body type. Shape depends on the existing
+Operand/Application protocol, ownership registration and neutral intent;
+it does not initialize concrete primitive packages. The placed Hole and
+plastic types appear in annotations only. Existing primitive package
+exports refer directly to the same Shape object.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    flowchart LR
+    Primitive[&#34;Primitive constructors&#34;] --&gt; Body[&#34;bodies/shape.py: Shape&#34;]
+    Sketch[&#34;Sketch / loft&#34;] --&gt; Body
+    Components[&#34;Component authoring&#34;] --&gt; Body
+    Body --&gt; Operand[&#34;Operand / Application&#34;]
+    Body --&gt; Ownership[&#34;Authoring registration&#34;]
+    Body --&gt; IR[&#34;Neutral ShapeIR&#34;]
+  </pre>
+</div><p>This slice establishes ownership without splitting the method bodies.
+Further extraction must preserve atomic application registration and
+exact source identity; moving a class alone does not resolve its
+internal responsibility debt.</p>
+<h2 data-hextra-search-id="3-model-intent-identity-and-history">3. Model intent, identity and history<span class="hx:absolute hx:-mt-20" id="3-model-intent-identity-and-history"></span>
+    <a href="#3-model-intent-identity-and-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A Shape is an authored value, not a SolidCraft body handle. An operation
+returns a new Shape and retains its exact preceding ShapeIR and any
+operands. Authoring registration identifies the owning component and
+the surviving roots. The existing operand contract prepares applications
+before committing authoring state; unrelated or invalid operands must
+not partly update the roots. A Hole or plastic operation can represent
+placement intent without becoming an independent solid.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">root ShapeIR -----&gt; cut result -----&gt; fillet result
+</span></span><span class="line"><span class="cl">                       ^                    ^
+</span></span><span class="line"><span class="cl">                       |                    |
+</span></span><span class="line"><span class="cl">                    cutter             edge intent</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>This diagram is authored dependency, not a list of realized SolidCraft
+features. These identities must remain distinct:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Identity</th>
+					<th>Owner</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Authored operand</td>
+					<td>Frontend and IR</td>
+					<td>The exact object used in the model, not an equal geometry value</td>
+			</tr>
+			<tr>
+					<td>Applied operation</td>
+					<td>IR</td>
+					<td>The result snapshot that records an application to its exact receiver</td>
+			</tr>
+			<tr>
+					<td>Material receiver</td>
+					<td>IR / execution</td>
+					<td>The continuing body relationship, independent from a particular transient handle</td>
+			</tr>
+			<tr>
+					<td>Plan index and feature span</td>
+					<td>Adapter planner</td>
+					<td>The ordered command indices that realize a demanded applied operation</td>
+			</tr>
+			<tr>
+					<td>Observed body and feature</td>
+					<td>Adapter execution</td>
+					<td>Identities returned by the CAD runtime and validated in the owning scope</td>
+			</tr>
+			<tr>
+					<td>Geometric reference</td>
+					<td>IR / adapter topology</td>
+					<td>Authored reference intent resolved to actual current geometry when necessary</td>
+			</tr>
+	</tbody>
+</table>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/ir/operations/history.py" target="_blank" rel="noopener">Lineage and receiver history</a>
+are the existing neutral relationship model. Material dependencies include
+receiver and tools. Receiver history traverses only the receiver and
+stops at explicit continuity boundaries such as an independent copy or
+whole-body repetition. It does not search the private history of a tool
+or another component. The history is not proof that a face or edge still
+exists.</p>
+<p>Exact operation matching is independent of the requesting use.
+Pattern selection uses either a legacy index/name or a receiver-history
+offset. Exact fillet/chamfer results are eligible in neutral pattern intent;
+other MODIFIER relations are not admitted. The same policy
+governs source selection and offset encoding/decoding. Naming for
+configuration, cut suppression and geometric references retain their own
+rules. SolidCraft still rejects modifier repetition until separately
+qualified. See the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/docs/dhf/specifications/features/solid-patterns.yml" target="_blank" rel="noopener">solid patterns specification</a>.</p>
+<h3 data-hextra-search-id="31-applied-source-selection">3.1 Applied-source selection<span class="hx:absolute hx:-mt-20" id="31-applied-source-selection"></span>
+    <a href="#31-applied-source-selection" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The frontend selection path in
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/frontend/bodies/shape.py" target="_blank" rel="noopener">Shape._pattern_source</a>
+and the neutral history owner are separate from backend realization.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    flowchart TD
+    Start[&#34;Feature pattern request&#34;] --&gt; Source{&#34;Exact source operand supplied?&#34;}
+    Source --&gt;|No| Legacy[&#34;Resolve optional named Feature or body-pattern mode&#34;]
+    Source --&gt;|Yes| Owner[&#34;Validate owner and reject simultaneous named selector&#34;]
+    Owner --&gt; Match[&#34;Walk exact receiver history: operation_matches&#34;]
+    Match --&gt; Policy[&#34;Filter by pattern eligibility&#34;]
+    Policy --&gt; One{&#34;Exactly one eligible application?&#34;}
+    One --&gt;|No| Invalid[&#34;Reject missing or ambiguous application&#34;]
+    One --&gt;|Yes| Encode[&#34;Encode legacy source index or exact operation_ref offset&#34;]
+    Legacy --&gt; IR[&#34;BodyPatternIR&#34;]
+    Encode --&gt; IR
+    IR --&gt; Decode[&#34;Decode with same requesting-use policy&#34;]
+    Decode --&gt; Backend{&#34;Qualified adapter lowering for selected source?&#34;}
+    Backend --&gt;|No| Unsupported[&#34;Backend translation diagnostic&#34;]
+    Backend --&gt;|Yes| Plan[&#34;Typed plan with demanded feature span&#34;]
+  </pre>
+</div><p>The distinct material-only default used by suppression is not replaced
+by pattern eligibility. Neutral intent identifies a modifier result, but the
+SolidCraft planner still rejects its repetition. This is a deliberate
+limit, not a fully implemented feature-pattern extension.</p>
+<h2 data-hextra-search-id="4-geometry-and-references">4. Geometry and references<span class="hx:absolute hx:-mt-20" id="4-geometry-and-references"></span>
+    <a href="#4-geometry-and-references" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A primitive, sketch, extrusion, revolution or loft describes authored
+geometry. A datum or anchor describes a frame and position; it must not
+be silently substituted for an actual material face. Parameters and
+derived scalar expressions retain their declaration identity and units.
+Field-owned unit roles and the shared parameter traversal determine which
+inputs must be published; evaluated values do not replace dependencies.</p>
+<p>A Face or Reference identifies its exact owning Shape snapshot.
+Named sketch vertices and segments refer to authored geometry, not
+unconditionally surviving CAD topology. The SolidCraft topology executor
+observes current geometry when a selector requires it. It binds exact
+face or edge identities and rejects unsupported, lost or ambiguous
+references. It does not infer a general topology guarantee from receiver
+history.</p>
+<p>Current operation-derived edge selection is bounded: the named modifier
+selector follows named edge modifications, while the named Boolean join
+selector follows a pure ordered join history with independently realized
+operands. These are not a general cut/operation reference contract.
+The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/docs/dhf/changes/0348-cut-contour-edge-lineage.md" target="_blank" rel="noopener">S134 investigation</a>
+demonstrates immediate cut face ancestry and connected opening groups
+at the SolidCraft boundary, not a public CBPF selector.</p>
+<h2 data-hextra-search-id="5-planning-and-execution">5. Planning and execution<span class="hx:absolute hx:-mt-20" id="5-planning-and-execution"></span>
+    <a href="#5-planning-and-execution" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>One ShapeTranslator owns the dependency and copy schedule for a plan.
+Operation-family translators produce typed PlannedCommand records and
+explicit target/tool dependencies. Planning does not query SolidCraft.
+The plan context retains demanded applied feature spans; it is not a
+second history database. The current span can contain several commands
+for one authored composed cutter. A pattern binds observed feature names
+at execution, not frontend guesses or body names.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">SolidCraftBackend
+</span></span><span class="line"><span class="cl">  |-- ParameterExecutor
+</span></span><span class="line"><span class="cl">  |-- SketchExecutor
+</span></span><span class="line"><span class="cl">  |-- SolidExecutor
+</span></span><span class="line"><span class="cl">  |     |-- SketchExecutor
+</span></span><span class="line"><span class="cl">  |     |-- SheetMetalExecutor --&gt; SketchExecutor
+</span></span><span class="line"><span class="cl">  |     |-- TopologyExecutor
+</span></span><span class="line"><span class="cl">  |-- AssemblyExecutor -------&gt; SolidExecutor
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">All executors --&gt; ExecutionContext --&gt; SolidCraft session</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The backend owns lifecycle, result handles and export coordination.
+The execution context owns attempted typed commands, owner-local names
+and edit invalidation. The solid executor owns ordered execution and
+the BodyExecution ledger. It requests topology or feature observations
+only where demanded by the plan. Result normalization and transition
+validation are adapter responsibilities; the generic ledger commits
+validated body and feature identities together. The topology executor
+stages new observations until the validated transition commits.
+A failed CAD command is not a promise of rollback or safe retry.
+Do not retry an already mutated model silently.</p>
+<p>The current ledger records one body transition and optional feature
+identity per plan step. A logical operation that needs several CAD
+commands must retain the exact ordered feature span. Grouped edge
+modification is not an implemented general execution contract.</p>
+<p>The session and connector translate typed commands to the runtime
+protocol. Scripted connector tests exercise the same adapter boundary.
+Backend-specific data never enters the public model IR.</p>
+<h3 data-hextra-search-id="51-backend-execution-flow">5.1 Backend execution flow<span class="hx:absolute hx:-mt-20" id="51-backend-execution-flow"></span>
+    <a href="#51-backend-execution-flow" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The application chooses when to execute. The SolidCraft coordinator
+validates model scope and declares parameters before dispatching to
+the appropriate executor. A single sketch has a separate result path;
+an independent planar profile is rejected until extruded or represented
+as a named sketch.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    flowchart TD
+    Execute[&#34;Forge.execute(ModelIR)&#34;] --&gt; Context[&#34;SolidCraftBackend: create execution context and executors&#34;]
+    Context --&gt; Validate[&#34;Validate sheet scope, materials, parameter plan&#34;]
+    Validate --&gt; Declare[&#34;Declare and verify model parameters&#34;]
+    Declare --&gt; Kind{&#34;Root kind?&#34;}
+    Kind --&gt;|Single SketchIR| Sketch[&#34;Sketch execution&#34;]
+    Kind --&gt;|Independent ProfileIR| Reject[&#34;Unsupported operation&#34;]
+    Kind --&gt;|Components or placements| Assembly[&#34;AssemblyExecutor: definitions, occurrences, local plans&#34;]
+    Kind --&gt;|Solids| Solid[&#34;SolidExecutor: ShapeTranslator.plan_model&#34;]
+    Assembly --&gt; Local[&#34;Local solid execution where required&#34;]
+    Solid --&gt; Step[&#34;Bind target/tool and demanded references&#34;]
+    Local --&gt; Step
+    Step --&gt; Call[&#34;Record and execute typed command&#34;]
+    Call --&gt; Check[&#34;Observe topology and validate response / transition&#34;]
+    Check --&gt;|Invalid| Failure[&#34;ForgeError: do not claim a committed transition&#34;]
+    Check --&gt;|Valid| Commit[&#34;Commit validated BodyExecution and topology bindings&#34;]
+    Commit --&gt; More{&#34;More local plan steps?&#34;}
+    More --&gt;|Yes| Step
+    More --&gt;|No| Finish[&#34;Complete local or assembly result&#34;]
+    Finish --&gt; Config[&#34;Apply requested configuration&#34;]
+    Config --&gt; Edits[&#34;Apply ordered parameter edits&#34;]
+    Edits --&gt; Views[&#34;Apply exploded view for assembly if requested&#34;]
+    Views --&gt; Result[&#34;Remember execution and return Design&#34;]
+    Sketch --&gt; Result
+  </pre>
+</div><p>This diagram condenses operation-specific branches; it is not a claim
+that every typed command has the same response shape or that all CAD
+mutations can roll back. The actual owners are
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/backend/solidcraft/backend.py" target="_blank" rel="noopener">SolidCraftBackend.execute</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/backend/solidcraft/executors/solid.py" target="_blank" rel="noopener">SolidExecutor.execute</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/backend/solidcraft/executors/context.py" target="_blank" rel="noopener">ExecutionContext</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/backend/solidcraft/executors/topology.py" target="_blank" rel="noopener">TopologyExecutor</a>
+and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/backend/core/execution.py" target="_blank" rel="noopener">BodyExecution</a>.
+Parameter-edit failure invalidates the execution context; a failed CAD
+mutation is not safe to retry on the same body.</p>
+<h2 data-hextra-search-id="6-components-sheet-geometry-and-saved-models">6. Components, sheet geometry and saved models<span class="hx:absolute hx:-mt-20" id="6-components-sheet-geometry-and-saved-models"></span>
+    <a href="#6-components-sheet-geometry-and-saved-models" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The neutral assembly planner owns authored owner-local poses and
+dependency ordering. SolidCraft realizes definitions, linked occurrences
+and captured placements in their qualified order. Copy-time inheritance
+and a fresh instance pose are distinct; observed membership and occurrence
+identity must agree with the intended owner. The assembly is not a
+general constraint solver.</p>
+<p>Sheet-metal rules, sketches, body history and manufacturing observations
+have their own executor and validation. Ordinary-solid composition
+capabilities must not be assumed for sheets. A folded shape and an
+unfolded manufacturing representation are distinct responsibilities.</p>
+<p>Saved SolidCraft models retain supported parameter expressions and
+feature relations. Editing a saved model uses its CAD regeneration;
+CBPF must not silently replay Python to pretend that a parameter edit
+was associative. The specific supported edits are defined and measured
+by the relevant functional and backend contracts. Drawings, presentation
+and export have separate result responsibilities and do not change the
+authored geometry contract.</p>
+<h3 data-hextra-search-id="61-ordered-parameter-edits">6.1 Ordered parameter edits<span class="hx:absolute hx:-mt-20" id="61-ordered-parameter-edits"></span>
+    <a href="#61-ordered-parameter-edits" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A model author supplies valid initial geometry, including the original
+instance required by a pattern. A sequence of set() calls records edits
+to the final model, rather than rerunning its constructor or Python
+script. Automatic suppression is available only within its qualified
+scope and does not permit arbitrary invalid initial counts.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    sequenceDiagram
+    participant M as Model author
+    participant F as Frontend parameters
+    participant I as ModelIR
+    participant E as SolidCraft executors
+    participant C as CAD runtime
+    M-&gt;&gt;F: Construct valid initial model
+    M-&gt;&gt;F: model.set(length_mm=...)
+    F-&gt;&gt;F: Check final root and append edit intent
+    F-&gt;&gt;I: Final roots and ordered edit batches
+    I-&gt;&gt;I: Resolve parameters and expected edit values
+    E-&gt;&gt;C: Declare parameters and realize original geometry
+    loop Ordered edit batches
+        E-&gt;&gt;C: Apply parameter edit and regenerate
+        C--&gt;&gt;E: Changed values and errors
+        E-&gt;&gt;E: Validate against expected values
+    end
+    E--&gt;&gt;M: Design result only after successful execution
+  </pre>
+</div><p>The edit conversion is owned by
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/frontend/parameters/edits.py" target="_blank" rel="noopener">frontend/parameters/edits.py</a>;
+neutral validation by
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/ir/parameter_edits.py" target="_blank" rel="noopener">ir/parameter_edits.py</a>;
+execution by
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf/backend/solidcraft/executors/parameters.py" target="_blank" rel="noopener">ParameterExecutor</a>.
+The native expression translator retains symbolic dependencies in typed
+command fields; numeric snapshots obtained through num() are explicitly
+different from editable geometry expressions.</p>
+<h2 data-hextra-search-id="7-verification-and-design-changes">7. Verification and design changes<span class="hx:absolute hx:-mt-20" id="7-verification-and-design-changes"></span>
+    <a href="#7-verification-and-design-changes" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A functional specification defines the observable required behavior.
+The API defines how a user expresses it. Backend specifications describe
+the realization and limitations for a particular CAD system. Verification
+defines independent expected outcomes; observed exact-revision results
+provide evidence. See <a href="../traceability/">traceability</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/docs/dhf/verification/authoring.md" target="_blank" rel="noopener">verification
+authoring</a>.</p>
+<p>Import boundaries and passing individual operations are necessary,
+not sufficient, evidence of model composition. Each approved change must
+state the affected operation relations, reference lifetime, backend
+capability, saved-edit behavior and independent acceptance criteria.
+Use the cheapest reliable verification layer, followed by measured
+geometry and saved-model checks where the CAD system matters. Review
+performance with actual command/query counts and comparable durations.
+No passing test may be inferred from a declaration, source inspection or
+a different qualified revision.</p>
+<p>Design changes need an approved scope and impact assessment before
+implementation. Do not add a class or another registry merely for a
+directory structure or to work around an unqualified case. Keep
+historical decisions in Changes and immutable accepted records.</p>
+<h2 data-hextra-search-id="8-source-organization-improvement-program">8. Source organization improvement program<span class="hx:absolute hx:-mt-20" id="8-source-organization-improvement-program"></span>
+    <a href="#8-source-organization-improvement-program" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The current architecture separates the major layers, but physical module
+ownership is not yet consistent within them. The frontend Shape
+implementation in bodies still has multiple responsibilities.
+The ir/shape.py module still combines body, operation, placement and
+reference responsibilities. These are known structural debts, not evidence
+that the desired decomposition is already implemented.</p>
+<p>The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/issues/809" target="_blank" rel="noopener">active source-organization issue</a>
+owns the migration plan. Update the implementation and the architecture
+description together when a boundary changes. Derive each target directory
+map from actual dependencies, not from a hypothetical class hierarchy.
+Avoid generic mixins, duplicate registries, compatibility modules without
+a real consumer and directories without an identifiable owner.</p>
+<p>Preserve public authored API, serialized intent, diagnostics, test IDs, CAD
+command sequences and qualified geometry during a source relocation.
+Check moved definitions and object identity before exact-head qualification.
+Do not mix new modeling behavior with a structural migration. Accepted
+snapshots are not changed.</p>
+
+
+
+          
+        </div>
+        <div class="hx:mt-16"></div>
+        
+        
+      </main>
+    </article>
+  </div>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hx:mx-auto hx:flex hx:gap-2 hx:py-2 hx:px-4 hextra-max-footer-width"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div><hr class="hx:border-gray-200 hx:dark:border-neutral-800" /><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    <dialog
+    id="hextra-search-dialog"
+    class="hextra-search-dialog"
+    aria-label="Search..."
+  >
+    <div class="hextra-search">
+      <div class="hextra-search-input-wrapper"><svg class="hextra-search-input-icon" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg><input
+          class="hextra-search-input"
+          type="search"
+          role="combobox"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Search..."
+          aria-label="Search..."
+          aria-controls="hextra-search-results"
+          aria-expanded="false"
+        /><button
+          type="button"
+          class="hextra-search-input-kbd"
+          data-search-close
+          aria-label="Close"
+        >ESC</button>
+      </div>
+      <div class="hextra-search-results-viewport" data-search-viewport>
+        <div class="hextra-search-results-inner hextra-scrollbar" data-search-inner>
+          <ul
+            id="hextra-search-results"
+            class="hextra-search-results"
+            role="listbox"
+            aria-label="Search results"
+          ></ul>
+          <div class="hextra-search-empty" data-search-empty hidden>No results found.</div>
+        </div>
+      </div>
+      <div class="hextra-search-status hx:sr-only" aria-live="polite" role="status"></div>
+    </div>
+  </dialog>
+    <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.11b0cb51e604dd7e3f1ac9b3c5d4a9fa9d13a49020784113947a06c79d530d7d.js" integrity="sha256-EbDLUeYE3X4/GsmzxdSp&#43;p0TpJAgeEETlHoGx51TDX0="></script>
+    <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script><script defer src="/lib.py.cad.cbpf/dev/js/mermaid.min.9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820.js" integrity="sha256-m1KT/UuT7oQQENEIkUfFhdKimn&#43;WBQcNKg2NPDL5CCA=" crossorigin="anonymous"></script><script>
+  document.addEventListener("DOMContentLoaded", () => {
+    
+    document.querySelectorAll(".mermaid").forEach((el) => {
+      el.dataset.original = el.innerHTML;
+    });
+
+    
+    mermaid.initialize({ startOnLoad: false });
+
+    
+    let queue = Promise.resolve();
+    const renderVisible = () => {
+      queue = queue.then(() => {
+        const theme = document.documentElement.classList.contains("dark") ? "dark" : "default";
+        mermaid.initialize({ startOnLoad: false, theme: theme });
+        const nodes = Array.from(document.querySelectorAll(".mermaid:not([data-processed])")).filter((el) => el.offsetParent !== null);
+        if (nodes.length) return mermaid.run({ nodes }).catch(console.error);
+      });
+    };
+
+    renderVisible();
+
+    
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting && !e.target.dataset.processed)) {
+        renderVisible();
+      }
+    });
+    document.querySelectorAll(".mermaid").forEach((el) => observer.observe(el));
+
+    
+    let timeout;
+    new MutationObserver(() => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        document.querySelectorAll(".mermaid[data-processed]").forEach((el) => {
+          el.innerHTML = el.dataset.original;
+          el.removeAttribute("data-processed");
+        });
+        renderVisible();
+      }, 150);
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+  });
+</script>
+
+  </body>
+</html>

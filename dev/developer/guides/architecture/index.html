@@ -8,39 +8,62 @@
 <link rel="icon" href="/lib.py.cad.cbpf/dev/favicon-32x32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
-<title>Architecture orientation – CBPF</title>
-  <meta name="description" content="Source-only developer context — 77837d00380bc58b9dafd57c6c14e73ae3040c6f (step0136). Declarations are not test results.
-Exact documentation projection manifest.
-Published qualification baseline — step0136 · 77837d00380bc58b9dafd57c6c14e73ae3040c6f. Adopted qualification; original execution 15c5bfe16557c1fe276ecf785a4b8b830463f839, no tests repeated. Manifest · Observed verification · Selective test evidence index.
-Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
-Developer workflow · Authoritative guidance
-The Architecture index is the reading guide. The Software architecture describes the current product structure, source owners and dependency boundaries. Start with Modeling fundamentals if the modeling concepts are unfamiliar, or the developer workflow for a change. This path is retained for existing documentation links." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/guides/architecture/" itemprop="url" />
+<title>Repository architecture – CBPF</title>
+  <meta name="description" content="Developer documentation · Authoritative source
+Guidance revision: 0f5cc57ea2c74ef18685284f07952404f7eb1595.
+CBPF is a backend-independent Python CAD modeling library. Model authors describe geometry, parameters and assemblies; a CAD backend realizes that intent. The repository contains one active product package and independently owned development tools. Neither GitHub Actions nor the website is required to author a model.
+flowchart TD Model[&#34;User model / application&#34;] --&gt; Product[&#34;src/cbpf: author, compile, execute&#34;] Product --&gt; CAD[&#34;Selected CAD backend&#34;] Tests[&#34;tests: prove behavior&#34;] --&gt; Product API[&#34;api &#43; controlled specifications&#34;] --&gt; Docs[&#34;Documentation and verification tools&#34;] Product --&gt; Docs Tests --&gt; Docs CI[&#34;CI and build tools&#34;] --&gt; Tests CI --&gt; Evidence[&#34;Qualified build output&#34;] Docs --&gt; Evidence Evidence --&gt; Pages[&#34;Pages: document projection and HTML&#34;] Pages --&gt; Reader[&#34;Human developer&#34;] Evidence --&gt; Agent[&#34;Agent: selective file access&#34;] The software architecture describes the product layers and their dependency rules in detail. Modeling fundamentals introduces the domain vocabulary." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/guides/architecture/" itemprop="url" />
 
-<meta property="og:title" content="Architecture orientation">
+<meta property="og:title" content="Repository architecture">
 <meta
   property="og:description"
   content="
     
-      Source-only developer context — 77837d00380bc58b9dafd57c6c14e73ae3040c6f (step0136). Declarations are not test results.
+      Developer documentation · Authoritative source
+
+Guidance revision: 0f5cc57ea2c74ef18685284f07952404f7eb1595.
 
 
-Exact documentation projection manifest.
 
 
-Published qualification baseline — step0136 · 77837d00380bc58b9dafd57c6c14e73ae3040c6f.
-Adopted qualification; original execution 15c5bfe16557c1fe276ecf785a4b8b830463f839, no tests repeated.
-Manifest · Observed verification · Selective test evidence index.
-Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
+  
 
+  
 
-Developer workflow · Authoritative guidance
+  
 
-The Architecture index is the reading guide.
-The Software architecture describes the
-current product structure, source owners and dependency boundaries.
-Start with Modeling fundamentals if the modeling
-concepts are unfamiliar, or the developer workflow
-for a change. This path is retained for existing documentation links.
+  
+
+  
+
+  
+
+  
+
+CBPF is a backend-independent Python CAD modeling library. Model authors
+describe geometry, parameters and assemblies; a CAD backend realizes that
+intent. The repository contains one active product package and independently
+owned development tools. Neither GitHub Actions nor the website is required
+to author a model.
+
+  
+    flowchart TD
+    Model[&#34;User model / application&#34;] --&gt; Product[&#34;src/cbpf: author, compile, execute&#34;]
+    Product --&gt; CAD[&#34;Selected CAD backend&#34;]
+    Tests[&#34;tests: prove behavior&#34;] --&gt; Product
+    API[&#34;api &#43; controlled specifications&#34;] --&gt; Docs[&#34;Documentation and verification tools&#34;]
+    Product --&gt; Docs
+    Tests --&gt; Docs
+    CI[&#34;CI and build tools&#34;] --&gt; Tests
+    CI --&gt; Evidence[&#34;Qualified build output&#34;]
+    Docs --&gt; Evidence
+    Evidence --&gt; Pages[&#34;Pages: document projection and HTML&#34;]
+    Pages --&gt; Reader[&#34;Human developer&#34;]
+    Evidence --&gt; Agent[&#34;Agent: selective file access&#34;]
+  
+The software architecture describes the product
+layers and their dependency rules in detail. Modeling fundamentals
+introduces the domain vocabulary.
     
   ">
 <meta
@@ -53,22 +76,18 @@ for a change. This path is retained for existing documentation links.
 
 
 
-	<meta itemprop="name" content="Architecture orientation">
-	<meta itemprop="description" content="Source-only developer context — 77837d00380bc58b9dafd57c6c14e73ae3040c6f (step0136). Declarations are not test results.
-Exact documentation projection manifest.
-Published qualification baseline — step0136 · 77837d00380bc58b9dafd57c6c14e73ae3040c6f. Adopted qualification; original execution 15c5bfe16557c1fe276ecf785a4b8b830463f839, no tests repeated. Manifest · Observed verification · Selective test evidence index.
-Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
-Developer workflow · Authoritative guidance
-The Architecture index is the reading guide. The Software architecture describes the current product structure, source owners and dependency boundaries. Start with Modeling fundamentals if the modeling concepts are unfamiliar, or the developer workflow for a change. This path is retained for existing documentation links.">
-	<meta itemprop="wordCount" content="108">
+	<meta itemprop="name" content="Repository architecture">
+	<meta itemprop="description" content="Developer documentation · Authoritative source
+Guidance revision: 0f5cc57ea2c74ef18685284f07952404f7eb1595.
+CBPF is a backend-independent Python CAD modeling library. Model authors describe geometry, parameters and assemblies; a CAD backend realizes that intent. The repository contains one active product package and independently owned development tools. Neither GitHub Actions nor the website is required to author a model.
+flowchart TD Model[&#34;User model / application&#34;] --&gt; Product[&#34;src/cbpf: author, compile, execute&#34;] Product --&gt; CAD[&#34;Selected CAD backend&#34;] Tests[&#34;tests: prove behavior&#34;] --&gt; Product API[&#34;api &#43; controlled specifications&#34;] --&gt; Docs[&#34;Documentation and verification tools&#34;] Product --&gt; Docs Tests --&gt; Docs CI[&#34;CI and build tools&#34;] --&gt; Tests CI --&gt; Evidence[&#34;Qualified build output&#34;] Docs --&gt; Evidence Evidence --&gt; Pages[&#34;Pages: document projection and HTML&#34;] Pages --&gt; Reader[&#34;Human developer&#34;] Evidence --&gt; Agent[&#34;Agent: selective file access&#34;] The software architecture describes the product layers and their dependency rules in detail. Modeling fundamentals introduces the domain vocabulary.">
+	<meta itemprop="wordCount" content="926">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Architecture orientation">
-	<meta name="twitter:description" content="Source-only developer context — 77837d00380bc58b9dafd57c6c14e73ae3040c6f (step0136). Declarations are not test results.
-Exact documentation projection manifest.
-Published qualification baseline — step0136 · 77837d00380bc58b9dafd57c6c14e73ae3040c6f. Adopted qualification; original execution 15c5bfe16557c1fe276ecf785a4b8b830463f839, no tests repeated. Manifest · Observed verification · Selective test evidence index.
-Relative raw paths in the copied evidence records resolve against the exact original build revision, not the documentation branch.
-Developer workflow · Authoritative guidance
-The Architecture index is the reading guide. The Software architecture describes the current product structure, source owners and dependency boundaries. Start with Modeling fundamentals if the modeling concepts are unfamiliar, or the developer workflow for a change. This path is retained for existing documentation links.">
+	<meta name="twitter:title" content="Repository architecture">
+	<meta name="twitter:description" content="Developer documentation · Authoritative source
+Guidance revision: 0f5cc57ea2c74ef18685284f07952404f7eb1595.
+CBPF is a backend-independent Python CAD modeling library. Model authors describe geometry, parameters and assemblies; a CAD backend realizes that intent. The repository contains one active product package and independently owned development tools. Neither GitHub Actions nor the website is required to author a model.
+flowchart TD Model[&#34;User model / application&#34;] --&gt; Product[&#34;src/cbpf: author, compile, execute&#34;] Product --&gt; CAD[&#34;Selected CAD backend&#34;] Tests[&#34;tests: prove behavior&#34;] --&gt; Product API[&#34;api &#43; controlled specifications&#34;] --&gt; Docs[&#34;Documentation and verification tools&#34;] Product --&gt; Docs Tests --&gt; Docs CI[&#34;CI and build tools&#34;] --&gt; Tests CI --&gt; Evidence[&#34;Qualified build output&#34;] Docs --&gt; Evidence Evidence --&gt; Pages[&#34;Pages: document projection and HTML&#34;] Pages --&gt; Reader[&#34;Human developer&#34;] Evidence --&gt; Agent[&#34;Agent: selective file access&#34;] The software architecture describes the product layers and their dependency rules in detail. Modeling fundamentals introduces the domain vocabulary.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" as="style" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.9b182cf15584dbbc771ab692f0f4a71485e34e8d1f9ccd15700d45796c1d8dec.css" rel="stylesheet" integrity="sha256-mxgs8VWE27x3GraS8PSnFIXjTo0fnM0VcA1FeWwdjew=" />
@@ -550,8 +569,24 @@ The Architecture index is the reading guide. The Software architecture describes
 </div></div></aside>
     
 <nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
-    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4">
-      <div class=" hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
+    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#source-layout-and-ownership">Source layout and ownership
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#development-infrastructure">Development infrastructure
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#source-evidence-and-publication">Source, evidence and publication
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#find-the-current-engineering-information">Find the current engineering information
+        </a>
+      </li></ul>
+      <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
         <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
           <span>Scroll to top</span>
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:inline hx:ltr:ml-1 hx:rtl:mr-1 hx:h-3.5 hx:w-3.5 hx:rounded-full hx:border hx:border-gray-500 hx:hover:border-gray-900 hx:dark:border-gray-400 hx:dark:hover:border-gray-100 hx:contrast-more:border-gray-800 hx:contrast-more:dark:border-gray-50">
@@ -570,38 +605,313 @@ The Architecture index is the reading guide. The Software architecture describes
 <nav aria-label="Breadcrumb" class="forge-breadcrumb">
   <ol>
     <li><a href="/lib.py.cad.cbpf/dev/">Development</a></li>
-    <li><a href="/lib.py.cad.cbpf/dev/developer/">Developer workflow</a></li>
-    <li aria-current="page">Architecture orientation</li>
+    <li><a href="/lib.py.cad.cbpf/dev/developer/">Developer documentation</a></li>
+    <li aria-current="page">Repository architecture</li>
   </ol>
 </nav>
 
         <br class="hx:mt-1.5 hx:text-sm" />
-        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Architecture orientation</h1>
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Repository architecture</h1>
         <div class="hx:mb-16"></div>
         <div class="content">
           
           
 
-<p><strong>Source-only developer context</strong> — <code>77837d00380bc58b9dafd57c6c14e73ae3040c6f</code> (step0136). Declarations are not test results.</p>
+<p><a href="../../">Developer documentation</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/docs/dhf/architecture/orientation.md">Authoritative source</a></p>
+
+<p>Guidance revision: <code>0f5cc57ea2c74ef18685284f07952404f7eb1595</code>.</p>
 
 
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4436e6ba1b0ccfae80abdfb7c5786be820107f04/manifest.json">Exact documentation projection manifest</a>.</p>
 
 
-<p><strong>Published qualification baseline</strong> — step0136 · <code>77837d00380bc58b9dafd57c6c14e73ae3040c6f</code>.
-Adopted qualification; original execution <code>15c5bfe16557c1fe276ecf785a4b8b830463f839</code>, no tests repeated.
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5b0dfa12180d21a1d7b40c9ae360e5ca183852de/current/step0136/manifest.json">Manifest</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5b0dfa12180d21a1d7b40c9ae360e5ca183852de/current/step0136/tests/verification.json">Observed verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4436e6ba1b0ccfae80abdfb7c5786be820107f04/agent/evidence/index.json">Selective test evidence index</a>.</p>
-<p>Relative raw paths in the copied evidence records resolve against the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5b0dfa12180d21a1d7b40c9ae360e5ca183852de">exact original build revision</a>, not the documentation branch.</p>
+  
 
+  
 
-<p><a href="../../">Developer workflow</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/orientation.md">Authoritative guidance</a></p>
+  
 
-<p>The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/README.md" target="_blank" rel="noopener">Architecture index</a> is the reading guide.
-The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/software-architecture.md" target="_blank" rel="noopener">Software architecture</a> describes the
-current product structure, source owners and dependency boundaries.
-Start with <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/fundamentals.md" target="_blank" rel="noopener">Modeling fundamentals</a> if the modeling
-concepts are unfamiliar, or the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/77837d00380bc58b9dafd57c6c14e73ae3040c6f/docs/dhf/architecture/development.md" target="_blank" rel="noopener">developer workflow</a>
-for a change. This path is retained for existing documentation links.</p>
+  
+
+  
+
+  
+
+  
+
+<p>CBPF is a backend-independent Python CAD modeling library. Model authors
+describe geometry, parameters and assemblies; a CAD backend realizes that
+intent. The repository contains one active product package and independently
+owned development tools. Neither GitHub Actions nor the website is required
+to author a model.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    flowchart TD
+    Model[&#34;User model / application&#34;] --&gt; Product[&#34;src/cbpf: author, compile, execute&#34;]
+    Product --&gt; CAD[&#34;Selected CAD backend&#34;]
+    Tests[&#34;tests: prove behavior&#34;] --&gt; Product
+    API[&#34;api + controlled specifications&#34;] --&gt; Docs[&#34;Documentation and verification tools&#34;]
+    Product --&gt; Docs
+    Tests --&gt; Docs
+    CI[&#34;CI and build tools&#34;] --&gt; Tests
+    CI --&gt; Evidence[&#34;Qualified build output&#34;]
+    Docs --&gt; Evidence
+    Evidence --&gt; Pages[&#34;Pages: document projection and HTML&#34;]
+    Pages --&gt; Reader[&#34;Human developer&#34;]
+    Evidence --&gt; Agent[&#34;Agent: selective file access&#34;]
+  </pre>
+</div><p>The <a href="../software/">software architecture</a> describes the product
+layers and their dependency rules in detail. <a href="../fundamentals/">Modeling fundamentals</a>
+introduces the domain vocabulary.</p>
+<h2 data-hextra-search-id="source-layout-and-ownership">Source layout and ownership<span class="hx:absolute hx:-mt-20" id="source-layout-and-ownership"></span>
+    <a href="#source-layout-and-ownership" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The reference is the existing <a href="https://github.com/brainboxemb/lib.py.solidcraft.forge/tree/main" target="_blank" rel="noopener">SCPF repository</a>,
+which uses the qualified <a href="https://github.com/brainboxemb/template.cad.library/tree/e9fb95cd22cb574d615d0bf9a8115c30bbac7ddf" target="_blank" rel="noopener">CAD library template</a>.
+Keep its separation of permanent project configuration, temporary selection,
+library ownership, independent modules and website presentation. Do not copy
+unused keys or invent a second infrastructure design.</p>
+<p>CBPF currently keeps its active product, API and tests at the root rather than
+inside SCPF&rsquo;s cadlib owner, as required by the existing snapshot and package
+policy. API metadata, verification inputs and the design/authoring documents
+still have root consumers. These are existing differences, not a recommended
+new template. The complete package-owner relocation has not been qualified.
+The central runtime mapping already follows SCPF; other differences must be
+resolved against the reference and actual consumers before moving files.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Location</th>
+					<th>Responsibility</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/src/cbpf" target="_blank" rel="noopener">src/cbpf</a></td>
+					<td>The active Python product: frontend, neutral IR, compilation, execution and backend adapters.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/api" target="_blank" rel="noopener">api</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/api-bindings.yml" target="_blank" rel="noopener">api-bindings.yml</a></td>
+					<td>Public modeling interface, usage and links to implementation.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/tests" target="_blank" rel="noopener">tests</a></td>
+					<td>Product verification at the frontend, IR, backend and system boundaries.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/examples" target="_blank" rel="noopener">examples</a></td>
+					<td>Executable models and independent expected results; not a second API definition.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/docs/dhf" target="_blank" rel="noopener">docs/dhf</a></td>
+					<td>Controlled engineering documents, requirements, specifications, verification criteria and retained change records.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/docs/notes" target="_blank" rel="noopener">docs/notes</a></td>
+					<td>Current planning, proposals, handoff and research; not accepted product behavior.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/modules" target="_blank" rel="noopener">modules</a></td>
+					<td>Independently owned development and publication tools, each with its own code, tests and dependency declarations.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/.github" target="_blank" rel="noopener">.github</a></td>
+					<td>Workflow triggers, job permissions and orchestration. Python modules perform the work.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/site" target="_blank" rel="noopener">site</a></td>
+					<td>Hugo presentation and site tests; consumes existing documents and evidence.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a>, <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/README.md" target="_blank" rel="noopener">README.md</a>, <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/model-authoring.md" target="_blank" rel="noopener">model-authoring.md</a></td>
+					<td>Task entry points and modeling guidance.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/design-log.md" target="_blank" rel="noopener">design-log.md</a></td>
+					<td>Active design decisions and deferred questions.</td>
+			</tr>
+	</tbody>
+</table>
+<p>Root configuration controls existing owners rather than creating a second
+implementation:</p>
+<table>
+	<thead>
+			<tr>
+					<th>File</th>
+					<th>Responsibility</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/pyproject.toml" target="_blank" rel="noopener">pyproject.toml</a></td>
+					<td>Product packaging and development tool configuration.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/ci.yml" target="_blank" rel="noopener">ci.yml</a></td>
+					<td>Permanent configuration: active milestone, qualification layers, independent check order and pinned runtime roles.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/build.yml" target="_blank" rel="noopener">build.yml</a></td>
+					<td>SCPF-style branch-local selection override; not permanent acceptance.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/qualification.yml" target="_blank" rel="noopener">qualification.yml</a></td>
+					<td>Selection of primary, Extended and retired test modules.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/composition.yml" target="_blank" rel="noopener">composition.yml</a></td>
+					<td>Required operation-composition observations.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/api-concepts.yml" target="_blank" rel="noopener">api-concepts.yml</a></td>
+					<td>Public API concept hierarchy.</td>
+			</tr>
+	</tbody>
+</table>
+<p>This separation keeps the runtime package small, lets tests and documentation
+operate at the cheapest reliable boundary, and lets infrastructure owners
+change independently. Do not copy source, tests or instructions into another
+directory merely to provide a different reading view.</p>
+<h2 data-hextra-search-id="development-infrastructure">Development infrastructure<span class="hx:absolute hx:-mt-20" id="development-infrastructure"></span>
+    <a href="#development-infrastructure" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Module</th>
+					<th>Responsibility</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>common</td>
+					<td>Shared source, evidence and identity utilities.</td>
+			</tr>
+			<tr>
+					<td>verification</td>
+					<td>Test inventory, specification links, selection and developer reading records.</td>
+			</tr>
+			<tr>
+					<td>documentation</td>
+					<td>API and specification extraction and validation.</td>
+			</tr>
+			<tr>
+					<td>build</td>
+					<td>Qualification planning, test execution and evidence collection.</td>
+			</tr>
+			<tr>
+					<td>archive</td>
+					<td>Immutable accepted source snapshots and explicit historical maintenance.</td>
+			</tr>
+			<tr>
+					<td>pages</td>
+					<td>Document projection, website rendering, audits and publication.</td>
+			</tr>
+			<tr>
+					<td>ci</td>
+					<td>Software-change classification, affected-module selection and workflow dispatch.</td>
+			</tr>
+			<tr>
+					<td>merge-policy</td>
+					<td>Trusted owner authorization and exact qualification validation.</td>
+			</tr>
+	</tbody>
+</table>
+<p>The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/modules/README.md" target="_blank" rel="noopener">module instructions</a> own the detailed
+dependency graph and independent installation/test commands. Qualification
+uses the common, verification, documentation and build tools. Pages consumes
+common, verification, documentation and archive tools, not the build runner or
+a CAD session. CI classification and the merge policy remain standalone.</p>
+<p>The <a href="../workflow/#continuous-integration-ci">CI architecture</a> explains job
+flows, code ownership and why candidate execution, acceptance and publication
+are separated.</p>
+<h2 data-hextra-search-id="source-evidence-and-publication">Source, evidence and publication<span class="hx:absolute hx:-mt-20" id="source-evidence-and-publication"></span>
+    <a href="#source-evidence-and-publication" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Ref or route</th>
+					<th>Role</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>main</td>
+					<td>Reviewed stable source and trusted owner-controlled workflow entry points.</td>
+			</tr>
+			<tr>
+					<td>dev</td>
+					<td>Active source and development policy.</td>
+			</tr>
+			<tr>
+					<td>issue branches</td>
+					<td>Short-lived candidates; pull requests target the selected source lane.</td>
+			</tr>
+			<tr>
+					<td>archive/steps and snapshot/stepXXXX</td>
+					<td>Immutable accepted source; never merge this history back into active source.</td>
+			</tr>
+			<tr>
+					<td>build/main, build/dev</td>
+					<td>Qualified evidence and generated reading records, bound to source identity.</td>
+			</tr>
+			<tr>
+					<td>doc/main, doc/dev</td>
+					<td>Selected documentation inputs and their source/build identities.</td>
+			</tr>
+			<tr>
+					<td>build/test, doc/test</td>
+					<td>Shared candidate preview; not accepted evidence.</td>
+			</tr>
+			<tr>
+					<td>gh-pages</td>
+					<td>Published static website with independent stable, development and test routes.</td>
+			</tr>
+	</tbody>
+</table>
+<p>The permanent source is authoritative. Build records show what actually ran;
+the document projection selects reader inputs; the website is a presentation
+of those inputs. Do not edit generated branches as source. Ordinary changes
+do not create a new accepted snapshot. Independent lane publication allows
+development documentation to change without promoting stable source.</p>
+<p>A document may be newer than its observed test evidence. Check exact source
+and build identities before using evidence to support a decision.</p>
+<h2 data-hextra-search-id="find-the-current-engineering-information">Find the current engineering information<span class="hx:absolute hx:-mt-20" id="find-the-current-engineering-information"></span>
+    <a href="#find-the-current-engineering-information" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Question</th>
+					<th>Authoritative document</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>How is product code organized?</td>
+					<td><a href="../software/">Software architecture</a></td>
+			</tr>
+			<tr>
+					<td>How does CI select, execute and accept work?</td>
+					<td><a href="../workflow/#continuous-integration-ci">CI architecture</a></td>
+			</tr>
+			<tr>
+					<td>How is the documentation generated and published?</td>
+					<td><a href="../documentation/">Documentation architecture</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/site/README.md" target="_blank" rel="noopener">site instructions</a></td>
+			</tr>
+			<tr>
+					<td>What proves a feature works?</td>
+					<td><a href="../testing/">Test architecture</a>, <a href="../traceability/">traceability</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/docs/dhf/verification/authoring.md" target="_blank" rel="noopener">verification authoring</a></td>
+			</tr>
+			<tr>
+					<td>How do I make a change?</td>
+					<td><a href="../workflow/">Development workflow</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0f5cc57ea2c74ef18685284f07952404f7eb1595/docs/dhf/architecture/development-policy.md" target="_blank" rel="noopener">development policy</a></td>
+			</tr>
+			<tr>
+					<td>How do I find the code and tests for an API?</td>
+					<td><a href="../workflow/#discover-a-feature-before-installing-development-tools">Feature discovery</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Humans and agents use the same source documents. Start with the question,
+read the responsible document, and follow only the relevant source and test
+links. Use the generated feature records for selective lookup, not as a
+replacement for the source or a complete dependency analysis.</p>
+<p>Current architecture, specifications and policy explain the implemented
+system. <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/docs/dhf/changes" target="_blank" rel="noopener">Changes</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/0f5cc57ea2c74ef18685284f07952404f7eb1595/docs/dhf/history" target="_blank" rel="noopener">history</a> explain how it
+evolved; they are not prerequisites for understanding the current system.</p>
 
 
 
@@ -719,7 +1029,55 @@ for a change. This path is retained for existing documentation links.</p>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d5da2553a4929dd227a63d64482b821cbc51a62ba153b0979a9cf5a03ee30d2b.js" integrity="sha256-1dolU6SSndInpj1kSCuCHLxRpiuhU7CXmpz1oD7jDSs="></script>
-    <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.11b0cb51e604dd7e3f1ac9b3c5d4a9fa9d13a49020784113947a06c79d530d7d.js" integrity="sha256-EbDLUeYE3X4/GsmzxdSp&#43;p0TpJAgeEETlHoGx51TDX0="></script>
+    <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script><script defer src="/lib.py.cad.cbpf/dev/js/mermaid.min.9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820.js" integrity="sha256-m1KT/UuT7oQQENEIkUfFhdKimn&#43;WBQcNKg2NPDL5CCA=" crossorigin="anonymous"></script><script>
+  document.addEventListener("DOMContentLoaded", () => {
+    
+    document.querySelectorAll(".mermaid").forEach((el) => {
+      el.dataset.original = el.innerHTML;
+    });
+
+    
+    mermaid.initialize({ startOnLoad: false });
+
+    
+    let queue = Promise.resolve();
+    const renderVisible = () => {
+      queue = queue.then(() => {
+        const theme = document.documentElement.classList.contains("dark") ? "dark" : "default";
+        mermaid.initialize({ startOnLoad: false, theme: theme });
+        const nodes = Array.from(document.querySelectorAll(".mermaid:not([data-processed])")).filter((el) => el.offsetParent !== null);
+        if (nodes.length) return mermaid.run({ nodes }).catch(console.error);
+      });
+    };
+
+    renderVisible();
+
+    
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting && !e.target.dataset.processed)) {
+        renderVisible();
+      }
+    });
+    document.querySelectorAll(".mermaid").forEach((el) => observer.observe(el));
+
+    
+    let timeout;
+    new MutationObserver(() => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        document.querySelectorAll(".mermaid[data-processed]").forEach((el) => {
+          el.innerHTML = el.dataset.original;
+          el.removeAttribute("data-processed");
+        });
+        renderVisible();
+      }, 150);
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+  });
+</script>
+
   </body>
 </html>
