@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
+from cbpf.compilation.compiler import compile_model_source
 from cbpf.ir.configuration import ConfigurationIR
 from cbpf.ir.parameter import ParameterIR
-from cbpf.model_compiler import compile_model_source
 from cbpf.shared.diagnostics import ForgeError
 
 _SOURCE = """

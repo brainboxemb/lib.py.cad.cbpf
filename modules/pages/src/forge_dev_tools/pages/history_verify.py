@@ -5,10 +5,11 @@ import subprocess
 from pathlib import Path
 from time import perf_counter
 
-from forge_dev_tools.archive import PARKED_STEPS
+from forge_dev_tools.archive import INVESTIGATIONS, PARKED_STEPS
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs, stage
 from forge_dev_tools.pages.history_bootstrap import bootstrap_index
 from forge_dev_tools.pages.history_projection import (
+    investigation_row,
     prefetch_step_evidence,
     project_accepted_step,
 )
@@ -51,7 +52,9 @@ def verify_published_history(repo: Path, site: Path, scratch: Path, lane: str) -
         for route, revision in (("history", history), ("steps", aliases))
     }
     number = int(max(records)[4:]) + 1
-    while f"step{number:04d}" in PARKED_STEPS:
+    while f"step{number:04d}" in PARKED_STEPS or (
+        lane == "main" and f"step{number:04d}" in INVESTIGATIONS
+    ):
         number += 1
     step = f"step{number:04d}"
     projection = scratch / "projection"
@@ -68,6 +71,9 @@ def verify_published_history(repo: Path, site: Path, scratch: Path, lane: str) -
         "evidence": "c" * 40,
         "row": "Synthetic qualification | passed | 1 | 0 | 0",
     }
+    if step in INVESTIGATIONS:
+        record["source"] = INVESTIGATIONS[step].source
+        record["row"] = investigation_row(step)
     build = scratch / "render"
     render_append(site, projection, build, lane, records, record)
     delta = stage(repo, build / "public", None, "validation only")

@@ -34,8 +34,11 @@ def test_explicit_frame_support_limits(target, frame_kwargs):
 
     if target == "revolve":
         control.revolve(axis=Axis.X)
+        # S137 supports coplanar placed axes, not arbitrary 3D directions.
+        # The translated XY plane excludes Z; the oblique plane excludes X.
+        axis = Axis.Z if "origin" in frame_kwargs else Axis.X
         with pytest.raises(ForgeError) as caught:
-            explicit.revolve(axis=Axis.X)
+            explicit.revolve(axis=axis)
         assert caught.value.code == "INVALID_REVOLVE"
     elif target == "loft":
         with Sketch("Control tip", offset=12) as control_tip:

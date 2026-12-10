@@ -36,7 +36,9 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
         "revision",
         lambda ref: (BUILD if available else None) if "/build/" in ref else SOURCE,
     )
-    evidence_files = ["owner.json"] if lane == "test" else ["step0001/manifest.json"]
+    evidence_files = ["step0001/manifest.json"]
+    if lane == "test":
+        evidence_files.append("owner.json")
     monkeypatch.setattr(
         reader, "files", lambda ref: evidence_files if ref == BUILD else []
     )
@@ -55,6 +57,22 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
         lambda *args, **kwargs: False,
     )
     monkeypatch.setattr(generator, "_authoring_page", lambda *args: False)
+
+    def candidate_step(step, head, build, files, evidence, folder, *, candidate):
+        assert candidate
+        for relative in (
+            "_index.md",
+            "api/_index.md",
+            "cheatsheet/index.md",
+            "specifications/_index.md",
+        ):
+            target = folder / "steps" / step / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("---\ntitle: Reference\n---\n\nPublished content.\n")
+        return "passed | 0 | 0 | 0"
+
+    if lane == "test":
+        monkeypatch.setattr(generator, "_step", candidate_step)
     root = tmp_path / "content"
     generator.generate_lane(
         lane, root, tmp_path / "history", independent=True, include_history=False
@@ -63,10 +81,16 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
     page = (folder / "_index.md").read_text()
     assert page.count("{{< forge-home-info >}}") == 1
     assert page.count("{{< /forge-home-info >}}") == 1
-    if available and lane != "test":
+    if available:
         assert page.index("{{< /forge-routes >}}") < page.index(
             "{{< forge-home-info >}}"
         )
+        if lane == "test":
+            assert '"steps/step0001/api/"' in page
+            assert '"steps/step0001/cheatsheet/"' in page
+            assert '"steps/step0001/specifications/"' in page
+            assert "verification-matrix/" not in page
+            assert "examples/" not in page
     assert ("No PR output has been published." in page) == (
         lane == "test" and not available
     )
@@ -125,14 +149,18 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
     assert html.index("data-forge-development-warning") < html.index("forge-home-hero")
     assert "CBPF is under active development and testing." in html
     assert "production-readiness claim." in html
-    if available and lane != "test":
+    if available:
         assert html.index('class="forge-route-grid"') < html.index(
             "data-forge-home-info"
         )
     assert ("not a stable release" in html) == (lane == "test")
-    assert ('class="forge-home-actions"' in html) == (available and lane != "test")
+    assert ('class="forge-home-actions"' in html) == available
+    prefix = "steps/step0001/" if lane == "test" else ""
     for route in ("api", "cheatsheet", "examples"):
-        assert (f'href="/{route}/"' in html) == (available and lane != "test")
+        expected = available and (lane != "test" or route != "examples")
+        assert (f'href="/{prefix}{route}/"' in html) == expected
+        if lane == "test":
+            assert f'href="/{route}/"' not in html
     if available:
         assert BUILD in html and QUALIFIED in html
     elif lane == "test":

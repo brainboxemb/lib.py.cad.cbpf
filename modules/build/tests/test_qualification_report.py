@@ -88,7 +88,31 @@ def test_summary_appends_without_rewriting_original_evidence(
                 "step": "step0133",
                 "layer_status": {"backend": "passed"},
                 "result": "passed",
-            }
+                "slowest_tests": [
+                    {
+                        "layer": "backend",
+                        "test": "tests.backend::test_model[a|b]",
+                        "duration_seconds": 9.25,
+                    },
+                    {
+                        "layer": "unit",
+                        "test": "tests.unit::test_shape",
+                        "duration_seconds": 0.125,
+                    },
+                ],
+                "native_execution_plan": {"workers": 4, "reason": "Full inventory"},
+                "native_batch": {
+                    "mode": "batch",
+                    "batch_container_starts": 4,
+                    "observed_cli_launches": 8,
+                    "duration_seconds": 9.5,
+                },
+            },
+            {
+                "step": "step0134",
+                "layer_status": {"backend": "passed"},
+                "result": "passed",
+            },
         ],
     }
     original = json.dumps(summary)
@@ -102,10 +126,23 @@ def test_summary_appends_without_rewriting_original_evidence(
     observed = capsys.readouterr().out
     assert destination.read_text() == "Existing job output\n" + observed
     assert "| step0133 | not_applicable | not_applicable |" in observed
+    assert "### step0133 slowest measured test cases" in observed
+    assert "### step0134 slowest measured test cases" not in observed
+    backend = r"| backend | tests.backend::test_model[a\|b] | 9.25 |"
+    unit = "| unit | tests.unit::test_shape | 0.12 |"
+    assert backend in observed and unit in observed
+    assert observed.index(backend) < observed.index(unit)
+    assert "do not sum them as runner wall time" in observed
+    assert "CAD test execution plan: 4 workers; Full inventory" in observed
+    assert "9.5s batch elapsed time" in observed
+    assert "session wall time" not in observed
     if adopted:
         assert "Adopted qualification from run 41." in observed
         assert "Original execution: " + "a" * 40 in observed
         assert "Accepted source: " + "b" * 40 in observed
+        assert "No tests re-executed." in observed
+        assert "Original execution duration: 10.1 seconds" in observed
+        assert "Validation duration: 2.3 seconds" in observed
     else:
         assert "Adopted qualification" not in observed
     assert json.dumps(summary) == original

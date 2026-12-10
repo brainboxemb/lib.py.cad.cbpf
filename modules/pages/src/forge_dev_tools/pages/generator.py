@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+from forge_dev_tools.agent_bundle import guide_records
 from forge_dev_tools.archive import PARKED_STEPS
 from forge_dev_tools.evidence import adopted_qualification
 from forge_dev_tools.pages.api_pages import reader_routes, write_modeling_pages
@@ -138,6 +139,7 @@ class SiteGenerator:
                     ]
                 )
                 self._source.candidate_revision(int(owner["pr"]), owner["merge_sha"])
+                candidate_folder = None
                 for step in sorted(
                     {
                         path.split("/")[0]
@@ -155,6 +157,24 @@ class SiteGenerator:
                         candidate=True,
                     )
                     lines.append(f"| [{step}](steps/{step}/) | {result} |")
+                    step_folder = folder / "steps" / step
+                    if (step_folder / "api/_index.md").is_file():
+                        candidate_folder = step_folder
+                if candidate_folder is not None:
+                    lines[0:0] = reader_routes(
+                        walkthroughs=(
+                            candidate_folder / "modeling-guide/index.md"
+                        ).is_file(),
+                        authoring=False,
+                        specifications=(
+                            candidate_folder / "specifications/_index.md"
+                        ).is_file(),
+                        verification=(
+                            candidate_folder
+                            / "specifications/verification-matrix/index.md"
+                        ).is_file(),
+                        prefix=candidate_folder.relative_to(folder).as_posix() + "/",
+                    )
             else:
                 lines.extend(
                     [
@@ -346,9 +366,32 @@ class SiteGenerator:
                         developer["accepted_baseline"]["index_link"] = self._link(
                             build, "agent/evidence/index.json"
                         )
+            if head:
+                # The authored guidance is current source, not observed test data.
+                # A Markdown-only change must not require a new CAD build.
+                directories = {
+                    parent.as_posix()
+                    for path in source_files
+                    for parent in Path(path).parents
+                }
+
+                def path_kind(path: str) -> str | None:
+                    if path in source_files:
+                        return "blob"
+                    return "tree" if path in directories else None
+
+                guides = guide_records(
+                    f"{self._repo}/{head}",
+                    lambda path: self._source.read(head, path),
+                    path_kind,
+                )
+                if guides:
+                    developer["guides"] = guides
+                    developer["guidance_source_sha"] = head
             write_developer_data(data_root, lane, developer, head=head, build=build)
             lines[0:0] = [
-                "[Developer workflow](developer/) — change, review and debug the library.",
+                "[Developer documentation](developer/) — architecture, development, "
+                "tests and evidence.",
                 "",
             ]
         if latest is None:
@@ -536,7 +579,9 @@ class SiteGenerator:
                 build, step, evidence, head=head, candidate=candidate
             )
             if data is not None:
-                walkthroughs = write_modeling_pages(step_folder, data)
+                walkthroughs = write_modeling_pages(
+                    step_folder, data, compact_reference=candidate
+                )
                 if walkthroughs:
                     lines.append("- [Modeling Guide](modeling-guide/)")
                 if not candidate and self._authoring_page(step_folder, step, source):
@@ -669,10 +714,23 @@ class SiteGenerator:
         if not source:
             return False
         files = set(self._source.files(source))
-        path = f"{_source_prefix(step, files)}model-authoring.md"
-        if path not in files:
+        prefix = _source_prefix(step, files)
+        guides = [
+            path
+            for path in (
+                f"{prefix}docs/dhf/model-authoring.md",
+                f"{prefix}model-authoring.md",
+            )
+            if path in files
+        ]
+        if not guides:
             return False
-        text = self._source.read(source, path)
+        if len(guides) != 1:
+            raise ValueError("Mixed current and historical model authoring guides")
+        path = guides[0]
+        text = self._project_document_links(
+            self._source.read(source, path), source, path, files
+        )
         write_page(folder / "model-authoring/index.md", "Model Authoring Guide", text)
         return True
 

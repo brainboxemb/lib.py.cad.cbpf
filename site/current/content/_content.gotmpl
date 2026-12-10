@@ -114,7 +114,7 @@
   {{ $root := printf "%sdeveloper" $prefix }}
   {{ $candidate := eq $lane "candidate" }}
   {{ $.AddPage (dict
-    "kind" "section" "path" $root "title" "Developer workflow"
+    "kind" "section" "path" $root "title" "Developer documentation"
     "content" (dict "mediaType" "text/markdown" "value" "{{< forge-developer-home >}}")
     "params" (dict "developerLane" $lane "excludeSearch" $candidate)
   ) }}

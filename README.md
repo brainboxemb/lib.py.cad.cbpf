@@ -38,7 +38,7 @@ The repository contains one active Python package in `src/cbpf`, with tests, exa
 
 Historical steps are immutable source snapshots on `archive/steps`, tagged `snapshot/stepXXXX`; see the [legacy snapshot index](modules/archive/data/legacy-snapshots.json). Normal qualification uses only the active source. Historical maintenance is a separate operation. Stable promotion to main remains reviewed.
 
-For model authors and agents, use the [model authoring guide](model-authoring.md) and the qualified API reference for your selected revision.
+For model authors and agents, use the [model authoring guide](docs/dhf/model-authoring.md) and the qualified API reference for your selected revision.
 
 ## Consumer installation and historical maintenance
 

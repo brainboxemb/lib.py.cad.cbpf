@@ -22,7 +22,7 @@ verifications:
     owner: unit.backend
     method: Serialize the bound shell command.
     criteria:
-      - Exact native command, body and two face names match independently specified values.
+      - The solid.shell command, target body and two face names match the stated values.
       - Thickness is the named parameter, direction is inside and tangent chain is false.
   - id: VER-SC-SHELL-INVALID-BINDINGS
     verifies: [BKS-SC-SHELL-PARAMETERS]
@@ -33,10 +33,10 @@ verifications:
   - id: VER-SC-SHELL-LINEAGE
     verifies: [BKS-SC-SHELL-LINEAGE, SPEC-SHELL-FACE-LINEAGE]
     owner: unit.backend
-    method: Resolve exact source and generated faces in controlled native responses.
+    method: Resolve exact source and generated faces in controlled SolidCraft responses.
     criteria:
       - Inner floor, exterior and rim names match independent expected identities.
-      - Missing, stale, split or ambiguous lineage is rejected and an unrelated plane is not selected.
+      - A unique split descendant is accepted; missing, stale or ambiguous lineage is rejected and an unrelated plane is not selected.
   - id: VER-SC-SHELL-NATIVE-WALL-EDIT
     verifies: [SPEC-SHELL-INWARD-WALL, SPEC-SHELL-EDITABLE-THICKNESS]
     owner: integration.backend.solidcraft
@@ -49,7 +49,7 @@ verifications:
     owner: integration.backend.solidcraft
     method: Request a 40 mm inward wall on an 80 by 50 by 30 mm box.
     criteria:
-      - ForgeError is raised without an earlier successful native shell command.
+      - ForgeError is raised without an earlier successful solid.shell command.
   - id: VER-SHELL-NATIVE-FACE-SELECT
     verifies: [SPEC-SHELL-FACE-LINEAGE, BKS-SC-SHELL-LINEAGE]
     owner: integration.forge
@@ -63,11 +63,11 @@ verifications:
     method: Inspect cut geometry and sketch origins before save, after reopen and after five saved edits.
     criteria:
       - Closed body bounds and independent volume match expected material.
-      - Three sketch origins and the native text link remain correct.
+      - The three sketch origins match their supporting faces; the engraving retains its text height and font.
   - id: VER-SHELL-NATIVE-RIM
     verifies: [SPEC-SHELL-RIM-EDGE]
     owner: integration.forge
-    method: Inspect the native rear rim edge and independent pick rays across saved edits.
+    method: Inspect the selected rear rim edge and independent pick rays across saved edits.
     criteria:
       - The selected edge endpoints and outer-only rounding match expected geometry.
       - Reopened and edited bodies retain the intended rounded outer edge.
@@ -83,3 +83,12 @@ verifications:
     method: "Pattern annular posts on a shelled tray, then cut a port on the exact outer-front face; inspect exterior/rim lineage and reject split inner-floor lineage."
     criteria:
       - "Port cut and four posts retain independently calculated material volume, exact shell plane and closed bounds across wall, pitch and height edits and reopen."
+  - id: VER-SHELL-PUBLIC-EXAMPLE
+    title: Open-top tray example
+    verifies: [features.shell, SPEC-SHELL-INWARD-WALL]
+    owner: integration.forge
+    method: Execute the documented 80 by 50 by 30 mm box with a 2 mm inward wall and open top.
+    criteria:
+      - The model IR equals the committed expected IR.
+      - One closed body named Tray has volume 22112 mm³ (80 × 50 × 30 minus 76 × 46 × 28).
+      - The example writes its SolidCraft model, preview and execution evidence.

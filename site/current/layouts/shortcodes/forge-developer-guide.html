@@ -1,6 +1,14 @@
 {{ $data := index hugo.Data.forge.developer .Page.Params.developerLane }}
 {{ $guide := index $data.guides .Page.Params.guideID }}
+<p><a href="../../">Developer documentation</a> · <a href="{{ $guide.source_link }}">Authoritative source</a></p>
+{{ with $data.guidance_source_sha }}
+<p>Guidance revision: <code>{{ . }}</code>.{{ if $data.candidate }} Candidate preview; not an accepted release.{{ end }}</p>
+{{ else }}
 {{ partial "forge/developer-provenance.html" $data }}
-<p><a href="../../">Developer workflow</a> · <a href="{{ $guide.source_link }}">Authoritative guidance</a></p>
+{{ end }}
 {{ $body := replaceRE "(?m)^# [^\n]+\n" "" $guide.markdown 1 }}
+{{/* Render links to the same current authored guides inside this site. */}}
+{{ range $key, $record := $data.guides }}
+  {{ $body = replace $body $record.source_link (printf "../%s/" $key) }}
+{{ end }}
 {{ .Page.RenderString (dict "display" "block") $body }}

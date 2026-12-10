@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main, dev]
     paths:
+      - "modules/archive/src/forge_dev_tools/archive.py"
       - "modules/pages/src/forge_dev_tools/pages/history_*.py"
       - "modules/pages/src/forge_dev_tools/pages/evidence_fetch.py"
       - "modules/pages/src/forge_dev_tools/pages/publish.py"
@@ -20,12 +21,12 @@ on:
         options: [dev, main]
         default: dev
       mode:
-        description: Append accepted step, bootstrap existing index, or validate read-only
+        description: Append archived step, bootstrap existing index, or validate read-only
         type: choice
         options: [append, bootstrap, validate]
         default: append
       step:
-        description: Accepted snapshot step (required for append)
+        description: Archived snapshot step (required for append)
         type: string
         required: false
 
@@ -62,7 +63,7 @@ jobs:
           extended: true
       - name: Install external history dependencies
         run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
-      - name: Render only the selected accepted step and overview
+      - name: Render only the selected archived step and overview
         env:
           LANE: ${{ inputs.lane }}
           STEP: ${{ inputs.step }}

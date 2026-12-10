@@ -193,6 +193,13 @@ def parse_owner_request(body: str) -> Dispatch:
             {"operation": match[1], "step": match[2]},
             "Explicit historical maintenance requested.",
         )
+    if match := re.fullmatch(r"/build dev archive ([0-9a-f]{40}) ([0-9a-f]{40})", body):
+        return Dispatch(
+            "ci.yml",
+            "dev",
+            {"mode": "archive", "source_sha": match[1], "evidence_sha": match[2]},
+            "Explicit archive recovery requested for immutable source and evidence.",
+        )
     if body == "/build main qualification":
         return Dispatch(
             "ci.yml",

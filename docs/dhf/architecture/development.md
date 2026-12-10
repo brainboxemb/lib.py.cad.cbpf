@@ -6,12 +6,60 @@ applicable [development policy](development-policy.md) once per relevant
 context, not every file for every task. Confirm branch, source SHA,
 current issue, approved delta and test owner before editing.
 
+## Discover a feature before installing development tools
+
+For a read-only question, do not clone the full repository, install Python
+packages, run the qualification runner or start SolidCraft just to find an
+API or its tests. A human can use the existing website's API and specification
+views. An agent can read the same generated relationships as ordinary files.
+
+1. Read the active source revision's [AGENTS.md](../../../AGENTS.md) and
+   the applicable development policy. An agent with GitHub file access can
+   read these files without a checkout.
+2. Resolve `doc/dev` to an exact commit and read its
+   [manifest.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/manifest.json).
+   Compare `agent.source_sha` to the intended source revision and check
+   the live source tip before editing. A stale record is advisory; inspect
+   current authoritative files if identities differ.
+3. For a known API, fetch its feature record directly, for example
+   [agent/api/primitives3d/box.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/agent/api/primitives3d/box.json).
+   Otherwise read the small
+   [agent/index.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/agent/index.json)
+   and the relevant category index. Follow the optional details record
+   only if needed. Read these records from the same pinned document commit.
+4. Read only the indicated source/test files and, if required, the
+   observed per-test evidence record. Resolve retained raw evidence paths
+   using `agent.build_sha` from the projection manifest. Do not equate
+   an API relationship with execution evidence or complete impact coverage.
+5. For editing and test execution, prepare the applicable development
+   environment below. Read the actual affected implementation and
+   assertions; the generated reading plan is not a substitute.
+
+The underlying records already belong to build output under
+`build/dev:agent/`. The current document projection copies that same
+Git subtree; it does not create another agent database. A direct file
+read from either branch retrieves the same agent payload at matching
+revisions. The document projection groups reader inputs and provides
+their source/build identities; it avoids bulk transfer of build history.
+
+The selective records avoid requiring a full checkout for a read-only
+lookup. Their file sizes do not establish model token or monetary savings.
+The measured file comparison and research limits are retained in the
+[engineering record](../changes/0395-i057-agent-discovery-costs.md);
+no independent cross-agent benchmark has been completed.
+
+This route is vendor-independent. Any agent with ordinary GitHub or
+file access can follow it, subject to its permissions. Read the
+canonical AGENTS.md explicitly when an agent does not load it automatically.
+Do not duplicate repository policy in vendor-specific instruction files.
+
 ## Setup
 
 Prerequisites: a clean active-root checkout, Git, Python 3.12 and a fresh
 activated virtual environment (create it with python -m venv .venv, then
 activate it for your shell). Docker and the pinned runtime in
-[runtime.yml](../../../runtime.yml) are needed only for native execution.
+[ci.yml](../../../ci.yml) are needed only for SolidCraft
+integration tests and model execution.
 For local development, the explicit installed-tooling route remains available
 in one command:
 
@@ -49,91 +97,308 @@ Read the [functional specification](../specifications/primitives3d/box.yml),
 [BoxIR](../../../src/cbpf/ir/primitives3d/box.py) and
 [shared dimension validation](../../../src/cbpf/ir/dimensions.py).
 The validator is shared, so the Box test is not a complete impact proof.
-The [existing unit test](../../../tests/unit/test_box.py) checks all
-three axes at both boundaries. Native geometry is a different obligation.
+The [frontend test](../../../tests/unit/frontend/test_box.py) and
+[direct IR test](../../../tests/unit/ir/test_box_dimensions.py) check all
+three axes independently. Measured SolidCraft geometry is a different obligation.
+
+### Find the test file from an API change
+
+Start with the generated [Box feature record](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/agent/api/primitives3d/box.json).
+Its API ID, implementation location, specification clauses, verification
+criteria and test entries identify the owning source file and function.
+Read the [projection manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/manifest.json)
+at the same revision and match the agent source SHA to the checkout.
+The feature record contains source declarations, not executed results.
+
+For an impact query, use a retained complete qualification evidence
+directory. For example, from a prepared active checkout with S136 evidence
+at `build/step0136`:
+
+~~~sh
+python -m forge_dev_tools.verification_impact --evidence build/step0136 --id primitives3d.box
+python -m forge_dev_tools.verification_impact --evidence build/step0136 --id SPEC-BOX-DIMENSIONS
+~~~
+
+Use the current step and evidence directory, not an arbitrary older build.
+Check the manifest source revision against the source under review.
+If the evidence was adopted after a squash merge, the adoption receipt
+binds the tested revision and tree to the accepted revision. Do not mix
+files from separate runs.
+
+The Box API query returns the following seven test functions in six files
+on the accepted I055 baseline. The narrower dimensions query makes the
+public and direct IR rejection matrices explicit (30 cases each).
+
+| Changed behavior to review | Existing test file | Test function | Box API relationship |
+| --- | --- | --- | --- |
+| Public construction and dimension validation | [test_box.py](../../../tests/unit/frontend/test_box.py) | `test_box_intent`, `test_invalid_dimensions` | Explicit |
+| Direct IR dimension validation | [test_box_dimensions.py](../../../tests/unit/ir/test_box_dimensions.py) | `test_invalid_dimensions` | Family-related |
+| Anchor selection | [test_anchors.py](../../../tests/unit/frontend/test_anchors.py) | `test_all_named_anchors_and_compositions` | Family-related |
+| SolidCraft command translation | [test_translation.py](../../../tests/unit/backend/test_translation.py) | `test_box_translation` | Family-related |
+| Measured SolidCraft geometry | [test_adapter_box.py](../../../tests/integration/backend/solidcraft/test_adapter_box.py) | `test_adapter_box_geometry` | Family-related |
+| Saved bottom-anchor parameter edits | [test_parametric_placement_native.py](../../../tests/native_legacy/test_parametric_placement_native.py) | `test_unmodified_consumer_bottom_box` | Family-related |
+
+A new public dimension rejection belongs in the existing frontend test
+file; a change to the shared dimension rule also needs direct IR coverage.
+For a regression fix that restores the current specification, retain the
+existing expected result and add a missing case if necessary. Only change
+an expected result when an approved change alters the required behavior.
+Other affected tests may need to run without any source edit.
+
+The query also accepts an exact repository-relative implementation path
+with `--source`. It cannot establish complete transitive impact through
+shared validators, backend dependencies or unlinked tests. Review the
+actual callers of shared code and the independent expectations; an unmapped
+file is not evidence that no test is affected. The returned list is advisory
+and never replaces the complete Ready qualification.
 
 ### Targeted feedback
 
 In the prepared environment, run the exact module:
 
 ```sh
-python -m pytest -q tests/unit/test_box.py
+python -m pytest -q tests/unit/frontend/test_box.py tests/unit/ir/test_box_dimensions.py
 ```
 
 Expect passing cases for the literal intent and rejection matrix.
 For a regression, observe the failure before repair and the same test
 passing afterward. Do not change the expected result to make CI green.
 
+## Continuous integration (CI)
+
+The workflow files define when work runs and which permissions it receives.
+The Python modules define the work itself. The current development lane is
+DEV; MAIN contains the reviewed stable source and the trusted merge and
+publication entry points. A pull request cannot publish accepted evidence.
+
+<a id="from-change-to-integration"></a>
+
 ### PR integration lifecycle
 
-Ordinary changes integrate through an issue branch into DEV. Stable
-promotion (DEV → MAIN) and synchronization (MAIN → DEV) use the same
-draft/ready acceptance stages. A functional milestone is independent of
-PR integration; only an intentional active-step change requests archive
-acceptance, as specified by Change 0319.
-
-| Stage | Checks and outcome |
-| --- | --- |
-| Draft opened or updated | Ordinary Markdown-only changes skip software qualification. Software changes receive light `static`, `unit`, `docs` feedback by default, without native CAD. Affected infrastructure modules and reverse dependencies are checked independently. |
-| Draft with explicit request | A valid temporary-branch `build.yml` selects additional or targeted checks; an explicit all-layer request deliberately runs every primary model. Permanent MAIN/DEV source lanes ignore old issue requests and use light feedback. |
-| Ready for review | Classify the complete proposed change, not only the latest commit. Markdown-only changes need the successful classification job; software changes require the complete active qualification configured in `ci.yml`. |
-| Merge | Use the owner-authorized repository policy. The required `qualify-read-only` job must succeed for the current PR head/base and tested merge tree. Wait for the current Ready acceptance result; an ordinary draft pass is exploratory, not acceptance. |
-| Permanent MAIN/DEV integration | The trusted merge command dispatches qualification for software changes (permanent pushes also qualify). The same active scope is required; eligible ordinary DEV integrations may validate and adopt the original Ready evidence after the trusted policy rollout. Otherwise execute a fresh qualification. Ordinary integration publishes under `current/`; only an intentional milestone transition can request historical acceptance. Markdown-only integration skips software qualification. |
-
-```text
-Draft --> light feedback / explicit request
-                 |
-                 v
-Ready --> classify complete PR --> exact acceptance
-                                  |           |
-                             reuse valid   execute checks
-                                  |           |
-                                  +-----+-----+
-                                        |
-                                 owner /merge
-                                        |
-                             permanent qualification
-                                        |
-                             publish current evidence
-                             or accept new milestone
+```mermaid
+flowchart TD
+    A["Open or update pull request"] --> B["Validate branch roles and classify complete change"]
+    B --> C{"Software or executable contract changed?"}
+    C -- No --> D["Required classification check"]
+    C -- Yes --> E{"Draft?"}
+    E -- Yes --> F["Source checks or explicit focused request"]
+    E -- No --> G["Complete active qualification"]
+    F --> H["Mark Ready"]
+    H --> B
+    G --> I{"Current head, base and tested tree pass?"}
+    I -- No --> A
+    I -- Yes --> J["Owner /merge"]
+    D --> J
+    J --> K["Integrate into permanent lane"]
+    K --> V{"Software change?"}
+    V -- No --> T["Keep existing qualification evidence and snapshots"]
+    V -- Yes --> L["Validate reusable evidence or execute qualification"]
+    L --> M["Publish current evidence"]
+    M --> N{"New accepted DEV milestone?"}
+    N -- Yes --> O["Archive exact qualified source"]
+    N -- No --> P["Keep existing snapshots"]
+    M --> Q["Request independent Extended qualification"]
+    T --> W["Request Pages separately after owner merge"]
+    W --> U["Refresh documentation"]
+    O --> U
+    P --> U
 ```
 
-The required check is owned by `ci.yml / qualify-read-only`. Independent
-module, Pages and Extended results retain their own purposes; Pages and
-Extended are not merge prerequisites. Independent module results must
-still be reviewed for the affected scope. See the [merge policy](development-policy.md#merge-policy--maintainer-directed-2026-12-05)
-for authorization, freshness and required checks.
+Draft feedback is not acceptance. Ready software changes require every
+configured layer. The merge policy requires a successful
+`ci.yml / qualify-read-only` check for the current PR head, base and tested
+merge tree. Only the owner may request integration. Historical maintenance,
+Pages, and Extended qualification are not substitutes for this required
+check. Independent module checks must still be reviewed for the affected
+scope. Read the [merge policy](development-policy.md#merge-policy--maintainer-directed-2026-12-05)
+for exact authorization and freshness rules.
 
-**Evidence reuse.** On an unchanged draft-to-ready transition, existing
-complete trusted qualification may be reused after verifying the exact
-PR/head/base, tested source/tree, prior run and artifact digest, full
-check/inventory coverage, current installed environment and native runtime.
-A missing, incomplete, failed or mismatched candidate falls back to actual
-qualification. A light or targeted pass is not full acceptance evidence.
-An administrative status change alone does not require rerunning identical
-qualified tests. The receipt records the original run and current validation.
-**Permanent evidence adoption (I004, Change 0323).** The initial supported
-route is a fresh, complete Ready execution followed by an ordinary
-same-repository issue-to-DEV squash with unchanged active milestone.
-The trusted default-branch merge policy retains an optional binding
-from the actual primary run and artifact to the verified accepted commit.
-The existing permanent dispatch passes that binding to the existing runner.
-A successful adoption revalidates exact Git tree and parent identity,
-original artifact contents and full check plan, actual installed interpreter
-environments and native runtime. Only the specifically proven workflow SHA
-transition is allowed; changed kernel, packages or runtime require a fresh
-qualification. The current published step includes adoption.json; original
-observations retain their execution SHA and bytes. Readers distinguish
-adopted applicability from actual execution and stale evidence. No snapshot
-acceptance, promotion, direct push, resolved merge or chained reuse is
-eligible in this first scope. Failure to obtain or validate the binding
-falls back to fresh qualification; no new workflow or weaker gate.
+Markdown-only changes use branch and change-classification checks, but skip
+software qualification and accepted evidence publication.
 
-Deployment requires the reviewed MAIN policy and current Pages renderer
-to support this contract. A DEV-only implementation must not be reported
-as live adoption. Original summary and all original step files are retained
-in the qualification artifact; durable current publication preserves the
-original step files plus the explicit adoption receipt.
+- **Owner merge:** the trusted MAIN merge policy does not dispatch CI for a
+  Markdown-only merge. To publish current documentation, the owner can use
+  `/history current dev` (or `main`) on an issue. This runs Pages, not CAD.
+- **CI push route:** when CI receives a permanent-lane push containing only
+  Markdown changes, DEV refreshes the developer reading surface and requests
+  Pages; MAIN requests Pages directly.
+- **Software changes:** publish current evidence only after successful
+  permanent qualification or validated reuse. Stable history publication
+  is separate, for a newly promoted milestone.
+
+The diagram follows the owner-merge route. Explicit maintenance and archive
+recovery are not shown. A Pages refresh can publish current controlled text
+while retaining older generated test records. Read the projection's source
+identity and stale flag before treating a record as current.
+
+| Workflow | Purpose | Writes |
+| --- | --- | --- |
+| [ci.yml](../../../.github/workflows/ci.yml) | Candidate checks, affected-module tests, permanent qualification, archive request | Permanent evidence and accepted archive only on trusted routes |
+| [merge-policy.yml](../../../.github/workflows/merge-policy.yml) | Owner commands, exact qualification validation, integration and temporary branch retirement | Reviewed source refs and explicit workflow requests |
+| [extended-models.yml](../../../.github/workflows/extended-models.yml) | Separately selected expensive regression tests | Extended evidence, not primary acceptance |
+| [pages.yml](../../../.github/workflows/pages.yml) | Render qualified current documentation and isolated PR previews | Documentation/site refs; no CAD execution |
+| [history.yml](../../../.github/workflows/history.yml) | Append one archived milestone to the published history | History pages only |
+| [maintenance.yml](../../../.github/workflows/maintenance.yml) | Explicit historical verification, requalification or publication; developer diagnostics | Only the requested maintenance scope |
+| [branch-cleanup.yml](../../../.github/workflows/branch-cleanup.yml) | Owner requests conservative cleanup or explicit exact-SHA retirement of individually reviewed superseded branches | Same shared released tool; preserves active and permanent refs; unique work is never retired automatically |
+| [pr-claim-change.yml](../../../.github/workflows/pr-claim-change.yml) | Control the shared PR preview slot | Preview claim administration |
+
+### CI implementation and ownership
+
+The existing [SCPF project configuration](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/main/ci.yml)
+and its [qualified library template](https://github.com/brainboxemb/template.cad.library/tree/e9fb95cd22cb574d615d0bf9a8115c30bbac7ddf)
+are the reference for separating permanent CI configuration from branch-local
+build selection. SolidCraft image/version are read from the same
+`runtimes.solidcraft` mapping; the CBPF host path grants are an extension of
+that runtime role. The shared [configuration reader](../../../modules/common/src/forge_dev_tools/layout.py)
+retains the original format only when reading historical snapshots. No new
+workflow or alternate configuration file is needed.
+
+Workflow YAML owns events, permissions, job dependencies and artifact
+transport. Shared actions perform the same classification and qualification
+entry steps for candidate and permanent jobs. Python owns the decisions
+and execution so they can be exercised independently of GitHub Actions.
+
+| Workflow or job | Implementation and responsibility |
+| --- | --- |
+| `ci.yml / qualify-read-only` | [Branch validation and qualification reuse](../../../modules/merge-policy/src/forge_dev_merge_policy/merge.py), [software-changes action](../../../.github/actions/software-changes/action.yml) and [qualify action](../../../.github/actions/qualify/action.yml). Candidate checks have no write permission for accepted evidence. |
+| Software change classification | [classify.py](../../../modules/ci/src/forge_dev_ci/classify.py) verifies the PR comparison and identifies Markdown-only changes; Ready always uses the complete candidate diff. |
+| `module-select`, `module-tests` | [module_selection.py](../../../modules/ci/src/forge_dev_ci/module_selection.py) resolves affected owners and reverse dependencies; [CI workflow helpers](../../../modules/ci/src/forge_dev_ci/workflow.py) install and test each selected module. Independent jobs continue even if another fails. |
+| Qualification entry | [workflow.py](../../../modules/build/src/forge_dev_tools/workflow.py) translates workflow inputs into the existing runner arguments; [selection.py](../../../modules/build/src/forge_dev_tools/selection.py) resolves valid scope and order. |
+| Qualification execution | [runner.py](../../../modules/build/src/forge_dev_tools/runner.py) coordinates the run; [qualification_plan.py](../../../modules/build/src/forge_dev_tools/qualification_plan.py) defines check dependencies; [checks.py](../../../modules/build/src/forge_dev_tools/checks.py) executes checks and captures outcomes. |
+| Environments and SolidCraft execution | [qualification_environment.py](../../../modules/build/src/forge_dev_tools/qualification_environment.py), [runtime.py](../../../modules/build/src/forge_dev_tools/runtime.py), [model_collections.py](../../../modules/build/src/forge_dev_tools/model_collections.py) and [native_parallel.py](../../../modules/build/src/forge_dev_tools/native_parallel.py) prepare the required environments, collect and run independent CAD cases. |
+| `qualify-and-publish` | The same qualification action, plus [publish_evidence.py](../../../modules/build/src/forge_dev_tools/publish_evidence.py) for permanent evidence. Invalid adoption candidates fall back to fresh qualification. |
+| `archive-accepted` | [archive_workflow.py](../../../modules/archive/src/forge_dev_tools/archive_workflow.py) verifies source and evidence identities, appends the accepted snapshot and requests history publication. |
+| `publish-agent`, `request-dev-pages` | [publish_agent.py](../../../modules/verification/src/forge_dev_tools/publish_agent.py) refreshes the generated reading records; [CI workflow helpers](../../../modules/ci/src/forge_dev_ci/workflow.py) request Pages independently. |
+| `extended-models.yml` | [extended_workflow.py](../../../modules/build/src/forge_dev_tools/extended_workflow.py) and the existing runner handle Extended evidence separately from primary acceptance. |
+| `merge-policy.yml` | [merge.py](../../../modules/merge-policy/src/forge_dev_merge_policy/merge.py) verifies owner, branch roles, exact checks and integration; trusted MAIN owns the actual merge route. |
+| `pages.yml` | [lane_workflow.py](../../../modules/pages/src/forge_dev_tools/pages/lane_workflow.py) and [test_lane.py](../../../modules/pages/src/forge_dev_tools/pages/test_lane.py) coordinate source/evidence selection, read-only rendering and trusted publication. |
+| `history.yml` | [history_update.py](../../../modules/pages/src/forge_dev_tools/pages/history_update.py) prepares and appends the requested accepted milestone separately. |
+| `maintenance.yml` | [maintenance_workflow.py](../../../modules/archive/src/forge_dev_tools/maintenance_workflow.py) handles explicit historical maintenance; the build module owns developer diagnostics. |
+
+The separation is intentional:
+
+- Candidate jobs use read-only repository permissions because a candidate
+  checkout may execute unreviewed code. Only trusted integration and
+  publication jobs advance permanent refs.
+- Independent module feedback has its own dependency closure. It avoids
+  installing the product or starting CAD for tooling-only tests.
+- Fail-fast and parallel execution are separate decisions: stop dispatching
+  new dependent work after failure without serializing independent checks.
+- Exact-tree adoption avoids duplicate expensive qualification only when
+  evidence identity and complete test scope are proven.
+- Extended regression, Pages rendering and historical maintenance have
+  independent execution paths. They cannot substitute for primary acceptance
+  and should not hold it up.
+
+### Publication flow
+
+```mermaid
+flowchart TD
+    Q["Permanent qualification or validated adoption"] --> E["Publish evidence to build lane"]
+    E --> X["Request Extended independently"]
+    E -->|DEV| A{"New accepted milestone?"}
+    A -->|Yes| H["Archive verified source and request history append"]
+    A -->|No| R["Keep existing archive"]
+    H --> B["Refresh DEV agent records"]
+    R --> B
+    B --> P["Request DEV Pages"]
+    E -->|MAIN| S["Request MAIN Pages"]
+    P --> D["Generate document projection from pinned inputs"]
+    S --> D
+    D --> V["Trusted publish document lane"]
+    V --> L["Read-only render and validate static HTML"]
+    L --> W["Trusted publish selected website lane"]
+```
+
+The DEV Pages request waits for the agent producer to settle but a failed
+agent refresh does not block publication after successful software
+qualification. A Markdown-only owner merge can request Pages without
+requalifying CAD. The website may show older generated evidence; the
+projection records its source identity and stale state. The TEST preview
+has a separate claim and candidate identity. See the [site instructions](../../../site/README.md)
+for exact publication and recovery procedures.
+
+### Qualification execution
+
+```mermaid
+flowchart TD
+    A["ci.yml: step and required layers"] --> B["Build module resolves check plan"]
+    R["build.yml: optional draft-only selection"] -.-> B
+    S["qualification.yml: primary / Extended / retired"] --> B
+    B --> C["Lint, format, API and architecture checks"]
+    B --> D["Prepare development environment and run unit tests"]
+    B --> E["Clean installation and source integration"]
+    C --> F{"All selected prerequisite checks pass?"}
+    D --> F
+    E --> F
+    F -- No --> X["Record failure; do not start SolidCraft"]
+    F -- Yes --> G["Verify pinned runtime from ci.yml"]
+    G --> H["Collect and select SolidCraft integration cases"]
+    H --> I["Primary workers execute independent cases"]
+    I --> J["Collect JUnit, measured geometry and command traces"]
+    J --> K["Check composition and documentation evidence"]
+    K --> L["Manifest: exact revision, scope and outcomes"]
+    X --> L
+```
+
+This diagram groups checks by dependency, not by a rigid serial schedule.
+The [qualification plan](../../../modules/build/src/forge_dev_tools/qualification_plan.py)
+defines the exact prerequisites and overlap. The runner records that plan
+and every actual check result. Source-only runs do not initialize SolidCraft.
+Full hosted primary runs normally use four workers; focused path requests
+and Extended use one. The worker count does not define coverage.
+
+Independent infrastructure module tests are selected from the complete PR
+diff and declared dependencies. They run in their own environments in
+parallel with primary feedback, not in place of it.
+
+| Input | Meaning |
+| --- | --- |
+| [ci.yml](../../../ci.yml) | Active milestone, required layers, execution priority and pinned runtime roles |
+| [build.yml](../../../build.yml) | Explicit temporary-branch feedback request; ignored for Ready/permanent acceptance |
+| [qualification.yml](../../../qualification.yml) | Complete, disjoint SolidCraft integration module scopes |
+| [composition.yml](../../../composition.yml) | Required operation-composition observations |
+| [Test architecture](testing.md) | Test ownership and acceptance expectations |
+| [Traceability](traceability.md) | How specification, test and observed result are connected |
+
+### Publication and evidence reuse
+
+Pages reads existing evidence; rendering a page does not execute a CAD model.
+Only a deliberate accepted milestone or explicit recovery creates an archive.
+Ordinary archiving does not reconstruct research steps or chain history
+requests.
+
+| Reuse route | When reuse is allowed | Evidence |
+| --- | --- | --- |
+| Draft to Ready | Complete qualification already passed for the same PR, head, base and tested tree | Original run and current validation receipt |
+| Ready to integrated DEV | Fresh, complete Ready execution followed by an ordinary same-repository issue-to-DEV squash with unchanged active milestone | Original qualification files plus `adoption.json` |
+
+Both routes check the original run and artifact digest, full check and test
+inventory, installed interpreter environments and SolidCraft runtime.
+A missing, incomplete, failed or mismatched candidate requires a fresh
+qualification. A focused draft result is never full acceptance evidence.
+
+Permanent reuse additionally verifies the exact Git tree
+and parent identity and permits only the proven workflow revision transition.
+It is not available for snapshot acceptance, promotion, direct pushes,
+resolved merges or chained reuse. The trusted MAIN merge policy must supply
+the verified binding and the Pages renderer must support the receipt; a
+DEV-only implementation is not sufficient. Changed kernel, packages or
+runtime require fresh qualification. Original step files and execution
+identities remain unchanged.
+
+**Read the two source identities separately.** The original manifest identifies
+the revision that actually ran the tests. The adoption receipt identifies
+the integrated revision to which that evidence applies. Do not rewrite the
+original result or report validation duration as a full test run.
+
+For a measured example, one [Ready run](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48393512897)
+executed 2,934 tests in 232.213 seconds. Its [permanent validation](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48394568150)
+accepted the identical tree in 27.967 seconds with zero test executions.
+This compares two different operations, not a before/after runner benchmark.
+The [original manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4933b7fac4a98db79085fc9b7df1f7f00a2abefb/current/step0136/manifest.json)
+and [adoption receipt](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4933b7fac4a98db79085fc9b7df1f7f00a2abefb/current/step0136/adoption.json)
+retain their distinct identities.
 
 ### Qualification order
 
@@ -149,7 +414,7 @@ steps:
 
 The runner places required setup before its consumers. When static
 leads, lint and format run before installation. Source documentation
-generation and API contract tests run at the docs priority, before native
+generation and API contract tests run at the docs priority, before SolidCraft
 runtime preparation. Observed documentation generation and validation
 remain after the selected evidence producers. Backend must follow all
 other selected layers; a backend-only exploratory request is valid.
@@ -165,13 +430,13 @@ An ordinary draft PR needs no branch-local `build.yml`. A temporary branch
 may explicitly request additional layers; inherited requests are ignored
 only when proven to be unchanged from the base. Invalid or unproven
 temporary-branch requests fail closed. Ready acceptance uses `ci.yml`,
-not the exploratory override. Full batch native runs use the existing
+not the exploratory override. Full SolidCraft test batches use the existing
 parallel workers regardless of failure strategy.
 Independent clean-environment setup, installation and modern tooling checks
 also overlap under either strategy. Fail-fast stops dispatching after an
 observed failure; already dispatched independent commands finish and retain
 their actual results. Continue-on-error runs independent checks and blocks
-unmet dependencies. Native execution still waits for the required source
+unmet dependencies. SolidCraft execution still waits for the required source
 checks to pass.
 
 ```sh
@@ -223,8 +488,8 @@ python -m forge_dev_tools --layer docs
 ```
 
 Expected: source contract generation passes without SolidCraft. The
-static layer separately runs active API-contract tests. This is not a
-native evidence validation.
+static layer separately runs active API-contract tests. This does not
+validate measured SolidCraft geometry.
 
 ### Verify and review
 
@@ -232,10 +497,10 @@ native evidence validation.
 python -m forge_dev_tools --active-step
 ```
 
-Full local qualification includes native execution and requires Docker
-with the configured runtime available. The final acceptance authority is
+Full local qualification includes SolidCraft integration tests and requires
+Docker with the configured runtime available. The final acceptance authority is
 the exact-head/current-base CI and owner-authorized merge policy, not a
-local pass. An unavailable runtime is a blocker for native claims.
+local pass. An unavailable runtime prevents verification of SolidCraft geometry.
 
 Done means the approved delta and non-scope are reflected in the diff,
 relevant existing tests and any new independent regression pass, required
@@ -254,8 +519,8 @@ python -m cbpf examples/parametric_bottom_box/model.py --error-format json
 
 Standard output is neutral model IR JSON; structured diagnostics use
 standard error and a nonzero exit code. This verifies authoring/intent,
-not native geometry. Inspect dimensions, parameter dependencies, anchor
-and root identity before starting the runtime. Never execute an untrusted
+not measured SolidCraft geometry. Inspect dimensions, parameter dependencies,
+anchor and root identity before starting the runtime. Never execute an untrusted
 Python model as part of this workflow.
 
 ## Load reusable model files
@@ -270,7 +535,7 @@ python -m cbpf models/assemblies/hub75-display2/cbpf/model.py --import-path "mod
 The model must use the actual reusable module filenames. The corresponding
 Python API is `Forge.set_import_paths([...])` before `load_model` or
 `load_file_model`. For loader-only changes, use the existing unit loader
-and source integration tests first; native CAD is not needed to prove
+and source integration tests first; SolidCraft is not needed to prove
 Python import resolution.
 
 ## Probe an arbitrary trusted model
@@ -282,7 +547,7 @@ IR and exploratory diagnostics in a new directory, run:
 python -m forge_dev_tools.model_probe examples/parametric_bottom_box/model.py --out build/developer/box-intent
 ```
 
-For native execution and independent measurement, use the same probe with
+For SolidCraft execution and independent measurement, use the same probe with
 the configured runtime (Docker required):
 
 ```sh
@@ -292,11 +557,11 @@ python -m forge_dev_tools.model_probe examples/parametric_bottom_box/model.py --
 Read probe.json first: mode, result, stage, source and model identity, actual
 runtime launches and artifact digests. ir.json is authored intent;
 execution.json identifies observed execution; measurements.json reports
-native geometry. Start with trace-index.json for actual tool names, commands,
-small argument objects, response positions and error previews. It indexes
+measured SolidCraft geometry. Start with trace-index.json for actual tool
+names, commands, small argument objects, response positions and error previews. It indexes
 session.json (the complete protocol trace) without duplicating screenshots or
-large payloads. Reply presence does not establish geometric success. Native stderr and error.log/diagnostic.json
-explain failures when available. The optional design and image are in
+large payloads. Reply presence does not establish geometric success.
+SolidCraft stderr and error.log/diagnostic.json explain failures when available. The optional design and image are in
 examples/model/model.sc and model.png. Omit --save and --screenshot if not
 needed. Source-only runs never start CAD, and an invalid model fails before
 runtime setup. Each run uses a new evidence directory; trusted Python is
@@ -305,7 +570,7 @@ reproducibility closure. Completed means the requested observation
 succeeded, not that any specification is verified. For a regression,
 record independent expected values in a test and use the exact test route.
 
-## Reproduce one native test
+## Reproduce one SolidCraft test
 
 After setup, with Docker available, select an exact node from the
 generated test record or a matching JUnit report:
@@ -317,17 +582,17 @@ python -m forge_dev_tools.native_case tests/integration/backend/solidcraft/test_
 Use a new output directory for each run. Quote node IDs with brackets
 for parameterized cases; the runner refuses expanded selections,
 unmapped/retired tests and existing output. It verifies the configured
-runtime, then uses the existing native test fixture and records the
+runtime, then uses the existing SolidCraft test fixture and records the
 actual execution and trace. Inspect reproduction.json, case.log,
 tests/backend.xml, runtime.json, the listed trace-index files and their raw
 artifact paths. The
 result remains exploratory even if clean and passed. A dirty checkout
-is allowed but marked; no native pass is claimed without an observed
+is allowed but marked; no SolidCraft test pass is claimed without an observed
 CLI launch. This pilot is separate from full qualification.
 
 ## Other task entry points
 
-These use the existing authorities; the modify/fix and native reproduction routes above are
+These use the existing authorities; the modify/fix and SolidCraft reproduction routes above are
 the operational pilot. The others are not yet independently demonstrated.
 
 | Task | Start with | Completion / limit |
@@ -336,33 +601,42 @@ the operational pilot. The others are not yet independently demonstrated.
 | Internal refactor | Architecture owner, current callers and affected tests | Preserve public behavior; no new contract IDs by default |
 | Experiment / probe | Trusted model and model-probe command above | Inspect intent, commands and measurement; not acceptance |
 | Add or modify test | [Test architecture](testing.md) and existing test source | Independent expectation, correct owner, targeted proof |
-| Debug native failure | Exact test node, matching report and available trace | Use the exact native reproduction route above; inspect report and trace |
+| Debug SolidCraft failure | Exact test node, matching report and available trace | Use the exact SolidCraft reproduction route above; inspect report and trace |
 | Verify or review | Approved delta, exact diff and evidence | Apply completion rules above; distinguish historical evidence |
-
-For generated reference and case lookup, open agent/index.json on
-build/dev and check its source SHA. For stale context, read the current
-source directly. Do not load the complete generated site data.
 
 ### Published baseline versus current source
 
-On the permanent build branch, agent/index.json links evidence/index.json
-when baseline navigation has been generated. For a known TEST ID, open
-`evidence/tests/<TEST-ID lowercase>.json` directly; prefix indexes are
-only for discovery. Read the selected record and
-the indicated report or trace in the same pinned build revision. The source
-SHA in a baseline record belongs to the actual historical execution, not
-the current developer context. An absent trace is not reconstructed; use
-the native reproduction command for fresh evidence. Source-only previews
-do not contain observed evidence. A baseline from another revision is not
-a current pass, even when only documentation or tooling changed.
+1. Open the [DEV projection manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/manifest.json)
+   and the [developer index](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/agent/index.json)
+   at the same documentation revision. Check the source SHA and stale flag
+   against the source under review.
+2. Follow the relevant API or test record. Source records describe the
+   intended behavior and declared tests; they are not observed results.
+3. For observed results, open [agent/evidence/index.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/agent/evidence/index.json).
+   For a known TEST ID, use `agent/evidence/tests/<TEST-ID lowercase>.json`
+   on the same documentation revision. Prefix indexes are only for discovery.
+4. Follow the report or trace path from the record at the exact
+   `agent.build_sha` named by the projection manifest. Raw evidence paths
+   are relative to that build revision, not the documentation branch.
 
-## Scoped native installed fonts (SolidCraft 0.57.0)
+| Evidence relationship | Interpretation |
+| --- | --- |
+| Execution matches source | Tests ran on the source under review |
+| Adopted source | Original execution applies to a different accepted revision through a validated adoption receipt |
+| Stale or different source without validated adoption | Historical evidence only; inspect current source or run the relevant test |
+
+Do not load the complete generated site data. Source-only previews do not
+contain observed evidence. If a trace is absent, use the SolidCraft
+reproduction command above; do not reconstruct an observation from a test
+declaration.
+
+## Scoped installed fonts (SolidCraft 0.57.0)
 
 The Linux MCP file scope in 0.57.0 can reject an installed font name
 when the font directory is outside the model workspace. A trusted host
 may explicitly set `CBPF_SOLIDCRAFT_ALLOWED_PATHS` to a platform
-path-separated list of native-runtime directories before constructing
-the process connector. These become native `--allow-path` arguments;
+path-separated list of SolidCraft runtime directories before constructing
+the process connector. These become SolidCraft CLI `--allow-path` arguments;
 they grant general file access within the supplied roots, not a
 font-only permission. Leave unset by default; grant only deliberately
 approved roots. For the managed, non-root Linux Docker image the

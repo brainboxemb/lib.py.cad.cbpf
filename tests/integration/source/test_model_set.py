@@ -6,7 +6,7 @@ from types import ModuleType
 import pytest
 
 from cbpf import Parameter
-from cbpf.model_compiler import compile_model_source
+from cbpf.compilation.compiler import compile_model_source
 from cbpf.shared.diagnostics import ForgeError
 
 

@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf import Circle2D, Cone, Cylinder, ForgeError, Parameter, Sphere
+from cbpf import Circle2D, Cone, Cylinder, ForgeError, Parameter, Sphere, Torus
 from cbpf.ir.model import ModelIR
 from cbpf.ir.scalar import scalar_value
 
@@ -98,3 +98,30 @@ def test_symbolic_size_conversion_retains_parameter_identity():
     assert scalar_value(cone.geometry.top_diameter) == 10
     assert sphere.geometry.radius.to_dict()["type"] == "binary"
     assert cylinder.geometry.diameter.to_dict()["type"] == "binary"
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [{"d": 0, "h": 30}, {"d": 40, "h": -1}, {"d": 40, "h": 30, "top_d": -1}],
+)
+def test_invalid_cone(kwargs):
+    """Reject invalid cone dimensions.
+
+    Given: Zero base diameter, negative height or negative top diameter.
+    When: Construct a cone.
+    Then: ForgeError rejects each invalid dimension.
+    """
+    with pytest.raises(ForgeError):
+        Cone(**kwargs)
+
+
+@pytest.mark.parametrize("major,minor", [(0, 5), (30, 0), (5, 5), (5, 6)])
+def test_invalid_torus(major, minor):
+    """Reject invalid torus radii.
+
+    Given: Zero major or minor radius, or a minor radius at least as large as the major.
+    When: Construct a torus.
+    Then: ForgeError rejects each invalid radius combination.
+    """
+    with pytest.raises(ForgeError):
+        Torus(major=major, minor=minor)

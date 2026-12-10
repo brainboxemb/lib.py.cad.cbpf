@@ -13,8 +13,11 @@ authoritative documents and live work records relevant to your task.
 
 | Task | Start with |
 | --- | --- |
+| Author a CAD model | [Model authoring](dhf/model-authoring.md) and [public API](../api/) |
+| Understand how CI works | [CI flow and execution](dhf/architecture/development.md#continuous-integration-ci) |
+| Understand what is tested and why | [Test architecture](dhf/architecture/testing.md) and [traceability](dhf/architecture/traceability.md) |
 | Develop, test and verify Forge | [Fundamentals](dhf/architecture/fundamentals.md), [developer workflow](dhf/architecture/development.md), [development policy](dhf/architecture/development-policy.md) |
-| Understand the software architecture | [Architecture](dhf/architecture/README.md) |
+| Understand the repository and software architecture | [Repository architecture](dhf/architecture/orientation.md), [software architecture](dhf/architecture/software-architecture.md) |
 | Understand what Forge must do | [Functional specifications](dhf/specifications/) |
 | Author or review a test | [Test architecture](dhf/architecture/testing.md), [traceability](dhf/architecture/traceability.md), and [verification authoring](dhf/verification/authoring.md) |
 | Review constraints and deferred risks | [Design impact](dhf/risks/design-impact.md) |
@@ -25,3 +28,13 @@ authoritative documents and live work records relevant to your task.
 
 A proposal, draft change or historical record does not authorize implementation.
 The current functional specifications, API and architecture must agree; escalate a contradiction rather than silently choose one.
+
+## Root layout
+
+The [repository architecture](dhf/architecture/orientation.md#source-layout-and-ownership)
+is the authoritative directory and configuration map.
+
+Do not create a new root report for a change. Update the responsible current
+document; retain historical records in their established archive. A new root
+file needs an explicit owner and an executable or documented reason to live
+there.

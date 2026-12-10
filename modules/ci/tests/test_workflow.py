@@ -64,6 +64,19 @@ class WorkflowTests(unittest.TestCase):
             ),
         )
 
+    def test_archive_recovery_passes_only_the_existing_mode(self):
+        root = Path(__file__).resolve().parents[3]
+        jobs = yaml.safe_load(
+            (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        )["jobs"]
+        step = next(
+            step for step in jobs["archive-accepted"]["steps"]
+            if step.get("name") == "Append verified snapshot and tags"
+        )
+        self.assertEqual(step["env"]["MODE"], "${{ inputs.mode }}")
+        self.assertEqual(step["env"]["SOURCE"], "${{ steps.identity.outputs.source }}")
+        self.assertEqual(step["env"]["EVIDENCE"], "${{ steps.identity.outputs.evidence }}")
+
     def test_history_dispatch_uses_exact_lane_and_step(self):
         for lane in ("main", "dev"):
             with self.subTest(lane=lane):

@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
+from cbpf.compilation.compiler import compile_model_source
 from cbpf.ir.component import ComponentIR, JointIR, OccurrenceIR
-from cbpf.model_compiler import compile_model_source
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.anchor_frame import AnchorFrame
 
