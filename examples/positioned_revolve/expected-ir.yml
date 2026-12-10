@@ -1,0 +1,61 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "revolve",
+        "source": {
+          "type": "sketch",
+          "name": "Radial",
+          "plane": {
+            "type": "construction_plane",
+            "base": "XZ",
+            "origin": [
+              3,
+              4,
+              8
+            ],
+            "rotations": [
+              [
+                0,
+                -90,
+                0
+              ]
+            ]
+          },
+          "entities": [
+            {
+              "type": "rectangle2d",
+              "length": 4,
+              "width": 10,
+              "position": [
+                2,
+                5
+              ]
+            }
+          ]
+        },
+        "axis": {
+          "origin": [
+            3,
+            4,
+            8
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ]
+        },
+        "angle": 360,
+        "sym": false
+      },
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "name": "Turned"
+    }
+  ]
+}

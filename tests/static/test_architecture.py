@@ -146,6 +146,7 @@ def test_layer_dependencies() -> None:
         },
         "ir/revolve.py": {
             "dataclasses",
+            "cbpf.ir.construction_plane",
             "cbpf.ir.coordinates",
             "cbpf.ir.dimensions",
             "cbpf.ir.scalar",
@@ -760,6 +761,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/sketch.py": {
             "cbpf.frontend.construction_plane",
+            "cbpf.ir.construction_plane",
             "cbpf.frontend.axis_line",
             "cbpf.ir.revolve",
             "cbpf.shared.geometry.vector",

@@ -2,13 +2,14 @@
 
 from dataclasses import dataclass, field
 
-from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
+from cbpf.ir.construction_plane import ConstructionPlaneIR
+from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, project_xyz, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.scalar import ScalarIR, scalar_value, scale_scalar
+from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.ir.sketch import SketchIR, Text2DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.frame import XYZ, dot
-from cbpf.shared.geometry.plane import Plane, standard_frame
+from cbpf.shared.geometry.plane import Plane
 from cbpf.shared.geometry.vector import Vector
 
 
@@ -45,9 +46,7 @@ class RevolveIR:
         """Reject ambiguous profiles and non-associative axis placement."""
         if (
             not isinstance(self.source, SketchIR)
-            or not isinstance(self.source.plane, Plane)
-            or self.source.origin is not None
-            or self.source.rotation is not None
+            or not isinstance(self.source.plane, (Plane, ConstructionPlaneIR))
             or len(self.source.entities) != 1
             or self.source.patterns
             or isinstance(self.source.entities[0], Text2DIR)
@@ -59,18 +58,23 @@ class RevolveIR:
         if scalar_value(angle) > 360:
             raise _invalid("Angle must be at most 360 degrees.")
         object.__setattr__(self, "angle", angle)
-        normal = standard_frame(self.source.plane).z
+        if isinstance(self.source.plane, ConstructionPlaneIR) and any(
+            isinstance(value, ScalarIR)
+            for angles in self.source.plane.rotations
+            for value in angles
+        ):
+            raise _invalid("Revolve currently requires fixed sketch rotation.")
+        normal = self.source.standard_basis().z
         if abs(dot(self.axis.direction, normal)) > 1e-12:
             raise _invalid("Axis direction must lie in the sketch plane.")
-        index = next(i for i, value in enumerate(normal) if value != 0)
-        expected = scale_scalar(self.source.offset, normal[index])
-        actual = self.axis.origin[index]
+        expected = project_xyz(self.source.standard_origin(), normal)
+        actual = project_xyz(self.axis.origin, normal)
         if isinstance(expected, ScalarIR) or isinstance(actual, ScalarIR):
             coplanar = expected == actual
         else:
             coplanar = abs(expected - actual) < 1e-9
         if not coplanar:
-            raise _invalid("Axis origin must follow the authored sketch plane offset.")
+            raise _invalid("Axis origin must lie in the authored sketch plane.")
 
     def to_dict(self) -> dict[str, object]:
         """Retain the exact source, axis and sweep."""
