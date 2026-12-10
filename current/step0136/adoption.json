@@ -2,48 +2,48 @@
   "schema": 1,
   "kind": "qualification-adoption",
   "binding": {
-    "accepted_sha": "9e4e116c01d3529981315c00d34b227e9f2aaa79",
-    "artifact_id": 16392907365,
+    "accepted_sha": "4885186e04e31361475277953235546dc4bcbb41",
+    "artifact_id": 16393063361,
     "base_ref": "dev",
-    "base_sha": "9ff23645b9a92229f6a575747adfbbecda0833e9",
-    "digest": "sha256:69c65e4a05c03a4be0c165ee8c642e2ff949e0c79e51fe50ea80d4222e5f6256",
-    "head_ref": "issue/878-i050-primitive-test-ownership",
-    "head_sha": "3240ab6df95a21c726a52cf15f20502dbab9db51",
-    "job_id": 149069390141,
+    "base_sha": "9e4e116c01d3529981315c00d34b227e9f2aaa79",
+    "digest": "sha256:90412c1c18b7db663fffb55e128684337f80987b2c744a64f8c56db55732c48b",
+    "head_ref": "issue/880-i051-body-copy-test-ownership",
+    "head_sha": "9104bc080f30307f99b9a147739d987b810ba61d",
+    "job_id": 149073061635,
     "policy_run_attempt": 1,
-    "policy_run_id": 48523432784,
+    "policy_run_id": 48524594947,
     "policy_sha": "c1968a4b47a54b82f5958aef9e833c27863e1b60",
-    "pr": 879,
-    "ready_at": "2026-12-10T10:08:14Z",
+    "pr": 881,
+    "ready_at": "2026-12-10T10:19:23Z",
     "repository": "brainboxemb/lib.py.cad.cbpf",
     "run_attempt": 1,
-    "run_id": 48522727314,
+    "run_id": 48523779832,
     "schema": 1,
-    "size_in_bytes": 42842907,
-    "source_sha": "9f143b4c694ff478618250b7e3687308ff56a8c6",
-    "tree": "c32f6f6cd0365c80363d225b09366e44a2ce686d",
+    "size_in_bytes": 42845000,
+    "source_sha": "5464b1d8f9511d5a753cd245fd3458ad02c655a3",
+    "tree": "1268350835ffe9343bfebacdd59708010186b165",
     "workflow_id": 435374412
   },
   "validation": {
-    "execution_source_sha": "9f143b4c694ff478618250b7e3687308ff56a8c6",
-    "accepted_source_sha": "9e4e116c01d3529981315c00d34b227e9f2aaa79",
-    "tree": "c32f6f6cd0365c80363d225b09366e44a2ce686d",
-    "run_id": 48522727314,
-    "artifact_id": 16392907365,
-    "digest": "sha256:69c65e4a05c03a4be0c165ee8c642e2ff949e0c79e51fe50ea80d4222e5f6256",
+    "execution_source_sha": "5464b1d8f9511d5a753cd245fd3458ad02c655a3",
+    "accepted_source_sha": "4885186e04e31361475277953235546dc4bcbb41",
+    "tree": "1268350835ffe9343bfebacdd59708010186b165",
+    "run_id": 48523779832,
+    "artifact_id": 16393063361,
+    "digest": "sha256:90412c1c18b7db663fffb55e128684337f80987b2c744a64f8c56db55732c48b",
     "validated": {
       "step": "step0136",
-      "source_sha": "9f143b4c694ff478618250b7e3687308ff56a8c6",
+      "source_sha": "5464b1d8f9511d5a753cd245fd3458ad02c655a3",
       "checks": 23,
       "test_counts": {
         "api-active.xml": 1,
         "backend.xml": 544,
         "docs-contract.xml": 1,
         "docs.xml": 1,
-        "integration.xml": 438,
+        "integration.xml": 449,
         "static.xml": 7,
         "tooling.xml": 512,
-        "unit.xml": 1430
+        "unit.xml": 1419
       },
       "composition_cases": 26,
       "native_sessions": 770,
@@ -57,11 +57,11 @@
       }
     }
   },
-  "validation_run_id": 48523504569,
-  "binding_artifact_id": 16391858107,
-  "binding_digest": "sha256:a75041d2d3c851d8bada261df2d979c35e60c2ffe611e426e9eff65781af9c9a",
-  "manifest_digest": "sha256:3e45756e99dca98535288e4e975cb83d71169fd5d680c06a8e40a8dab247cf82",
-  "verification_digest": "sha256:08e815ea629af37898a689d44aa49b8e7868893e0363fc5b22b500fd1c5730cd",
+  "validation_run_id": 48524678193,
+  "binding_artifact_id": 16392933356,
+  "binding_digest": "sha256:08be4179abde1474679e17b24851ffd903c470b4d2d7d585aa742197f3ab57ad",
+  "manifest_digest": "sha256:dc4c13c6a012047d157e36ffe455b9d48f51afae8fa2d07648b8e3d00c65999c",
+  "verification_digest": "sha256:51b069867ed609f85c65caf55b630e4a60564a91b4b7b8bb70e59b5371a9a159",
   "environment": {
     "schema": 2,
     "available": true,
@@ -70,7 +70,7 @@
       "ImageVersion": "20261129.15.1",
       "RUNNER_OS": "Linux",
       "RUNNER_ARCH": "X64",
-      "GITHUB_WORKFLOW_SHA": "9e4e116c01d3529981315c00d34b227e9f2aaa79",
+      "GITHUB_WORKFLOW_SHA": "4885186e04e31361475277953235546dc4bcbb41",
       "kernel": "7.0.0-1020-azure",
       "native_workers": "4",
       "tooling_source": "common:verification:documentation:build"
@@ -271,29 +271,29 @@
     "dev_env": {
       "status": "passed",
       "reason": "",
-      "duration_seconds": 2.0923056079999967
+      "duration_seconds": 2.0730055980000017
     },
     "clean_env": {
       "status": "passed",
       "reason": "",
-      "duration_seconds": 2.1025768229999997
+      "duration_seconds": 1.9935548850000018
     },
     "dev_install": {
       "status": "passed",
       "reason": "",
-      "duration_seconds": 5.412292053000002
+      "duration_seconds": 5.162486148999996
     },
     "versions": {
       "status": "passed",
       "reason": "",
-      "duration_seconds": 0.21582593299999786
+      "duration_seconds": 0.20277324900000337
     },
     "clean_install": {
       "status": "passed",
       "reason": "",
-      "duration_seconds": 2.537147662999999
+      "duration_seconds": 2.3468417679999973
     }
   },
   "test_executions": 0,
-  "validation_seconds": 29.558701178
+  "validation_seconds": 28.143329390000005
 }

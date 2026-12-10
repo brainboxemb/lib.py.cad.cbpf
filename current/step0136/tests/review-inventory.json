@@ -2729,6 +2729,24 @@
   {
     "owner": "unit.backend",
     "scope": "source",
+    "source": "tests/unit/backend/test_execution_owners.py",
+    "line": 406,
+    "test": "test_component_rename_reserves_free_physical_name",
+    "contract": "Allocate a free physical name for a component body.\n\nGiven: Two occupied names differing by case and a current body named Stock.\nWhen: Request Corner or retain Stock through the solid executor.\nThen: Corner receives suffix (3) and Stock retains its name.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_execution_owners.py",
+    "line": 423,
+    "test": "test_component_fallback_checks_exact_native_owner",
+    "contract": "Validate body membership against the observed component list.\n\nGiven: A scripted component list containing Corner and Body8 in distinct components.\nWhen: Verify the expected body owner through the solid executor.\nThen: Correct ownership passes; foreign and missing body identities are rejected.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
     "source": "tests/unit/backend/test_historical_cap.py",
     "line": 21,
     "test": "test_historical_cap_targets_current_receiver",
@@ -6149,96 +6167,6 @@
   {
     "owner": "unit.legacy",
     "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 21,
-    "test": "test_copy_is_native_not_a_second_source_realization",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 36,
-    "test": "test_copy_precedes_later_source_cut",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 51,
-    "test": "test_equal_shapes_are_distinct_copy_sources",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 67,
-    "test": "test_explicit_copy_selection_removes_only_source",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 80,
-    "test": "test_duplicate_explicit_final_names_are_rejected",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 96,
-    "test": "test_invalid_native_copy_or_rename_response",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 108,
-    "test": "test_cross_group_copy_is_not_rebuilt",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 129,
-    "test": "test_copy_within_component_is_one_native_source",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 142,
-    "test": "test_component_rename_reserves_free_physical_name",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
-    "source": "tests/unit/test_body_names.py",
-    "line": 153,
-    "test": "test_component_fallback_checks_exact_native_owner",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "unit.legacy",
-    "scope": "source",
     "source": "tests/unit/test_boolean.py",
     "line": 12,
     "test": "test_composite_preserves_order",
@@ -8229,9 +8157,81 @@
     "owner": "integration.source",
     "scope": "source",
     "source": "tests/integration/source/test_body_copy.py",
-    "line": 14,
+    "line": 19,
     "test": "test_native_copy_wire_contract",
     "contract": "Verify body copy through the scripted execution chain.\n\nGiven: The body-copy model, independent IR and connector fixture.\nWhen: Load and execute through Forge and the simulated SolidCraft adapter.\nThen: One primitive and one copy produce the expected named bodies and wire trace.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_body_copy.py",
+    "line": 59,
+    "test": "test_copy_is_native_not_a_second_source_realization",
+    "contract": "Translate a cut body and its moved copy without rebuilding the cut.\n\nGiven: A box cut by a cylinder and a copy translated along X.\nWhen: Plan the source and copy together.\nThen: The commands create the box and cut once, copy the result and move the copy.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_body_copy.py",
+    "line": 80,
+    "test": "test_copy_precedes_later_source_cut",
+    "contract": "Retain the source state observed when a copy is created.\n\nGiven: A cut body, its copy and a later additional source cut.\nWhen: Plan the final source and copy together.\nThen: Copy precedes the later cut and both command targets are the source body.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_body_copy.py",
+    "line": 101,
+    "test": "test_equal_shapes_are_distinct_copy_sources",
+    "contract": "Distinguish two equal authored shapes by their source identity.\n\nGiven: Two boxes of equal dimensions and a copy of the second.\nWhen: Plan all three roots.\nThen: Two boxes are created and the copy targets the second.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_body_copy.py",
+    "line": 123,
+    "test": "test_explicit_copy_selection_removes_only_source",
+    "contract": "Retain only the selected copy in the translated plan.\n\nGiven: A box and a copy with only the copy selected as a model root.\nWhen: Plan the selected root.\nThen: Create, copy and remove the source; the copy remains the sole root.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_body_copy.py",
+    "line": 142,
+    "test": "test_duplicate_explicit_final_names_are_rejected",
+    "contract": "Reject two final bodies with the same explicit name.\n\nGiven: A named box and a copy with the same name.\nWhen: Plan both roots.\nThen: ForgeError reports the duplicate final body name.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_body_copy.py",
+    "line": 164,
+    "test": "test_invalid_native_copy_or_rename_response",
+    "contract": "Reject unexpected copy and rename responses.\n\nGiven: Recorded body-copy exchanges with one modified identity or name.\nWhen: Execute the example through Forge and the scripted adapter.\nThen: ForgeError rejects each modified response.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_body_copy.py",
+    "line": 182,
+    "test": "test_cross_group_copy_is_not_rebuilt",
+    "contract": "Reject a copied body that would cross execution ownership groups.\n\nGiven: An authored source, component and later moved copy in a model file.\nWhen: Execute through Forge with a scripted connector.\nThen: ForgeError identifies the placement or component restriction before commands run.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_body_copy.py",
+    "line": 209,
+    "test": "test_copy_within_component_is_one_native_source",
+    "contract": "Translate an owned body and a copy within the same component.\n\nGiven: A component containing a box and its moved copy.\nWhen: Plan the component objects.\nThen: One box, one copy and one move are emitted with the stated root indices.",
     "documentation_status": "documented"
   },
   {
