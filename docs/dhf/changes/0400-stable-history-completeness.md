@@ -9,3 +9,5 @@ Issue #918; maintainer-approved correction after S0137 promotion. Stable contain
 ## Same-step publication correction
 
 After #920, permanent MAIN qualification preserved the original accepted step manifest and published the current qualified source under `current/step0137/manifest.json`. Stable visibility must select the current step evidence when present, as the current Pages projection does. Reject invalid current evidence rather than falling back to an old snapshot. Retain both manifests; no changes to historical evidence.
+
+The existing read-only MAIN history verification now exercises the real missing inventory if there is a gap, composing the resulting Git tree without publishing. Once complete it returns to the small incremental append proof. This catches archive/projection failures before another promotion and adds no workflow job.
