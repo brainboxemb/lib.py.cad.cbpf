@@ -237,7 +237,9 @@ def test_target_preview_does_not_read_another_live_lane(tmp_path, monkeypatch, l
     candidate, candidate_render = Mock(), Mock()
     monkeypatch.setattr(workflow, "generate_candidate", candidate)
     monkeypatch.setattr(workflow, "render_preview", candidate_render)
-    _write(tmp_path / "modules/pages/tests/fixtures/current-content/_index.md", "Fixture")
+    _write(
+        tmp_path / "modules/pages/tests/fixtures/current-content/_index.md", "Fixture"
+    )
 
     def render(site, projection, output, selected, *, current_only):
         assert current_only

@@ -25,7 +25,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "operation",
-        choices=("templates", "family", "markdown", "candidate", "render", "lanes", "target"),
+        choices=(
+            "templates",
+            "family",
+            "markdown",
+            "candidate",
+            "render",
+            "lanes",
+            "target",
+        ),
     )
     operation = parser.parse_args().operation
     root = Path.cwd()
