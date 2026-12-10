@@ -119,9 +119,7 @@ def prepare(root: Path, repository: str, output: Path) -> dict[str, Any]:
     return context
 
 
-def render(
-    root: Path, repository: str, preparation: Path, context_sha256: str
-) -> None:
+def render(root: Path, repository: str, preparation: Path, context_sha256: str) -> None:
     """Generate documents and HTML with the selected read-only checkout."""
     # These imports resolve to the selected source's installed modules.
     from forge_dev_tools.pages.doc_projection import project_test
@@ -199,7 +197,9 @@ def _pack_evidence(root: Path, build: str, output: Path) -> None:
     objects = {
         build,
         _git(root, "rev-parse", f"{build}^{{tree}}"),
-        *_git(root, "ls-tree", "-r", "-t", "--format=%(objectname)", build).splitlines(),
+        *_git(
+            root, "ls-tree", "-r", "-t", "--format=%(objectname)", build
+        ).splitlines(),
     }
     with output.open("xb") as stream:
         subprocess.run(
@@ -224,9 +224,7 @@ def _import_evidence(root: Path, preparation: Path, context: dict[str, Any]) -> 
         raise RuntimeError("Prepared TEST evidence identity differs")
 
 
-def _context(
-    preparation: Path, repository: str, context_sha256: str
-) -> dict[str, Any]:
+def _context(preparation: Path, repository: str, context_sha256: str) -> dict[str, Any]:
     manifest = preparation / "context.json"
     if _sha256(manifest) != context_sha256:
         raise ValueError("Trusted TEST preparation digest differs")
@@ -237,7 +235,8 @@ def _context(
     if (
         context["repository"] != repository
         or set(context["targets"]) != set(_TARGETS)
-        or set(context["guards"]) not in (set(), {"refs/heads/main"}, {"refs/heads/dev"})
+        or set(context["guards"])
+        not in (set(), {"refs/heads/main"}, {"refs/heads/dev"})
         or owner["status"]
         not in {"unclaimed", "conflict", "ineligible", "waiting", "published"}
     ):
@@ -299,19 +298,22 @@ def _validate_projection(projection: Path, context: dict[str, Any]) -> None:
     }:
         raise ValueError("Unexpected TEST projection root")
     content = projection / "content"
-    if (
-        not (content / "test/_index.md").is_file()
-        or {path.name for path in content.iterdir()} != {"test"}
-    ):
+    if not (content / "test/_index.md").is_file() or {
+        path.name for path in content.iterdir()
+    } != {"test"}:
         raise ValueError("Invalid TEST projection namespace")
 
 
 def _safe_tree(root: Path) -> None:
-    if not root.is_dir() or root.is_symlink() or any(
-        path.is_symlink()
-        or path.name.lower() in {".git", ".gitattributes", ".gitmodules"}
-        or not (path.is_dir() or path.is_file())
-        for path in root.rglob("*")
+    if (
+        not root.is_dir()
+        or root.is_symlink()
+        or any(
+            path.is_symlink()
+            or path.name.lower() in {".git", ".gitattributes", ".gitmodules"}
+            or not (path.is_dir() or path.is_file())
+            for path in root.rglob("*")
+        )
     ):
         raise ValueError("Unsafe TEST publication input")
 

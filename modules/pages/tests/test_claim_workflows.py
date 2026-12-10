@@ -426,8 +426,7 @@ def test_test_lane_uses_exact_candidate_in_read_only_job() -> None:
     assert trusted["with"]["ref"] == "${{ github.sha }}"
     assert candidate["with"]["ref"] == "${{ needs.prepare-test.outputs.renderer_sha }}"
     assert all(
-        step["with"]["persist-credentials"] == "false"
-        for step in (trusted, candidate)
+        step["with"]["persist-credentials"] == "false" for step in (trusted, candidate)
     )
     assert trusted["with"]["path"] != candidate["with"]["path"]
     assert not any("GH_TOKEN" in step.get("env", {}) for step in render["steps"])
@@ -445,7 +444,9 @@ def test_test_lane_uses_exact_candidate_in_read_only_job() -> None:
     ] == ["test-preparation", "test-documents", "lane-site"]
     assert not any("candidate-source" in str(step) for step in publish["steps"])
     for job in (render, publish):
-        step = next(s for s in job["steps"] if "TEST_CONTEXT_SHA256" in s.get("env", {}))
+        step = next(
+            s for s in job["steps"] if "TEST_CONTEXT_SHA256" in s.get("env", {})
+        )
         assert step["env"]["TEST_CONTEXT_SHA256"] == (
             "${{ needs.prepare-test.outputs.context_sha256 }}"
         )

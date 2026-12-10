@@ -15,8 +15,9 @@ The existing Pages workflow on trusted main selects one lane. Main and dev
 generate a document projection and render HTML using their own exact source
 revision in read-only jobs. Trusted publication jobs accept only data and
 static files, never run the selected source's code, and advance only that
-lane's document/output tree. The shared TEST lane stages exact claim evidence in a trusted read-only job,
-generates the projection and HTML in the exact tested source checkout, and
+lane's document/output tree. TEST stages exact claim evidence in a trusted
+read-only job, generates the projection and HTML in the exact tested source
+checkout, and
 accepts only data and static files in a fresh trusted publication job.
 Candidate code never runs in a write job.
 
@@ -30,8 +31,9 @@ assets until the old dev and PR trees have moved to independent output.
 
 Manual recovery: Actions → Pages → Run workflow (main), select the desired
 lane. The qualification workflow requests its own lane after durable
-evidence delivery. The trusted Pages claim notification requests only the TEST pipeline. For
-explicit recovery, dispatch Pages on MAIN with `lane=claim`.
+evidence delivery. The trusted Pages claim notification requests only the
+TEST pipeline. For explicit recovery, dispatch Pages on MAIN with
+`lane=claim`.
 If hosting refresh is unavailable, the gh-pages branch still retains the
 published output. GitHub Pages should use branch gh-pages, folder /(root).
 
@@ -65,8 +67,8 @@ page uses trusted source, without substituting its API documentation.
 Other PRs retain ordinary Actions artifacts. Claim lifecycle notifications
 and successful permanent main/dev qualification trigger reconciliation
 using live metadata. Test freshness includes its own claimed base where
-applicable. For manual recovery, run Pages on MAIN with lane `test` (or `claim` to
-request the same pipeline). PR evidence is not permanent qualification.
+applicable. For manual recovery, run Pages on MAIN with lane `test` (or
+`claim` to request the same pipeline). PR evidence is not permanent qualification.
 
 ## Reader navigation
 
