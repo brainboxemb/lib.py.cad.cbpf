@@ -151,9 +151,10 @@ def audit_test_readers(public: Path, base_path: str) -> None:
     ]:
         raise ValueError("Missing TEST candidate reader navigation")
     for href, _, _ in landing.cards:
-        if not href.startswith(latest + "/") or not (
-            public / href / "index.html"
-        ).is_file():
+        if (
+            not href.startswith(latest + "/")
+            or not (public / href / "index.html").is_file()
+        ):
             raise ValueError(f"Invalid TEST reader destination: {href}")
     for api in candidates:
         step = api.parent.parent
