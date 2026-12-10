@@ -191,3 +191,24 @@ multiple variants, absent variants and unrelated/nested artifacts. Qualify
 Pages and preview rendering at the exact candidate revision. Investigate
 legacy root-example artifact identity separately before removing its mapping;
 accepted historical snapshots and old artifact layouts must remain readable.
+
+## Thirteenth bounded implementation slice — candidate and family previews
+
+The candidate renderer still copies two named screenshots from one model
+into one family page, and both family presentation paths assume two
+specific configuration rows. Derive candidate preview bundles from the
+existing family primary-example selection and source-relative example
+paths. Copy valid direct-child preview-*.png files only from exact passed
+run evidence; no new publication permissions or evidence schema. Keep
+existing family bundle routes and use the selected bundle location in the
+catalog data. Render any nonempty list of captures and derive the visible
+row label from each artifact filename. Do not claim that every example has
+a capture or that a diagram exists when it does not. Retain the prior
+exact/stale evidence test; add arbitrary example and family identities and
+one/multiple variants. Coordinate the shared family renderer changes with
+open PR #774 before integration.
+
+The first draft qualification after c446f4d0 stopped before software
+checks: checkout parents differed from event base/head in both the
+software-change check and module selection (run 48641722091). Preserve
+these freshness checks; obtain a new current-base/current-head run.
