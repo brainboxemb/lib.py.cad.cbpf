@@ -100,7 +100,8 @@ flowchart TD
     N -- Yes --> O["Archive exact qualified source"]
     N -- No --> P["Keep existing snapshots"]
     M --> Q["Request independent Extended qualification"]
-    T --> U["Refresh documentation"]
+    T --> W["Request Pages separately after owner merge"]
+    W --> U["Refresh documentation"]
     O --> U
     P --> U
 ```
@@ -115,12 +116,22 @@ scope. Read the [merge policy](development-policy.md#merge-policy--maintainer-di
 for exact authorization and freshness rules.
 
 Markdown-only changes use branch and change-classification checks, but skip
-software qualification and accepted evidence publication. DEV refreshes the
-developer reading surface and requests Pages; MAIN requests Pages directly.
-Software changes publish current evidence only after successful permanent
-qualification or validated reuse. Stable history publication is separate,
-for a newly promoted milestone. Explicit maintenance and archive recovery
-requests are not shown in the diagram.
+software qualification and accepted evidence publication.
+
+- **Owner merge:** the trusted MAIN merge policy does not dispatch CI for a
+  Markdown-only merge. To publish current documentation, the owner can use
+  `/history current dev` (or `main`) on an issue. This runs Pages, not CAD.
+- **CI push route:** when CI receives a permanent-lane push containing only
+  Markdown changes, DEV refreshes the developer reading surface and requests
+  Pages; MAIN requests Pages directly.
+- **Software changes:** publish current evidence only after successful
+  permanent qualification or validated reuse. Stable history publication
+  is separate, for a newly promoted milestone.
+
+The diagram follows the owner-merge route. Explicit maintenance and archive
+recovery are not shown. A Pages refresh can publish current controlled text
+while retaining older generated test records. Read the projection's source
+identity and stale flag before treating a record as current.
 
 | Workflow | Purpose | Writes |
 | --- | --- | --- |
