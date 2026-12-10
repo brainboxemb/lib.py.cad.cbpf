@@ -1,85 +1,151 @@
-# API documentation and discovery design
+# Documentation architecture
 
-Status: change 0015 supersedes the original source-only modeling reference direction.
-
-The normative modeling API lives in each snapshot's api/modeling/ category tree. One operation per YAML file, with typed parameters, defaults, units, descriptions, constraints and executable examples. api-bindings.yml links those stable operation IDs to the Python implementation. Griffe validates signatures and generates the separate developer reference. Modeling reference, cheatsheet and modeling.json are projections of the same public contract.
-
-## Tool selection
-
-[Griffe](https://mkdocstrings.github.io/griffe/) is used for source-based implementation validation and developer reference extraction. Test source-only mode with runtime dependencies absent. [Sphinx autodoc](https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html), [Napoleon](https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html) and autosummary are an alternative; conventional autodoc imports modules, which is a consideration for backend-free generation.
-
-Do not pick a second website system solely to extract API data. Canonical JSON and optional standalone Markdown are generated from source, following shared site conventions. Generated qualification output belongs in build evidence, not manually edited source. Hugo owns website presentation; new website-specific Python markup generation is not the target architecture.
+CBPF maintains one authoritative source for each engineering subject.
+The website and machine-readable records are generated views of those
+sources and their qualification results. Neither is an additional
+source of required product behavior.
 
 ## Documentation source ownership
 
-The controlled product documents live in docs/dhf/ and the public API at
-root api/. See [DHF document control](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2beec86ae18e2366fc4951c6288e500b930ee86e/docs/dhf/README.md). Working notes and
-proposals under docs/notes/ are not publication inputs. Generated
-build/<step>/docs output is evidence, not an authored contract.
-
-Change 0197 assigns canonical API/specification generation to
-`modules/documentation` and website rendering to `modules/pages`. Build owns
-qualification and evidence collection; Pages reads those results without
-installing the build module or running CAD. See the
-[standalone module instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2beec86ae18e2366fc4951c6288e500b930ee86e/modules/README.md) for independent
-installation and testing.
-
-The reader-facing presentation uses the existing Hugo/Hextra site, keeping
-API, cheatsheet, specifications and verification routes distinct. A Modeling
-Guide indexes authored tasks at the same revision and links to the existing
-family examples; it is not a second registry or duplicate source. Landing
-navigation starts with reader intent, not the qualification step table. A readable
-family page combines expected behavior, canonical API usage, backend
-realization and observed verification; the detailed IDs and evidence remain
-available without making them the main reading experience. Source paths and
-historical evidence must remain revision-bound. Change 0188 owns the visual
-redesign; live publication uses the reviewed trusted renderer.
-
-## Website presentation ownership (Change 0201)
-
-Follow the [shared Hugo/Hextra convention](https://github.com/brainboxemb/meta.cad.solidcraft/blob/main/docs/hugo-pages-styling.md)
-and the CAD model-project native content-adapter pattern. The current and
-history Hugo roots remain separate. Use authored content, structured
-JSON/YAML, content adapters, layouts and reusable partials; Hextra and CSS
-own the common shell and styling. Python Pages selects exact source/evidence,
-validates provenance, stages data, audits output and publishes it. Python
-Documentation may still generate standalone Markdown as a qualification
-or export format; that must not become a second website layout engine.
-
-The first native chapter is a bounded pilot. Existing family routes,
-verification matrix, API and history remain compatible until equivalent
-Hugo presentation is qualified. Next migrate current family/specification
-navigation, then verification and modeling-guide pages, API/cheatsheet
-and landings. Migrate historical presentation separately only with exact
-route/anchor/evidence equivalence. Remove old page-assembly code after each
-qualified slice; avoid parallel permanent implementations. Test current
-Hugo presentation without fetching history or running CAD, and separately
-retain the full primary and complete Pages publication checks.
-
-## Ownership and linkage
-
-| Data | Authoritative source |
+| Subject | Authoritative source |
 | --- | --- |
-| Public modeling names, signatures, types, descriptions | Hierarchical API contract |
-| Concept membership | Category hierarchy in API contract |
-| Example source | Inline contract code or referenced executable example |
-| IR operation | Actual generated IR evidence |
-| Backend execution | Actual instrumented request/result from backend test |
-| Supported backend/step | Observed capability with provenance; distinguish not tested, not supported, failed and verified |
+| Public modeling operations and value types | [api/modeling](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/api/modeling) |
+| API-to-implementation relationships | [API bindings](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/api/api-bindings.yml) |
+| Public concept classification | [API concepts](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/api/api-concepts.yml) |
+| Required functional and backend behavior | [Specifications](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/specifications) |
+| Verification methods and expected results | [Verification definitions](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/verification) and [authoring guidance](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/verification/authoring.md) |
+| Actual executable cases and examples | [tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/tests) and [examples](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/examples) |
+| Current architecture and design limits | [Architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/README.md) and [design impact](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/risks/design-impact.md) |
+| Observed qualification results | Exact-revision build evidence, including manifests, JUnit and CAD results |
+| Presentation | [site](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/site) |
 
-Proposed linkage: stable concept key (e.g. primitives.box), public qualified symbol, example ID, IR operation ID and execution correlation ID. A documentation join links these without asserting that one API call always maps to one backend action. Do not add runtime decorators just for documentation if static extraction suffices.
+One operation YAML describes syntax, parameters, defaults, units,
+usage, constraints and examples. Separate value-type definitions describe
+the public geometry types. Stable operation IDs and explicit bindings link
+them to the Python implementation. Do not copy signatures or test results
+into manually maintained reference tables.
 
-S1 generates API JSON, Markdown reference and concept overview, with links to source and example IR. S2 extends the overview with actual backend traces and verified geometry. Example output may contain backend request details but neutral API docs must not duplicate backend commands. Record step and source commit for provenance; keep private or sensitive runtime data out of publication.
+Controlled sources live in [docs/dhf](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/README.md). Planning and proposals
+in [docs/notes](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/notes) are not authoritative product documentation.
+Changes and historical records explain the evolution of the product;
+they are not prerequisites for reading its current architecture.
 
-## Future MCP and skills
+## Extraction and verification
 
-Forge owns API metadata and modeling guidance. An MCP adapter consumes version-compatible public discovery and execution contracts. Skills provide modeling strategy and tested examples; generate/check symbol references from the same API inventory. No MCP server or skill framework is introduced in S1.
+```mermaid
+flowchart TD
+    A["API YAML + bindings + concepts"] --> D["Documentation module: source extraction"]
+    P["Python implementation"] --> D
+    S["Specifications and verification criteria"] --> D
+    T["Tests and examples"] --> V["Verification module: traceability"]
+    A --> V
+    S --> V
+    D --> B["Build: qualification and evidence"]
+    V --> B
+    B --> E["Qualified build branch"]
+    V --> G["DEV source-only agent records"]
+    G --> E
+    E --> J["Pages: select source and evidence"]
+    C["Current controlled Markdown and API source"] --> J
+    J --> O["Document projection"]
+    O --> H["Hugo/Hextra static site"]
+```
 
-S1 examples are user-owned model.py files executed by the engine's public loader. The generated IR evidence comes from the actual engine CLI. The engine entry point is documented separately from the modeling API.
+[Documentation extraction](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/documentation/src/forge_dev_tools/documentation.py)
+uses [Griffe](https://mkdocstrings.github.io/griffe/) to inspect Python
+source, validate public symbols and produce JSON and Markdown without
+importing a running CAD backend.
+[Modeling API validation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/documentation/src/forge_dev_tools/modeling_api.py)
+checks actual signatures and declared bindings and emits the public
+reference and cheatsheet from the same API definitions.
+[Sphinx autodoc](https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html)
+would normally import modules; this is why source extraction was chosen.
+A second documentation system is not needed to generate website HTML.
 
-## Readable operation definitions (change 0017)
+The [verification module](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/verification) joins declared
+API, specifications, verification methods and executable test identities.
+The [build module](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/build) executes qualification and
+retains actual observations. Source declarations are not evidence that
+a test ran, that geometry was measured, or that a backend supports every
+declared operation. Use the [traceability guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/traceability.md) for
+the exact relationship and evidence rules.
 
-S5 adds summary, detailed paragraph description and concrete usage snippets.
-Full executable examples and independent expected-ir.yml fixtures remain
-separate. Reference renders usage; cheatsheet uses summary and first usage.
-Historical inline examples and expectations remain supported.
+## Publication and identity
+
+| Output | Role |
+| --- | --- |
+| `build/main`, `build/dev` | Qualification artifacts and generated reference data, tied to exact source and execution identities. DEV additionally contains source-only agent records. |
+| `doc/main`, `doc/dev` | Selected controlled text, rendered-page inputs and a manifest of the source, renderer and build commits. DEV copies the existing agent text records without re-executing CAD. |
+| `build/test`, `doc/test` | Shared claim-bound candidate evidence and documents, not permanent qualification. |
+| `gh-pages` | Static HTML, navigation, search and assets for independent stable, development and test lanes. |
+
+[Document projection](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/pages/src/forge_dev_tools/pages/doc_projection.py)
+pins the selected source and build commits, copies controlled text,
+stages site data and checks that its inputs have not moved.
+[Pages generation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/pages/src/forge_dev_tools/pages/generator.py)
+selects the current authored guides separately from retained evidence.
+A Markdown-only update can therefore appear without rerunning CAD.
+When generated evidence or agent records are older than the source,
+their original revision remains visible; do not relabel old results
+as current observations.
+
+The separate document projection is a publication boundary, not a second
+authoring system. It contains selected text and existing generated records
+rather than the entire CAD build. The same agent JSON file has the same
+content and payload size whether read from build/dev or doc/dev. Independent
+per-agent token and cost savings have not been established.
+
+The [CI architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/development.md#continuous-integration-ci) explains
+the trusted publication boundaries, failure handling and qualification
+flows. The [site instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/site/README.md) own executable
+rendering and recovery commands. Pages must not install the build runner
+or start a CAD session.
+
+## Website presentation ownership
+
+Use the [shared Hugo/Hextra convention](https://github.com/brainboxemb/meta.cad.solidcraft/blob/main/docs/hugo-pages-styling.md).
+The current and history Hugo roots remain separate.
+The current content adapter and reusable layouts render structured
+data and authored Markdown. Hextra and CSS own navigation and styling;
+Python selects inputs, validates provenance, stages data and audits
+output. Standalone generated Markdown is useful for qualification and
+export but should not become a second website layout engine.
+
+Reader navigation separates model authoring and examples, public API
+lookup, formal behavior and verification, and developer documentation.
+Modeling Guide cards link to existing family examples instead of copying
+model scripts. The example catalog groups file-backed declarations by
+canonical source path. The Workspace is an optional reading view, not
+a model execution environment.
+
+Keep direct compatibility routes and historical anchors until an equivalent
+presentation is qualified. Existing historical pages use their own source
+and evidence, not the current source. Source-only template rendering and
+browser checks are independent of CAD qualification. Inspect the actual
+rendered output and links; passing extraction is not proof of readable
+presentation.
+
+## Developer and agent access
+
+Start with the same [repository architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/orientation.md) and
+[development guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/docs/dhf/architecture/development.md) for both humans and agents.
+The public website renders these current guides. With ordinary GitHub
+file access an agent can read the relevant authored document and follow
+its pinned source links without installing development tools.
+
+[Developer context extraction](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/verification/src/forge_dev_tools/developer_context.py)
+derives API, implementation, specification and test relationships.
+[Agent records](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/verification/src/forge_dev_tools/agent_bundle.py)
+organize those relationships into selective file lookups;
+[publication](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8a2337a31e9a4fe2fd70e69caf13a53ecd5f2d90/modules/verification/src/forge_dev_tools/publish_agent.py)
+refreshes the existing agent subtree on build/dev.
+The document projection copies it to doc/dev. Start at its manifest
+and index, check the exact source identity, and read the relevant feature
+or test record. Fetch qualification evidence separately when a decision
+depends on actual observations. Do not load the complete generated
+developer-data file for a narrow lookup.
+
+Keep one shared authored guidance surface and one generated relationship
+model. No vendor-specific agent registry or new MCP/skill framework is
+required for this access route. The existing public discovery and execution
+interfaces remain the basis for any future adapter.
