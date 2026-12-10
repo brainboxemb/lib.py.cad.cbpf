@@ -28,17 +28,17 @@ title: "Stable"
 
 Lane: **Stable**
 
-Source revision: `02e316728cc0a35bb02a12c6a527f342ea24436b`
+Source revision: `8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2`
 
-Evidence revision: `cd5c9e796b31cab05a45421e850eb122b8ada623`
+Evidence revision: `64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 
 Latest source step: **step0137**
 
-Latest published qualification: **[step0137](history/step0137/)**
+Latest published qualification: **step0137 (current revision)**
 
-Qualified source: `02e316728cc0a35bb02a12c6a527f342ea24436b`
+Qualified source: `8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2`
 
 History is published independently.
 
