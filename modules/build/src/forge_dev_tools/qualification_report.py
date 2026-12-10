@@ -76,6 +76,25 @@ def write_job_summary(
                     f"| {name} | {spec.get('layer', '—')} | {result['status']} | "
                     f"{result['duration_seconds']:.1f} | {needs} | {execution} |"
                 )
+        if rows := step.get("slowest_tests"):
+            lines.extend(
+                [
+                    "",
+                    f"### {step['step']} slowest measured test cases",
+                    "",
+                    "JUnit case durations include fixture time; "
+                    "do not sum them as runner wall time.",
+                    "",
+                    "| Report | Test case | Seconds |",
+                    "| --- | --- | ---: |",
+                ]
+            )
+            for row in rows:
+                name = row["test"].replace("\\", "\\\\").replace("|", r"\|")
+                name = name.replace("\r", " ").replace("\n", " ")
+                lines.append(
+                    f"| {row['layer']} | {name} | {row['duration_seconds']:.2f} |"
+                )
         if plan := step.get("model_collections"):
             lines.append(
                 f"Requested: {plan['requested']}; effective: {plan['effective']}; "
@@ -89,17 +108,17 @@ def write_job_summary(
             )
         if execution := step.get("native_execution_plan"):
             lines.append(
-                f"Native execution plan: {execution['workers']} workers; "
+                f"CAD test execution plan: {execution['workers']} workers; "
                 f"{execution['reason']}"
             )
         if batch := step.get("native_batch"):
             lines.extend(
                 [
                     "",
-                    f"{step['step']} native runtime mode: {batch['mode']}; "
+                    f"{step['step']} CAD runtime mode: {batch['mode']}; "
                     f"{batch['batch_container_starts']} batch containers, "
                     f"{batch['observed_cli_launches']} observed CLI launches, "
-                    f"{batch['duration_seconds']:.1f}s session wall time.",
+                    f"{batch['duration_seconds']:.1f}s batch elapsed time.",
                 ]
             )
     text = "\n".join(lines) + "\n"
