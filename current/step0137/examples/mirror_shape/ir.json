@@ -1,0 +1,53 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "body_mirror",
+        "source": {
+          "geometry": {
+            "type": "boolean",
+            "operation": "cut",
+            "left": {
+              "geometry": {
+                "type": "box",
+                "length": 60.0,
+                "width": 40.0,
+                "height": 10.0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "right": {
+              "geometry": {
+                "type": "cylinder",
+                "diameter": 8.0,
+                "height": 20.0,
+                "axis": "Z"
+              },
+              "position": [
+                15.0,
+                8.0,
+                0.0
+              ]
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "plane": "YZ"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
