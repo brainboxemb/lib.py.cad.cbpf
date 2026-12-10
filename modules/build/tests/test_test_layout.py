@@ -53,6 +53,15 @@ def snapshot(tmp_path):
     return step, inventory
 
 
+def test_current_qualification_inventory_has_same_scope(snapshot):
+    step, _ = snapshot
+    expected_scope = load_scope(step)
+    expected_review = review_inventory(step)
+    (step / "qualification.yml").rename(step / "tests/qualification.yml")
+    assert load_scope(step) == expected_scope
+    assert review_inventory(step) == expected_review
+
+
 def test_review_inventory_records_owners_and_source(snapshot):
     step, _ = snapshot
     rows = review_inventory(step)

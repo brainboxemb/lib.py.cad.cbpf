@@ -49,8 +49,8 @@ migration is not part of this bounded correction.
 
 PR #897 passed exact Ready qualification (run 48572625837) and Pages
 (run 48572625862); integrated at 0f5cc57ea2c74ef18685284f07952404f7eb1595.
-Permanent qualification run 48575354155 is independent and still pending
-at the start of this follow-up.
+Permanent qualification run 48575354155 passed; the DEV documentation
+was published and its actual guide pages checked.
 
 ## Root document relocation
 
@@ -70,3 +70,22 @@ Acceptance: root guide absent on the current source, exact examples pass,
 current and historical projections select only their own revision, and
 rendered authoring links point to the exact source. Integrate only after
 the required current-head qualification and preceding permanent run.
+
+PR #899 passed Ready (48576610203) and Pages (48576610289); integrated at
+6327d9855773593886a6780d7fa180ab93bd1bbd.
+
+## Test configuration ownership
+
+Continue the root cleanup without changing test policy or scope. The existing
+qualification inventory and composition verification inputs describe product
+tests, not project-wide CI routing. Relocate them unchanged to tests/ alongside
+their test owners. The common layout reader resolves the current location
+and the original path for older snapshots; reject duplicate authorities.
+Update the existing qualification graph, scope readers, composition reader,
+module watches and current documentation. Keep historical paths in immutable
+source and revision comparisons. Do not copy SCPF-specific fields into CBPF.
+
+Acceptance: identical configuration bytes, unchanged primary/Extended/retired
+scope and composition obligations, current and historical layout tests,
+module selection and complete Ready qualification. No new workflow or document
+hierarchy. Preceding permanent qualification must pass before integration.

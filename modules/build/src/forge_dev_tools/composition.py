@@ -11,6 +11,7 @@ from typing import Any
 
 import yaml
 
+from forge_dev_tools.layout import test_config_path
 from forge_dev_tools.qualification_scope import load_scope, proof_scope
 from forge_dev_tools.test_layout import native_roots
 
@@ -25,7 +26,8 @@ _KINDS = {
 
 def load_manifest(step: Path) -> dict[str, Any]:
     """Validate exact API operation references, test nodes and backend pins."""
-    data = yaml.safe_load((step / "composition.yml").read_text(encoding="utf-8"))
+    path = test_config_path(step, "composition.yml")
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict) or set(data) != {
         "schema",
         "backends",
