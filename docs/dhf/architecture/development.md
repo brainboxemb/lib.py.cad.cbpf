@@ -11,7 +11,8 @@ current issue, approved delta and test owner before editing.
 Prerequisites: a clean active-root checkout, Git, Python 3.12 and a fresh
 activated virtual environment (create it with python -m venv .venv, then
 activate it for your shell). Docker and the pinned runtime in
-[runtime.yml](../../../runtime.yml) are needed only for SolidCraft integration tests and model execution.
+[runtime.yml](../../../runtime.yml) are needed only for SolidCraft
+integration tests and model execution.
 For local development, the explicit installed-tooling route remains available
 in one command:
 
@@ -71,6 +72,8 @@ The workflow files define when work runs and which permissions it receives.
 The Python modules define the work itself. The current development lane is
 DEV; MAIN contains the reviewed stable source and the trusted merge and
 publication entry points. A pull request cannot publish accepted evidence.
+
+<a id="from-change-to-integration"></a>
 
 ### PR integration lifecycle
 
@@ -178,11 +181,13 @@ parallel with primary feedback, not in place of it.
 
 Pages reads existing evidence; rendering a page does not execute a CAD model.
 Only a deliberate accepted milestone or explicit recovery creates an archive.
+Ordinary archiving does not reconstruct research steps or chain history
+requests.
 
 | Reuse route | When reuse is allowed | Evidence |
 | --- | --- | --- |
 | Draft to Ready | Complete qualification already passed for the same PR, head, base and tested tree | Original run and current validation receipt |
-| Ready to integrated DEV | Ordinary same-repository issue PR was squashed with unchanged active milestone | Original qualification files plus `adoption.json` |
+| Ready to integrated DEV | Fresh, complete Ready execution followed by an ordinary same-repository issue-to-DEV squash with unchanged active milestone | Original qualification files plus `adoption.json` |
 
 Both routes check the original run and artifact digest, full check and test
 inventory, installed interpreter environments and SolidCraft runtime.
@@ -193,7 +198,10 @@ Permanent reuse (I004, Change 0323) additionally verifies the exact Git tree
 and parent identity and permits only the proven workflow revision transition.
 It is not available for snapshot acceptance, promotion, direct pushes,
 resolved merges or chained reuse. The trusted MAIN merge policy must supply
-the verified binding; a DEV-only implementation is not sufficient.
+the verified binding and the Pages renderer must support the receipt; a
+DEV-only implementation is not sufficient. Changed kernel, packages or
+runtime require fresh qualification. Original step files and execution
+identities remain unchanged.
 
 **Read the two source identities separately.** The original manifest identifies
 the revision that actually ran the tests. The adoption receipt identifies
@@ -297,7 +305,8 @@ python -m forge_dev_tools --layer docs
 ```
 
 Expected: source contract generation passes without SolidCraft. The
-static layer separately runs active API-contract tests. This does not validate measured SolidCraft geometry.
+static layer separately runs active API-contract tests. This does not
+validate measured SolidCraft geometry.
 
 ### Verify and review
 
@@ -305,8 +314,8 @@ static layer separately runs active API-contract tests. This does not validate m
 python -m forge_dev_tools --active-step
 ```
 
-Full local qualification includes SolidCraft integration tests and requires Docker
-with the configured runtime available. The final acceptance authority is
+Full local qualification includes SolidCraft integration tests and requires
+Docker with the configured runtime available. The final acceptance authority is
 the exact-head/current-base CI and owner-authorized merge policy, not a
 local pass. An unavailable runtime prevents verification of SolidCraft geometry.
 
@@ -327,8 +336,8 @@ python -m cbpf examples/parametric_bottom_box/model.py --error-format json
 
 Standard output is neutral model IR JSON; structured diagnostics use
 standard error and a nonzero exit code. This verifies authoring/intent,
-not measured SolidCraft geometry. Inspect dimensions, parameter dependencies, anchor
-and root identity before starting the runtime. Never execute an untrusted
+not measured SolidCraft geometry. Inspect dimensions, parameter dependencies,
+anchor and root identity before starting the runtime. Never execute an untrusted
 Python model as part of this workflow.
 
 ## Load reusable model files
@@ -365,11 +374,11 @@ python -m forge_dev_tools.model_probe examples/parametric_bottom_box/model.py --
 Read probe.json first: mode, result, stage, source and model identity, actual
 runtime launches and artifact digests. ir.json is authored intent;
 execution.json identifies observed execution; measurements.json reports
-measured SolidCraft geometry. Start with trace-index.json for actual tool names, commands,
-small argument objects, response positions and error previews. It indexes
+measured SolidCraft geometry. Start with trace-index.json for actual tool
+names, commands, small argument objects, response positions and error previews. It indexes
 session.json (the complete protocol trace) without duplicating screenshots or
-large payloads. Reply presence does not establish geometric success. SolidCraft stderr and error.log/diagnostic.json
-explain failures when available. The optional design and image are in
+large payloads. Reply presence does not establish geometric success.
+SolidCraft stderr and error.log/diagnostic.json explain failures when available. The optional design and image are in
 examples/model/model.sc and model.png. Omit --save and --screenshot if not
 needed. Source-only runs never start CAD, and an invalid model fails before
 runtime setup. Each run uses a new evidence directory; trusted Python is
