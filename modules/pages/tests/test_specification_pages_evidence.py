@@ -4,8 +4,8 @@ import json
 import subprocess
 from pathlib import Path
 
-from forge_dev_tools.pages.api_pages import write_modeling_pages
-from forge_dev_tools.pages.generator import SiteGenerator
+from forge_dev_tools.pages.content.api_pages import write_modeling_pages
+from forge_dev_tools.pages.content.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 
 STEP = "step0087"

@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 from forge_dev_tools.archive import PARKED_STEPS
 from forge_dev_tools.pages.history_projection import append_record
-from forge_dev_tools.pages.markdown import write_page
+from forge_dev_tools.pages.content.markdown import write_page
 from forge_dev_tools.pages.site_build import (
     _hugo,
     _legacy_redirects,

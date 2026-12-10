@@ -6,7 +6,10 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools.pages.site_build import _stage_current_inputs
-from forge_dev_tools.pages.site_data import write_developer_data, write_modeling_data
+from forge_dev_tools.pages.content.site_data import (
+    write_developer_data,
+    write_modeling_data,
+)
 
 
 def test_exact_evidence_is_staged_as_data(tmp_path: Path) -> None:

@@ -77,3 +77,16 @@ formatting of the new evidence-source test; apply the exact reported
 Ruff formatting. Rename the new reader class to ClaimEvidenceSource
 before acceptance to avoid pytest treating the imported class as a test
 class (two collection warnings). No assertion or scope change.
+
+## Fourth bounded implementation slice
+
+Group the six existing content-generation files under `pages/content`
+without changing their code except module import paths. All current
+Pages source and test imports were inspected at c551951b; move the
+six files, update their exact callers and the current architecture link.
+Preserve the existing workflow adapters and CLI paths, all historical
+sources, data and tests. Do not introduce wrappers for internal helpers.
+The remaining selection logic in SiteGenerator is a later responsibility
+split, not part of this move. Coordinate the rename with independent
+specification-reading PR #774 before integration; keep promotion #909
+unchanged.

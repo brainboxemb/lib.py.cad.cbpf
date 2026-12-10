@@ -12,8 +12,8 @@ from forge_dev_tools.documentation import generate
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
 from forge_dev_tools.modeling_render import render_reference
 from forge_dev_tools.pages import specification_preview
-from forge_dev_tools.pages.api_pages import write_modeling_pages
-from forge_dev_tools.pages.generator import SiteGenerator
+from forge_dev_tools.pages.content.api_pages import write_modeling_pages
+from forge_dev_tools.pages.content.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.specification_preview import render_preview
 from forge_dev_tools.specifications import generate_specifications, load_specifications

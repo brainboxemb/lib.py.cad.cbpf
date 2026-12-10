@@ -134,7 +134,7 @@ the exact relationship and evidence rules.
 [Document projection](../../../modules/pages/src/forge_dev_tools/pages/doc_projection.py)
 pins the selected source and build commits, copies controlled text,
 stages site data and checks that its inputs have not moved.
-[Pages generation](../../../modules/pages/src/forge_dev_tools/pages/generator.py)
+[Pages generation](../../../modules/pages/src/forge_dev_tools/pages/content/generator.py)
 selects the current authored guides separately from retained evidence.
 A Markdown-only update can therefore appear without rerunning CAD.
 When generated evidence or agent records are older than the source,

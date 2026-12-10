@@ -90,6 +90,40 @@ the trusted claim reader, preserving compatibility with older source trees.
 The existing Git input paths remain in place until their historical and
 trusted-driver consumers can be migrated safely.
 
+## Current physical separation
+
+```text
+pages/
+  inputs/
+    lane_identity.py      # shared input names and pure identity checks
+    test_evidence.py      # read-only claim and matching evidence retrieval
+  content/
+    generator.py          # SiteGenerator, still includes evidence selection
+    api_pages.py          # API and reader navigation
+    specification_pages.py
+    markdown.py
+    site_data.py
+    test_reports.py
+  doc_projection.py       # stages content and controlled source
+  doc_compose.py          # composes exact published document inputs
+  site_build.py           # runs Hugo and validates outputs
+  doc_publish.py          # trusted document publication
+  publish.py              # trusted static publication
+  git_snapshot.py         # Git snapshot staging and ref leases
+  history_*.py            # separate incremental history lifecycle
+  *_audit.py              # output verification
+  lane_workflow.py        # stable selected-source/trusted command
+  test_lane.py            # stable cross-revision TEST driver
+  preview_workflow.py     # PR preview adapter
+  claim_notification.py  # Actions event adapter
+  hosting.py              # hosting refresh adapter
+```
+
+The six content implementation files are now in their own package;
+their code is unchanged apart from imports. No workflow command path
+has moved. The remaining source access and compatibility helpers still
+use their existing paths.
+
 ## Organization direction
 
 Proposed direction for #910, not an accepted new module architecture:

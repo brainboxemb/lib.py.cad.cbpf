@@ -10,7 +10,7 @@ import pytest
 
 from forge_dev_tools.layout import step_name
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
-from forge_dev_tools.pages.generator import SiteGenerator
+from forge_dev_tools.pages.content.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.specifications import load_specifications
 

@@ -8,7 +8,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from forge_dev_tools.pages.link_audit import audit as audit_links
-from forge_dev_tools.pages.site_data import reader_api_category
+from forge_dev_tools.pages.content.site_data import reader_api_category
 
 
 def audit_readers(

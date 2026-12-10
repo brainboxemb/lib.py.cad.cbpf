@@ -11,7 +11,7 @@ from pathlib import Path
 from forge_dev_tools.layout import step_name
 from forge_dev_tools.pages.chapter_audit import audit_chapters
 from forge_dev_tools.pages.family_compatibility import compare_families
-from forge_dev_tools.pages.generator import SiteGenerator
+from forge_dev_tools.pages.content.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.link_audit import audit as audit_links
 from forge_dev_tools.pages.reader_audit import audit_readers

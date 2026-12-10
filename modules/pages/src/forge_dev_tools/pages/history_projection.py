@@ -9,9 +9,9 @@ from pathlib import Path
 
 from forge_dev_tools.archive import INVESTIGATIONS, PARKED_STEPS, validate_investigation
 from forge_dev_tools.pages.evidence_fetch import evidence_blobs, prefetch_evidence_text
-from forge_dev_tools.pages.generator import SiteGenerator
+from forge_dev_tools.pages.content.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
-from forge_dev_tools.pages.markdown import write_page
+from forge_dev_tools.pages.content.markdown import write_page
 
 _SHA = re.compile(r"[0-9a-f]{40}")
 _STEP = re.compile(r"step[0-9]{4}")

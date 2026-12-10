@@ -373,7 +373,7 @@ def test_real_three_lane_projection_composes_independent_pages_inputs(
 ):
     from forge_dev_tools.pages.doc_compose import compose_lane
     from forge_dev_tools.pages.doc_projection import project_lane
-    from forge_dev_tools.pages.generator import SiteGenerator
+    from forge_dev_tools.pages.content.generator import SiteGenerator
     from forge_dev_tools.pages.git_source import GitSource
 
     origin, root, _, publisher = _slot(tmp_path)
