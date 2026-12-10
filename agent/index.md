@@ -1,6 +1,6 @@
 # Forge developer context
 
-Source revision: `bc4ea8fc654f977f5393f0fdd23efb9238926bbb` (step0137)
+Source revision: `5c527a54ccf225cad2bd1e6747053ffbcae4a7e2` (step0137)
 
 Agents: start with [index.json](index.json).
 New to Forge? Read [fundamentals](fundamentals/index.md), then [architecture](architecture/index.md).

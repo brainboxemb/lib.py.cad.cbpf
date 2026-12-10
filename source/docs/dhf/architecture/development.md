@@ -27,10 +27,14 @@ views. An agent can read the same generated relationships as ordinary files.
    [agent/index.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/agent/index.json)
    and the relevant category index. Follow the optional details record
    only if needed. Read these records from the same pinned document commit.
-4. Read only the indicated source/test files and, if required, the
-   observed per-test evidence record. Resolve retained raw evidence paths
-   using `agent.build_sha` from the projection manifest. Do not equate
-   an API relationship with execution evidence or complete impact coverage.
+4. Read only the indicated source/test files. For observed results, follow
+   the published [baseline index](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/agent/evidence/index.json)
+   at the same documentation revision. It identifies the selected evidence
+   and whether it applies directly, through validated adoption, or only
+   historically. Resolve retained raw evidence paths using
+   `agent.build_sha` from the projection manifest. If the baseline is
+   unavailable, do not infer a result from a milestone path.
+   An API relationship is not execution evidence or complete impact coverage.
 5. For editing and test execution, prepare the applicable development
    environment below. Read the actual affected implementation and
    assertions; the generated reading plan is not a substitute.

@@ -30,19 +30,17 @@ title: "Development"
 
 Lane: **Development**
 
-Source revision: `bc4ea8fc654f977f5393f0fdd23efb9238926bbb`
+Source revision: `5c527a54ccf225cad2bd1e6747053ffbcae4a7e2`
 
-Evidence revision: `0503bcca8f3c5a005c55ed2b977962dd6aed308a`
+Evidence revision: `8475682df15a3d0a45914589bf7ee21af61e9593`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 
 Latest source step: **step0137**
 
-Original execution: `33e7ac3e5a37d4673fdc9225572183db4d7f18e1` (adopted evidence; no tests re-executed).
-
 Latest published qualification: **step0137 (current revision)**
 
-Qualified source: `bc4ea8fc654f977f5393f0fdd23efb9238926bbb`
+Qualified source: `5c527a54ccf225cad2bd1e6747053ffbcae4a7e2`
 
 History is published independently.
 
