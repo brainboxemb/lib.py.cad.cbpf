@@ -10,8 +10,8 @@ from forge_dev_tools.layout import (
     revision_step,
     runtime_config,
     step_name,
-    test_config_path as resolve_test_config_path,
 )
+from forge_dev_tools.layout import test_config_path as resolve_test_config_path
 
 
 def test_active_and_legacy_layout(tmp_path: Path) -> None:
