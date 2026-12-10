@@ -7,6 +7,7 @@ A lightweight, kernel-less Python library for parametric CAD. Author PythonSCAD-
 The library uses the `cbpf` distribution, import and CLI. The stable
 source lane is `main`; development uses `dev`. Each accepted step has
 an immutable snapshot tag and matching qualification evidence.
+Read the [changelog](CHANGELOG.md) for notable changes by milestone.
 Read [main's current step](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/main/ci.yml)
 for the stable milestone, and [dev's current step](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dev/ci.yml)
 for development. Do not infer the available features from a different
