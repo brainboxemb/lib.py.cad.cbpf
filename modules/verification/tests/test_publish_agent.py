@@ -107,9 +107,14 @@ def test_replaces_only_agent_subtree(checkout):
     assert root["qualification"]["published_test_record"] == baseline["test_record"]
     assert root["qualification"]["manifest"] == baseline["manifest"]
     assert root["qualification"]["verification"] == baseline["verification"]
-    assert "Published baseline evidence" in _git(
-        origin, "show", f"{commit}:agent/index.md"
-    )
+    rule = root["qualification"]["rule"]
+    assert "relative to agent/" in rule
+    assert "build revision root" in rule
+    assert "agent.build_sha" in rule
+    markdown = _git(origin, "show", f"{commit}:agent/index.md")
+    assert "Published baseline evidence" in markdown
+    assert "agent.build_sha" in markdown
+    assert "SolidCraft test results" in markdown
     assert _git(repo, "rev-parse", "HEAD") == source
     assert (repo / ".git/index").read_bytes() == index
     assert publish_agent.publish_agent(repo, source) == commit
