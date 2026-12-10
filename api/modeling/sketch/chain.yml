@@ -2,9 +2,11 @@ id: sketch.chain
 name: chain
 form: method
 receiver: sketch
-summary: Start an open connected sketch chain.
+summary: Start an open sequence of connected sketch segments.
 description: |
-  Only one standalone unmixed sketch chain; no explicit origin or rotation. Start inside the Sketch context.
+  Start an open chain at the specified local XY coordinates in millimeters, inside an active, empty standalone sketch.
+
+  Append connected straight lines and supported tangent arcs using line_to and tangent_arc_to. Call finish before leaving the with block. The sketch may contain only one open chain; it cannot contain other curves or patterns. Use a standard plane without explicit origin or rotation.
 usage:
   - description: Create an open contour flange.
     code: |
@@ -25,7 +27,7 @@ usage:
 parameters:
   - {name: start, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Initial local XY point in mm.}
 returns: SketchChain
-return_description: The authored SketchChain result.
+return_description: The active chain for appending more segments.
 examples:
   - name: Contour flange
     file: examples/sheet_contour/model.py

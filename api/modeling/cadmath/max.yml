@@ -1,13 +1,13 @@
 id: cadmath.max
 name: cadmath.max
 form: function
-summary: Return the largest of at least two compatible values.
+summary: Return the largest of two or more values.
 description: |
-  Return the largest of at least two compatible values.
-  Numeric inputs return a number. Symbolic inputs retain an expression tree
-  and native parameter dependencies.
+  Compare at least two scalar values and return the largest. All values must have compatible units. For example, cadmath.max(4, 8) returns 8.
+
+  Use this function to maintain a minimum design dimension or clearance when a parameter changes. When the input is a number, the result is a number. When it contains a parameter, the result retains the mathematical relationship so the model can update when the parameter changes.
 usage:
-  - description: Return the largest of at least two compatible values.
+  - description: Return the largest of two or more values.
     code: |
       from cbpf import Parameter, cadmath
 
@@ -19,8 +19,8 @@ parameters:
     kind: variadic positional
     description: At least two compatible scalar inputs.
 returns: Scalar
-return_description: Numeric value or symbolic scalar expression.
+return_description: A number or expression retaining parameter dependencies.
 examples:
-  - name: Native mathematical dependencies
+  - name: Mathematical relationships between parameters
     file: examples/parameter_math/model.py
     expected_file: examples/parameter_math/expected-ir.yml

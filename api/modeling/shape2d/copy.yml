@@ -2,13 +2,13 @@ id: shape2d.copy
 name: copy
 form: method
 receiver: contour
-summary: Create an independent Polygon2D or Path2D contour.
+summary: Create an independent copy of a closed contour.
 description: |
-  Creates a new independent authored contour, preserving semantic names,
-  exact arcs, corner radii and symbolic dimensions. Inside an active Sketch,
-  the result is registered as a distinct entity; later movement or reflection
-  of either handle does not change the other. Outside a Sketch, returns a
-  separate planar value. A closed or foreign Sketch cannot be modified.
+  Copy a Polygon2D or Path2D profile. The copy preserves the named vertices and segments, circular arcs, corner radii and parameter expressions of the original.
+
+  Inside an active sketch, the copy is added as a separate entity. Moving or reflecting either contour does not change the other. Outside a sketch, the result is a separate planar profile.
+
+  A contour belonging to a sketch can be copied only while that same sketch is active.
 usage:
   - description: Keep an independent contour.
     code: |
@@ -19,7 +19,7 @@ usage:
       model = sketch
 parameters: []
 returns: Contour2D
-return_description: New independent Polygon2D or Path2D handle.
+return_description: A new independent closed contour.
 examples:
   - name: Independent rounded contours
     file: examples/contour_copy_mirror/model.py

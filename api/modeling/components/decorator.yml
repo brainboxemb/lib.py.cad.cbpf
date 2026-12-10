@@ -1,47 +1,25 @@
 id: components.decorator
 name: component
 form: decorator
-summary: Declare a class as a component factory.
+summary: Turn a class with build() into a reusable component factory.
 description: |
-  Decorate a class with build(). Calling the decorated class authors a fresh Component.
-  Return None for independent roots or the single locally authored final Shape.
-  An explicitly selected model = Plate(...) root exposes reachable public
-  numeric constructor arguments or plain class fields, including when Plate
-  is imported using from module import Plate or import module followed by
-  model = module.Plate() (including import aliases). The same root binding
-  applies through with_material and with_appearance chains. Helper and child
-  calls outside the selected root keep numeric inputs fixed; existing
-  symbolic inputs stay symbolic.
-  Inherited class fields are resolved without changing the class. Explicit
-  Parameter inputs can publish independent child dimensions.
-  Ordinary Python Enum members are create-time choices, including IntEnum.
-  Defaults, overrides and constructors preserve member identity. Only the
-  selected branch authors features; no native enum parameter is created.
-  Optional decorator name sets the definition name; invocation name sets the occurrence label.
-  The decorated callable also exposes instance(), with_material(Material), and
-  with_appearance(color). Repeated instance() calls with compatible arguments
-  and presentation in one authoring owner share one definition; every fresh
-  occurrence starts at identity. copy() instead inherits the source pose.
-  Ordinary Part() calls remain independent definitions. Literal types, defaults,
-  immutable tuples, enums and symbolic binding identities are significant;
-  mutable/custom arguments and variadic constructors are not reusable instance
-  inputs. Explicit model = Part.instance(...) (also imported or variant roots)
-  retains editable parameter binding. A selected standalone editable root is
-  authored independently of any earlier fixed instance.
-  Declare properties = ComponentProperties() on a model class to opt in to
-  reusable property profiles. Read self.properties.compensation in build()
-  and explicitly apply grow or shrink. Factory with_properties(profile)
-  replaces the entire profile; with_compensation(policy) changes only the
-  correction. Other with_* methods preserve remaining fields. No implicit
-  geometry changes, child inheritance or additional native parameter.
-  The selected profile is bound after __init__ and before build(). A local
-  property variant assigned to model or called as a direct factory chain
-  retains standalone root parameter binding. A non-opted-in model may use
-  grouped presentation but cannot select a nonzero compensation policy.
-  Factory presentation methods return new callable variants without building
-  geometry or mutating the original. Factory colors accept opaque #RRGGBB and
-  Red/Blue (case-insensitive). Completed Component methods retain their original
-  pre-exposure behavior. Separate presentation variants are separate definitions.
+  Decorate a model class with component. Calling the decorated class creates a fresh component definition. In build(), create local geometry and return None to retain independent roots, or return the single locally authored final Shape.
+
+  **Model parameters.** When a factory call is explicitly selected as the model root, its reachable public numeric constructor arguments or plain class fields become editable inputs. This works for local classes, imported classes, qualified module calls and import aliases. The root binding is retained through supported presentation and property variants. Helper and child calls outside that selected root keep numeric inputs fixed; existing parameter expressions retain their dependencies. Inherited class fields are resolved without modifying the class. Explicit Parameter inputs can expose independent child dimensions.
+
+  **Create-time choices.** Python Enum and IntEnum members retain their identity in defaults, overrides and constructors. Only the chosen branch creates geometry. An enum choice does not create an editable CAD parameter.
+
+  **Names.** The optional decorator name sets the component definition name. The name supplied when calling the factory labels its occurrence.
+
+  **Independent and linked definitions.** Ordinary Part() calls create separate definitions. Use Part.instance() to reuse a compatible definition within one owning context. Repeated compatible instance calls start each occurrence at the origin with no rotation. In contrast, copy() starts at the source occurrence's pose.
+
+  Reuse depends on literal types, defaults, immutable tuples, enums, presentation properties and the identities of parameter bindings. Mutable or custom arguments and variadic constructors are not supported for instance reuse. An explicitly selected model = Part.instance(...) root also retains editable parameter binding, including imported and variant factories. That editable root is independent of earlier fixed instances.
+
+  **Property profiles.** Declare properties = ComponentProperties() on the class to opt in. In build(), read self.properties.compensation and explicitly apply grow or shrink to the dimensions requiring correction. with_properties(profile) replaces the entire profile; with_compensation(policy) changes only the correction. The other with_* methods retain the remaining fields.
+
+  The selected profile is bound after __init__ and before build(). Property variants assigned to model or called as a direct factory chain retain standalone root parameter binding. A class that has not opted in can use grouped presentation but cannot select a nonzero compensation policy. Compensation does not automatically alter geometry, propagate to children or create additional CAD parameters.
+
+  **Presentation variants.** The factory methods with_material(Material) and with_appearance(color) return new callable variants without building geometry or changing the original. Colors accept opaque #RRGGBB and the names Red and Blue without case sensitivity. Distinct presentation variants create distinct definitions. These factory methods do not change the behavior of presentation methods on completed components.
 usage:
   - description: Declare and author a bracket.
     code: |

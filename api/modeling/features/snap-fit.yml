@@ -2,64 +2,64 @@
   "id": "features.snap-fit",
   "name": "SnapFit",
   "form": "function",
-  "summary": "Create a native cantilever snap fit.",
-  "description": "Target-dependent native feature. Apply a placed feature with + to one receiving body. The absolute support position is literal; dimensions may be symbolic.",
+  "summary": "Create a cantilever snap fit with a directed hook.",
+  "description": "Define a cantilever arm by its positive length, thickness and width in millimeters. Catch depth and catch length define the hook dimensions and must be positive. Catch length must be shorter than the arm.\n\nThe hook is a nonzero XYZ vector specifying its direction. If the optional feature direction is supplied, the two vectors must be perpendicular.\n\nPlace the feature with at(x, y, z) at a fixed point on the receiving surface and apply it to that body with +. Dimensions may depend on parameters; the placement coordinates must be fixed.",
   "parameters": [
     {
       "name": "length",
       "type": "Scalar",
       "kind": "keyword-only",
-      "description": "length."
+      "description": "Positive length in mm."
     },
     {
       "name": "thickness",
       "type": "Scalar",
       "kind": "keyword-only",
-      "description": "thickness."
+      "description": "Positive arm thickness in mm."
     },
     {
       "name": "width",
       "type": "Scalar",
       "kind": "keyword-only",
-      "description": "width."
+      "description": "Positive feature width in mm."
     },
     {
       "name": "catch_depth",
       "type": "Scalar",
       "kind": "keyword-only",
-      "description": "catch depth."
+      "description": "Positive catch depth in mm."
     },
     {
       "name": "catch_length",
       "type": "Scalar",
       "kind": "keyword-only",
-      "description": "catch length."
+      "description": "Positive catch length in mm; shorter than the arm."
     },
     {
       "name": "hook",
       "type": "XYZ",
       "kind": "keyword-only",
-      "description": "hook."
+      "description": "Nonzero XYZ vector defining the hook direction."
     },
     {
       "name": "direction",
       "type": "XYZ | None",
       "kind": "keyword-only",
-      "description": "direction.",
+      "description": "Optional nonzero XYZ vector defining feature direction.",
       "default": null
     }
   ],
   "returns": "PlasticFeature",
-  "return_description": "Feature awaiting placement.",
+  "return_description": "Feature definition awaiting placement on a receiving body.",
   "usage": [
     {
-      "description": "Create a native cantilever snap fit.",
+      "description": "Create a cantilever snap fit with a directed hook.",
       "code": "from cbpf import BOTTOM, Box, SnapFit\n\nmodel = Box(40, 40, 4, anchor=BOTTOM) + SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4)\n"
     }
   ],
   "examples": [
     {
-      "name": "Create a native cantilever snap fit.",
+      "name": "Create a cantilever snap fit with a directed hook.",
       "code": "from cbpf import BOTTOM, Box, SnapFit\n\nmodel = Box(40, 40, 4, anchor=BOTTOM) + SnapFit(length=15, thickness=1.5, width=6, catch_depth=1, catch_length=3, hook=(1, 0, 0)).at(0, 0, 4)\n",
       "expected": {
         "type": "model",

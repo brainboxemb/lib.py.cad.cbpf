@@ -1,11 +1,11 @@
 id: body.segments
 name: segments
 form: property
-summary: Read authored named segments without a backend.
+summary: Read the names and references of original profile segments.
 description: |
-  Ordered read-only mapping. Use .names for the immutable name tuple,
-  or ["name"] for a typed reference. These are authored contour references,
-  not live native topology. A removed edge may no longer be selectable.
+  Read an ordered, read-only collection of the named segments in the body's original contour. Use body.segments.names to list the names, or body.segments["name"] to obtain a segment reference for an edge selector.
+
+  The collection describes the original contour, not the current SolidCraft edge list. A segment can remain listed even if its corresponding edge was removed by a later operation. Such an edge may no longer be selectable.
 usage:
   - description: Inspect named geometry.
     code: |
@@ -17,7 +17,7 @@ usage:
       model = body
 parameters: []
 returns: "NamedReferences[SegmentReference]"
-return_description: Named read-only collection of authored references.
+return_description: A read-only collection of named geometry references.
 examples:
   - name: Named polygon
     file: examples/polygon/model.py

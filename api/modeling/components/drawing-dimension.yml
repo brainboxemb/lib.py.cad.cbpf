@@ -2,7 +2,7 @@
   "id": "components.drawing-dimension",
   "name": "DrawingDimension",
   "form": "constructor",
-  "summary": "Describe a dimension on a drawing without changing the model.",
+  "summary": "Define an associative drawing dimension.",
   "parameters": [
     {
       "name": "view",
@@ -41,7 +41,7 @@
     {
       "name": "diameter",
       "type": "bool | None",
-      "description": "For a radial dimension: request diameter (True), radius (False), or leave the native choice (None).",
+      "description": "For a radial dimension: request diameter (True), radius (False), or use the SolidCraft default (None).",
       "default": null
     },
     {
@@ -53,7 +53,7 @@
     {
       "name": "override_text",
       "type": "str | None",
-      "description": "Optional displayed text instead of the measured number; the native measurement is still evaluated.",
+      "description": "Optional displayed text instead of the measured number; the CAD measurement is still evaluated.",
       "default": null
     },
     {
@@ -70,7 +70,7 @@
     }
   ],
   "returns": "DrawingDimension",
-  "description": "Construct an immutable drawing dimension presentation value.",
+  "description": "Describe a measurement to include in a drawing of the completed model. Select the front, top, right or iso view.\n\n**Measurement type.** Use linear for two model points, faces for two parallel planar faces, or radial for a circular edge seen face-on. Linear and faces require a and b and accept aligned, horizontal or vertical direction. Radial requires edge instead and can request radius or diameter. The selection coordinates refer to the 3D model, not to the drawing sheet.\n\n**Drawing layout.** The offset_mm value is a signed distance in paper millimeters. Alternatively, supply line_through_mm to specify a paper XY point through which the dimension line or leader passes; it takes precedence over offset_mm. Decimals sets the displayed precision from 0 to 6. Optional override_text replaces the displayed number, but the CAD measurement is still evaluated.\n\nThe definition records an annotation; it does not change model geometry. Pass it to with_drawing(dimensions=...). The linear(), faces() and radial() factories provide shorter forms for the corresponding measurements.",
   "return_description": "The DrawingDimension value.",
   "usage": [
     {

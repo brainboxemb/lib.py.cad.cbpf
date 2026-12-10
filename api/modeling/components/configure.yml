@@ -3,8 +3,8 @@
   "name": "configure",
   "form": "method",
   "receiver": "component",
-  "summary": "Attach native configurations to the completed final component.",
-  "description": "Configure editable parameters and named history features on a completed final component. Parameter columns can change occurrence positions. Linked occurrences share definition history; independent occurrence suppression is not supported. An independent single-Box component may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence record.",
+  "summary": "Define configurations for a completed final component.",
+  "description": "Define named configuration rows that set editable parameters and suppress or restore named modeling features. Supply the actual Parameter and Feature references as columns, and provide row values in the same order. The active row selects the initial configuration.\n\nUse drives to define independent checkbox overrides of configured parameters. Parameter columns can also change occurrence positions.\n\n**Shared definitions.** Linked occurrences share the feature history of their component definition; suppressing each occurrence independently is not supported. An independent component consisting of one Box may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence itself.\n\nApply the configuration to the completed final component. Only one configuration is attached to that component.",
   "usage": [
     {
       "description": "Configure a reusable child feature from the final component.",
@@ -22,20 +22,20 @@
       "name": "columns",
       "type": "tuple[Parameter | Feature, ...]",
       "kind": "keyword-only",
-      "description": "Exact parameter and feature handles."
+      "description": "Editable parameters and completed named features, in column order."
     },
     {
       "name": "rows",
       "type": "dict[str, tuple[Cell, ...]]",
       "kind": "keyword-only",
-      "description": "Ordered row values."
+      "description": "Named rows with one value per column."
     },
     {
       "name": "drives",
       "type": "dict[str, tuple[Parameter, Cell]] | None",
       "kind": "keyword-only",
       "default": null,
-      "description": "Independent checkbox overrides."
+      "description": "Independent checkbox controls for parameter overrides."
     }
   ],
   "returns": "Component",

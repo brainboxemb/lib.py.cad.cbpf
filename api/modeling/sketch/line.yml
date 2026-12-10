@@ -2,10 +2,11 @@ id: sketch.line
 name: line
 form: method
 receiver: sketch
-summary: Create a finished straight open sketch line.
+summary: Define a single open line in a sketch.
 description: |
-  Reuse the open chain lifecycle. Finish inside the standalone Sketch context
-  and consume the exact completed sketch in a native fold.
+  Create an open chain consisting of one straight segment from start to end. Both points are absolute local XY coordinates in millimeters and must differ.
+
+  This is equivalent to starting a chain, appending one line and finishing it. Complete the standalone Sketch before using the returned line as the fold line of a sheet-metal body.
 usage:
   - description: Create a sheet with a sketch-defined fold.
     code: |
@@ -24,8 +25,8 @@ parameters:
   - {name: start, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: "Initial local XY point in mm."}
   - {name: end, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: "Final local XY point in mm."}
 returns: OpenSketchChain
-return_description: The exact finished owner-local line.
+return_description: The completed open line.
 examples:
-  - name: Native fold
+  - name: Sheet-metal fold
     file: examples/sheet_fold/model.py
     expected_file: examples/sheet_fold/expected-ir.yml

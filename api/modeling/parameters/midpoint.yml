@@ -1,11 +1,13 @@
 id: parameters.midpoint
 name: midpoint
 form: function
-summary: Return the arithmetic mean of two scalars.
+summary: Return the arithmetic mean of two values.
 description: |
-  This helper preserves symbolic parameter relationships when the input is symbolic.
+  Calculate (a + b) / 2. For example, midpoint(20, 60) returns 40. The values must have compatible units.
+
+  Use this function to locate a point halfway between two coordinates or dimensions. Parameter dependencies are retained.
 usage:
-  - description: Return the arithmetic mean of two scalars.
+  - description: Return the arithmetic mean of two values.
     code: |
       from cbpf import midpoint, Parameter
 
