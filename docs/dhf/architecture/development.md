@@ -54,6 +54,57 @@ The [frontend test](../../../tests/unit/frontend/test_box.py) and
 [direct IR test](../../../tests/unit/ir/test_box_dimensions.py) check all
 three axes independently. Measured SolidCraft geometry is a different obligation.
 
+### Find the test file from an API change
+
+Start with the generated [Box feature record](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/agent/api/primitives3d/box.json).
+Its API ID, implementation location, specification clauses, verification
+criteria and test entries identify the owning source file and function.
+Read the [projection manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/manifest.json)
+at the same revision and match the agent source SHA to the checkout.
+The feature record contains source declarations, not executed results.
+
+For an impact query, use a retained complete qualification evidence
+directory. For example, from a prepared active checkout with S136 evidence
+at `build/step0136`:
+
+~~~sh
+python -m forge_dev_tools.verification_impact --evidence build/step0136 --id primitives3d.box
+python -m forge_dev_tools.verification_impact --evidence build/step0136 --id SPEC-BOX-DIMENSIONS
+~~~
+
+Use the current step and evidence directory, not an arbitrary older build.
+Check the manifest source revision against the source under review.
+If the evidence was adopted after a squash merge, the adoption receipt
+binds the tested revision and tree to the accepted revision. Do not mix
+files from separate runs.
+
+The Box API query returns the following seven test functions in six files
+on the accepted I055 baseline. The narrower dimensions query makes the
+public and direct IR rejection matrices explicit (30 cases each).
+
+| Changed behavior to review | Existing test file | Test function | Box API relationship |
+| --- | --- | --- | --- |
+| Public construction and dimension validation | [test_box.py](../../../tests/unit/frontend/test_box.py) | `test_box_intent`, `test_invalid_dimensions` | Explicit |
+| Direct IR dimension validation | [test_box_dimensions.py](../../../tests/unit/ir/test_box_dimensions.py) | `test_invalid_dimensions` | Family-related |
+| Anchor selection | [test_anchors.py](../../../tests/unit/frontend/test_anchors.py) | `test_all_named_anchors_and_compositions` | Family-related |
+| SolidCraft command translation | [test_translation.py](../../../tests/unit/backend/test_translation.py) | `test_box_translation` | Family-related |
+| Measured SolidCraft geometry | [test_adapter_box.py](../../../tests/integration/backend/solidcraft/test_adapter_box.py) | `test_adapter_box_geometry` | Family-related |
+| Saved bottom-anchor parameter edits | [test_parametric_placement_native.py](../../../tests/native_legacy/test_parametric_placement_native.py) | `test_unmodified_consumer_bottom_box` | Family-related |
+
+A new public dimension rejection belongs in the existing frontend test
+file; a change to the shared dimension rule also needs direct IR coverage.
+For a regression fix that restores the current specification, retain the
+existing expected result and add a missing case if necessary. Only change
+an expected result when an approved change alters the required behavior.
+Other affected tests may need to run without any source edit.
+
+The query also accepts an exact repository-relative implementation path
+with `--source`. It cannot establish complete transitive impact through
+shared validators, backend dependencies or unlinked tests. Review the
+actual callers of shared code and the independent expectations; an unmapped
+file is not evidence that no test is affected. The returned list is advisory
+and never replaces the complete Ready qualification.
+
 ### Targeted feedback
 
 In the prepared environment, run the exact module:
