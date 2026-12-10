@@ -13,7 +13,7 @@ Do not pick a second website system solely to extract API data. Canonical JSON a
 ## Documentation source ownership
 
 The controlled product documents live in docs/dhf/ and the public API at
-root api/. See [DHF document control](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/docs/dhf/README.md). Working notes and
+root api/. See [DHF document control](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2beec86ae18e2366fc4951c6288e500b930ee86e/docs/dhf/README.md). Working notes and
 proposals under docs/notes/ are not publication inputs. Generated
 build/<step>/docs output is evidence, not an authored contract.
 
@@ -21,7 +21,7 @@ Change 0197 assigns canonical API/specification generation to
 `modules/documentation` and website rendering to `modules/pages`. Build owns
 qualification and evidence collection; Pages reads those results without
 installing the build module or running CAD. See the
-[standalone module instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6472617111f28d1b7ea42b2caa8f0d01824bbabe/modules/README.md) for independent
+[standalone module instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2beec86ae18e2366fc4951c6288e500b930ee86e/modules/README.md) for independent
 installation and testing.
 
 The reader-facing presentation uses the existing Hugo/Hextra site, keeping
