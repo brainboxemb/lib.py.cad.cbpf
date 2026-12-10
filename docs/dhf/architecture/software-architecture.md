@@ -1,6 +1,6 @@
 # Software architecture
 
-**S135 architecture description, updated by Changes 0366, 0368, 0372 and 0373.**
+**Current S136 software structure, including Changes 0366, 0368, 0372, 0373 and 0374.**
 The original review baseline is product source `9a0900da24c7ba1a045ec890f1c3857aa93a5851` (S133).
 The S136 change below concerns neutral source identification, not new
 SolidCraft pattern support. See the [S135 design proposal](../../notes/proposals/s135-operation-composition.md)
@@ -71,6 +71,7 @@ implementation: it exports the frontend module itself.
 | --- | --- | --- |
 | Public modeling | [frontend/](../../../src/cbpf/frontend/) | Public objects, operation authoring, exact ownership and root registration |
 | Common body facade | [frontend/bodies/shape.py](../../../src/cbpf/frontend/bodies/shape.py) | Authored body identity, composition, placement and operation entry points; primitive constructors depend on this common class |
+| Authored references | [frontend/references/](../../../src/cbpf/frontend/references/) | Ordered named contour references, edge selector normalization, construction-plane and axis-line intent; no observed CAD topology |
 | Scalar authoring | [frontend/parameters/](../../../src/cbpf/frontend/parameters/) | Public symbolic expressions, declaration tracking, CAD math, compensation and conversion of authored edits |
 | Neutral model | [ir/](../../../src/cbpf/ir/) | Immutable geometry and operation descriptions, parameters, references and component relations |
 | Shared values | [shared/](../../../src/cbpf/shared/) | Geometry vocabulary, frames and diagnostics |
@@ -195,10 +196,10 @@ flowchart LR
     Body --> IR["Neutral ShapeIR"]
 ```
 
-This slice establishes ownership without splitting the method bodies.
-Further extraction must preserve atomic application registration and
-exact source identity; moving a class alone does not resolve its
-internal responsibility debt.
+Change 0373 established body ownership. Change 0374 moves authored
+edge selection into the reference owner; operation application, capture
+and registration remain in Shape. Further extraction must preserve
+atomic application registration and exact source identity.
 
 ## 3. Model intent, identity and history
 
@@ -293,6 +294,33 @@ observes current geometry when a selector requires it. It binds exact
 face or edge identities and rejects unsupported, lost or ambiguous
 references. It does not infer a general topology guarantee from receiver
 history.
+
+### 4.1 Authored reference normalization (Change 0374)
+
+[Named references](../../../src/cbpf/frontend/references/named.py) owns
+ordered contour collections and selector normalization. [Provenance](../../../src/cbpf/frontend/references/provenance.py)
+reads the bounded authored contour history. The [construction plane](../../../src/cbpf/frontend/references/construction_plane.py)
+and [axis line](../../../src/cbpf/frontend/references/axis_line.py)
+convert authored scalar coordinates to neutral intent.
+
+```mermaid
+flowchart TD
+    Body["Shape modifier or sheet forming"] --> Select["Normalize authored edge selector"]
+    Select --> Kind{"Selector kind"}
+    Kind -->|Union| Members["Resolve each member in order"]
+    Members --> Select
+    Kind -->|Vertex or profile| Read["Read only the requested collection"]
+    Read --> Match["Match exact source/index or name; expand wildcard"]
+    Match -->|Missing or foreign| Error["Reject before registration"]
+    Match -->|Valid| Intent["Normalized Edges"]
+    Kind -->|Other| Intent
+    Intent --> Apply["Shape creates operation IR and registers result"]
+```
+
+The reference owner has no runtime dependency on concrete body or
+primitive constructors. Shape supplies its authored collections only
+when requested; ambiguous unused collections do not affect selection.
+No selector here queries the CAD system.
 
 Current operation-derived edge selection is bounded: the named modifier
 selector follows named edge modifications, while the named Boolean join
@@ -479,28 +507,65 @@ historical decisions in Changes and immutable accepted records.
 
 ## 8. Source organization improvement program
 
-The current architecture separates the major layers, but physical
-module ownership is not yet consistent within them. S136's product tree
-contains 233 Python files, including 15 directly in the frontend root
-and 25 directly in the IR root. The general frontend Shape class has been moved out of primitives3d
-into bodies, but its implementation still has multiple responsibilities.
-The ir/shape.py module still combines body,
-operation, placement and reference responsibilities. These are known
-structural debts, not evidence that the desired decomposition is already
-implemented.
+The directory tree below shows the product organization described by
+this revision, including the reference ownership change. It is not a
+proposed final architecture.
+Package initializers are omitted except the public root; ellipses stand
+for existing modules not listed individually.
+
+```text
+src/cbpf/
+├── __init__.py          Public modeling exports
+├── __main__.py          Command-line entry point
+├── forge.py             Application and execution coordination
+├── run_log.py           Execution logging
+├── compilation/         Source parsing, binding, loading and compilation
+├── frontend/
+│   ├── bodies/          Common authored body and operation application
+│   ├── components/      Definitions, occurrences and component properties
+│   ├── features/        Feature capture
+│   ├── parameters/      Scalar expressions, math and authored edits
+│   ├── primitives2d/    Planar constructors and common planar values
+│   ├── primitives3d/    Solid constructors and placed feature operands
+│   ├── references/      Authored contour names, planes and axes
+│   ├── transformations/ Rotation arguments
+│   ├── authoring.py     Root and component ownership
+│   ├── sketch.py        Sketch scope, entities, patterns and operations
+│   └── ...              Configuration, coordinates, loft, operand protocol,
+│                        and presentation
+├── ir/                  Neutral model, geometry and operation definitions
+├── backend/
+│   ├── core/            Shared backend contracts and execution bookkeeping
+│   ├── solidcraft/      Commands, translators, executors and CAD connection
+│   └── mitcad/          Separate adapter
+└── shared/              Geometry values and diagnostics
+```
+
+The S136 baseline had 233 Python files. This revision has 237,
+including package initializers. File count is not a quality measure:
+new package initializers are expected. The important change is clearer
+ownership and dependency direction.
+
+| Work package | Current design and remaining work |
+| --- | --- |
+| A01 — scalar authoring | Frontend parameters own expressions and CAD math. Public exports retain their implementation identity. |
+| A02 — compilation | Parsing, loading, preprocessing, binding and compilation have one package owner. |
+| A03a — bodies | Shape is no longer a primitive. Its application and registration responsibilities remain in the common facade. |
+| A03b — references | Authored geometric references belong to one package, which owns named selector normalization. |
+| A04 — sketches and components | [Sketch scope and handles (#842)](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842) and [component factory ownership (#843)](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/843) have separate design proposals. Neither is part of this source revision. |
+| A05 — neutral IR | The 25 modules directly in the IR root include shape.py, which still combines body, operation, placement and reference responsibilities. Establish a coherent domain map without breaking type identity or serialization. |
+| A06 — backend | Audit coordinator, connection, topology and presentation ownership against the existing command, translator and executor boundaries. |
 
 The approved program in [issue #809](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/809)
-first reorganizes scalar authoring (A01), then examines compilation,
-frontend body/feature/sketch/component ownership, matching neutral IR
-domains and backend responsibilities. The implementation and the
-architecture diagrams must be updated together. The target directory
-map must be derived from actual dependencies before each migration;
-avoid generic mixins, duplicate registries, compatibility modules
-without a real consumer, and directories without an identifiable owner.
+requires a dependency-based destination map before each migration.
+Avoid generic mixins, duplicate registries, unnecessary compatibility
+modules and directories without an identifiable owner.
 
 Each slice must retain the existing public authored API, serialized
 intent, diagnostics, test IDs, CAD command sequences and qualified
 geometry. Establish a source-level proof of moved definitions and
-object identity before final exact-head qualification. Do not mix new
-modeling behavior with the organization work. Existing snapshots are
-not changed.
+object identity before full exact-head qualification. Update this
+document and the relevant dependency or execution diagrams with the
+implementation. Record the observed results in the change record.
+Do not mix new modeling behavior with organization work. Existing
+snapshots are not changed.

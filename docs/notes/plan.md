@@ -66,8 +66,11 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | S135 | Reconcile functional design and current architecture (#784, #477, #475) | [Architecture and design preparation](proposals/s135-operation-composition.md) integrated #786 at `06e1b2f7`; archived design closure `244d69ba`; no qualified software milestone or blanket public extension. |
 | S136 | Applied operation identity and history (#807) | Internal preparation #800 integrated at `a221c0487`, permanent 48339997947 passed by validated adoption. [Change 0366](../dhf/changes/0366-s136-operation-reference-eligibility.md), #808 accepted at `154e257e`; permanent primary qualification passed and snapshot `889dc2fc` verified. Neutral modifier source selection only. |
 | A01 | Source structure: frontend scalar authoring (#812) | Accepted #813 at `a7354e12`; Ready 48365750444 and permanent 48366606922 passed. No milestone advance. |
-| A02 | Source structure: compilation (#826) | Accepted #830 at `5e503e35`; Ready 48377714899 and permanent qualification 48378524715 passed. No milestone advance. |
-| A03a | Common body facade ownership (#833) | Change 0373; candidate implementation and qualification pending. Source structure #809 precedes new modeling features. |
+| A02 | Source structure: compilation (#826) | Accepted #830 at `5e503e35`; Ready 48377714899 and permanent primary qualification 48378524715 passed; the separate agent publication was superseded by a DEV advance. No milestone advance. |
+| A03a | Common body facade ownership (#833) | Accepted #834 at `a48d0972`; Ready 48381773430, permanent primary 48382664136 and Extended 48383721796 passed. No milestone advance. |
+| A03b | Geometric reference ownership (#836) | Change 0374, #841; draft and initial full Ready passed, current-base requalification required after I039. |
+| A04a | Sketch scope and handle ownership (#842) | Design prepared; implementation follows A03b permanent acceptance. |
+| A04b | Component factory ownership (#843) | Design prepared; implementation follows A04a permanent acceptance. |
 | S137 (proposed) | Feature patterns | Qualify individual modifiers, then dependent operation sets if supported; retain existing cases. |
 | S138 (proposed) | Geometric references and selection | Unify exact cut, join and modifier lineage and face scope without coordinate fallback. |
 | S139 (proposed) | Edge modifiers and composition | Verify connected groups, operation identity, replay and performance where grouping is required. |

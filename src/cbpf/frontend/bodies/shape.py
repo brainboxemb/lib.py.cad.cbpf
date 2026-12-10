@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from fnmatch import fnmatchcase
 from typing import TYPE_CHECKING, Literal, overload
 
 from cbpf.frontend.authoring import (
@@ -16,19 +15,20 @@ from cbpf.frontend.authoring import (
     track_owned,
 )
 from cbpf.frontend.configuration import configuration, suppression_configuration
-from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.features.feature import Feature, capture_feature, prepare_capture
-from cbpf.frontend.named_references import (
-    NamedReferences,
-    SegmentReference,
-    VertexReference,
-    segments,
-    vertices,
-)
 from cbpf.frontend.operations import Application, Operand
 from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.parameters.edits import parameter_edit
-from cbpf.frontend.provenance import contours
+from cbpf.frontend.references.construction_plane import plane_intent
+from cbpf.frontend.references.named import (
+    NamedReferences,
+    SegmentReference,
+    VertexReference,
+    normalize_edges,
+    segments,
+    vertices,
+)
+from cbpf.frontend.references.provenance import contours
 from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from cbpf.ir.operations.history import (
@@ -804,7 +804,7 @@ class Shape:
         require_application(self)
         selection = Edges.from_anchor(edges) if isinstance(edges, Anchor) else edges
         if isinstance(selection, Edges):
-            selection = self._normalize_edges(selection)
+            selection = normalize_edges(self, selection)
         intent = SheetEdgeFlangeIR(
             self._intent,
             tuple(selection) if isinstance(selection, (tuple, list)) else selection,
@@ -840,7 +840,7 @@ class Shape:
         require_application(self)
         selection = Edges.from_anchor(edges) if isinstance(edges, Anchor) else edges
         if isinstance(selection, Edges):
-            selection = self._normalize_edges(selection)
+            selection = normalize_edges(self, selection)
         intent = SheetHemIR(
             self._intent,
             tuple(selection) if isinstance(selection, (tuple, list)) else selection,
@@ -951,7 +951,7 @@ class Shape:
         else:
             selection = edges
         if isinstance(selection, Edges):
-            selection = self._normalize_edges(selection)
+            selection = normalize_edges(self, selection)
         result = Shape(
             ShapeIR(
                 EdgeModifierIR(
@@ -969,47 +969,6 @@ class Shape:
         )
         register(result, self)
         return result
-
-    def _normalize_edges(self, selection: Edges) -> Edges:
-        """Resolve authored names and ownership independently for each member."""
-        if selection.kind == "union":
-            return replace(
-                selection,
-                members=tuple(
-                    self._normalize_edges(member) for member in selection.members
-                ),
-            )
-        if selection.kind in ("vertices", "profile"):
-            collection = (
-                self.vertices if selection.kind == "vertices" else self.segments
-            )
-            names: list[str] = []
-            for item in selection.names:
-                if isinstance(item, str):
-                    if item in collection:
-                        matches = [item]
-                    else:
-                        matches = [
-                            name for name in collection if fnmatchcase(name, item)
-                        ]
-                else:
-                    actual = collection.get(item.name)
-                    matches = (
-                        [item.name]
-                        if actual is not None
-                        and actual.source is item.source
-                        and actual.index == item.index
-                        else []
-                    )
-                if not matches:
-                    raise ForgeError(
-                        "INVALID_EDGE_SELECTION",
-                        "Unknown named edge or reference from another contour.",
-                        "model_definition",
-                    )
-                names.extend(name for name in matches if name not in names)
-            selection = replace(selection, names=tuple(names))
-        return selection
 
     def _accepts_relation(self, relation: Relation) -> bool:
         return relation in {Relation.JOIN, Relation.CUT, Relation.INTERSECT}

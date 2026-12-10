@@ -136,7 +136,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.loft",
             "cbpf.ir.sketch",
         },
-        "frontend/axis_line.py": {
+        "frontend/references/axis_line.py": {
             "dataclasses",
             "cbpf.frontend.parameters",
             "cbpf.ir.coordinates",
@@ -319,14 +319,20 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
             "cbpf.shared.geometry",
         },
-        "frontend/named_references.py": {
+        "frontend/references/__init__.py": set(),
+        "frontend/references/named.py": {
+            "__future__",
+            "dataclasses",
+            "fnmatch",
+            "cbpf.frontend.bodies.shape",
+            "cbpf.shared.geometry.edges",
             "collections.abc",
             "typing",
             "cbpf.ir.sketch",
             "cbpf.shared.diagnostics",
             "cbpf.shared.geometry.contour_reference",
         },
-        "frontend/provenance.py": {
+        "frontend/references/provenance.py": {
             "cbpf.ir.sheet_metal",
             "cbpf.ir.operations.history",
             "cbpf.ir.extrude",
@@ -519,7 +525,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.presentation",
             "cbpf.frontend.primitives3d.plastic",
             "cbpf.frontend.loft",
-            "cbpf.frontend.axis_line",
+            "cbpf.frontend.references.axis_line",
             "cbpf.frontend.primitives3d",
             "cbpf.frontend.features.feature",
             "cbpf.frontend",
@@ -759,8 +765,8 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "frontend/sketch.py": {
-            "cbpf.frontend.construction_plane",
-            "cbpf.frontend.axis_line",
+            "cbpf.frontend.references.construction_plane",
+            "cbpf.frontend.references.axis_line",
             "cbpf.ir.revolve",
             "cbpf.shared.geometry.vector",
             "cbpf.ir.profile_selection",
@@ -828,7 +834,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.sketch",
             "cbpf.ir.scalar",
             "cbpf.shared.geometry.axis",
-            "cbpf.frontend.named_references",
+            "cbpf.frontend.references.named",
             "collections.abc",
             "cbpf.shared.diagnostics",
             "cbpf.frontend.primitives2d.shape",
@@ -927,7 +933,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/bodies/__init__.py": set(),
         "frontend/bodies/shape.py": {
-            "cbpf.frontend.construction_plane",
+            "cbpf.frontend.references.construction_plane",
             "cbpf.shared.geometry.plane",
             "cbpf.frontend.parameters.edits",
             "cbpf.ir.parameter_edits",
@@ -941,10 +947,9 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.primitives3d.plastic",
             "cbpf.ir.presentation",
             "cbpf.frontend.primitives3d.hole",
-            "cbpf.frontend.named_references",
-            "cbpf.frontend.provenance",
+            "cbpf.frontend.references.named",
+            "cbpf.frontend.references.provenance",
             "dataclasses",
-            "fnmatch",
             "cbpf.frontend.sketch",
             "cbpf.frontend.features.feature",
             "cbpf.frontend.parameters",
@@ -1341,7 +1346,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.shape",
             "cbpf.ir.operations.history",
         },
-        "frontend/construction_plane.py": {
+        "frontend/references/construction_plane.py": {
             "cbpf.frontend.parameters",
             "cbpf.ir.construction_plane",
             "cbpf.ir.coordinates",
@@ -2044,6 +2049,35 @@ def test_body_facade_has_no_runtime_primitive_imports() -> None:
                     module == prefix or (module or "").startswith(prefix + ".")
                     for module in modules
                 )
+
+
+def test_references_have_no_runtime_body_or_primitive_imports() -> None:
+    """Reference resolution reads authored intent without initializing bodies."""
+    prefixes = ("cbpf.frontend.bodies", "cbpf.frontend.primitives3d")
+    for path in (SOURCE / "frontend/references").glob("*.py"):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for statement in tree.body:
+            if (
+                isinstance(statement, ast.If)
+                and isinstance(statement.test, ast.Name)
+                and statement.test.id == "TYPE_CHECKING"
+            ):
+                roots = statement.orelse
+            else:
+                roots = [statement]
+            for root in roots:
+                for node in ast.walk(root):
+                    if isinstance(node, ast.Import):
+                        modules = [alias.name for alias in node.names]
+                    elif isinstance(node, ast.ImportFrom):
+                        modules = [node.module]
+                    else:
+                        continue
+                    assert not any(
+                        module == prefix or (module or "").startswith(prefix + ".")
+                        for module in modules
+                        for prefix in prefixes
+                    )
 
 
 def test_public_definitions_precede_private_helpers() -> None:
