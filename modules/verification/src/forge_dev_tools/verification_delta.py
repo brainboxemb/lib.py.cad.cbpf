@@ -6,6 +6,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from forge_dev_tools.evidence import adopted_qualification
+
 _GATES = {"static", "unit", "integration", "docs", "backend"}
 
 
@@ -41,6 +43,12 @@ def compare_verification(
         if changed_clauses.intersection(record.get("realizes", []))
     }
     changed_verifications = {key for key in shared if old[key] != new[key]}
+    ownership_only = {
+        key
+        for key in changed_verifications
+        if {k: v for k, v in old[key].items() if k != "owner"}
+        == {k: v for k, v in new[key].items() if k != "owner"}
+    }
     related_changes = {
         key for key, record in new.items() if affected.intersection(record["verifies"])
     }
@@ -59,6 +67,9 @@ def compare_verification(
         "new_verifications": sorted(new.keys() - old.keys()),
         "removed_verifications": sorted(old.keys() - new.keys()),
         "changed_verifications": sorted(changed_verifications),
+        "ownership_only_verification_changes": sorted(ownership_only),
+        "other_verification_changes": sorted(changed_verifications - ownership_only),
+        "observed_case_changes": _case_changes(old_tests, new_tests),
         "changed_functional_or_backend_clauses": sorted(changed_clauses),
         "review_related_verifications": sorted(related_changes),
         "remaining_baseline_debt": sorted(old_debt & new_debt),
@@ -87,6 +98,8 @@ def compare_verification(
             "The caller selects the retained accepted baseline; no publication is inferred.",
             "A declared link or passing case does not prove assertion adequacy.",
             "Missing passing cases in focused evidence are diagnostic only.",
+            "Observed node changes are review hints, not lost TEST identities.",
+            "Equal case outcomes do not prove unchanged assertions or inputs.",
             "API content, dependency closure and unmapped legacy tests are not compared.",
             "No gate, exception policy or test selection is applied.",
         ],
@@ -169,10 +182,13 @@ def _load(root: Path) -> dict[str, Any]:
                 raise ValueError(f"Invalid or duplicate case: {identifier}")
             observed_nodes.add(nodeid)
     gates = manifest.get("gates", {})
+    identity: dict[str, Any] = {"source_sha": source, "branch": manifest.get("branch")}
+    adoption = root / "adoption.json"
+    if adoption.exists():
+        identity = adopted_qualification(manifest, report, _read(adoption))
     return {
         "step": step,
-        "source_sha": source,
-        "branch": manifest.get("branch"),
+        **identity,
         "full_primary": (
             manifest.get("result") == "passed"
             and manifest.get("exploratory") is False
@@ -207,6 +223,33 @@ def _index(
     return result
 
 
+def _case_changes(
+    before: dict[str, dict[str, Any]], after: dict[str, dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Compare exact observed nodes within each retained logical TEST."""
+    changes = []
+    for identifier in sorted(before.keys() & after.keys()):
+        old = {case["nodeid"]: case["status"] for case in before[identifier]["cases"]}
+        new = {case["nodeid"]: case["status"] for case in after[identifier]["cases"]}
+        if old == new:
+            continue
+        changes.append(
+            {
+                "test_id": identifier,
+                "before_passing": sum(status == "passed" for status in old.values()),
+                "after_passing": sum(status == "passed" for status in new.values()),
+                "removed_nodes": sorted(old.keys() - new.keys()),
+                "added_nodes": sorted(new.keys() - old.keys()),
+                "changed_status": [
+                    {"nodeid": node, "before": old[node], "after": new[node]}
+                    for node in sorted(old.keys() & new.keys())
+                    if old[node] != new[node]
+                ],
+            }
+        )
+    return changes
+
+
 def _links(tests: dict[str, dict[str, Any]]) -> set[tuple[str, str]]:
     return {
         (identifier, target)
@@ -222,7 +265,9 @@ def _rows(links: set[tuple[str, str]]) -> list[dict[str, str]]:
 
 
 def _summary(data: dict[str, Any]) -> dict[str, Any]:
-    return {key: data[key] for key in ("step", "source_sha", "branch", "full_primary")}
+    keys = ("step", "source_sha", "branch", "full_primary")
+    provenance = ("execution_source_sha", "execution_branch")
+    return {key: data[key] for key in (*keys, *provenance) if key in data}
 
 
 def _read(path: Path) -> dict[str, Any]:

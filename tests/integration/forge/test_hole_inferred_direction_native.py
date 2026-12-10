@@ -1,4 +1,4 @@
-"""Native omitted-direction drilling: actual receiver, not nominal bounds."""
+"""Drill actual plate faces without an explicit direction, including saved edits."""
 
 import math
 
@@ -16,7 +16,8 @@ from cbpf.ir.model import ModelIR
 def test_inward_native_normal(rotation, entry, native_case, forge_session):
     """Given: A plate and an entry on its actual planar face after rotation.
     When: Drill through all with direction omitted.
-    Then: The volume and native target are correct without explicit direction.
+    Then: The plate loses one through-hole volume and the command targets Plate
+          without direction or depth fields.
     """
     output, command = native_case(f"inferred_hole_{rotation}_{entry}")
     body = Box(60, 40, 10, name="Plate")
@@ -40,7 +41,7 @@ def test_undefined_or_ambiguous_native_normal_fails_closed(
     entry, native_case, forge_session
 ):
     """Given: An entry off the plate, on an edge or at a corner.
-    When: Request native drilling with no explicit direction.
+    When: Execute a through-hole without an explicit direction.
     Then: Execution rejects the undefined or ambiguous normal.
     """
     output, command = native_case(f"inferred_hole_invalid_{entry}")
@@ -60,7 +61,8 @@ def test_symbolic_absolute_entry_keeps_native_expression_after_reopen(
 ):
     """Given: A through-hole with symbolic absolute entry on an anchored plate.
     When: Save, reopen and edit height and entry position.
-    Then: Native expressions, volume and the measured hole center agree.
+    Then: The command retains the position expressions; edited volume and
+          the measured 3 mm radius hole center at (10, 0) agree.
     """
     output, command = native_case("native_inferred_symbolic_entry")
     height = Parameter("height_mm", 10)

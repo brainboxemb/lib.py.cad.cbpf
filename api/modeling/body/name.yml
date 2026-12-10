@@ -1,10 +1,11 @@
 id: body.name
 name: name
 form: property
-summary: Read the authored name without consulting a backend.
+summary: Read the explicitly assigned body name.
 description: |
-  Read the explicitly authored body name, or None when no name was provided.
-  Native automatically assigned body identities remain backend-owned.
+  Return the body name specified in the constructor or assigned through rename. If no name was provided, return None.
+
+  This property does not query SolidCraft. Names generated automatically by the CAD system are not returned here.
 usage:
   - description: Read a body name.
     code: |
@@ -14,7 +15,7 @@ usage:
       assert plate.name == "BasePlate"
 parameters: []
 returns: str | None
-return_description: The authored name, or None.
+return_description: The assigned name or None.
 examples:
   - name: Independent named copy
     file: examples/body_copy/model.py

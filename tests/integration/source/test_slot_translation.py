@@ -1,0 +1,139 @@
+"""Translate authored slot dimensions and placement to SolidCraft commands."""
+
+import math
+
+import pytest
+
+from cbpf import (
+    ForgeError,
+    Parameter,
+    Sketch,
+    SlotArcCenter2D,
+    SlotArcThreePoint2D,
+    SlotCenterPoint2D,
+    SlotCenterToCenter2D,
+    SlotOverall2D,
+)
+from cbpf.backend.solidcraft.translators.primitives2d.slot import (
+    CurvedSlotTranslator,
+    StraightSlotTranslator,
+)
+from cbpf.ir.model import ModelIR
+
+
+def test_symbolic_radius_and_sweep():
+    """Retain symbolic curved-slot dimensions.
+
+    Given: A center-defined arc slot with named radius, width and sweep.
+    When: Build an extrusion model and translate the slot.
+    Then: All three parameters are published and the command keeps the
+          radius and sweep parameter names.
+    """
+    slot = SlotArcCenter2D(
+        (0, 0),
+        (Parameter("radius_mm", 30), 0),
+        Parameter("width_mm", 6),
+        sweep=Parameter("angle_deg", 120),
+    )
+    model = ModelIR((slot.extrude(5).to_ir(),))
+    assert {p.name for p in model.parameters} == {"radius_mm", "width_mm", "angle_deg"}
+    cmd = CurvedSlotTranslator().translate(slot.to_ir()).to_dict()
+    assert cmd["params"]["dimensions"] == {"radius": "radius_mm", "sweep": "angle_deg"}
+
+
+def test_symbolic_through_point_is_not_silently_baked():
+    """Reject a symbolic three-point arc that cannot be translated.
+
+    Given: A three-point slot with a named through-point height.
+    When: Translate the profile to a SolidCraft command.
+    Then: ForgeError identifies the backend translation phase.
+    """
+    slot = SlotArcThreePoint2D((20, 0), (0, Parameter("height_mm", 20)), (-20, 0), 6)
+    with pytest.raises(ForgeError) as caught:
+        CurvedSlotTranslator().translate(slot.to_ir())
+    assert caught.value.phase == "backend_translation"
+
+
+@pytest.mark.parametrize(
+    "constructor,length",
+    [(SlotCenterToCenter2D, 20), (SlotOverall2D, 20), (SlotCenterPoint2D, 40)],
+)
+def test_slot_measurement_roles(constructor, length):
+    """Translate the length convention of each straight-slot constructor.
+
+    Given: Three slot constructors with endpoints 20 mm apart and width 8.
+    When: Translate the profile to a SolidCraft sketch command.
+    Then: The dimensioned draw command has the expected length and locate flag.
+    """
+    profile = constructor((1, 2), (21, 2), 8)
+    command = StraightSlotTranslator().translate(profile.to_ir()).to_dict()
+    assert command["command"] == "sketch.draw.dimensioned"
+    assert command["params"]["dimensions"]["length"] == length
+    assert command["params"]["locate"] is True
+
+
+def test_symbolic_straight_slot_keeps_endpoint_and_width_dependencies():
+    """Retain the endpoint, height and width parameters of a straight slot.
+
+    Given: An overall-length slot with three named dimension parameters.
+    When: Build an extrusion model and translate its slot.
+    Then: Parameter publication, horizontal axis, width and midpoint expressions agree.
+    """
+    end = Parameter("end_mm", 20)
+    y = Parameter("y_mm", 10)
+    width = Parameter("width_mm", 8)
+    profile = SlotOverall2D((0, y), (end, y), width)
+    model = ModelIR((profile.extrude(5).to_ir(),))
+    assert {p.name for p in model.parameters} == {"end_mm", "y_mm", "width_mm"}
+    command = StraightSlotTranslator().translate(profile.to_ir())
+    assert command.axis == "horizontal"
+    assert command.midpoint is not None
+    assert command.to_dict()["params"]["params"]["width"] == "width_mm"
+    assert "end_mm" in command.length
+    assert "y_mm" in command.midpoint[1]
+
+
+def test_symbolic_diagonal_slot_fails_as_backend_limit():
+    """Reject unsupported symbolic diagonal slot translation.
+
+    Given: A diagonal slot with a named endpoint X coordinate.
+    When: Translate the profile.
+    Then: ForgeError identifies the backend translation phase.
+    """
+    profile = SlotCenterToCenter2D((0, 0), (Parameter("x_mm", 20), 10), 8)
+    with pytest.raises(ForgeError) as caught:
+        StraightSlotTranslator().translate(profile.to_ir())
+    assert caught.value.phase == "backend_translation"
+
+
+@pytest.mark.parametrize("angle", [30, 45, 135])
+def test_fixed_diagonal_symbolic_translation_preserves_native_dimensions(angle):
+    """Translate diagonal slots with symbolic placement.
+
+    Given: An 80 mm centerline at 30, 45 or 135 degrees and named X/Y offsets.
+    When: Collect and translate the slot and bind its finishing constraints.
+    Then: The original endpoints, length, angle, width, offset expressions
+          and angle/horizontal/vertical constraints agree.
+    """
+    x = Parameter("x_mm", 100)
+    y = Parameter("y_mm", 120)
+    end = (80 * math.cos(math.radians(angle)), 80 * math.sin(math.radians(angle)))
+    with Sketch() as sketch:
+        SlotCenterToCenter2D((0, 0), end, 24).move(x=x, y=y)
+    intent = sketch.to_ir().entities[0]
+    assert intent.p0 == (0, 0)
+    assert intent.p1 == end
+    command = StraightSlotTranslator().translate(intent)
+    assert command.length == pytest.approx(80)
+    assert command.angle == pytest.approx(angle)
+    assert command.to_dict()["params"]["dimensions"]["width"] == 24
+    assert command.midpoint is not None
+    assert "x_mm" in command.midpoint[0]
+    assert "y_mm" in command.midpoint[1]
+    constraints = command.finishing_constraints({"centre_line": "l1", "middle": "p1"})
+    angular, horizontal, vertical = [item.to_dict() for item in constraints]
+    assert angular["params"]["entities"] == ["l1", "x"]
+    assert angular["params"]["type"] == "angle"
+    assert angular["params"]["value"] == pytest.approx(angle)
+    assert horizontal["params"]["type"] == "horizontal"
+    assert vertical["params"]["type"] == "vertical"

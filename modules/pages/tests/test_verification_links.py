@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
-from forge_dev_tools.pages.generator import _verification_cases
+from forge_dev_tools.pages.specification_pages import _verification_cases
 from forge_dev_tools.specifications import load_specifications
 from forge_dev_tools.verification_links import collect_results, declarations
 
@@ -29,6 +29,7 @@ def test_active_box_declarations_match_independent_verifications() -> None:
         "TEST-BOX-API-INTENT": ["VER-BOX-API-INTENT"],
         "TEST-BOX-NATIVE-GEOMETRY": ["VER-BOX-NATIVE-GEOMETRY"],
         "TEST-BOX-API-DIMENSIONS": ["VER-BOX-API-DIMENSIONS"],
+        "TEST-BOX-IR-DIMENSIONS": ["VER-BOX-IR-DIMENSIONS"],
         "TEST-SC-BOX-ANCHOR-EDIT": ["VER-SC-BOX-ANCHOR-EDIT"],
     }
     assert all(by_id.get(identifier) == refs for identifier, refs in expected.items())

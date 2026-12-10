@@ -1,7 +1,7 @@
 """Public two-section native loft authoring."""
 
 from cbpf.frontend.authoring import register, require_owned
-from cbpf.frontend.primitives3d.shape import Shape
+from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.sketch import Sketch
 from cbpf.ir.loft import LoftIR
 from cbpf.ir.shape import ShapeIR

@@ -6,9 +6,9 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/cbpf"
 
 def test_layer_dependencies() -> None:
     allowed = {
-        "frontend/parameter_edits.py": {
+        "frontend/parameters/edits.py": {
             "cbpf.frontend.authoring",
-            "cbpf.frontend.parameters",
+            "cbpf.frontend.parameters.expressions",
             "cbpf.ir.parameter_edits",
             "cbpf.ir.scalar",
         },
@@ -111,7 +111,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/loft.py": {
             "cbpf.frontend.authoring",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.frontend.sketch",
             "cbpf.ir.loft",
             "cbpf.ir.shape",
@@ -146,6 +146,7 @@ def test_layer_dependencies() -> None:
         },
         "ir/revolve.py": {
             "dataclasses",
+            "cbpf.ir.construction_plane",
             "cbpf.ir.coordinates",
             "cbpf.ir.dimensions",
             "cbpf.ir.scalar",
@@ -384,7 +385,8 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
             "cbpf.shared.diagnostics",
         },
-        "model_compiler.py": {
+        "compilation/__init__.py": set(),
+        "compilation/compiler.py": {
             "cbpf.ir.exploded_view",
             "cbpf.frontend.parameters",
             "cbpf.ir.parameter",
@@ -396,30 +398,30 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.authoring",
             "cbpf.frontend.components.component",
             "cbpf.frontend.primitives2d.shape",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.frontend.sketch",
             "cbpf.ir.component",
             "cbpf.ir.model",
-            "cbpf.model_loader",
+            "cbpf.compilation.loader",
             "cbpf.shared.diagnostics",
         },
-        "model_loader.py": {
+        "compilation/loader.py": {
             "cbpf.ir.parameter",
             "__future__",
             "typing",
             "logging",
             "collections.abc",
-            "cbpf.root_parameter_binding",
+            "cbpf.compilation.root_parameter_binding",
             "cbpf.frontend.components.parameters",
             "dataclasses",
             "pathlib",
             "cbpf.frontend.parameters",
             "cbpf.ir.model",
-            "cbpf.model_parser",
-            "cbpf.model_preprocessor",
+            "cbpf.compilation.parser",
+            "cbpf.compilation.preprocessor",
             "cbpf.shared.diagnostics",
         },
-        "model_parser.py": {
+        "compilation/parser.py": {
             "cbpf.ir.parameter",
             "__future__",
             "ast",
@@ -427,15 +429,16 @@ def test_layer_dependencies() -> None:
             "pathlib",
             "cbpf.shared.diagnostics",
         },
-        "root_parameter_binding.py": {
+        "compilation/root_parameter_binding.py": {
             "inspect",
             "collections.abc",
             "cbpf.frontend.parameters",
             "cbpf.ir.parameter",
             "cbpf.shared.diagnostics",
         },
-        "model_preprocessor.py": {"ast", "cbpf.model_parser"},
-        "frontend/parameters.py": {
+        "compilation/preprocessor.py": {"ast", "cbpf.compilation.parser"},
+        "frontend/parameters/__init__.py": {"cbpf.frontend.parameters.expressions"},
+        "frontend/parameters/expressions.py": {
             "enum",
             "__future__",
             "collections.abc",
@@ -490,12 +493,27 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
             "cbpf.shared.diagnostics",
         },
-        "cadmath.py": {
+        "frontend/parameters/cadmath.py": {
             "typing",
-            "cbpf.frontend.parameters",
+            "cbpf.frontend.parameters.expressions",
             "cbpf.ir.scalar",
         },
+        "frontend/parameters/compensation.py": {
+            "math",
+            "dataclasses",
+            "cbpf.frontend.parameters.expressions",
+            "cbpf.shared.diagnostics",
+        },
+        "frontend/components/properties.py": {
+            "dataclasses",
+            "cbpf.frontend.parameters.compensation",
+            "cbpf.ir.presentation",
+            "cbpf.shared.diagnostics",
+        },
         "__init__.py": {
+            "cbpf.shared.geometry.plane",
+            "cbpf.frontend.parameters.compensation",
+            "cbpf.frontend.components.properties",
             "cbpf.shared.geometry.anchor_frame",
             "cbpf.ir.drawing",
             "cbpf.ir.component",
@@ -505,7 +523,6 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.axis_line",
             "cbpf.frontend.primitives3d",
             "cbpf.frontend.features.feature",
-            "cbpf",
             "cbpf.frontend",
             "cbpf.frontend.components.component",
             "cbpf.frontend.parameters",
@@ -533,7 +550,7 @@ def test_layer_dependencies() -> None:
             "__future__",
             "sys",
             "typing",
-            "cbpf.model_compiler",
+            "cbpf.compilation.compiler",
             "cbpf.ir.component",
             "logging",
             "collections.abc",
@@ -542,11 +559,10 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.authoring",
             "cbpf.frontend.components.component",
             "re",
-            "cbpf.model_loader",
+            "cbpf.compilation.loader",
             "traceback",
             "types",
             "pathlib",
-            "cbpf.frontend.primitives3d.shape",
             "cbpf.frontend.sketch",
             "cbpf.frontend.primitives2d.shape",
             "cbpf.backend",
@@ -577,6 +593,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.shape",
         },
         "ir/operations/history.py": {
+            "cbpf.ir.primitives3d.box",
             "__future__",
             "collections.abc",
             "dataclasses",
@@ -615,9 +632,11 @@ def test_layer_dependencies() -> None:
         "frontend/features/__init__.py": set(),
         "frontend/transformations/__init__.py": set(),
         "frontend/components/component.py": {
+            "cbpf.frontend.parameters.compensation",
+            "cbpf.frontend.components.properties",
             "cbpf.ir.exploded_view",
             "cbpf.shared.geometry.anchor_frame",
-            "cbpf.frontend.parameter_edits",
+            "cbpf.frontend.parameters.edits",
             "cbpf.ir.parameter_edits",
             "cbpf.ir.drawing",
             "cbpf.ir.assembly_placement",
@@ -640,7 +659,7 @@ def test_layer_dependencies() -> None:
             "contextlib",
             "types",
             "cbpf.frontend.authoring",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.frontend.sketch",
             "cbpf.ir.component",
             "cbpf.shared.diagnostics",
@@ -730,6 +749,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/commands/mirror.py": {
+            "cbpf.ir.construction_plane",
             "dataclasses",
             "cbpf.backend.solidcraft.commands.command",
             "cbpf.shared.geometry",
@@ -740,6 +760,8 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "frontend/sketch.py": {
+            "cbpf.frontend.construction_plane",
+            "cbpf.ir.construction_plane",
             "cbpf.frontend.axis_line",
             "cbpf.ir.revolve",
             "cbpf.shared.geometry.vector",
@@ -751,7 +773,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
             "cbpf.frontend.parameters",
             "cbpf.frontend.authoring",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.shared.geometry.direction",
             "cbpf.ir.extrude",
             "cbpf.ir.shape",
@@ -792,7 +814,7 @@ def test_layer_dependencies() -> None:
             "copy",
             "typing",
             "cbpf.frontend.authoring",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.frontend.sketch",
             "cbpf.ir.extrude",
             "cbpf.ir.shape",
@@ -896,17 +918,20 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.primitives3d.cone",
             "cbpf.frontend.primitives3d.torus",
             "cbpf.frontend.primitives3d.sphere",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.frontend.primitives3d.hole",
         },
         "frontend/primitives3d/box.py": {
             "cbpf.frontend.parameters",
             "cbpf.ir",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.shared.geometry",
         },
-        "frontend/primitives3d/shape.py": {
-            "cbpf.frontend.parameter_edits",
+        "frontend/bodies/__init__.py": set(),
+        "frontend/bodies/shape.py": {
+            "cbpf.frontend.construction_plane",
+            "cbpf.shared.geometry.plane",
+            "cbpf.frontend.parameters.edits",
             "cbpf.ir.parameter_edits",
             "cbpf.ir.sheet_metal",
             "cbpf.shared.geometry.frame",
@@ -935,15 +960,15 @@ def test_layer_dependencies() -> None:
         },
         "frontend/primitives3d/cone.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.ir",
             "cbpf.shared.geometry",
         },
         "frontend/primitives3d/tapered_box.py": {
-            "cbpf.cadmath",
+            "cbpf.frontend.parameters.cadmath",
             "cbpf.frontend.parameters",
             "cbpf.frontend.primitives2d.rectangle",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.frontend.sketch",
             "cbpf.ir.dimensions",
             "cbpf.ir.scalar",
@@ -955,7 +980,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.primitives2d.ellipse",
             "cbpf.frontend.primitives3d.box",
             "cbpf.frontend.primitives3d.cylinder",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.frontend.sketch",
             "cbpf.ir.dimensions",
             "cbpf.ir.scalar",
@@ -964,20 +989,20 @@ def test_layer_dependencies() -> None:
         },
         "frontend/primitives3d/torus.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.ir",
             "cbpf.shared.geometry",
         },
         "frontend/primitives3d/cylinder.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.shared.geometry",
             "cbpf.ir",
         },
         "frontend/primitives3d/sphere.py": {
             "cbpf.shared.diagnostics",
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives3d.shape",
+            "cbpf.frontend.bodies.shape",
             "cbpf.ir",
             "cbpf.shared.geometry",
         },
@@ -991,7 +1016,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.vector",
         },
         "shared/geometry/anchor.py": {"__future__", "enum", "cbpf.shared.diagnostics"},
-        "shared/geometry/axis.py": {"enum"},
+        "shared/geometry/axis.py": {"enum", "cbpf.shared.geometry.vector"},
         "shared/geometry/direction.py": {"enum"},
         "ir/profile_selection.py": {
             "math",
@@ -1053,7 +1078,15 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.sketch",
             "cbpf.backend.solidcraft.translators.primitives2d.text",
         },
-        "shared/geometry/plane.py": {"enum", "cbpf.shared.geometry.frame"},
+        "shared/geometry/plane.py": {
+            "__future__",
+            "dataclasses",
+            "math",
+            "typing",
+            "cbpf.shared.diagnostics",
+            "enum",
+            "cbpf.shared.geometry.frame",
+        },
         "shared/geometry/frame.py": {"__future__", "math", "dataclasses"},
         "shared/geometry/vector.py": {
             "math",
@@ -1125,7 +1158,22 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
             "cbpf.ir.primitives3d.primitive",
         },
+        "ir/automatic_patterns.py": {
+            "dataclasses",
+            "cbpf.ir.component",
+            "cbpf.ir.configuration",
+            "cbpf.ir.extrude",
+            "cbpf.ir.operations.history",
+            "cbpf.ir.parameter_edits",
+            "cbpf.ir.scalar",
+            "cbpf.ir.shape",
+            "cbpf.ir.sheet_metal",
+            "cbpf.ir.sketch",
+            "cbpf.ir.sketch_pattern",
+        },
         "ir/configuration.py": {
+            "cbpf.ir.primitives3d.box",
+            "cbpf.ir.parameter_edits",
             "cbpf.ir.sheet_metal",
             "cbpf.ir.operations.history",
             "cbpf.ir.component",
@@ -1149,6 +1197,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.parameter",
         },
         "backend/solidcraft/configuration.py": {
+            "cbpf.backend.solidcraft.translators.parameters",
             "cbpf.backend",
             "cbpf.backend.solidcraft.commands.extrude",
             "cbpf.backend.solidcraft.results",
@@ -1161,6 +1210,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/model.py": {
+            "cbpf.ir.automatic_patterns",
             "cbpf.ir.exploded_view",
             "cbpf.ir.parameter_edits",
             "cbpf.ir.drawing",
@@ -1260,6 +1310,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/sketch.py": {
+            "cbpf.ir.construction_plane",
             "cbpf.ir.scalar",
             "cbpf.shared.geometry.frame",
             "cbpf.shared.geometry.rotation",
@@ -1291,6 +1342,34 @@ def test_layer_dependencies() -> None:
             "typing",
             "cbpf.ir.shape",
             "cbpf.ir.operations.history",
+        },
+        "frontend/construction_plane.py": {
+            "cbpf.frontend.parameters",
+            "cbpf.ir.construction_plane",
+            "cbpf.ir.coordinates",
+            "cbpf.shared.diagnostics",
+            "cbpf.shared.geometry.plane",
+        },
+        "ir/construction_plane.py": {
+            "dataclasses",
+            "cbpf.ir.coordinates",
+            "cbpf.ir.dimensions",
+            "cbpf.ir.parameter",
+            "cbpf.ir.scalar",
+            "cbpf.shared.diagnostics",
+            "cbpf.shared.geometry.frame",
+            "cbpf.shared.geometry.plane",
+            "cbpf.shared.geometry.rotation",
+        },
+        "backend/solidcraft/commands/construction_plane.py": {
+            "dataclasses",
+            "cbpf.backend.solidcraft.commands.command",
+        },
+        "backend/solidcraft/translators/construction_plane.py": {
+            "cbpf.backend.solidcraft.commands.construction_plane",
+            "cbpf.backend.solidcraft.translators.parameters",
+            "cbpf.ir.construction_plane",
+            "cbpf.shared.geometry.plane",
         },
         "ir/coordinates.py": {
             "math",
@@ -1353,6 +1432,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/shape.py": {
+            "cbpf.ir.construction_plane",
             "cbpf.ir.operations.history",
             "cbpf.ir.primitives3d.plastic",
             "cbpf.shared.geometry.faces",
@@ -1511,6 +1591,9 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/executors/__init__.py": set(),
         "backend/solidcraft/executors/context.py": {
+            "dataclasses",
+            "cbpf.backend.solidcraft.translators.construction_plane",
+            "cbpf.ir.construction_plane",
             "__future__",
             "cbpf.backend",
             "cbpf.backend.solidcraft.commands",
@@ -1523,6 +1606,7 @@ def test_layer_dependencies() -> None:
             "typing",
         },
         "backend/solidcraft/executors/sketch.py": {
+            "cbpf.ir.construction_plane",
             "__future__",
             "cbpf.backend.solidcraft.commands.hole",
             "cbpf.backend.solidcraft.commands.sketch",
@@ -1541,6 +1625,8 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/solid.py": {
+            "cbpf.backend.solidcraft.commands.box",
+            "cbpf.ir.construction_plane",
             "__future__",
             "cbpf.backend.core.execution",
             "cbpf.backend.solidcraft.commands.align",
@@ -1648,6 +1734,7 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/commands/command.py": {"abc", "dataclasses", "__future__"},
         "backend/solidcraft/commands/sketch.py": {
+            "cbpf.ir.construction_plane",
             "__future__",
             "dataclasses",
             "typing",
@@ -1843,6 +1930,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.translators.sheet_metal",
         },
         "backend/solidcraft/translators/sketch.py": {
+            "cbpf.ir.construction_plane",
             "cbpf.backend.solidcraft.translators.parameters",
             "cbpf.ir.scalar",
             "cbpf.backend.solidcraft.translators.datum",
@@ -1931,6 +2019,33 @@ def test_layer_dependencies() -> None:
                 assert node.level == 0
                 actual.add(node.module)
         assert actual <= imports
+
+
+def test_body_facade_has_no_runtime_primitive_imports() -> None:
+    """The common body facade cannot initialize concrete primitive packages."""
+    tree = ast.parse((SOURCE / "frontend/bodies/shape.py").read_text(encoding="utf-8"))
+    prefix = "cbpf.frontend.primitives3d"
+    for statement in tree.body:
+        if (
+            isinstance(statement, ast.If)
+            and isinstance(statement.test, ast.Name)
+            and statement.test.id == "TYPE_CHECKING"
+        ):
+            roots = statement.orelse
+        else:
+            roots = [statement]
+        for root in roots:
+            for node in ast.walk(root):
+                if isinstance(node, ast.Import):
+                    modules = [alias.name for alias in node.names]
+                elif isinstance(node, ast.ImportFrom):
+                    modules = [node.module]
+                else:
+                    continue
+                assert not any(
+                    module == prefix or (module or "").startswith(prefix + ".")
+                    for module in modules
+                )
 
 
 def test_public_definitions_precede_private_helpers() -> None:
@@ -2032,7 +2147,7 @@ def test_boundary_policy_examples() -> None:
     assert _allowed_boundary("cbpf.backend.core.contracts", "cbpf.ir.model")
     assert _allowed_boundary("cbpf.backend.solidcraft.backend", "cbpf.backend.core")
     assert _allowed_boundary("cbpf.backend.mitcad.backend", "cbpf.backend")
-    assert _allowed_boundary("cbpf.frontend.body.shape", "cbpf.ir.shape")
+    assert _allowed_boundary("cbpf.frontend.bodies.shape", "cbpf.ir.shape")
     assert not _allowed_boundary("cbpf.backend.core.execution", "cbpf.backend.mitcad")
     assert not _allowed_boundary("cbpf.backend.core.transport", "cbpf.ir.shape")
     assert not _allowed_boundary("cbpf.backend.core.contracts", "cbpf")
@@ -2041,12 +2156,22 @@ def test_boundary_policy_examples() -> None:
     )
     assert not _allowed_boundary("cbpf.backend.mitcad.backend", "cbpf.frontend")
     assert not _allowed_boundary(
-        "cbpf.backend.solidcraft.backend", "cbpf.model_compiler"
+        "cbpf.backend.solidcraft.backend", "cbpf.compilation.compiler"
     )
     assert not _allowed_boundary("cbpf.ir.shape", "cbpf.frontend")
     assert not _allowed_boundary("cbpf.ir.shape", "cbpf.backend")
     assert not _allowed_boundary("cbpf.shared.geometry", "cbpf.ir.shape")
-    assert not _allowed_boundary("cbpf.frontend.body.shape", "cbpf.backend")
+    assert not _allowed_boundary("cbpf.frontend.bodies.shape", "cbpf.backend")
+    assert not _allowed_boundary("cbpf.frontend.parameters.cadmath", "cbpf")
+    assert _allowed_boundary("cbpf.compilation.compiler", "cbpf.frontend.authoring")
+    assert _allowed_boundary("cbpf.compilation.loader", "cbpf.ir.model")
+    assert not _allowed_boundary("cbpf.compilation.compiler", "cbpf.forge")
+    assert not _allowed_boundary("cbpf.compilation.loader", "cbpf.backend")
+    assert not _allowed_boundary("cbpf.ir.shape", "cbpf.compilation.parser")
+    assert not _allowed_boundary("cbpf.shared.geometry", "cbpf.compilation.loader")
+    assert not _allowed_boundary(
+        "cbpf.frontend.bodies.shape", "cbpf.compilation.loader"
+    )
 
 
 def _allowed_boundary(module: str, imported: str) -> bool:
@@ -2060,9 +2185,7 @@ def _allowed_boundary(module: str, imported: str) -> bool:
         if imported == "cbpf" or imports_any(
             "cbpf.frontend",
             "cbpf.forge",
-            "cbpf.model_compiler",
-            "cbpf.model_parser",
-            "cbpf.model_loader",
+            "cbpf.compilation",
             "cbpf.backend.solidcraft",
             "cbpf.backend.mitcad",
         ):
@@ -2081,18 +2204,24 @@ def _allowed_boundary(module: str, imported: str) -> bool:
                 f"cbpf.backend.{other}",
                 "cbpf.frontend",
                 "cbpf.forge",
-                "cbpf.model_compiler",
-                "cbpf.model_parser",
-                "cbpf.model_loader",
+                "cbpf.compilation",
             )
     if belongs(module, "cbpf.ir"):
-        return imported != "cbpf" and not imports_any("cbpf.frontend", "cbpf.backend")
+        return imported != "cbpf" and not imports_any(
+            "cbpf.frontend", "cbpf.backend", "cbpf.compilation", "cbpf.forge"
+        )
     if belongs(module, "cbpf.frontend"):
-        return not imports_any("cbpf.backend", "cbpf.forge", "cbpf.model_compiler")
+        return imported != "cbpf" and not imports_any(
+            "cbpf.backend", "cbpf.forge", "cbpf.compilation"
+        )
+    if belongs(module, "cbpf.compilation"):
+        return imported != "cbpf" and not imports_any("cbpf.backend", "cbpf.forge")
     if belongs(module, "cbpf.shared"):
         return imported != "cbpf" and not imports_any(
             "cbpf.ir",
             "cbpf.frontend",
             "cbpf.backend",
+            "cbpf.compilation",
+            "cbpf.forge",
         )
     return True

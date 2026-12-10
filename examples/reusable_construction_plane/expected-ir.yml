@@ -1,0 +1,49 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "extrude",
+        "source": {
+          "type": "sketch",
+          "name": "Tilted",
+          "plane": {
+            "type": "construction_plane",
+            "base": "XY",
+            "origin": [
+              0,
+              0,
+              20
+            ],
+            "rotations": [
+              [
+                30,
+                0,
+                0
+              ]
+            ]
+          },
+          "entities": [
+            {
+              "type": "rectangle2d",
+              "length": 12,
+              "width": 6,
+              "position": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "distance": 4,
+        "direction": null
+      },
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "name": "Prism"
+    }
+  ]
+}

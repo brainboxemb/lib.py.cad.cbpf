@@ -2,16 +2,11 @@ id: booleans.intersect
 name: Intersect
 form: binary
 operators: ["&"]
-summary: Keep only the geometry shared by both shapes.
+summary: Keep only the overlapping material of two solids.
 description: |
-  Keep only the geometry shared by both shapes.
-  The operands remain unchanged; the result is a composite Shape.
-  Use parentheses to control the order of mixed Boolean operations.
+  Use & to retain the volume common to both solid operands. Neither original operand changes. Parentheses control the order when an intersection is combined with joins or cuts.
 
-  Current implementation limitation: the S6 Forge SolidCraft backend
-  supports results with one surviving native body and preserved target
-  identity. Empty and split results are outside this step's scope.
-  This is not a permanent API restriction; see design issue #44.
+  **Limitations.** SolidCraft supports intersections producing one closed solid. An empty successful result and arbitrary intersections producing several solids have not been established. The verified disjoint intersection reports an error.
 usage:
   - description: Keep the overlap of two boxes.
     code: |
@@ -29,10 +24,10 @@ usage:
       c = Box(20, 20, 20).move(x=5)
       model = a & (b + c)
 parameters:
-  - {name: a, type: Shape, description: Left geometry operand.}
-  - {name: b, type: Shape, description: Right geometry operand.}
+  - {name: a, type: Shape, description: Left solid shape.}
+  - {name: b, type: Shape, description: Right solid shape.}
 returns: Shape
-return_description: A new composite shape preserving operand order and nesting.
+return_description: A new shape retaining the order of the operations.
 examples:
   - name: intersect
     file: examples/intersect/model.py

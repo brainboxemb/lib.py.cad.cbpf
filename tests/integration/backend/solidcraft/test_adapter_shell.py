@@ -1,7 +1,6 @@
-"""Native shell adapter: neutral history, exact offsets and saved edits.
+"""Measure inward shell geometry and saved wall edits through the adapter.
 
-All model input is typed IR. This module owns native geometry and the shell
-operation's persisted parameter behavior, not the public Python language.
+Use neutral IR rather than public model constructors.
 """
 
 import math
@@ -25,7 +24,8 @@ def test_adapter_shell_saved_edits(kind, native_case, native_session, native_que
 
     Given: A 30 mm tall box (80 x 50) or cylinder (diameter 40), wall 2 mm.
     When: The adapter shells both Z ends, saves, reopens and edits height/wall.
-    Then: The initial, reopened and edited closed body have the annular volume.
+    Then: The closed Tube has the calculated annular volume initially,
+          after reopening and after the height and wall changes.
     """
     output, command = native_case(f"shell_{kind}")
     height = ParameterIR("height_mm", LiteralIR(30), "mm")
@@ -36,14 +36,16 @@ def test_adapter_shell_saved_edits(kind, native_case, native_session, native_que
         (ShapeIR(ShellIR(source, wall, (Faces.TOP, Faces.BOTTOM)), name="Tube"),)
     )
 
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(model)
         (body,) = backend.measure()
         assert body.closed and body.name == "Tube"
         assert body.volume_mm3 == pytest.approx(_shell_volume(kind, 30, 2))
         backend.save(output / "model.sc")
 
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
         (body,) = backend.measure()
         assert body.closed and body.name == "Tube"
@@ -58,7 +60,6 @@ def test_adapter_shell_saved_edits(kind, native_case, native_session, native_que
         (body,) = backend.measure()
         assert body.closed and body.name == "Tube"
         assert body.volume_mm3 == pytest.approx(_shell_volume(kind, 36, 3))
-        backend.save(output / "edited.sc")
 
 
 @pytest.mark.verifies("VER-SC-SHELL-IMPOSSIBLE", id="TEST-SC-SHELL-IMPOSSIBLE")

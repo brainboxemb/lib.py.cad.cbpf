@@ -1,15 +1,13 @@
 id: components.assembly
 name: Assembly
 form: constructor
-summary: Author a named assembly of independent component occurrences.
+summary: Define a named assembly of component occurrences.
 description: |
-  Collect only component occurrences and nested assemblies in a named owner.
-  No implicit material union or mechanical joint is created.
-  Named assemblies use existing component placement and linked-copy behavior.
-  Adding sibling components or assemblies produces an unnamed selection;
-  addition chains do not introduce a native folder for each operator.
-  Name a reusable assembly through an explicit scope or the assembly decorator
-  before moving or copying the whole group.
+  Use an Assembly context to collect component occurrences and nested assemblies under one name. Their geometry remains separate; neither Boolean union nor mechanical joints are created automatically.
+
+  **Hierarchy.** Adding sibling components or assemblies creates an unnamed selection. A chain of additions remains flat rather than creating a separate assembly for each +. Named assemblies preserve their hierarchy.
+
+  To move or copy a group as one reusable unit, define a named assembly with a context or the assembly decorator. Named assemblies support the same placement and linked-copy operations as components.
 usage:
   - description: Author two linked boards in a named assembly.
     code: |
@@ -23,7 +21,7 @@ parameters:
   - {name: name, type: str, description: User-facing assembly definition name.}
   - {name: occurrence_name, type: "str | None", kind: keyword-only, default: null, description: Optional first occurrence label.}
 returns: Assembly
-return_description: Named assembly owner.
+return_description: The named assembly definition.
 examples:
   - name: Static assembly context
     file: examples/assembly_context/model.py

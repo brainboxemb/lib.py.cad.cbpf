@@ -5,12 +5,13 @@ from typing import Any
 
 import yaml
 
+from forge_dev_tools.layout import test_config_path
 from forge_dev_tools.test_layout import layered, native_modules
 
 
 def load_scope(step: Path) -> dict[str, frozenset[str]] | None:
     """Require a complete, disjoint inventory for an opted-in snapshot."""
-    path = step / "qualification.yml"
+    path = test_config_path(step, "qualification.yml")
     if not path.is_file():
         return None
     data = yaml.safe_load(path.read_text(encoding="utf-8"))

@@ -1,10 +1,11 @@
 id: features.shell
 name: shell
 form: method
-summary: Create an inward shell with exact selected open faces.
+summary: Hollow a solid with a constant inward wall thickness.
 description: |
-  Remove one or more distinct cardinal faces and retain a constant native
-  inward wall thickness. Openings must resolve to unique actual planar faces.
+  Create a hollow body by offsetting its walls inward. Thickness is the positive wall thickness in millimeters. The outer dimensions are retained.
+
+  Use open to specify one or more distinct planar faces to remove. By default, the top face is removed. Face directions are relative to the owning component. Every selected direction must resolve to one actual planar face; missing or ambiguous selections are rejected.
 usage:
   - description: Create an open tray.
     code: |

@@ -1,0 +1,173 @@
+"""Source-only checks for the native fixture's explicit persistent roles."""
+
+import json
+
+import pytest
+
+from cbpf.backend import solidcraft
+from forge_dev_tools import native_batch
+
+
+@pytest.fixture(scope="session")
+def runtime_batch():
+    """Override the real container only for this controlled lifecycle test."""
+    yield
+
+
+@pytest.fixture
+def native_query():
+    return lambda backend, command, params: backend.query(command)
+
+
+def test_persistent_native_roles_and_failure_cleanup(request, monkeypatch, tmp_path):
+    """Given: A controlled native adapter and worker evidence tree.
+    When: Reuse build, reopen separately, fail a phase, and request isolation.
+    Then: Reset and trace ownership are per case, roles are independent,
+          failures retire the role, and isolated mode always closes.
+    """
+    monkeypatch.setattr(solidcraft, "SolidCraftBackend", _LifecycleBackend)
+    monkeypatch.setattr(native_batch, "_active", _CommandBatch())
+    monkeypatch.setenv("FORGE_EVIDENCE", str(tmp_path))
+    monkeypatch.setenv("FORGE_NATIVE_BATCH_MODE", "batch")
+    native_session = request.getfixturevalue("native_session")
+
+    def workspace(name):
+        output = tmp_path / "examples" / name
+        output.mkdir(parents=True)
+        return output
+
+    first = workspace("first")
+    with native_session(first, ("cold",), role="build") as build:
+        assert build.trace[0] == "open"
+        build.session.trace.append("first")
+    assert build.closed == 0
+    assert build.trace == ()
+    assert json.loads((first / "session.json").read_text())[-1] == "first"
+
+    second = workspace("second")
+    with native_session(second, ("cold",), role="build") as reused:
+        assert reused is build
+        assert reused.document == 2
+        assert "first" not in reused.trace and "open" not in reused.trace
+        reused.session.trace.append("second")
+    assert json.loads((second / "session.json").read_text())[-1] == "second"
+
+    with native_session(second, ("cold",), "reopen-session.json", role="verify") as (
+        verify
+    ):
+        assert verify is not build
+        assert verify.document == 1
+
+    failed = workspace("failed")
+    with pytest.raises(RuntimeError, match="sentinel"):
+        with native_session(failed, ("cold",), role="build") as reused:
+            assert reused is build
+            reused.session.trace.append("failure")
+            raise RuntimeError("sentinel")
+    assert build.closed == 1
+    assert json.loads((failed / "session.json").read_text())[-1] == "failure"
+
+    recovered = workspace("recovered")
+    with native_session(recovered, ("cold",), role="build") as replacement:
+        assert replacement is not build
+        replacement.leak = True
+    leaked = workspace("leaked")
+    with pytest.raises(RuntimeError, match="contains bodies"):
+        with native_session(leaked, ("cold",), role="build"):
+            pytest.fail("A failed reset must not yield the adapter")
+    assert replacement.closed == 1
+    assert "measure" in json.loads((leaked / "session.json").read_text())
+
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    with pytest.raises(ValueError, match="outside worker evidence"):
+        with native_session(outside, ("cold",), role="verify"):
+            pytest.fail("A case outside the worker evidence is not authorized")
+
+    monkeypatch.setenv("FORGE_NATIVE_BATCH_MODE", "isolated")
+    with native_session(workspace("isolated-one"), ("cold",), role="build") as one:
+        assert one is not replacement
+    with native_session(workspace("isolated-two"), ("cold",), role="build") as two:
+        assert two is not one
+    assert one.closed == two.closed == 1
+    assert verify.closed == 0
+
+
+class _CommandBatch:
+    def command(self, output, *, role):
+        assert output.name in ("_persistent_native_build", "_persistent_native_verify")
+        assert role == "solidcraft"
+        return ("persistent",)
+
+
+class _LifecycleBackend:
+    def __init__(self, command, workspace):
+        self.command = command
+        self.workspace = workspace
+        self.session = _Trace()
+        self.document = 0
+        self.closed = 0
+        self.leak = False
+
+    @property
+    def trace(self):
+        return tuple(self.session.trace)
+
+    def open(self):
+        self.session.trace.append("open")
+
+    def close(self):
+        if not self.closed:
+            self.closed += 1
+            self.session.trace.append("close")
+
+    def _require_session(self):
+        assert not self.closed
+        return self.session
+
+    def measure(self):
+        self.session.trace.append("measure")
+        return ("residual",) if self.leak else ()
+
+    def query(self, command):
+        self.session.trace.append(command)
+        if command == "document.revision":
+            return {"document_id": f"document-{self.document}"}
+        if command == "file.new":
+            self.document += 1
+            return {}
+        if command == "parameters.list":
+            return {"parameters": [], "cycles": []}
+        if command == "document.inspect":
+            return {
+                "bodies": [],
+                "params": [],
+                "sketches": [],
+                "selection": [],
+                "timeline": [],
+                "active_sketch": None,
+                "path": None,
+            }
+        if command == "component.list":
+            return {
+                "active": 0,
+                "active_path": [],
+                "pending_moves": [],
+                "components": [
+                    {
+                        "id": 0,
+                        "bodies": [],
+                        "features": [],
+                        "sketches": [],
+                        "construction": [],
+                        "occurrences": [],
+                        "children": [],
+                    }
+                ],
+            }
+        raise AssertionError(command)
+
+
+class _Trace:
+    def __init__(self):
+        self.trace = []

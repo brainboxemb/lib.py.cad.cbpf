@@ -9,8 +9,8 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from forge_dev_tools.native_parallel import verify_junit
+from forge_dev_tools.qualification_plan import build_checks
 from forge_dev_tools.qualification_scope import load_scope
-from forge_dev_tools.runner import _checks
 from forge_dev_tools.test_layout import native_roots, review_inventory
 
 _BODY = '''"""Owned behavior of this test module."""
@@ -51,6 +51,15 @@ def snapshot(tmp_path):
     (step / "pyproject.toml").write_text("[tool.pytest.ini_options]\n")
     (step / "tests/integration/test_source.py").write_text(_BODY)
     return step, inventory
+
+
+def test_current_qualification_inventory_has_same_scope(snapshot):
+    step, _ = snapshot
+    expected_scope = load_scope(step)
+    expected_review = review_inventory(step)
+    (step / "qualification.yml").rename(step / "tests/qualification.yml")
+    assert load_scope(step) == expected_scope
+    assert review_inventory(step) == expected_review
 
 
 def test_review_inventory_records_owners_and_source(snapshot):
@@ -157,7 +166,7 @@ def test_real_pytest_collection_retains_exact_layout_inventory(
 
 def test_runner_separates_source_and_native_and_requires_review(snapshot, tmp_path):
     step, _ = snapshot
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         step,
         tmp_path / "output",
@@ -275,7 +284,7 @@ def test_legacy_native_inventory_is_explicit_and_never_waives_execution(snapshot
 
 def test_source_feedback_reuses_tools_and_keeps_source_contracts(snapshot, tmp_path):
     step, _ = snapshot
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         step,
         tmp_path / "output",
@@ -319,7 +328,7 @@ def test_full_qualification_retains_isolated_install_and_aggregate_tools(
     snapshot, tmp_path
 ):
     step, _ = snapshot
-    checks = _checks(
+    checks = build_checks(
         tmp_path,
         step,
         tmp_path / "output",

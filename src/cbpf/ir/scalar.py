@@ -112,7 +112,7 @@ class BinaryIR(ScalarIR):
 class FunctionIR(ScalarIR):
     """One named mathematical operation over neutral scalar operands."""
 
-    name: Literal["min", "max", "sqrt", "abs", "round", "floor", "atan"]
+    name: Literal["min", "max", "sqrt", "abs", "round", "floor", "atan", "sin", "cos"]
     arguments: tuple[ScalarIR, ...]
 
     def __post_init__(self) -> None:
@@ -121,7 +121,7 @@ class FunctionIR(ScalarIR):
             valid = len(self.arguments) >= 2
         else:
             valid = (
-                self.name in ("sqrt", "abs", "round", "floor", "atan")
+                self.name in ("sqrt", "abs", "round", "floor", "atan", "sin", "cos")
                 and len(self.arguments) == 1
             )
         if not valid or not all(isinstance(arg, ScalarIR) for arg in self.arguments):
@@ -151,6 +151,10 @@ class FunctionIR(ScalarIR):
                     result = float(math.floor(values[0]))
                 case "atan":
                     result = math.degrees(math.atan(values[0]))
+                case "sin":
+                    result = math.sin(math.radians(values[0]))
+                case "cos":
+                    result = math.cos(math.radians(values[0]))
         except (ValueError, OverflowError) as error:
             raise ForgeError(
                 "INVALID_SCALAR_FUNCTION", str(error), "model_definition"

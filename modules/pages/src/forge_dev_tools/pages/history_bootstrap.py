@@ -6,7 +6,6 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from forge_dev_tools.archive import PARKED_STEPS
-from forge_dev_tools.pages.generator import _cell
 from forge_dev_tools.pages.history_publish import (
     _INDEX,
     _OVERVIEW,
@@ -15,6 +14,7 @@ from forge_dev_tools.pages.history_publish import (
     _tree_id,
     _write_blob,
 )
+from forge_dev_tools.pages.markdown import table_cell
 from forge_dev_tools.pages.publish import (
     _replace_lane_entries,
     _split_history,
@@ -81,7 +81,7 @@ def overview_rows(html: str) -> dict[str, str]:
             if row[1:] != ["—", "Parked (not accepted)", "—", "—", "—"]:
                 raise ValueError("Invalid parked history row")
             continue
-        rows[step] = " | ".join(_cell(value) for value in row[1:])
+        rows[step] = " | ".join(table_cell(value) for value in row[1:])
     return rows
 
 

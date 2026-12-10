@@ -2,10 +2,13 @@ id: components.with-material
 name: with_material
 form: method
 receiver: component
-summary: Assign the physical material default for directly owned final bodies.
+summary: Assign the default physical material of a component's own bodies.
 description: |
-  Set after build and before copying, placing or exposing the component.
-  Explicit body material takes precedence. Nested definitions remain independent.
+  Assign a Material value after the component has been built and before copying, placing or otherwise exposing the definition.
+
+  The material applies to directly owned final bodies. An explicit material on a body takes precedence. Independently owned nested components retain their own materials.
+
+  This changes the completed component and returns it without rebuilding geometry.
 usage:
   - description: Set the material of a completed component.
     code: |
@@ -17,7 +20,7 @@ usage:
 parameters:
   - {name: material, type: MaterialIR, description: Immutable Material value.}
 returns: Component
-return_description: The same component handle.
+return_description: The same completed component.
 examples:
   - name: Component material and appearance
     file: examples/component_presentation/model.py

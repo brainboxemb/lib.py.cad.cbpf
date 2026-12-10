@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import json
 import math
+from dataclasses import replace
 from typing import Any
 
 from cbpf.backend import BodyMeasurement
 from cbpf.backend.solidcraft.commands import Command
 from cbpf.backend.solidcraft.embedded_connector import EmbeddedConnector
 from cbpf.backend.solidcraft.session import SolidCraftSession
+from cbpf.backend.solidcraft.translators.construction_plane import plane_commands
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.logging import Logger
 
@@ -26,7 +29,10 @@ class ExecutionContext:
         self.commands: tuple[Command, ...] = ()
         self.component_feature_names: set[str] | None = None
         self.completed_body_names: set[str] = set()
+        self.removed_body_names: set[str] = set()
         self.parameter_edit_failed = False
+        self.plane_owner: int | None = None
+        self._planes: dict[tuple[int | None, ConstructionPlaneIR], int] = {}
 
     def execute(self, command: Command) -> dict[str, Any]:
         """Record one typed mutation before its native request."""
@@ -36,6 +42,29 @@ class ExecutionContext:
     def record(self, command: Command) -> None:
         """Retain an attempted typed command in original execution order."""
         self.commands += (command,)
+
+    def plane_reference(self, plane: ConstructionPlaneIR) -> int:
+        """Bind one shared native plane within the active definition."""
+        key = (self.plane_owner, plane)
+        if key in self._planes:
+            return self._planes[key]
+        identity: int | None = None
+        if self.component_feature_names is None:
+            self.component_feature_names = set()
+        name = f"ConstructionPlane{len(self._planes) + 1}"
+        for command in plane_commands(plane, name):
+            if identity is not None:
+                command = replace(command, base=identity)
+            command = replace(command, name=self.physical_feature_name(command.name))
+            result = self.execute(command)
+            feature = result.get("feature")
+            if type(feature) is not int or feature < 0:
+                raise invalid_response("Invalid construction plane identity.")
+            identity = feature
+        if identity is None:
+            raise invalid_response("Expected a constructed plane.")
+        self._planes[key] = identity
+        return identity
 
     def measure(self) -> tuple[BodyMeasurement, ...]:
         """Query actual geometry without altering the active design."""

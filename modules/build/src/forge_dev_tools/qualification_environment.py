@@ -15,6 +15,8 @@ from collections.abc import Iterable
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+# This module also runs as an isolated script. Source-tooling imports stay in
+# host-only functions so the clean interpreter needs no tooling dependencies.
 _RUNNER_KEYS = (
     "ImageOS",
     "ImageVersion",
@@ -32,7 +34,7 @@ _AMBIENT_KEYS = (
 
 
 def capture(dev: str, clean: str) -> dict[str, Any]:
-    """Capture installed host/dev/clean environments; unavailable is not reusable."""
+    """Capture installed environments and source roots; unavailable is not reusable."""
     try:
         runner = runner_identity()
         script = str(Path(__file__).resolve())
@@ -44,8 +46,10 @@ def capture(dev: str, clean: str) -> dict[str, Any]:
                 ("clean", clean),
             )
         }
+        if "tooling_source" in runner:
+            _verify_source_interpreters(dev, interpreters)
         return {
-            "schema": 1,
+            "schema": 2 if "tooling_source" in runner else 1,
             "available": True,
             "runner": runner,
             "interpreters": interpreters,
@@ -54,20 +58,132 @@ def capture(dev: str, clean: str) -> dict[str, Any]:
         return {"schema": 1, "available": False, "reason": type(error).__name__}
 
 
+def validate_squash_environment(
+    prior: dict[str, Any],
+    current: dict[str, Any],
+    *,
+    tested_commit: dict[str, Any],
+    accepted_commit: dict[str, Any],
+    base_sha: str,
+    head_sha: str,
+) -> None:
+    """Compare captures for a proven ordinary squash, without authorizing reuse.
+
+    The caller must independently obtain these Git objects and exact PR
+    identities from trusted service metadata. This comparison alone does not
+    establish successful qualification, artifact provenance, clean checkout,
+    milestone intent, current check plan, or native runtime equivalence.
+    """
+    try:
+        tested = tested_commit["sha"]
+        accepted = accepted_commit["sha"]
+        tested_tree = tested_commit["tree"]["sha"]
+        accepted_tree = accepted_commit["tree"]["sha"]
+        tested_parents = [parent["sha"] for parent in tested_commit["parents"]]
+        accepted_parents = [parent["sha"] for parent in accepted_commit["parents"]]
+    except (KeyError, TypeError) as error:
+        raise ValueError("Incomplete squash identity") from error
+    if (
+        any(
+            not isinstance(value, str) or not re.fullmatch(r"[a-f0-9]{40}", value)
+            for value in (
+                tested,
+                accepted,
+                tested_tree,
+                accepted_tree,
+                base_sha,
+                head_sha,
+            )
+        )
+        or len({tested, accepted, base_sha, head_sha}) != 4
+        or tested_tree != accepted_tree
+        or tested_parents != [base_sha, head_sha]
+        or accepted_parents != [base_sha]
+    ):
+        raise ValueError("Squash tree or parent identity differs")
+
+    # Require the complete capture schema. Do not ignore a kernel, package,
+    # worker count or any other difference merely because the tree matches.
+    from forge_dev_tools.source_setup import SOURCE_TOOLING_ID
+
+    for captured, source in ((prior, tested), (current, accepted)):
+        schema = captured.get("schema")
+        if (
+            set(captured) != {"schema", "available", "runner", "interpreters"}
+            or type(captured["schema"]) is not int
+            or schema not in (1, 2)
+            or captured["available"] is not True
+        ):
+            raise ValueError("Complete environment capture required")
+        runner = captured["runner"]
+        interpreters = captured["interpreters"]
+        runner_keys = {*_RUNNER_KEYS, "kernel", "native_workers"}
+        if schema == 2:
+            runner_keys.add("tooling_source")
+        if (
+            not isinstance(runner, dict)
+            or set(runner) != runner_keys
+            or (schema == 2 and runner["tooling_source"] != SOURCE_TOOLING_ID)
+            or any(not isinstance(value, str) or not value for value in runner.values())
+            or runner["GITHUB_WORKFLOW_SHA"] != source
+            or not isinstance(interpreters, dict)
+            or set(interpreters) != {"host", "dev", "clean"}
+            or any(
+                not isinstance(identity, dict)
+                or set(identity)
+                != {
+                    "version",
+                    "platform",
+                    "implementation",
+                    "executable_sha256",
+                    "distributions",
+                }
+                or not isinstance(identity["distributions"], dict)
+                or not identity["distributions"]
+                for identity in interpreters.values()
+            )
+        ):
+            raise ValueError("Incomplete or incorrectly bound environment capture")
+        if schema == 2:
+            _verify_source_distributions(interpreters)
+
+    # The sole allowed difference is already tied to the exact commit objects
+    # and identical trees above. Leave both original captures untouched.
+    expected = {
+        **prior,
+        "runner": {**prior["runner"], "GITHUB_WORKFLOW_SHA": accepted},
+    }
+    if expected != current:
+        raise ValueError("Installed environments are not equivalent")
+
+
 def runner_identity() -> dict[str, str]:
     """Resolve the runner image, workflow and ambient execution identity."""
     runner = {key: os.environ[key] for key in _RUNNER_KEYS}
     if (
         not all(runner.values())
         or not re.fullmatch(r"[a-f0-9]{40}", runner["GITHUB_WORKFLOW_SHA"])
-        or any(os.environ.get(key) for key in _AMBIENT_KEYS)
+        or any(os.environ.get(key) for key in _AMBIENT_KEYS if key != "PYTHONPATH")
     ):
         raise ValueError("Unidentified runner or ambient Python/test overrides")
-    return {
-        **runner,
-        "kernel": platform.release(),
-        "native_workers": os.environ.get("FORGE_NATIVE_WORKERS", "3"),
-    }
+    runner.update(
+        kernel=platform.release(),
+        native_workers=os.environ.get("FORGE_NATIVE_WORKERS", "3"),
+    )
+    if os.environ.get("PYTHONPATH"):
+        from forge_dev_tools.source_setup import (
+            SOURCE_TOOLING_ID,
+            qualification_packages,
+            source_path,
+        )
+
+        packages = qualification_packages(Path.cwd())
+        if os.environ["PYTHONPATH"] != source_path(packages) or not all(
+            (package / "src").is_dir() for package in packages
+        ):
+            raise ValueError("Unidentified source tooling paths")
+        runner["tooling_source"] = SOURCE_TOOLING_ID
+    return runner
 
 
 def python_identity() -> dict[str, Any]:
@@ -81,6 +197,35 @@ def python_identity() -> dict[str, Any]:
             metadata.distributions(), Path(sys.prefix).resolve()
         ),
     }
+
+
+def _verify_source_interpreters(dev: str, interpreters: dict[str, Any]) -> None:
+    """Verify actual namespace origins, not only the requested import path."""
+    _verify_source_distributions(interpreters)
+    from forge_dev_tools.source_setup import qualification_packages
+
+    expected = [
+        str((package / "src/forge_dev_tools").resolve())
+        for package in qualification_packages(Path.cwd())
+    ]
+    code = (
+        "import json, forge_dev_tools; "
+        "print(json.dumps(list(forge_dev_tools.__path__)))"
+    )
+    for python in (sys.executable, dev):
+        observed = json.loads(subprocess.check_output([python, "-c", code], text=True))
+        if observed != expected:
+            raise ValueError("Actual tooling namespace differs from the checkout")
+
+
+def _verify_source_distributions(interpreters: dict[str, Any]) -> None:
+    """Preserve the installed product and clean interpreter boundaries."""
+    for name in ("host", "dev", "clean"):
+        distributions = interpreters[name]["distributions"]
+        if any(key.startswith("forge-dev-") for key in distributions):
+            raise ValueError("Installed repository tooling on the source route")
+        if ("cbpf" in distributions) != (name != "host"):
+            raise ValueError("Incorrect installed product boundary")
 
 
 def _distributions(

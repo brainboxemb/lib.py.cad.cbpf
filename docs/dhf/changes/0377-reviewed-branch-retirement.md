@@ -33,3 +33,12 @@ change, product change, or change to accepted snapshots.
 
 Status: proposed implementation within approved P0; no retirement executed
 by this change until the wrapper has been accepted and candidates reviewed.
+
+## Observed MAIN acceptance and initial retirement
+
+MAIN #844 accepted at c1968a4b; exact Ready 48391131100 and eight
+independent module jobs in draft 48390713232 passed. The shared retirement
+run 48392102593 retired all 24 reviewed refs, none moved or missing.
+Branch inventory readback was 80 to 56. Exact candidate-to-replacement
+proof and ref/SHA pairs are in #844 and #374. No automatic-policy change
+or local retirement code. DEV synchronization is pending acceptance.

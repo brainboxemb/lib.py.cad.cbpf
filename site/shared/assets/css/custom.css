@@ -449,6 +449,14 @@ body:has(.forge-home) .hextra-hamburger-menu {
 }
 
 
+/* Keep short unit and default values intact on the current desktop reader. */
+@media (min-width: 681px) {
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) :is(th,td):nth-child(3),
+  .content:has(#forge-api-reference-marker) table:has(th:nth-child(5)) :is(th,td):nth-child(4) {
+    overflow-wrap: normal;
+  }
+}
+
 /* Current API reader: keep semantic table markup but use readable stacked
  * rows when the desktop columns no longer fit. Historical pages have no
  * reader marker and retain their existing layout.
@@ -509,5 +517,259 @@ body:has(.forge-home) .hextra-hamburger-menu {
     margin-bottom: 1rem;
     padding: .7rem .8rem;
     font-size: .86rem;
+  }
+}
+
+/* API reader — compact task navigation and a consistent reading rhythm.
+ * Historical pages have no current-reader marker; the home shell is untouched.
+ */
+.content:has(> #forge-api-reference-marker) {
+  font-size: .96rem;
+  line-height: 1.6;
+}
+.content:has(> #forge-api-reference-marker) > h1 {
+  font-size: clamp(1.9rem, 3vw, 2.45rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  margin-bottom: .6rem;
+}
+.content:has(> #forge-api-reference-marker) > p { margin-block: .65rem; }
+.content:has(> #forge-api-reference-marker) > h2 {
+  margin-top: 1.5rem;
+  font-size: 1.5rem;
+}
+.content:has(> #forge-api-reference-marker) > h3 {
+  margin: 1.65rem 0 .6rem;
+  padding-bottom: .4rem;
+  border-bottom: 1px solid var(--cad-line);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+.content:has(> #forge-api-reference-marker) > h4 {
+  margin: 2rem 0 .65rem;
+  padding: .65rem .85rem;
+  border: 1px solid var(--cad-line);
+  border-left: 3px solid var(--cad-accent);
+  border-radius: 6px;
+  background: var(--cad-soft);
+  font-family: var(--cad-font-mono);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  overflow-wrap: anywhere;
+}
+.content:has(> #forge-api-reference-marker) > h3 + h4 { margin-top: .8rem; }
+.content:has(> #forge-api-reference-marker) > h4 + p {
+  margin-top: .65rem;
+  font-size: 1rem;
+}
+.content:has(> #forge-api-reference-marker) > p:has(> strong:only-child) {
+  margin-top: .8rem;
+  margin-bottom: .3rem;
+}
+.content:has(> #forge-api-reference-marker) > .hextra-code-block {
+  margin-top: .4rem;
+  margin-bottom: .8rem;
+}
+.content:has(> #forge-api-reference-marker) pre {
+  border: 1px solid var(--cad-line);
+  font-size: .88rem;
+  line-height: 1.55;
+}
+/* The call signature is followed by its parameter table. Give it a
+ * distinct, quiet accent; the runnable usage example keeps normal styling. */
+.content:has(> #forge-api-reference-marker) > .hextra-code-block:has(+ table) pre {
+  border-left: 3px solid var(--cad-accent);
+  background: var(--cad-soft-2);
+}
+.content:has(> #forge-api-reference-marker) > .hextra-code-block:has(+ table) {
+  margin-bottom: .45rem;
+}
+.content:has(> #forge-api-reference-marker) > table:has(th:nth-child(5)) {
+  margin-top: .45rem;
+}
+/* Keep qualification and exact revision explicit but subordinate to usage. */
+.content:has(> #forge-api-reference-marker) > h2:has(#modeling-api) + p,
+.content:has(> #forge-api-reference-marker) > p:has(+ p + #forge-api-reference-marker),
+.content:has(> #forge-api-reference-marker) > p:has(+ #forge-api-reference-marker) {
+  color: var(--cad-muted);
+  font-size: .79rem;
+  line-height: 1.4;
+  margin-block: .18rem;
+  overflow-wrap: anywhere;
+}
+.content:has(> #forge-api-reference-marker) > p:has(+ p + #forge-api-reference-marker) code {
+  font-size: .82em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.content:has(> #forge-api-reference-marker):not(:has(> h2 #categories)) > h2:has(#modeling-api) {
+  font-size: 1rem;
+  margin-top: .85rem;
+  padding-bottom: .3rem;
+}
+.content:has(> #forge-api-reference-marker) > .forge-details {
+  margin: .35rem 0;
+  padding: .4rem .1rem;
+  border: 0;
+  border-top: 1px solid var(--cad-line);
+  border-radius: 0;
+  background: transparent;
+  font-size: .88rem;
+}
+.content:has(> #forge-api-reference-marker) > .forge-details > summary {
+  padding: .15rem 0;
+}
+.content:has(> #forge-api-reference-marker) > .forge-details[open] > summary {
+  padding-bottom: .45rem;
+}
+.content:has(> #forge-api-reference-marker) > .forge-details + .forge-details {
+  margin-bottom: 1.2rem;
+}
+/* API landing: one panel per modeling task rather than one card per link.
+ * Keep the standard left navigation and theme switch; omit the redundant
+ * right-hand TOC on this index only. */
+.content > .forge-api-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: .6rem 0 1.4rem;
+}
+.content .forge-api-category {
+  min-width: 0;
+  padding: .8rem 1rem;
+  border: 1px solid var(--cad-line);
+  border-radius: 10px;
+  background: var(--cad-card);
+}
+.content .forge-api-category h3 {
+  margin: 0 0 .25rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.04rem;
+  line-height: 1.4;
+  font-weight: 650;
+}
+.content .forge-api-category p {
+  margin: .2rem 0 .5rem;
+  font-size: .86rem;
+  line-height: 1.4;
+  color: var(--cad-muted);
+}
+.content .forge-api-category ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .12rem .8rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.content .forge-api-category li {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.content .forge-api-category a:not(.subheading-anchor) {
+  display: block;
+  padding: .2rem 0;
+  color: var(--cad-accent-strong);
+  font-size: .92rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.content .forge-api-category a:not(.subheading-anchor):is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.content:has(> .forge-api-categories) > h2:has(#categories) {
+  font-size: 1.25rem;
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+}
+.content:has(> .forge-api-categories) > p:has(> a[href="#modeling-api"]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  align-items: center;
+  font-size: .9rem;
+  margin-bottom: .85rem;
+}
+.content:has(> .forge-api-categories) > p:has(> a[href="#modeling-api"]) > a {
+  display: inline-block;
+  padding: .35rem .65rem;
+  border: 1px solid var(--cad-line-strong);
+  border-radius: 7px;
+  background: var(--cad-card);
+  color: var(--cad-accent-strong);
+  font-weight: 600;
+  text-decoration: none;
+}
+.content:has(> .forge-api-categories) > p:has(> a[href="#modeling-api"]) > a:is(:hover, :focus-visible) {
+  border-color: var(--cad-accent);
+  background: var(--cad-soft);
+}
+@media (min-width: 1280px) {
+  .content > .forge-api-categories:has(> .forge-api-category:nth-child(5):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .content > .forge-api-categories:has(> .forge-api-category:nth-child(5):last-child) > .forge-api-category {
+    grid-column: span 2;
+  }
+  .content > .forge-api-categories:has(> .forge-api-category:nth-child(5):last-child) > .forge-api-category:nth-child(-n+2) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 680px) {
+  .content > .forge-api-categories { grid-template-columns: 1fr; }
+  .content .forge-api-category { padding: .7rem .8rem; }
+}
+.content:has(> #forge-api-reference-marker) > ul:has(> li > .forge-contract-anchor) {
+  list-style: none;
+  padding: 0;
+  margin-top: .55rem;
+  font-size: .87rem;
+}
+.content:has(> #forge-api-reference-marker) > ul:has(> li > .forge-contract-anchor) > li {
+  padding: .3rem .5rem;
+  margin: 0;
+  border-bottom: 1px solid var(--cad-line);
+  color: var(--cad-muted);
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+}
+.content:has(> #forge-api-reference-marker) > ul:has(> li > .forge-contract-anchor) > li > a {
+  font-family: var(--cad-font-mono);
+  font-weight: 600;
+}
+@media (min-width: 900px) {
+  .content:has(> h2 #categories):has(> #forge-api-reference-marker) > ul:has(> li > .forge-contract-anchor) {
+    columns: 2;
+    column-gap: 1.3rem;
+  }
+}
+@media screen and (min-width: 1280px) {
+  /* Reserve the same desktop TOC column and reading width on the API
+   * landing as on its detail pages, without showing redundant navigation. */
+  .hextra-max-page-width:has(.forge-api-categories) > .hextra-toc {
+    visibility: hidden;
+  }
+}
+@media (min-width: 681px) {
+  .content:has(> #forge-api-reference-marker) table:has(th:nth-child(5)) {
+    width: 100%;
+    font-size: .88rem;
+    line-height: 1.5;
+  }
+  .content:has(> #forge-api-reference-marker) table:has(th:nth-child(5)) :is(th, td) {
+    padding: .5rem .6rem;
+  }
+  .content:has(> #forge-api-reference-marker) table:has(th:nth-child(5)) td:first-child {
+    font-family: var(--cad-font-mono);
+    font-weight: 600;
+  }
+  .content:has(> #forge-api-reference-marker) table:has(th:nth-child(5)) td:last-child {
+    width: 44%;
+  }
+  .content:has(> #forge-api-reference-marker) table:has(th:nth-child(5)) tbody tr:nth-child(even) {
+    background: var(--cad-soft-2);
   }
 }

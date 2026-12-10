@@ -3,7 +3,6 @@
 import json
 import os
 import re
-import subprocess
 import tomllib
 from dataclasses import dataclass
 from fnmatch import fnmatchcase
@@ -11,6 +10,8 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+
+from forge_dev_ci.classify import changed_paths
 
 
 @dataclass(frozen=True)
@@ -103,31 +104,10 @@ def load_modules(root: Path) -> dict[str, Module]:
     return modules
 
 
-def changed_paths(root: Path, event: dict[str, Any]) -> tuple[str, ...] | None:
-    """Compare the exact checked-out merge against the verified PR base."""
-    try:
-        pr = event["pull_request"]
-        base, head = pr["base"]["sha"], pr["head"]["sha"]
-        if not all(re.fullmatch(r"[a-f0-9]{40}", sha) for sha in (base, head)):
-            return None
-        parents = subprocess.check_output(
-            ["git", "rev-list", "--parents", "-n1", "HEAD"], cwd=root, text=True
-        ).split()
-        if len(parents) != 3 or parents[1:] != [base, head]:
-            return None
-        changed = subprocess.check_output(
-            ["git", "diff", "--no-renames", "--name-only", "-z", base, parents[0]],
-            cwd=root,
-        )
-        return tuple(os.fsdecode(path) for path in changed.split(b"\0") if path)
-    except (KeyError, TypeError, OSError, subprocess.CalledProcessError):
-        return None
-
-
 def select_modules(
     modules: dict[str, Module], paths: tuple[str, ...] | None
 ) -> tuple[str, ...]:
-    """Select owners and reverse dependencies, conservatively on uncertainty."""
+    """Select owners and reverse dependencies, conservatively for unknown paths."""
     if paths is None:
         return tuple(sorted(modules))
     selected: set[str] = set()

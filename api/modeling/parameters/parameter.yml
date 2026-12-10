@@ -1,42 +1,23 @@
 id: parameters.parameter
 name: Parameter
 form: constructor
-summary: Declare an explicit named scalar.
+summary: Declare a named model parameter or dependent dimension.
 description: |
-  Direct public numeric assignments in a model script loaded by Forge become
-  named input parameters. A symbolic right-hand side remains an unnamed
-  expression; assigning an existing Parameter does not create an alias in
-  the native table. Use Parameter explicitly to publish a named dependent
-  expression, or for programmatic construction. Leading underscores suppress
-  automatic publication, not symbolic dependencies.
-  A lowercase name is public; uppercase constants and leading underscores
-  are not automatically published. Only geometry-reachable declarations
-  become native parameters. Direct uppercase numeric module assignments with a
-  recognized length or angle suffix (for example PITCH_MM = 100) retain their
-  unit as non-editable literals, never as native parameters. Suffix matching
-  ignores case; unsuffixed or unitless uppercase constants remain plain Python
-  values. Module constants can be used inside functions and classes; automatic
-  wrapping of local variables and class attributes is not part of this contract.
-  Geometry uses canonical mm and degrees; an explicit display unit or suffix
-  (mm, cm, m, in, ft, deg, rad) is retained in the native parameter table.
-  A numeric declaration uses its declared unit, whereas arithmetic literals
-  in dimensional expressions are canonical mm or degrees. num() returns the
-  canonical value. Unitless scaling factors use an empty unit.
-  A plain Python model function explicitly selected by model = function(...)
-  has its public numeric arguments bound once, including defaults and
-  overrides. Local functions, direct imports, aliases and qualified module
-  calls use the same binding, including supported presentation chains.
-  Forge library primitives retain their existing argument semantics.
-  Symbolic arguments retain their existing identity or expression rather than
-  creating named dependent declarations. Helper calls outside the selected
-  root, local assignments, bare calls and imported module assignments stay
-  ordinary Python; no special import syntax is needed.
-  An explicitly selected local or imported @component class also exposes its
-  public numeric constructor inputs or class fields. Ordinary child calls retain
-  literal defaults and passed symbolic inputs; use an explicit named
-  Parameter for an independent child-local dimension.
+  Use Parameter to give a number or mathematical expression a name in the model. A numeric value defines an input dimension. A value calculated from other parameters defines a named dependent expression. Only parameters used by the geometry or its dependencies appear in the CAD parameter table.
+
+  **Automatic declarations.** When Forge loads a model script, direct public numeric assignments at module level become parameters. For example, width_mm = 60 declares an editable length. Assigning a mathematical expression retains its dependencies but does not automatically give the expression a new parameter name. Assigning an existing Parameter does not create another parameter. Use Parameter explicitly for a named dependent dimension or when constructing models programmatically.
+
+  **Constants and temporary variables.** Names beginning with an underscore and uppercase names are not automatically published as parameters. An uppercase module constant with a recognized length or angle suffix, such as PITCH_MM = 100, retains its unit as a fixed dimension. Suffix matching is case-insensitive. Uppercase constants without a dimensional suffix remain ordinary Python values. These constants can also be used inside functions and classes. Local variables and class attributes are not automatically converted to parameters.
+
+  **Units.** Lengths are calculated in millimeters and angles in degrees. Supported display units are mm, cm, m, in, ft, deg and rad. A numeric declaration uses its specified or inferred unit. Numeric literals in dimensional arithmetic use millimeters or degrees, not the display unit of another operand. Use an empty unit for a dimensionless factor. The num function returns the current value in millimeters or degrees.
+
+  **Function-based models.** When a plain Python function is selected by model = function(...), its public numeric arguments become parameters, including defaults and overrides. This works for local functions, imported functions, aliases and qualified module calls, including supported presentation chains. Existing symbolic arguments retain their original identities and expressions. Forge's own modeling functions retain their documented argument behavior.
+
+  Helper calls outside the selected model, local assignments, bare calls and assignments inside imported modules remain ordinary Python. No special import syntax is needed.
+
+  **Components.** An explicitly selected local or imported class decorated with @component also exposes its public numeric constructor inputs or fields. Calls that construct child components retain their literal defaults and passed expressions. Use an explicit Parameter for an independent dimension inside a child component.
 usage:
-  - description: Declare an editable length explicitly.
+  - description: Declare a named model parameter or dependent dimension.
     code: |
       from cbpf import Box, Parameter
 
@@ -45,17 +26,17 @@ usage:
 parameters:
   - name: name
     type: str
-    description: Public identifier.
+    description: Name used in the model parameter table.
   - name: value
     type: Scalar
-    description: Numeric default or symbolic dependency.
+    description: Initial numeric value or expression based on other parameters.
   - name: unit
     type: str | None
     kind: keyword-only
     default: null
-    description: Explicit unit or infer from suffix and use.
+    description: Display unit; if omitted, infer it from the name or use.
 returns: Parameter
-return_description: Named symbolic scalar, not a native geometry object.
+return_description: A named scalar parameter or dependent expression.
 examples:
   - name: Editable centered box
     file: examples/parameter_box/model.py
@@ -63,6 +44,6 @@ examples:
   - name: Function-based editable plate
     file: examples/parameter_plate_function/model.py
     expected_file: examples/parameter_plate_function/expected-ir.yml
-  - name: Dimensioned constant in native pattern count and spacing
+  - name: Fixed dimension used for pattern count and spacing
     file: examples/dimensioned_constants/model.py
     expected_file: examples/dimensioned_constants/expected-ir.yml

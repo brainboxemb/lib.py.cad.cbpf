@@ -15,7 +15,6 @@ from cbpf import (
 )
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.ir.model import ModelIR
-from cbpf.ir.scalar import scalar_value
 
 
 @pytest.mark.parametrize("anchor", list(Anchor))
@@ -54,20 +53,6 @@ def test_primitive_symbolic_anchor_matrix(kind, anchor):
             and anchor is Anchor.BOTTOM
             or kind == "cylinder_x"
             and anchor is Anchor.LEFT
-        )
-
-
-def test_symbolic_center_retains_correct_initial_extent():
-    length = Parameter("length_mm", 40)
-    width = Parameter("width_mm", 30)
-    height = Parameter("height_mm", 10)
-    for anchor in Anchor:
-        shape = Box(length, width, height, anchor=anchor)
-        coordinates = shape.to_ir().primitive_center_coordinates()
-        assert tuple(scalar_value(value) for value in coordinates) == (
-            -20 * anchor.vector[0],
-            -15 * anchor.vector[1],
-            -5 * anchor.vector[2],
         )
 
 

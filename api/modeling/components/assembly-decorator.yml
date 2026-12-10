@@ -1,18 +1,13 @@
 id: components.assembly-decorator
 name: assembly
 form: decorator
-summary: Declare a reusable named assembly factory.
+summary: Turn a class with build() into a named assembly factory.
 description: |
-  Decorate a class with build() that authors local component occurrences.
-  Return None, a single local member, or the complete local composition.
-  The named assembly is a reusable hierarchy boundary. It can contain other
-  named assemblies, and it does not create mechanical joints automatically.
-  Explicit selected local and imported factories share component parameter
-  binding; child defaults stay fixed unless explicitly published.
-  The callable factory also exposes instance() for reusable definitions and
-  immutable with_material()/with_appearance() variants. Each instance starts at
-  identity; copy() retains its source pose. Reuse is local to the authored owner.
-  Presentation defaults do not override independently owned child geometry.
+  Decorate a class whose build() creates local component occurrences. Return None to retain the local members, return one local member, or return their complete local composition. The resulting named assembly is a reusable hierarchy that may contain other named assemblies. It does not create mechanical joints automatically.
+
+  **Parameters.** Explicitly selected local and imported factories use the component root parameter binding. Child defaults remain fixed unless explicitly published.
+
+  **Reuse and variants.** The callable factory also exposes instance(), with_material() and with_appearance(). Reuse compatible definitions within the same owning context with instance(); each occurrence starts at the origin without rotation. Use copy() to inherit an existing occurrence's pose. Presentation variants are separate callable factories, and their defaults do not override independently owned child geometry.
 usage:
   - description: Compose reusable linked component occurrences.
     code: |

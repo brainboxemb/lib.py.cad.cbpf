@@ -1,7 +1,8 @@
 """Backend-neutral model root."""
 
-from dataclasses import dataclass, field
+from dataclasses import InitVar, dataclass, field
 
+from cbpf.ir.automatic_patterns import automatic_pattern_configuration
 from cbpf.ir.component import (
     ComponentIR,
     JointIR,
@@ -38,12 +39,14 @@ class ModelIR:
     exploded_views: tuple[ExplodedViewIR, ...] = ()
     active_exploded_view: str | None = None
 
+    _resolve_automatic_patterns: InitVar[bool] = True
+
     parameters: tuple[ParameterIR, ...] = field(init=False, default=())
     parameter_edit_values: tuple[tuple[tuple[str, float], ...], ...] = field(
         init=False, default=(), repr=False, compare=False
     )
 
-    def __post_init__(self) -> None:
+    def __post_init__(self, _resolve_automatic_patterns: bool) -> None:
         """Validate local identities recursively before execution."""
         validate_owner(self.objects)
         validate_exploded_views(
@@ -52,6 +55,9 @@ class ModelIR:
         sources: dict[str, ParameterIR] = {}
         parameters = resolve_parameters(self.objects, sources=sources)
         object.__setattr__(self, "parameters", parameters)
+        if _resolve_automatic_patterns:
+            config = automatic_pattern_configuration(self.objects, self.configuration)
+            object.__setattr__(self, "configuration", config)
         if self.configuration is not None:
             self.configuration.validate(self.objects, sources)
         if self.parameter_edits:
@@ -80,6 +86,11 @@ class ModelIR:
                 raise invalid_drawing("Duplicate drawing name or artifact path.")
             names.add(drawing.name)
             stems.add(drawing.artifact_stem)
+
+    @classmethod
+    def for_local_plan(cls, objects: tuple[OwnerObject, ...]) -> "ModelIR":
+        """Project validated geometry without deriving document-level switches."""
+        return cls(objects, _resolve_automatic_patterns=False)
 
     def to_dict(self) -> dict[str, object]:
         """Return inspection data with owner-local references."""

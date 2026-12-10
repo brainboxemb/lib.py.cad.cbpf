@@ -6,11 +6,8 @@ import pytest
 
 from forge_dev_tools.evidence import qualification_document_digest
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
-from forge_dev_tools.pages.generator import (
-    SiteGenerator,
-    _modeling_pages,
-    _reader_routes,
-)
+from forge_dev_tools.pages.api_pages import reader_routes, write_modeling_pages
+from forge_dev_tools.pages.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.prepare_checkout import _qualified_source
 from forge_dev_tools.pages.test_reports import TestReport as JUnitReport
@@ -19,7 +16,7 @@ from forge_dev_tools.pages.test_reports import coverage_percent
 
 def test_primary_reference_routes_keep_exact_names_and_order() -> None:
     for optional in (False, True):
-        lines = _reader_routes(
+        lines = reader_routes(
             walkthroughs=optional, authoring=optional, specifications=optional
         )
         cards = [line for line in lines if line.startswith("{{< forge-route ")]
@@ -195,16 +192,20 @@ def test_candidate_model_results_use_candidate_evidence(tmp_path: Path) -> None:
     assert "[Model source]" not in text
 
 
+@pytest.mark.parametrize("historical", [True, False])
 def test_candidate_model_source_matches_tested_merge(
-    tmp_path: Path, monkeypatch
+    tmp_path: Path, monkeypatch, historical: bool
 ) -> None:
     step = "step0006"
     merge = "a" * 40
     build = "b" * 40
     prefix = f"{step}/examples/"
+    source_prefix = f"{step}/" if historical else ""
+    source_model = f"{source_prefix}examples/cut/model.py"
+    design_log = f"{step}/design-log.md" if historical else "docs/dhf/design-log.md"
     models = {
-        f"{prefix}cut/model.py": "from forge import Box\nmodel = Box(60, 40, 10) - Box(20, 10, 20)",
-        f"{step}/design-log.md": "# Design log",
+        source_model: "from forge import Box\nmodel = Box(60, 40, 10) - Box(20, 10, 20)",
+        design_log: "# Step0006 — Model scope",
     }
     manifest_path = f"{step}/manifest.json"
     artifacts = {
@@ -222,8 +223,13 @@ def test_candidate_model_source_matches_tested_merge(
     generator._step(step, merge, build, set(), set(artifacts), tmp_path, candidate=True)
     page = page_path.read_text(encoding="utf-8")
     assert page.index("preview.png") < page.index("model = Box(60, 40, 10)")
-    assert f"/{merge}/{prefix}cut/model.py" in page
-    assert f"/{merge}/{step}/design-log.md" in page
+    assert f"/{merge}/{source_model}" in page
+    assert f"/{merge}/{design_log}" in page
+    scope = generator._history_scope(step, merge, set(models), source_prefix)
+    assert scope == "Model scope"
+    if not historical:
+        with pytest.raises(ValueError, match="Mixed current and historical"):
+            generator._history_scope(step, merge, {*models, "design-log.md"}, "")
     generator._step(
         step, "c" * 40, build, set(), set(artifacts), tmp_path, candidate=True
     )
@@ -328,7 +334,7 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
             "evidence": {},
         }
     ]
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     api = tmp_path / "api"
     assert "[Axis](geometry/#geometry-axis)" in (api / "_index.md").read_text()
     assert (
@@ -350,10 +356,13 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
     )
 
     compact = tmp_path / "compact"
-    _modeling_pages(compact, data, compact_reference=True)
+    write_modeling_pages(compact, data, compact_reference=True)
     root = (compact / "api/_index.md").read_text()
     cheat = (compact / "cheatsheet/index.md").read_text()
     detail = (compact / "api/primitives/_index.md").read_text()
+    for path in ("api/geometry/axis/index.md", "cheatsheet/index.md"):
+        assert 'type: "docs"\n' in (compact / path).read_text()
+        assert 'type: "docs"\n' not in (tmp_path / path).read_text()
     assert '{{< forge-anchor "primitives-cylinder" "" >}}' in root
     assert "[Cylinder](primitives/#primitives-cylinder)" in root
     assert '{{< forge-anchor "geometry-axis" "" >}}' in root
@@ -364,7 +373,7 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
     assert "```python" not in root and "```python" not in cheat
     assert "#### Cylinder {#primitives-cylinder}" in detail
     assert "Cylinder(axis=Axis.Z)" in detail
-    assert "**Complete examples**" in detail
+    assert '{{< forge-details "Complete examples" >}}' in detail
     assert "## Reference {#modeling-api}" in detail
     assert "# Modeling API\n" not in detail
     assert "# Modeling API\n" in (api / "_index.md").read_text()
@@ -483,7 +492,7 @@ def test_planar_move_is_a_transformation(tmp_path: Path) -> None:
     data["operations"][2]["implementation"] = [
         {"symbol": "forge.frontend.primitives3d.shape.Shape.move"}
     ]
-    _modeling_pages(tmp_path, data)
+    write_modeling_pages(tmp_path, data)
     api = tmp_path / "api"
     primitives = (api / "primitives2d/_index.md").read_text()
     transforms = (api / "transformations/_index.md").read_text()
@@ -508,7 +517,7 @@ def test_planar_move_is_a_transformation(tmp_path: Path) -> None:
     assert "[Shape2D](shape2d/)" in index
 
     compact = tmp_path / "compact"
-    _modeling_pages(compact, data, compact_reference=True)
+    write_modeling_pages(compact, data, compact_reference=True)
     index = (compact / "api/_index.md").read_text()
     cheat = (compact / "cheatsheet/index.md").read_text()
     primitives = (compact / "api/primitives2d/_index.md").read_text()
@@ -531,6 +540,33 @@ def test_model_authoring_uses_qualified_snapshot(tmp_path: Path, monkeypatch) ->
     assert generator._authoring_page(tmp_path, "step0049", source)
     page = (tmp_path / "model-authoring/index.md").read_text(encoding="utf-8")
     assert "Qualified authoring rules" in page
+
+
+def test_model_authoring_uses_current_controlled_source(
+    tmp_path: Path, monkeypatch
+) -> None:
+    reader = GitSource(tmp_path)
+    source = "a" * 40
+    guide = "docs/dhf/model-authoring.md"
+    example = "examples/box/model.py"
+    files = [guide, example]
+    monkeypatch.setattr(reader, "files", lambda ref: files if ref == source else [])
+    monkeypatch.setattr(
+        reader,
+        "read",
+        lambda ref, path: "# Model authoring\n\n## Example\n\n"
+        "[Example](../../examples/box/model.py)",
+    )
+    generator = SiteGenerator(reader, "owner/repo")
+    assert generator._authoring_page(tmp_path, "step0136", source)
+    page = (tmp_path / "model-authoring/index.md").read_text(encoding="utf-8")
+    assert f"https://github.com/owner/repo/blob/{source}/{example}" in page
+    assert 'title: "Model Authoring Guide"' in page
+    assert "# Model authoring" not in page
+    assert "## Example" in page
+    files.append("model-authoring.md")
+    with pytest.raises(ValueError, match="Mixed current and historical"):
+        generator._authoring_page(tmp_path, "step0136", source)
 
 
 @pytest.mark.parametrize(
@@ -968,3 +1004,76 @@ def test_current_adopted_modeling_uses_accepted_source_and_original_observation(
         generator._modeling_data(
             build, step, set(artifacts), head=accepted, evidence_root=root
         )
+
+
+def test_current_guidance_does_not_depend_on_agent_evidence_revision(
+    tmp_path: Path,
+) -> None:
+    """Read current Markdown after a documentation-only change, retaining evidence."""
+
+    def git(*args: str) -> str:
+        return subprocess.check_output(
+            ["git", "-C", str(tmp_path), *args], text=True
+        ).strip()
+
+    git("init", "-b", "dev")
+    git("config", "user.name", "Test")
+    git("config", "user.email", "test@example.invalid")
+    (tmp_path / "step.txt").write_text("step0095\n")
+    folder = tmp_path / "docs/dhf/architecture"
+    folder.mkdir(parents=True)
+    orientation = folder / "orientation.md"
+    orientation.write_text("# Repository architecture\n\nOld guidance.\n")
+    git("add", ".")
+    git("commit", "-m", "Original source")
+    original = git("rev-parse", "HEAD")
+    agent = tmp_path / "agent"
+    agent.mkdir()
+    manifest = {
+        "schema": 1,
+        "kind": "source-only",
+        "source_sha": original,
+        "repository_url": "https://github.com/owner/repo",
+        "topics": 0,
+        "declared_tests": 0,
+    }
+    (agent / "manifest.json").write_text(json.dumps(manifest))
+    (agent / "developer-data.json").write_text(
+        json.dumps(
+            {
+                **manifest,
+                "topics": {},
+                "tests": {},
+                "guides": {"architecture": {"markdown": "Old guidance."}},
+            }
+        )
+    )
+    git("add", "agent")
+    git("commit", "-m", "Retained agent output")
+    git("update-ref", "refs/remotes/origin/build/dev", git("rev-parse", "HEAD"))
+    git("reset", "--hard", original)
+    orientation.write_text(
+        "# Repository architecture\n\nCurrent guidance. [Source](orientation.md)\n"
+    )
+    git("add", ".")
+    git("commit", "-m", "Documentation-only change")
+    current = git("rev-parse", "HEAD")
+    git("update-ref", "refs/remotes/origin/dev", current)
+    data = tmp_path / "render-data"
+    SiteGenerator(GitSource(tmp_path), "owner/repo").generate_lane(
+        "dev",
+        tmp_path / "site",
+        tmp_path / "history",
+        data_root=data,
+        include_history=False,
+    )
+    developer = json.loads((data / "forge/developer/dev.json").read_text())
+    assert developer["source_sha"] == original
+    assert developer["stale"] is True
+    assert developer["guidance_source_sha"] == current
+    guide = developer["guides"]["architecture"]
+    assert "Current guidance." in guide["markdown"]
+    assert "Old guidance." not in guide["markdown"]
+    source_path = f"/blob/{current}/docs/dhf/architecture/orientation.md"
+    assert source_path in guide["markdown"]
+    assert source_path in guide["source_link"]

@@ -1,15 +1,13 @@
 id: primitives2d.polygon
 name: Polygon2D
 form: constructor
-summary: Create a closed ordered straight-sided profile.
+summary: Create a closed profile from an ordered list of vertices.
 description: |
-  Vertices are sketch-local (x, y) or (x, y, radius) tuples. Closure is implicit.
-  A radius rounds the theoretical vertex using a native tangent fillet.
-  Independent radii remain independent dimensions.
-  Each segment and theoretical vertex receives a semantic name.
-  Named tuples label both the vertex and its outgoing edge.
-  Named and unnamed rows may be mixed freely.
-  Coordinates, dimensions and corner radii accept symbolic scalars.
+  Create a closed profile by connecting the supplied vertices in order with straight lines. Coordinates are local to the sketch plane and measured in millimeters. The last vertex is connected to the first automatically.
+
+  **Corner rounding.** Supply (x, y) for a sharp corner or (x, y, radius) for a tangent circular fillet at that corner. The XY coordinates describe the theoretical intersection of the straight sides before rounding. Each corner radius is an independent dimension. Coordinates and radii can be numbers or parameter expressions.
+
+  **Names.** A row such as ("bottom", (0, 0)) names both the theoretical vertex and its outgoing edge. Named and unnamed rows may be mixed. Unnamed vertices and edges receive generated names. These names can be used to select geometry in later modeling operations.
 usage:
   - description: Create a polygon and extrude it.
     code: |
@@ -20,12 +18,12 @@ parameters:
     type: "Sequence[tuple[Scalar, Scalar] | tuple[Scalar, Scalar, Scalar] | tuple[str, tuple[Scalar, Scalar] | tuple[Scalar, Scalar, Scalar]]]"
     description: Ordered XY or XY-radius points, optionally named.
 returns: Polygon2D
-return_description: The authored closed profile.
+return_description: A closed planar profile.
 examples:
   - name: Named polygon
     file: examples/polygon/model.py
     expected_file: examples/polygon/expected-ir.yml
-  - name: Individual native corner radii
+  - name: Individual corner radii
     file: examples/rounded_rectangle/model.py
     expected_file: examples/rounded_rectangle/expected-ir.yml
   - name: Editable polygon width and corner radius

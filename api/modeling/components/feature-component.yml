@@ -3,8 +3,8 @@
   "name": "feature",
   "form": "method",
   "receiver": "component",
-  "summary": "Resolve one exact named cut in the component definition.",
-  "description": "Read-only semantic reference to an exact local history cut. Linked occurrences share the same definition feature.",
+  "summary": "Find a named feature in a component definition.",
+  "description": "Find a named local modeling feature in the referenced component definition. Use the exact name assigned when defining the operation. Missing or ambiguous feature names are rejected.\n\nThe returned Feature is a read-only reference, suitable for configuration columns. Linked occurrences refer to the same definition feature; this does not select independent geometry for each occurrence.",
   "usage": [
     {
       "description": "Configure a reusable child feature from the final component.",
@@ -15,11 +15,11 @@
     {
       "name": "name",
       "type": "str",
-      "description": "Exact local authored feature name."
+      "description": "Exact feature name in the component definition."
     }
   ],
   "returns": "Feature",
-  "return_description": "Exact named history reference.",
+  "return_description": "A reference to the named modeling feature.",
   "examples": [
     {
       "name": "Configured child definition",

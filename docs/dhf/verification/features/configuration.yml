@@ -200,3 +200,44 @@ verifications:
       - Independent edits including equality preserve unaffected feature state and exact linked ownership.
       - Fixed-only native construction emits no table, rule or parameter declaration and retains the exact fixed cut states after reopen.
       - Closed-body bounds and analytic volume, physical openings and flat bend dimensions agree before and after reopen.
+
+  - id: VER-CONFIG-PUBLIC-POSITION
+    title: Switch a display plate between saved positions
+    verifies: [components.configure, SPEC-CONFIG-ROWS, SPEC-OCCURRENCE-EDITABLE-TRANSLATION]
+    owner: integration.forge
+    method: Build the documented display assembly once, reopen and activate each native row.
+    criteria:
+      - Exactly two closed bodies retain volumes of 40000 and 8000 mm3 within 0.001 mm3.
+      - The screen bounds remain fixed; the plate follows the Front, Rear, Below and Service Y/Z coordinates within 0.001 mm.
+      - The same two child occurrence IDs persist, the native table matches every requested row, and Front is restored.
+      - Save the native document, row previews and measured geometry evidence.
+
+  - id: VER-CONFIG-SC-OPTIONAL-COMPONENTS
+    title: Configure two independently created plate components
+    verifies: [BKS-SC-CONFIG-TABLE, BKS-SC-CONFIG-SUPPRESSION]
+    owner: integration.backend.solidcraft
+    method: Suppress each component's named Box feature using four saved rows and reopen the saved design.
+    criteria:
+      - "Front, Rear, Both and None contain 2, 2, 3 and 1 closed bodies with exact independent bounds and volumes."
+      - "Physical mass membership and default BOM include only the active bodies."
+      - "Saved row activation persists after reopen; the same component and occurrence IDs retain only active definition bodies."
+
+  - id: VER-CONFIG-SOURCE-COMPONENT-BOX
+    title: Preserve independent creation feature handles
+    verifies: [SPEC-CONFIG-COMPONENT-BOX, features.feature, components.configure]
+    owner: integration.source
+    method: Compile the display model and compare exact owner paths and four rows.
+    criteria:
+      - Both distinct named Box targets retain their exact component owner paths.
+      - The four boolean rows and active row match the authored intent.
+      - Reject root Box and dependent Box creation targets and initially suppressed Boxes.
+  - id: VER-CONFIG-PUBLIC-COMPONENT-BOX
+    title: Switch independently authored display plates
+    verifies: [SPEC-CONFIG-COMPONENT-BOX, BKS-SC-CONFIG-COMPONENT-BOX]
+    owner: integration.forge
+    method: Execute the public display model once, reopen, activate all four saved rows and restore Front.
+    criteria:
+      - Front, Rear, Both and None contain 2, 2, 3 and 1 closed bodies with exact positions and volumes.
+      - Both creation feature identities and all component and occurrence records survive row activation.
+      - The default BOM includes only active parts with their expected mass.
+      - The saved native document retains all four rows; Front is restored and measured.

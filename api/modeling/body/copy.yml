@@ -1,12 +1,13 @@
 id: body.copy
 name: copy
 form: method
-summary: Create an independent native copy without rebuilding the source.
+summary: Create an independent copy of a body.
 description: |
-  Create an independent copy of the exact source body and retain the source
-  in an active authoring context. The new shape can be moved or cut independently.
-  This is not a linked occurrence. Use explicit model selection to keep only
-  the returned copy. Source must be a current body root in its active owner.
+  Copy the current body without rebuilding its source features. The source remains in the model when working inside an active model-building context.
+
+  The copied body can be named, positioned and modified independently. It is not a linked component occurrence. For example, left.copy(name="Right").move(x=100) creates a separate copy displaced by 100 mm along X.
+
+  The source must be a current body in the active owning context. If only the copied body is required, select it explicitly as the model result.
 usage:
   - description: Keep both independent bodies.
     code: |
@@ -15,7 +16,7 @@ usage:
       left = Box(60, 40, 10, name="Left")
       right = left.copy(name="Right").move(x=100)
 parameters:
-  - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional authored copy name.}
+  - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional name of the copied body.}
 returns: Shape
 return_description: A new independent body shape.
 examples:

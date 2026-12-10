@@ -37,7 +37,7 @@
     {
       "name": "override_text",
       "type": "str | None",
-      "description": "Optional displayed text instead of the measured number; the native measurement is still evaluated.",
+      "description": "Optional displayed text instead of the measured number; the CAD measurement is still evaluated.",
       "kind": "keyword-only",
       "default": null
     },
@@ -57,7 +57,7 @@
     }
   ],
   "returns": "DrawingDimension",
-  "description": "Declare a native associative linear dimension from model-space picks.",
+  "description": "Supply two XYZ points in the model coordinate system and choose the drawing view. Use aligned, horizontal or vertical orientation to specify how the dimension is displayed in that view.\n\nThe points identify the model geometry to measure, not positions on the drawing sheet.\n\n**Drawing layout.** The offset_mm value is a signed distance in paper millimeters. Alternatively, supply line_through_mm to specify a paper XY point through which the dimension line or leader passes; it takes precedence over offset_mm. Decimals sets the displayed precision from 0 to 6. Optional override_text replaces the displayed number, but the CAD measurement is still evaluated.\n\nPass the returned definition to with_drawing(dimensions=...).",
   "return_description": "The DrawingDimension value.",
   "usage": [
     {

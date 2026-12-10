@@ -75,7 +75,7 @@ def test_adapter_sheet_pattern_suppression_saved_edits(
     folded = ShapeIR(SheetFoldIR(repeated, line, 90, (-30, 0, 0)), name="Sheet")
     design = output / "absent.sc"
     query = native_query
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(ModelIR((folded,)))
         commands = [c.to_dict() for c in backend.last_commands]
         (pattern,) = [
@@ -94,7 +94,9 @@ def test_adapter_sheet_pattern_suppression_saved_edits(
         rules = _install_optional_sheet_rules(backend, query, targets)
         _switch_optional_sheet_group(backend, query, targets, 50, False)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(design)})
         table = query(backend, "config.table", {})
         assert {rule["id"] for rule in table["rules"]} == {rule["id"] for rule in rules}
@@ -119,7 +121,7 @@ def test_adapter_sheet_pattern_initial_absence(
     depth = ParameterIR("depth_mm", LiteralIR(50), "mm")
     query = native_query
     design = output / "short.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(ModelIR((_blank(depth),)))
         sketch = query(
             backend,
@@ -184,7 +186,9 @@ def test_adapter_sheet_pattern_initial_absence(
             assert observed["error"] is None
         _verify_optional_sheet_group(backend, query, 50, False, folded=False)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(design)})
         _verify_optional_sheet_group(backend, query, 50, False, folded=False)
         for value, present in ((120, True), (50, False)):
@@ -302,7 +306,7 @@ def test_adapter_fold_saved_edits(line_kind, native_case, native_session, native
         (ShapeIR(SheetFoldIR(source, line, angle, (-30, 0, 0)), name="Sheet"),)
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(model)
         commands = [c.to_dict() for c in backend.last_commands]
         assert sum(c["command"] == "sheet.manage_rules" for c in commands) == 1
@@ -317,7 +321,9 @@ def test_adapter_fold_saved_edits(line_kind, native_case, native_session, native
             assert "points" not in fold
         _verify_fold(backend, native_query, 40, 20, 90)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_fold(backend, native_query, 40, 20, 90)
         _edit(backend, native_query, "angle_deg", 75)
@@ -352,7 +358,7 @@ def test_adapter_edge_flange_saved_edits(native_case, native_session, native_que
         )
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(model)
         commands = [c.to_dict() for c in backend.last_commands]
         assert sum(c["command"] == "sheet.manage_rules" for c in commands) == 1
@@ -368,7 +374,9 @@ def test_adapter_edge_flange_saved_edits(native_case, native_session, native_que
         }
         _verify_edge(backend, native_query, 20, 90)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_edge(backend, native_query, 20, 90)
         for parameter, value, h, a in (
@@ -481,7 +489,7 @@ def test_adapter_hem_saved_edits(native_case, native_session, native_query):
         (ShapeIR(SheetHemIR(_blank(40), ((40, 0, 2),), length, gap), name="Sheet"),)
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(model)
         commands = [c.to_dict() for c in backend.last_commands]
         assert sum(c["command"] == "sheet.manage_rules" for c in commands) == 1
@@ -494,7 +502,9 @@ def test_adapter_hem_saved_edits(native_case, native_session, native_query):
         }
         _verify_hem(backend, native_query, 12, 4)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_hem(backend, native_query, 12, 4)
         _edit(backend, native_query, "length_mm", 16)
@@ -528,7 +538,7 @@ def test_adapter_path_flange_saved_edits(native_case, native_session, native_que
         )
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(model)
         commands = [c.to_dict() for c in backend.last_commands]
         assert sum(c["command"] == "sheet.manage_rules" for c in commands) == 1
@@ -541,7 +551,9 @@ def test_adapter_path_flange_saved_edits(native_case, native_session, native_que
         assert type(flange["sketch"]) is int and len(flange["curves"]) == 1
         _verify_path_flange(backend, native_query, 12, 3)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_path_flange(backend, native_query, 12, 3)
         _edit(backend, native_query, "endpoint_mm", 18)
@@ -578,7 +590,7 @@ def test_adapter_perforate_saved_edits(native_case, native_session, native_query
         )
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(model)
         commands = [c.to_dict() for c in backend.last_commands]
         (field,) = [c["params"] for c in commands if c["command"] == "sheet.perforate"]
@@ -591,7 +603,9 @@ def test_adapter_perforate_saved_edits(native_case, native_session, native_query
         }
         _verify_perforation(backend, native_query, 5, 10, 5, 15)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_perforation(backend, native_query, 5, 10, 5, 15)
         _edit(backend, native_query, "diameter_mm", 6)
@@ -648,7 +662,7 @@ def test_adapter_sheet_cut_pattern_fold_saved_edits(
         name="Sheet",
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(ModelIR((root,)))
         commands = [c.to_dict() for c in backend.last_commands]
         (cut_command,) = [
@@ -668,7 +682,9 @@ def test_adapter_sheet_cut_pattern_fold_saved_edits(
         assert not any(c["command"] == "sheet.perforate" for c in commands)
         _verify_sheet_openings(backend, native_query, 2, 35)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_sheet_openings(backend, native_query, 2, 35)
         for field, value, expected_count, expected_pitch in (
@@ -750,7 +766,7 @@ def test_adapter_sheet_components_saved_edits(
         assembly=True,
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         result = backend.execute(ModelIR((assembly,)))
         formed, flat = [item for item in result.created_components if item.bodies]
         (copy,) = result.created_occurrences
@@ -769,7 +785,9 @@ def test_adapter_sheet_components_saved_edits(
             backend, native_query, formed, flat, copy, rules, initial_count
         )
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_sheet_components(
             backend, native_query, formed, flat, copy, rules, initial_count
@@ -1000,7 +1018,7 @@ def test_adapter_sheet_counterbore_and_formed_cuts(
     owner = ComponentIR("Formed part", (result,))
     model = ModelIR((owner if component else result,))
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(model)
         (name,) = executed.created_bodies
         if component:
@@ -1015,7 +1033,9 @@ def test_adapter_sheet_counterbore_and_formed_cuts(
         assert not any(c["command"] == "solid.combine" for c in commands)
         _verify_sheet_counterbore(backend, native_query, name, 0.4)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_sheet_counterbore(backend, native_query, name, 0.4)
         for depth in (0.6, 0.4):
@@ -1096,7 +1116,7 @@ def test_adapter_sheet_contour_ordinary_hole(
     owner = ComponentIR("Spring part", (result,))
     model = ModelIR((owner if component else result,))
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(model)
         (name,) = executed.created_bodies
         if component:
@@ -1110,7 +1130,9 @@ def test_adapter_sheet_contour_ordinary_hole(
         assert hole["diameter"] == "bore_mm"
         _verify_sheet_contour_hole(backend, native_query, name, 3.2)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_sheet_contour_hole(backend, native_query, name, 3.2)
         for diameter in (3.4, 3.2):
@@ -1194,7 +1216,7 @@ def test_adapter_independent_sheet_sketch_patterns(
         name="Sheet",
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         backend.execute(ModelIR((folded,)))
         commands = [c.to_dict() for c in backend.last_commands]
         (extrusion,) = [
@@ -1206,7 +1228,9 @@ def test_adapter_independent_sheet_sketch_patterns(
         assert not any(c["command"] == "solid.combine" for c in commands)
         _verify_independent_openings(backend, native_query, (3, 2, 2))
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_independent_openings(backend, native_query, (3, 2, 2))
         for name, value, expected in (
@@ -1298,7 +1322,7 @@ def test_adapter_grouped_sheet_bodies_saved_edits(
         assembly=True,
     )
     design = output / "model.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         result = backend.execute(ModelIR((assembly,)))
         (owner,) = [item for item in result.created_components if item.bodies]
         (copy,) = result.created_occurrences
@@ -1313,7 +1337,9 @@ def test_adapter_grouped_sheet_bodies_saved_edits(
         assert len(rules) == 2 and rules[0]["name"] != rules[1]["name"]
         _verify_grouped_sheet_bodies(backend, native_query, owner, copy, rules, 3)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_grouped_sheet_bodies(backend, native_query, owner, copy, rules, 3)
         for value in (2.5, 3):
@@ -1427,7 +1453,7 @@ def test_adapter_optional_cut_before_fold_in_linked_component(
     model = ModelIR((assembly,), configuration=configuration)
     design = output / "absent.sc"
     query = native_query
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(model)
         (owner,) = [item for item in executed.created_components if item.bodies]
         (copy,) = executed.created_occurrences
@@ -1457,7 +1483,9 @@ def test_adapter_optional_cut_before_fold_in_linked_component(
             assert edit["errors"] == []
             _verify_linked_optional_cut(backend, query, owner, copy, identity, value)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(design)})
         _verify_linked_optional_cut(backend, query, owner, copy, identity, 50)
         for value in (120, 50):
@@ -1563,7 +1591,7 @@ def test_adapter_independent_sheet_switches_saved_edits(
     )
     query = native_query
     path = output / "independent.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(model)
         owners = [item for item in executed.created_components if item.bodies]
         assert len(owners) == 4
@@ -1626,7 +1654,9 @@ def test_adapter_independent_sheet_switches_saved_edits(
                     backend, query, owners, copy, targets, fixed_states, a, b
                 )
         backend.save(path)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(path)})
         _verify_independent_sheet_switches(
             backend, query, owners, copy, targets, fixed_states, initial_a, 50
@@ -1822,7 +1852,7 @@ def test_adapter_bracket_semantic_edge_names(
     )
     query = native_query
     saved = output / "semantic-bracket.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(ModelIR((model,)))
         (name,) = executed.created_bodies
         base, long_id, end_id, hem_id = executed.created_features
@@ -1842,7 +1872,9 @@ def test_adapter_bracket_semantic_edge_names(
             backend, query, output / "semantic-initial.json", expected
         )
         backend.save(saved)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(saved)})
         _verify_bracket_shape(backend, query, name, 120, 60)
         # The old right and back XYZ picks are now far from their intended edges.
@@ -1873,7 +1905,9 @@ def test_adapter_bracket_semantic_edge_names(
         )
         _verify_bracket_names(backend, query, output / "thicker.json", expected)
         backend.save(output / "thicker.sc")
-    with native_session(output, command, "reopen-thicker.json") as backend:
+    with native_session(
+        output, command, "reopen-thicker.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(output / "thicker.sc")})
         (reopened,) = backend.measure()
         assert reopened.closed
@@ -1995,7 +2029,7 @@ def test_adapter_semantic_sheet_owner(named, native_case, native_session, native
     )
     query = native_query
     saved = output / "owners.sc"
-    with native_session(output, command) as backend:
+    with native_session(output, command, role="build") as backend:
         executed = backend.execute(ModelIR((assembly,)))
         owners = [item for item in executed.created_components if item.bodies]
         (copy,) = executed.created_occurrences
@@ -2035,7 +2069,9 @@ def test_adapter_semantic_sheet_owner(named, native_case, native_session, native
             expected[flange["id"]] = [edge_name]
         _verify_sheet_edge_owners(backend, query, owners, copy, 20)
         backend.save(saved)
-    with native_session(output, command, "reopen-session.json") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(saved)})
         for value in (20, 32, 20):
             _edit(backend, query, "owner_height_mm", value)

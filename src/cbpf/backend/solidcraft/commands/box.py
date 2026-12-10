@@ -27,6 +27,7 @@ class BoxCommand(BodyCommand):
     body_name: str | None
     operation: str = "new"
     center: tuple[float | str, float | str, float | str] | None = None
+    feature_name: str | None = None
 
     def bind(self, target: str | None, tool: str | None) -> BodyCommand:
         """Bind the observed target while preserving this command's fields."""
@@ -52,6 +53,8 @@ class BoxCommand(BodyCommand):
             raise ValueError("Native box position has not been specified.")
         if self.operation == "new":
             params["body_name"] = self.body_name
+            if self.feature_name is not None:
+                params["name"] = self.feature_name
         elif self.operation in {"join", "cut", "intersect"}:
             params["targets"] = [self.body_name]
         else:

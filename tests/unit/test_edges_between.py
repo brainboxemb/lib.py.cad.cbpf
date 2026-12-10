@@ -32,12 +32,6 @@ def test_between_requires_actual_authored_adjacency(names):
         ShapeTranslator().translate(ModelIR((model,)))
 
 
-@pytest.mark.parametrize("names", [("a", "a"), ("a", ""), ("a", 3)])
-def test_between_requires_two_distinct_exact_names(names):
-    with pytest.raises(ForgeError):
-        Edges.between(*names)
-
-
 def test_between_does_not_invent_removed_rounded_vertex():
     body = Polygon2D(
         [("a", (0, 0)), ("b", (60, 0, 3)), ("c", (60, 40)), ("d", (0, 40))]
@@ -137,24 +131,6 @@ def test_arc_endpoint_retains_sharp_vertex():
         ShapeTranslator().translate(ModelIR((a,)))[-1].named_picks
         == ShapeTranslator().translate(ModelIR((b,)))[-1].named_picks
     )
-
-
-def test_group_preserves_typed_reference_ownership():
-    first = Polygon2D(
-        [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
-    ).extrude(15)
-    other = Polygon2D(
-        [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
-    ).extrude(15)
-    selection = Edges.at_end("b") + Edges.from_vertices(other.vertices["a"])
-    with pytest.raises(ForgeError, match="another contour"):
-        first.fillet(1, edges=selection)
-
-
-def test_invalid_endpoint_selector():
-    for value in ("", " ", 3):
-        with pytest.raises(ForgeError):
-            Edges.at_start(value)
 
 
 @pytest.mark.parametrize("names", [("bevel", "a"), ("a", "bevel")])

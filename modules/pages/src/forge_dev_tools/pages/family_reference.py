@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from forge_dev_tools.pages.generator import _modeling_pages
+from forge_dev_tools.pages.api_pages import write_modeling_pages
 
 
 def main() -> None:
@@ -16,7 +16,7 @@ def main() -> None:
     payload = json.loads(args.data.read_text(encoding="utf-8"))
     if not payload.get("specifications"):
         raise ValueError("Reference requires normalized specification evidence")
-    _modeling_pages(args.out, payload, native_specifications=False)
+    write_modeling_pages(args.out, payload, native_specifications=False)
 
 
 if __name__ == "__main__":

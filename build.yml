@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/654-step0125-stabilization
-steps: [step0125]
-layers: [static, unit, integration, docs, backend]
-run_strategy: fail-fast
+branch: issue/734-step0132-test-paths
+steps: [step0132]
+layers: [static, unit, docs, integration, backend]
+library_tests:
+  - integration/forge/test_composite_reference_native.py
+  - native_legacy/test_parametric_placement_native.py

@@ -63,9 +63,21 @@ def _add_baseline(repo: Path, output: Path, parent: str, source: str) -> None:
     )
     target = output / "index.json"
     index = json.loads(target.read_text())
-    index["qualification"]["published_baseline"] = "evidence/index.json"
+    qualification = index["qualification"]
+    qualification["published_baseline"] = "evidence/index.json"
+    qualification["rule"] = (
+        "Read published_baseline relative to agent/; manifest and verification "
+        "are relative to the build revision root. In a document projection, use "
+        "agent.build_sha from its manifest. Compare source and execution identities "
+        "before using results."
+    )
     if baseline["status"] == "available":
-        index["qualification"]["published_test_record"] = baseline["test_record"]
+        qualification["manifest"] = baseline["manifest"]
+        qualification["verification"] = baseline["verification"]
+        qualification["published_test_record"] = baseline["test_record"]
+    else:
+        qualification.pop("manifest", None)
+        qualification.pop("verification", None)
     target.write_text(
         json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
@@ -73,12 +85,15 @@ def _add_baseline(repo: Path, output: Path, parent: str, source: str) -> None:
     with (output / "index.md").open("a", encoding="utf-8") as stream:
         stream.write(
             "\n[Published baseline evidence](evidence/index.json) — "
-            "compare source identities before interpreting results.\n"
+            "read generated records relative to agent/ and retained raw evidence "
+            "relative to the build revision root. In a document projection, use "
+            "`agent.build_sha` from its manifest. Compare source and execution "
+            "identities before interpreting results.\n"
         )
         if baseline["status"] == "available":
             stream.write(
                 "\nKnown observed TEST-ID: `evidence/tests/<TEST-ID lowercase>.json`. "
-                "Native results may link the retained primary runtime; compare "
+                "SolidCraft test results may link the retained primary runtime; compare "
                 "source identities before treating any result as current.\n"
             )
 

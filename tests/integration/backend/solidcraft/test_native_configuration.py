@@ -254,3 +254,151 @@ def _verify_clamp(backend, installed):
     assert body.maximum == pytest.approx(
         ((radius + 1) * math.cos(opening / 2) + 1, outer, 12), abs=1e-5
     )
+
+
+@pytest.mark.verifies(
+    "VER-CONFIG-SC-OPTIONAL-COMPONENTS",
+    id="TEST-CONFIG-SC-OPTIONAL-COMPONENTS",
+)
+def test_native_optional_components(native_case, native_session, native_query):
+    """Given: A screen and two independent plate components with named boxes.
+    When: Suppress either or both box features using saved configuration rows.
+    Then: The active physical geometry and default BOM match each row.
+    """
+    output, command = native_case("optional_components")
+    query = native_query
+    rows = {
+        "Both": (False, False),
+        "Front": (False, True),
+        "Rear": (True, False),
+        "None": (True, True),
+    }
+    parts = (
+        ("Screen", 10, 0),
+        ("FrontPlate", 2, 8),
+        ("RearPlate", 2, -8),
+    )
+    features = {}
+    placements = {}
+    with native_session(output, command) as backend:
+        for name, width, y in parts:
+            part = query(backend, "component.create", {"name": name})
+            placements[name] = part
+            features[name] = query(
+                backend,
+                "solid.box",
+                {
+                    "length": 80,
+                    "width": width,
+                    "height": 50,
+                    "corner": [-40, -width / 2, -25],
+                    "body_name": f"{name}Body",
+                    "name": f"{name}Box",
+                },
+            )["feature"]
+            query(
+                backend,
+                "material.assign",
+                {"bodies": [f"{name}Body"], "material": "Steel"},
+            )
+            query(backend, "component.activate", {"component": "root"})
+            if y:
+                query(
+                    backend,
+                    "occurrence.move",
+                    {
+                        "occurrence": part["occurrence"],
+                        "translate": [0, y, 0],
+                        "move_grounded": True,
+                    },
+                )
+        columns = ["FrontPlateBox", "RearPlateBox"]
+        query(backend, "config.configure", {"features": columns})
+        keys = [f"suppress:{name}" for name in columns]
+        assert query(backend, "config.table", {})["columns"] == keys
+        query(backend, "config.row", {"name": "Default", "rename": "Both"})
+        for row, states in rows.items():
+            query(
+                backend,
+                "config.row",
+                {
+                    "name": row,
+                    "values": {
+                        key: str(state).lower()
+                        for key, state in zip(keys, states, strict=True)
+                    },
+                },
+            )
+        for row in rows:
+            _check_optional_row(
+                backend, query, row, rows[row], parts, features, placements
+            )
+        backend.save(output / "model.sc")
+    observations = []
+    with native_session(output, command, "reopen-session.json") as backend:
+        query(backend, "doc.open", {"path": str(output / "model.sc")})
+        table = query(backend, "config.table", {})
+        assert table["active"] == "None" and table["matches"]
+        for row in ("None", "Rear", "Front", "Both"):
+            observed = _check_optional_row(
+                backend, query, row, rows[row], parts, features, placements
+            )
+            observations.append(observed)
+        backend.save(output / "restored.sc")
+    (output / "optional-rows.json").write_text(json.dumps(observations, indent=2))
+
+
+def _check_optional_row(backend, query, row, states, parts, features, placements):
+    result = query(backend, "config.activate", {"row": row})
+    assert result["active"] == row and result["matches"]
+    assert result["errors"] == []
+    active = _active_parts(states)
+    for name, suppressed in zip(("FrontPlate", "RearPlate"), states, strict=True):
+        info = query(backend, "timeline.inspect", {"feature": features[name]})
+        assert info["id"] == features[name]
+        assert info["suppressed"] is suppressed
+
+    total = _check_optional_geometry(backend, parts, active)
+    mass = query(backend, "assembly.mass_properties", {"every_placement": True})
+    physical = {
+        item["occurrence"]: item["bodies"]
+        for item in mass["occurrences"]
+        if item["bodies"]
+    }
+    assert set(physical) == {placements[name]["occurrence"] for name in active}
+    bom = query(backend, "assembly.bom", {"mass": True})
+    assert {item["definition"]: item["count"] for item in bom["rows"]} == {
+        name: 1 for name in active
+    }
+    assert bom["total_mass_g"] == pytest.approx(total * 7.85 / 1000)
+    components = query(backend, "component.list", {})["components"]
+    for name, part in placements.items():
+        node = next(item for item in components if item["id"] == part["component"])
+        assert node["bodies"] == ([f"{name}Body"] if name in active else [])
+        assert {item["id"] for item in node["occurrences"]} == {part["occurrence"]}
+    return {"row": row, "mass": mass, "bom": bom, "components": components}
+
+
+def _active_parts(states):
+    return {"Screen"} | {
+        name
+        for name, suppressed in zip(("FrontPlate", "RearPlate"), states, strict=True)
+        if not suppressed
+    }
+
+
+def _check_optional_geometry(backend, parts, active):
+    expected = sorted(
+        ((-40, y - width / 2, -25), (40, y + width / 2, 25), 4000 * width)
+        for name, width, y in parts
+        if name in active
+    )
+    measured = sorted(backend.measure(), key=lambda body: body.minimum)
+    assert len(measured) == len(expected)
+    for body, (low, high, volume) in zip(measured, expected, strict=True):
+        assert body.closed
+        assert body.minimum == pytest.approx(low, abs=0.001, rel=0)
+        assert body.maximum == pytest.approx(high, abs=0.001, rel=0)
+        assert body.volume_mm3 == pytest.approx(volume, abs=0.001, rel=0)
+
+    return sum(volume for _, _, volume in expected)

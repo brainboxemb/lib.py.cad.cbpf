@@ -10,7 +10,11 @@ import yaml
 
 from forge_dev_tools.evidence import valid_native_evidence, valid_stub_evidence
 from forge_dev_tools.layout import package_name, step_name
-from forge_dev_tools.modeling_api import generate_modeling, load_geometry_contract
+from forge_dev_tools.modeling_api import (
+    api_metadata_path,
+    generate_modeling,
+    load_geometry_contract,
+)
 
 
 def generate(step: Path, output: Path) -> None:
@@ -25,10 +29,11 @@ def generate(step: Path, output: Path) -> None:
         resolve_aliases=True,
         docstring_parser=griffe.Parser.google,
     )
-    concept_source = (step / "api-concepts.yml").read_text(encoding="utf-8")
+    concepts_path = api_metadata_path(step, "api-concepts.yml")
+    concept_source = concepts_path.read_text(encoding="utf-8")
     config = yaml.safe_load(concept_source)
     concepts = config["symbols"]
-    bindings_path = step / "api-bindings.yml"
+    bindings_path = api_metadata_path(step, "api-bindings.yml")
     bindings = (
         yaml.safe_load(bindings_path.read_text(encoding="utf-8"))
         if bindings_path.is_file()
@@ -136,6 +141,8 @@ def generate(step: Path, output: Path) -> None:
                         and value.value is not None
                     ]
             elif entry["value_type"] == "dataclass":
+                # Older snapshots have no separate geometry description.
+                entry["description"] = concept.get("description", entry["description"])
                 if not fields or not any(
                     "dataclass" in str(item.value) for item in obj.decorators
                 ):

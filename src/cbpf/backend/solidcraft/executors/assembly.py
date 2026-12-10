@@ -85,18 +85,20 @@ class AssemblyExecutor:
         for obj in model.objects:
             if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR, JointIR)):
                 if root_objects:
-                    groups.append((None, ModelIR(tuple(root_objects))))
+                    groups.append((None, ModelIR.for_local_plan(tuple(root_objects))))
                     root_objects = []
                 groups.append(
                     (
                         obj,
-                        ModelIR(obj.objects) if isinstance(obj, ComponentIR) else None,
+                        ModelIR.for_local_plan(obj.objects)
+                        if isinstance(obj, ComponentIR)
+                        else None,
                     )
                 )
             else:
                 root_objects.append(obj)
         if root_objects:
-            groups.append((None, ModelIR(tuple(root_objects))))
+            groups.append((None, ModelIR.for_local_plan(tuple(root_objects))))
         if parent == 0:
             self.validate_plans(model, switches=switches)
         for component, group in groups:
@@ -242,6 +244,8 @@ class AssemblyExecutor:
     ) -> None:
         """Validate every solid/planar group before native edits."""
         if owner is None:
+            if model.configuration is not None:
+                switches = model.configuration.switches
             for joint in plan_assembly(model.objects).joints:
                 if resolve_parameters(
                     (joint.parent_pose.position, joint.child_pose.position)
@@ -279,14 +283,16 @@ class AssemblyExecutor:
                 placed.add(key)
             if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR, JointIR)):
                 if roots:
-                    groups.append(ModelIR(tuple(roots)))
+                    groups.append(ModelIR.for_local_plan(tuple(roots)))
                     roots = []
                 if isinstance(obj, ComponentIR):
-                    self.validate_plans(ModelIR(obj.objects), obj, switches=switches)
+                    self.validate_plans(
+                        ModelIR.for_local_plan(obj.objects), obj, switches=switches
+                    )
             else:
                 roots.append(obj)
         if roots:
-            groups.append(ModelIR(tuple(roots)))
+            groups.append(ModelIR.for_local_plan(tuple(roots)))
         self._shape_translator.validate_copy_groups(groups)
         for group in groups:
             self._shape_translator.plan_model(group, owner=owner, switches=switches)

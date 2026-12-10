@@ -1,14 +1,15 @@
 id: primitives2d.rectangle
 name: Rectangle2D
 form: constructor
-summary: Create a centered rectangle independently or in the active sketch.
+summary: Create a rectangle centered at the local origin.
 description: |
-  Create a centered rectangle independently or in the active sketch. Sketch coordinates are local to the selected plane.
-  Independent objects are reusable values. Sketch-owned entities can be changed only inside their active owner; the sketch freezes on exit.
-  No solid is produced.
-  Coordinates and dimensions accept symbolic scalars. For rounded corners use RoundedRectangle2D.
+  Create a rectangle with its center initially at (0, 0). Length is the full dimension along local X; width is the full dimension along local Y. Both dimensions must be positive and are measured in millimeters. For example, a 60 by 40 mm rectangle spans X from -30 to 30 and Y from -20 to 20.
+
+  **Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid.
+
+  Dimensions and position coordinates can be numbers or parameter expressions. For rounded corners, use RoundedRectangle2D.
 usage:
-  - description: Author one plate sketch.
+  - description: Draw a rectangular plate with two circular holes.
     code: |
       from cbpf import Circle2D, Plane, Rectangle2D, Sketch
       
@@ -22,7 +23,7 @@ parameters:
   - {name: length, type: Scalar, unit: mm, description: Positive local X dimension.}
   - {name: width, type: Scalar, unit: mm, description: Positive local Y dimension.}
 returns: Rectangle2D
-return_description: The authored object.
+return_description: A closed planar profile.
 examples:
   - name: Plate sketch
     file: examples/sketch_plate/model.py

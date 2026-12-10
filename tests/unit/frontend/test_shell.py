@@ -43,7 +43,7 @@ def test_invalid_shell_thickness(thickness):
 
     Given: Zero, negative or boolean wall thickness.
     When: The frontend constructs the shell.
-    Then: ForgeError is raised before native execution.
+    Then: ForgeError is raised before the model reaches a backend.
     """
     with pytest.raises(ForgeError):
         Box(80, 50, 30).shell(thickness)
@@ -52,7 +52,7 @@ def test_invalid_shell_thickness(thickness):
 @pytest.mark.verifies("VER-SHELL-PAIR-INTENT", id="TEST-SHELL-PAIR-INTENT")
 def test_shell_relative_edge_pair_is_explicit():
     """Given: Outer back and top opening rim selectors.
-    When: Author their shared edge without a native index.
+    When: Construct their shared edge without a backend edge index.
     Then: The pair is retained and cannot be used as a cardinal-only group.
     """
     pair = Edges.between(Faces.OUTER_BACK, Faces.RIM_TOP)

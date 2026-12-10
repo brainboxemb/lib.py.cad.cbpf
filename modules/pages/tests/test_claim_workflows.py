@@ -1,7 +1,5 @@
 """Verify the checked-in event routing and publication trust boundary."""
 
-import os
-import subprocess
 from pathlib import Path
 
 import yaml
@@ -104,7 +102,7 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
         for step in steps[2:]
     )
     assert [step["run"] for step in steps[2:] if "run" in step] == [
-        "python -m pip install ./modules/common",
+        "python -I modules/common/src/forge_dev_tools/source_setup.py modules/common",
         "python -m forge_dev_tools.pages.test_lane wake",
         'gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY" -f lane=test',
     ]
@@ -171,15 +169,21 @@ def test_pages_prs_keep_current_checks_without_history():
         for step in jobs["render-lane"]["steps"]
         if step.get("name") == "Render exactly this lane's own document projection"
     )
-    assert 'if [[ "$CURRENT_ONLY" == true ]]' in publish["run"]
-    assert '--lane "$LANE" "${scope[@]}"' in publish["run"]
+    assert publish["run"] == "python -m forge_dev_tools.pages.lane_workflow render"
+    assert publish["env"]["DOC_SHA"] == "${{ needs.publish-documents.outputs.doc_sha }}"
     assert (
         jobs["verify-current-templates"]["if"] == "github.event_name == 'pull_request'"
     )
     assert not (WORKFLOWS / "agent-docs.yml").exists()
     template_steps = jobs["verify-current-templates"]["steps"]
     commands = "\n".join(step.get("run", "") for step in template_steps)
-    assert commands.count("--agent-out build/agent") == 1
+    assert (
+        commands.count("python -m forge_dev_tools.pages.preview_workflow templates")
+        == 1
+    )
+    assert (
+        commands.count("python -m forge_dev_tools.pages.preview_workflow family") == 1
+    )
     assert any(
         step.get("with", {}).get("name") == "agent-documentation"
         for step in template_steps
@@ -192,9 +196,20 @@ def test_pages_prs_keep_current_checks_without_history():
         Loader=yaml.BaseLoader,
     )
     assert composite["inputs"]["current-only"]["default"] == "false"
-    commands = "\n".join(step.get("run", "") for step in composite["runs"]["steps"])
-    assert commands.count("args=(--current-only)") == 2
-    assert "forge_dev_tools.pages.chapter_audit" in commands
+    composite_steps = composite["runs"]["steps"]
+    assert not any("setup-python" in step.get("uses", "") for step in composite_steps)
+    assert [step["run"] for step in composite_steps if "run" in step] == [
+        "python -m forge_dev_tools.pages.preview_workflow markdown",
+        "python -m forge_dev_tools.pages.preview_workflow candidate",
+        "python -m forge_dev_tools.pages.preview_workflow render",
+    ]
+    for step in (composite_steps[-3], composite_steps[-1]):
+        assert step["env"]["CURRENT_ONLY"] == "${{ inputs.current-only }}"
+    for job in (render, jobs["verify-current-templates"]):
+        commands = [step["run"] for step in job["steps"] if "run" in step]
+        assert sum("source_setup.py" in command for command in commands) == 1
+        assert not any("pip install ./modules" in command for command in commands)
+        assert all(len(command.splitlines()) == 1 for command in commands)
 
 
 def test_permanent_current_scope_is_consistent_and_independent():
@@ -206,27 +221,76 @@ def test_permanent_current_scope_is_consistent_and_independent():
         "(inputs.lane == 'main' || inputs.lane == 'dev') }}"
     )
     stages = {
-        "generate-documents": ("prepare_checkout", "doc_projection"),
-        "publish-documents": ("doc_publish",),
-        "render-lane": ("doc_compose", "site_build"),
-        "publish-lane": ("pages.publish",),
+        "generate-documents": "generate",
+        "publish-documents": "publish-documents",
+        "render-lane": "render",
+        "publish-lane": "publish",
     }
-    for name, commands in stages.items():
+    for name, operation in stages.items():
         steps = workflow["jobs"][name]["steps"]
-        scoped = [
-            step["run"]
+        commands = [step for step in steps if "lane_workflow" in step.get("run", "")]
+        assert len(commands) == 1
+        assert commands[0]["run"] == (
+            f"python -m forge_dev_tools.pages.lane_workflow {operation}"
+        )
+        assert commands[0]["env"]["LANE"] == "${{ inputs.lane }}"
+    assert workflow["jobs"]["publish-documents"]["outputs"] == {
+        "source_sha": "${{ steps.publish.outputs.source_sha }}",
+        "doc_sha": "${{ steps.publish.outputs.doc_sha }}",
+    }
+    assert workflow["jobs"]["render-lane"]["outputs"] == {
+        "expected-refs": "${{ steps.render.outputs.expected-refs }}",
+        "scope": "${{ steps.render.outputs.scope }}",
+    }
+    publish = next(
+        step
+        for step in workflow["jobs"]["publish-lane"]["steps"]
+        if "lane_workflow" in step.get("run", "")
+    )
+    assert publish["env"]["EXPECTED_REFS"] == (
+        "${{ needs.render-lane.outputs.expected-refs }}"
+    )
+    assert publish["env"]["RENDER_SCOPE"] == "${{ needs.render-lane.outputs.scope }}"
+
+    hosting = workflow["jobs"]["publish-lane"]["steps"][-1]
+    assert hosting["run"] == "python modules/pages/src/forge_dev_tools/pages/hosting.py"
+    assert hosting["env"]["GH_TOKEN"] == "${{ github.token }}"
+    assert all(
+        len(step["run"].splitlines()) == 1
+        for job in workflow["jobs"].values()
+        for step in job["steps"]
+        if "run" in step
+    )
+
+
+def test_pages_source_tools_preserve_explicit_dependency_boundaries() -> None:
+    jobs = _workflow("pages.yml")["jobs"]
+    prefix = "python -I modules/common/src/forge_dev_tools/source_setup.py"
+    full = (
+        f'{prefix} --github-env "$GITHUB_ENV" '
+        "modules/{common,verification,documentation,archive,pages}"
+    )
+    for name in (
+        "verify-current-templates",
+        "render-preview",
+        "generate-documents",
+        "publish-documents",
+        "render-lane",
+    ):
+        commands = [s["run"] for s in jobs[name]["steps"] if "run" in s]
+        assert commands.count(full) == 1
+        assert not any("pip install ./modules" in command for command in commands)
+    for name, test_extra in (("verify-publisher", " --test"), ("publish-lane", "")):
+        steps = jobs[name]["steps"]
+        commands = [s["run"] for s in steps if "run" in s]
+        assert commands.count(f"{prefix}{test_extra} modules/common") == 1
+        assert not any("pip install ./modules" in command for command in commands)
+        roots = [
+            step["env"]["PYTHONPATH"]
             for step in steps
-            if "scope=(--current-only)" in step.get("run", "")
+            if "PYTHONPATH" in step.get("env", {})
         ]
-        assert len(scoped) == 1
-        if name == "publish-lane":
-            assert 'case "$RENDER_SCOPE" in' in scoped[0]
-            assert 'test -f "$RUNNER_TEMP/lane-site/history/index.html"' in scoped[0]
-            assert "needs.render-lane.outputs.scope" in str(steps)
-        else:
-            assert 'if [[ "$CURRENT_ONLY" == true ]]' in scoped[0]
-        assert all(command in scoped[0] for command in commands)
-        assert scoped[0].count('"${scope[@]}"') == len(commands)
+        assert roots == ["modules/common/src:modules/pages/src"]
 
 
 def test_history_is_independently_dispatched_from_new_acceptance():
@@ -285,20 +349,37 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     )
     assert "inputs.mode != 'archive'" in ci["qualify-read-only"]["if"]
     assert "inputs.mode == 'qualification'" in ci["qualify-and-publish"]["if"]
-    assert archive["steps"][1]["with"]["ref"] == (
-        "${{ steps.identity.outputs.source }}"
-    )
-    assert archive["steps"][0]["id"] == "identity"
-    assert 'SOURCE="$MANUAL_SOURCE"' in archive["steps"][0]["run"]
-    assert 'EVIDENCE="$MANUAL_EVIDENCE"' in archive["steps"][0]["run"]
-    assert 'SOURCE="$AUTO_SOURCE"' in archive["steps"][0]["run"]
-    assert 'EVIDENCE="$AUTO_EVIDENCE"' in archive["steps"][0]["run"]
+    entry, identity, checkout = archive["steps"][:3]
+    assert entry["with"]["path"] == "workflow-source"
+    assert entry["with"]["persist-credentials"] == "false"
+    assert set(entry["with"]["sparse-checkout"].split()) == {
+        "modules/common",
+        "modules/archive",
+        "modules/ci/src",
+    }
+    assert identity["id"] == "identity"
+    assert identity["env"] == {
+        "MODE": "${{ inputs.mode }}",
+        "MANUAL_SOURCE": "${{ inputs.source_sha }}",
+        "MANUAL_EVIDENCE": "${{ inputs.evidence_sha }}",
+        "AUTO_SOURCE": "${{ github.sha }}",
+        "AUTO_EVIDENCE": "${{ needs.qualify-and-publish.outputs.evidence_sha }}",
+    }
+    assert identity["run"].endswith("archive_workflow.py identity")
+    assert checkout["with"]["ref"] == "${{ steps.identity.outputs.source }}"
+    assert checkout["with"]["path"] == "accepted-source"
     assert ci["publish-agent"]["needs"] == ["qualify-and-publish", "archive-accepted"]
+    append = next(step for step in archive["steps"] if step.get("id") == "archive")
+    assert append["env"] == {
+        "SOURCE": "${{ steps.identity.outputs.source }}",
+        "EVIDENCE": "${{ steps.identity.outputs.evidence }}",
+        "MODE": "${{ inputs.mode }}",
+    }
+    assert append["run"].endswith("archive_workflow.py archive accepted-source")
     dispatch = archive["steps"][-1]
     assert dispatch["if"] == "steps.archive.outputs.new_step != ''"
-    assert "gh workflow run history.yml --ref main" in dispatch["run"]
-    assert "-f lane=dev" in dispatch["run"]
-    assert "git ls-remote --refs origin" in archive["steps"][-2]["run"]
+    assert dispatch["env"]["STEP"] == "${{ steps.archive.outputs.new_step }}"
+    assert dispatch["run"].endswith("workflow.py history dev")
     stable = next(
         step
         for step in ci["qualify-and-publish"]["steps"]
@@ -313,10 +394,9 @@ def test_history_is_independently_dispatched_from_new_acceptance():
         for step in ci["qualify-and-publish"]["steps"]
         if step.get("id") == "publish"
     )
-    assert 'revision_step(root, "HEAD^1")' in publish["run"]
-    assert "current != previous" in publish["run"]
-    assert 'if [[ "$accept_step" == true ]]' in publish["run"]
-    assert "-f lane=main" in stable["run"]
+    assert publish["run"] == "python -m forge_dev_tools.publish_evidence --integrated"
+    assert stable["env"]["STEP"] == "${{ steps.publish.outputs.step }}"
+    assert stable["run"].endswith("workflow.py history main")
     assert "history" not in str(ci["request-dev-pages"]["needs"])
 
 
@@ -371,57 +451,3 @@ def test_test_lane_uses_exact_candidate_in_read_only_job() -> None:
     for name in ("render-lane", "publish-lane"):
         assert "inputs.lane == 'test'" not in jobs[name]["if"]
         assert "inputs.lane == 'dev'" in jobs[name]["if"]
-
-
-def test_history_publish_does_not_dispatch_another_workflow():
-    jobs = _workflow("history.yml")["jobs"]
-    assert jobs["publish"]["permissions"] == {
-        "contents": "write",
-        "pages": "write",
-    }
-    assert not any(
-        "gh workflow run" in step.get("run", "") for step in jobs["publish"]["steps"]
-    )
-
-
-def test_owner_archive_command_requires_exact_immutable_pair(tmp_path):
-    job = _workflow("merge-policy.yml")["jobs"]["dispatch"]
-    assert "github.actor == github.repository_owner" in job["if"]
-    assert job["permissions"] == {"actions": "write"}
-    script = job["steps"][0]["run"]
-    gh = tmp_path / "gh"
-    gh.write_text('#!/bin/sh\nprintf "%s\\n" "$@" > "$RECORDED"\n')
-    gh.chmod(0o755)
-    recorded = tmp_path / "args"
-    env = {
-        **os.environ,
-        "PATH": f"{tmp_path}:{os.environ['PATH']}",
-        "GITHUB_REPOSITORY": "owner/repo",
-        "GITHUB_STEP_SUMMARY": str(tmp_path / "summary"),
-        "RECORDED": str(recorded),
-    }
-    source, evidence = "a" * 40, "b" * 40
-    valid = f"/build dev archive {source} {evidence}"
-    subprocess.run(["bash", "-c", script], env={**env, "REQUEST": valid}, check=True)
-    assert recorded.read_text().splitlines() == [
-        "workflow",
-        "run",
-        "ci.yml",
-        "--repo",
-        "owner/repo",
-        "--ref",
-        "dev",
-        "-f",
-        "mode=archive",
-        "-f",
-        f"source_sha={source}",
-        "-f",
-        f"evidence_sha={evidence}",
-    ]
-    recorded.unlink()
-    for invalid in (valid.replace("dev", "main"), valid + "; echo bad", valid[:-1]):
-        result = subprocess.run(
-            ["bash", "-c", script], env={**env, "REQUEST": invalid}, check=False
-        )
-        assert result.returncode != 0
-        assert not recorded.exists()

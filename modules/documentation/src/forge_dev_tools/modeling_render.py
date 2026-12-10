@@ -3,6 +3,8 @@
 import re
 from typing import Any
 
+API_REFERENCE_MARKER = '{{< forge-anchor "forge-api-reference-marker" "" >}}'
+
 
 def render_reference(
     data: dict[str, Any],
@@ -13,20 +15,23 @@ def render_reference(
     selected_geometry: list[dict[str, Any]] | None = None,
     example_links: dict[str, str] | None = None,
     reader: bool = False,
+    detail_category: str | None = None,
 ) -> str:
     """Render the public CAD API from normalized contract data."""
     heading = "##" if section_heading else "#"
     lines = [
         f"{heading} {section_heading or 'Modeling API'}",
         "",
-        *_provenance(data),
+        *_provenance(data, reader=reader, compact=reader),
     ]
     if reader:
-        lines.extend(['{{< forge-anchor "forge-api-reference-marker" "" >}}', ""])
+        lines.extend([API_REFERENCE_MARKER, ""])
     current = None
     for category, op in operation_sections(data["operations"], reader=reader):
         if category != current:
-            lines.extend([f"{heading}# {_text(category)}", ""])
+            title = _detail_section(category, detail_category) if reader else None
+            section = title or _text(category)
+            lines.extend([f"{heading}# {section}", ""])
             current = category
         label = operation_label(op) if reader else op["name"]
         lines.extend(
@@ -87,13 +92,26 @@ def render_reference(
             lines.extend(
                 ["**Behavior and limitations**", "", *_paragraphs(op["description"])]
             )
-        lines.extend(["**Complete examples**", ""])
+        if reader:
+            lines.extend(['{{< forge-details "Complete examples" >}}', ""])
+        else:
+            lines.extend(["**Complete examples**", ""])
         for example in op["examples"]:
             lines.extend(
                 [f"**{_text(example['name'])}**", "", _code(example["code"]), ""]
             )
-            if link := (example_links or {}).get(example.get("file", "")):
+            if not reader and (
+                link := (example_links or {}).get(example.get("file", ""))
+            ):
                 lines.extend([link, ""])
+        if reader:
+            lines.extend(["{{< /forge-details >}}", ""])
+            # Keep Hugo catalog shortcodes at page level, not inside a
+            # disclosure rendered through Page.RenderString.
+            for example in op["examples"]:
+                if link := (example_links or {}).get(example.get("file", "")):
+                    lines.extend([f"**{_text(example['name'])}:** {link}", ""])
+            lines.extend(['{{< forge-details "Support and verification" >}}', ""])
         lines.extend(["**Support**", "", "| Layer | Status |", "| --- | --- |"])
         for name, status in op["support"].items():
             lines.append(f"| {_text(name)} | {_text(status)} |")
@@ -101,6 +119,8 @@ def render_reference(
         for label, path in op["evidence"].items():
             lines.append(f"- [{_text(label.replace('_', ' ').title())}]({path})")
         lines.append("")
+        if reader:
+            lines.extend(["{{< /forge-details >}}", ""])
     geometry = (
         data.get("geometry_types", [])
         if selected_geometry is None
@@ -125,14 +145,10 @@ def render_cheatsheet(
     compact_destinations: dict[str, str] | None = None,
 ) -> str:
     """Render syntax rows; current Pages link to examples in the detailed API."""
-    heading = (
-        "## Syntax {#modeling-cheatsheet}"
-        if compact_destinations is not None
-        else "# Modeling cheatsheet"
-    )
-    lines = [heading, "", *_provenance(data)]
-    current = None
     compact = compact_destinations is not None
+    heading = "## Syntax {#modeling-cheatsheet}" if compact else "# Modeling cheatsheet"
+    lines = [heading, "", *_provenance(data, reader=compact)]
+    current = None
     if compact:
         lines.extend(['{{< forge-anchor "forge-api-cheatsheet-marker" "" >}}', ""])
     table_header = (
@@ -206,7 +222,9 @@ def operation_label(op: dict[str, Any]) -> str:
 
 
 def operation_kind(op: dict[str, Any]) -> str:
-    """Describe the public calling form, not a guessed geometry type."""
+    """Describe the public calling form or an explicit reader role."""
+    if isinstance(kind := op.get("reader_kind"), str):
+        return kind
     form = op.get("form")
     if not isinstance(form, str):
         return ""
@@ -250,6 +268,24 @@ def operation_anchor(value: str) -> str:
     if not re.fullmatch(r"[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*)+", value):
         raise ValueError(f"Invalid operation ID: {value}")
     return value.replace(".", "-")
+
+
+def _detail_section(category: str, detail_category: str | None) -> str | None:
+    """Shorten local section labels while retaining existing Hugo fragments."""
+    if detail_category is None:
+        return None
+    if category == detail_category:
+        label = "Operations"
+    elif category.startswith(f"{detail_category} — "):
+        label = category.removeprefix(f"{detail_category} — ")
+    elif category.startswith(f"{detail_category} / "):
+        label = category.removeprefix(f"{detail_category} / ")
+    else:
+        return None
+    # Current category names are ASCII; Goldmark's GitHub heading IDs
+    # remove punctuation but preserve spaces as individual hyphens.
+    anchor = re.sub(r"[^a-z0-9_ -]", "", category.lower()).replace(" ", "-")
+    return f"{_text(label)} {{#{anchor}}}"
 
 
 def _geometry_lines(entry: dict[str, Any], *, heading: str = "###") -> list[str]:
@@ -316,10 +352,22 @@ def _type_links(value: str, data: dict[str, Any], geometry_path: str | None) -> 
     return "".join(parts)
 
 
-def _provenance(data: dict[str, Any]) -> list[str]:
-    lines = [f"Snapshot: **{_text(data['step'])}**", ""]
+def _provenance(
+    data: dict[str, Any], *, reader: bool = False, compact: bool = False
+) -> list[str]:
+    if compact:
+        status = f"Step: **{_text(data['step'])}**"
+        if "qualification" in data:
+            status += f" · Qualification: **{_text(data['qualification'])}**"
+        lines = [status, ""]
+        if "source_sha" in data:
+            lines.extend([f"Source revision: `{_text(data['source_sha'])}`", ""])
+        return lines
+    step_label = "Step" if reader else "Snapshot"
+    source_label = "Source revision" if reader else "Qualified source"
+    lines = [f"{step_label}: **{_text(data['step'])}**", ""]
     if "source_sha" in data:
-        lines.extend([f"Qualified source: `{_text(data['source_sha'])}`", ""])
+        lines.extend([f"{source_label}: `{_text(data['source_sha'])}`", ""])
     if "qualification" in data:
         lines.extend([f"Qualification: **{_text(data['qualification'])}**", ""])
     return lines

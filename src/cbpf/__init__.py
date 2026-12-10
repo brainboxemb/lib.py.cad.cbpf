@@ -1,6 +1,5 @@
 """Backend-independent Python CAD interface."""
 
-from cbpf import cadmath
 from cbpf.frontend import (
     ArcBy,
     ArcTo,
@@ -49,9 +48,11 @@ from cbpf.frontend.components.component import (
     assembly,
     component,
 )
+from cbpf.frontend.components.properties import ComponentProperties
 from cbpf.frontend.features.feature import Feature, feature
 from cbpf.frontend.loft import Loft
-from cbpf.frontend.parameters import Parameter, half, midpoint, num
+from cbpf.frontend.parameters import Parameter, cadmath, half, midpoint, num
+from cbpf.frontend.parameters.compensation import Compensation, grow, shrink
 from cbpf.frontend.presentation import Material
 from cbpf.frontend.primitives3d import (
     CounterboreHole,
@@ -74,6 +75,7 @@ from cbpf.ir.shape import Face, Reference
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
 from cbpf.shared.geometry.anchor_frame import AnchorFrame
+from cbpf.shared.geometry.plane import ConstructionPlane
 
 # Cardinal selectors share the existing Anchor composition vocabulary.
 TOP: Anchor = Anchor.TOP
@@ -122,7 +124,10 @@ __all__ = [
     "ChildReference",
     "Circle2D",
     "Component",
+    "ComponentProperties",
+    "Compensation",
     "Cone",
+    "ConstructionPlane",
     "Cylinder",
     "Direction",
     "DrawingDimension",
@@ -174,6 +179,8 @@ __all__ = [
     "RectTube",
     "OvalTube",
     "Vector",
+    "grow",
+    "shrink",
     "cadmath",
     "assembly",
     "component",
