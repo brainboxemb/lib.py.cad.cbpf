@@ -2,9 +2,15 @@ id: features.revolve
 name: revolve
 form: method
 receiver: sketch
-summary: Create a solid by revolving a closed sketch around an axis.
+summary: Revolve one closed sketch profile around a coplanar axis.
 description: |
-  Rotate the region of a completed standalone sketch around an axis lying in its plane. The sketch must contain one closed profile. For a shifted sketch plane, specify an AxisLine whose normal coordinate matches the sketch offset, including any parameter relationship.
+  Rotate the region of a completed standalone sketch around an axis lying in its plane. The sketch must contain one closed profile.
+
+  **Axis placement.** On a positioned or rotated construction plane, Axis.X, Axis.Y and Axis.Z select a direction in the owning coordinate system through the sketch origin. The same applies to a Sketch with explicit origin or rotation. The origin may depend on parameters; the rotation must be fixed. The axis must lie in the sketch plane.
+
+  For a standard-plane Sketch using offset, specify an AxisLine whose normal coordinate matches the sketch offset, including its parameter relationship.
+
+  Use AxisLine for an intentionally different coplanar axis. The axis position must remain provably coplanar when parameters change.
 
   **Sweep.** Angle is the total positive rotation in degrees, up to 360. With sym=True, half the requested angle is swept in each direction.
 
@@ -17,8 +23,16 @@ usage:
       with Sketch("Radial", plane=Plane.XZ) as profile:
           Rectangle2D(10, 4).move(x=5, y=2)
       model = profile.revolve(axis=Axis.X, name="Turned")
+  - description: Revolve a profile on a positioned and rotated plane.
+    code: |
+      from cbpf import Axis, Plane, Rectangle2D, Sketch
+
+      plane = Plane.XZ.rotate(y=-90).move(x=3, y=4, z=8)
+      with Sketch("Radial", plane=plane) as profile:
+          Rectangle2D(4, 10).move(x=2, y=5)
+      model = profile.revolve(axis=Axis.X, name="Turned")
 parameters:
-  - {name: axis, type: "Axis | AxisLine", kind: keyword-only, description: Coplanar owner-local axis.}
+  - {name: axis, type: "Axis | AxisLine", kind: keyword-only, description: Coplanar owner-local direction through the positioned sketch origin or explicit axis line.}
   - {name: angle, type: Scalar, kind: keyword-only, default: 360, unit: deg, description: Positive total sweep.}
   - {name: sym, type: bool, kind: keyword-only, default: false, description: Sweep equally to both sides.}
   - {name: name, type: "str | None", kind: keyword-only, default: null, description: New standalone body label.}
@@ -28,3 +42,6 @@ examples:
   - name: Turned cylinder
     file: examples/revolve_cylinder/model.py
     expected_file: examples/revolve_cylinder/expected-ir.yml
+  - name: Positioned cylinder
+    file: examples/positioned_revolve/model.py
+    expected_file: examples/positioned_revolve/expected-ir.yml

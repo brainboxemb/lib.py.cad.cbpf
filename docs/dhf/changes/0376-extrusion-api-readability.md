@@ -370,3 +370,14 @@ Hugo owning the group wrappers and CSS owning the layout. The complete
 operation index and all its legacy anchors remain below the task grid.
 Check that all five task groups fit in the first desktop viewport and
 that mobile groups stack, without changing categories or API behavior.
+
+### Resume after S137
+
+The maintainer resumed the API presentation work after S137 integrated on
+DEV at 5d128adc. Preserve all accepted positioned-revolution behavior,
+both qualified examples, fixed-rotation limits and the new axis-origin
+convention. Reconcile only the two overlapping API entries and the active
+plan, keeping the complete other DEV changes (including the runtime pin
+and authoring-guide relocation). The previously qualified Path elements
+classification stays intact. The approved homepage is unchanged. Review
+the detail-page presentation next; do not extend the public API.

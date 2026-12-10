@@ -11,12 +11,17 @@ from forge_dev_tools.pages.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 
 
-def test_dev_projection_preserves_pages_and_separates_stale_agent(tmp_path: Path):
+@pytest.mark.parametrize(
+    "guide_path", ["model-authoring.md", "docs/dhf/model-authoring.md"]
+)
+def test_dev_projection_preserves_pages_and_separates_stale_agent(
+    tmp_path: Path, guide_path: str
+):
     repo = tmp_path / "repo"
     repo.mkdir()
     git = _init(repo)
     old = git("rev-parse", "HEAD")
-    (repo / "model-authoring.md").write_text("current source guide")
+    _write(repo, guide_path, "current source guide")
     git("add", ".")
     git("commit", "-m", "source-only change")
     current = git("rev-parse", "HEAD")
@@ -53,7 +58,8 @@ def test_dev_projection_preserves_pages_and_separates_stale_agent(tmp_path: Path
     assert json.loads((out / "manifest.json").read_text()) == manifest
     for folder in ("content/dev", "history-content/dev"):
         assert _files(out / folder) == _files(normal / folder)
-    assert (out / "source/model-authoring.md").read_text() == "current source guide"
+    assert (out / "source" / guide_path).read_text() == "current source guide"
+    assert len(list((out / "source").rglob("model-authoring.md"))) == 1
     assert (out / "source/api/Box.md").is_file()
     assert (out / "source/docs/dhf/requirements/README.md").is_file()
     assert not (out / "source/docs/notes").exists()

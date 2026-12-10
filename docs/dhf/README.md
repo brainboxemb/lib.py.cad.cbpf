@@ -5,6 +5,7 @@ documentation convention, not a claim of regulatory compliance.
 
 | Location | Role |
 | --- | --- |
+| [model authoring](model-authoring.md) | Current modeling guidance and executable examples |
 | [architecture](architecture/README.md) | Current ownership and dependency boundaries |
 | [testing](architecture/testing.md) | Current test ownership and review rules |
 | [traceability](architecture/traceability.md) | Current specification-led relationship model |

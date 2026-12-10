@@ -15,7 +15,7 @@ description: |
 
   **Custom planes.** A reusable ConstructionPlane retains its translations and rotations, including parameter dependencies. Do not combine it with offset, origin or rotation. Alternatively, specify an explicit origin in owning XYZ coordinates and a fixed rotation tuple in degrees, applied X then Y then Z about that origin. These keywords require a standard plane and zero offset.
 
-  Explicit coordinate systems are supported for sketching and finite extrusion. Their use for revolve, loft and path patterns has not yet been verified.
+  Explicit coordinate systems support sketching, finite extrusion and revolution around a coplanar axis with fixed rotation. Loft and path patterns remain outside this supported scope.
 usage:
   - description: Draw a rectangular plate with two circular holes.
     code: |

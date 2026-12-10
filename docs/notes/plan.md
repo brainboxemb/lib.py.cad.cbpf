@@ -10,7 +10,7 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 The public API reference is the primary deliverable. Suspend the product
 source restructuring program #809, including the unmerged A03b #841 and
 the prepared A04a/A04b changes. Preserve their branches and evidence.
-Do not start A05/A06 or new modeling functionality during this review.
+The maintainer-prioritized S137 consumer work (#840) has integrated; finish its permanent qualification and archive independently. Resume the API review before starting A05/A06 or additional modeling features.
 
 1. Complete the extrusion pilot #845/#846 and inspect its actual Hugo page.
 2. Inventory every active API operation and geometric value type; review
@@ -88,8 +88,9 @@ Writing and acceptance rules: [API writing standard](../dhf/architecture/documen
 | S136 | Applied operation identity and history (#807) | Internal preparation #800 integrated at `a221c0487`, permanent 48339997947 passed by validated adoption. [Change 0366](../dhf/changes/0366-s136-operation-reference-eligibility.md), #808 accepted at `154e257e`; permanent primary qualification passed and snapshot `889dc2fc` verified. Neutral modifier source selection only. |
 | A01 | Source structure: frontend scalar authoring (#812) | Accepted #813 at `a7354e12`; Ready 48365750444 and permanent 48366606922 passed. No milestone advance. |
 | A02 | Source structure: compilation (#826) | Accepted #830 at `5e503e35`; Ready 48377714899 and permanent qualification 48378524715 passed. No milestone advance. |
-| A03a | Common body facade ownership (#833) | Change 0373; candidate implementation and qualification pending. Source structure #809 precedes new modeling features. |
-| S137 (proposed) | Feature patterns | Qualify individual modifiers, then dependent operation sets if supported; retain existing cases. |
+| A03a | Common body facade ownership (#833) | Change 0373; candidate implementation and qualification pending. Source structure #809 remains planned; the maintainer prioritized consumer #840 as S137. |
+| S137 | Positioned sketch revolution (#840) | Maintainer-prioritized Corner Bracket consumer; [Change 0397](../dhf/changes/0397-s137-positioned-sketch-revolve.md), candidate implementation and qualification pending. |
+| Deferred | Feature patterns | Qualify individual modifiers, then dependent operation sets if supported; retain existing cases. |
 | S138 (proposed) | Geometric references and selection | Unify exact cut, join and modifier lineage and face scope without coordinate fallback. |
 | S139 (proposed) | Edge modifiers and composition | Verify connected groups, operation identity, replay and performance where grouping is required. |
 | S140 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |
