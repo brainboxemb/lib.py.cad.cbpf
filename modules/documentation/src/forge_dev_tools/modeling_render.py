@@ -15,6 +15,7 @@ def render_reference(
     selected_geometry: list[dict[str, Any]] | None = None,
     example_links: dict[str, str] | None = None,
     reader: bool = False,
+    detail_category: str | None = None,
 ) -> str:
     """Render the public CAD API from normalized contract data."""
     heading = "##" if section_heading else "#"
@@ -28,7 +29,9 @@ def render_reference(
     current = None
     for category, op in operation_sections(data["operations"], reader=reader):
         if category != current:
-            lines.extend([f"{heading}# {_text(category)}", ""])
+            title = _detail_section(category, detail_category) if reader else None
+            section = title or _text(category)
+            lines.extend([f"{heading}# {section}", ""])
             current = category
         label = operation_label(op) if reader else op["name"]
         lines.extend(
@@ -265,6 +268,24 @@ def operation_anchor(value: str) -> str:
     if not re.fullmatch(r"[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*)+", value):
         raise ValueError(f"Invalid operation ID: {value}")
     return value.replace(".", "-")
+
+
+def _detail_section(category: str, detail_category: str | None) -> str | None:
+    """Shorten local section labels while retaining existing Hugo fragments."""
+    if detail_category is None:
+        return None
+    if category == detail_category:
+        label = "Operations"
+    elif category.startswith(f"{detail_category} — "):
+        label = category.removeprefix(f"{detail_category} — ")
+    elif category.startswith(f"{detail_category} / "):
+        label = category.removeprefix(f"{detail_category} / ")
+    else:
+        return None
+    # Current category names are ASCII; Goldmark's GitHub heading IDs
+    # remove punctuation but preserve spaces as individual hyphens.
+    anchor = re.sub(r"[^a-z0-9_ -]", "", category.lower()).replace(" ", "-")
+    return f"{_text(label)} {{#{anchor}}}"
 
 
 def _geometry_lines(entry: dict[str, Any], *, heading: str = "###") -> list[str]:

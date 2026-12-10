@@ -140,7 +140,11 @@ def write_modeling_pages(
             for child in categories
             if child.rpartition("/")[0] == key
         ]
-        geometry_path = "../" * len(key.split("/")) + "geometry/"
+        depth = len(key.split("/"))
+        geometry_path = "../" * depth + "geometry/"
+        detail_category = " / ".join(
+            category["title"] for category in operations[0]["categories"][:depth]
+        )
         body = "\n".join(
             [
                 *children,
@@ -152,6 +156,7 @@ def write_modeling_pages(
                     section_heading=section_heading,
                     example_links=example_links,
                     reader=compact_reference,
+                    detail_category=detail_category if compact_reference else None,
                 ),
             ]
         )

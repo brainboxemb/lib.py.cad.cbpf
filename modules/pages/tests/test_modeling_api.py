@@ -384,7 +384,10 @@ def test_current_reader_distinguishes_creators_and_receivers(
     planar = (api / "shape2d/_index.md").read_text()
     named = (api / "shape2d/named-geometry/_index.md").read_text()
     assert 'title: "Shape2D"' in planar
-    assert "Shape2D / Named Geometry" in named
+    assert "### Operations {#shape2d--named-geometry}" in named
+    assert "### Named Geometry {#shape2d--named-geometry}" in planar
+    assert "### Shape2D / Named Geometry" not in named
+    assert "### Shape2D / Named Geometry" not in planar
     assert "Shape 2D" not in planar
     assert "Shape 2D" not in named
     historical_planar = (tmp_path / "history/api/shape2d/_index.md").read_text()
@@ -425,9 +428,13 @@ def test_current_reader_distinguishes_creators_and_receivers(
         assert f"path-elements/#{anchor}" in root
         assert f"../api/path-elements/#{anchor}" in cheat
         assert f"{{#{anchor}}}" in historical_primitives
-    assert "Component — Standalone calls" in components
-    assert "Drawing — Standalone calls" in drawings
-    assert "Drawing — Methods and operators" in drawings
+    assert "### Standalone calls {#component--standalone-calls}" in components
+    assert "### Standalone calls {#drawing--standalone-calls}" in drawings
+    assert "### Methods and operators {#drawing--methods-and-operators}" in drawings
+    assert "### Operations {#path-elements}" in path_elements
+    assert "### Path elements\n" not in path_elements
+    assert "### Drawing — Standalone calls" in root
+    assert "## Drawing — Standalone calls" in cheat
     assert root.index("### Create geometry") < root.index(
         "### Work with existing geometry"
     )
@@ -454,9 +461,16 @@ def test_current_reader_distinguishes_creators_and_receivers(
     assert "**Constructor** —" in primitive
     assert '{{< forge-anchor "forge-api-reference-marker" "" >}}' in primitive
     assert '{{< forge-anchor "forge-api-cheatsheet-marker" "" >}}' in cheat
-    assert primitive.index("Primitives 3D — Standalone calls") < primitive.index(
-        "Primitives 3D — Methods and operators"
+    assert primitive.index(
+        "### Standalone calls {#primitives-3d--standalone-calls}"
+    ) < primitive.index(
+        "### Methods and operators {#primitives-3d--methods-and-operators}"
     )
+    assert "### Primitives 3D —" not in primitive
+    assert "### Primitives 3D — Standalone calls" in root
+    assert "## Primitives 3D — Standalone calls" in cheat
+    historical_primitive = (tmp_path / "history/api/primitives3d/_index.md").read_text()
+    assert "## Primitives 3D\n" in historical_primitive
     assert primitive.index("#### Tube {#primitives3d-tube}") < primitive.index(
         "#### Hole.on {#primitives3d-hole-on}"
     )

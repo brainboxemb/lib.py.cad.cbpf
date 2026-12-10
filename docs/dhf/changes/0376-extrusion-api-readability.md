@@ -409,3 +409,19 @@ example's name and both destinations, while keeping its full source
 expandable. Do not relax the rendered-link audit. Synchronize the disjoint
 DEV test-configuration relocation (#900) before retrying. S137 snapshot
 a85f37be is now present and records accepted source 5d128adc.
+
+
+### Remove repeated category labels from detail pages
+
+The category page already identifies its modeling domain in the page
+heading. On current detail pages use local section names, such as
+Standalone calls, Methods and operators, or Operations. A parent page
+still names its child category. Keep the existing group fragments (the
+published DEV Primitives 3D page uses primitives-3d--standalone-calls
+and primitives-3d--methods-and-operators), operation headings and
+reference anchor. Retain the complete category labels in the root index,
+Cheatsheet and historical presentation. The change is limited to display
+labels; no public contract, canonical API records, example links,
+qualification provenance, homepage or CSS changes. Assert both the
+shortened headings and unchanged root/historical headings in the existing
+current reader test. Fresh Pages and primary checks remain required.
