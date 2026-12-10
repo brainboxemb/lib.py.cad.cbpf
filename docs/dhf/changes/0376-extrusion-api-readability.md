@@ -329,3 +329,11 @@ status. Keep the historical labels and output unchanged. Verify source-only,
 failed and passed status text in the existing renderer test. No modeling
 contract or evidence format changes. Synchronize I050 and I051 without
 changing their test ownership or accepted files.
+
+Inspect the follow-up rendered artifact 16395229563. All 184 definitions
+and 1,343 links remain present; the root API index and geometry overview
+still use the legacy mode for their provenance. Use the existing current
+reader mode in both call sites and assert their emitted pages as well.
+Ready 48529773669 reported a missing blank line; the blocked execution
+also caused the dependent evidence assertion to fail. Correct the format
+without changing any evidence assertion and require fresh qualification.

@@ -453,7 +453,7 @@ def test_current_reader_distinguishes_creators_and_receivers(
         "passed",
     ],
 )
-def test_current_api_provenance_does_not_claim_qualified_source(qualification):
+def test_current_api_provenance_does_not_claim_qualified_source(tmp_path, qualification):
     data = {
         "step": "step0136",
         "source_sha": "a" * 40,
@@ -469,6 +469,25 @@ def test_current_api_provenance_does_not_claim_qualified_source(qualification):
         assert f"Qualification: **{qualification}**" in text
         assert "Qualified source:" not in text
         assert "Snapshot:" not in text
+
+    # The compact index and geometry overview also use the shared renderer.
+    data["geometry_types"] = [
+        {
+            "name": "Axis",
+            "value_type": "enum",
+            "description": "Cartesian direction.",
+            "values": [{"name": "X", "value": "X"}],
+            "members": [],
+            "usage": [],
+        }
+    ]
+    write_modeling_pages(tmp_path, data, compact_reference=True)
+    for route in ("api/_index.md", "api/geometry/_index.md", "cheatsheet/index.md"):
+        text = (tmp_path / route).read_text()
+        assert "Step: **step0136**" in text
+        assert f"Source revision: `{data['source_sha']}`" in text
+        assert f"Qualification: **{qualification}**" in text
+        assert "Qualified source:" not in text
 
     # Retain the historical presentation; do not rewrite frozen output.
     for text in (render_reference(data), render_cheatsheet(data)):

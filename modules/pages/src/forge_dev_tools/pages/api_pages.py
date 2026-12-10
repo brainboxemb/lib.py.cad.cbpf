@@ -84,7 +84,9 @@ def write_modeling_pages(
             folder / "api/geometry/_index.md",
             "Geometry",
             render_reference(
-                {**data, "operations": []}, section_heading=section_heading
+                {**data, "operations": []},
+                section_heading=section_heading,
+                reader=compact_reference,
             ),
         )
     destinations = None
@@ -302,6 +304,7 @@ def _compact_api_index(data: dict[str, Any], destinations: dict[str, str]) -> st
             {**data, "operations": []},
             include_geometry=False,
             section_heading="Complete operation index {#modeling-api}",
+            reader=True,
         ),
         "",
         "Use this index for exact operations. Constructors and functions are "
