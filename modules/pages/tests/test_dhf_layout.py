@@ -23,6 +23,9 @@ def test_dhf_is_the_single_current_authority(tmp_path: Path) -> None:
     assert (ROOT / "api").is_dir()
     assert (docs / "dhf/model-authoring.md").is_file()
     assert not (ROOT / "model-authoring.md").exists()
+    for name in ("qualification.yml", "composition.yml"):
+        assert (ROOT / "tests" / name).is_file()
+        assert not (ROOT / name).exists()
     assert (docs / "dhf/changes").is_dir()
     assert not (docs / "dhf/api").exists()
     assert not (docs / "notes/specifications").exists()

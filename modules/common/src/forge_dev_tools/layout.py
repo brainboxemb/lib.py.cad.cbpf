@@ -20,6 +20,17 @@ def documentation_root(step: Path) -> Path:
     return docs
 
 
+def test_config_path(step: Path, name: str) -> Path:
+    """Resolve test-owned inputs without changing historical snapshot paths."""
+    current = step / "tests" / name
+    legacy = step / name
+    if legacy.is_file():
+        if current.exists():
+            raise ValueError(f"Mixed current and historical test configuration: {name}")
+        return legacy
+    return current
+
+
 def runtime_config(step: Path) -> dict[str, dict[str, Any]]:
     """Read the SCPF runtime mapping or normalize an immutable older layout."""
     legacy_path = step / "runtime.yml"

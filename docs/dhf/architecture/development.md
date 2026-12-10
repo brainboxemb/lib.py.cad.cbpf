@@ -324,7 +324,7 @@ for exact publication and recovery procedures.
 flowchart TD
     A["ci.yml: step and required layers"] --> B["Build module resolves check plan"]
     R["build.yml: optional draft-only selection"] -.-> B
-    S["qualification.yml: primary / Extended / retired"] --> B
+    S["tests/qualification.yml: primary / Extended / retired"] --> B
     B --> C["Lint, format, API and architecture checks"]
     B --> D["Prepare development environment and run unit tests"]
     B --> E["Clean installation and source integration"]
@@ -356,8 +356,8 @@ parallel with primary feedback, not in place of it.
 | --- | --- |
 | [ci.yml](../../../ci.yml) | Active milestone, required layers, execution priority and pinned runtime roles |
 | [build.yml](../../../build.yml) | Explicit temporary-branch feedback request; ignored for Ready/permanent acceptance |
-| [qualification.yml](../../../qualification.yml) | Complete, disjoint SolidCraft integration module scopes |
-| [composition.yml](../../../composition.yml) | Required operation-composition observations |
+| [qualification.yml](../../../tests/qualification.yml) | Complete, disjoint SolidCraft integration module scopes |
+| [composition.yml](../../../tests/composition.yml) | Required operation-composition observations |
 | [Test architecture](testing.md) | Test ownership and acceptance expectations |
 | [Traceability](traceability.md) | How specification, test and observed result are connected |
 
@@ -477,7 +477,7 @@ is required for the active source.
 
 This is developer feedback, not qualification: Ready and permanent
 runs ignore the draft subset and execute the complete primary scope in
-ci.yml. Extended and retired test ownership remains in qualification.yml;
+ci.yml. Extended and retired test ownership remains in `tests/qualification.yml`;
 retired tests do not qualify. Accepted historical group requests retain
 their original meaning.
 

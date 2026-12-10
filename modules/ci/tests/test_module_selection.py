@@ -104,17 +104,17 @@ class ModuleSelectionTests(unittest.TestCase):
             tuple(sorted(modules)),
         )
 
-    def test_actual_root_contract_watches_and_i016_delta(self):
+    def test_actual_test_configuration_watches(self):
         modules = load_modules(Path(__file__).resolve().parents[3])
         self.assertEqual(
-            select_modules(modules, ("qualification.yml",)),
+            select_modules(modules, ("tests/qualification.yml",)),
             ("build", "pages", "verification"),
         )
         self.assertEqual(
-            select_modules(modules, ("composition.yml",)), ("build", "pages")
+            select_modules(modules, ("tests/composition.yml",)), ("build", "pages")
         )
         paths = (
-            "qualification.yml", "composition.yml",
+            "tests/qualification.yml", "tests/composition.yml",
             "docs/dhf/changes/0343-infra0016-copy-parameter-edit-test-ownership.md",
             "tests/native_legacy/test_body_copy_native.py",
             "tests/integration/forge/test_body_copy_native.py",

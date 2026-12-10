@@ -396,3 +396,16 @@ disclosures rather than adding nested cards. The root navigation, historical
 rendering and API content remain intact. Browser review checks both
 disclosures, syntax, parameters and existing navigation in both themes and
 screen sizes. Visual acceptance is still required on actual TEST.
+
+### Rendered example-link regression
+
+Pages run 48581334888 rejected the new details treatment in both the
+candidate and DEV-shaped render: Missing API example link
+path-elements/path-mixed. The immediately preceding render 48580832836
+passed the same example inventory before the disclosure change. Keep the
+existing Hugo example-catalog shortcode at page level rather than inside
+the Markdown body rendered by the disclosure shortcode. Preserve each
+example's name and both destinations, while keeping its full source
+expandable. Do not relax the rendered-link audit. Synchronize the disjoint
+DEV test-configuration relocation (#900) before retrying. S137 snapshot
+a85f37be is now present and records accepted source 5d128adc.

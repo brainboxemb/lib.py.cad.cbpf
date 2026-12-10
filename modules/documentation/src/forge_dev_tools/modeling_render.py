@@ -97,17 +97,18 @@ def render_reference(
             lines.extend(
                 [f"**{_text(example['name'])}**", "", _code(example["code"]), ""]
             )
-            if link := (example_links or {}).get(example.get("file", "")):
+            if not reader and (
+                link := (example_links or {}).get(example.get("file", ""))
+            ):
                 lines.extend([link, ""])
         if reader:
-            lines.extend(
-                [
-                    "{{< /forge-details >}}",
-                    "",
-                    '{{< forge-details "Support and verification" >}}',
-                    "",
-                ]
-            )
+            lines.extend(["{{< /forge-details >}}", ""])
+            # Keep Hugo catalog shortcodes at page level, not inside a
+            # disclosure rendered through Page.RenderString.
+            for example in op["examples"]:
+                if link := (example_links or {}).get(example.get("file", "")):
+                    lines.extend([f"**{_text(example['name'])}:** {link}", ""])
+            lines.extend(['{{< forge-details "Support and verification" >}}', ""])
         lines.extend(["**Support**", "", "| Layer | Status |", "| --- | --- |"])
         for name, status in op["support"].items():
             lines.append(f"| {_text(name)} | {_text(status)} |")
