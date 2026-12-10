@@ -2,11 +2,11 @@
   "id": "parameters.shrink",
   "name": "shrink",
   "form": "function",
-  "summary": "Subtract a per-side correction from a chosen dimension.",
-  "description": "Apply an explicit signed correction without choosing geometry faces, changing anchors or offsetting a contour. Preserve scalar dependencies; clamp a policy correction before multiplying by the number of sides. A negative correction reverses the direction. Geometry validity remains with the geometry constructor.",
+  "summary": "Decrease a dimension by a correction per affected side.",
+  "description": "Return nominal − faces × correction. Supply either a correction in millimeters per side or a Compensation definition. If the definition has limits, they are applied to the correction before multiplying by faces.\n\nUse faces=2 for an overall dimension affected on both sides, such as a diameter or width. Use faces=1 when correcting only one side. For example, shrink(10, 0.1) returns 9.8 mm. A negative correction increases the dimension.\n\nThe result retains parameter dependencies. This function calculates a dimension; it does not select faces, move an anchor or offset a contour. The receiving geometry constructor validates the resulting dimension.",
   "usage": [
     {
-      "description": "Subtract a per-side correction from a chosen dimension.",
+      "description": "Decrease a dimension by a correction per affected side.",
       "code": "from cbpf import Compensation, shrink\n\nPRINT = Compensation(fixed=0.1)\n_size = shrink(10, PRINT)\n"
     }
   ],
@@ -14,23 +14,23 @@
     {
       "name": "nominal",
       "type": "Scalar",
-      "description": "Nominal numeric or symbolic dimension."
+      "description": "Original dimension in mm."
     },
     {
       "name": "corr",
       "type": "Compensation | Scalar",
-      "description": "Signed scalar correction per side or reusable policy."
+      "description": "Correction in mm per side, or a Compensation definition."
     },
     {
       "name": "faces",
       "type": "int",
       "kind": "keyword-only",
       "default": 2,
-      "description": "One or two affected sides. Two for overall width or diameter."
+      "description": "Number of affected sides: 1 or 2."
     }
   ],
   "returns": "Scalar",
-  "return_description": "Numeric value or symbolic scalar expression.",
+  "return_description": "A corrected dimension, retaining parameter dependencies.",
   "examples": [
     {
       "name": "Editable compensated dimensions",

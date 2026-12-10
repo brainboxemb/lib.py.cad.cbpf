@@ -120,3 +120,15 @@ shared geometry implementations and the existing usage examples. Keep
 all enum values, aliases, identifiers and example code unchanged.
 The candidate now has 56 of 184 non-category entries rewritten.
 128 entries remain for source revision; all final visual checks remain.
+
+## Parameters and CAD mathematics
+
+Review all fourteen parameter and CAD mathematics entries against the
+scalar expressions, dimensional correction, unit resolution and model
+loading implementations. Explain per-side correction with numerical
+examples, editable dimensions versus concrete Python snapshots, units,
+automatic declarations and explicitly selected model inputs. Explain
+mathematical functions with their domains, units and parameter behavior.
+Preserve signatures, defaults, example code and evidence links. The
+candidate now contains 70 revised entries of 184 non-category files;
+114 remain. Source revision does not constitute final qualification.

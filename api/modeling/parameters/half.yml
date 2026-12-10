@@ -1,11 +1,13 @@
 id: parameters.half
 name: half
 form: function
-summary: Return half without flattening a dependency.
+summary: Return half of a dimension or numeric value.
 description: |
-  This helper preserves symbolic parameter relationships when the input is symbolic.
+  Divide the input by two. For example, half(60) returns 30. The result retains the input's unit and any parameter dependency.
+
+  Use this function when calculating a radius, half-width or other symmetric dimension from an editable parameter.
 usage:
-  - description: Return half without flattening a dependency.
+  - description: Return half of a dimension or numeric value.
     code: |
       from cbpf import half, Parameter
 
@@ -14,7 +16,7 @@ usage:
 parameters:
   - name: value
     type: Scalar
-    description: Numeric or symbolic scalar.
+    description: Number or parameter expression.
 returns: Scalar
 return_description: Numeric value or symbolic expression.
 examples:

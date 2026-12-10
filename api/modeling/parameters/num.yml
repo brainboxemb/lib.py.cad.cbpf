@@ -1,18 +1,15 @@
 id: parameters.num
 name: num
 form: function
-summary: Read the current numeric value explicitly.
+summary: Read the current numeric value of an expression.
 description: |
-  Use num() for Python control flow or an intentional concrete snapshot.
-  The result is a plain Python number in canonical mm/degrees; it has no
-  symbolic dependency. The input parameter is not modified. A native CAD edit
-  never reruns Python. Forge reports concrete-only or mixed uses. Assign
-  to a leading-underscore or uppercase name to avoid declaring a new,
-  independent automatic parameter. Use an unsuffixed uppercase name or a
-  leading underscore for a plain snapshot; an uppercase name with a dimension
-  suffix binds a new non-editable dimensioned literal in module scope.
+  Evaluate a parameter or expression and return an ordinary Python int or float. Lengths are returned in millimeters and angles in degrees, regardless of the parameter's display unit.
+
+  Use num when a concrete value is required for Python control flow, comparisons or an intentional snapshot. The original expression is unchanged, but the returned number no longer depends on the parameter. Editing a parameter in a saved SolidCraft model does not rerun Python. Forge reports parameters used only as numeric snapshots or used in both forms.
+
+  When loading a model script, assign a snapshot to a name beginning with an underscore or to an uppercase name without a unit suffix. A public numeric module assignment can otherwise create a new independent parameter. An uppercase name with a recognized dimensional suffix creates a fixed dimensioned constant instead.
 usage:
-  - description: Read the current numeric value explicitly.
+  - description: Read the current numeric value of an expression.
     code: |
       from cbpf import num, Parameter
 
@@ -22,9 +19,9 @@ usage:
 parameters:
   - name: value
     type: Scalar
-    description: Numeric or symbolic scalar.
+    description: Number or parameter expression.
 returns: int | float
-return_description: Concrete Python numeric value.
+return_description: The current value as an ordinary Python number.
 examples:
   - name: Editable centered box
     file: examples/parameter_box/model.py
