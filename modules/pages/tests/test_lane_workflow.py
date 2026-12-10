@@ -33,9 +33,7 @@ def test_generate_prepares_exact_lane_before_projection(
     reader = Mock()
     monkeypatch.setattr(git_source, "GitSource", Mock(return_value=reader))
 
-    lanes.generate_documents(
-        tmp_path, REPOSITORY, "dev", current_only=current_only
-    )
+    lanes.generate_documents(tmp_path, REPOSITORY, "dev", current_only=current_only)
 
     assert operations.mock_calls == [
         call.prepare(tmp_path.resolve(), lane="dev", current_only=current_only),

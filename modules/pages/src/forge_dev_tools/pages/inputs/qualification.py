@@ -127,7 +127,9 @@ class QualificationInputs:
                 }
             )
         )
-        return CandidateInputs(build, evidence, owner, status, number, run, stale, steps)
+        return CandidateInputs(
+            build, evidence, owner, status, number, run, stale, steps
+        )
 
     def step(
         self,
