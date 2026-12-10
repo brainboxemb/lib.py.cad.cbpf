@@ -721,6 +721,8 @@ class SiteGenerator:
         text = self._project_document_links(
             self._source.read(source, path), source, path, files
         )
+        # Hugo renders the page title; do not repeat the authored H1.
+        text = re.sub(r"\A# [^\n]+\n+", "", text, count=1)
         write_page(folder / "model-authoring/index.md", "Model Authoring Guide", text)
         return True
 

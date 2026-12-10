@@ -253,6 +253,27 @@ that runtime role. The shared [configuration reader](../../../modules/common/src
 retains the original format only when reading historical snapshots. No new
 workflow or alternate configuration file is needed.
 
+#### Configuration alignment with SCPF
+
+The reference configuration is not copied without its consumers. The
+following table distinguishes the current shared design from remaining
+differences.
+
+| Reference field | CBPF today and its owner |
+| --- | --- |
+| `schema`, `runtimes.solidcraft` | Shared configuration shape, read by [common layout](../../../modules/common/src/forge_dev_tools/layout.py); CBPF additionally records its host font path policy. |
+| `branches` | SCPF declares stable/development roles and temporary prefixes. CBPF's allowed integration directions and prefixes remain in the [merge policy](../../../modules/merge-policy/src/forge_dev_merge_policy/merge.py), with actual triggers in GitHub workflow YAML. A candidate configuration must not grant itself merge authority. |
+| `generated` | SCPF declares build and Pages branch names. CBPF currently publishes `build/main`, `build/dev`, document projections and `gh-pages` through the build and Pages owners. See [evidence publication](../../../modules/build/src/forge_dev_tools/publish_evidence.py) and [Pages workflow](../../../.github/workflows/pages.yml). |
+| `qualification.pull_requests.docs_only` | SCPF uses configured documentation prefixes; CBPF deliberately classifies Markdown-only diffs, because YAML specifications and verification definitions under docs/ are executable qualification inputs. The [classifier](../../../modules/ci/src/forge_dev_ci/classify.py) verifies the actual comparison before deciding. |
+| `qualification.permanent.reuse_pr_qualification` | SCPF selects reuse branches in configuration. CBPF reuses exact Ready evidence on DEV only through trusted merge-policy binding and permanent validation. A configuration flag alone must not permit reuse. |
+| `roots` | SCPF declares owner roots and output. CBPF has fixed product/module roots and a fixed build output; the current consumers include [module selection](../../../modules/ci/src/forge_dev_ci/module_selection.py), [selection](../../../modules/build/src/forge_dev_tools/selection.py) and [Pages source lookup](../../../modules/pages/src/forge_dev_tools/pages/git_source.py). |
+| `active_step`, `steps`, `run_strategy` | CBPF-specific qualification selection and ordering, read by the existing build owner. |
+
+The branch, publication and root configuration migration is not complete.
+A further alignment must update the existing consumers together, preserve
+the default-branch trust boundary, and qualify actual branch and publication
+behavior. Do not declare unused keys to make the two YAML files look alike.
+
 Workflow YAML owns events, permissions, job dependencies and artifact
 transport. Shared actions perform the same classification and qualification
 entry steps for candidate and permanent jobs. Python owns the decisions
