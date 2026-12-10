@@ -965,3 +965,73 @@ def test_current_adopted_modeling_uses_accepted_source_and_original_observation(
         generator._modeling_data(
             build, step, set(artifacts), head=accepted, evidence_root=root
         )
+
+
+def test_current_guidance_does_not_depend_on_agent_evidence_revision(tmp_path: Path):
+    """Read current Markdown after a documentation-only change, retaining evidence."""
+
+    def git(*args: str) -> str:
+        return subprocess.check_output(
+            ["git", "-C", str(tmp_path), *args], text=True
+        ).strip()
+
+    git("init", "-b", "dev")
+    git("config", "user.name", "Test")
+    git("config", "user.email", "test@example.invalid")
+    (tmp_path / "step.txt").write_text("step0095\n")
+    folder = tmp_path / "docs/dhf/architecture"
+    folder.mkdir(parents=True)
+    orientation = folder / "orientation.md"
+    orientation.write_text("# Repository architecture\n\nOld guidance.\n")
+    git("add", ".")
+    git("commit", "-m", "Original source")
+    original = git("rev-parse", "HEAD")
+    agent = tmp_path / "agent"
+    agent.mkdir()
+    manifest = {
+        "schema": 1,
+        "kind": "source-only",
+        "source_sha": original,
+        "repository_url": "https://github.com/owner/repo",
+        "topics": 0,
+        "declared_tests": 0,
+    }
+    (agent / "manifest.json").write_text(json.dumps(manifest))
+    (agent / "developer-data.json").write_text(
+        json.dumps(
+            {
+                **manifest,
+                "topics": {},
+                "tests": {},
+                "guides": {"architecture": {"markdown": "Old guidance."}},
+            }
+        )
+    )
+    git("add", "agent")
+    git("commit", "-m", "Retained agent output")
+    git("update-ref", "refs/remotes/origin/build/dev", git("rev-parse", "HEAD"))
+    git("reset", "--hard", original)
+    orientation.write_text(
+        "# Repository architecture\n\nCurrent guidance. [Source](orientation.md)\n"
+    )
+    git("add", ".")
+    git("commit", "-m", "Documentation-only change")
+    current = git("rev-parse", "HEAD")
+    git("update-ref", "refs/remotes/origin/dev", current)
+    data = tmp_path / "render-data"
+    SiteGenerator(GitSource(tmp_path), "owner/repo").generate_lane(
+        "dev",
+        tmp_path / "site",
+        tmp_path / "history",
+        data_root=data,
+        include_history=False,
+    )
+    developer = json.loads((data / "forge/developer/dev.json").read_text())
+    assert developer["source_sha"] == original
+    assert developer["stale"] is True
+    assert developer["guidance_source_sha"] == current
+    guide = developer["guides"]["architecture"]
+    assert "Current guidance." in guide["markdown"]
+    assert "Old guidance." not in guide["markdown"]
+    assert f"/blob/{current}/docs/dhf/architecture/orientation.md" in guide["markdown"]
+    assert f"/blob/{current}/docs/dhf/architecture/orientation.md" in guide["source_link"]
