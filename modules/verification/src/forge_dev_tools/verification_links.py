@@ -8,10 +8,8 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from forge_dev_tools.junit_identity import junit_identity
-from forge_dev_tools.layout import step_name
+from forge_dev_tools.layout import runtime_config, step_name
 from forge_dev_tools.verification_artifacts import retained_case_artifacts
 
 
@@ -310,15 +308,18 @@ def _junit_results(path: Path, wanted: set[str]) -> dict[str, str]:
 
 
 def _runtime(step: Path, output: Path) -> dict[str, Any] | None:
-    pin, evidence = step / "runtime.yml", output / "runtime.json"
-    if not pin.is_file() or not evidence.is_file():
+    evidence = output / "runtime.json"
+    if not evidence.is_file():
         return None
-    expected = yaml.safe_load(pin.read_text(encoding="utf-8"))
+    try:
+        expected = runtime_config(step)["solidcraft"]
+    except FileNotFoundError:
+        return None
     observed = json.loads(evidence.read_text(encoding="utf-8"))
     if (
         observed.get("image") != expected.get("image")
         or observed.get("cli_version")
-        != f"solidcraft-cli {expected.get('solidcraft_version')}"
+        != f"solidcraft-cli {expected.get('version')}"
         or not observed.get("image_id")
         or not observed.get("repo_digests")
     ):

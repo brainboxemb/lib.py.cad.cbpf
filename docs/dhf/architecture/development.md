@@ -58,7 +58,7 @@ Do not duplicate repository policy in vendor-specific instruction files.
 Prerequisites: a clean active-root checkout, Git, Python 3.12 and a fresh
 activated virtual environment (create it with python -m venv .venv, then
 activate it for your shell). Docker and the pinned runtime in
-[runtime.yml](../../../runtime.yml) are needed only for SolidCraft
+[ci.yml](../../../ci.yml) are needed only for SolidCraft
 integration tests and model execution.
 For local development, the explicit installed-tooling route remains available
 in one command:
@@ -244,6 +244,15 @@ identity and stale flag before treating a record as current.
 
 ### CI implementation and ownership
 
+The existing [SCPF project configuration](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/main/ci.yml)
+and its [qualified library template](https://github.com/brainboxemb/template.cad.library/tree/e9fb95cd22cb574d615d0bf9a8115c30bbac7ddf)
+are the reference for separating permanent CI configuration from branch-local
+build selection. SolidCraft image/version are read from the same
+`runtimes.solidcraft` mapping; the CBPF host path grants are an extension of
+that runtime role. The shared [configuration reader](../../../modules/common/src/forge_dev_tools/layout.py)
+retains the original format only when reading historical snapshots. No new
+workflow or alternate configuration file is needed.
+
 Workflow YAML owns events, permissions, job dependencies and artifact
 transport. Shared actions perform the same classification and qualification
 entry steps for candidate and permanent jobs. Python owns the decisions
@@ -323,7 +332,7 @@ flowchart TD
     D --> F
     E --> F
     F -- No --> X["Record failure; do not start SolidCraft"]
-    F -- Yes --> G["Verify pinned runtime from runtime.yml"]
+    F -- Yes --> G["Verify pinned runtime from ci.yml"]
     G --> H["Collect and select SolidCraft integration cases"]
     H --> I["Primary workers execute independent cases"]
     I --> J["Collect JUnit, measured geometry and command traces"]
@@ -345,10 +354,9 @@ parallel with primary feedback, not in place of it.
 
 | Input | Meaning |
 | --- | --- |
-| [ci.yml](../../../ci.yml) | Active milestone, required layers and execution priority |
+| [ci.yml](../../../ci.yml) | Active milestone, required layers, execution priority and pinned runtime roles |
 | [build.yml](../../../build.yml) | Explicit temporary-branch feedback request; ignored for Ready/permanent acceptance |
 | [qualification.yml](../../../qualification.yml) | Complete, disjoint SolidCraft integration module scopes |
-| [runtime.yml](../../../runtime.yml) | Pinned CAD runtime |
 | [composition.yml](../../../composition.yml) | Required operation-composition observations |
 | [Test architecture](testing.md) | Test ownership and acceptance expectations |
 | [Traceability](traceability.md) | How specification, test and observed result are connected |

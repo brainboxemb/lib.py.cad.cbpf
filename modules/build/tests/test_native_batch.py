@@ -208,7 +208,8 @@ def test_runtime_owned_allowed_paths(workspace, monkeypatch):
     assert report["solidcraft_allowed_paths"] == ["/usr/share/fonts"]
 
 
-def test_explicit_host_path_policy_uses_native_mcp_argv(workspace, monkeypatch):
+@pytest.mark.parametrize("central", [False, True])
+def test_explicit_host_path_policy_uses_native_mcp_argv(workspace, monkeypatch, central):
     step, output, case = workspace
     key = "CBPF_SOLIDCRAFT_ALLOWED_PATHS"
     monkeypatch.setenv(key, "/ambient")
@@ -219,6 +220,13 @@ def test_explicit_host_path_policy_uses_native_mcp_argv(workspace, monkeypatch):
         + "solidcraft_path_policy: host\n"
         + 'solidcraft_allowed_paths: ["/usr/share/fonts", "/trusted/font\'s collection"]\n'
     )
+    if central:
+        (step / "ci.yml").write_text(
+            f'schema: 1\nruntimes:\n  solidcraft:\n    image: "{_IMAGE}"\n'
+            '    version: "0.53.0"\n    path_policy: host\n'
+            '    allowed_paths: ["/usr/share/fonts", "/trusted/font\'s collection"]\n'
+        )
+        config.unlink()
     # Exercise the actual host launch script without claiming native geometry.
     executable = step / "solidcraft-cli"
     executable.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')

@@ -28,6 +28,20 @@ introduces the domain vocabulary.
 
 ## Source layout and ownership
 
+The reference is the existing [SCPF repository](https://github.com/brainboxemb/lib.py.solidcraft.forge/tree/main),
+which uses the qualified [CAD library template](https://github.com/brainboxemb/template.cad.library/tree/e9fb95cd22cb574d615d0bf9a8115c30bbac7ddf).
+Keep its separation of permanent project configuration, temporary selection,
+library ownership, independent modules and website presentation. Do not copy
+unused keys or invent a second infrastructure design.
+
+CBPF currently keeps its active product, API and tests at the root rather than
+inside SCPF's cadlib owner, as required by the existing snapshot and package
+policy. API metadata, verification inputs and the design/authoring documents
+still have root consumers. These are existing differences, not a recommended
+new template. The complete package-owner relocation has not been qualified.
+The central runtime mapping already follows SCPF; other differences must be
+resolved against the reference and actual consumers before moving files.
+
 | Location | Responsibility |
 | --- | --- |
 | [src/cbpf](../../../src/cbpf/) | The active Python product: frontend, neutral IR, compilation, execution and backend adapters. |
@@ -48,10 +62,9 @@ implementation:
 | File | Responsibility |
 | --- | --- |
 | [pyproject.toml](../../../pyproject.toml) | Product packaging and development tool configuration. |
-| [ci.yml](../../../ci.yml) | Active milestone, required qualification layers and order of independent checks. |
-| [build.yml](../../../build.yml) | Optional focused development feedback; not permanent acceptance. |
+| [ci.yml](../../../ci.yml) | Permanent configuration: active milestone, qualification layers, independent check order and pinned runtime roles. |
+| [build.yml](../../../build.yml) | SCPF-style branch-local selection override; not permanent acceptance. |
 | [qualification.yml](../../../qualification.yml) | Selection of primary, Extended and retired test modules. |
-| [runtime.yml](../../../runtime.yml) | Pinned CAD runtime. |
 | [composition.yml](../../../composition.yml) | Required operation-composition observations. |
 | [api-concepts.yml](../../../api-concepts.yml) | Public API concept hierarchy. |
 
