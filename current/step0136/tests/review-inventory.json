@@ -8624,6 +8624,51 @@
   {
     "owner": "integration.source",
     "scope": "source",
+    "source": "tests/integration/source/test_example_replay.py",
+    "line": 14,
+    "test": "test_scripted_connector_evidence",
+    "contract": "Given: The listed example models and their recorded connector exchanges.\nWhen: Load each model and replay its authored requests through Forge.\nThen: The expected bodies, selected features, IR and exact request traces agree.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_example_replay.py",
+    "line": 141,
+    "test": "test_sketch_ir_and_scripted_connector",
+    "contract": "Given: The sketch plate example, expected IR and recorded exchanges.\nWhen: Load and execute the sketch using the recorded connector.\nThen: The result has sketch 71, no bodies and the exact expected requests.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_example_replay.py",
+    "line": 179,
+    "test": "test_polygon_script_and_observed_identities",
+    "contract": "Given: The polygon example, expected IR and recorded exchanges.\nWhen: Load and replay the example through Forge.\nThen: The result has sketch 71, no bodies and the exact expected requests.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_example_replay.py",
+    "line": 216,
+    "test": "test_mixed_path_independent_connector_fixture",
+    "contract": "Given: The mixed path example, expected IR and recorded exchanges.\nWhen: Load and replay the example through Forge.\nThen: Body ObservedBody, sketch 71, feature 93 and the request trace agree.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_example_replay.py",
+    "line": 254,
+    "test": "test_parameter_script_and_observed_commands",
+    "contract": "Given: The parameter box example, expected IR and recorded exchanges.\nWhen: Load and replay the example through Forge.\nThen: The result names FixtureBody and the request trace matches the fixture.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
     "source": "tests/integration/source/test_fixed_rail_source.py",
     "line": 54,
     "test": "test_actual_fixed_rail_argument_binding",
@@ -8763,6 +8808,60 @@
     "line": 13,
     "test": "test_imported_component_fixed_constants",
     "contract": "Given: A normal imported geometry class with plain fixed constants.\nWhen: Load either selected local component root.\nThen: Only the two inputs are editable and derived geometry stays symbolic.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_installed_cli.py",
+    "line": 11,
+    "test": "test_real_user_script",
+    "contract": "Given: A clean installed CBPF package and the 60 \u00d7 40 \u00d7 10 mm box example.\nWhen: Run the example with the isolated Python CLI.\nThen: The emitted IR matches the box dimensions and origin; retain that IR.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_installed_cli.py",
+    "line": 44,
+    "test": "test_frontend_import_is_independent",
+    "contract": "Given: An isolated interpreter with a dependency-free CBPF installation.\nWhen: Import the public modeling API and construct a box and cylinder.\nThen: The geometry is correct and neither the engine nor backend is imported.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_installed_cli.py",
+    "line": 62,
+    "test": "test_unsupported_shell",
+    "contract": "Given: The unsupported Shell example in a clean interpreter.\nWhen: Run the CLI with JSON and human-readable diagnostics.\nThen: Exit 1 reports API_SYMBOL_UNAVAILABLE at line 1 without a traceback.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_installed_cli.py",
+    "line": 95,
+    "test": "test_conflicting_anchor_is_compile_error",
+    "contract": "Given: A model with incompatible anchor options.\nWhen: Run the installed CLI with JSON diagnostics.\nThen: Exit 1 reports INVALID_ANCHOR during model definition.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_installed_cli.py",
+    "line": 126,
+    "test": "test_cli_logging_on_load_failure",
+    "contract": "Given: The unsupported Shell example and a new log directory.\nWhen: Run the installed CLI with logging and JSON diagnostics.\nThen: The saved error matches stderr and the session log contains the error code.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "integration.source",
+    "scope": "source",
+    "source": "tests/integration/source/test_installed_cli.py",
+    "line": 155,
+    "test": "test_connector_cli_uses_same_backend",
+    "contract": "Given: The box example and a recorded SolidCraft connector fixture.\nWhen: Run the installed CLI using the specified backend and fixture.\nThen: The result identifies SolidCraft, simulation and the observed FixtureBody.",
     "documentation_status": "documented"
   },
   {
@@ -9408,79 +9507,7 @@
     "owner": "integration.legacy",
     "scope": "source",
     "source": "tests/integration/test_example.py",
-    "line": 19,
-    "test": "test_real_user_script",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "integration.legacy",
-    "scope": "source",
-    "source": "tests/integration/test_example.py",
-    "line": 48,
-    "test": "test_frontend_import_is_independent",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "integration.legacy",
-    "scope": "source",
-    "source": "tests/integration/test_example.py",
-    "line": 62,
-    "test": "test_unsupported_shell",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "integration.legacy",
-    "scope": "source",
-    "source": "tests/integration/test_example.py",
-    "line": 91,
-    "test": "test_conflicting_anchor_is_compile_error",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "integration.legacy",
-    "scope": "source",
-    "source": "tests/integration/test_example.py",
-    "line": 118,
-    "test": "test_cli_logging_on_load_failure",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "integration.legacy",
-    "scope": "source",
-    "source": "tests/integration/test_example.py",
-    "line": 143,
-    "test": "test_connector_cli_uses_same_backend",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "integration.legacy",
-    "scope": "source",
-    "source": "tests/integration/test_example.py",
-    "line": 166,
-    "test": "test_scripted_connector_evidence",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "integration.legacy",
-    "scope": "source",
-    "source": "tests/integration/test_example.py",
-    "line": 289,
-    "test": "test_sketch_ir_and_scripted_connector",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "integration.legacy",
-    "scope": "source",
-    "source": "tests/integration/test_example.py",
-    "line": 345,
+    "line": 40,
     "test": "test_extrusion_connector",
     "contract": "Compare independently specified commands and observed result identities.",
     "documentation_status": "legacy-pending"
@@ -9489,7 +9516,7 @@
     "owner": "integration.legacy",
     "scope": "source",
     "source": "tests/integration/test_example.py",
-    "line": 400,
+    "line": 95,
     "test": "test_missing_or_ambiguous_native_identity",
     "contract": "Reject invalid observations instead of guessing native identities.",
     "documentation_status": "legacy-pending"
@@ -9498,7 +9525,7 @@
     "owner": "integration.legacy",
     "scope": "source",
     "source": "tests/integration/test_example.py",
-    "line": 412,
+    "line": 107,
     "test": "test_unqualified_planar_regions_fail_before_native_commands",
     "contract": "Overlap, tangency and disconnected material must not be approximated.",
     "documentation_status": "legacy-pending"
@@ -9507,7 +9534,7 @@
     "owner": "integration.legacy",
     "scope": "source",
     "source": "tests/integration/test_example.py",
-    "line": 541,
+    "line": 236,
     "test": "test_independent_roots_connector",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -9516,7 +9543,7 @@
     "owner": "integration.legacy",
     "scope": "source",
     "source": "tests/integration/test_example.py",
-    "line": 561,
+    "line": 256,
     "test": "test_component_example",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -9525,7 +9552,7 @@
     "owner": "integration.legacy",
     "scope": "source",
     "source": "tests/integration/test_example.py",
-    "line": 607,
+    "line": 302,
     "test": "test_invalid_component_identity",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -9534,7 +9561,7 @@
     "owner": "integration.legacy",
     "scope": "source",
     "source": "tests/integration/test_example.py",
-    "line": 624,
+    "line": 319,
     "test": "test_linked_copy",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -9543,7 +9570,7 @@
     "owner": "integration.legacy",
     "scope": "source",
     "source": "tests/integration/test_example.py",
-    "line": 669,
+    "line": 364,
     "test": "test_bad_copy_identity",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -9552,7 +9579,7 @@
     "owner": "integration.legacy",
     "scope": "source",
     "source": "tests/integration/test_example.py",
-    "line": 682,
+    "line": 377,
     "test": "test_copy_reply_cannot_hide_observed_body_reparenting",
     "contract": "Given: A linked-copy fixture with successful IDs but incorrect ownership.\nWhen: The backend observes the component tree after realization.\nThen: Reject reparenting without returning a successful execution result.",
     "documentation_status": "legacy-pending"
@@ -9561,7 +9588,7 @@
     "owner": "integration.legacy",
     "scope": "source",
     "source": "tests/integration/test_example.py",
-    "line": 704,
+    "line": 399,
     "test": "test_occurrence_placement_connector",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -9570,7 +9597,7 @@
     "owner": "integration.legacy",
     "scope": "source",
     "source": "tests/integration/test_example.py",
-    "line": 749,
+    "line": 444,
     "test": "test_invalid_placement_response",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -9579,7 +9606,7 @@
     "owner": "integration.legacy",
     "scope": "source",
     "source": "tests/integration/test_example.py",
-    "line": 772,
+    "line": 467,
     "test": "test_nested_component_connector",
     "contract": "",
     "documentation_status": "legacy-pending"
@@ -9588,35 +9615,8 @@
     "owner": "integration.legacy",
     "scope": "source",
     "source": "tests/integration/test_example.py",
-    "line": 830,
+    "line": 525,
     "test": "test_wrong_nested_owner",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "integration.legacy",
-    "scope": "source",
-    "source": "tests/integration/test_example.py",
-    "line": 846,
-    "test": "test_polygon_script_and_observed_identities",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "integration.legacy",
-    "scope": "source",
-    "source": "tests/integration/test_example.py",
-    "line": 879,
-    "test": "test_mixed_path_independent_connector_fixture",
-    "contract": "",
-    "documentation_status": "legacy-pending"
-  },
-  {
-    "owner": "integration.legacy",
-    "scope": "source",
-    "source": "tests/integration/test_example.py",
-    "line": 913,
-    "test": "test_parameter_script_and_observed_commands",
     "contract": "",
     "documentation_status": "legacy-pending"
   },
