@@ -59,7 +59,7 @@ jobs:
       - name: Install external Pages dependencies
         run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
       - name: Verify exact and stale reader evidence rendering (no CAD)
-        run: python -m pytest -q modules/pages/tests/test_developer_evidence_render.py modules/pages/tests/test_examples_render.py modules/pages/tests/test_homepage_render.py
+        run: python -m pytest -q modules/pages/tests/test_developer_evidence_render.py modules/pages/tests/test_examples_render.py modules/pages/tests/test_homepage_render.py modules/pages/tests/test_independent_test_lane.py
       - name: Build current templates from source only (no history or CAD)
         run: python -m forge_dev_tools.pages.preview_workflow templates
       - name: Compare legacy and native family routes using the same source
@@ -106,24 +106,38 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: false
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.169.0"
+          extended: true
       - name: Install external Pages dependencies
         run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
-      - name: Fetch exact preview inputs
-        run: python -m forge_dev_tools.pages.prepare_checkout --repo . --current-only
-      - uses: ./.github/actions/render-pages
+      - name: Verify the target lane and candidate separately
+        env:
+          BASE_LANE: ${{ github.event.pull_request.base.ref }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -m forge_dev_tools.pages.preview_workflow target
+      - uses: actions/upload-artifact@v4
         with:
-          current-only: "true"
-      - name: Verify actual lane-local rendering
-        if: "!github.event.pull_request.draft"
-        run: python -m forge_dev_tools.pages.preview_workflow lanes
+          name: candidate-specification-preview
+          path: build/site/public/
+          include-hidden-files: true
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: "!github.event.pull_request.draft"
         with:
           name: homepage-review-input
           path: build/homepage-review/
           if-no-files-found: error
-      - name: Extract the exact native preview for browser review
-        run: python site/tests/workspace_preview_fixture.py build/site/public build/workspace-preview-fixture "$GITHUB_REPOSITORY"
+      - name: Extract the exact model preview for browser review
+        env:
+          BASE_LANE: ${{ github.event.pull_request.base.ref }}
+        run: python site/tests/workspace_preview_fixture.py build/target-preview/public build/workspace-preview-fixture "$GITHUB_REPOSITORY" "$BASE_LANE"
       - uses: actions/upload-artifact@v4
         with:
           name: workspace-preview-fixture
@@ -132,7 +146,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: pages-preview
-          path: build/site/public/
+          path: build/target-preview/public/
           include-hidden-files: true
           if-no-files-found: error
 
@@ -173,7 +187,9 @@ jobs:
         run: python site/tests/workspace_browser.py build/site/public build/workspace-browser build/workspace-preview-fixture
       - name: Check actual lane homepage alignment in Chromium (no CAD)
         if: "!github.event.pull_request.draft"
-        run: python site/tests/homepage_browser.py build/homepage-review build/workspace-browser
+        env:
+          BASE_LANE: ${{ github.event.pull_request.base.ref }}
+        run: python site/tests/homepage_browser.py build/homepage-review build/workspace-browser "$BASE_LANE" test
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -239,7 +255,7 @@ jobs:
 
   render-lane:
     needs: publish-documents
-    if: always() && github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.lane != 'claim' && (inputs.lane == 'test' || needs.publish-documents.result == 'success')
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && (inputs.lane == 'main' || inputs.lane == 'dev') && needs.publish-documents.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -249,7 +265,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.lane == 'test' && github.sha || needs.publish-documents.outputs.source_sha }}
+          ref: ${{ needs.publish-documents.outputs.source_sha }}
           fetch-depth: 1
           fetch-tags: false
           persist-credentials: false
@@ -280,9 +296,7 @@ jobs:
 
   publish-lane:
     needs: [verify-publisher, render-lane]
-    # Test rendering deliberately skips document-generation ancestors.
-    # Bypass the implicit transitive success() gate, not our direct checks.
-    if: always() && github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.lane != 'claim' && needs.verify-publisher.result == 'success' && needs.render-lane.result == 'success'
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && (inputs.lane == 'main' || inputs.lane == 'dev') && needs.verify-publisher.result == 'success' && needs.render-lane.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -314,6 +328,143 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python modules/pages/src/forge_dev_tools/pages/hosting.py
 
+  prepare-test:
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.lane == 'test'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      renderer_sha: ${{ steps.prepare.outputs.renderer_sha }}
+      context_sha256: ${{ steps.prepare.outputs.context_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install external evidence dependencies
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py modules/common
+      - name: Stage exact claim evidence without writing remote refs
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/common/src:modules/pages/src
+        run: python -m forge_dev_tools.pages.test_lane prepare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-preparation
+          path: ${{ runner.temp }}/test-preparation/
+          if-no-files-found: error
+
+  render-test:
+    needs: prepare-test
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.lane == 'test'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      # The small transport driver is trusted; all presentation imports
+      # and Hugo inputs come from the separate exact candidate checkout.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: test-driver
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+          sparse-checkout: modules/pages/src/forge_dev_tools/pages/test_lane.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare-test.outputs.renderer_sha }}
+          path: candidate-source
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: false
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.169.0"
+          extended: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: test-preparation
+          path: ${{ runner.temp }}/test-preparation
+      - name: Install the selected source's Pages modules
+        working-directory: candidate-source
+        run: python -m pip install ./modules/{common,verification,documentation,archive,pages}
+      - name: Generate and render TEST from the selected source
+        working-directory: candidate-source
+        env:
+          TEST_CONTEXT_SHA256: ${{ needs.prepare-test.outputs.context_sha256 }}
+        run: python ../test-driver/modules/pages/src/forge_dev_tools/pages/test_lane.py render
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-documents
+          path: candidate-source/build/projection/
+          include-hidden-files: true
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lane-site
+          path: candidate-source/build/lane/public/
+          include-hidden-files: true
+          if-no-files-found: error
+
+  publish-test:
+    needs: [verify-publisher, prepare-test, render-test]
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.lane == 'test'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          fetch-tags: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: test-preparation
+          path: ${{ runner.temp }}/test-preparation
+      - uses: actions/download-artifact@v4
+        with:
+          name: test-documents
+          path: ${{ runner.temp }}/test-documents
+      - uses: actions/download-artifact@v4
+        with:
+          name: lane-site
+          path: ${{ runner.temp }}/lane-site
+      - name: Install external publisher dependencies
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py modules/common
+      - name: Accept exact prepared evidence and static TEST data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/common/src:modules/pages/src
+          TEST_CONTEXT_SHA256: ${{ needs.prepare-test.outputs.context_sha256 }}
+        run: python -m forge_dev_tools.pages.test_lane publish
+      - name: Request Pages hosting refresh if enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python modules/pages/src/forge_dev_tools/pages/hosting.py
+
   reconcile-test-claim:
     # A claim notification is a wake-up only; all authority comes from live
     # API metadata and exact CI evidence resolved by the trusted publisher.
@@ -333,7 +484,7 @@ jobs:
             github.event.workflow_run.head_repository.full_name == github.repository))))))
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       actions: write
       pull-requests: read
     steps:
@@ -361,27 +512,28 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.notification.outputs.reconcile != 'false'
         with:
-          ref: main
+          ref: ${{ github.sha }}
           path: publisher-source
           fetch-depth: 1
+          persist-credentials: false
       - uses: actions/setup-python@v5
         if: steps.notification.outputs.reconcile != 'false'
         with:
           python-version: "3.12"
-      - name: Prepare trusted projection source tooling
+      - name: Prepare trusted claim dependencies
         if: steps.notification.outputs.reconcile != 'false'
         working-directory: publisher-source
-        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
-      - name: Publish current claim
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py modules/common
+      - name: Resolve whether the event concerns the live claim
         id: claim
         if: steps.notification.outputs.reconcile != 'false'
         env:
           GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/common/src:modules/pages/src
         working-directory: publisher-source
-        run: python -m forge_dev_tools.pr_output
+        run: python -m forge_dev_tools.pages.test_lane wake
       - name: Request independent Pages refresh
-        # A manual dispatch or rerun can recover a previously failed dispatch.
-        if: steps.notification.outputs.reconcile != 'false' && (steps.claim.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.run_attempt != '1')
+        if: steps.notification.outputs.reconcile != 'false' && steps.claim.outputs.refresh == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         working-directory: publisher-source
