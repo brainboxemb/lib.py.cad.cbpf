@@ -554,8 +554,8 @@ class SiteGenerator:
                     "",
                 ]
             )
-        design_log = f"{prefix}design-log.md"
-        if source and design_log in files:
+        design_log = _controlled_source("design-log.md", prefix, files)
+        if source and design_log:
             lines.extend([f"[Design log]({self._link(source, design_log)})", ""])
         lines.extend(
             self._model_results(
@@ -699,9 +699,9 @@ class SiteGenerator:
         """Use only the selected source's own milestone heading."""
         if source:
             pattern = rf"^#+\s+step\s*{int(step[4:]):04d}\s*[-–—:]\s*(.+)$"
-            for name in ("README.md", "design-log.md"):
-                path = prefix + name
-                if path in files:
+            design_log = _controlled_source("design-log.md", prefix, files)
+            for path in (prefix + "README.md", design_log):
+                if path and path in files:
                     heading = re.search(
                         pattern, self._source.read(source, path), re.I | re.M
                     )
@@ -715,19 +715,9 @@ class SiteGenerator:
             return False
         files = set(self._source.files(source))
         prefix = _source_prefix(step, files)
-        guides = [
-            path
-            for path in (
-                f"{prefix}docs/dhf/model-authoring.md",
-                f"{prefix}model-authoring.md",
-            )
-            if path in files
-        ]
-        if not guides:
+        path = _controlled_source("model-authoring.md", prefix, files)
+        if path is None:
             return False
-        if len(guides) != 1:
-            raise ValueError("Mixed current and historical model authoring guides")
-        path = guides[0]
         text = self._project_document_links(
             self._source.read(source, path), source, path, files
         )
@@ -1195,6 +1185,17 @@ def _project_document(name: str, files: set[str]) -> str | None:
         raise ValueError(f"Mixed DHF and legacy project document: {name}")
     if modern in files:
         return modern
+    return legacy if legacy in files else None
+
+
+def _controlled_source(name: str, prefix: str, files: set[str]) -> str | None:
+    """Resolve a controlled source at its own current or historical location."""
+    current = f"{prefix}docs/dhf/{name}"
+    legacy = prefix + name
+    if current in files and legacy in files:
+        raise ValueError(f"Mixed current and historical source: {name}")
+    if current in files:
+        return current
     return legacy if legacy in files else None
 
 

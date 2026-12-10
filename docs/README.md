@@ -24,6 +24,7 @@ authoritative documents and live work records relevant to your task.
 | Change API or implementation | Relevant root API contract and functional specifications, then [formal changes](dhf/changes/) |
 | Work on the documentation site | [Documentation architecture](dhf/architecture/documentation.md) and [site instructions](../site/README.md) |
 | Resume the current workstream | [Plan](notes/plan.md), live issues/PRs; use [handoff](notes/handoff.md) only if needed |
+| Inspect the active milestone scope | [Milestone design summary](dhf/design-log.md), then its controlled change |
 | Research older decisions | [Formal change records](dhf/changes/) and [history](dhf/history/) |
 
 A proposal, draft change or historical record does not authorize implementation.

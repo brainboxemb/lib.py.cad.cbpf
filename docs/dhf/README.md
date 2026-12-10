@@ -13,6 +13,7 @@ documentation convention, not a claim of regulatory compliance.
 | [specifications](specifications/) | Functional SPEC and backend BKS contracts |
 | [verification](verification/authoring.md) | VER methods and acceptance criteria |
 | [risks](risks/design-impact.md) | Design impact, constraints and deferred decisions |
+| [Milestone design summary](design-log.md) | Concise active milestone description for the historical index; not a second design authority |
 | [changes](changes/) | Numbered controlled change records, approval, scope, verification and acceptance |
 | [history](history/) | Completed product milestone reviews and accepted historical product/verification design records; not live authority |
 
