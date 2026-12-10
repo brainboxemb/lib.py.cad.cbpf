@@ -95,6 +95,7 @@ def write_job_summary(
                 lines.append(
                     f"| {row['layer']} | {name} | {row['duration_seconds']:.2f} |"
                 )
+            lines.append("")
         if plan := step.get("model_collections"):
             lines.append(
                 f"Requested: {plan['requested']}; effective: {plan['effective']}; "
