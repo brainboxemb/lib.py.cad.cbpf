@@ -972,19 +972,88 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** `Loft(sections, *, name=None)` creates one solid between exactly two distinct completed standalone sketches in the same component. Each sketch must contain one closed region, and the sketches must lie on parallel standard planes at different signed normal offsets. Section order is preserved and offsets may depend on parameters. An unnamed, untransformed loft can be joined to or subtracted from a body with `+`/`-`. Additional sections, guide rails, open contours and arbitrary section planes are not supported.
+- **Added:** `Loft(sections, *, name=None)` creates one solid
+  between two completed standalone sketches.
+
+  ```python
+  from forge import Circle2D, Loft, Sketch
+
+  with Sketch("Foot") as foot:
+      Circle2D(r=8)
+  with Sketch("Tip", offset=12) as tip:
+      Circle2D(r=4)
+  model = Loft([foot, tip], name="Frustum")
+  ```
+
+  The result is a circular frustum 12 mm high with end diameters
+  16 and 8 mm. Both sketches must belong to the same component,
+  each contain one closed region and lie on parallel standard
+  planes at distinct signed normal offsets. Section order is
+  preserved and offsets may depend on parameters. An unnamed,
+  untransformed loft can be joined to or subtracted from a body
+  with `+` or `-`. Additional sections, guide rails, open
+  contours and arbitrary section planes are not supported.
+
 
 ## [Step 0079] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** `Sketch.revolve(*, axis, angle=360, sym=False, name=None)` creates a solid by revolving one closed profile from a completed standalone sketch around an axis in its plane. The sweep must be positive and no greater than 360 degrees. `sym=True` splits the total sweep equally to either side. Use `Sketch(..., offset=0)` to place a standard plane at a signed, optionally parameter-dependent distance along its normal. An offset sketch requires a matching `AxisLine(direction, origin=...)` with a fixed Axis/Vector direction. An unnamed, untransformed revolved solid can be joined or subtracted with `+`/`-` and used directly as the source for a feature pattern. Other transformed or attached revolution tools are not included.
+- **Added:** `Sketch.revolve(*, axis, angle=360, sym=False, name=None)`
+  revolves one closed profile from a completed standalone sketch
+  around an axis in its plane.
+
+  ```python
+  from forge import Axis, Plane, Rectangle2D, Sketch
+
+  with Sketch("Radial", plane=Plane.XZ) as profile:
+      Rectangle2D(10, 4).move(x=5, y=2)
+  model = profile.revolve(axis=Axis.X, name="Turned")
+  ```
+
+  This makes a 10 mm long cylinder of 8 mm diameter along X.
+  The sweep must be positive and no greater than 360 degrees.
+  `sym=True` splits the total sweep equally to either side.
+
+- **Added:** `Sketch(..., offset=0)` places a standard plane at a
+  signed distance along its normal; the distance may depend on
+  parameters. To revolve a shifted sketch, specify a matching
+  `AxisLine(direction, origin=...)` with a fixed Axis/Vector
+  direction. An unnamed, untransformed revolved solid can be
+  joined or subtracted using `+` or `-` and used directly
+  as a feature-pattern source. Other transformed or attached
+  revolution tools are not included.
+
 
 ## [Step 0078] - 2026-12-03
 
 ### Public API and behavior
 
-- **Added:** Placed holes can be copied, moved, positioned and rotated with `copy()`, `move()`, `at()` and `rotate()`. Combine holes with `+` to form an ordered group. Rotation uses fixed axis-angle or XYZ angles in degrees about the first hole's entry point, rotating both entry points and drill directions. Composition and rotation require explicit drilling directions. Add the group to a Shape with `+` to create the individual drilling features. The group cannot be used as a pattern source. Holes attached directly to faces cannot be copied, transformed or grouped. Parameter-dependent dimensions and hole options remain editable.
+- **Added:** Placed holes can be copied, moved, positioned and rotated
+  with `copy()`, `move()`, `at()` and `rotate()`. Combine holes
+  using `+` to form an ordered group.
+
+  ```python
+  from forge import Box, Hole, Vector
+
+  seat = Hole(d=6, direction=Vector(0, 0, -1)).at(0, 0, 0) + Hole(
+      d=6, direction=Vector(0, 0, -1)
+  ).at(10, 0, 0)
+  model = Box(60, 40, 10, name="Plate") + (
+      seat.copy().at(0, -5, 5).rotate(z=90).move(x=5)
+  )
+  ```
+
+  This defines a reusable pair of 6 mm holes 10 mm apart,
+  then rotates the pair by 90 degrees about its first entry
+  and places it on the plate. The resulting hole centers are
+  (5, -5) and (5, 5) mm. Adding the group to a Shape creates
+  the individual drilling features. Rotation uses fixed axis-angle
+  or XYZ degrees; both rotation and composition require explicit
+  drilling directions. Holes attached directly to faces cannot
+  be copied, transformed or grouped. The group is not a pattern
+  source. Parameter-dependent hole dimensions remain editable.
+
 
 ## [Step 0077] - 2026-12-03
 
@@ -1420,8 +1489,8 @@ test result has been independently verified.
 - **Changed:** **Breaking change:** Linear, rectangular and circular sketch,
   body and feature patterns replace `alignment="left"` and `"right"`
   with `"start"` and `"end"`. `"center"` is unchanged. The default
-  changes from `"right"` to `"start"`. Review explicit alignment values
-  to place the original at the intended end of the pattern.
+  changes from `"right"` to `"start"`. Replace `"right"` with `"start"`
+  and `"left"` with `"end"` to retain the corresponding placement.
 
   For a linear pattern along positive X with the original at X=0,
   `count=4` and `spacing=10` mm:
@@ -1444,7 +1513,31 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** Read named vertices and segments through `body.vertices` and `body.segments`. Use `.names` for the ordered names or `["name"]` to select a reference. Planar profiles provide the same collections. `Edges.from_vertices()` selects the extrusion edges at named vertices; `Edges.from_profile("a", sides="both")` selects the named profile edge at both ends of the extrusion. Pass names or reference objects. Selection fails if an edge is missing or ambiguous. Selection after rigid transformations, renaming and supported cuts of a single-contour extrusion has been tested; arbitrary changes to body topology have not.
+- **Added:** `body.vertices` and `body.segments` provide read-only
+  access to named vertices and segments. Use `.names` for the
+  ordered names or `["name"]` for one reference. Planar profiles
+  provide the same collections.
+  `Edges.from_vertices()` selects extrusion edges at named vertices.
+
+  ```python
+  from forge import Edges, Polygon2D
+
+  body = Polygon2D([
+      ("a", (0, 0)), ("b", (60, 0)),
+      ("c", (60, 40)), ("d", (0, 40)),
+  ]).extrude(15)
+  vertex = body.vertices["b"]
+  model = body.fillet(2, edges=Edges.from_vertices(vertex))
+  ```
+
+  This rounds the vertical edge at (60, 0) with a 2 mm radius.
+  `Edges.from_profile("a", sides="both")` instead selects the
+  horizontal edges generated by profile segment a at both ends
+  of the extrusion. Pass names or reference objects. Selection
+  after rigid transformations, renaming and supported cuts of a
+  single-contour extrusion has been tested. Missing or ambiguous
+  edges fail; arbitrary changes to body topology are not supported.
+
 
 ## [Step 0040] - 2026-12-02
 
@@ -1502,14 +1595,85 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** `Sketch.extrude(..., profiles=[(x,y), ...])` extrudes the closed regions containing the specified points in sketch coordinates. For concentric boundaries, the points distinguish the inner disk from the surrounding material. The points are not selection radii. For a rectangular pattern of one circle, `select(indices)` and `exclude(indices)` return a `SketchProfileSelection` for `profiles=...`. Indices are zero-based and select the original grid positions without changing the sketch curves. New positions created by edits are not added automatically; deleting selected curves can invalidate the extrusion. Circular and mixed-pattern selection is not supported.
+- **Added:** `Sketch.extrude(..., profiles=[(x,y), ...])` extrudes
+  the closed regions containing the specified points in sketch
+  coordinates.
+
+  ```python
+  from forge import Circle2D, Rectangle2D, Sketch
+
+  hole_mm = 8
+  with Sketch("Plate") as sketch:
+      Rectangle2D(60, 40)
+      Circle2D(d=hole_mm)
+  model = sketch.extrude(10, profiles=[(-20, 0)])
+  ```
+
+  The result is a 60 × 40 × 10 mm plate with an 8 mm hole.
+  Selecting `profiles=[(0, 0)]` instead gives the circular disk.
+  Selecting both points gives a full rectangle without a hole.
+  The points select regions; they are not selection radii.
+
+- **Added:** For a rectangular pattern of one circle, `select(indices)`
+  and `exclude(indices)` return a SketchProfileSelection that can
+  be supplied as `profiles=...`. Indices are zero-based and select
+  the original grid positions without changing the sketch curves.
+  New positions created by later count changes are not selected
+  automatically. Deleting selected curves can invalidate the extrusion.
+  Circular and mixed-pattern selection is not supported.
+
 
 ## [Step 0033] - 2026-12-01
 
 ### Public API and behavior
 
-- **Added:** `Sketch.linear_pattern(source, count=..., spacing=..., direction=Axis.X, alignment="right", reversed=False)` makes a row; `rectangular_pattern(source, count=(nx, ny), spacing=..., alignment=..., reversed=..., suppress=None)` makes a grid. Counts include the original and may be parameter expressions. Grid spacing can be one pitch or an X/Y pair. `Sketch.circular_pattern(source, count=..., center=None, angle=360, ...)` uses a fixed center in sketch coordinates (the origin by default). A full turn divides the angle by count; a partial turn divides by count minus one. `Sketch.mirror(source, axis)` creates mirrored copies constrained about local X or Y.
-- **Added:** A rectangular pattern of one circle supports `suppress=[(i,j), ...]` to turn selected generated positions into construction geometry. The original cannot be suppressed, and a suppressed grid cannot be used to create another pattern. Suppression is lost if an edit deletes and recreates the affected circles. Use a single value or a pair for alignment and reversal; there are no separate second-axis arguments.
+- **Added:** `Sketch.linear_pattern(source, count=..., spacing=...)`
+  makes a row; defaults are `direction=Axis.X`, `alignment="right"`
+  and `reversed=False`. `Sketch.rectangular_pattern(source,
+  count=(nx, ny), spacing=...)` makes a grid with optional
+  `alignment`, `reversed` and `suppress=None`.
+
+  ```python
+  from forge import Box, Circle2D, Faces, Sketch, cadmath
+
+  width_cm = 70
+  margin_mm = 40
+  pitch_mm = 76
+  ny_count = 7
+  nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) + 1
+  hole_mm = 20
+
+  plate = Box(width_cm, 540, 15)
+  with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
+      seed = Circle2D(d=hole_mm)
+      sketch.rectangular_pattern(
+          seed, count=(nx_count, ny_count),
+          spacing=pitch_mm, alignment="center",
+      )
+  model = plate - sketch.extrude(through_all=True)
+  ```
+
+  Initially the plate has a 9 × 7 grid of 20 mm holes on a 76 mm
+  pitch. The X count follows changes to the width, with a nominal
+  40 mm margin used in the count calculation. Counts include the
+  original and can depend on parameters. Grid spacing can be one
+  pitch or an X/Y pair. Alignment and reversal take a single value
+  or an X/Y pair, not separate second-axis arguments.
+
+- **Added:** `Sketch.circular_pattern(source, count=..., center=None,
+  angle=360, ...)` uses a fixed center in sketch coordinates
+  (the origin by default). A full turn divides the angle by count;
+  a partial turn divides by count minus one.
+  `Sketch.mirror(source, axis)` creates copies constrained about
+  the local X or Y axis.
+
+- **Added:** A rectangular pattern of one circle supports
+  `suppress=[(i,j), ...]` to turn selected generated positions into
+  construction geometry. Indices are zero-based. The original cannot
+  be suppressed, and a suppressed grid cannot be chained into another
+  pattern. Suppression is lost if an edit deletes and recreates
+  the affected circles.
+
 
 ## [Step 0032] - 2026-12-01
 
@@ -1583,7 +1747,29 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Changed:** `Sketch(plane=...)` accepts a standard `Plane`, a named reference plane on a shape or a `Face`. Sketch coordinates follow the selected plane. `Sketch.extrude(through_all=True)` defines a cut through the entire thickness of the body to which the face belongs. Subtract the extrusion from that exact body. Do not supply `distance` or `dir` with `through_all=True`. The method does not create an infinite standalone solid; finite extrusions are unchanged.
+- **Changed:** `Sketch(plane=...)` accepts a standard Plane,
+  a named reference plane on a shape or a Face. Coordinates
+  follow the selected plane.
+
+- **Added:** `Sketch.extrude(through_all=True)` defines a cut
+  through the entire thickness of the body to which the face belongs.
+
+  ```python
+  from forge import Box, Circle2D, Faces, Sketch
+
+  plate = Box(60, 40, 10)
+  with Sketch(plane=plate.face(Faces.TOP)) as sketch:
+      Circle2D(d=8).move(x=10, y=5)
+
+  model = plate - sketch.extrude(through_all=True)
+  ```
+
+  This cuts an 8 mm hole through the plate at X=10, Y=5 mm.
+  Subtract the extrusion from the body that supplied the face.
+  Do not specify `distance` or `dir` with `through_all=True`.
+  It does not create an infinite standalone solid.
+  Finite extrusions are unchanged.
+
 
 ## [Step 0024] - 2026-12-01
 
@@ -1678,7 +1864,28 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** Extrude a profile or completed sketch with `extrude(distance, *, dir=None)`. A positive distance follows the sketch normal; a negative distance reverses it. `dir=Direction.BOTH` divides the total thickness equally on either side of the plane. A tuple specifies signed start and end distances spanning zero. Independent profiles use XY; a Sketch uses its selected plane. SolidCraft supports simple closed regions and strictly nested rectangle/circle pairs, not arbitrary region selection.
+- **Added:** `Sketch.extrude(distance, *, dir=None)` and the
+  corresponding profile method create a solid from a planar profile.
+
+  ```python
+  from forge import Circle2D, Sketch
+
+  with Sketch(name="Tube") as sketch:
+      Circle2D(d=10)
+      Circle2D(d=8)
+  model = sketch.extrude(40)
+  ```
+
+  The result is a 40 mm long tube with 10 mm outside diameter,
+  8 mm inside diameter and 1 mm wall thickness.
+  A positive distance follows the sketch normal; a negative distance
+  reverses it. `dir=Direction.BOTH` divides the total thickness
+  equally on either side of the sketch. A tuple specifies signed
+  start and end distances spanning zero. Independent profiles use XY;
+  a Sketch uses its selected plane. SolidCraft supports simple
+  closed regions and strictly nested rectangle/circle pairs,
+  not arbitrary region selection.
+
 
 ## [Step 0011] - 2026-11-30
 
@@ -1690,19 +1897,69 @@ test result has been independently verified.
 
 ### Public API and behavior
 
-- **Added:** `Shape.on(target, *, x=0, y=0)` places the bottom of a shape against a named reference plane and applies X/Y offsets in that plane in mm. `Shape.align(target, child)` translates one reference plane along its normal until it coincides with the other; the planes must already be parallel or antiparallel. No rotation or Boolean union is performed by `align()`. Neither method requires the target to have been created in CAD. References to Boolean results and non-cardinal references are not supported.
+- **Added:** `Shape.on(target, *, x=0, y=0)` places the bottom of
+  a shape against a named reference plane, with offsets in that plane
+  in mm. For example, `pin.on(plate.top, x=10, y=5)` places the pin
+  on the top of a plate with those face-local offsets. Join the parts
+  separately using `+`. The child rotates to match the target plane.
+  Origin and center targets are not supported.
+
+- **Added:** `Shape.align(target, child)` translates the body along
+  its reference plane normal until the selected planes coincide.
+  The planes must already be parallel or antiparallel. No rotation
+  or Boolean union is performed by `align()`. Neither method requires
+  the target to have been created in CAD. References to Boolean results
+  and non-cardinal references are not supported.
+
 
 ## [Step 0009] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** `Shape.attach(target, child)` positions two named primitive references with opposing normals and aligned local X axes. For example, `cyl.attach(box.right, cyl.bottom)` places a cylinder against the right side of a box without joining the bodies. Available references are `origin`, `center`, `top`, `bottom`, `left`, `right`, `front` and `back`. Cylinder end references follow its original axis, rather than its bounding box. The original shapes are unchanged. Persistent CAD constraints, offsets and references to Boolean results are not supported.
+- **Added:** `Shape.attach(target, child)` positions two named
+  primitive references at the same point, with opposing normals
+  and aligned local X axes.
+
+  ```python
+  from forge import Box, Cylinder
+
+  box = Box(60, 40, 10)
+  cyl = Cylinder(d=8, h=20)
+  model = box + cyl.attach(box.right, cyl.bottom)
+  ```
+
+  This positions the bottom of the cylinder against the right side
+  of the box and points the cylinder along positive X. The plus
+  operator joins the solids; `attach()` alone does not.
+  Available references are `origin`, `center`, `top`, `bottom`,
+  `left`, `right`, `front` and `back`. Cylinder end references
+  follow its original axis, rather than its bounding box.
+  The original shapes are unchanged. Persistent CAD constraints,
+  offsets and references to Boolean results are not supported.
+
 
 ## [Step 0008] - 2026-11-30
 
 ### Public API and behavior
 
-- **Added:** Set a primitive's local origin with `anchor=Anchor.BOTTOM` or another bounding-box anchor. `Shape.at(x=0, y=0, z=0, *, anchor=None)` places that origin at absolute coordinates in mm, replacing its previous position. An explicit `anchor` in `at()` places a different point on the primitive's bounding box without changing its local origin. A Boolean result uses the left-hand shape's origin; `move()` and `at()` translate the entire result. Explicit anchors for Boolean results are not supported.
+- **Added:** Set a primitive's local origin with `anchor=Anchor.BOTTOM`
+  or another bounding-box anchor. `Shape.at(x=0, y=0, z=0, *, anchor=None)`
+  places the origin at absolute coordinates in mm, replacing its previous
+  position. In contrast, `move()` adds a relative displacement.
+
+  ```python
+  from forge import Anchor, Box
+
+  model = Box(60, 40, 10, anchor=Anchor.BOTTOM).move(z=5).at(z=20)
+  ```
+
+  The final box has its bottom at Z=20 mm and its top at Z=30 mm,
+  not at Z=25 and 35 mm. An explicit `anchor` in `at()` places a
+  different point on the primitive's bounding box without changing
+  its local origin. A Boolean result inherits the left-hand shape's
+  origin; `move()` and `at()` translate the entire result.
+  Explicit anchors for Boolean results are not supported.
+
 
 ## [Step 0007] - 2026-11-30
 
