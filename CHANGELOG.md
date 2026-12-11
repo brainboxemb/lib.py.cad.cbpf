@@ -39,13 +39,24 @@ and API of the step in which they appear.
   model = SlotCenterToCenter2D((0, 0), (x, y), 4).extrude(5)
   ```
 
-  Editing either endpoint coordinate in the saved SolidCraft model changes
+  Editing either coordinate of the second endpoint in the saved SolidCraft model changes
   the direction of the 4 mm wide slot while the first cap center stays fixed.
 - **Changed:** `RegularPolygon2D(...).move(x=..., y=...)` accepts
   parameter-driven center coordinates while retaining the selected
   `across_flats` or `across_corners` dimension and orientation after
   saved edits. Side count remains a fixed even integer; named contour
   references remain unsupported.
+
+  ```python
+  from cbpf import Parameter, RegularPolygon2D
+
+  x = Parameter("center_x", 8)
+  size = Parameter("flat_distance", 13)
+  model = RegularPolygon2D(sides=6, across_flats=size).move(x=x).extrude(10)
+  ```
+
+  Editing the center or flat-to-flat distance preserves the hexagon's
+  orientation, with a flat along positive Y.
 - **Changed:** Standard drawing views inherit the selected front occurrence.
   When the isometric tangent-edge preference is omitted, it inherits the
   explicitly set front-view preference. New full title blocks include units.
