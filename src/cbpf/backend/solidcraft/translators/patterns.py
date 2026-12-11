@@ -2,11 +2,9 @@
 
 import math
 
-from cbpf.backend.solidcraft.commands import CylinderCommand
-from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.pattern_alignment import native_alignment
-from cbpf.backend.solidcraft.pattern_sources import is_immediate_additive_pattern
+from cbpf.backend.solidcraft.pattern_sources import is_immediate_feature_pattern
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.plan import (
     PlanContext,
@@ -26,7 +24,7 @@ def plan_pattern(
 ) -> int:
     """Emit one native pattern with its exact qualified feature-source span."""
     if geometry.operation_ref is not None:
-        _validate_additive_pattern(geometry)
+        _validate_operation_pattern(geometry)
     if parent != (0, 0, 0) or shape.position != (0, 0, 0):
         raise planning_error("Pattern requires an unshifted owner-local source.")
     source = context.realize(geometry.source, parent)
@@ -50,8 +48,6 @@ def plan_pattern(
                 feature_indices[0] != source
                 or seed.tool is not None
                 or seed.target is None
-                or not isinstance(seed.command, (CylinderCommand, ExtrudeCommand))
-                or seed.command.operation != "join"
             ):
                 raise _unqualified_pattern()
         if len(feature_indices) > 1 and geometry.kind != "rectangular":
@@ -108,7 +104,7 @@ def _unqualified_pattern() -> ForgeError:
     )
 
 
-def _validate_additive_pattern(pattern: BodyPatternIR) -> None:
-    """Bound new selectors to immediate native rectangular additive features."""
+def _validate_operation_pattern(pattern: BodyPatternIR) -> None:
+    """Require the supported immediate rectangular applied feature."""
     if not is_immediate_additive_pattern(pattern):
         raise _unqualified_pattern()
