@@ -333,3 +333,20 @@ negative angle, reversal, path turn/seam and saved pitch changes.
 Prove exact surviving stations, independent volumes and reopened
 history. The complete group must disappear, not merely one member.
 Do not add this API or claim measured geometry until approved.
+
+## Maintainer scope confirmation — 2026-12-11
+
+The maintainer explicitly confirmed that linear, circular and path omission
+belong to S139; do not defer them to another milestone. Implement the
+one-dimensional index proposal above alongside existing rectangular omission.
+Keep the public default None and existing no-omission serialization. Use
+zero-based ordered positions, reject the seed and invalid indices at model
+definition, and translate to SolidCraft skip slots at backend translation.
+For circular patterns sort by unwrapped signed angle, including negative
+angles and reversal. Path indices follow travel order, not world coordinates.
+Retain step identity through saved edits. Scope is ordinary-solid feature
+patterns only; no body/member or sheet omission extension. Add frontend
+validation, backend slot mapping and measured SolidCraft cases for single and
+grouped sources, including saved shrink/restore and pitch/angle edits. Update
+public API, specification, verification, changelog and candidate summary in
+the same PR. Complete full qualification before integration.
