@@ -484,8 +484,13 @@ beveled = plate.chamfer(
 plate = beveled.rectangular_pattern([hole, beveled], count=(2, 2), spacing=pitch_mm)
 """
     design = output / "model.sc"
-    values = {"diameter_mm": 6, "thickness_mm": 8, "pitch_mm": 20,
-              "bevel_mm": 0.5, "station_mm": -10}
+    values = {
+        "diameter_mm": 6,
+        "thickness_mm": 8,
+        "pitch_mm": 20,
+        "bevel_mm": 0.5,
+        "station_mm": -10,
+    }
     with forge_session(output, command) as (forge, backend):
         forge.execute(forge.load_model(source, filename="semantic_rim.py"))
         commands = [c.to_dict() for c in backend.last_commands]
