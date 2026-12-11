@@ -17,8 +17,9 @@ from cbpf import Plane, Rectangle2D, Sketch plane = Plane.XY.move(z=20).rotate(x
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 4, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 12, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 6 } ], &#34;name&#34;: &#34;Tilted&#34;, &#34;plane&#34;: { &#34;base&#34;: &#34;XY&#34;, &#34;origin&#34;: [ 0, 0, 20 ], &#34;rotations&#34;: [ [ 30, 0, 0 ] ], &#34;type&#34;: &#34;construction_plane&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Prism&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0137 · passed
-Source revision: 5c0bf9d15363fd53a17fc17fbdabb08523433ef6
+Qualification context step0137 · passed (adopted)
+Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
+Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
 Related record Overview API Reference move Translate a plane along the owning X, Y and Z axes.
 construction_plane.move(x=0, y=0, z=0)
 Translate the plane by the specified X, Y and Z distances in millimeters, measured in the owning coordinate system. These are not the axes of a rotated plane. Translation does not change the plane&#39;s orientation. Each omitted distance is zero. The result is a new construction plane; the original is unchanged. Use numbers or parameter expressions. Successive translations are added, and the plane can be reused for several sketches. Parameters x · PlaneArgument (mm) Translation along the owning X axis. y · PlaneArgument (mm) Translation along the owning Y axis. z · PlaneArgument (mm) Translation along the owning Z axis. Full API Reference
@@ -4950,9 +4951,9 @@ model = sketch.extrude(4, name=&#34;Prism&#34;)
     No native files are linked in this projection.
   
   Qualification context
-  step0137 · passed
-  Source revision: 5c0bf9d15363fd53a17fc17fbdabb08523433ef6
-  
+  step0137 · passed (adopted)
+  Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
+  Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
   
 
 
@@ -5076,8 +5077,9 @@ from cbpf import Plane, Rectangle2D, Sketch plane = Plane.XY.move(z=20).rotate(x
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 4, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 12, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 6 } ], &#34;name&#34;: &#34;Tilted&#34;, &#34;plane&#34;: { &#34;base&#34;: &#34;XY&#34;, &#34;origin&#34;: [ 0, 0, 20 ], &#34;rotations&#34;: [ [ 30, 0, 0 ] ], &#34;type&#34;: &#34;construction_plane&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Prism&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0137 · passed
-Source revision: 5c0bf9d15363fd53a17fc17fbdabb08523433ef6
+Qualification context step0137 · passed (adopted)
+Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
+Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
 Related record Overview API Reference move Translate a plane along the owning X, Y and Z axes.
 construction_plane.move(x=0, y=0, z=0)
 Translate the plane by the specified X, Y and Z distances in millimeters, measured in the owning coordinate system. These are not the axes of a rotated plane. Translation does not change the plane&#39;s orientation. Each omitted distance is zero. The result is a new construction plane; the original is unchanged. Use numbers or parameter expressions. Successive translations are added, and the plane can be reused for several sketches. Parameters x · PlaneArgument (mm) Translation along the owning X axis. y · PlaneArgument (mm) Translation along the owning Y axis. z · PlaneArgument (mm) Translation along the owning Z axis. Full API Reference
@@ -5092,7 +5094,7 @@ plane.rotate(x=0, y=0, z=0)
 Rotate the plane about its current origin using the owning coordinate system&#39;s X, Y and Z axes, in that order. Angles are in degrees. The origin remains at the same position; each omitted angle is zero. The result is a new construction plane; the original is unchanged. Use numbers or parameter expressions. Successive rotation calls retain their order. Parameters x · PlaneArgument (deg) Rotation about the owning X axis. y · PlaneArgument (deg) Rotation about the owning Y axis. z · PlaneArgument (deg) Rotation about the owning Z axis. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="1175">
+	<meta itemprop="wordCount" content="1182">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Reusable angled sketch support">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -5103,8 +5105,9 @@ from cbpf import Plane, Rectangle2D, Sketch plane = Plane.XY.move(z=20).rotate(x
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 4, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 12, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 6 } ], &#34;name&#34;: &#34;Tilted&#34;, &#34;plane&#34;: { &#34;base&#34;: &#34;XY&#34;, &#34;origin&#34;: [ 0, 0, 20 ], &#34;rotations&#34;: [ [ 30, 0, 0 ] ], &#34;type&#34;: &#34;construction_plane&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Prism&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0137 · passed
-Source revision: 5c0bf9d15363fd53a17fc17fbdabb08523433ef6
+Qualification context step0137 · passed (adopted)
+Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
+Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
 Related record Overview API Reference move Translate a plane along the owning X, Y and Z axes.
 construction_plane.move(x=0, y=0, z=0)
 Translate the plane by the specified X, Y and Z distances in millimeters, measured in the owning coordinate system. These are not the axes of a rotated plane. Translation does not change the plane&#39;s orientation. Each omitted distance is zero. The result is a new construction plane; the original is unchanged. Use numbers or parameter expressions. Successive translations are added, and the plane can be reused for several sketches. Parameters x · PlaneArgument (mm) Translation along the owning X axis. y · PlaneArgument (mm) Translation along the owning Y axis. z · PlaneArgument (mm) Translation along the owning Z axis. Full API Reference
@@ -10503,7 +10506,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5c0bf9d15363fd53a17fc17fbdabb08523433ef6/examples/reusable_construction_plane/model.py"><code>examples/reusable_construction_plane/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56/examples/reusable_construction_plane/model.py"><code>examples/reusable_construction_plane/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">plane</span> <span class="o">=</span> <span class="n">Plane</span><span class="o">.</span><span class="n">XY</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
@@ -10579,9 +10582,9 @@ No explicit example-to-verification evidence link in this projection.">
     <p>No native files are linked in this projection.</p>
   
   <h2>Qualification context</h2>
-  <p>step0137 · passed</p>
-  <p>Source revision: <code>5c0bf9d15363fd53a17fc17fbdabb08523433ef6</code></p>
-  
+  <p>step0137 · passed (adopted)</p>
+  <p>Source revision: <code>b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56</code></p>
+  <p>Original execution: <code>e66094759fd8ebd5f689e269f498b8159eeebf6b</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -10803,7 +10806,7 @@ The result is a new construction plane; the original is unchanged. Use numbers o
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5868637b8f3f6065d5966ad07ce79ca37063760c01cd647c593814ade1b328cb.js" integrity="sha256-WGhje48/YGXVlmrQfOeco3BjdgwBzWR8WTgUreGzKMs="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d5615d499852302d5cad6425f22c1d5b9cd44b623b09ebf65b6e42fae23f999d.js" integrity="sha256-1WFdSZhSMC1crWQl8iwdW5zUS2I7Cev2W25C&#43;uI/mZ0="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
