@@ -142,24 +142,59 @@ def _compose_replacement(
     receipt: dict,
 ) -> str:
     """Preserve every other tree and retain original legacy identity."""
+    return _compose_replacements(repo, parent, published, lane, delta, [receipt])
+
+
+def _compose_replacements(
+    repo: Path,
+    parent: str,
+    published: str,
+    lane: str,
+    delta: str,
+    receipts: list[dict],
+) -> str:
+    """Compose a verified batch, with original records retained in the receipt."""
     records = history_publish.read_history_records(repo, parent, lane)
-    original = receipt["record"]
-    step = original["step"]
-    name = step.encode()
-    if records.get(step) != original or original.get("legacy") is not True:
-        raise ValueError("Expected the original legacy tree-bound record")
+    names = {receipt["record"]["step"].encode() for receipt in receipts}
+    if not names or len(names) != len(receipts):
+        raise ValueError("Invalid replacement inventory")
     previous = publish._tree_entries(repo, parent)
     current, history = publish._split_history(repo, parent, previous, lane)
     old = publish._tree_entries(repo, history_publish._tree_id(history[b"history"]))
     new = publish._tree_entries(repo, f"{delta}:history")
-    old_tree = history_publish._tree_id(old[name])
-    new_tree = history_publish._tree_id(new[name])
-    if (
-        publish._tree_entries(repo, old_tree, recursive=True).keys()
-        != publish._tree_entries(repo, new_tree, recursive=True).keys()
-    ):
-        raise ValueError("Capacity pilot changed the exact step path inventory")
-    old[name] = new[name]
+    if {name for name in new if name.decode() in records} != names:
+        raise ValueError("Staged replacement inventory differs")
+    migrations = []
+    for receipt in receipts:
+        original = receipt["record"]
+        step = original["step"]
+        name = step.encode()
+        if records.get(step) != original or receipt["published_sha"] != published:
+            raise ValueError("Replacement does not match the published record")
+        old_tree = history_publish._tree_id(old[name])
+        new_tree = history_publish._tree_id(new[name])
+        if (
+            publish._tree_entries(repo, old_tree, recursive=True).keys()
+            != publish._tree_entries(repo, new_tree, recursive=True).keys()
+        ):
+            raise ValueError("Capacity pilot changed the exact step path inventory")
+        old[name] = new[name]
+        updated = (
+            {**original, "history_tree": new_tree}
+            if original.get("legacy") is True
+            else original
+        )
+        records[step] = updated
+        migrations.append(
+            {
+                "published_sha": published,
+                "original_record": original,
+                "candidate_record": updated,
+                "original_tree": old_tree,
+                "candidate_tree": new_tree,
+                "render_proof": receipt,
+            }
+        )
     for asset in (b"css", b"js"):
         if asset in new:
             old[asset] = (
@@ -167,24 +202,21 @@ def _compose_replacement(
                 if asset in old
                 else new[asset]
             )
-    for asset in new.keys() - {name, b"css", b"js", b"index.html", b"sitemap.xml"}:
+    for asset in new.keys() - names - {b"css", b"js", b"index.html", b"sitemap.xml"}:
         if asset in {b"404.html", b"categories", b"tags"}:
             continue
         if new[asset] != old.get(asset):
             raise ValueError(f"Unreviewed shared History asset: {asset!r}")
-    updated = {**original, "history_tree": new_tree}
-    records[step] = updated
-    old[_INDEX] = history_publish._write_blob(
+     old[_INDEX] = history_publish._write_blob(
         repo, _INDEX, (json.dumps(records, sort_keys=True) + "\n").encode()
     )
     if _RECEIPT in old:
         raise ValueError("Existing migration receipt requires separate review")
-    migration = {
-        "published_sha": published,
-        "original_record": original,
-        "candidate_record": updated,
-        "render_proof": receipt,
-    }
+    migration = (
+        migrations[0]
+        if len(migrations) == 1
+        else {"published_sha": published, "replacements": migrations}
+    )
     old[_RECEIPT] = history_publish._write_blob(
         repo, _RECEIPT, (json.dumps(migration, sort_keys=True) + "\n").encode()
     )

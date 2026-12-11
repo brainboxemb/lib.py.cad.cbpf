@@ -244,22 +244,33 @@ def verify_accepted_history(
 
 
 def verify_legacy_history(
-    repo: Path, site: Path, scratch: Path, repository: str, step: str
+    repo: Path,
+    site: Path,
+    scratch: Path,
+    repository: str,
+    step: str,
+    *,
+    published: str | None = None,
+    lane: str = "dev",
 ) -> None:
     """Compare one published legacy qualification with a compact projection."""
     if scratch.exists() or not re.fullmatch(r"step[0-9]{4}", step):
         raise ValueError("Invalid legacy history comparison")
-    observed = remote_refs(repo, (_TARGET,))
-    parent = observed[_TARGET]
+    if lane not in {"main", "dev"}:
+        raise ValueError("Invalid history lane")
+    parent = published
     if parent is None:
-        raise RuntimeError("Published history unavailable")
-    fetch_tips(repo, observed)
-    records = read_history_records(repo, parent, "dev")
+        observed = remote_refs(repo, (_TARGET,))
+        parent = observed[_TARGET]
+        if parent is None:
+            raise RuntimeError("Published history unavailable")
+        fetch_tips(repo, observed)
+    records = read_history_records(repo, parent, lane)
     record = records.get(step)
     if not record or record.get("legacy") is not True:
         raise ValueError("Expected a published legacy record")
     reader = GitSource(repo)
-    prefix = f"dev/history/{step}/"
+    prefix = ("dev/" if lane == "dev" else "") + f"history/{step}/"
     source, evidence = _legacy_inputs(
         reader.read(parent, prefix + "index.html"), repository, step
     )
@@ -282,7 +293,7 @@ def verify_legacy_history(
     if (
         manifest.get("step") != step
         or manifest.get("source_sha") != source
-        or manifest.get("branch") != "dev"
+        or manifest.get("branch") != lane
         or manifest.get("result") != "passed"
         or set(manifest.get("gates", {}))
         != {"static", "unit", "integration", "docs", "backend"}
@@ -303,11 +314,11 @@ def verify_legacy_history(
     if row != record["row"]:
         raise ValueError("Compact legacy projection changed the qualification row")
     build = scratch / "render"
-    _render_steps(site, projection, build, "dev", records, {step})
+    _render_steps(site, projection, build, lane, records, {step})
     folder = build / "public/history" / step
     old_bytes, new_bytes, count = _compare_legacy_routes(reader, parent, prefix, folder)
     _write_render_proof(
-        scratch, parent, "dev", record, source, evidence, old_bytes, new_bytes, count
+        scratch, parent, lane, record, source, evidence, old_bytes, new_bytes, count
     )
     print(
         f"{step}: legacy source {source}, evidence {evidence}; "
@@ -318,17 +329,28 @@ def verify_legacy_history(
 
 
 def verify_source_only_history(
-    repo: Path, site: Path, scratch: Path, repository: str, step: str
+    repo: Path,
+    site: Path,
+    scratch: Path,
+    repository: str,
+    step: str,
+    *,
+    published: str | None = None,
+    lane: str = "main",
 ) -> None:
     """Compare a legacy Stable source-only record without adding evidence."""
     if scratch.exists() or not re.fullmatch(r"step[0-9]{4}", step):
         raise ValueError("Invalid source-only history comparison")
-    observed = remote_refs(repo, (_TARGET,))
-    parent = observed[_TARGET]
+    if lane not in {"main", "dev"}:
+        raise ValueError("Invalid history lane")
+    parent = published
     if parent is None:
-        raise RuntimeError("Published history unavailable")
-    fetch_tips(repo, observed)
-    records = read_history_records(repo, parent, "main")
+        observed = remote_refs(repo, (_TARGET,))
+        parent = observed[_TARGET]
+        if parent is None:
+            raise RuntimeError("Published history unavailable")
+        fetch_tips(repo, observed)
+    records = read_history_records(repo, parent, lane)
     record = records.get(step)
     if (
         not record
@@ -337,7 +359,7 @@ def verify_source_only_history(
     ):
         raise ValueError("Expected a published source-only legacy record")
     reader = GitSource(repo)
-    prefix = f"history/{step}/"
+    prefix = ("dev/" if lane == "dev" else "") + f"history/{step}/"
     original = reader.read(parent, prefix + "index.html")
     source = _legacy_source_only(original, repository, step)
     if reader.revision(source) != source:
@@ -383,11 +405,11 @@ def verify_source_only_history(
         _retain_legacy_root_title(original, text, source_url), encoding="utf-8"
     )
     build = scratch / "render"
-    _render_steps(site, projection, build, "main", records, {step})
+    _render_steps(site, projection, build, lane, records, {step})
     folder = build / "public/history" / step
     old_bytes, new_bytes, count = _compare_legacy_routes(reader, parent, prefix, folder)
     _write_render_proof(
-        scratch, parent, "main", record, source, None, old_bytes, new_bytes, count
+        scratch, parent, lane, record, source, None, old_bytes, new_bytes, count
     )
     print(
         f"{step}: Stable source-only {source}; qualification unavailable; "

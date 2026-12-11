@@ -191,6 +191,12 @@ def test_history_workflow_has_single_commands_and_preserves_trust_boundaries():
             assert not any("source_setup.py" in command for command in commands)
             continue
         assert sum("source_setup.py" in command for command in commands) == 1
+        if name == "verify-history-corpus":
+            assert job["permissions"] == {"contents": "read"}
+            assert steps[0]["with"]["persist-credentials"] is False
+            assert "inputs.mode == 'validate'" in job["if"]
+            assert "inputs.step == 'capacity-all'" in job["if"]
+            continue
         if name != "verify-history":
             assert steps[0]["with"]["ref"] == "${{ github.sha }}"
             assert "github.ref_name == 'main'" in job["if"]

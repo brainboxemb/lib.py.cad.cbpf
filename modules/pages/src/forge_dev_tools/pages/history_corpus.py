@@ -1,0 +1,260 @@
+"""Read-only historical corpus migration using the existing immutable projections."""
+
+import argparse
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from forge_dev_tools.pages import history_capacity, history_publish
+from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs, stage
+from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.history_projection import (
+    prefetch_step_evidence,
+    project_accepted_step,
+)
+from forge_dev_tools.pages.history_render import _render_steps
+from forge_dev_tools.pages.history_update import resolve_accepted
+from forge_dev_tools.pages.history_verify import (
+    _compare_legacy_routes,
+    _write_render_proof,
+    verify_legacy_history,
+    verify_source_only_history,
+)
+from forge_dev_tools.pages.hosting import _measure_tree
+
+_TARGET = "refs/heads/gh-pages"
+
+
+def verify_corpus(
+    repo: Path, site: Path, repository: str, output: Path
+) -> None:
+    """Render every eligible record, retain failures, and measure one complete tree."""
+    if output.exists():
+        raise ValueError("Corpus proof destination already exists")
+    observed = remote_refs(repo, (_TARGET,))
+    published = observed[_TARGET]
+    if published is None:
+        raise ValueError("Published site unavailable")
+    fetch_tips(repo, observed)
+    reader = GitSource(repo)
+    baseline = reader.root_tree(published)
+    if baseline is None:
+        raise ValueError("Published tree unavailable")
+    inventory = json.loads(
+        subprocess.check_output(
+            ["gh", "api", f"repos/{repository}/git/trees/{baseline}?recursive=1"],
+            text=True,
+        )
+    )
+    before, before_count, before_lanes = _measure_tree(inventory)
+    if inventory["sha"] != baseline:
+        raise ValueError("Published tree inventory identity differs")
+    known = history_capacity._known_sizes(repo, baseline, inventory)
+    candidate = baseline
+    indexes = {
+        lane: history_publish.read_history_records(repo, published, lane)
+        for lane in ("main", "dev")
+    }
+    output.mkdir(parents=True)
+    results: dict[str, dict] = {}
+    changed_prefixes: set[str] = set()
+    with TemporaryDirectory(prefix="history-corpus-") as directory:
+        work = Path(directory)
+        cache = work / "accepted"
+        for lane, records in indexes.items():
+            staged = work / lane / "public"
+            receipts: list[dict] = []
+            for step, record in sorted(records.items()):
+                prefix = ("dev/" if lane == "dev" else "") + f"history/{step}/"
+                key = f"{lane}/{step}"
+                with TemporaryDirectory(prefix=f"{step}-", dir=work) as temporary:
+                    scratch = Path(temporary) / "proof"
+                    try:
+                        _prove_record(
+                            repo, site, repository, published, lane, records,
+                            record, scratch, cache,
+                        )
+                        receipt = json.loads(
+                            (scratch / "proof.json").read_text(encoding="utf-8")
+                        )
+                        rendered = scratch / "render/public"
+                        _stage_record(reader, published, prefix, rendered, staged, step)
+                    except (ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+                        reason = str(error)
+                        results[key] = {"record": record, "retained": reason}
+                        print(f"{key}: retained original: {reason}", flush=True)
+                        continue
+                    receipts.append(receipt)
+                    changed_prefixes.add(prefix)
+                    results[key] = receipt
+                    print(
+                        f"{key}: {receipt['old_bytes']:,} -> {receipt['new_bytes']:,} "
+                        f"bytes ({receipt['routes']} routes)",
+                        flush=True,
+                    )
+            if receipts:
+                delta = stage(repo, staged, None, "validation-only compact corpus")
+                candidate = history_capacity._compose_replacements(
+                    repo, candidate, published, lane, delta, receipts
+                )
+            print(f"{lane}: {len(receipts)}/{len(records)} replaced", flush=True)
+    changed = subprocess.check_output(
+        ["git", "diff", "--name-only", "--no-renames", published, candidate],
+        cwd=repo,
+        text=True,
+    ).splitlines()
+    for path in changed:
+        relative = path.removeprefix("dev/")
+        if any(path.startswith(prefix) for prefix in changed_prefixes):
+            continue
+        if relative not in {
+            "history/.forge-history-records.json",
+            "history/.forge-history-migration.json",
+        } and not relative.startswith(("history/css/", "history/js/")):
+            raise ValueError(f"Corpus candidate changed unrelated path: {path}")
+    if remote_refs(repo, (_TARGET,)) != observed:
+        raise RuntimeError("Published site moved during corpus proof; repeat measurement")
+    after, after_count, after_lanes = _measure_tree(
+        history_capacity._candidate_inventory(repo, candidate, known)
+    )
+    replaced = sum("retained" not in result for result in results.values())
+    (output / "candidate.json").write_text(
+        json.dumps(
+            {
+                "published_sha": published,
+                "published_tree": baseline,
+                "candidate_tree": candidate,
+                "before_bytes": before,
+                "after_bytes": after,
+                "before_files": before_count,
+                "after_files": after_count,
+                "before_lanes": before_lanes,
+                "after_lanes": after_lanes,
+                "replaced": replaced,
+                "retained": len(results) - replaced,
+                "records": results,
+                "changed_paths": changed,
+                "capacity_target_met": after <= 900_000_000,
+                "publication_authorized": False,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    print(
+        f"Complete corpus candidate: {before:,} -> {after:,} bytes; "
+        f"{replaced}/{len(results)} records replaced; "
+        f"{before_count:,} -> {after_count:,} paths; "
+        f"tree {candidate}; no publication performed.",
+        flush=True,
+    )
+
+
+def _prove_record(
+    repo: Path,
+    site: Path,
+    repository: str,
+    published: str,
+    lane: str,
+    records: dict[str, dict],
+    record: dict,
+    scratch: Path,
+    cache: Path,
+) -> None:
+    step = record["step"]
+    if not re.fullmatch(r"step[0-9]{4}", step):
+        raise ValueError("Invalid published step")
+    status = record["row"].split(" | ")[1]
+    if record.get("legacy") is True:
+        if status == "passed":
+            verify_legacy_history(
+                repo, site, scratch, repository, step, published=published, lane=lane
+            )
+        elif status == "unavailable":
+            verify_source_only_history(
+                repo, site, scratch, repository, step, published=published, lane=lane
+            )
+        else:
+            raise ValueError(f"Preserve historical status {status}")
+        return
+    if status != "passed":
+        raise ValueError(f"Preserve historical status {status}")
+    projection = cache / step
+    if not projection.exists():
+        snapshot, source, evidence = resolve_accepted(repo, step)
+        if (snapshot, source, evidence) != (
+            record["snapshot"], record["source"], record["evidence"]
+        ):
+            raise ValueError("Published record differs from accepted archive")
+        prefetch_step_evidence(repo, evidence, step)
+        generated = project_accepted_step(
+            repo, repository, step, snapshot, source, evidence, projection
+        )
+    else:
+        generated = json.loads(
+            (projection / "record.json").read_text(encoding="utf-8")
+        )
+    if generated != record:
+        raise ValueError("Compact projection changed the accepted record")
+    build = scratch / "render"
+    _render_steps(site, projection, build, lane, records, {step})
+    prefix = ("dev/" if lane == "dev" else "") + f"history/{step}/"
+    before, after, count = _compare_legacy_routes(
+        GitSource(repo), published, prefix, build / "public/history" / step
+    )
+    _write_render_proof(
+        scratch, published, lane, record, record["source"], record["evidence"],
+        before, after, count,
+    )
+
+
+def _stage_record(
+    reader: GitSource, published: str, prefix: str,
+    rendered: Path, staged: Path, step: str,
+) -> None:
+    """Require the exact published path inventory and merge immutable assets."""
+    folder = rendered / "history" / step
+    old = {
+        path.removeprefix(prefix)
+        for path in reader.files(published)
+        if path.startswith(prefix)
+    }
+    new = {path.relative_to(folder).as_posix() for path in folder.rglob("*") if path.is_file()}
+    if not old or old != new:
+        raise ValueError("Published and compact step path inventories differ")
+    target = staged / "history"
+    for asset in ("css", "js"):
+        assets = rendered / "history" / asset
+        if not assets.exists():
+            continue
+        for path in assets.rglob("*"):
+            if path.is_file():
+                dest = target / asset / path.relative_to(assets)
+                if dest.exists() and dest.read_bytes() != path.read_bytes():
+                    raise ValueError("Immutable asset differs across renders")
+    for asset in ("css", "js"):
+        assets = rendered / "history" / asset
+        if assets.exists():
+            shutil.copytree(assets, target / asset, dirs_exist_ok=True)
+    shutil.copytree(folder, target / step)
+
+
+def main() -> None:
+    """Run the explicit corpus capacity proof, not a publication."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path("."))
+    parser.add_argument("--site", type=Path, default=Path("site"))
+    parser.add_argument("--repository", required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    verify_corpus(
+        args.root.resolve(), args.site.resolve(), args.repository, args.output.resolve()
+    )
+
+
+if __name__ == "__main__":
+    main()

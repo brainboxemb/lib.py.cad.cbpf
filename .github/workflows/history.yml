@@ -225,3 +225,39 @@ jobs:
           name: history-browser-review
           path: build/history-browser/
           if-no-files-found: ignore
+
+  verify-history-corpus:
+    # First measured recovery candidate on the authorized issue branch only.
+    if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && inputs.step == 'capacity-all')
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: false
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.169.0"
+          extended: true
+      - name: Install external history dependencies
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
+      - name: Compose and measure the historical corpus without publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m forge_dev_tools.pages.history_corpus --root . --site site --repository "$GITHUB_REPOSITORY" --output build/history-corpus
+      - uses: actions/upload-artifact@v4
+        with:
+          name: history-corpus-capacity
+          path: build/history-corpus/candidate.json
+          if-no-files-found: error
