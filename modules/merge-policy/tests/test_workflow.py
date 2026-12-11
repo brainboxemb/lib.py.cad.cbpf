@@ -45,6 +45,17 @@ class DispatchGrammarTests(unittest.TestCase):
         command = workflow.parse_owner_request("/build dev qualification")
         self.assertEqual((command.workflow, command.ref), ("ci.yml", "dev"))
         self.assertEqual(command.inputs, {"mode": "qualification"})
+        event = {
+            "action": "created",
+            "issue": {"number": 7},
+            "comment": {"user": {"login": "owner"}, "body": "/build dev qualification"},
+        }
+        self.assertEqual(
+            workflow.parse_dispatch_event(REPO, "owner", "issue_comment", event),
+            command,
+        )
+        with self.assertRaises(ValueError):
+            workflow.parse_dispatch_event(REPO, "other", "issue_comment", event)
 
     def test_archive_recovery_is_exact_and_development_only(self) -> None:
         evidence = "b" * 40
@@ -179,6 +190,21 @@ class QualificationWorkflowTests(unittest.TestCase):
                     if not adoption_success:
                         expected.append(call(base, check=True))
                     self.assertEqual(dispatch.call_args_list, expected)
+
+    def test_main_issue_merge_dispatches_only_stable_lane(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(
+                workflow.subprocess, "check_output", side_effect=[SHA, b"ci.yml\0"]
+            ), patch.object(workflow, "require_ref") as fresh, patch.object(
+                workflow.subprocess, "run"
+            ) as dispatch:
+                workflow.dispatch_qualification(REPO, Path(directory), "main", SHA, "")
+                fresh.assert_called_once_with(REPO, "main", SHA)
+                dispatch.assert_called_once_with(
+                    ["gh", "workflow", "run", "ci.yml", "--repo", REPO,
+                     "--ref", "main", "-f", "mode=qualification"],
+                    check=True,
+                )
 
     def test_promotion_dispatches_both_exact_lanes_without_adoption(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

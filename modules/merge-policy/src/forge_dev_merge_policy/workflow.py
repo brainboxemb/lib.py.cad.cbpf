@@ -109,18 +109,8 @@ def dispatch_qualification(
         print("Markdown-only or empty merge; no software qualification.")
         return
     require_ref(repository, target, expected)
-    command = [
-        "gh",
-        "workflow",
-        "run",
-        "ci.yml",
-        "--repo",
-        repository,
-        "--ref",
-        target,
-        "-f",
-        "mode=qualification",
-    ]
+    base_command = ["gh", "workflow", "run", "ci.yml", "--repo", repository]
+    command = [*base_command, "--ref", target, "-f", "mode=qualification"]
     ci = source / ".github/workflows/ci.yml"
     if (
         target == "dev"
@@ -142,7 +132,7 @@ def dispatch_qualification(
         # does not trigger a push workflow, so request qualification explicitly.
         require_ref(repository, "dev", expected)
         subprocess.run(
-            [*command[: command.index("--ref") + 1], "dev", "-f", "mode=qualification"],
+            [*base_command, "--ref", "dev", "-f", "mode=qualification"],
             check=True,
         )
 
@@ -163,7 +153,7 @@ def parse_dispatch_event(
 
 
 def parse_owner_request(body: str) -> Dispatch:
-    """Parse the original exact maintenance, history and build grammar."""
+    """Parse exact maintenance, history and build commands."""
     if match := re.fullmatch(r"/history bootstrap (main|dev)", body):
         return Dispatch(
             "history.yml",
