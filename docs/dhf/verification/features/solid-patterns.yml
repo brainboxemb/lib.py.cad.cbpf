@@ -146,7 +146,7 @@ verifications:
   - id: VER-SOLPAT-MODIFIER-SCOPE
     verifies: [SPEC-SOLPAT-SOURCE]
     owner: unit.backend
-    method: "Plan an exact applied fillet or chamfer selected in neutral rectangular pattern intent."
+    method: "Plan an exact applied fillet or chamfer selected in neutral linear pattern intent."
     criteria:
       - "The selected result identity is exact; unsupported SolidCraft realization raises BACKEND_UNSUPPORTED_OPERATION in backend translation."
   - id: VER-SOLPAT-ADDITIVE-SCOPE
@@ -175,3 +175,9 @@ verifications:
       - One SolidCraft pattern uses the named count expression and the exact body or cut source.
       - Independent bounds, centers, closed volumes and original identity agree for 1 to 2 to 1.
       - The SolidCraft pattern feature keeps its name after saved edits and reopen.
+  - id: VER-SOLPAT-MODIFIER-PLAN
+    verifies: [SPEC-SOLPAT-SOURCE, BKS-SC-SOLPAT-FEATURE]
+    owner: unit.backend
+    method: Plan a rectangular pattern of an exact applied fillet or chamfer after a cut grid.
+    criteria:
+      - The single selected feature is the immediate modifier command, not the preceding cut, its pattern or the whole body.
