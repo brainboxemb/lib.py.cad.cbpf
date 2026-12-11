@@ -48,7 +48,14 @@ def project_accepted_step(
         staged = Path(directory) / "projection"
         staged.mkdir()
         row = SiteGenerator(reader, repository)._step(
-            step, source, evidence, files, artifacts, staged / "content", section=""
+            step,
+            source,
+            evidence,
+            files,
+            artifacts,
+            staged / "content",
+            section="",
+            compact_history_index=True,
         )
         record = {
             "step": step,
