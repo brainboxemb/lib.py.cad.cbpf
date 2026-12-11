@@ -9,6 +9,8 @@ from time import perf_counter
 from urllib.parse import unquote, urlsplit
 
 from forge_dev_tools.archive import INVESTIGATIONS, PARKED_STEPS
+from forge_dev_tools.pages.content.generator import SiteGenerator
+from forge_dev_tools.pages.evidence_fetch import evidence_blobs
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs, stage
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.history.records import investigation_row
@@ -23,7 +25,7 @@ from forge_dev_tools.pages.history_publish import (
     history_identity,
     read_history_records,
 )
-from forge_dev_tools.pages.history_render import render_append
+from forge_dev_tools.pages.history_render import _render_steps, render_append
 from forge_dev_tools.pages.history_update import (
     missing_stable_steps,
     prepare_stable_history,
@@ -229,6 +231,91 @@ def verify_accepted_history(
     )
 
 
+def verify_legacy_history(
+    repo: Path, site: Path, scratch: Path, repository: str, step: str
+) -> None:
+    """Compare one published legacy qualification with a compact projection."""
+    if scratch.exists() or not re.fullmatch(r"step[0-9]{4}", step):
+        raise ValueError("Invalid legacy history comparison")
+    observed = remote_refs(repo, (_TARGET,))
+    parent = observed[_TARGET]
+    if parent is None:
+        raise RuntimeError("Published history unavailable")
+    fetch_tips(repo, observed)
+    records = read_history_records(repo, parent, "dev")
+    record = records.get(step)
+    if not record or record.get("legacy") is not True:
+        raise ValueError("Expected a published legacy record")
+    reader = GitSource(repo)
+    prefix = f"dev/history/{step}/"
+    source, evidence = _legacy_inputs(
+        reader.read(parent, prefix + "index.html"), repository, step
+    )
+    missing = [sha for sha in {source, evidence} if reader.revision(sha) != sha]
+    if missing:
+        _git(repo, "fetch", "--depth=1", "--no-tags", "--filter=blob:none", "origin", *missing)
+    if any(reader.revision(sha) != sha for sha in (source, evidence)):
+        raise ValueError("Published legacy input unavailable")
+    prefetch_step_evidence(repo, evidence, step)
+    artifacts = set(evidence_blobs(repo, evidence, step))
+    manifest = json.loads(reader.read(evidence, f"{step}/manifest.json"))
+    if (
+        manifest.get("step") != step
+        or manifest.get("source_sha") != source
+        or manifest.get("branch") != "dev"
+        or manifest.get("result") != "passed"
+        or set(manifest.get("gates", {})) != {
+            "static", "unit", "integration", "docs", "backend"
+        }
+        or set(manifest["gates"].values()) != {"passed"}
+    ):
+        raise ValueError("Legacy source or qualification identity differs")
+    projection = scratch / "projection"
+    row = SiteGenerator(reader, repository)._step(
+        step,
+        source,
+        evidence,
+        set(reader.files(source)),
+        artifacts,
+        projection / "content",
+        section="",
+        compact_history=True,
+    )
+    if row != record["row"]:
+        raise ValueError("Compact legacy projection changed the qualification row")
+    build = scratch / "render"
+    _render_steps(site, projection, build, "dev", records, {step})
+    folder = build / "public/history" / step
+    old_routes = {
+        Path(path.removeprefix(prefix))
+        for path in reader.files(parent)
+        if path.startswith(prefix) and path.endswith("index.html")
+    }
+    new_routes = {path.relative_to(folder) for path in folder.rglob("index.html")}
+    if not old_routes or not old_routes <= new_routes:
+        raise ValueError(f"Missing legacy routes: {sorted(old_routes - new_routes)}")
+    old_bytes = 0
+    for route in sorted(old_routes):
+        original = reader.read(parent, prefix + route.as_posix())
+        old_page = _Page()
+        old_page.feed(original)
+        old_page.close()
+        candidate = _read_page(folder / route)
+        missing_ids = old_page.ids.keys() - candidate.ids.keys()
+        if missing_ids:
+            raise ValueError(f"Missing legacy fragments at {route}: {sorted(missing_ids)}")
+        old_bytes += len(original.encode("utf-8"))
+    new_bytes = sum((folder / route).stat().st_size for route in new_routes)
+    if new_bytes >= old_bytes:
+        raise ValueError("Legacy projection did not reduce the complete step")
+    print(
+        f"{step}: legacy source {source}, evidence {evidence}; "
+        f"{old_bytes:,} -> {new_bytes:,} bytes, "
+        f"{len(old_routes)} old routes retained; no publication performed.",
+        flush=True,
+    )
+
+
 def main() -> None:
     """Run the read-only migration and append qualification."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -236,7 +323,9 @@ def main() -> None:
     parser.add_argument("--site", type=Path, default=Path("site"))
     parser.add_argument("--scratch", type=Path, required=True)
     parser.add_argument("--lane", choices=("main", "dev"), required=True)
-    parser.add_argument("--accepted-step")
+    step_group = parser.add_mutually_exclusive_group()
+    step_group.add_argument("--accepted-step")
+    step_group.add_argument("--legacy-step")
     parser.add_argument("--repository")
     args = parser.parse_args()
     if args.accepted_step:
@@ -249,6 +338,16 @@ def main() -> None:
             args.repository,
             args.accepted_step,
         )
+    elif args.legacy_step:
+        if args.lane != "dev" or not args.repository:
+            parser.error("Legacy history validation requires dev and repository")
+        verify_legacy_history(
+            args.root.resolve(),
+            args.site.resolve(),
+            args.scratch.resolve(),
+            args.repository,
+            args.legacy_step,
+        )
     else:
         verify_published_history(
             args.root.resolve(),
@@ -257,6 +356,22 @@ def main() -> None:
             args.lane,
             args.repository,
         )
+
+
+def _legacy_inputs(html: str, repository: str, step: str) -> tuple[str, str]:
+    """Recover only explicit source and manifest identities from the old page."""
+    source = re.findall(r"Qualified source:\s*<code>([a-f0-9]{40})</code>", html)
+    page = _Page()
+    page.feed(html)
+    page.close()
+    pattern = re.compile(
+        rf"https://github\.com/{re.escape(repository)}/blob/"
+        rf"([a-f0-9]{{40}})/{re.escape(step)}/manifest\.json"
+    )
+    evidence = {match[1] for href in page.links if (match := pattern.fullmatch(href))}
+    if len(set(source)) != 1 or len(evidence) != 1:
+        raise ValueError("Published legacy source/evidence identity is ambiguous")
+    return source[0], evidence.pop()
 
 
 def _compare_compact_history(full: Path, compact: Path) -> None:
