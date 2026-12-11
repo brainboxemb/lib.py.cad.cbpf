@@ -73,9 +73,11 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
     assert index.count('data-example-id="demo-box"') == 1
     assert "SamplePlate.png" in index
     assert index.count('data-example-id="unlinked"') == 1
-    assert index.index('id="category-basic-geometry"') < index.index(
-        'data-example-id="unlinked"'
-    ) < index.index('id="category-anchors-local-frames"')
+    assert (
+        index.index('id="category-basic-geometry"')
+        < index.index('data-example-id="unlinked"')
+        < index.index('id="category-anchors-local-frames"')
+    )
     assert index.index('id="category-anchors-local-frames"') < index.index(
         'data-example-id="demo-box"'
     )
