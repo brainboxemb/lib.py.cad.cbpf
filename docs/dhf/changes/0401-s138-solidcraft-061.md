@@ -227,3 +227,31 @@ remove its obsolete diagnostic dependency; no broader architecture
 permission. Extend the new, not-yet-accepted polygon test matrix to four,
 six and eight sides with mixed and fully parameter-driven centers. Keep
 the original analytic hexagon checks and tolerance as the six-sided case.
+
+Focused run [48774474105](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48774474105), head 303466c9, passed 64 CAD cases, 1,397 unit and 475 source integration cases, static gates and eight independent modules. Artifact 16518730157 independently confirms all twelve reopened polygon sessions and all 34 sketch observations with zero degrees of freedom. The original size/orientation geometry tolerance remains unchanged.
+
+### Remove the mixed straight-slot placement workaround
+
+The existing shared-axis workaround uses a derived midpoint, absolute
+coordinate distances and a separate alignment command. In SolidCraft 0.61,
+with one parameter-driven defining point, the other wholly numeric point
+can be fixed by its observed identity with the existing FixPoints command.
+The saved center-point slot trace in artifact 16515515136 confirms the
+boundary order [line, end cap, line, first cap], and the creator returns
+its midpoint identity. For center-to-center, fix the literal cap center;
+for center-point, fix the literal midpoint or end cap. Overall ends use
+the already-qualified signed cap-center expressions; both derived centers
+reference the moving endpoint, so neither needs a separate fix. Keep the
+existing one-command dimensioned path for wholly literal points. No extra
+user parameters or artificial zero-multiplied expression references.
+
+Replace the previous shared-axis fallback and remove the now-unused
+slot-specific location serializer. Prove both mixed endpoint orders in
+all three conventions, fixed and parameter-driven width, signed saved
+edits, exact cap centers, curve identities and fully constrained geometry.
+Preserve the existing direct-pair and shared-axis tests' geometric oracles
+and all existing consumer pattern/mirror checks. The previous mixed-diagonal
+translation rejection is an explicitly reviewed supported-domain change,
+not a removed error check for invalid geometry. Only publish the broader
+API description if the actual tests pass. Overall endpoints must remain
+farther apart than the width, as in the authored constructor.
