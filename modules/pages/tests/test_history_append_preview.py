@@ -128,7 +128,9 @@ def test_append_bundle_reconstructs_pages_and_retains_prior_objects(
     if inline:
         assert store + key + ".bin" not in reader.files(candidate)
     else:
-        assert gzip.decompress(reader.read_bytes(candidate, store + key + ".bin")) == raw
+        assert (
+            gzip.decompress(reader.read_bytes(candidate, store + key + ".bin")) == raw
+        )
     for path in reader.files(parent):
         if path.startswith(store) or path.startswith(prefix + "history/step0040/"):
             assert reader.read_bytes(candidate, path) == reader.read_bytes(parent, path)

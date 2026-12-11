@@ -907,3 +907,38 @@ S113 browser controls, actual download and corruption rejection.
 The two delivery alternatives remain distinct, and neither is
 activated in production. Restore complete inline and original-page
 browser measurements to explicit maintenance selection.
+
+
+### Complete inline candidate measured
+
+Run 48814878475, job 150087963753, completed at 15:37 UTC.
+The actual complete inline tree is
+`7d107470107fce8fa5f9733f2a3044392a50c1c1`, report artifact
+16539990688. It reconstructs all 7,780 exact original HTML pages in
+275 records. Same published parent as the external candidate.
+
+| Representation | Bytes | Paths |
+| --- | ---: | ---: |
+| Published baseline | 2,110,242,005 | 17,263 |
+| Compact static | 1,026,630,134 | 17,267 |
+| History-owned external gzip | 409,189,636 | 25,047 |
+| Inline gzip | 452,939,048 | 17,267 |
+
+Inline costs 43,749,412 additional bytes relative to the external
+variant, but removes 7,780 paths and a separate per-page request.
+It leaves 447,060,952 bytes below the 900 MB target. The original
+title and exact downloadable gzip are available without scripting,
+but a full rendered reader still requires JavaScript. No deployed
+hosting behavior or non-Chromium compatibility is established.
+Given the original synchronization timeout, prefer reviewing the
+inline variant for production rather than adding thousands of
+new paths. This is a recommendation, not approval to activate it.
+
+The following append proof at ccf727c6 adds the inline variant to
+the existing bounded real archive browser and Git composer tests.
+Primary found two formatting differences; apply only the exact
+reported Ruff delta. All full-site measurements are explicit
+maintenance and the workflow test rejects the former issue-specific
+selection. Keep both full measurement artifacts and the original
+browser evidence. No generated ref, production publication
+entrypoint, or archive has changed.

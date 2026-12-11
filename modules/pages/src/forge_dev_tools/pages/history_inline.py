@@ -52,8 +52,6 @@ def write_inline_entry(
         "<p>JavaScript is required by this experimental reader.</p>"
         '<p><a id="history-storage-download" download="index.html.gz" '
         f'href="data:application/gzip;base64,{encoded}">'
-        "Download rendered HTML (gzip)</a></p>"
-        + links
-        + "</main>"
+        "Download rendered HTML (gzip)</a></p>" + links + "</main>"
         f'<script src="{html.escape(script)}" defer></script></body></html>\n'
     ).encode("utf-8")
