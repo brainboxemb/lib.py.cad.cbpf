@@ -269,3 +269,57 @@ per-route reasons as a read-only JSON artifact. Initially run this full
 proof in the independent History qualification for this change; restore
 the ordinary single-step regression after obtaining the measurement.
 No publication, redirect generation or new write permissions.
+
+The full read-only comparison [48790736895](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48790736895)
+passed at `02e6eca0`, including 83 History tests. The pinned published
+revision is `c9ec232c3eee0614511ff69d94254007057861a7`. All 53 candidate
+step identities passed, including the 31 legacy selected-subtree checks.
+The report artifact is 16525761368 (history-shared-comparison).
+
+| Identity | Steps | Compatible detail routes | Total detail routes | Gross DEV bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Explicit | 22 | 1,194 | 1,211 | 195,544,088 |
+| Legacy | 31 | 585 | 1,469 | 68,891,657 |
+| Total | 53 | 1,779 | 2,680 | 264,435,745 |
+
+The remaining 901 detail routes differ in main content. The two
+investigation closures contribute no detail routes. The other 85 DEV
+records have no equivalent Stable record. Gross bytes are the size
+before compact rendering or compatibility redirects, not savings.
+The primary qualification reported two Ruff formatting changes in the
+inventory implementation; apply the exact reported format. Restore the
+S137 check for normal independent History feedback and retain the full
+comparison under an explicit read-only validate request.
+
+The same published tree contains 2,110,242,005 bytes, including
+265,344,731 outside History and its legacy redirects. Even eliminating
+all 264,435,745 compatible DEV detail bytes and the complete 747,707,542
+bytes of milestone and API landing pages (an impossible zero-size
+assumption) would leave 1,098,098,718 bytes. Detail presentation must
+therefore become smaller as well. This also establishes why duplicate
+sharing alone cannot solve the capacity failure.
+
+## Reduce repeated sidebar and copy-control markup
+
+Measured five detail pages at the same published revision. In the
+S137 Stable Components page, 141 code-copy controls occupy 114,915
+bytes; on the S40 DEV API root, 326 controls occupy 265,690 bytes.
+The S137 Stable Components sidebar contains 82,876 bytes, including
+35,865 bytes reducible by replacing repeated link utility-class
+sequences with short semantic classes. These are source HTML
+measurements, not a rendered candidate.
+
+Use the pinned Hextra sidebar traversal and controls unchanged, but
+replace the repeated link and mobile heading-link styling with
+History-only CSS. Keep all links, text, hierarchy, active-item and
+collapsible selectors, and accessibility attributes. Retain the
+existing theme copy-button component for attributed fences; for plain
+History fences keep the button, label, icon selectors and DOM
+relationship required by Hextra's existing clipboard handler, using
+short classes and History-only shared CSS. Use a fingerprinted local
+stylesheet so existing immutable History assets do not conflict.
+Current and TEST do not import this stylesheet. Compare real Hugo
+renders against the original sidebar and copy component for navigation
+links, toggle controls, IDs, code text and measured byte reductions.
+Browser behavior is still an explicit acceptance obligation; do not
+publish this pilot or claim actual site savings.
