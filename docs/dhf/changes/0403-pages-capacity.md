@@ -56,3 +56,32 @@ publication entrypoints and GitHub tree metadata. No new workflow,
 permission, external dependency or CAD execution. Preserve existing
 qualification and merge gates. Promotion and historical migration are
 separate from initial implementation.
+
+## Compact milestone overview — bounded implementation
+
+Measured the published S137 Stable overview at 3,314,724 bytes.
+Within its HTML main element, approximately 1.15 MB is the raw evidence
+listing, 1.22 MB model results and 0.59 MB individual JUnit results
+(character counts, not exact UTF-8 bytes). DEV S113, S80 and S40 show
+the same dominant sections. These listings repeat files already retained
+at the exact source and evidence commits.
+
+For new accepted projections, retain every model heading, preview,
+measured result, direct model/evidence/log link, qualification gate,
+JUnit suite totals and suite heading. Replace duplicated inline model
+source with its exact source-file link when available; retain source
+text when no such link exists. Link each suite heading to the original
+JUnit report rather than reproducing every passing case; keep
+non-passing cases and their observed details on the overview. Link the
+raw-evidence heading to the exact step directory at the retained evidence
+revision and show the inventory count. No data is removed from the
+source/evidence owners. Preserve all existing overview headings, API
+routes and the current/TEST presentation. Test matching qualification
+rows, exact links, skipped/failing details, retained previews, and
+reduced rendered output. No existing History publication is replaced.
+
+Independent History qualification at initial draft `c2b0b24b` passed
+73 tests, real Hugo, both lane append checks and accepted S113 projection
+(run 48780171440). The separate primary gate rejected Ruff formatting in
+three test files; the reported formatting has been applied without
+changing assertions. Current final-head qualification remains open.
