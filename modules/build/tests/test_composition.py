@@ -238,3 +238,82 @@ def test_scoped_composition_defers_only_outside_scope(fixture):
         require_all=True,
         native_scope="primary",
     )[1]
+
+
+def test_central_runtime_upgrade_keeps_composition_cases(fixture):
+    step, output, data = fixture
+    _central_manifest(step, data)
+    manifest = (step / "composition.yml").read_bytes()
+    (output / "tests/backend.xml").write_text(
+        '<testsuite><testcase classname="tests.backend.test_case" name="test_case"/>'
+        "</testsuite>"
+    )
+    for version, marker in (("0.57.0", "a"), ("0.61.0", "b")):
+        image = f"example:v{version}"
+        digest = "example@sha256:" + marker * 64
+        _central_pin(step, image, version, digest)
+        (output / "runtime.json").write_text(
+            json.dumps(
+                {
+                    "image": image,
+                    "cli_version": f"solidcraft-cli {version}",
+                    "repo_digests": [digest],
+                }
+            )
+        )
+        report, passed = collect(
+            step, output, source_sha="abc", exploratory=False, require_all=True
+        )
+        assert passed
+        assert report["runtimes"]["solidcraft"]["expected"]["digest"] == digest
+        assert report["cases"][0]["evidence"]["solidcraft"]["status"] == "verified"
+    assert (step / "composition.yml").read_bytes() == manifest
+
+
+@pytest.mark.parametrize("digest", [None, "invalid", "other@sha256:" + "a" * 64])
+def test_invalid_central_pin_fails_static_manifest_validation(fixture, digest):
+    step, _, data = fixture
+    _central_manifest(step, data)
+    _central_pin(step, "example:v1", "0.61.0", digest)
+    with pytest.raises(ValueError, match="digest"):
+        load_manifest(step)
+
+
+@pytest.mark.parametrize("field", ["image", "cli_version", "repo_digests"])
+def test_central_composition_rejects_mismatched_runtime(fixture, field):
+    step, output, data = fixture
+    _central_manifest(step, data)
+    digest = "example@sha256:" + "a" * 64
+    _central_pin(step, "example:v1", "0.61.0", digest)
+    evidence = {
+        "image": "example:v1",
+        "cli_version": "solidcraft-cli 0.61.0",
+        "repo_digests": [digest],
+    }
+    evidence[field] = "wrong"
+    (output / "runtime.json").write_text(json.dumps(evidence))
+    (output / "tests/backend.xml").write_text(
+        '<testsuite><testcase classname="tests.backend.test_case" name="test_case"/>'
+        "</testsuite>"
+    )
+    report, passed = collect(
+        step, output, source_sha="abc", exploratory=False, require_all=True
+    )
+    assert not passed
+    assert report["cases"][0]["evidence"]["solidcraft"]["status"] == "runtime_mismatch"
+
+
+def _central_manifest(step, data):
+    data["schema"] = 2
+    data["backends"] = ["solidcraft"]
+    data["cases"][0]["evidence"].pop("mitcad")
+    (step / "composition.yml").write_text(json.dumps(data))
+
+
+def _central_pin(step, image, version, digest):
+    pin = {"image": image, "version": version}
+    if digest is not None:
+        pin["digest"] = digest
+    (step / "ci.yml").write_text(
+        json.dumps({"schema": 1, "runtimes": {"solidcraft": pin}})
+    )

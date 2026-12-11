@@ -158,6 +158,36 @@ def test_failed_version_does_not_populate_cache(tmp_path, monkeypatch):
     assert not (wrong / "runtime.json").exists()
 
 
+@pytest.mark.parametrize("cached", [False, True])
+def test_digest_mismatch_rejected_before_runtime_evidence(tmp_path, monkeypatch, cached):
+    expected = IMAGE.rsplit(":", 1)[0] + "@sha256:" + "a" * 64
+    other = IMAGE.rsplit(":", 1)[0] + "@sha256:" + "b" * 64
+    evidence = {
+        "image": IMAGE,
+        "image_id": "sha256:" + "c" * 64,
+        "repo_digests": [other],
+        "cli_version": "solidcraft-cli 0.50.0",
+    }
+    inspect = Mock(return_value=evidence)
+    monkeypatch.setattr("forge_dev_tools.runtime._inspect", inspect)
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    if cached:
+        previous = _step(tmp_path, "previous", IMAGE, "0.50.0", central=True)
+        prepare(previous, previous, cache=cache)
+    step = _step(tmp_path, "current", IMAGE, "0.50.0", central=True)
+    config = step / "ci.yml"
+    config.write_text(
+        f"schema: 1\nruntimes:\n  solidcraft:\n    image: {IMAGE}\n"
+        f'    version: "0.50.0"\n    digest: {expected}\n'
+    )
+    with pytest.raises(RuntimeError, match="digest differs"):
+        prepare(step, step, cache=cache)
+    assert not (step / "runtime.json").exists()
+    assert inspect.call_count == 1
+    assert len(list(cache.iterdir())) == int(cached)
+
+
 def _step(
     root: Path, name: str, image: str, version: str, *, central: bool = False
 ) -> Path:

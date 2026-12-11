@@ -1,12 +1,6 @@
 {
-  "schema": 1,
-  "backends": {
-    "solidcraft": {
-      "version": "solidcraft-cli 0.61.0",
-      "runtime": "runtime.json",
-      "digest": "ghcr.io/brainboxemb/cad-solidcraft@sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947"
-    }
-  },
+  "schema": 2,
+  "backends": ["solidcraft"],
   "cases": [
     {
       "id": "plate-fillet-hole-pattern",

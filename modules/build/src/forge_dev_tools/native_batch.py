@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from forge_dev_tools.layout import runtime_config
+from forge_dev_tools.layout import runtime_config, runtime_digest_matches
 from forge_dev_tools.verification_artifacts import record_native_workspace
 
 # Every CLI launch has its own writable home and temporary state. Records
@@ -206,6 +206,7 @@ class RuntimeBatch:
                 runtime["image"] != self._config["solidcraft"]["image"]
                 or runtime["cli_version"]
                 != f"solidcraft-cli {self._config['solidcraft']['version']}"
+                or not runtime_digest_matches(self._config["solidcraft"], runtime)
             ):
                 raise RuntimeError(
                     "SolidCraft runtime evidence differs from snapshot pin"
