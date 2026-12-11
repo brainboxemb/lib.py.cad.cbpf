@@ -27,6 +27,21 @@ usage:
       hole = Hole(d=8, through_all=True).on(plate.top, x=-35, y=-15)
       plate = plate + hole
       plate = plate.rectangular_pattern(hole, count=(2, 2), spacing=(70, 30))
+  - description: Repeat a hole and its entry bevel together, omitting one grid position.
+    code: |
+      from cbpf import Box, Edges, Faces, Hole, feature
+
+      plate = Box(100, 80, 10)
+      hole = Hole(d=8).on(plate.top)
+      with feature("Bore"):
+          plate = plate + hole
+      beveled = plate.chamfer(
+          0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,))
+      )
+      model = beveled.rectangular_pattern(
+          [hole, beveled], count=(3, 3), spacing=20,
+          alignment="center", suppress=[(0, 0)],
+      )
   - description: Repeat a reusable composed tapered blind cutter.
     code: |
       from cbpf import Anchor, Axis, Box, Cone, Cylinder, Plane

@@ -55,8 +55,13 @@ beveled = plate.{modifier}(
 """
     selection = "[beveled, hole]" if grouped else "beveled"
     source += f"plate = beveled.{kind}_pattern({selection}, {args})\n"
-    values = {"thickness_mm": 8, "diameter_mm": 6, "size_mm": 0.5,
-              "count_count": 3, "pitch_mm": 20}
+    values = {
+        "thickness_mm": 8,
+        "diameter_mm": 6,
+        "size_mm": 0.5,
+        "count_count": 3,
+        "pitch_mm": 20,
+    }
     design = output / "model.sc"
     with forge_session(output, command) as (forge, backend):
         forge.execute(forge.load_model(source, filename="modifier_modes.py"))
@@ -65,7 +70,9 @@ beveled = plate.{modifier}(
         (rim,) = [c["params"] for c in commands if c["command"] == f"solid.{modifier}"]
         assert len(rim["edges"]) == 1
         assert isinstance(rim["edges"][0], dict)
-        patterns = [c["params"] for c in commands if c["command"].startswith("solid.pattern.")]
+        patterns = [
+            c["params"] for c in commands if c["command"].startswith("solid.pattern.")
+        ]
         assert all("bodies" not in p for p in patterns)
         if grouped:
             (pattern,) = patterns
@@ -101,8 +108,10 @@ def _verify_modes(forge, backend, query, kind, modifier, values):
     pitch = values["pitch_mm"]
     if kind == "circular":
         centers = {
-            (round(20 * math.cos(i * 2 * math.pi / n), 6),
-             round(20 * math.sin(i * 2 * math.pi / n), 6))
+            (
+                round(20 * math.cos(i * 2 * math.pi / n), 6),
+                round(20 * math.sin(i * 2 * math.pi / n), 6),
+            )
             for i in range(n)
         }
     elif kind == "linear":
@@ -135,19 +144,28 @@ def _verify_modes(forge, backend, query, kind, modifier, values):
     if modifier == "chamfer":
         cones = [f for f in faces if f.get("cone")]
         assert len(cones) == n
-        assert {tuple(round(v, 6) for v in f["cone"]["apex"][:2]) for f in cones} == centers
+        assert {
+            tuple(round(v, 6) for v in f["cone"]["apex"][:2]) for f in cones
+        } == centers
     edges = query(backend, "model.edges", {"body": body.name})["edges"]
     names = {f["name"] for f in faces}
     rings = [(adjacent_faces(e["name"], names), e["length"]) for e in edges]
-    (top,) = [f["name"] for f in faces if f.get("plane_normal") == pytest.approx([0, 0, 1])]
-    (bottom,) = [f["name"] for f in faces if f.get("plane_normal") == pytest.approx([0, 0, -1])]
+    (top,) = [
+        f["name"] for f in faces if f.get("plane_normal") == pytest.approx([0, 0, 1])
+    ]
+    (bottom,) = [
+        f["name"] for f in faces if f.get("plane_normal") == pytest.approx([0, 0, -1])
+    ]
     for bore in bores:
         (lower,) = [length for pair, length in rings if pair == {bore, bottom}]
         assert lower == pytest.approx(2 * math.pi * r)
         (blend,) = [
             next(iter(pair - {bore}))
             for pair, length in rings
-            if pair and len(pair) == 2 and bore in pair and bottom not in pair
+            if pair
+            and len(pair) == 2
+            and bore in pair
+            and bottom not in pair
             and length == pytest.approx(2 * math.pi * r)
         ]
         assert blend not in {top, bottom} and blend not in bores

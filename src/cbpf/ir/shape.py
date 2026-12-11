@@ -285,7 +285,8 @@ class ShapeIR:
             # A feature pattern retains the receiver, unlike a body pattern.
             # The backend must still observe surviving exact generated faces.
             if (
-                lineage.relation in (
+                lineage.relation
+                in (
                     Relation.CUT,
                     Relation.MODIFIER,
                     Relation.TRANSFORM,
