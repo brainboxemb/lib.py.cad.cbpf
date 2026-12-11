@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from forge_dev_tools.pages import history_capacity, history_publish
+from forge_dev_tools.pages.evidence_fetch import prefetch_blobs
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs, stage
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.history_projection import (
@@ -53,6 +54,7 @@ def verify_corpus(
     if inventory["sha"] != baseline:
         raise ValueError("Published tree inventory identity differs")
     known = history_capacity._known_sizes(repo, baseline, inventory)
+    published_blobs = history_capacity._blob_entries(repo, baseline)
     candidate = baseline
     indexes = {
         lane: history_publish.read_history_records(repo, published, lane)
@@ -73,16 +75,34 @@ def verify_corpus(
                 with TemporaryDirectory(prefix=f"{step}-", dir=work) as temporary:
                     scratch = Path(temporary) / "proof"
                     try:
+                        selected = [
+                            sha
+                            for path, (_, sha) in published_blobs.items()
+                            if path.startswith(prefix) and path.endswith("index.html")
+                        ]
+                        if selected:
+                            prefetch_blobs(repo, selected)
                         _prove_record(
-                            repo, site, repository, published, lane, records,
-                            record, scratch, cache,
+                            repo,
+                            site,
+                            repository,
+                            published,
+                            lane,
+                            records,
+                            record,
+                            scratch,
+                            cache,
                         )
                         receipt = json.loads(
                             (scratch / "proof.json").read_text(encoding="utf-8")
                         )
                         rendered = scratch / "render/public"
                         _stage_record(reader, published, prefix, rendered, staged, step)
-                    except (ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+                    except (
+                        ValueError,
+                        RuntimeError,
+                        subprocess.CalledProcessError,
+                    ) as error:
                         reason = str(error)
                         results[key] = {"record": record, "retained": reason}
                         print(f"{key}: retained original: {reason}", flush=True)
@@ -207,14 +227,25 @@ def _prove_record(
         GitSource(repo), published, prefix, build / "public/history" / step
     )
     _write_render_proof(
-        scratch, published, lane, record, record["source"], record["evidence"],
-        before, after, count,
+        scratch,
+        published,
+        lane,
+        record,
+        record["source"],
+        record["evidence"],
+        before,
+        after,
+        count,
     )
 
 
 def _stage_record(
-    reader: GitSource, published: str, prefix: str,
-    rendered: Path, staged: Path, step: str,
+    reader: GitSource,
+    published: str,
+    prefix: str,
+    rendered: Path,
+    staged: Path,
+    step: str,
 ) -> None:
     """Require the exact published path inventory and merge immutable assets."""
     folder = rendered / "history" / step
@@ -223,7 +254,11 @@ def _stage_record(
         for path in reader.files(published)
         if path.startswith(prefix)
     }
-    new = {path.relative_to(folder).as_posix() for path in folder.rglob("*") if path.is_file()}
+    new = {
+        path.relative_to(folder).as_posix()
+        for path in folder.rglob("*")
+        if path.is_file()
+    }
     if not old or old != new:
         raise ValueError("Published and compact step path inventories differ")
     target = staged / "history"
@@ -252,7 +287,10 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     verify_corpus(
-        args.root.resolve(), args.site.resolve(), args.repository, args.output.resolve()
+        args.root.resolve(),
+        args.site.resolve(),
+        args.repository,
+        args.output.resolve(),
     )
 
 

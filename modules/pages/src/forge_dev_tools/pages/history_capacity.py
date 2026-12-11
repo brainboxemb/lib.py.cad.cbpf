@@ -207,7 +207,7 @@ def _compose_replacements(
             continue
         if new[asset] != old.get(asset):
             raise ValueError(f"Unreviewed shared History asset: {asset!r}")
-     old[_INDEX] = history_publish._write_blob(
+    old[_INDEX] = history_publish._write_blob(
         repo, _INDEX, (json.dumps(records, sort_keys=True) + "\n").encode()
     )
     if _RECEIPT in old:
