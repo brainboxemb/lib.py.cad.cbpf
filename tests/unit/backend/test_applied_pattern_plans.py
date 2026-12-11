@@ -7,11 +7,19 @@ from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
+from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, Face, ShapeIR
-from cbpf.ir.sketch import Rectangle2DIR, SketchIR
+from cbpf.ir.sketch import (
+    ContourIR,
+    ContourVertexIR,
+    LineSegmentIR,
+    Rectangle2DIR,
+    SketchIR,
+)
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Edges, Faces
+from cbpf.shared.geometry import Edges, Faces, Plane
 
 
 def test_named_and_direct_pattern_select_same_exact_native_command():
@@ -203,3 +211,74 @@ def test_group_binds_supported_immediate_join():
     assert isinstance(command, PatternCommand)
     assert plan[-1].target == 2
     assert command.feature_sources == (1, 2)
+
+
+@pytest.mark.parametrize(
+    "kind,count,alignment,reverse,angle,indices,slots",
+    [
+        ("linear", 5, "center", False, 360, (0,), [5]),
+        ("linear", 4, "center", True, 360, (0,), [4]),
+        ("linear", 4, "end", True, 360, (1, 3), [2, 4]),
+        ("circular", 4, "start", False, 360, (2,), [3]),
+        ("circular", 4, "start", False, -360, (0,), [4]),
+        ("circular", 5, "center", False, 120, (1,), [3]),
+        ("circular", 5, "center", True, 120, (0, 1), [2, 4]),
+        ("circular", 4, "center", True, -120, (0, 3), [3, 4]),
+        ("path", 4, "start", False, 360, (2,), [3]),
+        ("rectangular", 4, "center", True, 360, ((0, 0), (1, 2)), [4, 12]),
+    ],
+)
+@pytest.mark.verifies("VER-SOLPAT-OMISSION-PLAN", id="TEST-SOLPAT-OMISSION-PLAN")
+def test_pattern_omission_command_numbers(
+    kind, count, alignment, reverse, angle, indices, slots
+):
+    """Given: Initial omission indices with independently known copy numbers.
+    When: Translate a neutral feature pattern to its SolidCraft command.
+    Then: Preserve symbolic quantities and exclude only the requested copies.
+    """
+    base = ShapeIR(BoxIR(100, 100, 8))
+    tool = ShapeIR(CylinderIR(2, 20), position=(0, 0, 0))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    quantity = ParameterIR("copies_count", LiteralIR(count), "")
+    extent = ParameterIR("extent_deg", LiteralIR(angle), "deg")
+    args = {
+        "alignment": (alignment,),
+        "reversed": (reverse,),
+        "source_step": 0,
+        "suppress": indices,
+    }
+    counts = (quantity,)
+    spacing = () if kind == "circular" else (20,)
+    if kind == "circular":
+        args["angle"] = extent
+    elif kind == "path":
+        points = ((0, 0), (20, 0), (20, 30), (0, 30))
+        args["path"] = SketchIR(
+            "Guide",
+            Plane.XY,
+            (
+                ContourIR(
+                    tuple(ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)),
+                    tuple(LineSegmentIR(f"s{i}") for i in range(4)),
+                ),
+            ),
+        )
+    elif kind == "rectangular":
+        counts = (quantity, 3)
+        spacing = (20, 10)
+        args.update(
+            alignment=(alignment, "end"),
+            reversed=(reverse, False),
+            direction2=(0, 1, 0),
+        )
+    pattern = BodyPatternIR(cut, kind, counts, spacing, (1, 0, 0), **args)
+    plan = ShapeTranslator().translate_shape(ShapeIR(pattern))
+    command = plan[-1].command
+    assert isinstance(command, PatternCommand)
+    assert command.feature_sources == (1,)
+    assert command.params["skip"] == slots
+    assert 1 not in slots
+    key = "count" if kind in ("circular", "path") else "count1"
+    assert command.params[key] == "copies_count"
+    if kind == "circular":
+        assert command.params["angle"] == "extent_deg"
