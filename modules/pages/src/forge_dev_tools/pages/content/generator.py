@@ -6,7 +6,6 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
-from forge_dev_tools.agent_bundle import guide_records
 from forge_dev_tools.archive import PARKED_STEPS
 from forge_dev_tools.pages.content.api_pages import reader_routes, write_modeling_pages
 from forge_dev_tools.pages.content.markdown import code_block, table_cell, write_page
@@ -16,10 +15,10 @@ from forge_dev_tools.pages.content.site_data import (
 )
 from forge_dev_tools.pages.content.test_reports import TestReport, coverage_percent
 from forge_dev_tools.pages.git_source import GitSource, blob_link, source_prefix
+from forge_dev_tools.pages.inputs.developer import read_developer_data
 from forge_dev_tools.pages.inputs.example_artifacts import read_example_cases
 from forge_dev_tools.pages.inputs.modeling import ModelingInputs
 from forge_dev_tools.pages.inputs.qualification import QualificationInputs
-from forge_dev_tools.published_evidence import published_baseline
 
 
 class SiteGenerator:
@@ -286,71 +285,15 @@ class SiteGenerator:
                         )
                         write_page(folder / name / "index.md", label, text)
                         lines.append(f"- [{label}]({name}/)")
-        if (
-            lane == "dev"
-            and data_root is not None
-            and build
-            and "agent/developer-data.json" in evidence
-        ):
-            developer = json.loads(
-                self._source.read(build, "agent/developer-data.json")
-            )
-            bundle = json.loads(self._source.read(build, "agent/manifest.json"))
-            if (
-                developer.get("source_sha") != bundle.get("source_sha")
-                or len(developer["topics"]) != bundle.get("topics")
-                or len(developer["tests"]) != bundle.get("declared_tests")
-            ):
-                raise ValueError("Developer bundle identity differs")
-            baseline, _ = published_baseline(
-                evidence,
-                lambda path: self._source.read(build, path),
-                developer["source_sha"],
-            )
-            if baseline["status"] == "available":
-                developer["accepted_baseline"] = {
-                    **baseline,
-                    "manifest_link": self._link(build, baseline["manifest"]),
-                    "verification_link": self._link(build, baseline["verification"]),
-                }
-                if "agent/evidence/index.json" in evidence:
-                    published = json.loads(
-                        self._source.read(build, "agent/evidence/index.json")
-                    )
-                    if all(
-                        published.get(key) == value for key, value in baseline.items()
-                    ):
-                        developer["accepted_baseline"]["index_link"] = self._link(
-                            build, "agent/evidence/index.json"
-                        )
-            if head:
-                # The authored guidance is current source, not observed test data.
-                # A Markdown-only change must not require a new CAD build.
-                directories = {
-                    parent.as_posix()
-                    for path in source_files
-                    for parent in Path(path).parents
-                }
-
-                def path_kind(path: str) -> str | None:
-                    if path in source_files:
-                        return "blob"
-                    return "tree" if path in directories else None
-
-                guides = guide_records(
-                    f"{self._repo}/{head}",
-                    lambda path: self._source.read(head, path),
-                    path_kind,
-                )
-                if guides:
-                    developer["guides"] = guides
-                    developer["guidance_source_sha"] = head
-            write_developer_data(data_root, lane, developer, head=head, build=build)
-            lines[0:0] = [
-                "[Developer documentation](developer/) — architecture, development, "
-                "tests and evidence.",
-                "",
-            ]
+        if lane == "dev" and data_root is not None:
+            developer = read_developer_data(self._source, self._repo, inputs)
+            if developer is not None:
+                write_developer_data(data_root, lane, developer, head=head, build=build)
+                lines[0:0] = [
+                    "[Developer documentation](developer/) — architecture, development, "
+                    "tests and evidence.",
+                    "",
+                ]
         if latest is None:
             if build:
                 information.extend(
