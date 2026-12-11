@@ -77,17 +77,20 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(step["env"]["SOURCE"], "${{ steps.identity.outputs.source }}")
         self.assertEqual(step["env"]["EVIDENCE"], "${{ steps.identity.outputs.evidence }}")
 
-    def test_history_dispatch_uses_exact_lane_and_step(self):
+    def test_retired_history_dispatch_cannot_request_a_workflow(self):
         for lane in ("main", "dev"):
             with self.subTest(lane=lane):
-                with patch.dict(os.environ, {"STEP": "step0133"}):
-                    with patch.object(sys, "argv", ["workflow.py", "history", lane]):
-                        with patch.object(workflow, "request_workflow") as request:
+                with patch.object(sys, "argv", ["workflow.py", "history", lane]):
+                    with patch.object(workflow, "request_workflow") as request:
+                        with self.assertRaises(SystemExit):
                             workflow.main()
-                            request.assert_called_once_with(
-                                "history.yml", "main", mode="append",
-                                lane=lane, step="step0133",
-                            )
+                        request.assert_not_called()
+
+    def test_archive_and_primary_do_not_request_website_history(self):
+        root = Path(__file__).resolve().parents[3]
+        config = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        self.assertNotIn("workflow.py history", config)
+        self.assertIn("archive_workflow.py archive accepted-source", config)
 
     def test_downstream_dispatch_failure_is_a_warning(self):
         with patch.dict(os.environ, {"GITHUB_REPOSITORY": "owner/repo"}):

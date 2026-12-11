@@ -13,19 +13,13 @@ def main() -> None:
     """Run one explicitly selected workflow operation."""
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("pages", "history"):
-        command = commands.add_parser(name)
-        command.add_argument("lane", choices=("main", "dev"))
+    command = commands.add_parser("pages")
+    command.add_argument("lane", choices=("main", "dev"))
     commands.add_parser("extended")
     commands.add_parser("module-test")
     args = parser.parse_args()
     if args.command == "pages":
         request_workflow("pages.yml", "main", lane=args.lane)
-    elif args.command == "history":
-        step = os.environ["STEP"]
-        if not re.fullmatch(r"step[0-9]{4}", step):
-            raise ValueError("Invalid history step")
-        request_workflow("history.yml", "main", mode="append", lane=args.lane, step=step)
     elif args.command == "extended":
         request_extended(Path.cwd())
     else:
