@@ -8,7 +8,7 @@ from cbpf.backend.solidcraft.commands.sketch import (
 )
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
-from cbpf.ir.parameter_edits import parameter_references
+from cbpf.ir.parameter import parameter_references
 from cbpf.ir.scalar import (
     FunctionIR,
     ScalarIR,

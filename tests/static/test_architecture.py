@@ -1164,7 +1164,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.configuration",
             "cbpf.ir.extrude",
             "cbpf.ir.operations.history",
-            "cbpf.ir.parameter_edits",
+            "cbpf.ir.parameter",
             "cbpf.ir.scalar",
             "cbpf.ir.shape",
             "cbpf.ir.sheet_metal",
@@ -1173,7 +1173,6 @@ def test_layer_dependencies() -> None:
         },
         "ir/configuration.py": {
             "cbpf.ir.primitives3d.box",
-            "cbpf.ir.parameter_edits",
             "cbpf.ir.sheet_metal",
             "cbpf.ir.operations.history",
             "cbpf.ir.component",
@@ -1185,7 +1184,6 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "frontend/configuration.py": {
-            "cbpf.ir.parameter_edits",
             "cbpf.ir.parameter_units",
             "cbpf.shared.diagnostics",
             "cbpf.ir.sheet_metal",
@@ -1976,6 +1974,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.sketch",
             "cbpf.backend.solidcraft.translators.parameters",
             "cbpf.backend.solidcraft.translators.primitives2d.primitive",
+            "cbpf.ir.parameter",
             "cbpf.ir.scalar",
             "cbpf.ir.sketch",
             "cbpf.shared.diagnostics",

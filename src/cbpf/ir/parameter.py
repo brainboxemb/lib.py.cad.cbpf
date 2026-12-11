@@ -82,6 +82,21 @@ _UNIT_SCALE = {
 }
 
 
+def parameter_references(value: ScalarIR) -> tuple[ParameterIR, ...]:
+    """Collect actual named identities, including dependencies of declarations."""
+    if isinstance(value, ParameterIR):
+        return (value, *parameter_references(value.expression))
+    if isinstance(value, BinaryIR):
+        return (*parameter_references(value.left), *parameter_references(value.right))
+    if isinstance(value, FunctionIR):
+        return tuple(
+            item for arg in value.arguments for item in parameter_references(arg)
+        )
+    if isinstance(value, NegateIR):
+        return parameter_references(value.operand)
+    return ()
+
+
 def unit_role(unit: str) -> str:
     """Map a supported display unit to its canonical dimensional role."""
     if unit in ("mm", "cm", "m", "in", "ft"):

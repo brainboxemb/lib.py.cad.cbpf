@@ -20,8 +20,8 @@ from cbpf.ir.component import JointIR, PlacementIR
 from cbpf.ir.drawing import DrawingIR
 from cbpf.ir.exploded_view import invalid_exploded
 from cbpf.ir.model import ModelIR
-from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.parameter_edits import invalid_edit, parameter_references
+from cbpf.ir.parameter import ParameterIR, parameter_references
+from cbpf.ir.parameter_edits import invalid_edit
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.shared.diagnostics import ForgeError
 

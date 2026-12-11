@@ -165,3 +165,14 @@ combined tree and verified all 1,934 non-tree entries before moving the
 issue branch. No merge or reservation of DEV was requested.
 
 Focused [48765705187](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48765705187), head affde18c, executed the new neutral-IR test. Static checks passed. The nominal and reopened 5.8 mm geometry passed. After changing interference to 0.3 mm, the centerline is correctly at 5.85 mm, but the boundary radii are 0.95, 0.95, 4.9 and 6.8 mm instead of 1, 1, 4.85 and 6.85 mm. The prior consumer failure is independently reproduced on 0.61.0. The width is not driven; automatic location freezes the outer start point. Retained 0.61 command evidence for the existing arc_center_slot example shows creator curve order a1, a3, a2, a4, so the wrapper's width role at curves[1] really targets a cap. Use a width dimension before locate for fixed expressions (including explicit-unit and constant expressions); keep the creator's existing parameter-driven width dimension for expressions referencing parameters. Reuse the neutral parameter reference walker rather than parsing expression strings. Verify the unchanged failing test and all existing curved-slot cases before further changes.
+
+Focused 48766109214 blocked CAD execution at the architecture gate: the
+neutral dependency walker currently lives in parameter_edits.py, which
+is not an allowed dependency of the slot translator. The walker has no
+edit-specific behavior. Move its existing implementation unchanged to
+ir/parameter.py, update the four existing consumers and the slot
+translator, and record the precise neutral module dependencies. Do not
+relax the dependency test or introduce a second walker. This is a bounded
+ownership correction needed to distinguish fixed from parameter-driven
+coordinates and widths. The curved-slot geometry correction still needs
+execution evidence.
