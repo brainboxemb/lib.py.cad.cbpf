@@ -255,3 +255,11 @@ translation rejection is an explicitly reviewed supported-domain change,
 not a removed error check for invalid geometry. Only publish the broader
 API description if the actual tests pass. Overall endpoints must remain
 farther apart than the width, as in the authored constructor.
+
+Focused run [48775328973](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48775328973), head 9e82511f, passed 76 selected CAD cases (all 18 direct/mixed slot cases), 1,397 unit and 475 source integration tests, static gates and eight independent module jobs. Artifact 16518326314 retains the measured models. The shared-axis placement fallback is removed; the three straight-slot API descriptions can now describe mixed coordinates. Overall length remains constrained by the authored valid domain.
+
+### Drawing occurrence inheritance and parameter edit qualification
+
+The 0.61 standard view operation returns a linked pictorial isometric view. In retained baseline artifact 16518326314's predecessor (central-runtime drawing evidence), the front view owns the occurrence assignment, the two projected views inherit it, and the isometric view redundantly sets the same occurrence. Remove the second explicit source assignment, retaining independent view inspections and all body, export, identity and dimension assertions. Check that each of the three derived views inherits the exact front occurrence, even when the isometric style is explicit, and that this survives saved reopen. Keep drawing signatures, placement, tangent policy and export settings unchanged.
+
+The parameter executor already supports a single atomic expression batch, canonical values and failure invalidation. Before changing it, exercise an actual mixed cm/mm batch where length depends on width and width depends on an edit-only cm input; save, reopen and change the driver, checking canonical dimensions, display units, dependencies and measured geometry. This is coverage of existing parameter intent, not a new edit API. Extend the draft selection to include drawing and parameter integration tests; keep the other focused tests. Update the verified polygon and slot API descriptions without changing their signatures.
