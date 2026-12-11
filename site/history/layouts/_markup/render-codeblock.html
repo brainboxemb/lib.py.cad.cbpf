@@ -9,6 +9,11 @@
     <div><pre><code{{ with $lang }} class="language-{{ . }}"{{ end }}>{{ .Inner }}</code></pre></div>
   {{- end -}}
   {{- if or (eq site.Params.highlight.copy.enable nil) (site.Params.highlight.copy.enable) -}}
-    {{- partialCached "components/codeblock-copy-button" (dict "filename" $filename) $filename -}}
+    {{- if or .Attributes .Options -}}
+      {{- partialCached "components/codeblock-copy-button" (dict "filename" $filename) $filename -}}
+    {{- else -}}
+      {{- $copyCode := (T "copyCode") | default "Copy code" -}}
+      <div class="hextra-code-copy-btn-container forge-history-copy"><button type="button" class="hextra-code-copy-btn" title="{{ $copyCode }}" aria-label="{{ $copyCode }}" data-copied-label="{{ (T "copied") | default "Copied!" }}"><div class="hextra-copy-icon"></div><div class="hextra-success-icon"></div></button></div>
+    {{- end -}}
   {{- end -}}
 </div>

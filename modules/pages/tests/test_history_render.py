@@ -267,3 +267,64 @@ def test_history_compact_toc_preserves_heading_links(tmp_path):
 
     assert rendered[0][0] == rendered[1][0]
     assert rendered[1][1] < rendered[0][1]
+
+
+def test_history_copy_button_and_sidebar_keep_reader_controls(tmp_path):
+    if shutil.which("hugo") is None or shutil.which("go") is None:
+        pytest.skip("Actual history rendering requires Hugo and Go")
+    site = Path(__file__).resolve().parents[3] / "site"
+    original = tmp_path / "original-site"
+    shutil.copytree(site, original)
+    (original / "history/layouts/_partials/sidebar.html").unlink()
+    (original / "history/layouts/_markup/render-codeblock.html").unlink()
+    step = "step0114"
+    projection = tmp_path / "projection"
+    root = projection / "content" / step
+    root.mkdir(parents=True)
+    (root / "_index.md").write_text('---\ntitle: "History"\n---\n\nOverview.\n')
+    section = root / "api"
+    section.mkdir()
+    (section / "_index.md").write_text('---\ntitle: "API"\n---\n\nAPI.\n')
+    page = section / "box.md"
+    page.write_text(
+        '---\ntitle: "Box"\n---\n\n## Example\n\n'
+        '```python\nvalue = "<tag> & text"\n\nprint(value)\n```\n'
+    )
+    rendered = []
+    for name, template in (("original", original), ("compact", site)):
+        build = tmp_path / name
+        history_render.render_append(
+            template, projection, build, "dev", {}, _record(step)
+        )
+        output = (build / "public/history" / step / "api/box/index.html").read_text()
+        sidebar = re.search(
+            r'<aside class="hextra-sidebar-container[^"]*".*?</aside>', output, re.S
+        )
+        assert sidebar is not None
+        copy = re.search(
+            r'<div class="hextra-code-copy-btn-container[^"]*".*?</button>\s*</div>',
+            output,
+            re.S,
+        )
+        assert copy is not None
+        assert 'aria-label="Copy code"' in copy[0]
+        assert "hextra-copy-icon" in copy[0] and "hextra-success-icon" in copy[0]
+        assert "hextra-sidebar-active-item" in sidebar[0]
+        assert 'id="example"' in output
+        rendered.append(
+            (
+                re.findall(r'href="([^"]+)"', sidebar[0]),
+                re.findall(r'aria-expanded="([^"]+)"', sidebar[0]),
+                len(sidebar[0].encode("utf-8")),
+                len(copy[0].encode("utf-8")),
+            )
+        )
+        if name == "compact":
+            assert "forge-history-copy" in copy[0]
+            assert 'class="language-python"' in output
+            assert 'history.min.' in output
+            assert list((build / "public/history/css").glob("history.min.*.css"))
+
+    assert rendered[0][:2] == rendered[1][:2]
+    assert rendered[1][2] < rendered[0][2]
+    assert rendered[1][3] < rendered[0][3]

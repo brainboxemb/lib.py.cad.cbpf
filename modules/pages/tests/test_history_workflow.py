@@ -198,9 +198,14 @@ def test_history_workflow_has_single_commands_and_preserves_trust_boundaries():
         for step in jobs["verify-history"]["steps"]
         if "history_verify" in step.get("run", "")
     ]
-    assert len(checks) == 5
+    assert len(checks) == 6
     assert checks[0].endswith("--scratch build/history-proof/main --lane main")
     assert checks[1].endswith("--scratch build/history-proof/dev --lane dev")
     assert checks[2].endswith("--accepted-step step0113")
     assert checks[3].endswith("--legacy-step step0040")
-    assert checks[4].endswith("--shared-step all")
+    assert checks[4].endswith("--shared-step step0137")
+    assert checks[5].endswith("--shared-step all")
+    bulk = jobs["verify-history"]["steps"][-2]
+    assert "github.event_name == 'workflow_dispatch'" in bulk["if"]
+    assert "inputs.mode == 'validate'" in bulk["if"]
+    assert "inputs.step == 'shared-all'" in bulk["if"]

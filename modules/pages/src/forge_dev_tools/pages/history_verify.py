@@ -423,9 +423,7 @@ def verify_shared_inventory(
             continue
         legacy[step] = evidence
         evidence_commits.update((evidence, stable[step]["evidence"]))
-    missing = sorted(
-        sha for sha in evidence_commits if reader.revision(sha) != sha
-    )
+    missing = sorted(sha for sha in evidence_commits if reader.revision(sha) != sha)
     if missing:
         _git(
             repo,
@@ -548,7 +546,9 @@ def main() -> None:
         )
     elif args.shared_step == "all":
         if args.lane != "dev" or not args.repository:
-            parser.error("Complete shared history validation requires dev and repository")
+            parser.error(
+                "Complete shared history validation requires dev and repository"
+            )
         verify_shared_inventory(
             args.root.resolve(),
             args.site.resolve(),

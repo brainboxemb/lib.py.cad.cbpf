@@ -1,0 +1,2 @@
+{{- $historyStyles := resources.Get "css/history.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $historyStyles.RelPermalink }}" integrity="{{ $historyStyles.Data.Integrity }}">
