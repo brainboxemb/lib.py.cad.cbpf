@@ -393,6 +393,33 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
     assert "# Modeling API\n" not in detail
     assert "# Modeling API\n" in (api / "_index.md").read_text()
 
+    historical = tmp_path / "compact-history"
+    write_modeling_pages(historical, data, compact_history_index=True)
+    full_routes = {
+        file.relative_to(api.parent)
+        for file in api.parent.rglob("*.md")
+        if file.relative_to(api.parent).parts[0] in {"api", "cheatsheet"}
+    }
+    assert {file.relative_to(historical) for file in historical.rglob("*.md")} == (
+        full_routes
+    )
+    historical_root = historical / "api/_index.md"
+    root_text = historical_root.read_text()
+    assert "# Modeling API" in root_text
+    assert "## Primitives" in root_text and "## Geometry" in root_text
+    assert "### Cylinder {#primitives-cylinder}" in root_text
+    assert "[Read operation details](primitives/#primitives-cylinder)" in root_text
+    assert "### Axis {#geometry-axis}" in root_text
+    assert "[Read type details](geometry/axis/#geometry-axis)" in root_text
+    assert "### Vector {#geometry-vector}" in root_text
+    assert "[Read type details](geometry/vector/#geometry-vector)" in root_text
+    assert "Cylinder(axis=Axis.Z)" not in root_text
+    assert historical_root.stat().st_size < (api / "_index.md").stat().st_size
+    for route in full_routes - {Path("api/_index.md")}:
+        assert (historical / route).read_bytes() == (
+            api.parent / route
+        ).read_bytes()
+
 
 def test_historical_tree_qualification(tmp_path: Path) -> None:
     subprocess.run(["git", "init", "-b", "main", str(tmp_path)], check=True)
