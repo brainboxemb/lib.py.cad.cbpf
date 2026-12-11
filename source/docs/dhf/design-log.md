@@ -1,50 +1,58 @@
-# Step0138 — SolidCraft 0.61.0 compatibility
+# Step0139 — Feature pattern recovery (Draft)
 
-[Change 0401](changes/0401-s138-solidcraft-061.md), issue #930.
-Maintainer-approved runtime upgrade; first qualify unchanged CBPF source
-and tests. Accepted S137 snapshot a85f37be remains immutable.
+[Change 0404](changes/0404-feature-pattern-recovery.md), issue #939,
+candidate PR #941. S138 remains the last accepted modeling milestone.
+This summary describes the proposed implementation, not an accepted
+release or archive.
 
 ## Design
 
-Pin the released Docker v0.3.14 SolidCraft role, version 0.61.0.
-Keep the existing host path policy, five qualification layers, public API,
-neutral IR and numerical expectations. Diagnose actual compatibility
-failures before changing backend code. Keep the existing public signatures; qualify backend improvements made
-possible by 0.61 within this step.
+Reuse the existing applied-operation identity, receiver history and
+SolidCraft feature-pattern commands. Support immediate chamfer and
+fillet repetition, selected hole/modifier groups in timeline order,
+and feature-instance omission in all four pattern modes. Keep neutral geometry
+and source selection independent of the CAD backend. Preserve
+existing single-source serialization and body-pattern behavior.
+
+Reuse the named operation selector for an unsuppressed Hole and its
+top rim, including after a feature pattern if the original rim
+survives. Retain the exact shared path sketch identity during
+one receiver execution. Do not introduce a coordinate-based
+selection fallback or separate feature-pattern architecture.
 
 ## Production comparison
 
-Pinned SCPF stable 92a32a8d08ae7dd50579a19f72edfaf21c3ce5f9.
-Preserve symbolic parameter relationships and saved-model edits,
-geometry-linked drawing dimensions, standard views, notes and revision
-behavior. No new parity or compatibility claim before qualification.
+Pinned SCPF stable bd9f4a4749c72be115eec78637ebf75667770cb1.
+Preserve existing single-source use and grouped rectangular/circular
+source selection. CBPF also supports its existing independent
+linear/path methods, exact receiver references, rectangular grid
+alignment and initial physical-position suppression. Path groups and
+feature-instance omission are candidate CBPF extensions beyond the
+reviewed production pattern interface. Existing models do not
+require migration; new source sequences and omission need the
+candidate library. Production Forge is unchanged.
 
 ## Limits and deferred work
 
-Straight-slot coordinate-expression lowering, curved-slot width issue #791,
-parameter-driven polygon placement and drawing compatibility are within
-S138. New unrelated drawing operations remain out of scope.
-Do not modify the working catalog clamp's positive four-arc ring profile.
-No backward saved-file compatibility with earlier SolidCraft is claimed.
-Geometric-reference and edge-modifier proposals follow the runtime step.
+Ordinary-solid feature omission is required in all four modes.
+Body and sheet omission remain excluded. See Change 0404 for the
+initial index and saved-edit behavior. Each grouped application must
+produce one feature on the receiver; additive joins retain the
+existing immediate rectangular subset. General cut-edge lineage,
+arbitrary histories, copied bodies, Boss patterns and grouped
+multi-command operations remain outside the qualified scope.
+
+The full-size worktop is an Extended library regression, not
+approval of the catalog's physical bevel dimension or model change.
+Actual consumer adoption remains separate (#939, catalog #286).
 
 ## Qualification
 
-The runtime-only baseline passes all 2,952 JUnit cases and all 26 composition
-rows after correcting the runtime evidence pin. Review of drawing exports
-identified the title-block units cell and linked isometric view inheritance.
-Retain that upstream behavior; clarify the API and extend the existing
-projection verification. Centralize the runtime identity in ci.yml, resolve composition backend
-roles from that configuration, and reject incorrect observed digests
-before CAD execution or evidence acceptance. Final qualification and
-archive acceptance remain separate gates. See Change 0401 for exact runs
-and comparison limits. Ready 48762973919 is an intermediate checkpoint
-(2,964 cases and 26 composition rows); backend work continues in draft.
-Independent test-track integrations need not wait for S138.
-
-Focused backend qualification now covers curved-slot width, all 18 straight-slot
-saved-edit combinations, 12 polygon saved-edit combinations, drawing occurrence
-inheritance and mixed cm/mm parameter batches. The 89 selected CAD cases in
-48776058933 passed with the eight affected module jobs. Exact PNG comparison
-retains both drawing exports. Public API signatures remain unchanged. The full
-current-base qualification is still required before acceptance.
+Draft revision 2996f6ed passed the full primary suite in run
+48809362247: 1,437 unit, 475 source integration, 606 SolidCraft
+and 538 tooling tests, with four affected independent modules.
+The prior worktop witness passed run 48806173550. A later source
+review repaired an additive group eligibility gap and added
+neutral planning and rejection tests; requalify the new revision
+before Ready. No permanent S139 evidence, accepted snapshot or
+catalog version pin exists yet.

@@ -18,3 +18,15 @@ specifications:
       Emit the native rectangular pattern even for one original,
       preserve the exact body or feature source, and retain native
       feature identity and parameter recomputation.
+  - id: BKS-SC-SOLPAT-MODIFIER
+    realizes: [SPEC-SOLPAT-MODIFIER, SPEC-SOLPAT-EDIT]
+    statement: Bind the observed feature identity of one immediate target-bound edge modifier to the requested feature pattern. Do not copy the receiver or include an earlier hole pattern implicitly.
+  - id: BKS-SC-SOLPAT-GROUP
+    realizes: [SPEC-SOLPAT-GROUP, SPEC-SOLPAT-EDIT]
+    statement: Bind the distinct observed feature identities of the selected target-bound operations in native timeline order to one pattern. The grouped scope requires one feature per selected application; multi-command groups fail explicitly. A grouped additive join remains subject to BKS-SC-SOLPAT-ADDITIVE.
+  - id: BKS-SC-SOLPAT-OMISSION
+    realizes: [SPEC-SOLPAT-OMISSION, SPEC-SOLPAT-EDIT]
+    statement: Translate initial positions to original-inclusive SolidCraft copy numbers through the alignment and reversal order, including circular angle sign and path travel order. Use the existing skip field. Let SolidCraft retain the excluded logical steps and omit complete feature groups; do not generate individual copies in Python.
+  - id: BKS-SC-SOLPAT-RIM
+    realizes: [SPEC-SOLPAT-RIM]
+    statement: Use the existing observed operation face provenance and exact adjacent top face to bind the named hole rim. Do not select by fixed coordinates or include unrelated edges.

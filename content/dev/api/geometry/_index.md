@@ -4,9 +4,9 @@ title: "Geometry"
 
 ## Reference {#modeling-api}
 
-Step: **step0138** · Qualification: **passed**
+Step: **step0139** · Qualification: **passed**
 
-Source revision: `ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e`
+Source revision: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -256,6 +256,8 @@ Select edges for modeling operations such as fillet and chamfer. Use the constan
 
 **Adjacent geometry.** Use between, at_start and at_end for shared boundaries or directed segment endpoints. The examples below distinguish original profile segments, named operations, shell surfaces and joined bodies.
 
+**Named holes.** Name an applied through hole with feature and select its top rim using from_operation and Faces.TOP. The original rim can also be selected after a feature pattern if its exact geometry survives. Copies of the rim are not selected implicitly.
+
 **Combining selections.** Use + to combine supported selectors for one operation. An edge selected more than once is used only once. Fixed coordinate-point lists cannot be combined this way.
 
 A selection must resolve to the intended surviving geometry. Missing names, removed geometry and ambiguous boundaries are rejected. The supported cases are shown below; the selectors do not identify arbitrary edges of all possible resulting shapes.
@@ -422,6 +424,16 @@ Select the top boundary of faces created by a named chamfer. The body name does 
 from cbpf import Box, Edges, Faces, FRONT, RIGHT
 body = Box(60, 40, 24).chamfer(4, edges=FRONT + RIGHT, name="outer_corner")
 model = body.chamfer(0.5, edges=Edges.from_operation("outer_corner", faces=(Faces.TOP,)))
+```
+
+Select only the top rim of a named through hole, not the outer plate edges or other holes.
+
+```python
+from cbpf import Box, Edges, Faces, Hole, feature
+plate = Box(80, 60, 10)
+with feature("Bore"):
+    plate = plate + Hole(d=8).on(plate.top)
+model = plate.chamfer(0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,)))
 ```
 
 Select the shared edge between a named chamfer and the surviving side face of a profile segment. Both names must identify adjacent geometry on the same body; stale or ambiguous names are rejected.
