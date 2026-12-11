@@ -1615,6 +1615,7 @@
         {
           "name": "Editable path width and corner radius",
           "file": "examples/parameter_path_radius/model.py",
+          "catalog_category": "parameters-dependencies",
           "expected_file": "examples/parameter_path_radius/expected-ir.yml",
           "code": "from cbpf import Close, Left, Path2D, Right, Start, Up\n\nwidth_mm = 60\nradius_mm = 5\n\nprofile = Path2D(\n    [\n        Start(0, 0, name=\"a\"),\n        Right(width_mm, name=\"bottom\"),\n        Up(20, radius=radius_mm, name=\"right\"),\n        Left(width_mm, name=\"top\"),\n        Close(name=\"left\"),\n    ]\n)\nprofile.extrude(10)\n",
           "expected": {
@@ -1991,6 +1992,7 @@
         {
           "name": "Editable polygon width and corner radius",
           "file": "examples/parameter_polygon_radius/model.py",
+          "catalog_category": "parameters-dependencies",
           "expected_file": "examples/parameter_polygon_radius/expected-ir.yml",
           "code": "from cbpf import Polygon2D\n\nwidth_mm = 60\nradius_mm = 5\n\nprofile = Polygon2D(\n    [\n        (\"a\", (0, 0)),\n        (\"b\", (width_mm, 0, radius_mm)),\n        (\"c\", (width_mm, 20)),\n        (\"d\", (0, 20)),\n    ]\n)\nprofile.extrude(10)\n",
           "expected": {
@@ -4863,6 +4865,7 @@
         {
           "name": "Box with corner origin",
           "file": "examples/anchor_corner/model.py",
+          "catalog_category": "anchors-local-frames",
           "expected_file": "examples/anchor_corner/expected-ir.yml",
           "code": "from cbpf import Anchor, Box\n\nmodel = Box(60, 40, 10, anchor=Anchor.FRONT_BOTTOM_LEFT)\n",
           "expected": {
@@ -4888,6 +4891,7 @@
         {
           "name": "Resize a box from its bottom face",
           "file": "examples/parametric_bottom_box/model.py",
+          "catalog_category": "anchors-local-frames",
           "expected_file": "examples/parametric_bottom_box/expected-ir.yml",
           "code": "from cbpf import BOTTOM, Box\n\nlength_mm = 40.0\nwidth_mm = 30.0\nheight_mm = 10.0\nBox(length_mm, width_mm, height_mm, anchor=BOTTOM)\n",
           "expected": {
@@ -5721,6 +5725,7 @@
         {
           "name": "Horizontal cylinder resting on Z zero",
           "file": "examples/anchored_cylinder/model.py",
+          "catalog_category": "anchors-local-frames",
           "expected_file": "examples/anchored_cylinder/expected-ir.yml",
           "code": "from cbpf import Anchor, Axis, Cylinder\n\nmodel = Cylinder(d=10, h=20, axis=Axis.X, anchor=Anchor.BOTTOM)\n",
           "expected": {
@@ -10443,6 +10448,7 @@
         {
           "name": "Explicit oblique sketch frame",
           "file": "examples/construction_plane/model.py",
+          "catalog_category": "anchors-local-frames",
           "expected_file": "examples/construction_plane/expected-ir.yml",
           "code": "from cbpf import Plane, Rectangle2D, Sketch\n\nwith Sketch(\"Tilted\", plane=Plane.XY, origin=(2, 3, 8), rotation=(0, 45, 0)) as sketch:\n    Rectangle2D(12, 6)\n\nmodel = sketch.extrude(4, name=\"Prism\")\n",
           "expected": {
@@ -19963,6 +19969,7 @@
         {
           "name": "Editable path width and corner radius",
           "file": "examples/parameter_path_radius/model.py",
+          "catalog_category": "parameters-dependencies",
           "expected_file": "examples/parameter_path_radius/expected-ir.yml",
           "code": "from cbpf import Close, Left, Path2D, Right, Start, Up\n\nwidth_mm = 60\nradius_mm = 5\n\nprofile = Path2D(\n    [\n        Start(0, 0, name=\"a\"),\n        Right(width_mm, name=\"bottom\"),\n        Up(20, radius=radius_mm, name=\"right\"),\n        Left(width_mm, name=\"top\"),\n        Close(name=\"left\"),\n    ]\n)\nprofile.extrude(10)\n",
           "expected": {
