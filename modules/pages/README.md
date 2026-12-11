@@ -34,7 +34,7 @@ The input package has the following responsibilities:
 - `test_evidence.py`: resolve claims and retrieve matching qualification
   artifacts for trusted TEST preparation.
 - `example_artifacts.py`: read declared source-to-artifact identities from
-  existing API inventories.
+  existing API inventories; read historical model source and observed results.
 - `modeling.py`: read modeling/specification data, validate its provenance
   and attach available example and verification evidence links.
 - `developer.py`: validate retained developer bundles and read current
@@ -42,7 +42,7 @@ The input package has the following responsibilities:
 
 `content/generator.py` consumes those inputs. The API/specification
 writers, Markdown helpers, site data and test report rendering are
-separate content components. Some historical model and test result
+separate content components. Some historical test result
 selection still lives in the generator. The example catalog derives
 its inventory from existing example definitions and its grouping from
 operation metadata or an authored category. It has no model-name list.
@@ -86,7 +86,7 @@ stages and do not call those commands. Review their retirement after
 the independent pipeline is promoted to MAIN.
 
 The remaining cleanup in `content/generator.py` concerns historical
-model/test results and controlled source-document selection. Preserve
+test results and controlled source-document selection. Preserve
 rendered output and failure behavior, test exact revisions and avoid
 new generic frameworks or empty modules. Development decisions and
 qualification checkpoints for this refactoring are recorded in

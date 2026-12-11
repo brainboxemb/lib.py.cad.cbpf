@@ -1,6 +1,5 @@
 """Generate reader-oriented Markdown from immutable source and evidence."""
 
-import json
 import posixpath
 import re
 from pathlib import Path
@@ -16,7 +15,7 @@ from forge_dev_tools.pages.content.site_data import (
 from forge_dev_tools.pages.content.test_reports import TestReport, coverage_percent
 from forge_dev_tools.pages.git_source import GitSource, blob_link, source_prefix
 from forge_dev_tools.pages.inputs.developer import read_developer_data
-from forge_dev_tools.pages.inputs.example_artifacts import read_example_cases
+from forge_dev_tools.pages.inputs.example_artifacts import read_model_results
 from forge_dev_tools.pages.inputs.modeling import ModelingInputs
 from forge_dev_tools.pages.inputs.qualification import QualificationInputs
 
@@ -615,48 +614,14 @@ class SiteGenerator:
         build: str | None,
         evidence: set[str],
     ) -> list[str]:
-        prefix = f"{step}/examples/"
-        models: dict[str, dict[str, str]] = {}
-        for path in sorted(evidence) if build else []:
-            if path.startswith(prefix):
-                case, separator, artifact = path.removeprefix(prefix).partition("/")
-                if separator:
-                    if case.startswith("stub_"):
-                        case = case.removeprefix("stub_")
-                        artifact = f"stub/{artifact}"
-                    models.setdefault(case, {})[artifact] = path
-
-        sources: dict[str, str] = {}
-        cases = (
-            read_example_cases(self._source, build, step, step, evidence)
-            if build
-            else {}
-        )
-        examples_prefix = f"{source_prefix(step, files)}examples/"
-        for path in sorted(files) if source else []:
-            if path.startswith(examples_prefix) and path.endswith("/model.py"):
-                relative = path.removeprefix(examples_prefix)
-                case = cases.get(
-                    f"examples/{relative}",
-                    relative.removesuffix("model.py").rstrip("/"),
-                )
-                sources[case] = path
-                models.setdefault(case, {})
-
-        if not models:
+        results = read_model_results(self._source, step, source, files, build, evidence)
+        if not results:
             return []
         lines = ["## Model results" if build else "## Model source", ""]
         if source and not build:
             lines.extend(["Current unqualified source.", ""])
-        for case in sorted(
-            models,
-            key=lambda name: (
-                "preview.png" not in models[name],
-                sources.get(name) != f"{examples_prefix}model.py",
-                name,
-            ),
-        ):
-            artifacts = models[case]
+        for result in results:
+            case, artifacts = result.case, result.artifacts
             title = case.replace("_", " ").replace("-", " ").capitalize()
             title = title or "Root model"
             lines.extend([f"### {table_cell(title)}", ""])
@@ -669,9 +634,7 @@ class SiteGenerator:
                     [f"[![{table_cell(title)} — native preview]({url})]({url})", ""]
                 )
             if build and "verification.json" in artifacts:
-                verification = json.loads(
-                    self._source.read(build, artifacts["verification.json"])
-                )
+                verification = result.verification
                 status = table_cell(str(verification.get("result", "unavailable")))
                 observed = verification.get("observed", {})
                 summary = f"Geometry verification: **{status}**."
@@ -688,8 +651,8 @@ class SiteGenerator:
                 lines.extend(["No native geometry verification available.", ""])
 
             links = []
-            if source and case in sources:
-                links.append(f"[Model source]({self._link(source, sources[case])})")
+            if source and result.source_path is not None:
+                links.append(f"[Model source]({self._link(source, result.source_path)})")
             if build:
                 for artifact, label in (
                     ("model.sc", "Native model"),
@@ -708,10 +671,8 @@ class SiteGenerator:
                         )
             if links:
                 lines.extend([" · ".join(links), ""])
-            if source and case in sources:
-                lines.extend(
-                    [code_block(self._source.read(source, sources[case]), "python"), ""]
-                )
+            if result.code is not None:
+                lines.extend([code_block(result.code, "python"), ""])
             log_paths = [
                 (artifact, path)
                 for artifact, path in sorted(artifacts.items())
