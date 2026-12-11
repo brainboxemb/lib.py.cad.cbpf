@@ -231,3 +231,31 @@ source independently instead of guessing its association. Keep existing
 artifact paths and published example routes; do not rewrite evidence,
 change the producer schema or add an example registry. Cover arbitrary
 aliases, missing declarations and ambiguous mapping in focused tests.
+
+## Fifteenth bounded implementation slice — authored example categories
+
+The existing catalog category rules use model source filename prefixes for
+some parameter and anchor examples. Comparison against the S137 build
+inventory shows that removing those patterns changes six classifications.
+Allow an optional catalog_category ID on the existing file-backed example
+declaration in api/modeling. Author the six exceptions there, not in the
+renderer. Other examples continue to use operation-category rules. Merge
+explicit category declarations across repeated references to the same
+source file, rejecting conflicting or unknown IDs. Category metadata is
+presentation only; it must not affect evidence, model execution or routes.
+Old qualified inputs without this field use the operation rules; do not
+retroactively modify their evidence or accepted snapshots. Check the six
+assignments against the observed S137 grouping and exercise arbitrary
+source names, repeated references, missing metadata and invalid categories
+in the existing Hugo test. No public CAD API change or new registry.
+
+## Integration checkpoint 2026-12-11
+
+DEV advanced to 8dc0e4f3 with the independent Stable history completeness
+repair (Change 0400). The previous Pages candidate passed all draft and
+Pages workflows. The new DEV changes conflicted with the extracted history
+record owner. Synchronization 63f9217f keeps the DEV repair, its tests and
+its publication behavior intact; fill_records moves unchanged to the
+existing pure history/records.py owner and the two callers import it there.
+No direct change to DEV, MAIN or published history. Requalify the combined
+candidate, including the stable backfill tests.
