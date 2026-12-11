@@ -3,14 +3,15 @@
 import pytest
 
 from cbpf.backend.solidcraft.commands.combine import CombineCommand
+from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
-from cbpf.ir.shape import BodyPatternIR, BooleanIR, Face, ShapeIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, Face, ShapeIR
 from cbpf.ir.sketch import Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Faces
+from cbpf.shared.geometry import Edges, Faces
 
 
 def test_named_and_direct_pattern_select_same_exact_native_command():
@@ -111,3 +112,53 @@ def test_additive_pattern_binds_one_native_join(kind):
     command = plan[2].command
     assert isinstance(command, PatternCommand)
     assert command.feature_sources == (1,)
+
+
+@pytest.mark.parametrize("kind", ["fillet", "chamfer"])
+@pytest.mark.verifies("VER-SOLPAT-MODIFIER-PLAN", id="TEST-SOLPAT-MODIFIER-PLAN")
+def test_modifier_pattern_binds_exact_feature(kind):
+    """Given: A neutral modifier after a cut pattern on one receiver.
+    When: Plan the rectangular repetition of the exact modifier result.
+    Then: Bind the modifier, not the preceding cut or its pattern.
+    """
+    base = ShapeIR(BoxIR(80, 60, 8))
+    tool = ShapeIR(CylinderIR(6, 20), position=(-20, -15, 0))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    grid = ShapeIR(
+        BodyPatternIR(
+            cut,
+            "rectangular",
+            (2, 2),
+            (40, 30),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            source_step=0,
+        )
+    )
+    applied = ShapeIR(
+        EdgeModifierIR(grid, 0.5, Edges("points", points=((-17, -15, 4),)), kind=kind)
+    )
+    patterned = ShapeIR(
+        BodyPatternIR(
+            applied,
+            "rectangular",
+            (2, 2),
+            (40, 30),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            operation_ref=0,
+        )
+    )
+    plan = ShapeTranslator().translate_shape(patterned)
+    assert len(plan) == 5
+    assert isinstance(plan[3].command, EdgeModifierCommand)
+    assert plan[3].target == 2 and plan[3].tool is None
+    assert plan[3].pattern_source
+    command = plan[4].command
+    assert isinstance(command, PatternCommand)
+    assert plan[4].target == 3
+    assert command.feature_sources == (3,)
