@@ -1,0 +1,88 @@
+# Change 0401 — S138 SolidCraft 0.61.0 compatibility
+
+Issue #930. Maintainer approval on 2026-12-11: open a new step, start
+with the basic runtime upgrade, and defer optional feature extensions.
+Baseline DEV `8d0165964345185735d80102f9eea09f9621813c`, accepted S137 snapshot
+`a85f37be275d3af4dd7a8292c718a80f94101e04`.
+
+## Objective and design impact
+
+Change the qualification runtime from SolidCraft 0.57.0 / Docker v0.3.13
+to SolidCraft 0.61.0 / Docker v0.3.14. First execute the existing library,
+examples and tests unchanged. No intended change to public signatures,
+defaults, supported modeling operations, neutral IR, geometry expectations,
+verification definitions or qualification scope. Existing model authors
+should not need to modify their source. Saved SolidCraft models and
+drawings may use newer file formats; backward compatibility with older
+SolidCraft installations is not claimed.
+
+Keep one root package and the explicit host path policy, including the
+existing managed qualification font directory. Do not edit historical
+snapshots, production SCPF, consumer models or the accepted S137 evidence.
+Only evidence-driven compatibility repairs are in scope. Optional
+simplification and additional capabilities require separate review after
+the unchanged-code baseline.
+
+## Released runtime
+
+[Docker v0.3.14](https://github.com/brainboxemb/docker.cad.solidcraft/releases/tag/v0.3.14)
+was published 2026-12-11 09:31 UTC. Tagged build
+[48754083436](https://github.com/brainboxemb/docker.cad.solidcraft/actions/runs/48754083436)
+passed all three role-image smoke tests. SolidCraft role manifest digest
+`sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947`.
+Tagged versions.env pins 0.61.0; the actual digest and CLI version must
+also be observed in CBPF qualification. Retain the immutable SemVer
+image reference in ci.yml, consistent with the existing runtime policy.
+
+## Production comparison
+
+Pinned SCPF stable revision `92a32a8d08ae7dd50579a19f72edfaf21c3ce5f9`:
+its parameter guidance requires symbolic relationships and saved-model
+edits, and its drawing guidance and frontend/drawings.py expose standard
+views, notes, revision and geometry-linked dimensions. Preserve CBPF's
+existing versions of these contracts; no new parity claim, public API
+extension or deliberate compatibility break. Existing CBPF-only
+capabilities remain governed by their own specifications. The SCPF
+v0.3.14 candidate's sheet-local frame correction, drawing units-cell
+change and separately accepted slot-volume limitation are diagnostic
+leads, not CBPF acceptance exceptions.
+
+## Ordered work and evidence
+
+1. Confirm current DEV, accepted S137 archive, released Docker evidence
+   and production baseline. Document the design before changing the
+   active step. Coordinate with independent Pages and test-track PRs.
+2. On the issue branch only, update the runtime pin and active_step to
+   step0138. Keep the existing five qualification layers and unchanged
+   product source, tests, API and oracles. Run normal candidate
+   qualification, including existing parameter/slot/drawing, saved
+   model, sheet metal and assembly regressions.
+3. Compare the observed test identities, failure diagnostics, runtime
+   digest, geometry and timing with exact prior evidence. If baseline
+   evidence predates the exact DEV tree, distinguish that from an
+   isolated same-source comparison; no speed claim from unlike runs.
+4. Review the actual 0.57/0.61 command schemas and implementation only
+   as needed for compatibility. Investigate upstream #30039 expression
+   coordinates for straight slots, #30160 local sketch frames after
+   reopening, #30346 schema descriptions, and drawing metadata/title
+   block changes. Preserve existing behavior; do not broaden supported
+   input domains or replace working slot construction at this stage.
+5. Diagnose actual failures, add bounded independent regression coverage
+   where needed and document the cause before repair. Preserve numerical
+   oracles, required checks and source ownership. No blind image baseline
+   replacement. Escalate new behavior or material incompatibility.
+6. Qualify the exact current Ready tree, then use the owner-authorized
+   merge policy. Verify permanent evidence and immutable S138 archive.
+   Extended and Pages remain independent. Update CHANGELOG and final
+   retrospective only with accepted results.
+
+## Deferred work
+
+Direct expression-coordinate lowering and simplification of straight
+slots, optional drawing capabilities and further curved-slot research
+(#791) follow the baseline review. The current catalog tube clamp is
+a positive open-ring profile built with four arcs, not a slot-cut
+operation; do not change it during this upgrade. No new public feature
+is part of this initial step.
+
+No CBPF execution on the released runtime is established yet.
