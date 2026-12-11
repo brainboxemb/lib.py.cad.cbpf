@@ -14,6 +14,52 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+### Public API and behavior
+
+- **Changed:** `Shape.linear_pattern()`, `rectangular_pattern()`,
+  `circular_pattern()` and `path_pattern()` accept an immediate
+  fillet or chamfer result as a feature source on corresponding existing
+  edges. A sequence of distinct applied holes, cuts and modifiers repeats
+  the selected operations together in their original order. Each grouped
+  operation must produce one feature on the same body. Existing additive
+  restrictions remain in effect; arbitrary histories, Boss patterns and
+  multi-command groups are not supported.
+- **Added:** `rectangular_pattern(..., suppress=None)` accepts zero-based
+  `(i, j)` positions in the initial grid for an ordinary-solid feature
+  pattern. The original cannot be omitted. An omitted placement remains
+  omitted when its logical offset returns after saved count edits. Body,
+  sheet, linear, circular and path omission are not supported.
+- **Changed:** `Edges.from_operation(name, faces=(Faces.TOP,))` selects
+  the top rim of an unsuppressed named through hole without fixed XYZ
+  edge picks. An intervening feature pattern is supported when the
+  original rim survives; an unrelated bore is not selected.
+
+  ```python
+  from cbpf import Box, Edges, Faces, Hole, feature
+
+  plate = Box(100, 80, 10)
+  hole = Hole(d=8).on(plate.top)
+  with feature("Bore"):
+      plate = plate + hole
+  beveled = plate.chamfer(
+      0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,))
+  )
+  model = beveled.rectangular_pattern(
+      [hole, beveled], count=(3, 3), spacing=20,
+      alignment="center", suppress=[(0, 0)],
+  )
+  ```
+
+  This makes eight beveled holes, with one corner of the grid omitted.
+  Existing single-source models require no migration. The new behavior
+  is in the development candidate, not the stable package release.
+
+### Internal implementation
+
+- **Fixed:** Two path patterns using the same authored path sketch reuse
+  its SolidCraft sketch and curve identities, avoiding a duplicate sketch
+  name when repeating holes and their edge modifiers separately.
+
 ## [Step 0138] - 2026-12-11
 
 ### Public API and behavior

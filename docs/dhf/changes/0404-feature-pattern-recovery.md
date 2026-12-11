@@ -266,3 +266,70 @@ qualification. Add a negative witness for a multi-command composed
 cutter selected alongside a separate modifier. Retain the existing
 singular composed-cutter behavior. No public signature or new geometry
 scope is requested. Requalify the complete candidate after this repair.
+
+## Scope repair and candidate documentation
+
+The grouped additive check is now shared with the single-source
+eligibility check. The three invalid additive cases, the valid
+two-command plan and the rejected multi-command cut are linked to
+VER-SOLPAT-GROUP-SCOPE. The latter two tests are neutral backend-unit
+cases, not additional SolidCraft geometry witnesses. The API text
+now states that additive restrictions also apply to grouped sources.
+The current design log, plan and Unreleased changelog describe the
+candidate without claiming integration or archive acceptance.
+
+## One-dimensional omission proposal — concrete index examples
+
+Source review at SolidCraft 4779e45a:
+[pattern tests](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L5811-L5923)
+cover invalid whole-placement exclusions, canonical step storage,
+undo/redo, and dormant exclusions retained across count reduction
+and restoration for rectangular, circular and path commands.
+[Transform generation](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/doc/src/eval.rs#L23724-L23883)
+shows that a full circle uses angle/count, a partial circle uses
+angle/(count-1), and a closed path wraps successive travel distances.
+The upstream tests were read, not rerun in this session.
+
+Proposed public argument for later review: `suppress: list[int] | None`
+on linear, circular and path feature patterns. The indices describe
+initial positions, not SolidCraft slot numbers. Reject duplicates,
+non-integers (including bool), out-of-range values and the original.
+Keep body and sheet omissions outside this proposal.
+
+| Mode and initial arguments | Ordered public positions | Omitted public index | SolidCraft skip slot |
+| --- | --- | ---: | ---: |
+| Linear, count 5, center | -2, -1, 0, +1, +2 pitch units | 0 | 5 |
+| Linear, count 4, center, reversed | -2, -1, 0, +1 pitch units | 0 | 4 |
+| Circular, count 4, +360 degrees, start | 0, 90, 180, 270 degrees | 2 | 3 |
+| Circular, count 4, -360 degrees, start | -270, -180, -90, 0 degrees | 0 | 4 |
+| Circular, count 5, +120 degrees, center | -60, -30, 0, 30, 60 degrees | 1 | 3 |
+| Path, count 4, pitch 20 mm | 0, 20, 40, 60 mm from seed station | 2 | 3 |
+
+Circular indices sort unwrapped signed angles around the authored
+positive axis; a full circle must not be re-sorted at the angular
+seam. Negative angles invert the order, as does reversal. Path
+indices follow cumulative travel from the seed station, even
+when the physical path wraps across its starting point. The seed
+always survives; it need not have public index zero in centered
+or reversed patterns.
+
+Persist the selected logical placement step when building the
+SolidCraft model. On subsequent saved count or angle/pitch edits,
+do not recompute the omission from the new physical index. Circular
+angles can change with count and extent; this does not promise a
+fixed world angle. A path pitch edit can move a station around a
+turn; this does not promise fixed coordinates. An inactive step
+must become omitted again when the count is restored. A fresh
+Python execution validates indices against its own initial count.
+
+Implementation only after review: reuse existing physical-axis index
+validation and SolidCraft slot translation; map linear to one-axis
+rectangular, circular to signed angular ordering, path to travel
+ordering. Do not copy the persistent exclusion engine into CBPF.
+Use unit tests for the table above, seed rejection and duplicate
+validation; then small SolidCraft fixtures for single-hole and
+hole-plus-modifier groups, count shrink/restore, partial/full circle,
+negative angle, reversal, path turn/seam and saved pitch changes.
+Prove exact surviving stations, independent volumes and reopened
+history. The complete group must disappear, not merely one member.
+Do not add this API or claim measured geometry until approved.
