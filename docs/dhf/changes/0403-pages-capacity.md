@@ -209,3 +209,37 @@ including all TOC link targets and their IDs, and measure the rendered TOC.
 This is a presentation pilot, not migration authorization; confirm actual
 desktop/mobile browser behavior before acceptance. The full-site capacity
 target and historical compatibility requirements remain unchanged.
+
+
+The History run [48785291854](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48785291854)
+passed at `aa9b3047`: 81 tests, the real accepted S113 projection
+and legacy S40 comparison. S113 compact HTML is now 7,946,972 bytes
+(190,095 fewer than the preceding compact render); S40 is 2,729,375
+bytes (94,185 fewer). All 59 S113 routes and exact qualification record,
+and all 26 original S40 routes and IDs, remain covered. This is not a
+full-site measurement or a hosting deployment.
+
+## Read-only cross-lane detail comparison pilot
+
+The published S137 explicit records are identical across lanes. The
+S137 Components and Box specification pages have byte-identical main
+content after excluding the step-navigation element, and every DEV
+HTML ID exists on Stable. The same holds for the S120 Axis detail.
+The S113 legacy DEV Components page has different pinned evidence URLs
+even though the selected evidence subtree is identical. A raw equality
+rule must not silently rewrite those historical URLs.
+
+Extend the existing independent History qualification with a read-only
+S137 comparison. Require equal explicit accepted records before reading
+detail pages, list corresponding HTML routes from the exact published
+tree, and fetch only the selected HTML blobs in one batch using the
+existing evidence transport. Exclude milestone and API root pages from
+duplicate-detail accounting. Classify each DEV detail as compatible
+only when the Stable route exists, the main HTML excluding the known
+step navigation is byte-identical, every DEV HTML ID is retained, and
+its step navigation destinations remain available in the Stable page
+after lane-prefix mapping. Record incompatible routes and gross DEV
+bytes for compatible routes separately. This intentionally conservative
+comparison does not authorize redirects, lane-context changes, legacy
+record migration or publication. Query/fragment behavior and complete
+browser compatibility remain separate acceptance checks.
