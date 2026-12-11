@@ -12,6 +12,7 @@ from forge_dev_tools.pages import history_capacity, history_publish
 from forge_dev_tools.pages.evidence_fetch import prefetch_blobs
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs, stage
 from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.history_compact import compact_plain_code
 from forge_dev_tools.pages.history_projection import (
     prefetch_step_evidence,
     project_accepted_step,
@@ -25,6 +26,7 @@ from forge_dev_tools.pages.history_verify import (
     verify_source_only_history,
 )
 from forge_dev_tools.pages.hosting import _measure_tree
+from forge_dev_tools.pages.link_audit import _Page
 
 _TARGET = "refs/heads/gh-pages"
 
@@ -94,6 +96,7 @@ def verify_corpus(repo: Path, site: Path, repository: str, output: Path) -> None
                         receipt = json.loads(
                             (scratch / "proof.json").read_text(encoding="utf-8")
                         )
+                        receipt["method"] = "projection"
                         rendered = scratch / "render/public"
                         _stage_record(reader, published, prefix, rendered, staged, step)
                     except (
@@ -102,12 +105,25 @@ def verify_corpus(repo: Path, site: Path, repository: str, output: Path) -> None
                         subprocess.CalledProcessError,
                     ) as error:
                         reason = str(error)
-                        results[key] = {"record": record, "retained": reason}
-                        print(f"{key}: retained original: {reason}", flush=True)
-                        continue
+                        try:
+                            receipt = _stage_retained_record(
+                                reader, published, lane, record, staged
+                            )
+                        except ValueError as fallback:
+                            results[key] = {
+                                "record": record,
+                                "retained": reason,
+                                "fallback": str(fallback),
+                            }
+                            print(f"{key}: retained original: {reason}", flush=True)
+                            _checkpoint(output, published, results)
+                            continue
+                        receipt["projection_rejected"] = reason
+                        print(f"{key}: retained-page compaction: {reason}", flush=True)
                     receipts.append(receipt)
                     changed_prefixes.add(prefix)
                     results[key] = receipt
+                    _checkpoint(output, published, results)
                     print(
                         f"{key}: {receipt['old_bytes']:,} -> {receipt['new_bytes']:,} "
                         f"bytes ({receipt['routes']} routes)",
@@ -155,6 +171,12 @@ def verify_corpus(repo: Path, site: Path, repository: str, output: Path) -> None
                 "after_lanes": after_lanes,
                 "replaced": replaced,
                 "retained": len(results) - replaced,
+                "projections": sum(
+                    result.get("method") == "projection" for result in results.values()
+                ),
+                "retained_html": sum(
+                    result.get("method") == "retained-html" for result in results.values()
+                ),
                 "records": results,
                 "changed_paths": changed,
                 "capacity_target_met": after <= 900_000_000,
@@ -172,6 +194,71 @@ def verify_corpus(repo: Path, site: Path, repository: str, output: Path) -> None
         f"tree {candidate}; no publication performed.",
         flush=True,
     )
+
+
+def _checkpoint(output: Path, published: str, results: dict[str, dict]) -> None:
+    """Retain measured per-step progress even if complete composition fails."""
+    (output / "progress.json").write_text(
+        json.dumps(
+            {"published_sha": published, "records": results},
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+
+def _stage_retained_record(
+    reader: GitSource, published: str, lane: str, record: dict, staged: Path
+) -> dict:
+    """Compact original plain code only, preserving all other published content."""
+    step = record["step"]
+    prefix = ("dev/" if lane == "dev" else "") + f"history/{step}/"
+    paths = [path for path in reader.files(published) if path.startswith(prefix)]
+    if not paths:
+        raise ValueError("No published step paths")
+    old_bytes = new_bytes = routes = blocks = 0
+    with TemporaryDirectory(prefix="retained-history-") as directory:
+        root = Path(directory) / "step"
+        root.mkdir()
+        for path in paths:
+            relative = Path(path.removeprefix(prefix))
+            if relative.is_absolute() or ".." in relative.parts:
+                raise ValueError("Unsafe published step path")
+            original = reader.read_bytes(published, path)
+            candidate = original
+            if relative.name == "index.html":
+                routes += 1
+                original_html = original.decode("utf-8")
+                compact, count = compact_plain_code(original_html)
+                blocks += count
+                candidate = compact.encode("utf-8")
+                if count:
+                    previous, reduced = _Page(), _Page()
+                    previous.feed(original_html)
+                    previous.close()
+                    reduced.feed(compact)
+                    reduced.close()
+                    if previous.ids != reduced.ids or previous.links != reduced.links:
+                        raise ValueError("Retained-page fragments or links differ")
+            old_bytes += len(original)
+            new_bytes += len(candidate)
+            target = root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(candidate)
+        if not blocks or new_bytes >= old_bytes:
+            raise ValueError("No safely reducible plain code blocks")
+        shutil.copytree(root, staged / "history" / step)
+    return {
+        "published_sha": published,
+        "lane": lane,
+        "record": record,
+        "method": "retained-html",
+        "old_bytes": old_bytes,
+        "new_bytes": new_bytes,
+        "routes": routes,
+        "code_blocks": blocks,
+    }
 
 
 def _prove_record(

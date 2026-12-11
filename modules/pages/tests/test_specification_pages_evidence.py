@@ -88,8 +88,11 @@ def test_compact_history_links_to_exact_definitions_and_examples(
     assert len(reduced) < len(original)
     detail = (compact / "api/features/_index.md").read_text()
     assert "shell(thickness, *, open=Faces.TOP)" in detail
-    assert "Faces.INNER_BOTTOM" in detail
     assert "{#features-shell}" in detail
+    geometry = (compact / "api/geometry/faces/index.md").read_text()
+    assert "Faces.INNER_BOTTOM" in geometry
+    assert "#### Faces {#geometry-faces}" in reduced
+    assert "../../../api/geometry/faces/#geometry-faces" in reduced
     cheatsheet = (compact / "cheatsheet/index.md").read_text()
     assert "## Examples" in cheatsheet
     assert "../api/features/#features-shell" in cheatsheet

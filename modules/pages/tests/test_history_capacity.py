@@ -79,3 +79,65 @@ def test_candidate_size_counts_each_path_and_new_blob(tmp_path):
     candidate = _git(repo, "rev-parse", f"{new}^{{tree}}")
     inventory = history_capacity._candidate_inventory(repo, candidate, known)
     assert _measure_tree(inventory)[:2] == (11, 3)
+
+
+def test_batch_preserves_explicit_records_and_retains_legacy_identity(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-q")
+    old = tmp_path / "old"
+    for folder in (
+        "history/step0040",
+        "steps/step0040",
+        "history/step0116",
+        "steps/step0116",
+    ):
+        (old / folder).mkdir(parents=True)
+        (old / folder / "index.html").write_text(folder)
+    (old / "index.html").write_text("current")
+    initial = stage(repo, old, None, "initial")
+    legacy = {
+        "step": "step0040",
+        "row": "Scope | unavailable | — | — | —",
+        "legacy": True,
+        "history_tree": _git(repo, "rev-parse", f"{initial}:history/step0040"),
+        "redirect_tree": _git(repo, "rev-parse", f"{initial}:steps/step0040"),
+    }
+    explicit = {
+        "step": "step0116",
+        "snapshot": "a" * 40,
+        "source": "b" * 40,
+        "evidence": "c" * 40,
+        "row": "Scope | passed | 1 | 0 | 0",
+    }
+    (old / "history/.forge-history-records.json").write_text(
+        json.dumps({"step0040": legacy, "step0116": explicit})
+    )
+    parent = stage(repo, old, None, "published")
+    delta = tmp_path / "delta"
+    for step in ("step0040", "step0116"):
+        folder = delta / "history" / step
+        folder.mkdir(parents=True)
+        (folder / "index.html").write_text("smaller")
+    staged = stage(repo, delta, None, "candidate")
+    receipts = [
+        {"record": record, "published_sha": parent}
+        for record in (legacy, explicit)
+    ]
+    candidate = history_capacity._compose_replacements(
+        repo, parent, parent, "main", staged, receipts
+    )
+    records = history_publish.read_history_records(repo, candidate, "main")
+    assert records["step0116"] == explicit
+    assert records["step0040"]["row"] == legacy["row"]
+    assert records["step0040"]["history_tree"] != legacy["history_tree"]
+    assert _git(repo, "rev-parse", f"{candidate}:steps") == _git(
+        repo, "rev-parse", f"{parent}:steps"
+    )
+    migration = json.loads(
+        _git(repo, "show", f"{candidate}:history/.forge-history-migration.json")
+    )
+    assert [row["original_record"] for row in migration["replacements"]] == [
+        legacy,
+        explicit,
+    ]

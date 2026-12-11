@@ -257,7 +257,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python -m forge_dev_tools.pages.history_corpus --root . --site site --repository "$GITHUB_REPOSITORY" --output build/history-corpus
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: history-corpus-capacity
-          path: build/history-corpus/candidate.json
-          if-no-files-found: error
+          path: build/history-corpus/
+          if-no-files-found: warn
