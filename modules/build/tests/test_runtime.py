@@ -159,7 +159,9 @@ def test_failed_version_does_not_populate_cache(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("cached", [False, True])
-def test_digest_mismatch_rejected_before_runtime_evidence(tmp_path, monkeypatch, cached):
+def test_digest_mismatch_rejected_before_runtime_evidence(
+    tmp_path, monkeypatch, cached
+):
     expected = IMAGE.rsplit(":", 1)[0] + "@sha256:" + "a" * 64
     other = IMAGE.rsplit(":", 1)[0] + "@sha256:" + "b" * 64
     evidence = {
