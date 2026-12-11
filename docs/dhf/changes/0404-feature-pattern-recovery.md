@@ -231,3 +231,38 @@ permanent qualification policy. The PR remains Draft until review of
 the proposed API and all acceptance evidence. Catalog changes, permanent
 qualification, archive and separate Extended are still outside this
 request.
+
+## Complete Draft qualification and review — 2026-12-11
+
+[Full primary qualification 48809362247](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48809362247)
+passed on `2996f6ed6a3a3fc65d2b2e995926015269b2ca23` against DEV
+`3f6aeae2196501c79bfe29f46eea8006ca330cd1`. All five layers
+and four affected independent modules (build, documentation,
+verification, Pages) passed. The runner reports 1,437 unit, 475
+source integration, 606 primary SolidCraft and 538 tooling tests.
+The complete primary inventory used four CAD workers; qualification
+took 202.1 s, of which the backend phase took 134.5 s. Eighteen
+of the 624 collected CAD cases were outside the primary inventory.
+This is Draft evidence, not Ready qualification or permanent acceptance.
+
+Review of the group planning path found a scope gap: the singular
+operation-reference path applies the existing immediate rectangular
+additive eligibility predicate, but the grouped path only validates
+feature spans and target ownership. A sequence could therefore bypass
+the declared additive restriction. Preserve the existing predicate for
+every selected additive join in a group, including the requirement that
+the join be immediate, rectangular and a direct cylinder or exact
+face-attached extrusion. Keep all already-qualified hole, cut and
+modifier group paths unchanged. Do not extend additive pattern support
+by inference from command count.
+
+Add neutral backend-unit witnesses for a box join, a non-rectangular
+cylinder join and an earlier cylinder join inside a group; reject these
+at backend translation with the existing unsupported-operation
+diagnostic. Verify that a supported immediate rectangular cylinder
+join can still bind its exact source alongside an earlier direct cut
+in the plan; this is a planning check, not new measured geometry
+qualification. Add a negative witness for a multi-command composed
+cutter selected alongside a separate modifier. Retain the existing
+singular composed-cutter behavior. No public signature or new geometry
+scope is requested. Requalify the complete candidate after this repair.
