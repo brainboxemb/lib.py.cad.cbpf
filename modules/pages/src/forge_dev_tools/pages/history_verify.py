@@ -6,15 +6,17 @@ import re
 import subprocess
 import tomllib
 from collections import Counter
+from html import unescape
 from pathlib import Path
 from time import perf_counter
 from urllib.parse import unquote, urlsplit
 
 from forge_dev_tools.archive import INVESTIGATIONS, PARKED_STEPS
 from forge_dev_tools.pages.content.generator import SiteGenerator
+from forge_dev_tools.pages.content.markdown import table_cell
 from forge_dev_tools.pages.evidence_fetch import evidence_blobs, prefetch_blobs
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs, stage
-from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.git_source import GitSource, blob_link, source_prefix
 from forge_dev_tools.pages.history.records import investigation_row
 from forge_dev_tools.pages.history_bootstrap import bootstrap_index
 from forge_dev_tools.pages.history_projection import (
@@ -304,6 +306,9 @@ def verify_legacy_history(
     _render_steps(site, projection, build, "dev", records, {step})
     folder = build / "public/history" / step
     old_bytes, new_bytes, count = _compare_legacy_routes(reader, parent, prefix, folder)
+    _write_render_proof(
+        scratch, parent, "dev", record, source, evidence, old_bytes, new_bytes, count
+    )
     print(
         f"{step}: legacy source {source}, evidence {evidence}; "
         f"{old_bytes:,} -> {new_bytes:,} bytes, "
@@ -333,9 +338,8 @@ def verify_source_only_history(
         raise ValueError("Expected a published source-only legacy record")
     reader = GitSource(repo)
     prefix = f"history/{step}/"
-    source = _legacy_source_only(
-        reader.read(parent, prefix + "index.html"), repository, step
-    )
+    original = reader.read(parent, prefix + "index.html")
+    source = _legacy_source_only(original, repository, step)
     if reader.revision(source) != source:
         _git(
             repo,
@@ -349,10 +353,14 @@ def verify_source_only_history(
     inputs = QualificationInputs(reader)
     # Legacy standalone archives have no active-step marker. Resolve the
     # published pin through the existing archive register, never a substitute.
-    head = source
+    head: str | None = source
     if inputs.step_source(head, step) != source:
         head = reader.revision("HEAD")
-    if reader.revision(source) != source or inputs.step_source(head, step) != source:
+    if (
+        head is None
+        or reader.revision(source) != source
+        or inputs.step_source(head, step) != source
+    ):
         raise ValueError("Published source-only step identity differs")
     projection = scratch / "projection"
     row = SiteGenerator(reader, repository)._step(
@@ -367,10 +375,20 @@ def verify_source_only_history(
     )
     if row != record["row"]:
         raise ValueError("Compact source-only projection changed the qualification row")
+    source_path = source_prefix(step, set(reader.files(source))) + "examples/model.py"
+    source_url = blob_link(f"https://github.com/{repository}/blob", source, source_path)
+    page = projection / "content" / step / "_index.md"
+    text = page.read_text(encoding="utf-8")
+    page.write_text(
+        _retain_legacy_root_title(original, text, source_url), encoding="utf-8"
+    )
     build = scratch / "render"
     _render_steps(site, projection, build, "main", records, {step})
     folder = build / "public/history" / step
     old_bytes, new_bytes, count = _compare_legacy_routes(reader, parent, prefix, folder)
+    _write_render_proof(
+        scratch, parent, "main", record, source, None, old_bytes, new_bytes, count
+    )
     print(
         f"{step}: Stable source-only {source}; qualification unavailable; "
         f"{old_bytes:,} -> {new_bytes:,} bytes, "
@@ -450,7 +468,7 @@ def verify_shared_inventory(
     reader = GitSource(repo)
     selected, rejected = _shared_candidates(stable, development)
     legacy = {}
-    evidence_commits = set()
+    evidence_commits: set[str] = set()
     for step, kind in selected.items():
         if kind != "legacy":
             continue
@@ -662,7 +680,7 @@ def _shared_rows(
     stable_blobs: dict[str, str],
     dev_blobs: dict[str, str],
 ) -> list[dict]:
-    rows = []
+    rows: list[dict] = []
     for route in sorted(dev_blobs):
         if route not in stable_blobs:
             rows.append({"route": route, "reason": "Stable route missing"})
@@ -758,6 +776,59 @@ def _compare_legacy_routes(
     if new_bytes >= old_bytes:
         raise ValueError("Legacy projection did not reduce the complete step")
     return old_bytes, new_bytes, len(old_routes)
+
+
+def _write_render_proof(
+    scratch: Path,
+    parent: str,
+    lane: str,
+    record: dict,
+    source: str,
+    evidence: str | None,
+    old_bytes: int,
+    new_bytes: int,
+    routes: int,
+) -> None:
+    (scratch / "proof.json").write_text(
+        json.dumps(
+            {
+                "published_sha": parent,
+                "lane": lane,
+                "record": record,
+                "source": source,
+                "evidence": evidence,
+                "old_bytes": old_bytes,
+                "new_bytes": new_bytes,
+                "routes": routes,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+
+def _retain_legacy_root_title(original: str, markdown: str, source_url: str) -> str:
+    """Preserve the published root example label only for its exact source."""
+    pattern = (
+        r'<h3 data-hextra-search-id="([^"]+)">([^<]+)'
+        r'<span[^>]* id="([^"]+)"[^>]*></span>\s*<a[^>]*></a></h3>'
+        r'\s*<p><a href="([^"]+)"[^>]*>Model source</a></p>'
+    )
+    matches = [
+        (fragment, title, identifier)
+        for fragment, title, identifier, href in re.findall(pattern, original)
+        if unescape(href) == source_url
+    ]
+    if not matches:
+        return markdown
+    if len(matches) != 1 or matches[0][0] != matches[0][2]:
+        raise ValueError("Ambiguous published root model heading")
+    title = table_cell(unescape(matches[0][1]))
+    current = f"### Root model\n\n[Model source]({source_url})"
+    if markdown.count(current) != 1:
+        raise ValueError("Compact root model source link differs")
+    return markdown.replace(current, f"### {title}\n\n[Model source]({source_url})")
 
 
 def _legacy_source_only(html: str, repository: str, step: str) -> str:

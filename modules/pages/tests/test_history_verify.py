@@ -5,6 +5,7 @@ import pytest
 from forge_dev_tools.pages.history_verify import (
     _legacy_inputs,
     _legacy_source_only,
+    _retain_legacy_root_title,
     _shared_candidates,
     _shared_detail_reason,
 )
@@ -121,3 +122,20 @@ def test_source_only_recovers_exact_source_without_evidence():
 def test_source_only_rejects_other_or_ambiguous_identity(html):
     with pytest.raises(ValueError, match="source-only"):
         _legacy_source_only(html, "owner/repo", "step0040")
+
+
+def test_legacy_root_title_requires_exact_source_link():
+    url = f"https://github.com/owner/repo/blob/{_SOURCE}/examples/model.py"
+    original = (
+        '<h3 data-hextra-search-id="single-box">Single box'
+        '<span class="anchor" id="single-box"></span>'
+        '<a href="#single-box"></a></h3>'
+        f'<p><a href="{url}">Model source</a></p>'
+    )
+    markdown = f"### Root model\n\n[Model source]({url})"
+    assert _retain_legacy_root_title(original, markdown, url) == (
+        f"### Single box\n\n[Model source]({url})"
+    )
+    assert _retain_legacy_root_title(original, markdown, url + "-other") == markdown
+    with pytest.raises(ValueError, match="source link differs"):
+        _retain_legacy_root_title(original, "Other source", url)

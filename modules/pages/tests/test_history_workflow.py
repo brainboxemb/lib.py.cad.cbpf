@@ -212,6 +212,13 @@ def test_history_workflow_has_single_commands_and_preserves_trust_boundaries():
     assert checks[4].endswith("--source-only-step step0040")
     assert checks[5].endswith("--shared-step step0137")
     assert checks[6].endswith("--shared-step all")
+    capacity = [
+        step["run"]
+        for step in jobs["verify-history"]["steps"]
+        if "history_capacity" in step.get("run", "")
+    ]
+    assert len(capacity) == 1
+    assert capacity[0].endswith("--output build/history-capacity")
     bulk = jobs["verify-history"]["steps"][-3]
     assert "github.event_name == 'workflow_dispatch'" in bulk["if"]
     assert "inputs.mode == 'validate'" in bulk["if"]
