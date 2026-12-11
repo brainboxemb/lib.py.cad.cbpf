@@ -39,12 +39,24 @@ def publish_integrated(repo: Path) -> None:
     previous = revision_step(repo, "HEAD^1")
     if current is None:
         raise ValueError("Integrated revision has no active milestone")
+    branch = os.environ["GITHUB_REF_NAME"]
     accept = current != previous
+    required_snapshot = None
+    if accept and branch == "dev":
+        parents = _git(repo, "show", "-s", "--format=%P", "HEAD").split()
+        if len(parents) == 2 and revision_step(repo, parents[1]) == current:
+            # A synchronized promotion has the old MAIN step as first parent
+            # and the already accepted DEV step as second parent.
+            required_snapshot = _snapshot_ref(repo, f"refs/tags/snapshot/{current}")
+            if required_snapshot is None:
+                raise ValueError("Synchronized DEV milestone has no archived snapshot")
+            accept = False
     evidence = publish(
         repo,
-        os.environ["GITHUB_REF_NAME"],
+        branch,
         os.environ["GITHUB_SHA"],
         accept_step=accept,
+        required_snapshot=required_snapshot,
     )
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
         output.write(f"evidence_sha={evidence}\n")
@@ -53,7 +65,12 @@ def publish_integrated(repo: Path) -> None:
 
 
 def publish(
-    repo: Path, branch: str, source: str, *, accept_step: bool | None = None
+    repo: Path,
+    branch: str,
+    source: str,
+    *,
+    accept_step: bool | None = None,
+    required_snapshot: str | None = None,
 ) -> str:
     """Extend the observed build branch without rewriting any historical step."""
     repo = repo.resolve()
@@ -77,6 +94,8 @@ def publish(
         else None
     )
     frozen = _snapshot_ref(repo, tag_ref) if tag_ref else None
+    if required_snapshot is not None and (not ordinary or frozen != required_snapshot):
+        raise ValueError("Required archived snapshot differs during current publication")
     if parent:
         _git(repo, "fetch", "--depth=1", "--no-tags", "origin", target_ref)
         if _git(repo, "rev-parse", "FETCH_HEAD") != parent:

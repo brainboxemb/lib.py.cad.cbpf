@@ -31,6 +31,9 @@ explicitly requests qualification for MAIN and the synchronized DEV revision.
 The GitHub Actions token used to fast-forward DEV does not trigger a push
 workflow. Each lane retains its own source-bound evidence and publication.
 A moved DEV ref is rejected rather than dispatched as the old promotion.
+When the synchronized promotion introduces an already archived milestone on
+MAIN, DEV publication verifies the existing snapshot and writes current
+evidence only; it does not accept or archive the milestone again.
 Markdown-only merges still skip software qualification; ordinary DEV squash
 merges retain their existing optional adoption path.
 
