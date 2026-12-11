@@ -332,3 +332,16 @@ recorded coverage, preserving sorting, missing-data behavior, evidence
 links and exact history totals. Retain all parser and rendered output
 assertions and add a direct reader test with unrelated and missing files.
 No qualification or publication changes.
+
+## Twentieth implementation slice — controlled source documents
+
+Keep controlled source location rules with the input reader, not the
+landing-page or history Markdown writer. Read project guide and model
+authoring source only at their selected revisions; never read the live
+plan prose into the public projection. Resolve milestone headings from
+the existing README/design-log precedence. Preserve mixed-layout errors,
+legacy paths, link rewriting, navigation, titles and missing-source
+behavior. The independent stable plan link remains a presentation rule.
+Retain existing source and history tests; exercise direct source
+selection and absence without requiring Hugo or CAD. No new document
+registry or change to published routes.
