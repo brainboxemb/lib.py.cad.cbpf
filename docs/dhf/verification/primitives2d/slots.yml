@@ -13,3 +13,17 @@ verifications:
       - The cap centers coincide with the corresponding centerline endpoints.
       - Exactly one closed body has volume 12 times the sum of the 270 degree centerline length times width and the area of a 1 mm radius circle.
       - Only the two authored length parameters appear in the user parameter table; the edit reports no errors.
+  - id: VER-SC-SLOT-DIRECT-EDIT
+    verifies: [BKS-SC-SLOT-DIRECT-EDIT]
+    owner: integration.backend
+    method: >-
+      Extrude all three slot conventions with independently parameter-driven
+      points and either literal or parameter-driven width. Reopen, edit
+      the coordinates through positive and negative values and edit the
+      parameter-driven width.
+    criteria:
+      - One dimensioned draw command and no separate orientation or placement commands.
+      - Both cap centers, radii and tangent-line lengths follow the authored convention at every edit.
+      - The sketch has zero degrees of freedom and no failing constraints; all four boundary identities survive reopening and edits.
+      - One closed body has the analytic stadium area times 5 mm extrusion depth.
+      - The user parameter inventory contains only the two point inputs and the width input when authored; edits report no errors.

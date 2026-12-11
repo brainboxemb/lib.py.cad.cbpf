@@ -7,3 +7,11 @@ specifications:
       The saved sketch retains the authored radius expression, width and sweep.
       Changing the radius input after reopening updates the centerline and
       both boundary arcs without changing cap radii or rotating the profile.
+  - id: BKS-SC-SLOT-DIRECT-EDIT
+    title: Direct parameter-driven slot placement
+    realizes: [SPEC-SLOT-STRAIGHT-EDIT]
+    statement: >-
+      Use the expression-valued points in the SolidCraft slot creator.
+      Drive a literal width explicitly and retain a parameter-driven
+      width without duplicating dimensions. Do not add a separate
+      orientation, length or midpoint constraint to two placed points.

@@ -1,7 +1,10 @@
 schema: 1
 branch: issue/930-step0138-solidcraft-061
 steps: [step0138]
-layers: [static, backend]
+layers: [static, unit, integration, backend]
 library_tests:
   - integration/backend/solidcraft/test_adapter_slot_edits.py
   - native_legacy/test_curved_slots_native.py
+  - native_legacy/test_straight_slots_native.py
+  - native_legacy/test_symbolic_diagonal_slots_native.py
+  - native_legacy/test_slot_family_native.py

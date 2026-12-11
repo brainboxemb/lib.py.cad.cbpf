@@ -77,7 +77,7 @@ def test_symbolic_straight_slot_keeps_endpoint_and_width_dependencies():
 
     Given: An overall-length slot with three named dimension parameters.
     When: Build an extrusion model and translate its slot.
-    Then: Parameter publication, horizontal axis, width and midpoint expressions agree.
+    Then: Both endpoint expressions and width are sent without auxiliary constraints.
     """
     end = Parameter("end_mm", 20)
     y = Parameter("y_mm", 10)
@@ -86,11 +86,18 @@ def test_symbolic_straight_slot_keeps_endpoint_and_width_dependencies():
     model = ModelIR((profile.extrude(5).to_ir(),))
     assert {p.name for p in model.parameters} == {"end_mm", "y_mm", "width_mm"}
     command = StraightSlotTranslator().translate(profile.to_ir())
-    assert command.axis == "horizontal"
-    assert command.midpoint is not None
-    assert command.to_dict()["params"]["params"]["width"] == "width_mm"
-    assert "end_mm" in command.length
-    assert "y_mm" in command.midpoint[1]
+    assert command.to_dict()["params"] == {
+        "command": "sketch.slot.overall",
+        "params": {
+            "p0": [0, "y_mm"],
+            "p1": ["end_mm", "y_mm"],
+            "width": "width_mm",
+            "connect": False,
+        },
+        "dimensions": {},
+        "locate": False,
+    }
+    assert command.finishing_constraints({}) == ()
 
 
 def test_symbolic_diagonal_slot_fails_as_backend_limit():
@@ -111,9 +118,9 @@ def test_fixed_diagonal_symbolic_translation_preserves_native_dimensions(angle):
     """Translate diagonal slots with symbolic placement.
 
     Given: An 80 mm centerline at 30, 45 or 135 degrees and named X/Y offsets.
-    When: Collect and translate the slot and bind its finishing constraints.
-    Then: The original endpoints, length, angle, width, offset expressions
-          and angle/horizontal/vertical constraints agree.
+    When: Collect and translate the slot using the authored position.
+    Then: The two point expressions drive placement and the fixed width is
+          dimensioned without additional angle or location commands.
     """
     x = Parameter("x_mm", 100)
     y = Parameter("y_mm", 120)
@@ -124,16 +131,32 @@ def test_fixed_diagonal_symbolic_translation_preserves_native_dimensions(angle):
     assert intent.p0 == (0, 0)
     assert intent.p1 == end
     command = StraightSlotTranslator().translate(intent)
-    assert command.length == pytest.approx(80)
-    assert command.angle == pytest.approx(angle)
-    assert command.to_dict()["params"]["dimensions"]["width"] == 24
+    assert command.p0 == ("x_mm", "y_mm")
+    assert command.p1 == (f"({end[0]} mm + x_mm)", f"({end[1]} mm + y_mm)")
+    assert command.dimensions == {"width": 24}
+    assert command.to_dict()["params"]["locate"] is False
+    assert command.finishing_constraints({}) == ()
+
+
+def test_mixed_straight_slot_retains_shared_axis_constraints():
+    """Keep the wholly fixed end of a parameter-driven horizontal slot.
+
+    Given: A fixed point and one parameter-driven X coordinate at Y=12.
+    When: Translate the profile.
+    Then: Length and midpoint drive the geometry along the shared axis.
+    """
+    end = Parameter("end_mm", 30)
+    profile = SlotOverall2D((10, 12), (end, 12), 8)
+    command = StraightSlotTranslator().translate(profile.to_ir())
+    assert command.p0 == (10, 12)
+    assert command.p1 == (30, 12)
+    assert command.axis == "horizontal"
+    assert command.dimensions["width"] == 8
+    assert "end_mm" in command.dimensions["length"]
     assert command.midpoint is not None
-    assert "x_mm" in command.midpoint[0]
-    assert "y_mm" in command.midpoint[1]
+    assert "end_mm" in command.midpoint[0]
     constraints = command.finishing_constraints({"centre_line": "l1", "middle": "p1"})
-    angular, horizontal, vertical = [item.to_dict() for item in constraints]
-    assert angular["params"]["entities"] == ["l1", "x"]
-    assert angular["params"]["type"] == "angle"
-    assert angular["params"]["value"] == pytest.approx(angle)
+    alignment, horizontal, vertical = [item.to_dict() for item in constraints]
+    assert alignment["params"] == {"mode": "horizontal", "line": "l1"}
     assert horizontal["params"]["type"] == "horizontal"
     assert vertical["params"]["type"] == "vertical"

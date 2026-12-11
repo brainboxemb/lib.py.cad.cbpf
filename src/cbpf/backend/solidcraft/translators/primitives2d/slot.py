@@ -26,43 +26,32 @@ class StraightSlotTranslator(EntityTranslator[StraightSlot2DIR]):
     geometry_type = StraightSlot2DIR
 
     def translate(self, entity: StraightSlot2DIR) -> SketchStraightSlotCommand:
-        """Use native points as seeds and drive their intended dimensions."""
+        """Use directly placed points when both have parameter dependencies."""
         x, y = entity.position
         a = (add_scalar(entity.p0[0], x), add_scalar(entity.p0[1], y))
         b = (add_scalar(entity.p1[0], x), add_scalar(entity.p1[1], y))
+        width = native_scalar(entity.width)
+        dimensions: dict[str, float | str] = {}
+        if not _has_parameters(entity.width):
+            dimensions["width"] = width
+        if _has_parameters(*a) and _has_parameters(*b):
+            return SketchStraightSlotCommand(
+                entity.construction,
+                (native_scalar(a[0]), native_scalar(a[1])),
+                (native_scalar(b[0]), native_scalar(b[1])),
+                width,
+                dimensions,
+            )
         p0 = (scalar_value(a[0]), scalar_value(a[1]))
         p1 = (scalar_value(b[0]), scalar_value(b[1]))
         multiplier = 2 if entity.construction == "center_point" else 1
-        if not any(isinstance(v, ScalarIR) for v in (*a, *b)):
+        if not _has_parameters(*a, *b):
+            dimensions["length"] = multiplier * math.dist(p0, p1)
             return SketchStraightSlotCommand(
-                entity.construction,
-                p0,
-                p1,
-                native_scalar(entity.width),
-                multiplier * math.dist(p0, p1),
+                entity.construction, p0, p1, width, dimensions
             )
-        if not any(isinstance(v, ScalarIR) for v in (*entity.p0, *entity.p1)):
-            x0, y0 = (scalar_value(v) for v in entity.p0)
-            x1, y1 = (scalar_value(v) for v in entity.p1)
-            dx, dy = x1 - x0, y1 - y0
-            if dx != 0 and dy != 0:
-                middle = (
-                    a
-                    if entity.construction == "center_point"
-                    else (
-                        add_scalar((x0 + x1) / 2, x),
-                        add_scalar((y0 + y1) / 2, y),
-                    )
-                )
-                return SketchStraightSlotCommand(
-                    entity.construction,
-                    p0,
-                    p1,
-                    native_scalar(entity.width),
-                    multiplier * math.hypot(dx, dy),
-                    (native_scalar(middle[0]), native_scalar(middle[1])),
-                    angle=math.degrees(math.atan2(dy, dx)) % 180,
-                )
+        # A wholly fixed point is not placed by the SolidCraft creator.
+        # Keep the qualified shared-axis construction for mixed endpoints.
         if a[1] == b[1] and p0[0] != p1[0]:
             index, axis = 0, "horizontal"
         elif a[0] == b[0] and p0[1] != p1[1]:
@@ -70,8 +59,8 @@ class StraightSlotTranslator(EntityTranslator[StraightSlot2DIR]):
         else:
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
-                "Symbolic straight slot endpoints require a shared horizontal "
-                "or vertical coordinate expression.",
+                "Mixed fixed and parameter-driven slot endpoints require a "
+                "shared horizontal or vertical coordinate.",
                 "backend_translation",
             )
         delta = add_scalar(b[index], scale_scalar(a[index], -1))
@@ -86,16 +75,16 @@ class StraightSlotTranslator(EntityTranslator[StraightSlot2DIR]):
                 scale_scalar(add_scalar(a[1], b[1]), 0.5),
             )
         )
+        dimensions["length"] = native_scalar(scale_scalar(length, multiplier))
         return SketchStraightSlotCommand(
             entity.construction,
             p0,
             p1,
-            native_scalar(entity.width),
-            native_scalar(scale_scalar(length, multiplier)),
+            width,
+            dimensions,
             (native_scalar(middle[0]), native_scalar(middle[1])),
             axis,
         )
-
 
 class CurvedSlotTranslator(EntityTranslator[CurvedSlot2DIR]):
     """Lower fixed centreline points or an associative axial radius and sweep."""
@@ -160,9 +149,7 @@ class CurvedSlotTranslator(EntityTranslator[CurvedSlot2DIR]):
         width = native_scalar(entity.width)
         # SolidCraft only drives creator widths that reference parameters.
         # Dimension a fixed width before locating the remaining sketch points.
-        if not isinstance(entity.width, ScalarIR) or not parameter_references(
-            entity.width
-        ):
+        if not _has_parameters(entity.width):
             dimensions["width"] = width
         return SketchCurvedSlotCommand(
             kind,
@@ -171,6 +158,13 @@ class CurvedSlotTranslator(EntityTranslator[CurvedSlot2DIR]):
             dimensions,
             seed_sweep,
         )
+
+
+def _has_parameters(*values: float | ScalarIR) -> bool:
+    return any(
+        isinstance(value, ScalarIR) and parameter_references(value)
+        for value in values
+    )
 
 
 def _unsupported_curved_slot() -> ForgeError:
