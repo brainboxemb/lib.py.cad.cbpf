@@ -23,9 +23,7 @@ def native_grid_skips(
 def _axis_slots(count: int, alignment: str, reversed: bool) -> tuple[int, ...]:
     """Match SolidCraft PatternAlignment::multiplier, original slot zero."""
     if alignment == "center":
-        offsets = [
-            (i + 1) // 2 if i % 2 else -(i // 2) for i in range(count)
-        ]
+        offsets = [(i + 1) // 2 if i % 2 else -(i // 2) for i in range(count)]
     else:
         sign = 1 if alignment == "start" else -1
         offsets = [sign * i for i in range(count)]

@@ -239,11 +239,18 @@ plate = plate.rectangular_pattern(
 )
 """
     design = output / "model.sc"
-    values = {"columns_count": 4, "rows_count": 3, "pitch_x_mm": 12, "pitch_y_mm": 15}
+    values = {
+        "columns_count": 4,
+        "rows_count": 3,
+        "pitch_x_mm": 12,
+        "pitch_y_mm": 15,
+    }
     with forge_session(output, command) as (forge, backend):
         model = forge.load_model(source, filename="omitted_grid.py")
         (root,) = model.objects
-        assert root.geometry.to_dict()["suppress"] == [list(i) for i in layout["indices"]]
+        assert root.geometry.to_dict()["suppress"] == [
+            list(i) for i in layout["indices"]
+        ]
         forge.execute(model)
         commands = [c.to_dict() for c in backend.last_commands]
         (pattern,) = [
@@ -304,7 +311,8 @@ def _verify_omitted_grid(forge, backend, query, layout, values, grouped):
     )
     faces = query(backend, "model.faces", {"body": body.name})["faces"]
     bores = [
-        f for f in faces
+        f
+        for f in faces
         if f.get("cylinder") and f["cylinder"]["radius"] == pytest.approx(3)
     ]
     assert len(bores) == len(centers)

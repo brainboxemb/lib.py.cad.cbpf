@@ -3,7 +3,10 @@
 import math
 
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
-from cbpf.backend.solidcraft.pattern_alignment import native_alignment, native_grid_skips
+from cbpf.backend.solidcraft.pattern_alignment import (
+    native_alignment,
+    native_grid_skips,
+)
 from cbpf.backend.solidcraft.pattern_sources import is_immediate_feature_pattern
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.plan import (

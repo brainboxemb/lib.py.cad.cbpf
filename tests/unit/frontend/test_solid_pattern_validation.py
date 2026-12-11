@@ -98,14 +98,20 @@ def test_feature_grid_cannot_omit_original(alignment, reverse, original):
     plate = base + hole
     with pytest.raises(ForgeError, match="original seed") as caught:
         plate.rectangular_pattern(
-            hole, count=(4, 3), spacing=12, alignment=alignment,
-            reversed=reverse, suppress=[original],
+            hole,
+            count=(4, 3),
+            spacing=12,
+            alignment=alignment,
+            reversed=reverse,
+            suppress=[original],
         )
     assert caught.value.code == "INVALID_SHAPE_PATTERN"
     assert caught.value.phase == "model_definition"
 
 
-@pytest.mark.parametrize("indices", [[(1, 1), (1, 1)], [(4, 1)], [(-1, 0)], [(True, 1)]])
+@pytest.mark.parametrize(
+    "indices", [[(1, 1), (1, 1)], [(4, 1)], [(-1, 0)], [(True, 1)]]
+)
 def test_feature_grid_rejects_invalid_indices(indices):
     """Given: An applied hole on a 4 by 3 grid.
     When: Specify duplicate, outside or non-integer physical indices.
