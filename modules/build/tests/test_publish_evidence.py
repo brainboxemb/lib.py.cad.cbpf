@@ -300,17 +300,37 @@ def test_synchronized_promotion_publishes_current_without_reaccepting(
     evidence = publish(repo, "dev", accepted, accept_step=True)
     frozen_tree = _git(origin, "rev-parse", f"{evidence}:step0002")
     snapshot = _git(
-        seed, "commit-tree", f"{accepted}^{{tree}}",
-        "-p", previous, "-p", accepted, "-m", "Archive step0002",
+        seed,
+        "commit-tree",
+        f"{accepted}^{{tree}}",
+        "-p",
+        previous,
+        "-p",
+        accepted,
+        "-m",
+        "Archive step0002",
     )
     if archived:
         _git(seed, "tag", "snapshot/step0002", snapshot)
         _git(seed, "push", "origin", "refs/tags/snapshot/step0002")
     promotion = _git(
-        seed, "commit-tree", f"{accepted}^{{tree}}",
-        "-p", old_main, "-p", accepted, "-m", "Promote accepted DEV to MAIN",
+        seed,
+        "commit-tree",
+        f"{accepted}^{{tree}}",
+        "-p",
+        old_main,
+        "-p",
+        accepted,
+        "-m",
+        "Promote accepted DEV to MAIN",
     )
-    _git(seed, "push", "origin", f"{promotion}:main", f"{promotion}:dev")
+    _git(
+        seed,
+        "push",
+        "origin",
+        f"{promotion}:refs/heads/main",
+        f"{promotion}:refs/heads/dev",
+    )
     _git(repo, "fetch", "--depth=2", "origin", "dev")
     _git(repo, "merge", "--ff-only", "FETCH_HEAD")
     prepare(promotion)
