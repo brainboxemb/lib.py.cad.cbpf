@@ -11,7 +11,9 @@ specifications:
     title: Direct parameter-driven slot placement
     realizes: [SPEC-SLOT-STRAIGHT-EDIT]
     statement: >-
-      Use the expression-valued points in the SolidCraft slot creator.
+      Use expression-valued cap centers or midpoint and cap center in the
+      SolidCraft slot creator. For overall ends, derive the cap centers
+      from the signed direction and half width before creating the slot.
       Drive a literal width explicitly and retain a parameter-driven
       width without duplicating dimensions. Do not add a separate
       orientation, length or midpoint constraint to two placed points.

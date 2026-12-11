@@ -7,7 +7,6 @@ from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
 from cbpf.ir.scalar import BinaryIR, LiteralIR, ScalarIR
 from cbpf.ir.sketch import RegularPolygon2DIR
-from cbpf.shared.diagnostics import ForgeError
 
 
 class RegularPolygonTranslator(EntityTranslator[RegularPolygon2DIR]):
@@ -18,12 +17,6 @@ class RegularPolygonTranslator(EntityTranslator[RegularPolygon2DIR]):
     def translate(self, entity: RegularPolygon2DIR) -> SketchRegularPolygonCommand:
         """Convert opposing corner diameter without freezing size parameters."""
         x, y = entity.position
-        if isinstance(x, ScalarIR) or isinstance(y, ScalarIR):
-            raise ForgeError(
-                "BACKEND_UNSUPPORTED_OPERATION",
-                "Native polygon center requires literal coordinates.",
-                "backend_translation",
-            )
         flats = entity.across_flats
         if flats is None:
             corners = entity.across_corners
@@ -34,4 +27,6 @@ class RegularPolygonTranslator(EntityTranslator[RegularPolygon2DIR]):
                 if isinstance(corners, ScalarIR)
                 else factor * corners
             )
-        return SketchRegularPolygonCommand((x, y), native_scalar(flats), entity.sides)
+        return SketchRegularPolygonCommand(
+            (native_scalar(x), native_scalar(y)), native_scalar(flats), entity.sides
+        )

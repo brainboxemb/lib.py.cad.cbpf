@@ -14,7 +14,13 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
-- SolidCraft runtime candidate upgraded to 0.61.0. No new modeling API.
+- Fixed curved-slot width after parameter-driven radius edits. Straight-slot
+  defining points can change direction independently when both depend on
+  parameters, with the original three size conventions and width retained.
+  Mixed fixed and editable points still require a shared horizontal or
+  vertical coordinate.
+
+- SolidCraft runtime candidate upgraded to 0.61.0. Existing modeling signatures are retained.
   New full drawing title blocks include the units; a standard isometric
   view inherits an explicitly set tangent-edge preference from its linked
   front view when its own setting is omitted. Existing saved-file

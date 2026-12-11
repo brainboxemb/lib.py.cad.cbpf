@@ -212,9 +212,9 @@ class SketchEllipseCommand(SketchEntityCommand):
 
 @dataclass(frozen=True)
 class SketchRegularPolygonCommand(SketchEntityCommand):
-    """Draw native equal straight sides around a construction support circle."""
+    """Draw equal straight sides around a construction support circle."""
 
-    center: tuple[float, float]
+    center: tuple[float | str, float | str]
     diameter: float | str
     sides: int
 
