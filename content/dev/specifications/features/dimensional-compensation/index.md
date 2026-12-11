@@ -7,7 +7,7 @@ excludeSearch: true
 
 Define a reusable dimensional correction per affected side.
 
-Snapshot **step0137** · passed
+Snapshot **step0137** · passed (adopted)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -23,9 +23,9 @@ PRINT = Compensation(fixed=0.1)
 Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/preview.png)
 
 ## Expected behavior
 
@@ -44,9 +44,9 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
 
 Snapshot: **step0137**
 
-Qualified source: `eef5711ca9c4fbabf509f3fd089042575a4735ad`
+Qualified source: `baad72d8a62ee4a0f1914187513fd92164027bba`
 
-Qualification: **passed**
+Qualification: **passed (adopted)**
 
 ### Parameters
 
@@ -107,10 +107,10 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/api-examples/parameters.compensation/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/api-examples/parameters.compensation/1.json)
 
 #### grow {#parameters-grow}
 
@@ -166,10 +166,10 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/api-examples/parameters.grow/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/api-examples/parameters.grow/1.json)
 
 #### shrink {#parameters-shrink}
 
@@ -225,10 +225,10 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/dimensional_compensation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/api-examples/parameters.shrink/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/dimensional_compensation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/api-examples/parameters.shrink/1.json)
 
 ### Components
 
@@ -302,10 +302,10 @@ model = PrintedPin()
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/component_properties/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/component_properties/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/component_properties/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/api-examples/components.component-properties/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/component_properties/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/component_properties/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/component_properties/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/api-examples/components.component-properties/1.json)
 
 #### component {#components-decorator}
 
@@ -430,13 +430,13 @@ right = RedPart.instance().at(x=40)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/component_decorator/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/component_decorator/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/component_decorator/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/stub_component_decorator/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/api-examples/components.decorator/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/api-examples/components.decorator/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/api-examples/components.decorator/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/component_decorator/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/component_decorator/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/component_decorator/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/stub_component_decorator/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/api-examples/components.decorator/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/api-examples/components.decorator/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/api-examples/components.decorator/3.json)
 
 
 {{< /forge-details >}}
@@ -455,9 +455,9 @@ Realizes: [`SPEC-COMPENSATION-DEPENDENCIES`](#spec-compensation-dependencies)
 
 **11 verification obligations** · 4 functional specifications · 1 backend specifications
 
-Snapshot: **step0137** · Qualification: **passed**
+Snapshot: **step0137** · Qualification: **passed (adopted)**
 
-Qualified source: `eef5711ca9c4fbabf509f3fd089042575a4735ad`
+Qualified source: `baad72d8a62ee4a0f1914187513fd92164027bba`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -480,24 +480,24 @@ Verifies: [`SPEC-COMPENSATION-ARITHMETIC`](#spec-compensation-arithmetic), `para
 
 Owner: unit.frontend
 
-Test: **[TEST-COMPENSATION-ARITHMETIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/unit/frontend/test_compensation.py#L32)**
+Test: **[TEST-COMPENSATION-ARITHMETIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/unit/frontend/test_compensation.py#L32)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;0-0.1-2-0.2--0.2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;10--0.1-1-9.9-10.1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;10-policy0-2-10-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;10-policy1-2-10.2-9.8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;10-policy10-2-10.4-9.6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;10-policy4-2-10.3-9.7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;10-policy9-2-10.1-9.9&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;100-policy11-2-100.6-99.4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;100-policy2-2-101-99&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;100-policy7-2-100.4-99.6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;20-policy3-1-20.2-19.8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;30-policy5-2-30.3-29.7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;40-policy6-2-40.4-39.6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;40-policy8-2-40.4-39.6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;0-0.1-2-0.2--0.2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;10--0.1-1-9.9-10.1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;10-policy0-2-10-10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;10-policy1-2-10.2-9.8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;10-policy10-2-10.4-9.6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;10-policy4-2-10.3-9.7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;10-policy9-2-10.1-9.9&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;100-policy11-2-100.6-99.4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;100-policy2-2-101-99&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;100-policy7-2-100.4-99.6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;20-policy3-1-20.2-19.8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;30-policy5-2-30.3-29.7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;40-policy6-2-40.4-39.6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_compensation_arithmetic&#91;40-policy8-2-40.4-39.6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -515,38 +515,38 @@ Verifies: [`SPEC-COMPENSATION-ARITHMETIC`](#spec-compensation-arithmetic)
 
 Owner: unit.frontend
 
-Test: **[TEST-COMPENSATION-POLICY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/unit/frontend/test_compensation.py#L54)**
+Test: **[TEST-COMPENSATION-POLICY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/unit/frontend/test_compensation.py#L54)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_compensation.py::test_invalid_policy&#91;kwargs0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_policy&#91;kwargs1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_policy&#91;kwargs2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_policy&#91;kwargs3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_policy&#91;kwargs4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_policy&#91;kwargs5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_policy&#91;kwargs6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_policy&#91;kwargs0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_policy&#91;kwargs1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_policy&#91;kwargs2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_policy&#91;kwargs3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_policy&#91;kwargs4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_policy&#91;kwargs5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_policy&#91;kwargs6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
 
-Test: **[TEST-COMPENSATION-FACES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/unit/frontend/test_compensation.py#L65)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/unit/frontend/test_compensation.py::test_invalid_faces&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_faces&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_faces&#91;1.0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_faces&#91;2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_faces&#91;3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_faces&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-
-Test: **[TEST-COMPENSATION-SCALAR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/unit/frontend/test_compensation.py#L78)**
+Test: **[TEST-COMPENSATION-FACES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/unit/frontend/test_compensation.py#L65)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_compensation.py::test_invalid_scalar&#91;10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_scalar&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_scalar&#91;inf&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_scalar&#91;nan&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_compensation.py::test_invalid_scalar&#91;value4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_faces&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_faces&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_faces&#91;1.0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_faces&#91;2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_faces&#91;3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_faces&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+
+Test: **[TEST-COMPENSATION-SCALAR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/unit/frontend/test_compensation.py#L78)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/frontend/test_compensation.py::test_invalid_scalar&#91;10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_scalar&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_scalar&#91;inf&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_scalar&#91;nan&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_invalid_scalar&#91;value4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -565,11 +565,11 @@ Verifies: [`SPEC-COMPENSATION-DEPENDENCIES`](#spec-compensation-dependencies)
 
 Owner: unit.frontend
 
-Test: **[TEST-COMPENSATION-DEPENDENCIES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/unit/frontend/test_compensation.py#L105)**
+Test: **[TEST-COMPENSATION-DEPENDENCIES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/unit/frontend/test_compensation.py#L105)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_compensation.py::test_symbolic_policy_and_explicit_scalar_keep_dependencies | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_compensation.py::test_symbolic_policy_and_explicit_scalar_keep_dependencies | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -587,11 +587,11 @@ Verifies: [`BKS-SC-COMPENSATION`](#bks-sc-compensation)
 
 Owner: unit.backend
 
-Test: **[TEST-COMPENSATION-LOWERING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/unit/backend/test_compensation_lowering.py#L11)**
+Test: **[TEST-COMPENSATION-LOWERING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/unit/backend/test_compensation_lowering.py#L11)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_compensation_lowering.py::test_bounded_compensation_native_expression | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/unit.xml) |
+| tests/unit/backend/test_compensation_lowering.py::test_bounded_compensation_native_expression | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -609,11 +609,11 @@ Verifies: [`SPEC-COMPENSATION-DEPENDENCIES`](#spec-compensation-dependencies)
 
 Owner: integration.source
 
-Test: **[TEST-COMPENSATION-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/integration/source/test_compensation_source.py#L14)**
+Test: **[TEST-COMPENSATION-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/integration/source/test_compensation_source.py#L14)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_compensation_source.py::test_compensation_example_preserves_exact_ir | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/integration.xml) |
+| tests/integration/source/test_compensation_source.py::test_compensation_example_preserves_exact_ir | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -634,11 +634,11 @@ Verifies: [`SPEC-COMPENSATION-DEPENDENCIES`](#spec-compensation-dependencies), [
 
 Owner: integration.forge
 
-Test: **[TEST-COMPENSATION-SC-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/integration/forge/test_compensation_native.py#L13)**
+Test: **[TEST-COMPENSATION-SC-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/integration/forge/test_compensation_native.py#L13)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_compensation_native.py::test_compensation_native_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_compensation_native.py::test_compensation_native_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -659,49 +659,49 @@ Verifies: [`SPEC-COMPENSATION-PROPERTIES`](#spec-compensation-properties), `comp
 
 Owner: integration.source
 
-Test: **[TEST-COMPENSATION-PROPERTIES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/integration/source/test_component_properties_source.py#L25)**
+Test: **[TEST-COMPENSATION-PROPERTIES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/integration/source/test_component_properties_source.py#L25)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_component_properties_source.py::test_component_property_profile | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/integration.xml) |
+| tests/integration/source/test_component_properties_source.py::test_component_property_profile | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/integration.xml) |
 
-Test: **[TEST-PROFILE-IDENTITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/integration/source/test_component_properties_source.py#L36)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/integration/source/test_component_properties_source.py::test_variant_identity_and_full_replacement | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/integration.xml) |
-
-Test: **[TEST-PROFILE-ROOT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/integration/source/test_component_properties_source.py#L83)**
+Test: **[TEST-PROFILE-IDENTITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/integration/source/test_component_properties_source.py#L36)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_component_properties_source.py::test_direct_variant_root&#91;PRINTED = Pin.with_compensation(Compensation(fixed=0.1))\nmodel = PRINTED()&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/integration.xml) |
-| tests/integration/source/test_component_properties_source.py::test_direct_variant_root&#91;model = Pin.with_compensation(Compensation(fixed=0.1))()&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/integration.xml) |
-| tests/integration/source/test_component_properties_source.py::test_direct_variant_root&#91;model = Pin.with_compensation(Compensation(fixed=0.1)).instance()&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/integration.xml) |
+| tests/integration/source/test_component_properties_source.py::test_variant_identity_and_full_replacement | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/integration.xml) |
 
-Test: **[TEST-PROFILE-LEGACY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/integration/source/test_component_properties_source.py#L93)**
+Test: **[TEST-PROFILE-ROOT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/integration/source/test_component_properties_source.py#L83)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_component_properties_source.py::test_legacy_properties_and_non_opted_in_rejection | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/integration.xml) |
+| tests/integration/source/test_component_properties_source.py::test_direct_variant_root&#91;PRINTED = Pin.with_compensation(Compensation(fixed=0.1))\nmodel = PRINTED()&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/integration.xml) |
+| tests/integration/source/test_component_properties_source.py::test_direct_variant_root&#91;model = Pin.with_compensation(Compensation(fixed=0.1))()&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/integration.xml) |
+| tests/integration/source/test_component_properties_source.py::test_direct_variant_root&#91;model = Pin.with_compensation(Compensation(fixed=0.1)).instance()&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/integration.xml) |
 
-Test: **[TEST-PROFILE-CHILD](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/integration/source/test_component_properties_source.py#L116)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/integration/source/test_component_properties_source.py::test_child_does_not_inherit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/integration.xml) |
-
-Test: **[TEST-PROFILE-CONSTRUCTOR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/integration/source/test_component_properties_source.py#L138)**
+Test: **[TEST-PROFILE-LEGACY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/integration/source/test_component_properties_source.py#L93)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_component_properties_source.py::test_constructor_profile_defaults_and_selection | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/integration.xml) |
+| tests/integration/source/test_component_properties_source.py::test_legacy_properties_and_non_opted_in_rejection | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/integration.xml) |
 
-Test: **[TEST-PROFILE-SHADOW](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/integration/source/test_component_properties_source.py#L166)**
+Test: **[TEST-PROFILE-CHILD](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/integration/source/test_component_properties_source.py#L116)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_component_properties_source.py::test_constructor_cannot_shadow_typed_profile | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/tests/integration.xml) |
+| tests/integration/source/test_component_properties_source.py::test_child_does_not_inherit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/integration.xml) |
+
+Test: **[TEST-PROFILE-CONSTRUCTOR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/integration/source/test_component_properties_source.py#L138)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/source/test_component_properties_source.py::test_constructor_profile_defaults_and_selection | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/integration.xml) |
+
+Test: **[TEST-PROFILE-SHADOW](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/integration/source/test_component_properties_source.py#L166)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/source/test_component_properties_source.py::test_constructor_cannot_shadow_typed_profile | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -721,11 +721,11 @@ Verifies: [`SPEC-COMPENSATION-PROPERTIES`](#spec-compensation-properties), [`BKS
 
 Owner: integration.forge
 
-Test: **[TEST-COMPENSATION-PROPERTIES-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/integration/forge/test_compensation_native.py#L73)**
+Test: **[TEST-COMPENSATION-PROPERTIES-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/integration/forge/test_compensation_native.py#L73)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_compensation_native.py::test_component_profile_native | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_compensation_native.py::test_component_profile_native | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -745,11 +745,11 @@ Verifies: [`SPEC-COMPENSATION-APPLICATION`](#spec-compensation-application), [`B
 
 Owner: integration.forge
 
-Test: **[TEST-COMPENSATION-PIN-SOCKET](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/integration/forge/test_compensation_native.py#L126)**
+Test: **[TEST-COMPENSATION-PIN-SOCKET](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/integration/forge/test_compensation_native.py#L126)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_compensation_native.py::test_pin_socket_clearance | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_compensation_native.py::test_pin_socket_clearance | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -769,11 +769,11 @@ Verifies: [`SPEC-COMPENSATION-APPLICATION`](#spec-compensation-application), [`B
 
 Owner: integration.forge
 
-Test: **[TEST-COMPENSATION-DOVETAIL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/integration/forge/test_compensation_native.py#L165)**
+Test: **[TEST-COMPENSATION-DOVETAIL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/integration/forge/test_compensation_native.py#L165)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_compensation_native.py::test_dovetail_perpendicular_clearance | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_compensation_native.py::test_dovetail_perpendicular_clearance | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -791,11 +791,11 @@ Verifies: [`SPEC-COMPENSATION-DEPENDENCIES`](#spec-compensation-dependencies), [
 
 Owner: integration.forge
 
-Test: **[TEST-COMPENSATION-INVALID-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/tests/integration/forge/test_compensation_native.py#L206)**
+Test: **[TEST-COMPENSATION-INVALID-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/tests/integration/forge/test_compensation_native.py#L206)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_compensation_native.py::test_compensation_invalid_native_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_compensation_native.py::test_compensation_invalid_native_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
