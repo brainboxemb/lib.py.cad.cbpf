@@ -73,3 +73,58 @@ def test_unapplied_unrelated_and_multiply_applied_source_are_rejected():
     applied_twice = (plate + hole) + hole
     with pytest.raises(ForgeError, match="exactly one applied cut"):
         applied_twice.linear_pattern(hole, count=2, spacing=20)
+
+
+@pytest.mark.parametrize(
+    "alignment,reverse,original",
+    [
+        ("start", False, (0, 0)),
+        ("start", True, (3, 2)),
+        ("end", False, (3, 2)),
+        ("end", True, (0, 0)),
+        ("center", False, (1, 1)),
+        ("center", True, (2, 1)),
+        (("center", "end"), (True, False), (2, 2)),
+    ],
+)
+@pytest.mark.verifies("VER-SOLPAT-OMISSION-INVALID", id="TEST-SOLPAT-OMISSION-INVALID")
+def test_feature_grid_cannot_omit_original(alignment, reverse, original):
+    """Given: A rectangular applied hole pattern with different original placements.
+    When: Omit the physical initial grid index occupied by the original.
+    Then: Reject the request during model definition.
+    """
+    base = Box(120, 100, 8)
+    hole = Hole(d=6).on(base.top)
+    plate = base + hole
+    with pytest.raises(ForgeError, match="original seed") as caught:
+        plate.rectangular_pattern(
+            hole, count=(4, 3), spacing=12, alignment=alignment,
+            reversed=reverse, suppress=[original],
+        )
+    assert caught.value.code == "INVALID_SHAPE_PATTERN"
+    assert caught.value.phase == "model_definition"
+
+
+@pytest.mark.parametrize("indices", [[(1, 1), (1, 1)], [(4, 1)], [(-1, 0)], [(True, 1)]])
+def test_feature_grid_rejects_invalid_indices(indices):
+    """Given: An applied hole on a 4 by 3 grid.
+    When: Specify duplicate, outside or non-integer physical indices.
+    Then: Reject the invalid omission without creating a pattern.
+    """
+    base = Box(120, 100, 8)
+    hole = Hole(d=6).on(base.top)
+    plate = base + hole
+    with pytest.raises(ForgeError) as caught:
+        plate.rectangular_pattern(hole, count=(4, 3), spacing=12, suppress=indices)
+    assert caught.value.code == "INVALID_SHAPE_PATTERN"
+
+
+def test_whole_body_pattern_omission_is_not_implicit_feature_repetition():
+    """Given: A whole-body pattern with no applied operation source.
+    When: Request omitted instances.
+    Then: Reject the unqualified body-omission scope.
+    """
+    with pytest.raises(ForgeError, match="rectangular feature pattern"):
+        Box(8, 8, 8).rectangular_pattern(
+            count=(3, 2), spacing=12, suppress=[(1, 0)]
+        )

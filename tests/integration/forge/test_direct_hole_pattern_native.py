@@ -164,3 +164,159 @@ def _verify_chamfered_disc(forge, backend, query, values):
         assert sorted(face["cone"]["apex"][2] for face in pair) == pytest.approx(
             (r + c, h - r - c)
         )
+
+
+_OMISSION_CASES = {
+    # Explicit physical offsets from the original, independent of native slots.
+    "start": {
+        "alignment": ("start", "start"),
+        "reverse": (False, False),
+        "indices": [(1, 0), (2, 2)],
+        "slots": [4, 9],
+        "x": ([0, 1, 2, 3], [0, 1, 2]),
+        "y": ([0, 1, 2], [0, 1]),
+        "omitted": {(1, 0), (2, 2)},
+    },
+    "mixed": {
+        "alignment": ("end", "start"),
+        "reverse": (False, True),
+        "indices": [(0, 0), (1, 1)],
+        "slots": [8, 12],
+        "x": ([-3, -2, -1, 0], [-2, -1, 0]),
+        "y": ([-2, -1, 0], [-1, 0]),
+        "omitted": {(-3, -2), (-2, -1)},
+    },
+    "center": {
+        "alignment": ("center", "center"),
+        "reverse": (True, False),
+        "indices": [(0, 0), (3, 2)],
+        "slots": [8, 12],
+        "x": ([-2, -1, 0, 1], [-1, 0, 1]),
+        "y": ([-1, 0, 1], [0, 1]),
+        "omitted": {(-2, -1), (1, 1)},
+    },
+}
+
+
+@pytest.mark.parametrize("case", list(_OMISSION_CASES))
+@pytest.mark.parametrize("grouped", [False, True])
+@pytest.mark.verifies("VER-SOLPAT-OMISSION-EDIT", id="TEST-SOLPAT-OMISSION-EDIT")
+def test_feature_grid_omission_saved_edits(
+    case, grouped, native_case, native_query, forge_session
+):
+    """Given: An applied hole or hole-plus-chamfer on a nontrivial grid.
+    When: Omit two initial physical indices and edit saved counts and pitches.
+    Then: Only intended complete instances remain and inactive omissions restore.
+    """
+    layout = _OMISSION_CASES[case]
+    output, command = native_case(f"feature_omission_{case}_{grouped}")
+    source = """
+from cbpf import Anchor, Box, Hole
+
+columns_count = 4
+rows_count = 3
+pitch_x_mm = 12
+pitch_y_mm = 15
+diameter_mm = 6
+thickness_mm = 8
+
+plate = Box(120, 100, thickness_mm, anchor=Anchor.BOTTOM, name="Plate")
+hole = Hole(d=diameter_mm).on(plate.top)
+plate = plate + hole
+"""
+    if grouped:
+        source += """
+chamfer_mm = 0.5
+plate = plate.chamfer(chamfer_mm, edges=[(3, 0, 8)], name="BoreChamfer")
+"""
+    selected = "[plate, hole]" if grouped else "hole"
+    source += f"""
+plate = plate.rectangular_pattern(
+    {selected}, count=(columns_count, rows_count),
+    spacing=(pitch_x_mm, pitch_y_mm),
+    alignment={layout["alignment"]!r}, reversed={layout["reverse"]!r},
+    suppress={layout["indices"]!r},
+)
+"""
+    design = output / "model.sc"
+    values = {"columns_count": 4, "rows_count": 3, "pitch_x_mm": 12, "pitch_y_mm": 15}
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_model(source, filename="omitted_grid.py")
+        (root,) = model.objects
+        assert root.geometry.to_dict()["suppress"] == [list(i) for i in layout["indices"]]
+        forge.execute(model)
+        commands = [c.to_dict() for c in backend.last_commands]
+        (pattern,) = [
+            c["params"] for c in commands if c["command"] == "solid.pattern.rectangular"
+        ]
+        assert pattern["skip"] == layout["slots"]
+        assert len(pattern["features"]) == (2 if grouped else 1)
+        assert "bodies" not in pattern
+        assert sum(c["command"] == "solid.hole" for c in commands) == 1
+        assert sum(c["command"] == "solid.chamfer" for c in commands) == int(grouped)
+        _verify_omitted_grid(forge, backend, native_query, layout, values, grouped)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_omitted_grid(forge, backend, native_query, layout, values, grouped)
+        for name, value in (
+            ("rows_count", 2),
+            ("columns_count", 3),
+            ("pitch_x_mm", 11),
+            ("pitch_y_mm", 14),
+            ("columns_count", 4),
+            ("rows_count", 3),
+            ("pitch_x_mm", 12),
+            ("pitch_y_mm", 15),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == [], (name, value, edit)
+            values[name] = value
+            _verify_omitted_grid(forge, backend, native_query, layout, values, grouped)
+            if name in {"rows_count", "columns_count"}:
+                saved = output / f"{name}-{value}.sc"
+                forge.save(saved)
+                native_query(backend, "doc.open", {"path": str(saved)})
+                _verify_omitted_grid(
+                    forge, backend, native_query, layout, values, grouped
+                )
+
+
+def _verify_omitted_grid(forge, backend, query, layout, values, grouped):
+    x = layout["x"][int(values["columns_count"] == 3)]
+    y = layout["y"][int(values["rows_count"] == 2)]
+    steps = {(i, j) for i in x for j in y} - layout["omitted"]
+    centers = {
+        (i * values["pitch_x_mm"], j * values["pitch_y_mm"]) for i, j in steps
+    }
+    assert (0, 0) in centers
+    (body,) = forge.measure()
+    assert body.closed and body.name == "Plate"
+    assert body.minimum == pytest.approx((-60, -50, 0))
+    assert body.maximum == pytest.approx((60, 50, 8))
+    removal = math.pi * 9 * 8
+    if grouped:
+        removal += math.pi * 0.5**2 * (3 + 0.5 / 3)
+    assert body.volume_mm3 == pytest.approx(
+        120 * 100 * 8 - len(centers) * removal, abs=1e-4, rel=0
+    )
+    faces = query(backend, "model.faces", {"body": body.name})["faces"]
+    bores = [
+        f for f in faces
+        if f.get("cylinder") and f["cylinder"]["radius"] == pytest.approx(3)
+    ]
+    assert len(bores) == len(centers)
+    assert {
+        tuple(round(v, 6) for v in f["cylinder"]["origin"][:2]) for f in bores
+    } == centers
+    for bore in bores:
+        assert bore["area"] == pytest.approx(2 * math.pi * 3 * (7.5 if grouped else 8))
+    cones = [f for f in faces if f.get("cone")]
+    assert len(cones) == (len(centers) if grouped else 0)
+    if grouped:
+        assert {
+            tuple(round(v, 6) for v in f["cone"]["apex"][:2]) for f in cones
+        } == centers
+        assert all(f["cone"]["apex"][2] == pytest.approx(4.5) for f in cones)

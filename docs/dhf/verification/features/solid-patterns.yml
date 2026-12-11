@@ -215,3 +215,17 @@ verifications:
     criteria:
       - One native circular pattern repeats the hole and both chamfers in timeline order on one closed disc.
       - Analytic volume, exact bore centers and wall areas, two cones at each station and outside bounds agree through saved edits.
+  - id: VER-SOLPAT-OMISSION-INVALID
+    verifies: [SPEC-SOLPAT-OMISSION]
+    owner: unit.frontend
+    method: Try to omit the original in start, end and center alignments including reversed and mixed axes.
+    criteria:
+      - Every seed omission raises INVALID_SHAPE_PATTERN in model definition. Duplicates, invalid indices and body omission remain explicit failures.
+  - id: VER-SOLPAT-OMISSION-EDIT
+    verifies: [SPEC-SOLPAT-OMISSION, BKS-SC-SOLPAT-OMISSION, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Omit two complete instances of a rectangular hole or hole-plus-chamfer pattern in start, mixed and centered/reversed grids; save, reopen, shrink both counts, edit both pitches and restore.
+    criteria:
+      - Initial native skip slots match independently derived physical positions, including reversed and even-centered axes.
+      - One closed plate has the exact surviving bore and optional bevel stations, independent volume and unchanged outside bounds after every edit and reopen.
+      - An inactive exclusion is restored at its original logical offset when the count increases, without moving or modifying other instances.
