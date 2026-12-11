@@ -9,7 +9,7 @@ collected 524 items
 modules/common/tests/test_common_layout.py .........                     [  1%]
 modules/common/tests/test_source_setup.py .....                          [  2%]
 modules/verification/tests/test_agent_bundle.py ....                     [  3%]
-modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (4, 2, 7, 7), context projection 0.016s, MD=10669 JSON=12042 compact JSON=9677 YAML=9663 bytes; grouped MD=9970; index MD=5968 index grouped MD=5161 index compact JSON=5220 bytes
+modules/verification/tests/test_developer_context.py Context pilot primitives3d.box: (4, 2, 7, 7), context projection 0.019s, MD=10669 JSON=12042 compact JSON=9677 YAML=9663 bytes; grouped MD=9970; index MD=5968 index grouped MD=5161 index compact JSON=5220 bytes
 Example grouped index for review:
 # Developer context
 
@@ -18,7 +18,7 @@ Query: `primitives3d.box`
 ## Revision
 
 - **step:** step0137
-- **source sha:** 3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a
+- **source sha:** 5c0bf9d15363fd53a17fc17fbdabb08523433ef6
 - **dirty:** False
 - **repository url:** https://github.com/brainboxemb/lib.py.cad.cbpf
 
@@ -171,8 +171,8 @@ family
 - **state:** unavailable
 - **reason:** Source-only query; no observed results
 
-.Context pilot features.shell: (6, 3, 14, 14), context projection 0.029s, MD=17318 JSON=19740 compact JSON=15748 YAML=15798 bytes; grouped MD=15447; index MD=12682 index grouped MD=10691 index compact JSON=11389 bytes
-.Context pilot components.at-occurrence: (5, 5, 15, 18), context projection 0.044s, MD=23207 JSON=26210 compact JSON=21228 YAML=21319 bytes; grouped MD=20750; index MD=15049 index grouped MD=12462 index compact JSON=13371 bytes
+.Context pilot features.shell: (6, 3, 14, 14), context projection 0.037s, MD=17318 JSON=19740 compact JSON=15748 YAML=15798 bytes; grouped MD=15447; index MD=12682 index grouped MD=10691 index compact JSON=11389 bytes
+.Context pilot components.at-occurrence: (5, 5, 15, 18), context projection 0.052s, MD=23207 JSON=26210 compact JSON=21228 YAML=21319 bytes; grouped MD=20750; index MD=15049 index grouped MD=12462 index compact JSON=13371 bytes
 ...Direct scope SPEC-BOX-DIMENSIONS: family=9976, direct=4368 bytes
 ......         [  5%]
 modules/verification/tests/test_junit_outcomes.py .........              [  7%]
@@ -212,4 +212,4 @@ modules/build/tests/test_test_layout.py ...........................      [ 96%]
 modules/build/tests/test_workflow.py .................                   [100%]
 
 - generated xml file: /home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0137/tests/tooling.xml -
-============================= 524 passed in 31.82s =============================
+============================= 524 passed in 31.60s =============================
