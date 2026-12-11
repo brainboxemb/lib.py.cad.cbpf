@@ -412,6 +412,10 @@ def test_dual_role_result_and_operand_remains_ambiguous():
     ],
 )
 def test_invalid_group_selectors(selectors):
+    """Given: Two applied operations on the same receiver.
+    When: Construct invalid group offsets or conflicting selectors.
+    Then: Reject the inconsistent intent before backend execution.
+    """
     base = ShapeIR(BoxIR(20, 20, 4))
     cutter = ShapeIR(BoxIR(2, 2, 8))
     cut = ShapeIR(BooleanIR(base, cutter, "cut"))

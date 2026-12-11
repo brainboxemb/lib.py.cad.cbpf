@@ -235,6 +235,10 @@ def test_invalid_group_rejected_before_registration(case):
 
 
 def test_single_item_sequence_preserves_existing_wire_format():
+    """Given: One applied hole.
+    When: Select it directly and in a one-item sequence.
+    Then: Preserve the existing single-source wire format exactly.
+    """
     base = Box(60, 40, 8)
     hole = Hole(d=6).on(base.top)
     cut = base + hole
@@ -244,6 +248,10 @@ def test_single_item_sequence_preserves_existing_wire_format():
 
 
 def test_group_rejects_foreign_source_before_registration():
+    """Given: A local applied hole and an operand from a different component.
+    When: Request a group containing both operands.
+    Then: Reject cross-component ownership without registering a new root.
+    """
     with collect_roots():
         with collect_component():
             foreign = Hole(d=5).at(0, 0, 4)
