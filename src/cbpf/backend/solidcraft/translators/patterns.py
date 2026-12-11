@@ -106,5 +106,5 @@ def _unqualified_pattern() -> ForgeError:
 
 def _validate_operation_pattern(pattern: BodyPatternIR) -> None:
     """Require the supported immediate rectangular applied feature."""
-    if not is_immediate_additive_pattern(pattern):
+    if not is_immediate_feature_pattern(pattern):
         raise _unqualified_pattern()
