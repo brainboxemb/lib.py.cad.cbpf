@@ -354,7 +354,11 @@ def verify_shared_history(repo: Path, site: Path, scratch: Path, step: str) -> N
         raise ValueError("Shared history has no corresponding detail routes")
     prefetch_blobs(
         repo,
-        [blobs[route] for route in sorted(common) for blobs in (stable_blobs, dev_blobs)],
+        [
+            blobs[route]
+            for route in sorted(common)
+            for blobs in (stable_blobs, dev_blobs)
+        ],
     )
     config = tomllib.loads((site / "current/hugo.toml").read_text())
     base = urlsplit(config["baseURL"]).path.rstrip("/") + "/"

@@ -32,6 +32,7 @@ def test_legacy_inputs_reject_ambiguous_or_unrelated_identity(html):
     with pytest.raises(ValueError, match="identity is ambiguous"):
         _legacy_inputs(html, "owner/repo", "step0040")
 
+
 def test_shared_detail_retains_content_fragments_and_navigation():
     stable = (
         '<main id="content"><nav class="forge-history-nav">'

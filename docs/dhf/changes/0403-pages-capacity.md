@@ -243,3 +243,10 @@ bytes for compatible routes separately. This intentionally conservative
 comparison does not authorize redirects, lane-context changes, legacy
 record migration or publication. Query/fragment behavior and complete
 browser compatibility remain separate acceptance checks.
+
+The independent History run [48787289343](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48787289343)
+passed 82 tests at `b4caad69`. All 62 S137 DEV detail routes passed the
+conservative comparison (10,357,781 gross DEV bytes). The Pages workflow
+also passed. The primary focused gate rejected two formatting differences;
+apply its exact diff without changing the assertions. No savings have been
+realized on the published tree.
