@@ -323,3 +323,37 @@ renders against the original sidebar and copy component for navigation
 links, toggle controls, IDs, code text and measured byte reductions.
 Browser behavior is still an explicit acceptance obligation; do not
 publish this pilot or claim actual site savings.
+
+The History run [48791819761](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48791819761)
+passed 84 tests at `566b5da6`. The real S113 compact render is now
+6,897,256 bytes (59 routes, unchanged qualification record), and legacy
+DEV S40 is 2,246,992 bytes (26 original routes and IDs retained).
+Compared with the first full renderer/published legacy baseline these
+are reductions of 51.81% and 58.27%. The normal single-step S137
+comparison remains 62/62. The full inventory is now explicitly selected
+with History mode validate and step shared-all. The primary gate reported
+one quotation-style formatting change; correct it without changing
+behavior.
+
+## Source-only Stable history pilot and browser proof
+
+Stable S40 is an existing legacy tree-bound source-only record with
+qualification unavailable. Its published step design link pins source
+`fcc0cde5b52a7511a2739c2e27f0fa55d2ae3133`; its DEV counterpart is
+qualified against a different source. Extend the read-only migration
+proof to Stable S40. Recover the exact source exclusively from the
+published step design link, require the explicit unavailable
+qualification, validate the source step, and call the existing generator
+without evidence. Require the exact legacy row, original route and ID
+inventory and a byte reduction. Do not repair or adopt a qualification
+through this presentation migration. Stale legacy records remain a
+separate case; their original stale status must be retained.
+
+Use the actual compact S113 render from the existing History proof for
+an independent Chromium check with the same Playwright version and
+local HTTP serving pattern as the current Pages browser verification.
+Check desktop TOC links, copy-button text, sidebar collapse behavior,
+mobile menu/heading navigation and the local fingerprinted CSS.
+External resources are blocked; no CAD execution or new publication
+authority. Retain screenshots as review evidence. This verifies reader
+controls, not the full site migration or hosting result.
