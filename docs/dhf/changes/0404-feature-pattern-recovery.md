@@ -17,3 +17,28 @@ First implementation slice: rectangular repetition of the immediate exact fillet
 5. Apply exact generated-edge selection and actual MFT consumer verification. Compare one semantic multi-edge chamfer to repeated seed. Do not change catalog geometry here.
 
 Qualification: focused static/unit/source/backend, then complete current-base Ready qualification and normal owner integration, permanent qualification, archive and separate Extended. No history or gate weakening. The initial candidate remains Draft; full S139 scope is not declared complete by the first slice.
+
+## First implementation checkpoint
+
+Focused qualification 48794406834 passed on c9101e26: 1,399 unit, 475
+source integration and 15 selected SolidCraft cases, including both new
+modifier-only saved-edit witnesses, count-one, additive, composed cut,
+direct Hole and shell lineage regressions. All affected module gates
+passed. Total focused qualification 81.3 s (SolidCraft pytest 21.31 s).
+Research replay 48792810952 independently passed all six prior witnesses.
+
+## Proposed grouped source design (Draft)
+
+Use the production SCPF precedent: the existing source argument accepts
+a sequence of authored operands or exact applied results. No separate
+pattern type, feature context or native name. A single item uses the
+existing selector representation; a group has distinct exact receiver
+offsets in timeline order. Reject empty, repeated, ambiguous and foreign
+sources, including an operand and result referring to the same application.
+Do not add dependencies that were not selected. Resolve each application
+to its already observed native feature span, sort by execution order and
+reject missing/overlapping spans. Retain the single-source serialization.
+First group realization scope: rectangular and circular patterns with one
+target-bound feature per selected application; other group modes and
+composed multi-command groups remain unqualified. Sheet and shell lineage
+restrictions remain unchanged. Review this proposed API before acceptance.
