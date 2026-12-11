@@ -42,3 +42,42 @@ First group realization scope: rectangular and circular patterns with one
 target-bound feature per selected application; other group modes and
 composed multi-command groups remain unqualified. Sheet and shell lineage
 restrictions remain unchanged. Review this proposed API before acceptance.
+
+## Grouped feature checkpoint
+
+Focused qualification 48796121013 on a2d5e771 passed all gates: 1,422
+unit, 475 source integration and 19 selected SolidCraft cases, including
+the two rectangular dependent groups and the upstream circular
+hole-plus-two-chamfers witness in both source selection orders. Both
+group cases retained saved dimension edits; circular count edits also
+passed. Total qualification 69.3 s (SolidCraft pytest 22.32 s). The
+public source sequence is proposed in Draft; no merge or consumer release
+has occurred.
+
+## Proposed rectangular feature-instance omission
+
+Reuse the existing sketch pattern's physical, zero-based initial grid
+indices (ascending along authored axes, independent of reversal). The
+original cannot be omitted, duplicate and out-of-range indices fail
+during model definition, and no new raw SolidCraft IDs are exposed.
+
+Source review of SolidCraft 0.61.0 at 4779e45a: sketch/pattern.rs
+PatternAlignment::multiplier starts at the original and center alternates
++1,-1,+2,-2. doc/eval.rs PatternRow::offsets and the rectangular loop
+(23135, 23705) enumerate first-axis slots outside second-axis slots.
+pattern_slots (24679) numbers copies from 2, using persistent two-axis
+step addresses. The 2390 upstream engine test proves an exclusion stays
+on the same step after the second count shrinks and is restored.
+
+Translate the physical initial grid index to the native slot once:
+sort each axis's native signed offsets to obtain physical index -> slot,
+then encode 1 + first_slot * second_count + second_slot. Native document
+exclusions retain those logical steps after saved count edits. When a
+step becomes inactive, restoring count reactivates the saved omission;
+this differs from the sketch construction-curve lifetime. It is not a
+dynamic complement of changing grid indices. Do not copy the SolidCraft
+exclusion engine, and do not conflate skip with skip_members.
+
+Initial scope: rectangular same-receiver feature patterns, including
+selected feature groups. Body-pattern, sheet and other-mode omission
+remain explicit exclusions pending their own geometry witnesses.

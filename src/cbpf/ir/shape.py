@@ -67,6 +67,7 @@ from cbpf.ir.sheet_metal import (
     SheetPerforateIR,
 )
 from cbpf.ir.sketch import ContourIR, SketchIR
+from cbpf.ir.sketch_pattern import grid_origin_index, validate_grid_indices
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Edges, Faces, Plane, Vector
 from cbpf.shared.geometry.faces import CARDINAL_FACES
@@ -913,6 +914,7 @@ class BodyPatternIR(SourceOperationIR):
     source_step: int | None = None
     operation_ref: int | None = None
     operation_refs: tuple[int, ...] | None = None
+    suppress: tuple[tuple[int, int], ...] = ()
 
     @property
     def has_feature_source(self) -> bool:
@@ -996,9 +998,39 @@ class BodyPatternIR(SourceOperationIR):
             )
         if self.has_feature_source:
             self.feature_sources()
+        if self.suppress:
+            self._validate_suppression(counts)
         if self.operation_refs is not None:
             object.__setattr__(
                 self, "operation_refs", tuple(sorted(self.operation_refs, reverse=True))
+            )
+
+    def _validate_suppression(self, counts: list[float]) -> None:
+        """Validate physical grid positions independently of native slot numbers."""
+        if self.kind != "rectangular" or not self.has_feature_source:
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN",
+                "Instance suppression requires a rectangular feature pattern.",
+                "model_definition",
+            )
+        shape = (int(counts[0]), int(counts[1]))
+        try:
+            validate_grid_indices(self.suppress, shape)
+        except ForgeError as error:
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN", str(error), "model_definition"
+            ) from error
+        original = tuple(
+            grid_origin_index(n, alignment, reverse)
+            for n, alignment, reverse in zip(
+                shape, self.alignment, self.reversed, strict=True
+            )
+        )
+        if original in self.suppress:
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN",
+                "The original seed cannot be suppressed.",
+                "model_definition",
             )
 
     def feature_sources(self) -> tuple[ShapeIR, ...]:
@@ -1081,6 +1113,8 @@ class BodyPatternIR(SourceOperationIR):
             result["operation_ref"] = self.operation_ref
         if self.operation_refs is not None:
             result["operation_refs"] = list(self.operation_refs)
+        if self.suppress:
+            result["suppress"] = [list(index) for index in self.suppress]
         if self.path is not None:
             result["path"] = self.path.to_dict()
         return result

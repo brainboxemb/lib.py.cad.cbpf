@@ -1430,6 +1430,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/shape.py": {
+            "cbpf.ir.sketch_pattern",
             "cbpf.ir.construction_plane",
             "cbpf.ir.operations.history",
             "cbpf.ir.primitives3d.plastic",

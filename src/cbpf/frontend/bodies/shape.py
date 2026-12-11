@@ -548,6 +548,7 @@ class Shape:
         alignment: str | tuple[str, str] = "start",
         reversed: bool | tuple[bool, bool] = False,
         feature: Feature | None = None,
+        suppress: list[tuple[int, int]] | None = None,
     ) -> Shape:
         """Repeat the body or an applied operation on two local plane axes."""
         if (
@@ -586,6 +587,7 @@ class Shape:
                 source_step=step,
                 operation_ref=operation_ref,
                 operation_refs=operation_refs,
+                suppress=() if suppress is None else tuple(suppress),
             )
         )
 

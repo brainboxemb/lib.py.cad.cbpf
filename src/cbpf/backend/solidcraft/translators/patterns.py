@@ -3,7 +3,7 @@
 import math
 
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
-from cbpf.backend.solidcraft.pattern_alignment import native_alignment
+from cbpf.backend.solidcraft.pattern_alignment import native_alignment, native_grid_skips
 from cbpf.backend.solidcraft.pattern_sources import is_immediate_feature_pattern
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.plan import (
@@ -105,6 +105,14 @@ def plan_pattern(
                 alignment2=native_alignment(geometry.alignment[1]),
                 reversed2=geometry.reversed[1],
             )
+    if geometry.suppress:
+        grid_shape = (
+            int(scalar_value(geometry.counts[0])),
+            int(scalar_value(geometry.counts[1])),
+        )
+        params["skip"] = native_grid_skips(
+            grid_shape, geometry.alignment, geometry.reversed, geometry.suppress
+        )
     count = math.prod(int(scalar_value(v)) for v in geometry.counts)
     return context.emit(
         PlannedCommand(
