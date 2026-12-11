@@ -105,3 +105,29 @@ through the same rectangular feature pattern, including independent
 geometry and saved placement/pitch/size edits. These tests are separate
 from the actual Simple MFT model and do not establish cut-generated
 edge selection, other modifier/group modes or general instance omission.
+
+## Alternative cut checkpoint and semantic rim selection
+
+Focused qualification 48798972400 passed on ef59f1f: 1,434 unit,
+475 source integration and 27 selected SolidCraft cases, including
+the countersink and positioned revolve grids with saved edits.
+
+For the next slice, reuse the existing Edges.from_operation(name,
+faces=(Faces.TOP,)) selector and the existing feature(name) context
+for one applied Hole. No new selector, coordinate pick or public
+signature is required. Extend the existing named-operation history
+lookup to recognize the named, unsuppressed Hole on that receiver,
+and bind the same observed before/after face lineage as for a named
+chamfer. Do not select the whole top perimeter or other bores. Keep
+the feature context optional for patterns that do not need a name.
+
+First qualify a named through hole in a plate with another unrelated
+bore, then select only its top rim, repeat the hole and modifier as a
+group, and edit saved dimensions. Reject unrelated, suppressed and
+ambiguous labels. Other cut constructors require independent evidence.
+
+The catalog worktop currently removes four ring-2 diagonal grid
+positions and eight ring-1/ring-3 diagonal positions become slot ends.
+Use the union of those twelve positions for a worktop-size library
+witness, retaining the existing catalog implementation and physical
+design approval boundary. No catalog pin or geometry changes.
