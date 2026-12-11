@@ -76,3 +76,44 @@ def test_modifier_source_is_identified_but_not_realized(kind):
         ShapeTranslator().translate_shape(ShapeIR(geometry))
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
     assert caught.value.phase == "backend_translation"
+
+
+@pytest.mark.parametrize("kind", ["box", "linear-cylinder", "earlier-cylinder"])
+def test_group_cannot_bypass_additive_scope(kind):
+    """Given: A group containing a join outside the supported additive scope.
+    When: Plan the group together with a separate cut.
+    Then: Reject before executing a SolidCraft command.
+    """
+    base = ShapeIR(BoxIR(60, 40, 8))
+    cutter = ShapeIR(CylinderIR(2, 20), position=(-15, 0, 0))
+    cut = ShapeIR(BooleanIR(base, cutter, "cut"))
+    tool = ShapeIR(
+        BoxIR(3, 3, 8) if kind == "box" else CylinderIR(3, 5),
+        position=(0, 0, 5),
+    )
+    joined = ShapeIR(BooleanIR(cut, tool, "join"))
+    receiver = joined
+    refs = (1, 0)
+    if kind == "earlier-cylinder":
+        receiver = ShapeIR(EdgeModifierIR(joined, 0.5, Edges.VERTICAL))
+        refs = (2, 1)
+    if kind == "linear-cylinder":
+        pattern = BodyPatternIR(
+            receiver, "linear", (2,), (15,), (1, 0, 0), operation_refs=refs
+        )
+    else:
+        pattern = BodyPatternIR(
+            receiver,
+            "rectangular",
+            (2, 2),
+            (15, 10),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            operation_refs=refs,
+        )
+    with pytest.raises(ForgeError) as caught:
+        ShapeTranslator().translate_shape(ShapeIR(pattern))
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert caught.value.phase == "backend_translation"

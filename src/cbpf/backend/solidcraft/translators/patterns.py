@@ -7,7 +7,10 @@ from cbpf.backend.solidcraft.pattern_alignment import (
     native_alignment,
     native_grid_skips,
 )
-from cbpf.backend.solidcraft.pattern_sources import is_immediate_feature_pattern
+from cbpf.backend.solidcraft.pattern_sources import (
+    is_eligible_additive_source,
+    is_immediate_feature_pattern,
+)
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.plan import (
     PlanContext,
@@ -15,7 +18,7 @@ from cbpf.backend.solidcraft.translators.plan import (
     planning_error,
 )
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.shape import BodyPatternIR, ShapeIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -28,6 +31,15 @@ def plan_pattern(
     """Emit one native pattern with its exact qualified feature-source span."""
     if geometry.operation_ref is not None:
         _validate_operation_pattern(geometry)
+    if geometry.operation_refs is not None:
+        for selected in geometry.feature_sources():
+            applied = selected.geometry
+            if (
+                isinstance(applied, BooleanIR)
+                and applied.operation == "join"
+                and not is_eligible_additive_source(geometry, selected)
+            ):
+                raise _unqualified_pattern()
     if parent != (0, 0, 0) or shape.position != (0, 0, 0):
         raise planning_error("Pattern requires an unshifted owner-local source.")
     source = context.realize(geometry.source, parent)
