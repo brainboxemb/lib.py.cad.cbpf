@@ -405,9 +405,7 @@ def _history_cheatsheet(data: dict[str, Any]) -> str:
     for op in data["operations"]:
         anchor = operation_anchor(op["id"])
         target = op["categories"][-1]["id"]
-        index = index.replace(
-            f"](../api/#{anchor})", f"](../api/{target}/#{anchor})"
-        )
+        index = index.replace(f"](../api/#{anchor})", f"](../api/{target}/#{anchor})")
     for entry in data.get("geometry_types", []):
         slug = entry["name"].lower()
         anchor = f"geometry-{slug}"

@@ -121,8 +121,7 @@ def test_batch_preserves_explicit_records_and_retains_legacy_identity(tmp_path):
         (folder / "index.html").write_text("smaller")
     staged = stage(repo, delta, None, "candidate")
     receipts = [
-        {"record": record, "published_sha": parent}
-        for record in (legacy, explicit)
+        {"record": record, "published_sha": parent} for record in (legacy, explicit)
     ]
     candidate = history_capacity._compose_replacements(
         repo, parent, parent, "main", staged, receipts

@@ -5,8 +5,7 @@ import pytest
 from forge_dev_tools.pages.history_compact import compact_plain_code
 
 _PREFIX = (
-    '<pre tabindex="0" class="chroma">'
-    '<code class="language-python" data-lang="python">'
+    '<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python">'
 )
 _SUFFIX = "</code></pre>"
 _CODE = (
@@ -21,7 +20,10 @@ _CODE = (
 def test_exact_text_and_surrounding_html():
     html = (
         '<main id="content"><a href="/p#q">Pinned</a>'
-        + _PREFIX + _CODE + _SUFFIX + "</main>"
+        + _PREFIX
+        + _CODE
+        + _SUFFIX
+        + "</main>"
     )
     compact, count = compact_plain_code(html)
     assert count == 1

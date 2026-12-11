@@ -926,7 +926,10 @@ def _compare_compact_history(full: Path, compact: Path) -> None:
             if not target.is_relative_to(compact.resolve()):
                 raise ValueError(f"Compact detail link leaves milestone: {href}")
             relative = target.relative_to(compact.resolve())
-            if relative not in pages or unquote(url.fragment) not in pages[relative].ids:
+            if (
+                relative not in pages
+                or unquote(url.fragment) not in pages[relative].ids
+            ):
                 raise ValueError(f"Compact detail link is missing: {route}: {href}")
     root = pages[Path("api/index.html")]
     targets: dict[Path, _Page] = {}

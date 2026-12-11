@@ -190,7 +190,8 @@ def verify_corpus(
                     result.get("method") == "projection" for result in results.values()
                 ),
                 "retained_html": sum(
-                    result.get("method") == "retained-html" for result in results.values()
+                    result.get("method") == "retained-html"
+                    for result in results.values()
                 ),
                 "records": results,
                 "changed_paths": changed,
@@ -311,7 +312,7 @@ def _prove_record(
         if (snapshot, source, evidence) != (
             record["snapshot"],
             record["source"],
-            record["evidence"]
+            record["evidence"],
         ):
             raise ValueError("Published record differs from accepted archive")
         prefetch_step_evidence(repo, evidence, step)

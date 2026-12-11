@@ -195,10 +195,14 @@ def test_real_hugo_compact_history_api_preserves_fragments(tmp_path):
     assert "b" * 40 in html and "passed" in html
     assert "Box(length=10)" not in html
     assert compact_root.stat().st_size < full_root.stat().st_size
-    assert (
-        'href="../api/#primitives-box"'
-        in (compact / "cheatsheet/index.html").read_text()
-    )
+    cheatsheet = (compact / "cheatsheet/index.html").read_text()
+    assert 'href="../api/primitives/#primitives-box"' in cheatsheet
+    assert 'href="../api/geometry/axis/#geometry-axis"' in cheatsheet
+    assert 'id="examples"' in cheatsheet
+    geometry = (compact / "api/geometry/index.html").read_text()
+    assert 'id="geometry-axis"' in geometry
+    assert 'href="axis/#geometry-axis"' in geometry
+    assert 'id="geometry-axis"' in (compact / "api/geometry/axis/index.html").read_text()
 
 
 @pytest.mark.skipif(
