@@ -423,3 +423,42 @@ Render the mobile current-page headings once, independently of whether
 that page is included in the site navigation tree; retain the existing
 anchor and hamburger checks. Correct the reported Ruff formatting without
 relaxing any verification gate.
+
+
+### Qualified reader controls and corpus migration
+
+At `63aa20f1`, independent History 48795139094 passed all 93 tests,
+the actual S113/DEV S40/Stable S40 projections, and desktop/mobile
+Chromium (review artifact 16528005290). Focused qualification
+48795139105 and Pages 48795139091 passed. The mobile heading list
+slightly increases output size: S113 6,974,959 bytes, DEV S40
+2,293,230 bytes, Stable S40 100,597 bytes. The two-step complete
+candidate is 2,106,846,847 bytes, tree
+`2f749c7100bdae4f995e2f4d2a3140abf356d9d4`. No refs were moved.
+
+Extend the validated projection/composition path to the historical
+corpus. Capture one published parent and read both lane indexes
+once. For explicitly qualified records, resolve the exact archive
+tag and compare the entire projected record against the published
+record; cache the projection for a matching identity across lanes.
+For legacy passed and source-only records, reuse the existing
+pinned-source/evidence proofs. Do not repair stale qualification or
+research closures during migration. Reject any changed qualification
+row, missing path or fragment, conflicting asset or non-reducing
+render; retain the rejected step in the complete candidate and report
+the exact reason. A single failed projection must not hide the rest
+of the inventory. No silent source substitution.
+
+Stage only verified replacements, retain original tree-bound legacy
+records in the receipt alongside new identities, and retain explicit
+records unchanged. Compose both lanes into the same local Git tree,
+verify unrelated paths and original compatibility redirects remain
+unchanged, and measure every path using the existing size accounting.
+Report each step's before/after size, route count and retained reason,
+plus complete candidate size and target status. Run the initial
+read-only corpus proof in a branch-local qualification job, separate
+from ordinary History tests. Subsequently limit the full corpus job
+to an explicit validate/capacity-all request; it has read-only
+permissions and no publication authority. A partial candidate with
+retained blockers is useful measurement, not acceptance. Full
+historical compatibility and the 900 MB target remain mandatory.
