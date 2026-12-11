@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>circular pattern – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/shape_pattern_circular/model.py
 from cbpf import Axis, Box count_count = 4 angle_deg = 360 seed = Box(10, 6, 4).move(x=30) model = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit count_count 4 — angle_deg 360 deg Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;alignment&#34;: [ &#34;start&#34; ], &#34;angle&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 360 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; }, &#34;counts&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;direction&#34;: [ 0, 0, 1 ], &#34;direction2&#34;: null, &#34;feature&#34;: null, &#34;kind&#34;: &#34;circular&#34;, &#34;reversed&#34;: [ false ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 6 }, &#34;position&#34;: [ 30, 0, 0 ] }, &#34;spacing&#34;: [], &#34;type&#34;: &#34;body_pattern&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 360 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
@@ -18,8 +18,8 @@ Body Closed Volume (mm³) Bounds (mm) Box true 240.00000000000003 Min: [25,-3,-2
 Max: [35,3,2] Box (2) true 240 Min: [-2.9999999999999987,25,-2]
 Max: [3.000000000000002,35,2] Box (3) true 240 Min: [-35,-2.999999999999997,-2]
 Max: [-25,3.0000000000000044,2] Box (4) true 240 Min: [-3.000000000000006,-35,-2]
-Max: [2.9999999999999956,-25,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 3, 2 ], &#34;minimum&#34;: [ 25, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240.00000000000003 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 3.000000000000002, 35, 2 ], &#34;minimum&#34;: [ -2.9999999999999987, 25, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -25, 3.0000000000000044, 2 ], &#34;minimum&#34;: [ -35, -2.999999999999997, -2 ], &#34;name&#34;: &#34;Box (3)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 2.9999999999999956, -25, 2 ], &#34;minimum&#34;: [ -3.000000000000006, -35, -2 ], &#34;name&#34;: &#34;Box (4)&#34;, &#34;volume_mm3&#34;: 240 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 3, 2 ], &#34;minimum&#34;: [ 25, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240.00000000000003 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.09807621135332, 31.81088913245535, 2 ], &#34;minimum&#34;: [ 9.901923788646688, 20.150635094610966, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 239.99999999999991 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -9.901923788646679, 31.810889132455355, 2 ], &#34;minimum&#34;: [ -20.09807621135331, 20.15063509461097, -2 ], &#34;name&#34;: &#34;Box (3)&#34;, &#34;volume_mm3&#34;: 240.00000000000006 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -25, 3.0000000000000044, 2 ], &#34;minimum&#34;: [ -35, -2.999999999999997, -2 ], &#34;name&#34;: &#34;Box (4)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -9.901923788646695, -20.15063509461096, 2 ], &#34;minimum&#34;: [ -20.09807621135333, -31.810889132455344, -2 ], &#34;name&#34;: &#34;Box (5)&#34;, &#34;volume_mm3&#34;: 240.0000000000001 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.09807621135329, -20.15063509461098, 2 ], &#34;minimum&#34;: [ 9.901923788646666, -31.81088913245536, -2 ], &#34;name&#34;: &#34;Box (6)&#34;, &#34;volume_mm3&#34;: 239.99999999999983 } ], &#34;execution_id&#34;: &#34;bb92f1ea-8564-4e9e-ae42-836493a2db1b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
-Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0
+Max: [2.9999999999999956,-25,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 3, 2 ], &#34;minimum&#34;: [ 25, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240.00000000000003 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 3.000000000000002, 35, 2 ], &#34;minimum&#34;: [ -2.9999999999999987, 25, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -25, 3.0000000000000044, 2 ], &#34;minimum&#34;: [ -35, -2.999999999999997, -2 ], &#34;name&#34;: &#34;Box (3)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 2.9999999999999956, -25, 2 ], &#34;minimum&#34;: [ -3.000000000000006, -35, -2 ], &#34;name&#34;: &#34;Box (4)&#34;, &#34;volume_mm3&#34;: 240 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 3, 2 ], &#34;minimum&#34;: [ 25, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240.00000000000003 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.09807621135332, 31.81088913245535, 2 ], &#34;minimum&#34;: [ 9.901923788646688, 20.150635094610966, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 239.99999999999991 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -9.901923788646679, 31.810889132455355, 2 ], &#34;minimum&#34;: [ -20.09807621135331, 20.15063509461097, -2 ], &#34;name&#34;: &#34;Box (3)&#34;, &#34;volume_mm3&#34;: 240.00000000000006 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -25, 3.0000000000000044, 2 ], &#34;minimum&#34;: [ -35, -2.999999999999997, -2 ], &#34;name&#34;: &#34;Box (4)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -9.901923788646695, -20.15063509461096, 2 ], &#34;minimum&#34;: [ -20.09807621135333, -31.810889132455344, -2 ], &#34;name&#34;: &#34;Box (5)&#34;, &#34;volume_mm3&#34;: 240.0000000000001 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.09807621135329, -20.15063509461098, 2 ], &#34;minimum&#34;: [ 9.901923788646666, -31.81088913245536, -2 ], &#34;name&#34;: &#34;Box (6)&#34;, &#34;volume_mm3&#34;: 239.99999999999983 } ], &#34;execution_id&#34;: &#34;404a477a-76a5-46c2-b63f-c04c89fe4bb0&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
+Source revision: 8d0165964345185735d80102f9eea09f9621813c
 Related record Overview API Reference circular_pattern Repeat a body or applied feature around an axis.
 shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment=&#39;start&#39;, reversed=False, feature=None)
 **Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source. **Count and angle.** Count includes the original and must evaluate to an integer from 2 to 500. Angle is a nonzero signed angular extent with magnitude at most 360 degrees. The axis passes through the origin of the owning component. **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created. Parameters source · Shape | PlacedHole | PlacedPlasticFeature | None Previously applied tool or operation result; omit to repeat the whole body. count · Scalar Number of instances including the original. angle · Scalar Angular extent in degrees. axis · Axis | Vector Axis through owner origin. alignment · str Start (default), center or end position of the original. reversed · bool Reverse direction. feature · Feature | None Optional legacy named context reference; mutually exclusive with source. Full API Reference
@@ -417,320 +417,6 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              Reusable angled sketch support
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-        
-      
-        
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
               SlotArcCenter2D cut in plate
             
           
@@ -1040,6 +726,320 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Raised editable text
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        
+      
+        
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Reusable angled sketch support
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -5210,7 +5210,7 @@ model = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
       &#34;volume_mm3&#34;: 239.99999999999983
     }
   ],
-  &#34;execution_id&#34;: &#34;bb92f1ea-8564-4e9e-ae42-836493a2db1b&#34;,
+  &#34;execution_id&#34;: &#34;404a477a-76a5-46c2-b63f-c04c89fe4bb0&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5221,7 +5221,7 @@ model = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
   
   Qualification context
   step0137 · passed
-  Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0
+  Source revision: 8d0165964345185735d80102f9eea09f9621813c
   
   
 
@@ -6376,7 +6376,7 @@ model = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
 
 	<meta itemprop="name" content="circular pattern">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/shape_pattern_circular/model.py
 from cbpf import Axis, Box count_count = 4 angle_deg = 360 seed = Box(10, 6, 4).move(x=30) model = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit count_count 4 — angle_deg 360 deg Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;alignment&#34;: [ &#34;start&#34; ], &#34;angle&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 360 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; }, &#34;counts&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;direction&#34;: [ 0, 0, 1 ], &#34;direction2&#34;: null, &#34;feature&#34;: null, &#34;kind&#34;: &#34;circular&#34;, &#34;reversed&#34;: [ false ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 6 }, &#34;position&#34;: [ 30, 0, 0 ] }, &#34;spacing&#34;: [], &#34;type&#34;: &#34;body_pattern&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 360 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
@@ -6384,8 +6384,8 @@ Body Closed Volume (mm³) Bounds (mm) Box true 240.00000000000003 Min: [25,-3,-2
 Max: [35,3,2] Box (2) true 240 Min: [-2.9999999999999987,25,-2]
 Max: [3.000000000000002,35,2] Box (3) true 240 Min: [-35,-2.999999999999997,-2]
 Max: [-25,3.0000000000000044,2] Box (4) true 240 Min: [-3.000000000000006,-35,-2]
-Max: [2.9999999999999956,-25,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 3, 2 ], &#34;minimum&#34;: [ 25, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240.00000000000003 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 3.000000000000002, 35, 2 ], &#34;minimum&#34;: [ -2.9999999999999987, 25, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -25, 3.0000000000000044, 2 ], &#34;minimum&#34;: [ -35, -2.999999999999997, -2 ], &#34;name&#34;: &#34;Box (3)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 2.9999999999999956, -25, 2 ], &#34;minimum&#34;: [ -3.000000000000006, -35, -2 ], &#34;name&#34;: &#34;Box (4)&#34;, &#34;volume_mm3&#34;: 240 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 3, 2 ], &#34;minimum&#34;: [ 25, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240.00000000000003 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.09807621135332, 31.81088913245535, 2 ], &#34;minimum&#34;: [ 9.901923788646688, 20.150635094610966, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 239.99999999999991 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -9.901923788646679, 31.810889132455355, 2 ], &#34;minimum&#34;: [ -20.09807621135331, 20.15063509461097, -2 ], &#34;name&#34;: &#34;Box (3)&#34;, &#34;volume_mm3&#34;: 240.00000000000006 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -25, 3.0000000000000044, 2 ], &#34;minimum&#34;: [ -35, -2.999999999999997, -2 ], &#34;name&#34;: &#34;Box (4)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -9.901923788646695, -20.15063509461096, 2 ], &#34;minimum&#34;: [ -20.09807621135333, -31.810889132455344, -2 ], &#34;name&#34;: &#34;Box (5)&#34;, &#34;volume_mm3&#34;: 240.0000000000001 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.09807621135329, -20.15063509461098, 2 ], &#34;minimum&#34;: [ 9.901923788646666, -31.81088913245536, -2 ], &#34;name&#34;: &#34;Box (6)&#34;, &#34;volume_mm3&#34;: 239.99999999999983 } ], &#34;execution_id&#34;: &#34;bb92f1ea-8564-4e9e-ae42-836493a2db1b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
-Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0
+Max: [2.9999999999999956,-25,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 3, 2 ], &#34;minimum&#34;: [ 25, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240.00000000000003 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 3.000000000000002, 35, 2 ], &#34;minimum&#34;: [ -2.9999999999999987, 25, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -25, 3.0000000000000044, 2 ], &#34;minimum&#34;: [ -35, -2.999999999999997, -2 ], &#34;name&#34;: &#34;Box (3)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 2.9999999999999956, -25, 2 ], &#34;minimum&#34;: [ -3.000000000000006, -35, -2 ], &#34;name&#34;: &#34;Box (4)&#34;, &#34;volume_mm3&#34;: 240 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 3, 2 ], &#34;minimum&#34;: [ 25, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240.00000000000003 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.09807621135332, 31.81088913245535, 2 ], &#34;minimum&#34;: [ 9.901923788646688, 20.150635094610966, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 239.99999999999991 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -9.901923788646679, 31.810889132455355, 2 ], &#34;minimum&#34;: [ -20.09807621135331, 20.15063509461097, -2 ], &#34;name&#34;: &#34;Box (3)&#34;, &#34;volume_mm3&#34;: 240.00000000000006 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -25, 3.0000000000000044, 2 ], &#34;minimum&#34;: [ -35, -2.999999999999997, -2 ], &#34;name&#34;: &#34;Box (4)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -9.901923788646695, -20.15063509461096, 2 ], &#34;minimum&#34;: [ -20.09807621135333, -31.810889132455344, -2 ], &#34;name&#34;: &#34;Box (5)&#34;, &#34;volume_mm3&#34;: 240.0000000000001 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.09807621135329, -20.15063509461098, 2 ], &#34;minimum&#34;: [ 9.901923788646666, -31.81088913245536, -2 ], &#34;name&#34;: &#34;Box (6)&#34;, &#34;volume_mm3&#34;: 239.99999999999983 } ], &#34;execution_id&#34;: &#34;404a477a-76a5-46c2-b63f-c04c89fe4bb0&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
+Source revision: 8d0165964345185735d80102f9eea09f9621813c
 Related record Overview API Reference circular_pattern Repeat a body or applied feature around an axis.
 shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment=&#39;start&#39;, reversed=False, feature=None)
 **Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source. **Count and angle.** Count includes the original and must evaluate to an integer from 2 to 500. Angle is a nonzero signed angular extent with magnitude at most 360 degrees. The axis passes through the origin of the owning component. **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created. Parameters source · Shape | PlacedHole | PlacedPlasticFeature | None Previously applied tool or operation result; omit to repeat the whole body. count · Scalar Number of instances including the original. angle · Scalar Angular extent in degrees. axis · Axis | Vector Axis through owner origin. alignment · str Start (default), center or end position of the original. reversed · bool Reverse direction. feature · Feature | None Optional legacy named context reference; mutually exclusive with source. Full API Reference
@@ -6411,7 +6411,7 @@ Full specification">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="circular pattern">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/shape_pattern_circular/model.py
 from cbpf import Axis, Box count_count = 4 angle_deg = 360 seed = Box(10, 6, 4).move(x=30) model = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit count_count 4 — angle_deg 360 deg Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;alignment&#34;: [ &#34;start&#34; ], &#34;angle&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 360 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; }, &#34;counts&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;direction&#34;: [ 0, 0, 1 ], &#34;direction2&#34;: null, &#34;feature&#34;: null, &#34;kind&#34;: &#34;circular&#34;, &#34;reversed&#34;: [ false ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 6 }, &#34;position&#34;: [ 30, 0, 0 ] }, &#34;spacing&#34;: [], &#34;type&#34;: &#34;body_pattern&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 360 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
@@ -6419,8 +6419,8 @@ Body Closed Volume (mm³) Bounds (mm) Box true 240.00000000000003 Min: [25,-3,-2
 Max: [35,3,2] Box (2) true 240 Min: [-2.9999999999999987,25,-2]
 Max: [3.000000000000002,35,2] Box (3) true 240 Min: [-35,-2.999999999999997,-2]
 Max: [-25,3.0000000000000044,2] Box (4) true 240 Min: [-3.000000000000006,-35,-2]
-Max: [2.9999999999999956,-25,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 3, 2 ], &#34;minimum&#34;: [ 25, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240.00000000000003 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 3.000000000000002, 35, 2 ], &#34;minimum&#34;: [ -2.9999999999999987, 25, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -25, 3.0000000000000044, 2 ], &#34;minimum&#34;: [ -35, -2.999999999999997, -2 ], &#34;name&#34;: &#34;Box (3)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 2.9999999999999956, -25, 2 ], &#34;minimum&#34;: [ -3.000000000000006, -35, -2 ], &#34;name&#34;: &#34;Box (4)&#34;, &#34;volume_mm3&#34;: 240 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 3, 2 ], &#34;minimum&#34;: [ 25, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240.00000000000003 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.09807621135332, 31.81088913245535, 2 ], &#34;minimum&#34;: [ 9.901923788646688, 20.150635094610966, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 239.99999999999991 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -9.901923788646679, 31.810889132455355, 2 ], &#34;minimum&#34;: [ -20.09807621135331, 20.15063509461097, -2 ], &#34;name&#34;: &#34;Box (3)&#34;, &#34;volume_mm3&#34;: 240.00000000000006 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -25, 3.0000000000000044, 2 ], &#34;minimum&#34;: [ -35, -2.999999999999997, -2 ], &#34;name&#34;: &#34;Box (4)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -9.901923788646695, -20.15063509461096, 2 ], &#34;minimum&#34;: [ -20.09807621135333, -31.810889132455344, -2 ], &#34;name&#34;: &#34;Box (5)&#34;, &#34;volume_mm3&#34;: 240.0000000000001 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.09807621135329, -20.15063509461098, 2 ], &#34;minimum&#34;: [ 9.901923788646666, -31.81088913245536, -2 ], &#34;name&#34;: &#34;Box (6)&#34;, &#34;volume_mm3&#34;: 239.99999999999983 } ], &#34;execution_id&#34;: &#34;bb92f1ea-8564-4e9e-ae42-836493a2db1b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
-Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0
+Max: [2.9999999999999956,-25,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 3, 2 ], &#34;minimum&#34;: [ 25, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240.00000000000003 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 3.000000000000002, 35, 2 ], &#34;minimum&#34;: [ -2.9999999999999987, 25, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -25, 3.0000000000000044, 2 ], &#34;minimum&#34;: [ -35, -2.999999999999997, -2 ], &#34;name&#34;: &#34;Box (3)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 2.9999999999999956, -25, 2 ], &#34;minimum&#34;: [ -3.000000000000006, -35, -2 ], &#34;name&#34;: &#34;Box (4)&#34;, &#34;volume_mm3&#34;: 240 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 3, 2 ], &#34;minimum&#34;: [ 25, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 240.00000000000003 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.09807621135332, 31.81088913245535, 2 ], &#34;minimum&#34;: [ 9.901923788646688, 20.150635094610966, -2 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 239.99999999999991 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -9.901923788646679, 31.810889132455355, 2 ], &#34;minimum&#34;: [ -20.09807621135331, 20.15063509461097, -2 ], &#34;name&#34;: &#34;Box (3)&#34;, &#34;volume_mm3&#34;: 240.00000000000006 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -25, 3.0000000000000044, 2 ], &#34;minimum&#34;: [ -35, -2.999999999999997, -2 ], &#34;name&#34;: &#34;Box (4)&#34;, &#34;volume_mm3&#34;: 240 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ -9.901923788646695, -20.15063509461096, 2 ], &#34;minimum&#34;: [ -20.09807621135333, -31.810889132455344, -2 ], &#34;name&#34;: &#34;Box (5)&#34;, &#34;volume_mm3&#34;: 240.0000000000001 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20.09807621135329, -20.15063509461098, 2 ], &#34;minimum&#34;: [ 9.901923788646666, -31.81088913245536, -2 ], &#34;name&#34;: &#34;Box (6)&#34;, &#34;volume_mm3&#34;: 239.99999999999983 } ], &#34;execution_id&#34;: &#34;404a477a-76a5-46c2-b63f-c04c89fe4bb0&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed
+Source revision: 8d0165964345185735d80102f9eea09f9621813c
 Related record Overview API Reference circular_pattern Repeat a body or applied feature around an axis.
 shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment=&#39;start&#39;, reversed=False, feature=None)
 **Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source. **Count and angle.** Count includes the original and must evaluate to an integer from 2 to 500. Angle is a nonzero signed angular extent with magnitude at most 360 degrees. The axis passes through the origin of the owning component. **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created. Parameters source · Shape | PlacedHole | PlacedPlasticFeature | None Previously applied tool or operation result; omit to repeat the whole body. count · Scalar Number of instances including the original. angle · Scalar Angular extent in degrees. axis · Axis | Vector Axis through owner origin. alignment · str Start (default), center or end position of the original. reversed · bool Reverse direction. feature · Feature | None Optional legacy named context reference; mutually exclusive with source. Full API Reference
@@ -7346,320 +7346,6 @@ Full specification">
           
         </optgroup>
       
-        <optgroup label="Transformations">
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="reusable-construction-plane">Reusable angled sketch support</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-        </optgroup>
-      
         <optgroup label="Sketches and profiles">
           
             
@@ -7984,6 +7670,320 @@ Full specification">
           
             
               <option value="text2d">Raised editable text</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </optgroup>
+      
+        <optgroup label="Transformations">
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -11377,7 +11377,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/shape_pattern_circular/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/shape_pattern_circular/preview.png" alt="Native preview of circular pattern" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/shape_pattern_circular/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/shape_pattern_circular/preview.png" alt="Native preview of circular pattern" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11817,7 +11817,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/269c2ba9fcc64a343ec54f6918c6a42934d9eee0/examples/shape_pattern_circular/model.py"><code>examples/shape_pattern_circular/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8d0165964345185735d80102f9eea09f9621813c/examples/shape_pattern_circular/model.py"><code>examples/shape_pattern_circular/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">count_count</span> <span class="o">=</span> <span class="mi">4</span>
@@ -12154,18 +12154,18 @@ Full specification">
       "volume_mm3": 239.99999999999983
     }
   ],
-  "execution_id": "bb92f1ea-8564-4e9e-ae42-836493a2db1b",
+  "execution_id": "404a477a-76a5-46c2-b63f-c04c89fe4bb0",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/shape_pattern_circular/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/shape_pattern_circular/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/shape_pattern_circular/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/shape_pattern_circular/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/shape_pattern_circular/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/shape_pattern_circular/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/shape_pattern_circular/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/shape_pattern_circular/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/shape_pattern_circular/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/shape_pattern_circular/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/shape_pattern_circular/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/shape_pattern_circular/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0137 · passed</p>
-  <p>Source revision: <code>269c2ba9fcc64a343ec54f6918c6a42934d9eee0</code></p>
+  <p>Source revision: <code>8d0165964345185735d80102f9eea09f9621813c</code></p>
   
   
 </section>
@@ -12752,10 +12752,10 @@ Full specification">
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SOLPAT-NATIVE-EXAMPLES</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/269c2ba9fcc64a343ec54f6918c6a42934d9eee0/tests/integration/forge/test_shape_patterns_native.py#L17">Test source</a></p>
-                <code>tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern[circular]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-SOLPAT-NATIVE-EXAMPLES</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8d0165964345185735d80102f9eea09f9621813c/tests/integration/forge/test_shape_patterns_native.py#L17">Test source</a></p>
+                <code>tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern[circular]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/shape_pattern_circular/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/shape_pattern_circular/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/shape_pattern_circular/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/shape_pattern_circular/session.json">Wire trace</a>
 
 
               
@@ -13425,7 +13425,7 @@ Full specification">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.396db2c290c61480845aba612edc1116b607db6c3df296efa4ba9bd89a44c689.js" integrity="sha256-OW2ywpDGFICEWrphLtwRFrYH22w98pbvpLqb2JpExok="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.32ac8aae63bc6c24eebd0b2dea648342273c2ee454c6ad73600af238a99fbea4.js" integrity="sha256-MqyKrmO8bCTuvQst6mSDQic8LuRUxq1zYAryOKmfvqQ="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
