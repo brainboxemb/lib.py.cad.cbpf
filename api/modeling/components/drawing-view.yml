@@ -30,7 +30,7 @@
     }
   ],
   "returns": "DrawingView",
-  "description": "Define presentation settings for one standard view. Supply at as a paper XY position in millimeters, or leave it unset for automatic placement.\n\nScale is the paper-to-model ratio, such as 1:1 or 1:2. An omitted scale inherits the drawing setting. Use visual_style=\"shaded\" for an explicitly shaded view; omit it to retain the inherited style. Tangent_edges can explicitly show or hide tangent edges, or inherit the drawing setting when omitted.\n\nPass the value through with_drawing(views=...) under the desired view name: front, top, right or iso.",
+  "description": "Define presentation settings for one standard view. Supply at as a paper XY position in millimeters, or leave it unset for automatic placement.\n\nScale is the paper-to-model ratio, such as 1:1 or 1:2. An omitted scale inherits the drawing setting. Use visual_style=\"shaded\" for an explicitly shaded view; omit it to retain the inherited style. Set tangent_edges to explicitly show or hide tangent edges. When omitted, a linked view can inherit its parent view's setting; otherwise the drawing or template setting applies. In SolidCraft 0.61.0 the standard isometric view is linked to the front view.\n\nPass the value through with_drawing(views=...) under the desired view name: front, top, right or iso.",
   "return_description": "The DrawingView value.",
   "usage": [
     {

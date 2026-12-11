@@ -14,6 +14,12 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+- SolidCraft runtime candidate upgraded to 0.61.0. No new modeling API.
+  New full drawing title blocks include the units; a standard isometric
+  view inherits an explicitly set tangent-edge preference from its linked
+  front view when its own setting is omitted. Existing saved-file
+  compatibility with earlier SolidCraft versions is not guaranteed.
+
 ## [0.1.0] - 2026-12-11
 
 First packaged release of CBPF, based on the qualified S0137 milestone.
