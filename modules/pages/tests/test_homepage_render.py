@@ -105,7 +105,8 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
             assert "not a qualified main/dev release" in page
         else:
             assert "Latest published qualification:" in page
-            assert "history/step0001/" in page
+            assert f"/blob/{BUILD}/step0001/manifest.json" in page
+            assert "history/step0001/" not in page
     else:
         assert BUILD not in page and QUALIFIED not in page
 

@@ -731,7 +731,8 @@ def test_history_content_is_independent_of_current_search_source(
     generator.generate(current, archive)
     for lane, folder in (("main", current), ("dev", current / "dev")):
         landing = (folder / "_index.md").read_text()
-        assert "history/step0005/" in landing
+        assert f"/blob/{build}/step0005/manifest.json" in landing
+        assert "history/step0005/" not in landing
         assert "history/step0006/" not in landing
         assert "## Development steps" not in landing
         assert not any(line.startswith("# ") for line in landing.splitlines())
@@ -863,13 +864,13 @@ def test_current_only_preview_omits_history_without_changing_full_default(
     assert not (tmp_path / "history-content").exists()
     for path in ("_index.md", "dev/_index.md"):
         assert (
-            "History is published independently."
+            "Historical snapshots remain available in GitHub."
             in (tmp_path / "draft" / path).read_text()
         )
     generator.generate(tmp_path / "ready")
     assert calls == ["main", "dev"]
     assert (
-        "History is published independently"
+        "Historical snapshots remain available in GitHub"
         not in (tmp_path / "ready/_index.md").read_text()
     )
 

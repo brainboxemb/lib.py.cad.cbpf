@@ -19,9 +19,8 @@ Paths are relative to `src/forge_dev_tools/pages/`.
 | Input selection | `inputs/` | Resolve qualification, modeling and developer evidence; validate lane and artifact identities. |
 | Content generation | `content/` | Write reader Markdown and site data from selected inputs. |
 | Projection and composition | `doc_projection.py`, `doc_compose.py`, `specification_preview.py` | Stage selected documents/data and compose pinned document trees. |
-| Hugo rendering | `site_build.py` | Run current/history Hugo projects against staged inputs. |
+| Hugo rendering | `site_build.py` | Run current Hugo projects against staged inputs. |
 | Publication | `publication/documents.py`, `publish.py`, `git_snapshot.py` | Validate input identity, stage data/static trees and advance refs under exact leases. |
-| History | `history/records.py`, `history_*.py` | Validate immutable records, project and render accepted steps, append or fill gaps, verify and publish. |
 | Reader verification | `verification/search.py`, `*_audit.py`, `family_compatibility.py`, `family_reference.py` | Check routes, links, search, source/evidence relations and compatibility. |
 | Workflow integration | `workflow/`, `claim_notification.py`, `hosting.py` | Translate Actions inputs and invoke the selected stages. |
 | Compatibility commands | `__main__.py`, `lane_workflow.py`, `preview_workflow.py`, `test_lane.py`, `doc_publish.py`, `../pr_output.py` | Preserve existing CLI and cross-revision entrypoints. |
@@ -59,7 +58,6 @@ orchestration must not move into the generic CI module.
 | `pages.yml`, main/dev | `lane_workflow generate`; `lane_workflow render` using pinned source | `lane_workflow publish-documents/publish` from trusted MAIN |
 | `pages.yml`, TEST | `test_lane prepare` on MAIN; trusted driver invokes `test_lane render` against exact selected source | `test_lane publish` on MAIN; data and static HTML only |
 | `pages.yml`, claim | `claim_notification`, `test_lane wake` on MAIN | Actions dispatch only; no candidate execution |
-| `history.yml` | `history_update prepare`, `history_verify` | `history_update publish/bootstrap` on trusted source |
 
 `pr-claim-change.yml` only notifies. `ci.yml` qualifies and delivers
 evidence; Pages consumes it independently. `site/tests` owns the
@@ -69,7 +67,7 @@ MAIN is the trusted workflow owner. Some entrypoints are invoked
 through an exact selected source checkout or a copied trusted driver.
 Preserve those interfaces until a coordinated promotion proves the
 replacement. Do not execute candidate rendering code in a publication
-job. Independent document and history publishers do not import the
+job. Independent document publishers do not import the
 content generator simply to validate inputs or records.
 
 ## Maintenance and remaining work

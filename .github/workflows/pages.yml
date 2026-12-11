@@ -27,7 +27,7 @@ on:
 permissions:
   contents: read
 
-# Current Pages owns no history after the reviewed index bootstrap (Change 0272).
+# Stable and Development publish only their current documentation (Change 0403).
 env:
   CURRENT_ONLY: ${{ github.event_name == 'workflow_dispatch' && (inputs.lane == 'main' || inputs.lane == 'dev') }}
 

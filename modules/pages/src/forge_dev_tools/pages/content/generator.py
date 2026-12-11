@@ -238,14 +238,19 @@ class SiteGenerator:
                     (
                         f"Latest published qualification: **{latest} (current revision)**"
                         if current_root
-                        else f"Latest published qualification: **[{latest}](history/{latest}/)**"
+                        else f"Latest published qualification: **{latest}**"
                     ),
                     "",
                     f"Qualified source: `{table_cell(qualified_source)}`",
                     "",
                 ]
             )
-            lines.extend(["[Development history](history/)", ""])
+            lines.extend(
+                [
+                    f"[Qualification evidence]({self._link(build, (current_root or latest) + '/manifest.json')})",
+                    "",
+                ]
+            )
             data = self._modeling.read(
                 build,
                 latest,
@@ -304,13 +309,13 @@ class SiteGenerator:
                 information.extend(
                     ["**No passed qualification is available for this lane.**", ""]
                 )
-            lines.extend(["[Development history](history/)", ""])
+
         if include_history:
             self._history_lane(
                 lane, history, steps, head, build, source_files, evidence
             )
         else:
-            information.extend(["History is published independently.", ""])
+            information.extend(["Historical snapshots remain available in GitHub.", ""])
         # Navigation is the reader's first task; publication facts follow it.
         route_end = "{{< /forge-routes >}}"
         position = lines.index(route_end) + 2 if route_end in lines else len(lines)
