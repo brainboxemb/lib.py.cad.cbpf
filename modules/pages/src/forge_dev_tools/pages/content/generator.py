@@ -14,6 +14,12 @@ from forge_dev_tools.pages.content.site_data import (
 )
 from forge_dev_tools.pages.git_source import GitSource, blob_link, source_prefix
 from forge_dev_tools.pages.inputs.developer import read_developer_data
+from forge_dev_tools.pages.inputs.documents import (
+    controlled_source,
+    history_scope,
+    read_authoring_document,
+    read_project_document,
+)
 from forge_dev_tools.pages.inputs.example_artifacts import read_model_results
 from forge_dev_tools.pages.inputs.modeling import ModelingInputs
 from forge_dev_tools.pages.inputs.qualification import QualificationInputs
@@ -318,21 +324,14 @@ class SiteGenerator:
         lines.extend(["", "## Project documentation", ""])
         if head:
             for name in ("requirements", "architecture", "design-impact", "plan"):
-                revision = (
-                    self._source.revision("refs/remotes/origin/dev")
-                    if name == "plan" and not independent
-                    else head
-                )
                 if independent and name == "plan" and lane == "main":
                     # Stable output links to the live development landing, not its source.
                     lines.append("- [Development plan](dev/guide/plan/)")
                     continue
-                if not revision:
+                document = read_project_document(self._source, name, head, independent)
+                if document is None:
                     continue
-                files = set(self._source.files(revision))
-                path = _project_document(name, files)
-                if path is None:
-                    continue
+                revision, path, files = document.revision, document.path, document.files
                 title = name.replace("-", " ").title()
                 if name == "plan":
                     # Retain the public navigation without publishing working notes.
@@ -343,7 +342,7 @@ class SiteGenerator:
                     )
                     title = "Development plan"
                 else:
-                    text = self._source.read(revision, path)
+                    text = document.text
                     if path.startswith("docs/dhf/"):
                         text = self._project_document_links(text, revision, path, files)
                         text = (
@@ -434,7 +433,7 @@ class SiteGenerator:
                     "",
                 ]
             )
-        design_log = _controlled_source("design-log.md", prefix, files)
+        design_log = controlled_source("design-log.md", prefix, files)
         if source and design_log:
             lines.extend([f"[Design log]({self._link(source, design_log)})", ""])
         lines.extend(
@@ -554,37 +553,17 @@ class SiteGenerator:
         )
         totals = " | ".join(str(value) for value in counts) if manifest else "— | — | —"
         if not section:
-            scope = self._history_scope(step, source, files, prefix)
+            scope = history_scope(self._source, step, source, files, prefix)
             return f"{table_cell(scope)} | {status} | {totals}"
         return f"{status} | {totals}"
 
-    def _history_scope(
-        self, step: str, source: str | None, files: set[str], prefix: str
-    ) -> str:
-        """Use only the selected source's own milestone heading."""
-        if source:
-            pattern = rf"^#+\s+step\s*{int(step[4:]):04d}\s*[-–—:]\s*(.+)$"
-            design_log = _controlled_source("design-log.md", prefix, files)
-            for path in (prefix + "README.md", design_log):
-                if path and path in files:
-                    heading = re.search(
-                        pattern, self._source.read(source, path), re.I | re.M
-                    )
-                    if heading:
-                        return heading.group(1).strip()
-        return "—"
-
     def _authoring_page(self, folder: Path, step: str, source: str | None) -> bool:
         """Render only the authoring guide from the matching source snapshot."""
-        if not source:
-            return False
-        files = set(self._source.files(source))
-        prefix = source_prefix(step, files)
-        path = _controlled_source("model-authoring.md", prefix, files)
-        if path is None:
+        document = read_authoring_document(self._source, step, source)
+        if document is None:
             return False
         text = self._project_document_links(
-            self._source.read(source, path), source, path, files
+            document.text, document.revision, document.path, document.files
         )
         # Hugo renders the page title; do not repeat the authored H1.
         text = re.sub(r"\A# [^\n]+\n+", "", text, count=1)
@@ -735,30 +714,3 @@ class SiteGenerator:
 
     def _link(self, revision: str, path: str) -> str:
         return blob_link(self._repo, revision, path)
-
-
-def _project_document(name: str, files: set[str]) -> str | None:
-    """Find a controlled source or the explicit non-normative plan entry."""
-    modern = {
-        "requirements": "docs/dhf/requirements/README.md",
-        "architecture": "docs/dhf/architecture/README.md",
-        "design-impact": "docs/dhf/risks/design-impact.md",
-        "plan": "docs/notes/plan.md",
-    }[name]
-    legacy = f"docs/{name}.md"
-    if modern in files and legacy in files:
-        raise ValueError(f"Mixed DHF and legacy project document: {name}")
-    if modern in files:
-        return modern
-    return legacy if legacy in files else None
-
-
-def _controlled_source(name: str, prefix: str, files: set[str]) -> str | None:
-    """Resolve a controlled source at its own current or historical location."""
-    current = f"{prefix}docs/dhf/{name}"
-    legacy = prefix + name
-    if current in files and legacy in files:
-        raise ValueError(f"Mixed current and historical source: {name}")
-    if current in files:
-        return current
-    return legacy if legacy in files else None

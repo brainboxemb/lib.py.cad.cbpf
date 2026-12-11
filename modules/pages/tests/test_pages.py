@@ -8,9 +8,10 @@ from forge_dev_tools.evidence import qualification_document_digest
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 from forge_dev_tools.pages.content.api_pages import reader_routes, write_modeling_pages
 from forge_dev_tools.pages.content.generator import SiteGenerator
+from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.inputs.documents import history_scope
 from forge_dev_tools.pages.inputs.test_reports import TestReport as JUnitReport
 from forge_dev_tools.pages.inputs.test_reports import coverage_percent
-from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.prepare_checkout import _qualified_source
 
 
@@ -237,11 +238,11 @@ def test_candidate_model_source_matches_tested_merge(
     assert page.index("preview.png") < page.index("model = Box(60, 40, 10)")
     assert f"/{merge}/{source_model}" in page
     assert f"/{merge}/{design_log}" in page
-    scope = generator._history_scope(step, merge, set(models), source_prefix)
+    scope = history_scope(generator._source, step, merge, set(models), source_prefix)
     assert scope == "Model scope"
     if not historical:
         with pytest.raises(ValueError, match="Mixed current and historical"):
-            generator._history_scope(step, merge, {*models, "design-log.md"}, "")
+            history_scope(generator._source, step, merge, {*models, "design-log.md"}, "")
     generator._step(
         step, "c" * 40, build, set(), set(artifacts), tmp_path, candidate=True
     )

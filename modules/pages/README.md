@@ -40,6 +40,7 @@ The input package has the following responsibilities:
 - `developer.py`: validate retained developer bundles and read current
   authored guidance independently of observed test results.
 - `test_reports.py`: select, parse and aggregate retained JUnit and coverage evidence.
+- `documents.py`: resolve controlled current/historical source documents and milestone headings.
 
 `content/generator.py` consumes those inputs. The API/specification
 writers, Markdown helpers and site data are separate content components. The example catalog derives
@@ -84,7 +85,7 @@ for compatibility. The active MAIN and DEV workflows use independent
 stages and do not call those commands. Review their retirement after
 the independent pipeline is promoted to MAIN.
 
-The remaining cleanup in `content/generator.py` concerns controlled source-document selection. Preserve
+`content/generator.py` retains page composition and reader-facing presentation. Preserve
 rendered output and failure behavior, test exact revisions and avoid
 new generic frameworks or empty modules. Development decisions and
 qualification checkpoints for this refactoring are recorded in
