@@ -5,12 +5,20 @@ import re
 from pathlib import Path
 from typing import Any
 
-from forge_dev_tools.modeling_render import render_reference
+from forge_dev_tools.modeling_render import (
+    operation_anchor,
+    operation_sections,
+    render_reference,
+)
 from forge_dev_tools.pages.content.markdown import code_block, table_cell, write_page
 
 
 def write_specification_pages(
-    folder: Path, data: dict[str, Any], *, native: bool = False
+    folder: Path,
+    data: dict[str, Any],
+    *,
+    native: bool = False,
+    compact_history: bool = False,
 ) -> None:
     """Present specifications and current API together, without claiming proof."""
     specs = data["specifications"]
@@ -70,6 +78,7 @@ def write_specification_pages(
             backends,
             verifications,
             api_path,
+            compact_history=compact_history,
         )
         for item in verifications:
             family_links.setdefault(item["id"], []).append((key, family["title"]))
@@ -119,6 +128,8 @@ def _family_reading_view(
     backends: list[dict[str, Any]],
     verifications: list[dict[str, Any]],
     api_path: str,
+    *,
+    compact_history: bool = False,
 ) -> list[str]:
     """Start with a modeling task; keep the controlled records one click away."""
     observed = data.get("verification")
@@ -217,11 +228,15 @@ def _family_reading_view(
                 "",
                 f"[Standalone API Reference]({api_path})",
                 "",
-                render_reference(
-                    {**data, "operations": selected},
-                    geometry_path=api_path + "geometry/",
-                    section_heading="API definition",
-                    selected_geometry=selected_geometry,
+                (
+                    _history_definition(data, selected, selected_geometry, api_path)
+                    if compact_history
+                    else render_reference(
+                        {**data, "operations": selected},
+                        geometry_path=api_path + "geometry/",
+                        section_heading="API definition",
+                        selected_geometry=selected_geometry,
+                    )
                 ),
                 "",
                 "{{< /forge-details >}}",
@@ -333,6 +348,53 @@ def _family_reading_view(
         )
     lines.extend(["", "{{< /forge-details >}}", ""])
     return lines
+
+
+def _history_definition(
+    data: dict[str, Any],
+    selected: list[dict[str, Any]],
+    selected_geometry: list[dict[str, Any]],
+    api_path: str,
+) -> str:
+    """Retain old definition fragments and link to full same-step API details."""
+    lines = [
+        render_reference(
+            {**data, "operations": []},
+            include_geometry=False,
+            section_heading="API definition",
+        ),
+        "",
+    ]
+    current = None
+    for category, op in operation_sections(selected):
+        if category != current:
+            lines.extend([f"### {table_cell(category)}", ""])
+            current = category
+        anchor = operation_anchor(op["id"])
+        target = op["categories"][-1]["id"]
+        lines.extend(
+            [
+                f"#### {table_cell(op['name'])} {{#{anchor}}}",
+                "",
+                f"[Read operation details]({api_path}{target}/#{anchor})",
+                "",
+            ]
+        )
+    if selected_geometry:
+        lines.extend(["### Geometry", ""])
+        for entry in selected_geometry:
+            name = entry["name"]
+            slug = name.lower()
+            anchor = f"geometry-{slug}"
+            lines.extend(
+                [
+                    f"#### {name} {{#{anchor}}}",
+                    "",
+                    f"[Read type details]({api_path}geometry/{slug}/#{anchor})",
+                    "",
+                ]
+            )
+    return "\n".join(lines)
 
 
 def _box_configuration_diagram(example: dict[str, Any]) -> str | None:

@@ -29,9 +29,7 @@ from forge_dev_tools.pages.hosting import _measure_tree
 _TARGET = "refs/heads/gh-pages"
 
 
-def verify_corpus(
-    repo: Path, site: Path, repository: str, output: Path
-) -> None:
+def verify_corpus(repo: Path, site: Path, repository: str, output: Path) -> None:
     """Render every eligible record, retain failures, and measure one complete tree."""
     if output.exists():
         raise ValueError("Corpus proof destination already exists")
@@ -136,7 +134,9 @@ def verify_corpus(
         } and not relative.startswith(("history/css/", "history/js/")):
             raise ValueError(f"Corpus candidate changed unrelated path: {path}")
     if remote_refs(repo, (_TARGET,)) != observed:
-        raise RuntimeError("Published site moved during corpus proof; repeat measurement")
+        raise RuntimeError(
+            "Published site moved during corpus proof; repeat measurement"
+        )
     after, after_count, after_lanes = _measure_tree(
         history_capacity._candidate_inventory(repo, candidate, known)
     )
@@ -207,7 +207,9 @@ def _prove_record(
     if not projection.exists():
         snapshot, source, evidence = resolve_accepted(repo, step)
         if (snapshot, source, evidence) != (
-            record["snapshot"], record["source"], record["evidence"]
+            record["snapshot"],
+            record["source"],
+            record["evidence"]
         ):
             raise ValueError("Published record differs from accepted archive")
         prefetch_step_evidence(repo, evidence, step)
@@ -215,9 +217,7 @@ def _prove_record(
             repo, repository, step, snapshot, source, evidence, projection
         )
     else:
-        generated = json.loads(
-            (projection / "record.json").read_text(encoding="utf-8")
-        )
+        generated = json.loads((projection / "record.json").read_text(encoding="utf-8"))
     if generated != record:
         raise ValueError("Compact projection changed the accepted record")
     build = scratch / "render"

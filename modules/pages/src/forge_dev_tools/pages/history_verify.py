@@ -905,7 +905,30 @@ def _compare_compact_history(full: Path, compact: Path) -> None:
             f"{route}: {len(original.encode()):,} -> {len(reduced.encode()):,} bytes",
             flush=True,
         )
-    root = _read_page(compact / "api/index.html")
+    pages = {route: _read_page(compact / route) for route in compact_routes}
+    for route in sorted(full_routes):
+        previous = _read_page(full / route)
+        reduced = pages[route]
+        missing = previous.ids.keys() - reduced.ids.keys()
+        if missing:
+            raise ValueError(
+                f"Compact history lost fragments at {route}: {sorted(missing)}"
+            )
+        for href in set(reduced.links) - set(previous.links):
+            url = urlsplit(href)
+            if url.scheme or url.netloc or not url.path or not url.fragment:
+                continue
+            if url.path.startswith("/"):
+                continue
+            target = (compact / route.parent / unquote(url.path)).resolve()
+            if target.is_dir():
+                target /= "index.html"
+            if not target.is_relative_to(compact.resolve()):
+                raise ValueError(f"Compact detail link leaves milestone: {href}")
+            relative = target.relative_to(compact.resolve())
+            if relative not in pages or unquote(url.fragment) not in pages[relative].ids:
+                raise ValueError(f"Compact detail link is missing: {route}: {href}")
+    root = pages[Path("api/index.html")]
     targets: dict[Path, _Page] = {}
     for href in root.links:
         url = urlsplit(href)

@@ -34,7 +34,12 @@ def write_modeling_pages(
     data = _modeling_presentation(data)
     walkthroughs = False
     if data.get("specifications"):
-        write_specification_pages(folder, data, native=native_specifications)
+        write_specification_pages(
+            folder,
+            data,
+            native=native_specifications,
+            compact_history=compact_history_index,
+        )
         walkthroughs = _modeling_guide(folder, data, native=native_specifications)
     legacy_links: dict[str, list[str]] = {}
     legacy_titles: dict[str, str] = {}
@@ -110,10 +115,14 @@ def write_modeling_pages(
         write_page(
             folder / "api/geometry/_index.md",
             "Geometry",
-            render_reference(
-                {**data, "operations": []},
-                section_heading=section_heading,
-                reader=compact_reference,
+            (
+                _history_geometry_index(data)
+                if compact_history_index
+                else render_reference(
+                    {**data, "operations": []},
+                    section_heading=section_heading,
+                    reader=compact_reference,
+                )
             ),
         )
     destinations = None
@@ -221,7 +230,11 @@ def write_modeling_pages(
     write_page(
         folder / "cheatsheet/index.md",
         "Cheatsheet",
-        render_cheatsheet(data, "../api/", compact_destinations=destinations),
+        (
+            _history_cheatsheet(data)
+            if compact_history_index
+            else render_cheatsheet(data, "../api/", compact_destinations=destinations)
+        ),
         page_type="docs" if compact_reference else None,
     )
     return walkthroughs
@@ -358,6 +371,54 @@ def _api_task_navigation(routes: dict[str, str]) -> str:
         lines.extend(["", "{{< /forge-api-category >}}", ""])
     lines.extend(["{{< /forge-api-categories >}}", ""])
     return "\n".join(lines)
+
+
+def _history_geometry_index(data: dict[str, Any]) -> str:
+    """Keep the geometry overview fragments and link to full type definitions."""
+    lines = [
+        render_reference({**data, "operations": []}, include_geometry=False),
+        "",
+        "## Geometry",
+        "",
+    ]
+    for entry in data["geometry_types"]:
+        name = entry["name"]
+        slug = name.lower()
+        anchor = f"geometry-{slug}"
+        lines.extend(
+            [
+                f"### {name} {{#{anchor}}}",
+                "",
+                f"[Read type details]({slug}/#{anchor})",
+                "",
+            ]
+        )
+    return "\n".join(lines)
+
+
+def _history_cheatsheet(data: dict[str, Any]) -> str:
+    """Keep syntax and headings, with examples on the exact API detail pages."""
+    full = render_cheatsheet(data, "../api/")
+    index, marker, _ = full.partition("\n## Examples\n")
+    if not marker:
+        raise ValueError("Historical cheatsheet has no examples heading")
+    for op in data["operations"]:
+        anchor = operation_anchor(op["id"])
+        target = op["categories"][-1]["id"]
+        index = index.replace(
+            f"](../api/#{anchor})", f"](../api/{target}/#{anchor})"
+        )
+    for entry in data.get("geometry_types", []):
+        slug = entry["name"].lower()
+        anchor = f"geometry-{slug}"
+        index = index.replace(
+            f"](../api/#{anchor})", f"](../api/geometry/{slug}/#{anchor})"
+        )
+    return (
+        index
+        + marker
+        + "\nOpen an operation in the syntax tables for its complete examples.\n"
+    )
 
 
 def _history_api_index(data: dict[str, Any]) -> str:

@@ -62,6 +62,40 @@ def test_exact_candidate_evidence_renders_combined_page_and_matrix(
     assert "TEST-SHELL" not in api
 
 
+def test_compact_history_links_to_exact_definitions_and_examples(
+    tmp_path: Path, monkeypatch
+) -> None:
+    artifacts = _artifacts()
+    reader = GitSource(tmp_path)
+    monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
+    generator = SiteGenerator(reader, "owner/repo")
+    data = generator._modeling.read(
+        BUILD, STEP, set(artifacts), head=None, candidate=True
+    )
+    assert data is not None
+    full = tmp_path / "full"
+    compact = tmp_path / "compact"
+    write_modeling_pages(full, data)
+    write_modeling_pages(compact, data, compact_history_index=True)
+    spec = "specifications/features/shell/index.md"
+    original = (full / spec).read_text()
+    reduced = (compact / spec).read_text()
+    assert "API definition — signatures, parameters and examples" in reduced
+    assert "#### shell {#features-shell}" in reduced
+    assert "[Read operation details](../../../api/features/#features-shell)" in reduced
+    assert "BKS-SC-SHELL" in reduced and "TEST-SHELL" in reduced
+    assert f"/blob/{SOURCE}/tests/test_shell.py#L12" in reduced
+    assert len(reduced) < len(original)
+    detail = (compact / "api/features/_index.md").read_text()
+    assert "shell(thickness, *, open=Faces.TOP)" in detail
+    assert "Faces.INNER_BOTTOM" in detail
+    assert "{#features-shell}" in detail
+    cheatsheet = (compact / "cheatsheet/index.md").read_text()
+    assert "## Examples" in cheatsheet
+    assert "../api/features/#features-shell" in cheatsheet
+    assert len(cheatsheet) < len((full / "cheatsheet/index.md").read_text())
+
+
 def test_missing_old_evidence_and_stale_results_do_not_appear_as_passed(
     tmp_path: Path, monkeypatch
 ) -> None:
