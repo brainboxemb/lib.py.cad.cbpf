@@ -131,3 +131,17 @@ positions and eight ring-1/ring-3 diagonal positions become slot ends.
 Use the union of those twelve positions for a worktop-size library
 witness, retaining the existing catalog implementation and physical
 design approval boundary. No catalog pin or geometry changes.
+
+The semantic named-hole rim witness passed on 12e1101 in focused
+qualification 48805386707 (1,436 unit, 475 source integration and 28
+selected SolidCraft cases). The unrelated bore remains sharp and
+the four repeated bores retain their top bevels through saved
+placement, diameter, thickness, pitch and bevel changes.
+
+The next witness matches the catalog layout at DEV 6a2fce2ec734004a17aaa72556beea69b4b5009f
+but is a library test, not a consumer acceptance. The independent
+volume sums the rectangular plate, four corner triangles, eight
+stadium cuts and 51 disjoint cylindrical bores with conical entry
+bevels. Inspect all bore and slot-cap stations and surface areas.
+The pattern follows the existing sketch suppression index convention;
+the eight slots use the existing sketch pattern and mirrors.

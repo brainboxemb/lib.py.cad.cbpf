@@ -244,3 +244,11 @@ verifications:
     criteria:
       - Exactly one seed rim is selected; four beveled bores and one unchanged unrelated bore have exact positions, radii, surface areas and independent volume.
       - Saved placement, diameter, thickness, pitch and bevel edits preserve the selected rim geometry and outside bounds.
+  - id: VER-SOLPAT-WORKTOP
+    verifies: [SPEC-SOLPAT-RIM, SPEC-SOLPAT-GROUP, SPEC-SOLPAT-OMISSION, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Construct a worktop-size plate with 51 beveled dog holes, eight slots and four corner chamfers; save, reopen and edit dimensions.
+    criteria:
+      - One closed receiver has exact independent volume, bounds, 51 cylindrical bores with top bevels, 51 corresponding conical faces and 16 unchanged semicircular slot caps.
+      - One Hole and one rim modifier are repeated together; the twelve reserved diagonal grid positions are omitted, and the slot and corner features remain separate.
+      - Saved thickness, bore diameter, bevel and pitch edits preserve these measurements.
