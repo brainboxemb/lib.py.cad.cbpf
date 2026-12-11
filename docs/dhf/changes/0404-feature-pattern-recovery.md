@@ -198,3 +198,36 @@ sketches or cross component owners. Verify one path creation and
 identical observed path references for both operations, including
 saved dimension edits. This is a path realization correction, not a
 new pattern interface.
+
+Focused qualification 48808692020 passed on 51532859: 1,437 unit,
+475 source integration and 40 selected SolidCraft cases, including all
+12 new combinations of linear, circular and turning path patterns,
+fillet/chamfer and separate/grouped feature repetition. The shared
+path correction is proven by exactly one path sketch and the same
+observed sketch/curve identities for both patterns. Every saved edit
+retains exact bore locations, ring lengths and analytic volume.
+All five qualification layers and affected module gates passed.
+
+## Remaining omission design review
+
+SolidCraft 0.61.0 eval.rs (23724–23883, 24679) derives path transforms
+from successive arc-length offsets, wrapping closed paths, and circular
+transforms from signed alignment multipliers and a count-dependent angle
+step. The format v78 exclusion record stores whole placements separately
+from member exclusions. A proposed one-dimensional public omission index
+would sort linear and circular offsets in authored positive-axis order,
+using unwrapped signed angles for a circular pattern, and follow path
+travel order for path patterns. Convert the initial index to the stable
+step address once, never to the current physical angle or position on
+subsequent edits. Review this proposal, especially the seam and negative
+angle behavior, before introducing parameters. No additional public
+omission mode is accepted or implemented here.
+
+## Complete primary qualification request
+
+The candidate is ready for the full active-step primary test suite on
+its current base. Request all library tests without changing the
+permanent qualification policy. The PR remains Draft until review of
+the proposed API and all acceptance evidence. Catalog changes, permanent
+qualification, archive and separate Extended are still outside this
+request.
