@@ -1005,34 +1005,6 @@ class BodyPatternIR(SourceOperationIR):
                 self, "operation_refs", tuple(sorted(self.operation_refs, reverse=True))
             )
 
-    def _validate_suppression(self, counts: list[float]) -> None:
-        """Validate physical grid positions independently of native slot numbers."""
-        if self.kind != "rectangular" or not self.has_feature_source:
-            raise ForgeError(
-                "INVALID_SHAPE_PATTERN",
-                "Instance suppression requires a rectangular feature pattern.",
-                "model_definition",
-            )
-        shape = (int(counts[0]), int(counts[1]))
-        try:
-            validate_grid_indices(self.suppress, shape)
-        except ForgeError as error:
-            raise ForgeError(
-                "INVALID_SHAPE_PATTERN", str(error), "model_definition"
-            ) from error
-        original = tuple(
-            grid_origin_index(n, alignment, reverse)
-            for n, alignment, reverse in zip(
-                shape, self.alignment, self.reversed, strict=True
-            )
-        )
-        if original in self.suppress:
-            raise ForgeError(
-                "INVALID_SHAPE_PATTERN",
-                "The original seed cannot be suppressed.",
-                "model_definition",
-            )
-
     def feature_sources(self) -> tuple[ShapeIR, ...]:
         """Resolve exact applied operations in timeline order."""
         refs = self.operation_refs
@@ -1119,6 +1091,33 @@ class BodyPatternIR(SourceOperationIR):
             result["path"] = self.path.to_dict()
         return result
 
+    def _validate_suppression(self, counts: list[float]) -> None:
+        """Validate physical grid positions independently of native slot numbers."""
+        if self.kind != "rectangular" or not self.has_feature_source:
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN",
+                "Instance suppression requires a rectangular feature pattern.",
+                "model_definition",
+            )
+        shape = (int(counts[0]), int(counts[1]))
+        try:
+            validate_grid_indices(self.suppress, shape)
+        except ForgeError as error:
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN", str(error), "model_definition"
+            ) from error
+        original = tuple(
+            grid_origin_index(n, alignment, reverse)
+            for n, alignment, reverse in zip(
+                shape, self.alignment, self.reversed, strict=True
+            )
+        )
+        if original in self.suppress:
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN",
+                "The original seed cannot be suppressed.",
+                "model_definition",
+            )
 
 @dataclass(frozen=True)
 class Face:
