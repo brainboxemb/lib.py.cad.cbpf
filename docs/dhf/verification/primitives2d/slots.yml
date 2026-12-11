@@ -1,0 +1,15 @@
+verifications:
+  - id: VER-SC-SLOT-CURVED-WIDTH
+    verifies: [BKS-SC-SLOT-CURVED-WIDTH]
+    owner: integration.backend
+    method: >-
+      Extrude a neutral arc slot with a derived 5.8 mm centerline radius,
+      2 mm literal width and 270 degree sweep by 12 mm. Save, reopen and
+      change the interference parameter to increase the radius to 5.85 mm.
+    criteria:
+      - The sketch is fully constrained and has no failing constraints at both radii.
+      - The centerline stays centered at the origin with endpoints on positive X and negative Y.
+      - The four boundary arcs have radii 1, 1, 4.8, 6.8 mm initially and 1, 1, 4.85, 6.85 mm after the edit.
+      - The cap centers coincide with the corresponding centerline endpoints.
+      - Exactly one closed body has volume 12 times the sum of the 270 degree centerline length times width and the area of a 1 mm radius circle.
+      - Only the two authored length parameters appear in the user parameter table; the edit reports no errors.
