@@ -352,7 +352,7 @@ def test_current_reader_distinguishes_creators_and_receivers(
         lambda ref, path: json.dumps({"source_sha": source, "result": "passed"}),
     )
     generator = SiteGenerator(reader, "owner/repo")
-    monkeypatch.setattr(generator, "_modeling_data", lambda *args, **kwargs: data)
+    monkeypatch.setattr(generator._modeling, "read", lambda *args, **kwargs: data)
     generator._step(
         step, source, build, set(), {manifest}, tmp_path / "test", candidate=True
     )

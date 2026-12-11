@@ -898,7 +898,7 @@ def test_current_modeling_evidence_links_do_not_use_historical_paths(
     monkeypatch.setattr(reader, "revision", lambda ref: ref)
     monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
     generator = SiteGenerator(reader, "owner/repo")
-    data = generator._modeling_data(
+    data = generator._modeling.read(
         build, step, set(artifacts), head=source, evidence_root=root
     )
     assert data is not None
@@ -992,7 +992,7 @@ def test_current_adopted_modeling_uses_accepted_source_and_original_observation(
     reader = GitSource(tmp_path)
     monkeypatch.setattr(reader, "read", lambda ref, path: json.dumps(artifacts[path]))
     generator = SiteGenerator(reader, "owner/repo")
-    data = generator._modeling_data(
+    data = generator._modeling.read(
         build, step, set(artifacts), head=accepted, evidence_root=root
     )
     assert data["source_sha"] == accepted
@@ -1009,13 +1009,13 @@ def test_current_adopted_modeling_uses_accepted_source_and_original_observation(
         )
         == accepted
     )
-    stale = generator._modeling_data(
+    stale = generator._modeling.read(
         build, step, set(artifacts), head="9" * 40, evidence_root=root
     )
     assert stale["qualification"] == "passed (stale)"
     adoption["validation"]["artifact_id"] = 501
     with pytest.raises(ValueError, match="adoption identity"):
-        generator._modeling_data(
+        generator._modeling.read(
             build, step, set(artifacts), head=accepted, evidence_root=root
         )
 
@@ -1130,7 +1130,7 @@ def test_example_variants_follow_exact_build_inventory(
     monkeypatch.setattr(reader, "revision", lambda ref: ref)
     monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
     generator = SiteGenerator(reader, "owner/repo")
-    data = generator._modeling_data(
+    data = generator._modeling.read(
         build, step, set(artifacts), head=source, evidence_root=root
     )
     assert data is not None

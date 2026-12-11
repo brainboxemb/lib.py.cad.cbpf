@@ -223,7 +223,7 @@ def test_pages_never_substitute_other_step_specifications(
     reader = GitSource(tmp_path)
     monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
     generator = SiteGenerator(reader, "owner/repo")
-    data = generator._modeling_data(
+    data = generator._modeling.read(
         build, step, set(artifacts), head=None, candidate=True
     )
     assert data is not None
@@ -231,9 +231,9 @@ def test_pages_never_substitute_other_step_specifications(
     path = f"{prefix}specifications.json"
     artifacts[path] = json.dumps({"schema": 1, "step": "step0085", "families": []})
     with pytest.raises(ValueError, match="Invalid specification evidence metadata"):
-        generator._modeling_data(build, step, set(artifacts), head=None, candidate=True)
+        generator._modeling.read(build, step, set(artifacts), head=None, candidate=True)
     artifacts[path] = json.dumps({"schema": 1, "step": step, "families": []})
-    data = generator._modeling_data(
+    data = generator._modeling.read(
         build, step, set(artifacts), head=None, candidate=True
     )
     assert data is not None

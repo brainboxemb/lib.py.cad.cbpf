@@ -50,7 +50,7 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
     monkeypatch.setattr(reader, "candidate_revision", lambda *args: QUALIFIED)
     generator = SiteGenerator(reader, "owner/repo")
     monkeypatch.setattr(
-        generator, "_modeling_data", lambda *args, **kwargs: {} if available else None
+        generator._modeling, "read", lambda *args, **kwargs: {} if available else None
     )
     monkeypatch.setattr(
         "forge_dev_tools.pages.content.generator.write_modeling_pages",

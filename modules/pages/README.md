@@ -98,6 +98,8 @@ pages/
     lane_identity.py      # shared input names and pure identity checks
     test_evidence.py      # read-only claim and matching evidence retrieval
     qualification.py      # permanent and TEST source/evidence selection
+    example_artifacts.py  # declared source-to-artifact identities
+    modeling.py           # modeling/specification data and evidence links
   content/
     generator.py          # SiteGenerator, consumes selected qualification inputs
     api_pages.py          # API and reader navigation
@@ -131,7 +133,7 @@ pages/
 ```
 
 The six content implementation files are now in their own package.
-The generator consumes selected permanent lane, TEST and step inputs. No workflow command path
+The generator consumes selected permanent lane, TEST, step and modeling inputs. No workflow command path
 has moved. The remaining source access and compatibility helpers still
 use their existing paths. History record rules are now independent of
 projection; history publication does not import the content generator
