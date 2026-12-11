@@ -20,7 +20,9 @@ from forge_dev_tools.pages.publish import publish
         "modules/archive/data/legacy-snapshots.json",
     ],
 )
-def test_exact_current_refs_and_selected_sources(tmp_path: Path, index_path: str) -> None:
+def test_exact_current_refs_and_selected_sources(
+    tmp_path: Path, index_path: str
+) -> None:
     repo, checkout, qualified, snapshot, unrelated = _repositories(tmp_path, index_path)
     head = _git(checkout, "rev-parse", "HEAD")
     prepare_checkout(checkout)
