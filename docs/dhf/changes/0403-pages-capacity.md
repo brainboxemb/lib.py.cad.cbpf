@@ -168,3 +168,23 @@ theme. Test original code text and escaping in actual Hugo output and
 measure the complete real archive comparison again. This is a
 presentation-only change (syntax coloring is reduced in ordinary
 History code blocks), not a change to the source files or code examples.
+
+## Legacy projection pilot
+
+Early DEV steps cannot use the post-restructuring archive commit
+message authority. S40, for example, displays qualified source
+`8d66d9e1336317ccb9719e2621427444a665362f` (legacy step directories)
+and retained evidence `8fbf5042d66ec66ea0469d86c6c2a5f2aa77f240`.
+The actual manifest at that evidence commit binds exactly S40 and
+that source, with all five primary gates passed. Stable S40 is
+source-only and must stay source-only.
+
+Run an explicit read-only legacy projection comparison for S40 in the
+existing History qualification. Read the published legacy tree-bound
+record, derive the source and evidence only from its published
+qualification and manifest link, validate the retained manifest, and
+render the same step using the existing generator and history root.
+Require the same displayed qualification row and compare the old
+route inventory and fragments to the candidate. A discrepancy is a
+migration blocker, not permission to drop old routes or change the
+record. No publication or new legacy record is produced by this proof.
