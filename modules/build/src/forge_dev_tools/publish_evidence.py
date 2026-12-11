@@ -95,7 +95,9 @@ def publish(
     )
     frozen = _snapshot_ref(repo, tag_ref) if tag_ref else None
     if required_snapshot is not None and (not ordinary or frozen != required_snapshot):
-        raise ValueError("Required archived snapshot differs during current publication")
+        raise ValueError(
+            "Required archived snapshot differs during current publication"
+        )
     if parent:
         _git(repo, "fetch", "--depth=1", "--no-tags", "origin", target_ref)
         if _git(repo, "rev-parse", "FETCH_HEAD") != parent:
