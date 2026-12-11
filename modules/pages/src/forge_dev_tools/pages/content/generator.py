@@ -562,7 +562,10 @@ class SiteGenerator:
                 manifest_path = f"{step}/manifest.json"
                 if manifest_path in evidence:
                     lines.extend(
-                        ["", f"[Qualification manifest]({self._link(build, manifest_path)})"]
+                        [
+                            "",
+                            f"[Qualification manifest]({self._link(build, manifest_path)})",
+                        ]
                     )
             else:
                 for path in sorted(evidence):
