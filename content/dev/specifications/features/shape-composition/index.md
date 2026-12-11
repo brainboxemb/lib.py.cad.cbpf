@@ -7,7 +7,7 @@ excludeSearch: true
 
 Build a part from separate shapes. Place the upper shape on the lower shape, join them, and use the top of the combined solid for the next operation.
 
-Snapshot **step0139** · passed
+Snapshot **step0139** · passed (stale)
 
 [Modeling Guide](../../../modeling-guide/) · [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -51,7 +51,7 @@ Snapshot: **step0139**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 ### Transformations
 
@@ -699,7 +699,7 @@ Realizes: [`SPEC-SHAPE-PLACE-ON`](#spec-shape-place-on), [`SPEC-SHAPE-TOP-OFFSET
 
 **10 verification obligations** · 7 functional specifications · 3 backend specifications
 
-Snapshot: **step0139** · Qualification: **passed**
+Snapshot: **step0139** · Qualification: **passed (stale)**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 

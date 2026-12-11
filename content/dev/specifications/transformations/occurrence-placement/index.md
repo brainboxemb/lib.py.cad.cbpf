@@ -7,7 +7,7 @@ excludeSearch: true
 
 Set an occurrence's absolute position in its parent.
 
-Snapshot **step0139** · passed
+Snapshot **step0139** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -52,7 +52,7 @@ Snapshot: **step0139**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 ### Components
 
@@ -593,7 +593,7 @@ Realizes: [`SPEC-OCCURRENCE-REVOLUTE`](#spec-occurrence-revolute)
 
 **15 verification obligations** · 5 functional specifications · 5 backend specifications
 
-Snapshot: **step0139** · Qualification: **passed**
+Snapshot: **step0139** · Qualification: **passed (stale)**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 

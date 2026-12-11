@@ -7,7 +7,7 @@ excludeSearch: true
 
 Define a named exploded presentation of a completed assembly.
 
-Snapshot **step0139** · passed
+Snapshot **step0139** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -47,7 +47,7 @@ Snapshot: **step0139**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 ### Components
 
@@ -257,7 +257,7 @@ Realizes: [`SPEC-EXPLODED-VIEWS`](#spec-exploded-views)
 
 **1 verification obligations** · 1 functional specifications · 1 backend specifications
 
-Snapshot: **step0139** · Qualification: **passed**
+Snapshot: **step0139** · Qualification: **passed (stale)**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 

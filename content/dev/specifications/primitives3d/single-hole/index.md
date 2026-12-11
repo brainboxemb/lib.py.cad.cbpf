@@ -7,7 +7,7 @@ excludeSearch: true
 
 Create a drilled through-hole or blind hole.
 
-Snapshot **step0139** · passed
+Snapshot **step0139** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -48,7 +48,7 @@ Snapshot: **step0139**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 ### Primitives 3D
 
@@ -499,7 +499,7 @@ Realizes: [`SPEC-DRILL-APPLY`](#spec-drill-apply), [`SPEC-DRILL-EDIT`](#spec-dri
 
 **23 verification obligations** · 8 functional specifications · 5 backend specifications
 
-Snapshot: **step0139** · Qualification: **passed**
+Snapshot: **step0139** · Qualification: **passed (stale)**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 

@@ -7,7 +7,7 @@ excludeSearch: true
 
 Define a technical drawing of a completed component or selected occurrence.
 
-Snapshot **step0139** · passed
+Snapshot **step0139** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -73,7 +73,7 @@ Snapshot: **step0139**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 ### Components
 
@@ -862,7 +862,7 @@ Realizes: [`SPEC-DRAWING-ASSOCIATIVE`](#spec-drawing-associative), [`SPEC-DRAWIN
 
 **4 verification obligations** · 4 functional specifications · 2 backend specifications
 
-Snapshot: **step0139** · Qualification: **passed**
+Snapshot: **step0139** · Qualification: **passed (stale)**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 

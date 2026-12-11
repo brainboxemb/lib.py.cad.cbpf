@@ -7,7 +7,7 @@ excludeSearch: true
 
 Create rectangular stock with known length, width and height. Choose the center, a face center, an edge midpoint or a corner as the origin so the model can be placed and resized from a known point.
 
-Snapshot **step0139** · passed
+Snapshot **step0139** · passed (stale)
 
 [Modeling Guide](../../../modeling-guide/) · [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -46,7 +46,7 @@ Snapshot: **step0139**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 ### Primitives 3D
 
@@ -151,7 +151,7 @@ Realizes: [`SPEC-BOX-GEOMETRY`](#spec-box-geometry), [`SPEC-BOX-ANCHOR`](#spec-b
 
 **7 verification obligations** · 4 functional specifications · 2 backend specifications
 
-Snapshot: **step0139** · Qualification: **passed**
+Snapshot: **step0139** · Qualification: **passed (stale)**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 

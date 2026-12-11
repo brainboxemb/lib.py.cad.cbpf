@@ -22,7 +22,7 @@ See [primitives](../primitives2d/) for constructors.
 
 ## Reference {#modeling-api}
 
-Step: **step0139** · Qualification: **passed**
+Step: **step0139** · Qualification: **passed (stale)**
 
 Source revision: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 

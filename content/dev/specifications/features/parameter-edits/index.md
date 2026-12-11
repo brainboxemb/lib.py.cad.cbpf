@@ -7,7 +7,7 @@ excludeSearch: true
 
 Change existing model parameters after geometry is created.
 
-Snapshot **step0139** · passed
+Snapshot **step0139** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -42,7 +42,7 @@ Snapshot: **step0139**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 ### Body operations
 
@@ -314,7 +314,7 @@ Realizes: [`SPEC-PARAM-SET-SWITCH`](#spec-param-set-switch)
 
 **8 verification obligations** · 3 functional specifications · 2 backend specifications
 
-Snapshot: **step0139** · Qualification: **passed**
+Snapshot: **step0139** · Qualification: **passed (stale)**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 

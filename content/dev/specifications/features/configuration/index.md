@@ -7,7 +7,7 @@ excludeSearch: true
 
 Use one parametric model for multiple sizes or options. A configuration is a named set of parameter values and feature states, not a second body. 
 
-Snapshot **step0139** · passed
+Snapshot **step0139** · passed (stale)
 
 [Modeling Guide](../../../modeling-guide/) · [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -58,7 +58,7 @@ Snapshot: **step0139**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 ### Body operations
 
@@ -643,7 +643,7 @@ Realizes: [`SPEC-CONFIG-SHEET-INDEPENDENT-SWITCHES`](#spec-config-sheet-independ
 
 **28 verification obligations** · 8 functional specifications · 6 backend specifications
 
-Snapshot: **step0139** · Qualification: **passed**
+Snapshot: **step0139** · Qualification: **passed (stale)**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 

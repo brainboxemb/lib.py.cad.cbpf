@@ -9,7 +9,7 @@ Step: **step0139**
 
 Source revision: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 {{< forge-anchor "forge-api-cheatsheet-marker" "" >}}
 

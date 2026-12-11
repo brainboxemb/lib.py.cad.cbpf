@@ -7,7 +7,7 @@ excludeSearch: true
 
 Create a curved slot from its arc center, start and sweep.
 
-Snapshot **step0139** · passed
+Snapshot **step0139** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -44,7 +44,7 @@ Snapshot: **step0139**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 ### Primitives 2D
 
@@ -339,7 +339,7 @@ Realizes: [`SPEC-SLOT-STRAIGHT-EDIT`](#spec-slot-straight-edit)
 
 **2 verification obligations** · 2 functional specifications · 2 backend specifications
 
-Snapshot: **step0139** · Qualification: **passed**
+Snapshot: **step0139** · Qualification: **passed (stale)**
 
 Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
 
