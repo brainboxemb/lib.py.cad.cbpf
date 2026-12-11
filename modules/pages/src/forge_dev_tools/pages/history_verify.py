@@ -4,13 +4,14 @@ import argparse
 import json
 import re
 import subprocess
+import tomllib
 from pathlib import Path
 from time import perf_counter
 from urllib.parse import unquote, urlsplit
 
 from forge_dev_tools.archive import INVESTIGATIONS, PARKED_STEPS
 from forge_dev_tools.pages.content.generator import SiteGenerator
-from forge_dev_tools.pages.evidence_fetch import evidence_blobs
+from forge_dev_tools.pages.evidence_fetch import evidence_blobs, prefetch_blobs
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs, stage
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.history.records import investigation_row
@@ -332,6 +333,65 @@ def verify_legacy_history(
     )
 
 
+def verify_shared_history(repo: Path, site: Path, scratch: Path, step: str) -> None:
+    """Measure compatible detail routes for one explicitly equal record pair."""
+    if scratch.exists() or not re.fullmatch(r"step[0-9]{4}", step):
+        raise ValueError("Invalid shared history comparison")
+    observed = remote_refs(repo, (_TARGET,))
+    parent = observed[_TARGET]
+    if parent is None:
+        raise RuntimeError("Published history unavailable")
+    fetch_tips(repo, observed)
+    stable = read_history_records(repo, parent, "main").get(step)
+    development = read_history_records(repo, parent, "dev").get(step)
+    if not stable or stable.get("legacy") or stable != development:
+        raise ValueError("Shared detail comparison requires equal explicit records")
+
+    stable_blobs = _detail_blobs(repo, parent, step, "main")
+    dev_blobs = _detail_blobs(repo, parent, step, "dev")
+    common = stable_blobs.keys() & dev_blobs.keys()
+    if not common:
+        raise ValueError("Shared history has no corresponding detail routes")
+    prefetch_blobs(
+        repo,
+        [blobs[route] for route in sorted(common) for blobs in (stable_blobs, dev_blobs)],
+    )
+    config = tomllib.loads((site / "current/hugo.toml").read_text())
+    base = urlsplit(config["baseURL"]).path.rstrip("/") + "/"
+    reader = GitSource(repo)
+    rows = []
+    for route in sorted(dev_blobs):
+        if route not in common:
+            rows.append({"route": route, "reason": "Stable route missing"})
+            continue
+        old = reader.read_bytes(parent, f"dev/history/{step}/{route}")
+        target = reader.read_bytes(parent, f"history/{step}/{route}")
+        reason = _shared_detail_reason(target.decode(), old.decode(), base)
+        rows.append({"route": route, "reason": reason, "dev_bytes": len(old)})
+    compatible = [row for row in rows if row["reason"] is None]
+    gross = sum(row["dev_bytes"] for row in compatible)
+    scratch.mkdir(parents=True)
+    (scratch / "comparison.json").write_text(
+        json.dumps(
+            {"published_sha": parent, "record": stable, "details": rows},
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    if not compatible:
+        raise ValueError("Shared history has no compatible detail routes")
+    for row in rows:
+        if row["reason"]:
+            print(f"{row['route']}: {row['reason']}", flush=True)
+    print(
+        f"{step}: {len(compatible)}/{len(rows)} compatible DEV detail routes; "
+        f"{gross:,} gross DEV bytes, not realized savings; "
+        f"published {parent}; no publication performed.",
+        flush=True,
+    )
+
+
 def main() -> None:
     """Run the read-only migration and append qualification."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -342,6 +402,7 @@ def main() -> None:
     step_group = parser.add_mutually_exclusive_group()
     step_group.add_argument("--accepted-step")
     step_group.add_argument("--legacy-step")
+    step_group.add_argument("--shared-step")
     parser.add_argument("--repository")
     args = parser.parse_args()
     if args.accepted_step:
@@ -364,6 +425,15 @@ def main() -> None:
             args.repository,
             args.legacy_step,
         )
+    elif args.shared_step:
+        if args.lane != "dev":
+            parser.error("Shared history validation requires dev")
+        verify_shared_history(
+            args.root.resolve(),
+            args.site.resolve(),
+            args.scratch.resolve(),
+            args.shared_step,
+        )
     else:
         verify_published_history(
             args.root.resolve(),
@@ -372,6 +442,61 @@ def main() -> None:
             args.lane,
             args.repository,
         )
+
+
+def _detail_blobs(repo: Path, parent: str, step: str, lane: str) -> dict[str, str]:
+    prefix = ("dev/" if lane == "dev" else "") + f"history/{step}/"
+    raw = subprocess.check_output(
+        ["git", "ls-tree", "-r", "-z", parent, "--", prefix], cwd=repo
+    )
+    blobs = {}
+    for entry in raw.split(b"\0"):
+        if not entry:
+            continue
+        header, name = entry.split(b"\t", 1)
+        mode, kind, sha = header.decode().split()
+        route = name.decode("utf-8").removeprefix(prefix)
+        if route == "api/index.html" or not route.endswith("/index.html"):
+            continue
+        if mode != "100644" or kind != "blob" or not re.fullmatch(r"[a-f0-9]{40}", sha):
+            raise ValueError("Invalid historical detail blob")
+        blobs[route] = sha
+    return blobs
+
+
+def _shared_detail_reason(stable: str, development: str, base: str) -> str | None:
+    """Reject any difference except the generated step navigation."""
+    parts = []
+    for html in (stable, development):
+        main = re.findall(r"<main\b[^>]*>.*?</main>", html, re.S)
+        if len(main) != 1:
+            return "Main HTML unavailable or ambiguous"
+        nav = re.findall(
+            r'<nav class="forge-history-nav"[^>]*>.*?</nav>', main[0], re.S
+        )
+        if len(nav) != 1:
+            return "Step navigation unavailable or ambiguous"
+        parts.append((main[0].replace(nav[0], "", 1), nav[0]))
+    if parts[0][0] != parts[1][0]:
+        return "Main content differs"
+    stable_links = set(re.findall(r'href="([^"]+)"', parts[0][1]))
+    dev_links = {
+        base + "history/" + href.removeprefix(base + "dev/history/")
+        if href.startswith(base + "dev/history/")
+        else href
+        for href in re.findall(r'href="([^"]+)"', parts[1][1])
+    }
+    if not dev_links or not dev_links <= stable_links:
+        return "Step navigation destinations differ"
+    pages = []
+    for html in (stable, development):
+        page = _Page()
+        page.feed(html)
+        page.close()
+        pages.append(page)
+    if pages[1].ids.keys() - pages[0].ids.keys():
+        return "Stable fragments missing"
+    return None
 
 
 def _legacy_inputs(html: str, repository: str, step: str) -> tuple[str, str]:

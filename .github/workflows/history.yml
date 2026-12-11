@@ -164,3 +164,5 @@ jobs:
         run: python -m forge_dev_tools.pages.history_verify --root . --site site --scratch build/history-proof/accepted --lane dev --repository "$GITHUB_REPOSITORY" --accepted-step step0113
       - name: Verify published legacy S40 projection and routes without publication
         run: python -m forge_dev_tools.pages.history_verify --root . --site site --scratch build/history-proof/legacy --lane dev --repository "$GITHUB_REPOSITORY" --legacy-step step0040
+      - name: Compare exact-record S137 detail pages across both history lanes
+        run: python -m forge_dev_tools.pages.history_verify --root . --site site --scratch build/history-proof/shared --lane dev --shared-step step0137

@@ -50,6 +50,19 @@ def prefetch_evidence_text(
         if required:
             raise ValueError("Selected step has no documentation evidence")
         return
+    fetched = prefetch_blobs(repo, identities)
+    print(
+        f"{root}: selected {len(identities)} unique text blobs; "
+        f"fetched {fetched} missing blobs in one batch.",
+        flush=True,
+    )
+
+
+def prefetch_blobs(repo: Path, identities: list[str]) -> int:
+    """Fetch missing selected blobs in one batch and return their count."""
+    if not identities or any(not _SHA.fullmatch(sha) for sha in identities):
+        raise ValueError("Invalid selected blob identities")
+    identities = sorted(set(identities))
     missing = _missing_blobs(repo, identities)
     if missing:
         subprocess.run(
@@ -72,11 +85,7 @@ def prefetch_evidence_text(
         )
         if _missing_blobs(repo, missing):
             raise RuntimeError("Selected evidence blob fetch is incomplete")
-    print(
-        f"{root}: selected {len(identities)} unique text blobs; "
-        f"fetched {len(missing)} missing blobs in one batch.",
-        flush=True,
-    )
+    return len(missing)
 
 
 def _missing_blobs(repo: Path, identities: list[str]) -> list[str]:
