@@ -229,3 +229,41 @@ def test_history_plain_code_preserves_source_and_attributed_fences(tmp_path):
     assert "<tag>" not in ordinary[1] and "<span" not in ordinary[1]
     assert "example.py" in output and 'class="chroma"' in output
     assert output.count('aria-label="Copy code"') == 2
+
+
+@pytest.mark.skipif(
+    shutil.which("hugo") is None or shutil.which("go") is None,
+    reason="Actual history rendering requires Hugo and Go",
+)
+def test_history_compact_toc_preserves_heading_links(tmp_path):
+    site = Path(__file__).resolve().parents[3] / "site"
+    original = tmp_path / "original-site"
+    shutil.copytree(site, original)
+    (original / "history/layouts/_partials/toc.html").unlink()
+
+    step = "step0114"
+    projection = tmp_path / "projection"
+    page = projection / "content" / step / "_index.md"
+    page.parent.mkdir(parents=True)
+    headings = "\n\n".join(
+        f"## Section {number}\n\n### Detail {number}\n\nHistorical content."
+        for number in range(24)
+    )
+    page.write_text(f'---\ntitle: "History"\n---\n\n{headings}\n')
+    rendered = []
+    for name, template in (("original", original), ("compact", site)):
+        build = tmp_path / name
+        history_render.render_append(
+            template, projection, build, "dev", {}, _record(step)
+        )
+        output = (build / "public/history" / step / "index.html").read_text()
+        toc = re.search(r'<nav class="hextra-toc[^"]*".*?</nav>', output, re.S)
+        assert toc is not None
+        links = re.findall(r'href="#([^"]+)"', toc[0])
+        assert len(links) == 48
+        assert all(f'id="{fragment}"' in output for fragment in links)
+        assert 'id="backToTop"' in toc[0]
+        rendered.append((links, len(toc[0].encode("utf-8"))))
+
+    assert rendered[0][0] == rendered[1][0]
+    assert rendered[1][1] < rendered[0][1]
