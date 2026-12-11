@@ -55,7 +55,7 @@ def project_accepted_step(
             artifacts,
             staged / "content",
             section="",
-            compact_history_index=True,
+            compact_history=True,
         )
         record = {
             "step": step,
