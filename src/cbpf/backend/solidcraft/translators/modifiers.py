@@ -6,6 +6,7 @@ from cbpf.backend.solidcraft.commands import CombineCommand, MoveCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
+from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
 from cbpf.backend.solidcraft.named_edges import plan_named_member
@@ -217,6 +218,7 @@ def _operation_source(context: PlanContext, source: int, name: str) -> int:
                 ),
             )
             and getattr(command, "operation", None) != "cut"
+            and not (isinstance(command, PatternCommand) and command.feature_sources)
         ):
             break
         if step.target is None:

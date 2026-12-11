@@ -9,7 +9,9 @@ description: |
 
   **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
 
-  **Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created. Source sequences can be authored but are not qualified in this pattern mode.
+  **Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges, or supply a sequence of distinct applied sources to repeat selected operations together in their original order. Each group source must create one feature on the same body.
+
+  **Limitations.** Arbitrary histories, copied bodies, composed multi-operation groups and instance suppression are not qualified in this mode. Additive modifier sources outside the documented subset and Boss patterns are not supported.
 usage:
   - description: Repeat a previously applied cutter directly.
     code: |

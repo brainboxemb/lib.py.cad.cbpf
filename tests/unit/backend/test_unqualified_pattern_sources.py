@@ -57,18 +57,19 @@ def test_new_selector_fails_closed_before_native_lowering(kind):
 @pytest.mark.parametrize("kind", ["fillet", "chamfer"])
 def test_modifier_source_is_identified_but_not_realized(kind):
     """Given: An exact edge modifier result selected by a neutral pattern.
-    When: Plan an unqualified linear feature pattern in the SolidCraft adapter.
+    When: Plan the earlier modifier after an intervening body move.
     Then: Reject unsupported realization before executing a CAD command.
     """
     base = ShapeIR(BoxIR(30, 20, 6))
     applied = ShapeIR(EdgeModifierIR(base, 1, Edges.VERTICAL, kind=kind))
+    receiver = ShapeIR(BodyMoveIR(applied, (1, 0, 0)))
     geometry = BodyPatternIR(
-        applied,
+        receiver,
         "linear",
         (2,),
         (15,),
         (1, 0, 0),
-        operation_ref=0,
+        operation_ref=1,
     )
     assert geometry.feature_source() is applied
     with pytest.raises(ForgeError) as caught:

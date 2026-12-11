@@ -146,9 +146,9 @@ verifications:
   - id: VER-SOLPAT-MODIFIER-SCOPE
     verifies: [SPEC-SOLPAT-SOURCE]
     owner: unit.backend
-    method: "Plan an exact applied fillet or chamfer selected in neutral linear pattern intent."
+    method: "Plan an earlier exact applied fillet or chamfer after an intervening body move."
     criteria:
-      - "The selected result identity is exact; unsupported SolidCraft realization raises BACKEND_UNSUPPORTED_OPERATION in backend translation."
+      - "The selected result identity is exact; unsupported earlier-operation realization raises BACKEND_UNSUPPORTED_OPERATION in backend translation."
   - id: VER-SOLPAT-ADDITIVE-SCOPE
     verifies: [BKS-SC-SOLPAT-ADDITIVE]
     owner: unit.backend
@@ -252,3 +252,11 @@ verifications:
       - One closed receiver has exact independent volume, bounds, 51 cylindrical bores with top bevels, 51 corresponding conical faces and 16 unchanged semicircular slot caps.
       - One Hole and one rim modifier are repeated together; the twelve reserved diagonal grid positions are omitted, and the slot and corner features remain separate.
       - Saved thickness, bore diameter, bevel and pitch edits preserve these measurements.
+  - id: VER-SOLPAT-MODES-EDIT
+    verifies: [SPEC-SOLPAT-SOURCE, SPEC-SOLPAT-MODIFIER, SPEC-SOLPAT-GROUP, SPEC-SOLPAT-RIM, BKS-SC-SOLPAT-MODIFIER, BKS-SC-SOLPAT-GROUP, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Repeat a hole and its bevel or round, together or as a separate modifier pattern, along a line, around an axis and along a turning path. Select the original rim by its named hole and edit saved parameters.
+    criteria:
+      - One closed receiver has exact bore locations and independently calculated modified volume, sharp lower rims and enlarged upper rims for every station.
+      - Feature group and modifier-only patterns retain exactly their intended source identities, including after count or pitch edits.
+      - No fixed point picks, repeated Python cuts or body copies are used.

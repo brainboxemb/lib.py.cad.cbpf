@@ -9,7 +9,9 @@ description: |
 
   **Count and pitch.** Count includes the original and must evaluate to an integer from 2 to 500. Spacing is a positive distance in millimeters measured along the path.
 
-  **Limitations.** Open paths and other orientation modes are not supported. Repetition of cuts is restricted to the documented hole and Boolean histories; arbitrary modifiers and multiple selected operations have not been verified. Fillet and chamfer can be selected in the Python definition but cannot be repeated in SolidCraft. Boss patterns are not supported by the qualified implementation; no substitute geometry is created. Source sequences can be authored but are not qualified in this pattern mode.
+  **Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges, or supply a sequence of distinct applied sources to repeat selected operations together in their original order. Each group source must create one feature on the same body.
+
+  **Limitations.** Open paths and other orientation modes are not supported. Arbitrary histories, composed multi-operation groups, instance suppression and Boss patterns are not qualified.
 usage:
   - description: Repeat a body along a closed path.
     code: |

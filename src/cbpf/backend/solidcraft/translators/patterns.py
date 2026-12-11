@@ -26,11 +26,6 @@ def plan_pattern(
     context: PlanContext,
 ) -> int:
     """Emit one native pattern with its exact qualified feature-source span."""
-    if geometry.operation_refs is not None and geometry.kind not in (
-        "rectangular",
-        "circular",
-    ):
-        raise _unqualified_pattern()
     if geometry.operation_ref is not None:
         _validate_operation_pattern(geometry)
     if parent != (0, 0, 0) or shape.position != (0, 0, 0):
@@ -135,6 +130,6 @@ def _unqualified_pattern() -> ForgeError:
 
 
 def _validate_operation_pattern(pattern: BodyPatternIR) -> None:
-    """Require the supported immediate rectangular applied feature."""
+    """Require the supported immediate applied feature."""
     if not is_immediate_feature_pattern(pattern):
         raise _unqualified_pattern()

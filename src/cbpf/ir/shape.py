@@ -282,13 +282,20 @@ class ShapeIR:
             lineage = lineage_of(current)
             if lineage is None or lineage.continuity is Continuity.BOUNDARY:
                 return tuple(names)
-            # Named edge provenance retains its original stop at Boolean joins
-            # and patterns; native attached additive operations have no tool body.
-            if lineage.relation in (
-                Relation.CUT,
-                Relation.MODIFIER,
-                Relation.TRANSFORM,
-            ) or (lineage.relation is Relation.JOIN and not lineage.tools):
+            # A feature pattern retains the receiver, unlike a body pattern.
+            # The backend must still observe surviving exact generated faces.
+            if (
+                lineage.relation in (
+                    Relation.CUT,
+                    Relation.MODIFIER,
+                    Relation.TRANSFORM,
+                )
+                or (lineage.relation is Relation.JOIN and not lineage.tools)
+                or (
+                    isinstance(current.geometry, BodyPatternIR)
+                    and current.geometry.has_feature_source
+                )
+            ):
                 current = lineage.receiver
             else:
                 return tuple(names)

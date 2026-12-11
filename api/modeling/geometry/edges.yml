@@ -11,6 +11,8 @@ description: |
 
   **Adjacent geometry.** Use between, at_start and at_end for shared boundaries or directed segment endpoints. The examples below distinguish original profile segments, named operations, shell surfaces and joined bodies.
 
+  **Named holes.** Name an applied through hole with feature and select its top rim using from_operation and Faces.TOP. The original rim can also be selected after a feature pattern if its exact geometry survives. Copies of the rim are not selected implicitly.
+
   **Combining selections.** Use + to combine supported selectors for one operation. An edge selected more than once is used only once. Fixed coordinate-point lists cannot be combined this way.
 
   A selection must resolve to the intended surviving geometry. Missing names, removed geometry and ambiguous boundaries are rejected. The supported cases are shown below; the selectors do not identify arbitrary edges of all possible resulting shapes.

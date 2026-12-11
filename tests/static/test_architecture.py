@@ -1805,6 +1805,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/modifiers.py": {
+            "cbpf.backend.solidcraft.commands.pattern",
             "collections.abc",
             "cbpf.backend.solidcraft.commands",
             "cbpf.backend.solidcraft.commands.edge_modifier",

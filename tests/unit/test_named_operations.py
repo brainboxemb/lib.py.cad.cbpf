@@ -184,3 +184,23 @@ def test_suppressed_and_ambiguous_named_holes_are_rejected():
         second = first + Hole(d=6).on(first.top, x=15)
     with pytest.raises(ForgeError, match="receiver history"):
         second.chamfer(0.5, edges=selector)
+
+
+def test_named_hole_remains_addressable_across_feature_pattern_only():
+    """Given: A named hole repeated as a feature or copied as a body.
+    When: Select the original hole's top rim after each pattern.
+    Then: Bind the original cut for a feature pattern and reject a body pattern.
+    """
+    base = Box(80, 60, 10)
+    hole = Hole(d=8).on(base.top, x=-15)
+    with feature("Bore"):
+        plate = base + hole
+    selector = Edges.from_operation("Bore", faces=(Faces.TOP,))
+    grid = plate.linear_pattern(hole, count=2, spacing=30)
+    model = grid.chamfer(0.5, edges=selector)
+    plan = ShapeTranslator().translate(ModelIR((model.to_ir(),)))
+    assert plan[-1].operation_sources == (1,)
+    assert plan[1].named_feature == "Bore"
+    body_pattern = plate.linear_pattern(count=2, spacing=100)
+    with pytest.raises(ForgeError, match="receiver history"):
+        body_pattern.chamfer(0.5, edges=selector)
