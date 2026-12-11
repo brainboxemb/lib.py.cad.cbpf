@@ -1,5 +1,6 @@
-# Presentation-only grouping. First matching rule wins; no verification
-# relationship or coverage claim is inferred from these category rules.
+# Presentation-only grouping. An authored example category takes precedence;
+# otherwise the first matching operation rule wins. No verification relationship
+# or coverage claim is inferred from these rules.
 categories:
   - id: drawings
     title: Drawings
@@ -24,12 +25,10 @@ categories:
   - id: anchors-local-frames
     title: Anchors and local frames
     order: 70
-    files: '^examples/(anchor_|anchored_|parametric_bottom_box|construction_plane|absolute_)'
     operations: '^transformations\.(at|move|move2d|rotate|align)$'
   - id: parameters-dependencies
     title: Parameters and dependencies
     order: 50
-    files: '^examples/(parameter_|dimensioned_constants)'
     operations: '^(parameters|cadmath)\.|^(components|body)\.set$'
   - id: components-assemblies
     title: Components and assemblies

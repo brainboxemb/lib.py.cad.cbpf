@@ -34,17 +34,22 @@
       {{- $operations := slice -}}
       {{- $category := index $operation.categories 0 -}}
       {{- $artifacts := default (dict) $example.artifacts -}}
+      {{- $categoryID := default "" $example.catalog_category -}}
       {{- if $existing -}}
         {{- if or (ne $existing.file $file) (ne $existing.example.code $example.code) -}}
           {{- errorf "Conflicting example identity %s" $slug -}}
         {{- end -}}
+        {{- if and $categoryID $existing.category_id (ne $categoryID $existing.category_id) -}}
+          {{- errorf "Conflicting example category for %s" $file -}}
+        {{- end -}}
+        {{- $categoryID = default $existing.category_id $categoryID -}}
         {{- $entry = $existing.example -}}
         {{- $operations = $existing.operations -}}
         {{- $category = $existing.category -}}
         {{- $artifacts = merge $artifacts $existing.artifacts -}}
       {{- end -}}
       {{- $operations = uniq ($operations | append $operation.id) -}}
-      {{- $records.SetInMap "entries" $slug (dict "slug" $slug "file" $file "example" $entry "category" $category "operations" $operations "artifacts" $artifacts) -}}
+      {{- $records.SetInMap "entries" $slug (dict "slug" $slug "file" $file "example" $entry "category" $category "category_id" $categoryID "operations" $operations "artifacts" $artifacts) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
@@ -67,17 +72,21 @@
   {{- with hugo.Data.forge.example_categories -}}
     {{- range $rule := .categories -}}
       {{- if not $classified -}}
-        {{- $matches := false -}}
-        {{- with $rule.files -}}{{- if findRE . $entry.file -}}{{- $matches = true -}}{{- end -}}{{- end -}}
-        {{- with $rule.operations -}}
-          {{- $pattern := . -}}
-          {{- range $entry.operations -}}
-            {{- if findRE $pattern . -}}{{- $matches = true -}}{{- end -}}
+        {{- $matches := eq $rule.id $entry.category_id -}}
+        {{- if not $entry.category_id -}}
+          {{- with $rule.operations -}}
+            {{- $pattern := . -}}
+            {{- range $entry.operations -}}
+              {{- if findRE $pattern . -}}{{- $matches = true -}}{{- end -}}{{- end -}}
+            {{- end -}}
           {{- end -}}
         {{- end -}}
         {{- if $matches -}}{{- $category = $rule -}}{{- $classified = true -}}{{- end -}}
       {{- end -}}
     {{- end -}}
+  {{- end -}}
+  {{- if and $entry.category_id (not $classified) -}}
+    {{- errorf "Unknown example category %q for %s" $entry.category_id $entry.file -}}
   {{- end -}}
   {{- $result.SetInMap "entries" $slug (dict "slug" $slug "file" $entry.file "example" $entry.example "category" $category "operations" $entry.operations "artifacts" $entry.artifacts "cases" ($cases.Get "items") "verifications" (sort $verifications)) -}}
   {{- $result.SetInMap "categories" $category.id $category -}}

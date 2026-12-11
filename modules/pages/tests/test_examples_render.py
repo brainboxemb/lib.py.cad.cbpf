@@ -37,6 +37,9 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
         target = layouts / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / "site/current/layouts" / relative, target)
+    categories = tmp_path / "data/forge/example_categories.yml"
+    categories.parent.mkdir(parents=True)
+    shutil.copyfile(ROOT / "site/current/data/forge/example_categories.yml", categories)
     asset = tmp_path / "assets/js/forge-workspace.js"
     asset.parent.mkdir(parents=True)
     shutil.copyfile(ROOT / "site/shared/assets/js/forge-workspace.js", asset)
@@ -70,6 +73,12 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
     assert index.count('data-example-id="demo-box"') == 1
     assert "SamplePlate.png" in index
     assert index.count('data-example-id="unlinked"') == 1
+    assert index.index('id="category-basic-geometry"') < index.index(
+        'data-example-id="unlinked"'
+    ) < index.index('id="category-anchors-local-frames"')
+    assert index.index('id="category-anchors-local-frames"') < index.index(
+        'data-example-id="demo-box"'
+    )
     normal = (public / "dev/examples/demo-box/index.html").read_text()
     workspace = (public / "dev/workspace/demo-box/index.html").read_text()
     for html in (normal, workspace):
@@ -238,7 +247,7 @@ def _payload() -> dict:
                 },
             ],
             "categories": [{"id": "features", "title": "Features", "order": 16}],
-            "examples": [example],
+            "examples": [{**example, "catalog_category": "anchors-local-frames"}],
         },
     ]
     return {
@@ -318,3 +327,43 @@ def _case(node: str, link: str) -> dict:
         "native": True,
         "artifacts": [{"link": link}, {"link": link}],
     }
+
+
+@pytest.mark.skipif(shutil.which("hugo") is None, reason="Hugo not installed")
+@pytest.mark.parametrize(
+    ("first", "second", "message"),
+    [
+        ("basic-geometry", "anchors-local-frames", "Conflicting example category"),
+        ("not-declared", "not-declared", "Unknown example category"),
+    ],
+)
+def test_invalid_example_category_is_rejected(
+    tmp_path: Path, first: str, second: str, message: str
+) -> None:
+    (tmp_path / "hugo.toml").write_text('baseURL = "https://example.invalid/"\n')
+    layout = tmp_path / "layouts"
+    partials = layout / "partials/forge"
+    partials.mkdir(parents=True)
+    shutil.copyfile(
+        ROOT / "site/current/layouts/partials/forge/example-catalog.html",
+        partials / "example-catalog.html",
+    )
+    for name in ("home.html", "index.html"):
+        (layout / name).write_text(
+            '{{ partial "forge/example-catalog.html" hugo.Data.forge.modeling }}'
+        )
+    folder = tmp_path / "data/forge"
+    folder.mkdir(parents=True)
+    shutil.copyfile(
+        ROOT / "site/current/data/forge/example_categories.yml",
+        folder / "example_categories.yml",
+    )
+    data = _payload()
+    data["operations"][0]["examples"][0]["catalog_category"] = first
+    data["operations"][1]["examples"][0]["catalog_category"] = second
+    (folder / "modeling.json").write_text(json.dumps(data))
+    result = subprocess.run(
+        ["hugo", "--source", str(tmp_path)], capture_output=True, text=True
+    )
+    assert result.returncode != 0
+    assert message in result.stderr
