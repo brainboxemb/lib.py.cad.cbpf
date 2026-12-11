@@ -109,7 +109,7 @@ left pane can independently show the original model or one of those records
 using a separate URL query parameter. Returning to the model restores its
 scroll position. Linked requirements come from the pinned controlled source. Regular pages, static links and
 small-screen stacking remain usable without JavaScript. Workspace pages are excluded from
-search; they do not replace the ordinary documentation or alter History.
+search; they do not replace the ordinary documentation or alter archived evidence.
 No model execution is added to Pages. The rendered reader audit checks
 canonical example identities, exact VER joins, direct API links, and
 both reading routes. The Pages preview runs an independent Chromium job against its own rendered
@@ -124,22 +124,15 @@ The fixture contains only the selected real native PNG extracted from the
 exact already-fetched build commit. Chromium receives those bytes locally;
 no external network is needed for the screenshot review.
 
-## Current and history sites
+## Current sites
 
-Each lane has its own current Hugo base URL, navigation, assets and search.
-Stable and development independently render non-searchable history at
-/history/ and /dev/history/. Legacy /steps/ and /dev/steps/ HTML routes
-redirect to the corresponding history routes, preserving query and fragment.
-History navigation is step-local; historical RSS is disabled. Test evidence
-is excluded from search. Raw evidence links target exact build commits,
-and source examples target the qualified commit. No live plan or other
-mutable source from dev is fetched by the stable producer.
-
-The current candidate preview and historical combined renderer remain
-read-only during migration. The existing published-history reuse mechanism
-in that combined renderer is not yet used by the independent lane render;
-measure lane publication before deciding whether to reuse that optimization.
-Production does not run the combined renderer after cutover.
+Stable, Development and TEST have their own current Hugo base URLs,
+navigation, assets and search. MAIN and DEV website history and their
+legacy step redirects are retired. Immutable milestone snapshots and
+qualification evidence remain in GitHub. TEST step paths remain part of
+the current claim presentation. Raw evidence links target exact build
+commits, and source examples target the qualified commit. No mutable
+development plan is fetched by the stable producer.
 
 The agent reading surface lives at doc/dev:agent/index.json; match its
 source_sha to the active checkout. Copied agent baseline raw paths resolve
@@ -154,8 +147,7 @@ partials render the data inside the Hextra shell. Python stages JSON, checks
 provenance and validates publication, not chapter tables or HTML. The native index and five chapters are the current reading routes; existing
 family and category pages are retained as direct compatibility references,
 excluded from current search and sidebar. The actual chapter audit checks
-search and links. History remains on
-the existing presentation during this migration.
+search and links. Historical source and qualification evidence remain in GitHub.
 
 The Pages workflow has an independent current-only template job. To reproduce
 it locally in a clean checkout, install the Pages packages above and use the

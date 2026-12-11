@@ -157,12 +157,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python modules/ci/src/forge_dev_ci/workflow.py pages main
-      - name: Request independent stable history for newly promoted milestone
-        if: github.ref_name == 'main' && steps.publish.outputs.accept_step == 'true' && steps.publish.outputs.evidence_sha != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          STEP: ${{ steps.publish.outputs.step }}
-        run: python modules/ci/src/forge_dev_ci/workflow.py history main
       - name: Request independent extended model qualification
         if: steps.publish.outputs.evidence_sha != ''
         env:
@@ -223,12 +217,6 @@ jobs:
           EVIDENCE: ${{ steps.identity.outputs.evidence }}
           MODE: ${{ inputs.mode }}
         run: python workflow-source/modules/archive/src/forge_dev_tools/archive_workflow.py archive accepted-source
-      - name: Request independent history append for new acceptance
-        if: steps.archive.outputs.new_step != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          STEP: ${{ steps.archive.outputs.new_step }}
-        run: python workflow-source/modules/ci/src/forge_dev_ci/workflow.py history dev
 
   publish-agent:
     needs: [qualify-and-publish, archive-accepted]

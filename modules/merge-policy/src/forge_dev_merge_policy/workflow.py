@@ -153,33 +153,16 @@ def parse_dispatch_event(
 
 
 def parse_owner_request(body: str) -> Dispatch:
-    """Parse exact maintenance, history and build commands."""
-    if match := re.fullmatch(r"/history bootstrap (main|dev)", body):
-        return Dispatch(
-            "history.yml",
-            "main",
-            {"mode": "bootstrap", "lane": match[1]},
-            "History index bootstrap requested.",
-        )
-    if match := re.fullmatch(r"/history append (main|dev) (step[0-9]{4})", body):
-        return Dispatch(
-            "history.yml",
-            "main",
-            {"mode": "append", "lane": match[1], "step": match[2]},
-            "Single accepted history step requested.",
-        )
-    if match := re.fullmatch(r"/history current (main|dev)", body):
+    """Parse exact maintenance, Pages and build commands."""
+    if match := re.fullmatch(r"/pages (main|dev)", body):
         return Dispatch(
             "pages.yml",
             "main",
             {"lane": match[1]},
             "Current Pages publication requested.",
         )
-    if body.startswith("/history"):
-        raise ValueError(
-            "Use /history bootstrap main|dev, /history append main|dev stepXXXX, "
-            "or /history current main|dev."
-        )
+    if body.startswith(("/pages", "/history")):
+        raise ValueError("Use /pages main|dev; website history is retired.")
     if body == "/maintenance contracts all":
         return Dispatch(
             "maintenance.yml",

@@ -11,20 +11,17 @@ def audit_combined_site(output: Path, base_path: str) -> None:
         "index.html",
         "dev/index.html",
         "pr/index.html",
-        "history/index.html",
-        "dev/history/index.html",
-        "steps/index.html",
-        "dev/steps/index.html",
     )
     for name in required:
         if not (output / name).is_file():
             raise ValueError(f"Missing generated page: {name}")
+    for folder in (output, output / "dev"):
+        if any((folder / route).exists() for route in ("history", "steps")):
+            raise ValueError("Current site contains retired History routes")
     indexes = sorted(output.rglob("*search-data*.json"))
     if not indexes:
         raise ValueError("Current search index is missing")
     for path in indexes:
-        if "history" in path.relative_to(output).parts:
-            raise ValueError(f"History unexpectedly contains a search index: {path}")
         data = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             raise ValueError(f"Invalid search index: {path}")

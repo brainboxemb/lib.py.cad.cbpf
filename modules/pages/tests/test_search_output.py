@@ -17,10 +17,6 @@ def test_search_audit_rejects_non_current_routes(tmp_path: Path) -> None:
         "index.html",
         "dev/index.html",
         "pr/index.html",
-        "history/index.html",
-        "dev/history/index.html",
-        "steps/index.html",
-        "dev/steps/index.html",
     ):
         page = tmp_path / name
         page.parent.mkdir(parents=True, exist_ok=True)
@@ -39,8 +35,9 @@ def test_search_audit_rejects_non_current_routes(tmp_path: Path) -> None:
         with pytest.raises(ValueError, match="Non-current search route"):
             audit_combined_site(tmp_path, base)
     index.write_text(json.dumps({base: {}}))
+    (tmp_path / "history").mkdir()
     (tmp_path / "history/en.search-data.min.hash.json").write_text("{}")
-    with pytest.raises(ValueError, match="History unexpectedly contains"):
+    with pytest.raises(ValueError, match="retired History routes"):
         audit_combined_site(tmp_path, base)
 
 

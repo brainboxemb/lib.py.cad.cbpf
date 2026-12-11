@@ -26,7 +26,6 @@ from forge_dev_tools.pages.inputs.lane_identity import (
 )
 
 _HISTORY_ROUTES = {b"history", b"steps"}
-_HISTORY_INDEX = ".forge-history-records.json"
 
 
 def main() -> None:
@@ -65,6 +64,11 @@ def publish(
     for required in ("index.html", "dev/index.html", "pr/index.html"):
         if not (site / required).is_file():
             raise ValueError(f"Missing generated page: {required}")
+    for folder in (site, site / "dev"):
+        if any(
+            path.name.lower().encode() in _HISTORY_ROUTES for path in folder.iterdir()
+        ):
+            raise ValueError("Current output overlaps retired history routes")
     for entry in site.rglob("*"):
         if (
             entry.is_symlink()
@@ -93,13 +97,6 @@ def publish(
                 )
                 if _git(repo, "rev-parse", "FETCH_HEAD") != previous:
                     raise RuntimeError("Published Pages tip moved during fetch")
-                if any(
-                    _history_initialized(repo, previous, lane)
-                    for lane in ("main", "dev")
-                ):
-                    raise RuntimeError(
-                        "Independent history initialized; combined publication disabled"
-                    )
                 print(
                     f"Pages publication tip fetched in {perf_counter() - started:.3f}s",
                     flush=True,
@@ -164,7 +161,7 @@ def publish_lane(
     *,
     current_only: bool = False,
 ) -> bool:
-    """Replace a static lane, or only its current pages after history bootstrap."""
+    """Replace a static lane, removing obsolete History routes in that lane."""
     validate_lane_refs(lane, expected_refs)
     repo, site = repo.resolve(), site.absolute()
     if site.is_symlink() or not (site / "index.html").is_file():
@@ -182,13 +179,12 @@ def publish_lane(
     ):
         raise ValueError("Stable output contains a reserved route")
 
-    if current_only:
-        if lane not in {"main", "dev"}:
-            raise ValueError("Current-only publication requires main or dev")
-        if any(
-            path.name.lower().encode() in _HISTORY_ROUTES for path in site.iterdir()
-        ):
-            raise ValueError("Current-only output overlaps history routes")
+    if current_only and lane not in {"main", "dev"}:
+        raise ValueError("Current-only publication requires main or dev")
+    if lane != "test" and any(
+        path.name.lower().encode() in _HISTORY_ROUTES for path in site.iterdir()
+    ):
+        raise ValueError("Current output overlaps retired history routes")
 
     target = "refs/heads/gh-pages"
     _require_fresh(repo, expected_refs)
@@ -207,18 +203,7 @@ def publish_lane(
                 continue
             raise
         previous = _tree_entries(repo, parent)
-        if (
-            not current_only
-            and lane != "test"
-            and _history_initialized(repo, parent, lane)
-        ):
-            raise RuntimeError(
-                "Independent history initialized; full-lane publication disabled"
-            )
         own = _owned_entries(previous, lane)
-        history: dict[bytes, bytes] = {}
-        if current_only:
-            own, history = _split_history(repo, parent, previous, lane)
         if original is None:
             original = own
         elif own != original:
@@ -227,8 +212,6 @@ def publish_lane(
         lane_tree = tree
         if lane == "main" and parent:
             lane_tree = _retain_legacy_assets(repo, parent, tree, previous)
-        if current_only:
-            lane_tree = _write_tree(repo, {**_tree_entries(repo, lane_tree), **history})
         entries = _replace_lane_entries(repo, previous, lane_tree, lane, alias=alias)
         combined = _write_tree(repo, entries)
         if parent and combined == _git(repo, "rev-parse", f"{parent}^{{tree}}"):
@@ -286,34 +269,6 @@ def _write_tree(repo: Path, entries: dict[bytes, bytes]) -> str:
         .decode()
         .strip()
     )
-
-
-def _history_initialized(repo: Path, parent: str | None, lane: str) -> bool:
-    """Reject obsolete full publication once a history index has been installed."""
-    if parent is None:
-        return False
-    prefix = "dev/" if lane == "dev" else ""
-    route = f"{prefix}history/{_HISTORY_INDEX}"
-    return bool(_git(repo, "ls-tree", parent, "--", route))
-
-
-def _split_history(
-    repo: Path,
-    parent: str | None,
-    previous: dict[bytes, bytes],
-    lane: str,
-) -> tuple[dict[bytes, bytes], dict[bytes, bytes]]:
-    """Partition current and historical ownership inside an existing lane."""
-    owned = _owned_entries(previous, lane)
-    if lane == "dev" and parent and b"dev" in owned:
-        owned = _tree_entries(repo, f"{parent}:dev")
-    history = {name: owned[name] for name in _HISTORY_ROUTES if name in owned}
-    if set(history) != _HISTORY_ROUTES or any(
-        not entry.startswith(b"040000 tree ") for entry in history.values()
-    ):
-        raise RuntimeError("History bootstrap required before current-only publication")
-    current = {name: entry for name, entry in owned.items() if name not in history}
-    return current, history
 
 
 def _owned_entries(entries: dict[bytes, bytes], lane: str) -> dict[bytes, bytes]:

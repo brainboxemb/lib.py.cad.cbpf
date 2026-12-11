@@ -36,8 +36,7 @@ bootstraps the owning module; do not put implementation or duplicate tests
 in .github. Use concise comments to explain non-obvious decisions,
 constraints and dependencies, as in Python code. Keep broader architecture
 and usage documentation with the owning module. Explicit module dependencies, no hidden CAD dependency in Pages,
-public/high-level definitions first. Keep current and history Hugo roots
-separate. Migrate incrementally with preserved test contracts and historical
+public/high-level definitions first. Keep current Hugo lanes separate. Migrate incrementally with preserved test contracts and historical
 checkout compatibility; don't invent empty modules or combine this with an
 unapproved product architecture change.
 
@@ -148,7 +147,7 @@ Do not merge the pre-repair backup branches into dev. Rebase any old work onto
 the repaired dev ancestry, preserving its changes and original backup.
 
 The trusted command workflow also owns the existing non-PR owner issue
-commands `/build`, `/maintenance`, and `/history`. Its independent
+commands `/build`, `/maintenance`, and `/pages`. Its independent
 dispatch job has actions-only write authority, no checkout, and no
 candidate execution. Only owner PR merge commands share the serialized
 merge group. Unrelated comments and explicit requests use distinct

@@ -384,84 +384,57 @@ def _history_output(site: Path, step: str = "step0113") -> None:
 
 
 @pytest.mark.parametrize("lane", ["main", "dev"])
-def test_current_only_publication_retains_history_trees(
-    tmp_path, lane_repository, lane
-):
+def test_current_publication_retires_only_its_history(tmp_path, lane_repository, lane):
     origin, repo, refs = lane_repository
-    site = _lane_output(tmp_path, lane)
-    expected = _lane_refs(refs, lane)
-    with pytest.raises(RuntimeError, match="History bootstrap required"):
-        publish_lane(repo, site, lane, expected, current_only=True)
-    full = _lane_output(tmp_path, "full")
-    _history_output(full)
-    assert publish_lane(repo, full, lane, expected)
+    baseline = tmp_path / "baseline"
+    baseline.mkdir()
+    (baseline / "index.html").write_text("old main")
+    for other in ("dev", "test", "pr"):
+        folder = baseline / other
+        folder.mkdir()
+        (folder / "index.html").write_text(other)
+    for folder in (baseline, baseline / "dev", baseline / "test"):
+        _history_output(folder)
+    (baseline / "history/.forge-history-records.json").write_text("{}")
+    (baseline / "dev/history/.forge-history-records.json").write_text("{}")
+    parent = publisher.stage(repo, baseline, None, "old published site")
+    _git(repo, "push", "origin", f"{parent}:refs/heads/gh-pages")
     prefix = "dev/" if lane == "dev" else ""
-    old = {
-        route: _git(origin, "rev-parse", f"gh-pages:{prefix}{route}")
-        for route in ("history", "steps")
+    other_prefix = "" if lane == "dev" else "dev/"
+    retained = {
+        route: _git(origin, "rev-parse", f"gh-pages:{route}")
+        for route in (
+            other_prefix + "history",
+            other_prefix + "steps",
+            "test",
+            "pr",
+        )
     }
-    (site / "old.html").unlink()
-    assert publish_lane(repo, site, lane, expected, current_only=True)
-    assert _git(origin, "show", f"gh-pages:{prefix}index.html") == lane
-    for route, tree in old.items():
-        assert _git(origin, "rev-parse", f"gh-pages:{prefix}{route}") == tree
-    assert not publish_lane(repo, site, lane, expected, current_only=True)
-    _history_output(site, "step0114")
-    before = _git(origin, "rev-parse", "gh-pages")
-    with pytest.raises(ValueError, match="overlaps history routes"):
-        publish_lane(repo, site, lane, expected, current_only=True)
-    assert _git(origin, "rev-parse", "gh-pages") == before
-
-
-@pytest.mark.parametrize("lane", ["main", "dev"])
-def test_current_only_retries_after_concurrent_history_update(
-    tmp_path, lane_repository, monkeypatch, lane
-):
-    origin, repo, refs = lane_repository
-    full = _lane_output(tmp_path, "full")
-    _history_output(full)
+    site = _lane_output(tmp_path, "current")
     expected = _lane_refs(refs, lane)
-    assert publish_lane(repo, full, lane, expected)
-    current = _lane_output(tmp_path, "current")
-    push = publisher.push_snapshots
-    injected = False
-
-    def concurrent(root, expected_refs, commits):
-        nonlocal injected
-        if not injected:
-            injected = True
-            _history_output(full, "step0114")
-            assert publish_lane(repo, full, lane, expected)
-        return push(root, expected_refs, commits)
-
-    monkeypatch.setattr(publisher, "push_snapshots", concurrent)
-    assert publish_lane(repo, current, lane, expected, current_only=True)
-    assert injected
-    prefix = "dev/" if lane == "dev" else ""
+    assert publish_lane(repo, site, lane, expected, current_only=True)
     assert _git(origin, "show", f"gh-pages:{prefix}index.html") == "current"
     for route in ("history", "steps"):
-        assert (
-            _git(origin, "show", f"gh-pages:{prefix}{route}/step0114/index.html")
-            == f"{route} step0114"
-        )
+        assert not _git(origin, "ls-tree", "gh-pages", prefix + route)
+    for route, tree in retained.items():
+        assert _git(origin, "rev-parse", f"gh-pages:{route}") == tree
+    assert not publish_lane(repo, site, lane, expected, current_only=True)
+    _history_output(site)
+    before = _git(origin, "rev-parse", "gh-pages")
+    with pytest.raises(ValueError, match="overlaps retired history routes"):
+        publish_lane(repo, site, lane, expected, current_only=True)
+    assert _git(origin, "rev-parse", "gh-pages") == before
 
 
 @pytest.mark.parametrize("lane", ["main", "dev"])
-def test_initialized_history_rejects_obsolete_full_publisher(
+def test_current_publication_needs_no_history_bootstrap(
     tmp_path, lane_repository, lane
 ):
     origin, repo, refs = lane_repository
-    full = _lane_output(tmp_path, "full")
-    _history_output(full)
-    (full / "history/.forge-history-records.json").write_text("{}")
-    expected = _lane_refs(refs, lane)
-    assert publish_lane(repo, full, lane, expected)
-    before = _git(origin, "rev-parse", "gh-pages")
-    with pytest.raises(RuntimeError, match="full-lane publication disabled"):
-        publish_lane(repo, full, lane, expected)
-    assert _git(origin, "rev-parse", "gh-pages") == before
     current = _lane_output(tmp_path, "current")
-    assert publish_lane(repo, current, lane, expected, current_only=True)
+    assert publish_lane(repo, current, lane, _lane_refs(refs, lane), current_only=True)
+    prefix = "dev/" if lane == "dev" else ""
+    assert _git(origin, "show", f"gh-pages:{prefix}index.html") == "current"
 
 
 def test_independent_document_acceptance_without_producer(tmp_path, lane_repository):

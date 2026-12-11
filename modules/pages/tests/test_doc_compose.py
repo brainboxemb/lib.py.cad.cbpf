@@ -25,8 +25,7 @@ def test_compose_exact_lanes_without_fetching_build_or_dev(tmp_path: Path):
     assert (out / "content/_index.md").read_text() == "main landing"
     assert (out / "content/dev/_index.md").read_text() == "dev landing"
     assert (out / "content/pr/_index.md").read_text() == "test landing"
-    assert (out / "history-content/main/_index.md").read_text() == "main history"
-    assert (out / "history-content/dev/_index.md").read_text() == "dev history"
+    assert not (out / "history-content").exists()
     assert (out / "data/forge/modeling/main.json").is_file()
     assert (out / "data/forge/modeling/dev.json").is_file()
     assert (out / "data/forge/developer/dev.json").is_file()
@@ -217,7 +216,7 @@ def _repository(tmp_path):
             names = {lane, "dev", f"build/{lane}"}
             folder = "content" if lane == "main" else "content/dev"
             _write(source, f"{folder}/_index.md", f"{lane} landing")
-            _write(source, f"history-content/{lane}/_index.md", f"{lane} history")
+            manifest["scope"] = "current"
             _write(source, f"data/forge/modeling/{lane}.json", "{}")
             _write(source, "source/README.md", "agent-readable source")
             if lane == "dev":

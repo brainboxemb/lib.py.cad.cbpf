@@ -130,6 +130,7 @@ def _matches(
         and manifest.get("kind") == "documentation-projection"
         and manifest.get("repository") == repository
         and manifest.get("lane") == lane
+        and manifest.get("scope") == "current"
         and manifest.get("inputs") == expected
     )
 

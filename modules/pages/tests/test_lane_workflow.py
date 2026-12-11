@@ -155,7 +155,7 @@ def test_publish_rejects_bad_scope_before_atomic_write(
 
 @pytest.mark.parametrize(
     ("lane", "scope", "current_only"),
-    [("dev", "current", True), ("dev", "full", False), ("test", "full", False)],
+    [("dev", "current", True), ("test", "full", False)],
 )
 def test_publish_passes_valid_scope_to_existing_atomic_publisher(
     tmp_path: Path,
@@ -166,10 +166,6 @@ def test_publish_passes_valid_scope_to_existing_atomic_publisher(
 ) -> None:
     writer = Mock()
     monkeypatch.setattr(publish, "publish_lane", writer)
-    if lane == "dev" and scope == "full":
-        for route in ("history", "steps"):
-            (tmp_path / route).mkdir()
-            (tmp_path / route / "index.html").touch()
     lanes.publish_site(
         tmp_path, tmp_path, lane, json.dumps(REFS), scope, current_only=current_only
     )

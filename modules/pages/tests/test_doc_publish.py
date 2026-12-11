@@ -192,13 +192,9 @@ def test_current_projection_is_scoped_end_to_end(tmp_path):
     )
     assert manifest["scope"] == "current"
     assert not (projection / "history-content").exists()
-    with pytest.raises(ValueError, match="scope differs"):
-        doc_publish.accept_projection(checkout, "owner/repo", "main", projection)
     source, revision = doc_publish.accept_projection(
         checkout, "owner/repo", "main", projection, current_only=True
     )
-    with pytest.raises(ValueError, match="scope differs"):
-        compose_lane(checkout, "owner/repo", "main", tmp_path / "full")
     out = tmp_path / "current"
     refs = compose_lane(checkout, "owner/repo", "main", out, current_only=True)
     assert refs == {"main": source, "doc/main": revision, "build/main": ""}

@@ -61,7 +61,7 @@ def accept_projection(
         )
     ):
         raise ValueError("Invalid independent documentation manifest")
-    if manifest.get("scope", "full") != ("current" if current_only else "full"):
+    if manifest.get("scope") != "current":
         raise ValueError("Documentation projection scope differs")
     folder = projection / "content"
     if lane == "dev":
@@ -69,13 +69,10 @@ def accept_projection(
     if not (folder / "_index.md").is_file():
         raise ValueError("Missing documentation lane output")
     history = projection / "history-content"
-    if current_only:
-        if history.exists() or any(
-            (folder / route).exists() for route in ("history", "steps")
-        ):
-            raise ValueError("Current projection overlaps history")
-    elif not (history / lane / "_index.md").is_file():
-        raise ValueError("Missing documentation lane output")
+    if history.exists() or any(
+        (folder / route).exists() for route in ("history", "steps")
+    ):
+        raise ValueError("Current projection overlaps history")
     source_refs = {
         f"refs/heads/{name}": inputs[name] for name in (lane, f"build/{lane}")
     }

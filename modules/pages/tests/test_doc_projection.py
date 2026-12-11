@@ -59,8 +59,8 @@ def test_dev_projection_preserves_pages_and_separates_stale_agent(
         "stale": True,
     }
     assert json.loads((out / "manifest.json").read_text()) == manifest
-    for folder in ("content/dev", "history-content/dev"):
-        assert _files(out / folder) == _files(normal / folder)
+    assert _files(out / "content/dev") == _files(normal / "content/dev")
+    assert not (out / "history-content").exists()
     assert (out / "source" / guide_path).read_text() == "current source guide"
     assert len(list((out / "source").rglob("model-authoring.md"))) == 1
     assert (out / "source/api/Box.md").is_file()
@@ -95,7 +95,7 @@ def test_main_projection_without_build_is_source_only(tmp_path: Path):
     }
     assert manifest["agent"] is None
     assert (out / "content/_index.md").is_file()
-    assert (out / "history-content/main/_index.md").is_file()
+    assert not (out / "history-content").exists()
     assert not (out / "content/dev").exists()
     assert not (out / "agent").exists()
     assert not (out / "source/docs/notes").exists()
