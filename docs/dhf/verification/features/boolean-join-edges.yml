@@ -79,7 +79,7 @@ verifications:
     criteria:
       - "One fillet command has exactly two edge references."
       - "At creation, reopen and after the edit, one closed body named Base remains; the parameter edit reports no errors."
-      - "For height h in mm, volume is 100*h + 520 + 2*(1 - pi/4)*0.8^2*16 mm³ (absolute tolerance 0.00001 mm³)."
+      - "For height h in mm, volume is 100 × h + 520 + 2 × (1 - pi/4) × 0.8^2 × 16 mm³ (absolute tolerance 0.00001 mm³)."
       - "Bounds are (-10, -10, 0) to (5, 5, h) mm."
       - "Exactly two cylindrical faces have radius 0.8 mm, vertical axes and XY axis positions (-4.2, 0.8) and (0.8, -4.2) mm."
   - id: VER-JOINEDGE-DEMAND-RUNTIME
@@ -97,4 +97,4 @@ verifications:
     criteria:
       - "One closed body named Base has volume 2245.12 mm³ and bounds (-10, -10, 0) to (5, 0, 20) mm."
       - "Exactly one diagonal plane has normal (sqrt(0.5), sqrt(0.5), 0) and centroid (0.4, -4.6, 10) mm, each within absolute tolerance 0.000001."
-      - "The bevel area is 0.8*sqrt(2)*16 mm²."
+      - "The bevel area is 0.8 × sqrt(2) × 16 mm²."

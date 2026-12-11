@@ -263,6 +263,9 @@ def _check_specification_navigation(page, url: str, output: Path) -> None:
         assert page.evaluate("location.hash") == "#ver-joinedge-native-fillet"
         expect(record.locator("xpath=..")).to_have_js_property("open", True)
         expect(record.get_by_text("Acceptance criteria", exact=True)).to_be_visible()
+        expect(
+            record.get_by_text("100 × h + 520 + 2 × (1 - pi/4) × 0.8^2 × 16")
+        ).to_be_visible()
         source = record.locator('a[href*="/blob/"]').first
         expect(source).to_be_visible()
         revision = source.get_attribute("href").split("/blob/", 1)[1].split("/", 1)[0]

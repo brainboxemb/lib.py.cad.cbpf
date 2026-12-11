@@ -105,6 +105,8 @@ def test_join_edge_specifications_link_to_their_verifications(
     assert "(#ver-joinedge-native-fillet)" in edit
     assert "[`SPEC-JOINEDGE-EDIT`](#spec-joinedge-edit)" in page
     assert 'forge-record "ver-joinedge-native-fillet"' in page
+    assert "100 × h + 520 + 2 × (1 - pi/4) × 0.8^2 × 16" in page
+    assert "0.8 × sqrt(2) × 16 mm²" in page
     assert "Evidence: **Mapping unavailable**." in page
 
 
