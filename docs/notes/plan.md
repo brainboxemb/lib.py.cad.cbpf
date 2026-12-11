@@ -5,7 +5,15 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current priority — API documentation first (maintainer decision 2026-12-09)
+## Current priority — S138 runtime compatibility (maintainer decision 2026-12-11)
+
+Start S138 with the released SolidCraft 0.61.0 runtime and existing CBPF
+source and tests unchanged. See [Change 0401](../dhf/changes/0401-s138-solidcraft-061.md)
+and #930. Diagnose compatibility failures before considering optional
+backend simplification or public API extensions. Keep independent Pages,
+test ownership and release work separate; preserve the S137 snapshot.
+
+## Previous API documentation priority (2026-12-09)
 
 The public API reference is the primary deliverable. Suspend the product
 source restructuring program #809, including the unmerged A03b #841 and
@@ -97,9 +105,10 @@ Writing and acceptance rules: [API writing standard](../dhf/architecture/documen
 | A03a | Common body facade ownership (#833) | Change 0373; candidate implementation and qualification pending. Source structure #809 remains planned; the maintainer prioritized consumer #840 as S137. |
 | S137 | Positioned sketch revolution (#840) | Accepted #898 at `5d128adc`; permanent primary evidence `5485490b` passed (227.0 s, SolidCraft phase 151.2 s); `snapshot/step0137` at `a85f37be` matches the accepted source tree. [Change 0397](../dhf/changes/0397-s137-positioned-sketch-revolve.md). Catalog consumer acceptance independent. |
 | Deferred | Feature patterns | Qualify individual modifiers, then dependent operation sets if supported; retain existing cases. |
-| S138 (proposed) | Geometric references and selection | Unify exact cut, join and modifier lineage and face scope without coordinate fallback. |
-| S139 (proposed) | Edge modifiers and composition | Verify connected groups, operation identity, replay and performance where grouping is required. |
-| S140 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |
+| S138 | SolidCraft 0.61.0 compatibility (#930) | Approved; unchanged-source baseline first. [Change 0401](../dhf/changes/0401-s138-solidcraft-061.md). |
+| S139 (proposed) | Geometric references and selection | Unify exact cut, join and modifier lineage and face scope without coordinate fallback. |
+| S140 (proposed) | Edge modifiers and composition | Verify connected groups, operation identity, replay and performance where grouping is required. |
+| S141 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |
