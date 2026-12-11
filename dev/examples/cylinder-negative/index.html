@@ -16,9 +16,8 @@ from cbpf import Cylinder, Vector model = Cylinder(d=10, h=20, axis=Vector(0, 0,
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;axis&#34;: [ 0, 0, -1 ], &#34;diameter&#34;: 10, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Cylinder true 1570.7963267948962 Min: [-4.999999999999999,-5,-10]
-Max: [4.999999999999999,4.999999999999999,10] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;d6a50468-8ea7-44e8-af95-4ace7e57f37c&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 10 ], &#34;minimum&#34;: [ -5, -5, -10 ], &#34;volume_mm3&#34;: 1570.7963267948965 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.999999999999999, 4.999999999999999, 10 ], &#34;minimum&#34;: [ -4.999999999999999, -5, -10 ], &#34;name&#34;: &#34;Cylinder&#34;, &#34;volume_mm3&#34;: 1570.7963267948962 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/cylinder-negative/" itemprop="url" />
+Max: [4.999999999999999,4.999999999999999,10] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;d3f26e44-c9b6-419e-9aaf-0800e9ea46be&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 10 ], &#34;minimum&#34;: [ -5, -5, -10 ], &#34;volume_mm3&#34;: 1570.7963267948965 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.999999999999999, 4.999999999999999, 10 ], &#34;minimum&#34;: [ -4.999999999999999, -5, -10 ], &#34;name&#34;: &#34;Cylinder&#34;, &#34;volume_mm3&#34;: 1570.7963267948962 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/cylinder-negative/" itemprop="url" />
 
 <meta property="og:title" content="Negative direction">
 <meta
@@ -79,6 +78,10 @@ Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidenc
           
         
       
+    
+  
+    
+  
     
   
     
@@ -558,7 +561,7 @@ model = Cylinder(d=10, h=20, axis=Vector(0, 0, -1))
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;d6a50468-8ea7-44e8-af95-4ace7e57f37c&#34;,
+  &#34;execution_id&#34;: &#34;d3f26e44-c9b6-419e-9aaf-0800e9ea46be&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -603,9 +606,9 @@ model = Cylinder(d=10, h=20, axis=Vector(0, 0, -1))
     Execution evidenceGeometry verificationIRNative session trace
   
   Qualification context
-  step0137 · passed (adopted)
-  Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-  Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
+  step0138 · passed
+  Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+  
   
 
     
@@ -628,10 +631,9 @@ from cbpf import Cylinder, Vector model = Cylinder(d=10, h=20, axis=Vector(0, 0,
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;axis&#34;: [ 0, 0, -1 ], &#34;diameter&#34;: 10, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Cylinder true 1570.7963267948962 Min: [-4.999999999999999,-5,-10]
-Max: [4.999999999999999,4.999999999999999,10] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;d6a50468-8ea7-44e8-af95-4ace7e57f37c&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 10 ], &#34;minimum&#34;: [ -5, -5, -10 ], &#34;volume_mm3&#34;: 1570.7963267948965 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.999999999999999, 4.999999999999999, 10 ], &#34;minimum&#34;: [ -4.999999999999999, -5, -10 ], &#34;name&#34;: &#34;Cylinder&#34;, &#34;volume_mm3&#34;: 1570.7963267948962 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.">
-	<meta itemprop="wordCount" content="510">
+Max: [4.999999999999999,4.999999999999999,10] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;d3f26e44-c9b6-419e-9aaf-0800e9ea46be&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 10 ], &#34;minimum&#34;: [ -5, -5, -10 ], &#34;volume_mm3&#34;: 1570.7963267948965 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.999999999999999, 4.999999999999999, 10 ], &#34;minimum&#34;: [ -4.999999999999999, -5, -10 ], &#34;name&#34;: &#34;Cylinder&#34;, &#34;volume_mm3&#34;: 1570.7963267948962 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e">
+	<meta itemprop="wordCount" content="503">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Negative direction">
 	<meta name="twitter:description" content="Examples · Open in Workspace
@@ -641,9 +643,8 @@ from cbpf import Cylinder, Vector model = Cylinder(d=10, h=20, axis=Vector(0, 0,
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;axis&#34;: [ 0, 0, -1 ], &#34;diameter&#34;: 10, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Cylinder true 1570.7963267948962 Min: [-4.999999999999999,-5,-10]
-Max: [4.999999999999999,4.999999999999999,10] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;d6a50468-8ea7-44e8-af95-4ace7e57f37c&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 10 ], &#34;minimum&#34;: [ -5, -5, -10 ], &#34;volume_mm3&#34;: 1570.7963267948965 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.999999999999999, 4.999999999999999, 10 ], &#34;minimum&#34;: [ -4.999999999999999, -5, -10 ], &#34;name&#34;: &#34;Cylinder&#34;, &#34;volume_mm3&#34;: 1570.7963267948962 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.">
+Max: [4.999999999999999,4.999999999999999,10] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;d3f26e44-c9b6-419e-9aaf-0800e9ea46be&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 10 ], &#34;minimum&#34;: [ -5, -5, -10 ], &#34;volume_mm3&#34;: 1570.7963267948965 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.999999999999999, 4.999999999999999, 10 ], &#34;minimum&#34;: [ -4.999999999999999, -5, -10 ], &#34;name&#34;: &#34;Cylinder&#34;, &#34;volume_mm3&#34;: 1570.7963267948962 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
@@ -1202,7 +1203,7 @@ Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidenc
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/cylinder_negative/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/cylinder_negative/preview.png" alt="Native preview of Negative direction" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/cylinder_negative/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/cylinder_negative/preview.png" alt="Native preview of Negative direction" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1247,6 +1248,10 @@ Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidenc
           
         
       
+    
+  
+    
+  
     
   
     
@@ -1644,7 +1649,7 @@ Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidenc
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56/examples/cylinder_negative/model.py"><code>examples/cylinder_negative/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e/examples/cylinder_negative/model.py"><code>examples/cylinder_negative/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Vector</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">Vector</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
@@ -1726,7 +1731,7 @@ Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidenc
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "d6a50468-8ea7-44e8-af95-4ace7e57f37c",
+  "execution_id": "d3f26e44-c9b6-419e-9aaf-0800e9ea46be",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -1768,12 +1773,12 @@ Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidenc
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/cylinder_negative/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/cylinder_negative/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/cylinder_negative/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/cylinder_negative/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/cylinder_negative/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/cylinder_negative/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/cylinder_negative/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/cylinder_negative/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0137 · passed (adopted)</p>
-  <p>Source revision: <code>b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56</code></p>
-  <p>Original execution: <code>e66094759fd8ebd5f689e269f498b8159eeebf6b</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/adoption.json">Adoption evidence</a>.</p>
+  <p>step0138 · passed</p>
+  <p>Source revision: <code>ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e</code></p>
+  
   
 </section>
 
@@ -1946,7 +1951,7 @@ on the dimension parameters.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d5615d499852302d5cad6425f22c1d5b9cd44b623b09ebf65b6e42fae23f999d.js" integrity="sha256-1WFdSZhSMC1crWQl8iwdW5zUS2I7Cev2W25C&#43;uI/mZ0="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.8b1674b7fcb586a9455b0362e7e11fd79758986e741554aa4490f6421f3e84fb.js" integrity="sha256-ixZ0t/y1hqlFWwNi5&#43;Ef15dYmG50FVSqRJD2Qh8&#43;hPs="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

@@ -18,9 +18,8 @@ Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Bracket&
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1000 Min: [-55,-5,-5]
 Max: [-45,5,5] Cylinder2 true 1570.7963267948971 Min: [39.99999999999999,-5.000000000000001,-10.000000000000002]
 Max: [50.00000000000001,5.000000000000001,10.000000000000002] Box true 24000 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;execution_id&#34;: &#34;adb6013e-7859-4c82-a026-93eaec0211df&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -45, 5, 5 ], &#34;minimum&#34;: [ -55, -5, -5 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50.00000000000001, 5.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ 39.99999999999999, -5.000000000000001, -10.000000000000002 ], &#34;name&#34;: &#34;Cylinder2&#34;, &#34;volume_mm3&#34;: 1570.7963267948971 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
+Max: [30,20,5] Complete published geometry report { &#34;execution_id&#34;: &#34;d042c1da-7b5e-47e8-a36b-ebea4ef1d2bb&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -45, 5, 5 ], &#34;minimum&#34;: [ -55, -5, -5 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50.00000000000001, 5.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ 39.99999999999999, -5.000000000000001, -10.000000000000002 ], &#34;name&#34;: &#34;Cylinder2&#34;, &#34;volume_mm3&#34;: 1570.7963267948971 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
 Related record Overview API Reference Component Define a named component containing separate bodies.
 Component(name, *, occurrence_name=None, material=None, appearance=None)
 Use a Component context to collect solids and child components in its local coordinate system. Bodies remain independent unless you explicitly join them with a Boolean operation. A component may contain multiple sheet-metal and solid bodies. Each sheet retains its own sheet rule, operation history and flat pattern. **Placement.** The first occurrence starts at the origin with no rotation. Use occurrence_name to give it a distinct label. Grounding is not supported by this constructor. **Properties.** Optional material and appearance supply defaults for directly owned final bodies. They do not automatically change independently owned child geometry. Parameters name · str User-facing component name. occurrence_name · str | None Optional first occurrence label. material · MaterialIR | None Optional default physical material. appearance · str | None Optional default RGB appearance. Full API Reference
@@ -4472,6 +4471,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
     
   
     
+  
+    
+  
+    
       
       
         
@@ -4986,7 +4989,7 @@ Box(10, 10, 10).move(x=-50)
     
     Complete published geometry report
       {
-  &#34;execution_id&#34;: &#34;adb6013e-7859-4c82-a026-93eaec0211df&#34;,
+  &#34;execution_id&#34;: &#34;d042c1da-7b5e-47e8-a36b-ebea4ef1d2bb&#34;,
   &#34;observed&#34;: [
     {
       &#34;closed&#34;: true,
@@ -5043,9 +5046,9 @@ Box(10, 10, 10).move(x=-50)
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0137 · passed (adopted)
-  Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-  Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
+  step0138 · passed
+  Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+  
   
 
 
@@ -5120,15 +5123,14 @@ Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Bracket&
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1000 Min: [-55,-5,-5]
 Max: [-45,5,5] Cylinder2 true 1570.7963267948971 Min: [39.99999999999999,-5.000000000000001,-10.000000000000002]
 Max: [50.00000000000001,5.000000000000001,10.000000000000002] Box true 24000 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;execution_id&#34;: &#34;adb6013e-7859-4c82-a026-93eaec0211df&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -45, 5, 5 ], &#34;minimum&#34;: [ -55, -5, -5 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50.00000000000001, 5.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ 39.99999999999999, -5.000000000000001, -10.000000000000002 ], &#34;name&#34;: &#34;Cylinder2&#34;, &#34;volume_mm3&#34;: 1570.7963267948971 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
+Max: [30,20,5] Complete published geometry report { &#34;execution_id&#34;: &#34;d042c1da-7b5e-47e8-a36b-ebea4ef1d2bb&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -45, 5, 5 ], &#34;minimum&#34;: [ -55, -5, -5 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50.00000000000001, 5.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ 39.99999999999999, -5.000000000000001, -10.000000000000002 ], &#34;name&#34;: &#34;Cylinder2&#34;, &#34;volume_mm3&#34;: 1570.7963267948971 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
 Related record Overview API Reference Component Define a named component containing separate bodies.
 Component(name, *, occurrence_name=None, material=None, appearance=None)
 Use a Component context to collect solids and child components in its local coordinate system. Bodies remain independent unless you explicitly join them with a Boolean operation. A component may contain multiple sheet-metal and solid bodies. Each sheet retains its own sheet rule, operation history and flat pattern. **Placement.** The first occurrence starts at the origin with no rotation. Use occurrence_name to give it a distinct label. Grounding is not supported by this constructor. **Properties.** Optional material and appearance supply defaults for directly owned final bodies. They do not automatically change independently owned child geometry. Parameters name · str User-facing component name. occurrence_name · str | None Optional first occurrence label. material · MaterialIR | None Optional default physical material. appearance · str | None Optional default RGB appearance. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="995">
+	<meta itemprop="wordCount" content="988">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Component context">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -5140,9 +5142,8 @@ Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Bracket&
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1000 Min: [-55,-5,-5]
 Max: [-45,5,5] Cylinder2 true 1570.7963267948971 Min: [39.99999999999999,-5.000000000000001,-10.000000000000002]
 Max: [50.00000000000001,5.000000000000001,10.000000000000002] Box true 24000 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;execution_id&#34;: &#34;adb6013e-7859-4c82-a026-93eaec0211df&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -45, 5, 5 ], &#34;minimum&#34;: [ -55, -5, -5 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50.00000000000001, 5.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ 39.99999999999999, -5.000000000000001, -10.000000000000002 ], &#34;name&#34;: &#34;Cylinder2&#34;, &#34;volume_mm3&#34;: 1570.7963267948971 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
+Max: [30,20,5] Complete published geometry report { &#34;execution_id&#34;: &#34;d042c1da-7b5e-47e8-a36b-ebea4ef1d2bb&#34;, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -45, 5, 5 ], &#34;minimum&#34;: [ -55, -5, -5 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 50.00000000000001, 5.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ 39.99999999999999, -5.000000000000001, -10.000000000000002 ], &#34;name&#34;: &#34;Cylinder2&#34;, &#34;volume_mm3&#34;: 1570.7963267948971 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
 Related record Overview API Reference Component Define a named component containing separate bodies.
 Component(name, *, occurrence_name=None, material=None, appearance=None)
 Use a Component context to collect solids and child components in its local coordinate system. Bodies remain independent unless you explicitly join them with a Boolean operation. A component may contain multiple sheet-metal and solid bodies. Each sheet retains its own sheet rule, operation history and flat pattern. **Placement.** The first occurrence starts at the origin with no rotation. Use occurrence_name to give it a distinct label. Grounding is not supported by this constructor. **Properties.** Optional material and appearance supply defaults for directly owned final bodies. They do not automatically change independently owned child geometry. Parameters name · str User-facing component name. occurrence_name · str | None Optional first occurrence label. material · MaterialIR | None Optional default physical material. appearance · str | None Optional default RGB appearance. Full API Reference
@@ -10083,7 +10084,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/component_context/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/component_context/preview.png" alt="Native preview of Component context" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/component_context/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/component_context/preview.png" alt="Native preview of Component context" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10128,6 +10129,10 @@ No explicit example-to-verification evidence link in this projection.">
           
         
       
+    
+  
+    
+  
     
   
     
@@ -10523,7 +10528,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56/examples/component_context/model.py"><code>examples/component_context/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e/examples/component_context/model.py"><code>examples/component_context/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Cylinder</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Bracket&#34;</span><span class="p">):</span>
@@ -10651,7 +10656,7 @@ No explicit example-to-verification evidence link in this projection.">
     
     <details class="forge-details"><summary>Complete published geometry report</summary>
       <pre>{
-  "execution_id": "adb6013e-7859-4c82-a026-93eaec0211df",
+  "execution_id": "d042c1da-7b5e-47e8-a36b-ebea4ef1d2bb",
   "observed": [
     {
       "closed": true,
@@ -10705,12 +10710,12 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/component_context/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/component_context/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/component_context/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/component_context/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/component_context/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/component_context/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/component_context/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/component_context/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/component_context/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/component_context/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/component_context/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/component_context/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0137 · passed (adopted)</p>
-  <p>Source revision: <code>b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56</code></p>
-  <p>Original execution: <code>e66094759fd8ebd5f689e269f498b8159eeebf6b</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/adoption.json">Adoption evidence</a>.</p>
+  <p>step0138 · passed</p>
+  <p>Source revision: <code>ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e</code></p>
+  
   
 </section>
 </div>
@@ -10882,7 +10887,7 @@ A component may contain multiple sheet-metal and solid bodies. Each sheet retain
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d5615d499852302d5cad6425f22c1d5b9cd44b623b09ebf65b6e42fae23f999d.js" integrity="sha256-1WFdSZhSMC1crWQl8iwdW5zUS2I7Cev2W25C&#43;uI/mZ0="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.8b1674b7fcb586a9455b0362e7e11fd79758986e741554aa4490f6421f3e84fb.js" integrity="sha256-ixZ0t/y1hqlFWwNi5&#43;Ef15dYmG50FVSqRJD2Qh8&#43;hPs="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

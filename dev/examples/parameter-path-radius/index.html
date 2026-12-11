@@ -15,9 +15,8 @@ Model source examples/parameter_path_radius/model.py
 from cbpf import Close, Left, Path2D, Right, Start, Up width_mm = 60 radius_mm = 5 profile = Path2D( [ Start(0, 0, name=&#34;a&#34;), Right(width_mm, name=&#34;bottom&#34;), Up(20, radius=radius_mm, name=&#34;right&#34;), Left(width_mm, name=&#34;top&#34;), Close(name=&#34;left&#34;), ] ) profile.extrude(10) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 60 mm radius_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;source&#34;: { &#34;position&#34;: [ 0, 0 ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;bottom&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;right&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;top&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;left&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;contour&#34;, &#34;vertices&#34;: [ { &#34;name&#34;: &#34;a&#34;, &#34;point&#34;: [ 0, 0 ] }, { &#34;name&#34;: &#34;vertex2&#34;, &#34;point&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, 0 ], &#34;radius&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, { &#34;name&#34;: &#34;vertex3&#34;, &#34;point&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, 20 ] }, { &#34;name&#34;: &#34;vertex4&#34;, &#34;point&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;operand&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;negate&#34; }, &#34;type&#34;: &#34;binary&#34; }, 20 ] } ] }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 11946.349540849362 Min: [0,0,0]
-Max: [60,20,10] Complete published geometry report { &#34;after_radius&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60.000000000002956, 20, 10 ], &#34;minimum&#34;: [ 0, -1.3020826479492221e-12, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11862.65482457536 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 20, 10 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11946.349540849362 } ], &#34;execution_id&#34;: &#34;921b7177-d4a8-4ffc-bc4a-e5cd1214806d&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/parameter-path-radius/" itemprop="url" />
+Max: [60,20,10] Complete published geometry report { &#34;after_radius&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60.000000000002956, 20, 10 ], &#34;minimum&#34;: [ 0, -1.3020826479492221e-12, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11862.65482457536 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 20, 10 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11946.349540849362 } ], &#34;execution_id&#34;: &#34;4408c392-168b-448c-bf93-9c753807a2b1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/parameter-path-radius/" itemprop="url" />
 
 <meta property="og:title" content="Editable path width and corner radius">
 <meta
@@ -78,6 +77,10 @@ Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidenc
           
         
       
+    
+  
+    
+  
     
   
     
@@ -721,7 +724,7 @@ profile.extrude(10)
       &#34;volume_mm3&#34;: 11946.349540849362
     }
   ],
-  &#34;execution_id&#34;: &#34;921b7177-d4a8-4ffc-bc4a-e5cd1214806d&#34;,
+  &#34;execution_id&#34;: &#34;4408c392-168b-448c-bf93-9c753807a2b1&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -731,9 +734,9 @@ profile.extrude(10)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0137 · passed (adopted)
-  Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-  Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
+  step0138 · passed
+  Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+  
   
 
     
@@ -755,10 +758,9 @@ Model source examples/parameter_path_radius/model.py
 from cbpf import Close, Left, Path2D, Right, Start, Up width_mm = 60 radius_mm = 5 profile = Path2D( [ Start(0, 0, name=&#34;a&#34;), Right(width_mm, name=&#34;bottom&#34;), Up(20, radius=radius_mm, name=&#34;right&#34;), Left(width_mm, name=&#34;top&#34;), Close(name=&#34;left&#34;), ] ) profile.extrude(10) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 60 mm radius_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;source&#34;: { &#34;position&#34;: [ 0, 0 ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;bottom&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;right&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;top&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;left&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;contour&#34;, &#34;vertices&#34;: [ { &#34;name&#34;: &#34;a&#34;, &#34;point&#34;: [ 0, 0 ] }, { &#34;name&#34;: &#34;vertex2&#34;, &#34;point&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, 0 ], &#34;radius&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, { &#34;name&#34;: &#34;vertex3&#34;, &#34;point&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, 20 ] }, { &#34;name&#34;: &#34;vertex4&#34;, &#34;point&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;operand&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;negate&#34; }, &#34;type&#34;: &#34;binary&#34; }, 20 ] } ] }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 11946.349540849362 Min: [0,0,0]
-Max: [60,20,10] Complete published geometry report { &#34;after_radius&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60.000000000002956, 20, 10 ], &#34;minimum&#34;: [ 0, -1.3020826479492221e-12, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11862.65482457536 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 20, 10 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11946.349540849362 } ], &#34;execution_id&#34;: &#34;921b7177-d4a8-4ffc-bc4a-e5cd1214806d&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.">
-	<meta itemprop="wordCount" content="987">
+Max: [60,20,10] Complete published geometry report { &#34;after_radius&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60.000000000002956, 20, 10 ], &#34;minimum&#34;: [ 0, -1.3020826479492221e-12, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11862.65482457536 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 20, 10 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11946.349540849362 } ], &#34;execution_id&#34;: &#34;4408c392-168b-448c-bf93-9c753807a2b1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e">
+	<meta itemprop="wordCount" content="980">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Editable path width and corner radius">
 	<meta name="twitter:description" content="Examples · Open in Workspace
@@ -767,9 +769,8 @@ Model source examples/parameter_path_radius/model.py
 from cbpf import Close, Left, Path2D, Right, Start, Up width_mm = 60 radius_mm = 5 profile = Path2D( [ Start(0, 0, name=&#34;a&#34;), Right(width_mm, name=&#34;bottom&#34;), Up(20, radius=radius_mm, name=&#34;right&#34;), Left(width_mm, name=&#34;top&#34;), Close(name=&#34;left&#34;), ] ) profile.extrude(10) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 60 mm radius_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;source&#34;: { &#34;position&#34;: [ 0, 0 ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;bottom&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;right&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;top&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;left&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;contour&#34;, &#34;vertices&#34;: [ { &#34;name&#34;: &#34;a&#34;, &#34;point&#34;: [ 0, 0 ] }, { &#34;name&#34;: &#34;vertex2&#34;, &#34;point&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, 0 ], &#34;radius&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, { &#34;name&#34;: &#34;vertex3&#34;, &#34;point&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, 20 ] }, { &#34;name&#34;: &#34;vertex4&#34;, &#34;point&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;operand&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;negate&#34; }, &#34;type&#34;: &#34;binary&#34; }, 20 ] } ] }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 11946.349540849362 Min: [0,0,0]
-Max: [60,20,10] Complete published geometry report { &#34;after_radius&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60.000000000002956, 20, 10 ], &#34;minimum&#34;: [ 0, -1.3020826479492221e-12, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11862.65482457536 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 20, 10 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11946.349540849362 } ], &#34;execution_id&#34;: &#34;921b7177-d4a8-4ffc-bc4a-e5cd1214806d&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.">
+Max: [60,20,10] Complete published geometry report { &#34;after_radius&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60.000000000002956, 20, 10 ], &#34;minimum&#34;: [ 0, -1.3020826479492221e-12, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11862.65482457536 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 20, 10 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11946.349540849362 } ], &#34;execution_id&#34;: &#34;4408c392-168b-448c-bf93-9c753807a2b1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
@@ -1328,7 +1329,7 @@ Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidenc
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/parameter_path_radius/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/parameter_path_radius/preview.png" alt="Native preview of Editable path width and corner radius" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/parameter_path_radius/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/parameter_path_radius/preview.png" alt="Native preview of Editable path width and corner radius" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1373,6 +1374,10 @@ Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidenc
           
         
       
+    
+  
+    
+  
     
   
     
@@ -1772,7 +1777,7 @@ Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidenc
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56/examples/parameter_path_radius/model.py"><code>examples/parameter_path_radius/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e/examples/parameter_path_radius/model.py"><code>examples/parameter_path_radius/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Close</span><span class="p">,</span> <span class="n">Left</span><span class="p">,</span> <span class="n">Path2D</span><span class="p">,</span> <span class="n">Right</span><span class="p">,</span> <span class="n">Start</span><span class="p">,</span> <span class="n">Up</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">width_mm</span> <span class="o">=</span> <span class="mi">60</span>
@@ -2016,19 +2021,19 @@ Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidenc
       "volume_mm3": 11946.349540849362
     }
   ],
-  "execution_id": "921b7177-d4a8-4ffc-bc4a-e5cd1214806d",
+  "execution_id": "4408c392-168b-448c-bf93-9c753807a2b1",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/parameter_path_radius/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/parameter_path_radius/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/parameter_path_radius/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/parameter_path_radius/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/parameter_path_radius/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/parameter_path_radius/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/parameter_path_radius/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/parameter_path_radius/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/parameter_path_radius/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/parameter_path_radius/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0137 · passed (adopted)</p>
-  <p>Source revision: <code>b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56</code></p>
-  <p>Original execution: <code>e66094759fd8ebd5f689e269f498b8159eeebf6b</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/adoption.json">Adoption evidence</a>.</p>
+  <p>step0138 · passed</p>
+  <p>Source revision: <code>ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e</code></p>
+  
   
 </section>
 
@@ -2238,7 +2243,7 @@ signed distance must initially be positive when taper is used.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d5615d499852302d5cad6425f22c1d5b9cd44b623b09ebf65b6e42fae23f999d.js" integrity="sha256-1WFdSZhSMC1crWQl8iwdW5zUS2I7Cev2W25C&#43;uI/mZ0="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.8b1674b7fcb586a9455b0362e7e11fd79758986e741554aa4490f6421f3e84fb.js" integrity="sha256-ixZ0t/y1hqlFWwNi5&#43;Ef15dYmG50FVSqRJD2Qh8&#43;hPs="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

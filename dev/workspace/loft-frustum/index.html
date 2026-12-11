@@ -17,9 +17,8 @@ from cbpf import Circle2D, Loft, Sketch with Sketch(&#34;Foot&#34;) as foot: Cir
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;sections&#34;: [ { &#34;entities&#34;: [ { &#34;diameter&#34;: 16, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Foot&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, { &#34;entities&#34;: [ { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Tip&#34;, &#34;offset&#34;: 12, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; } ], &#34;type&#34;: &#34;loft&#34; }, &#34;name&#34;: &#34;Frustum&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Frustum true 1407.4335088082275 Min: [-8,-8,0]
-Max: [8,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 8, 8, 12 ], &#34;minimum&#34;: [ -8, -8, 0 ], &#34;name&#34;: &#34;Frustum&#34;, &#34;volume_mm3&#34;: 1407.4335088082275 } ], &#34;execution_id&#34;: &#34;04f2c53d-7ebd-45cf-9f4e-6ca7f7d17c40&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
+Max: [8,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 8, 8, 12 ], &#34;minimum&#34;: [ -8, -8, 0 ], &#34;name&#34;: &#34;Frustum&#34;, &#34;volume_mm3&#34;: 1407.4335088082275 } ], &#34;execution_id&#34;: &#34;48cf1380-da32-40c4-bc0b-6672556f8b24&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
 Related record Overview API Reference Loft Create a solid between two closed sketch sections.
 Loft(sections, *, name=None)
 Create a solid connecting two closed cross-sections. Pass exactly two distinct completed standalone sketches, in section order, belonging to the same owning context. The sketches must lie on parallel principal planes with different signed normal offsets. Each must define one closed region. Parameter-dependent section offsets remain editable. Use an optional name for a standalone body. An unnamed loft without additional transformations can also be added to or subtracted from the receiving body using &#43; or -. Guide rails, open sections and approximations using sampled extrusions are not supported by this operation. Parameters sections · list[Sketch] Exactly two ordered completed standalone sketches. name · str | None New standalone body label. Full API Reference
@@ -4480,6 +4479,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
     
   
     
+  
+    
+  
+    
       
       
         
@@ -4987,7 +4990,7 @@ model = Loft([foot, tip], name=&#34;Frustum&#34;)
       &#34;volume_mm3&#34;: 1407.4335088082275
     }
   ],
-  &#34;execution_id&#34;: &#34;04f2c53d-7ebd-45cf-9f4e-6ca7f7d17c40&#34;,
+  &#34;execution_id&#34;: &#34;48cf1380-da32-40c4-bc0b-6672556f8b24&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4997,9 +5000,9 @@ model = Loft([foot, tip], name=&#34;Frustum&#34;)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0137 · passed (adopted)
-  Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-  Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
+  step0138 · passed
+  Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+  
   
 
 
@@ -5113,6 +5116,12 @@ Use an optional name for a standalone body. An unnamed loft without additional t
               
                 BKS-SC-LOFT-NATIVE — Realize two ordered sections with native solid.loft, not sampled extrusions, preserving editable sketch geometry and plane offsets.
                 
+              
+            
+              
+            
+              
+            
               
             
               
@@ -5424,6 +5433,16 @@ Use an optional name for a standalone body. An unnamed loft without additional t
                 
               
                 
+              
+                
+              
+                
+              
+            
+              
+                
+              
+            
               
                 
               
@@ -5758,6 +5777,12 @@ Use an optional name for a standalone body. An unnamed loft without additional t
     
       
     
+      
+    
+      
+    
+      
+    
     
       
         
@@ -5975,6 +6000,16 @@ Use an optional name for a standalone body. An unnamed loft without additional t
       
         
       
+    
+      
+        
+      
+        
+      
+    
+      
+        
+      
         
       
         
@@ -6137,9 +6172,8 @@ from cbpf import Circle2D, Loft, Sketch with Sketch(&#34;Foot&#34;) as foot: Cir
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;sections&#34;: [ { &#34;entities&#34;: [ { &#34;diameter&#34;: 16, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Foot&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, { &#34;entities&#34;: [ { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Tip&#34;, &#34;offset&#34;: 12, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; } ], &#34;type&#34;: &#34;loft&#34; }, &#34;name&#34;: &#34;Frustum&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Frustum true 1407.4335088082275 Min: [-8,-8,0]
-Max: [8,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 8, 8, 12 ], &#34;minimum&#34;: [ -8, -8, 0 ], &#34;name&#34;: &#34;Frustum&#34;, &#34;volume_mm3&#34;: 1407.4335088082275 } ], &#34;execution_id&#34;: &#34;04f2c53d-7ebd-45cf-9f4e-6ca7f7d17c40&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
+Max: [8,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 8, 8, 12 ], &#34;minimum&#34;: [ -8, -8, 0 ], &#34;name&#34;: &#34;Frustum&#34;, &#34;volume_mm3&#34;: 1407.4335088082275 } ], &#34;execution_id&#34;: &#34;48cf1380-da32-40c4-bc0b-6672556f8b24&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
 Related record Overview API Reference Loft Create a solid between two closed sketch sections.
 Loft(sections, *, name=None)
 Create a solid connecting two closed cross-sections. Pass exactly two distinct completed standalone sketches, in section order, belonging to the same owning context. The sketches must lie on parallel principal planes with different signed normal offsets. Each must define one closed region. Parameter-dependent section offsets remain editable. Use an optional name for a standalone body. An unnamed loft without additional transformations can also be added to or subtracted from the receiving body using &#43; or -. Guide rails, open sections and approximations using sampled extrusions are not supported by this operation. Parameters sections · list[Sketch] Exactly two ordered completed standalone sketches. name · str | None New standalone body label. Full API Reference
@@ -6154,7 +6188,7 @@ tests/integration/forge/test_loft_native.py::test_loft_documented_example — pa
 Linked specifications BKS-SC-LOFT-NATIVE Realize two ordered sections with native solid.loft, not sampled extrusions, preserving editable sketch geometry and plane offsets.
 Realizes: SPEC-LOFT-SECTIONS SPEC-LOFT-SECTIONS Consume exactly two distinct completed same-owner closed sketch sections on parallel principal planes with unequal signed offsets. Preserve section order and symbolic offsets.
 Full specification">
-	<meta itemprop="wordCount" content="1071">
+	<meta itemprop="wordCount" content="1064">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Circular frustum">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -6165,9 +6199,8 @@ from cbpf import Circle2D, Loft, Sketch with Sketch(&#34;Foot&#34;) as foot: Cir
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;sections&#34;: [ { &#34;entities&#34;: [ { &#34;diameter&#34;: 16, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Foot&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, { &#34;entities&#34;: [ { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Tip&#34;, &#34;offset&#34;: 12, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; } ], &#34;type&#34;: &#34;loft&#34; }, &#34;name&#34;: &#34;Frustum&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Frustum true 1407.4335088082275 Min: [-8,-8,0]
-Max: [8,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 8, 8, 12 ], &#34;minimum&#34;: [ -8, -8, 0 ], &#34;name&#34;: &#34;Frustum&#34;, &#34;volume_mm3&#34;: 1407.4335088082275 } ], &#34;execution_id&#34;: &#34;04f2c53d-7ebd-45cf-9f4e-6ca7f7d17c40&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
+Max: [8,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 8, 8, 12 ], &#34;minimum&#34;: [ -8, -8, 0 ], &#34;name&#34;: &#34;Frustum&#34;, &#34;volume_mm3&#34;: 1407.4335088082275 } ], &#34;execution_id&#34;: &#34;48cf1380-da32-40c4-bc0b-6672556f8b24&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
 Related record Overview API Reference Loft Create a solid between two closed sketch sections.
 Loft(sections, *, name=None)
 Create a solid connecting two closed cross-sections. Pass exactly two distinct completed standalone sketches, in section order, belonging to the same owning context. The sketches must lie on parallel principal planes with different signed normal offsets. Each must define one closed region. Parameter-dependent section offsets remain editable. Use an optional name for a standalone body. An unnamed loft without additional transformations can also be added to or subtracted from the receiving body using &#43; or -. Guide rails, open sections and approximations using sampled extrusions are not supported by this operation. Parameters sections · list[Sketch] Exactly two ordered completed standalone sketches. name · str | None New standalone body label. Full API Reference
@@ -11117,7 +11150,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/loft_frustum/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/loft_frustum/preview.png" alt="Native preview of Circular frustum" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/loft_frustum/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/loft_frustum/preview.png" alt="Native preview of Circular frustum" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11162,6 +11195,10 @@ Full specification">
           
         
       
+    
+  
+    
+  
     
   
     
@@ -11562,7 +11599,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56/examples/loft_frustum/model.py"><code>examples/loft_frustum/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e/examples/loft_frustum/model.py"><code>examples/loft_frustum/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Loft</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Foot&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">foot</span><span class="p">:</span>
@@ -11678,19 +11715,19 @@ Full specification">
       "volume_mm3": 1407.4335088082275
     }
   ],
-  "execution_id": "04f2c53d-7ebd-45cf-9f4e-6ca7f7d17c40",
+  "execution_id": "48cf1380-da32-40c4-bc0b-6672556f8b24",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/loft_frustum/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/loft_frustum/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/loft_frustum/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/loft_frustum/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/loft_frustum/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/loft_frustum/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/loft_frustum/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/loft_frustum/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/loft_frustum/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/loft_frustum/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0137 · passed (adopted)</p>
-  <p>Source revision: <code>b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56</code></p>
-  <p>Original execution: <code>e66094759fd8ebd5f689e269f498b8159eeebf6b</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/adoption.json">Adoption evidence</a>.</p>
+  <p>step0138 · passed</p>
+  <p>Source revision: <code>ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e</code></p>
+  
   
 </section>
 </div>
@@ -11804,6 +11841,12 @@ Use an optional name for a standalone body. An unnamed loft without additional t
               
                 <p><a href="#example-bks-sc-loft-native" data-forge-record-link>BKS-SC-LOFT-NATIVE</a> — Realize two ordered sections with native solid.loft, not sampled extrusions, preserving editable sketch geometry and plane offsets.</p>
                 
+              
+            
+              
+            
+              
+            
               
             
               
@@ -12124,6 +12167,16 @@ Use an optional name for a standalone body. An unnamed loft without additional t
               
                 
               
+            
+              
+                
+              
+                
+              
+            
+              
+                
+              
                 
               
                 
@@ -12268,10 +12321,10 @@ Use an optional name for a standalone body. An unnamed loft without additional t
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-LOFT-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56/tests/integration/forge/test_loft_native.py#L16">Test source</a></p>
-                <code>tests/integration/forge/test_loft_native.py::test_loft_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-LOFT-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e/tests/integration/forge/test_loft_native.py#L16">Test source</a></p>
+                <code>tests/integration/forge/test_loft_native.py::test_loft_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/loft_frustum/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/loft_frustum/session.json">Wire trace</a>
 
 
               
@@ -12343,6 +12396,12 @@ Use an optional name for a standalone body. An unnamed loft without additional t
           <p>Realize two ordered sections with native solid.loft, not sampled extrusions, preserving editable sketch geometry and plane offsets.</p>
           <p>Realizes: <a href="#example-spec-loft-sections" data-forge-record-link>SPEC-LOFT-SECTIONS</a> </p>
         </details>
+      
+    
+      
+    
+      
+    
       
     
       
@@ -12666,6 +12725,16 @@ Use an optional name for a standalone body. An unnamed loft without additional t
       
         
       
+    
+      
+        
+      
+        
+      
+    
+      
+        
+      
         
       
         
@@ -12926,7 +12995,7 @@ Use an optional name for a standalone body. An unnamed loft without additional t
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d5615d499852302d5cad6425f22c1d5b9cd44b623b09ebf65b6e42fae23f999d.js" integrity="sha256-1WFdSZhSMC1crWQl8iwdW5zUS2I7Cev2W25C&#43;uI/mZ0="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.8b1674b7fcb586a9455b0362e7e11fd79758986e741554aa4490f6421f3e84fb.js" integrity="sha256-ixZ0t/y1hqlFWwNi5&#43;Ef15dYmG50FVSqRJD2Qh8&#43;hPs="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

@@ -16,9 +16,8 @@ Model source examples/profile_points_inside/model.py
 from cbpf import Circle2D, Rectangle2D, Sketch hole_mm = 8 with Sketch(&#34;Plate&#34;) as sketch: Rectangle2D(60, 40) Circle2D(d=hole_mm) model = sketch.extrude(10, profiles=[(0, 0)]) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit hole_mm 8 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;profiles&#34;: { &#34;points&#34;: [ [ 0, 0 ] ], &#34;type&#34;: &#34;points&#34; }, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 }, { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Plate&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 502.654824574367 Min: [-4,-4,0]
-Max: [4,4,10.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4, 4, 10.000000000000002 ], &#34;minimum&#34;: [ -4, -4, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 6, 6.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ -6, -6, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923253 } ], &#34;execution_id&#34;: &#34;d2f24ee5-3256-4f58-8f48-e4edf78dc3d3&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
+Max: [4,4,10.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4, 4, 10.000000000000002 ], &#34;minimum&#34;: [ -4, -4, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 6, 6.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ -6, -6, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923253 } ], &#34;execution_id&#34;: &#34;22ef98a4-1c99-4d33-9364-abc4b547de0b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
 Related record Overview API Reference extrude Extrude a sketch to create a solid or a cutting tool.
 sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)
 Extrude a completed sketch along its plane normal. Use the resulting solid on its own, add it to another body with &#43;, or subtract it with -. A through-all extrusion is a cutting tool, not a standalone solid. **Distance and direction.** Measure the extrusion along the positive normal of the sketch plane. The distance is in millimeters and must be finite and nonzero. A positive value follows the normal; a negative value reverses it. If you specify dir, the distance must be positive. Measured along the sketch normal, extrude(10) spans 0 to 10 mm, extrude(-10) spans -10 to 0 mm, and extrude(10, dir=Direction.BOTH) spans -5 to 5 mm. Direction.BOTH uses the total thickness, not the thickness on each side. **Extent bounds.** Instead of a single distance, use a tuple (lower, upper) with lower &lt;= 0 &lt;= upper and lower &lt; upper. For example, extrude((-2, 8)) spans -2 to 8 mm along the normal. Do not combine a tuple with dir. The scalar distance may contain parameter expressions; tuple bounds must be fixed numbers. **Profile selection.** Use local XY points to select the closed material regions to extrude. Each point identifies a region, not a radius or selection area. Nested boundaries form distinct regions. For a centered 60 x 40 mm rectangle containing a centered circle of diameter 8 mm, select (-20, 0) for the plate with a hole, (0, 0) for the circular disk, or both points for the entire rectangle. To extrude only selected members of a sketch pattern, pass a selection from that pattern. The selection refers to positions in the original grid. It does not suppress or remove curves from the sketch. **Through-all cuts.** Define the sketch on an actual Face or a supported cardinal body reference such as plate.top, not the origin or center reference. Set through_all=True and subtract the resulting tool from that same support body. This creates a through cut, not an independent infinite solid. To repeat the cut with a body pattern, retain the extrusion in a variable and pass that exact variable as the pattern source after subtraction. Omit distance, dir and name when using through_all=True. **Sketch plane and attached geometry.** An explicit Sketch retains its defined plane. A sketch defined on a Face remains attached to that face. A sketch on a supported top, bottom, front, back, left or right datum retains the coordinate system of that datum. SolidCraft uses the corresponding face or a construction plane linked to the source geometry, where supported. A finite extrusion used to add or remove material from a body can refer to a supported datum of an earlier extrusion. Its position and orientation follow that datum, while the Boolean operation acts on the current body. This is separate from through-all cutting. See the Sketch definition for supported side datums on simple profiles, fixed rotations and datums on joined bodies. Forge does not derive arbitrary contour-side datums or general extreme points of a cut or intersection from the initial SolidCraft geometry. **Supported regions.** SolidCraft extrusion is verified for simple closed sketch regions and strictly nested pairs of rectangles or circles. General planar regions have not yet been verified. A finite cut may use several separate closed regions in a sketch on a standard plane that is not attached to another body. The cutting tool must be unnamed, must not be moved or copied, and the sketch must not contain patterns. This does not establish support for standalone extrusion into multiple bodies, named or copied tools with multiple regions, or cuts that split the target body. **Taper.** A nonzero or symbolic taper_deg is supported for one finite, one-sided rectangle or circle. Positive angles expand the extrusion; negative angles contract it. Zero produces a straight extrusion. Taper currently excludes through-all, symmetric or interval extents, explicit region selection and patterned taper. A parameter-driven signed distance must initially be positive when taper is used. Parameters distance · Scalar | tuple[float, float] | None (mm) Signed scalar distance or ordered signed extent bounds. through_all · bool Cut through the entire support body. Use only in subtraction; omit distance, dir and name. dir · Direction | None Explicit direction for positive scalar magnitude; BOTH is total thickness. name · str | None Optional name of the resulting body. profiles · list[tuple[float, float]] | SketchProfileSelection | None Points in the sketch XY plane identifying closed regions, or a selection from a pattern in the same sketch. taper_deg · Scalar (deg) Signed draft angle away from the start plane, strictly between -90 and 90. Full API Reference
@@ -4479,6 +4478,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
     
   
     
+  
+    
+  
+    
       
       
         
@@ -5038,7 +5041,7 @@ model = sketch.extrude(10, profiles=[(0, 0)])
       &#34;volume_mm3&#34;: 1130.9733552923253
     }
   ],
-  &#34;execution_id&#34;: &#34;d2f24ee5-3256-4f58-8f48-e4edf78dc3d3&#34;,
+  &#34;execution_id&#34;: &#34;22ef98a4-1c99-4d33-9364-abc4b547de0b&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5048,9 +5051,9 @@ model = sketch.extrude(10, profiles=[(0, 0)])
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0137 · passed (adopted)
-  Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-  Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
+  step0138 · passed
+  Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+  
   
 
 
@@ -5340,19 +5343,13 @@ signed distance must initially be positive when taper is used.
             
               
             
+              
+            
+              
+            
+              
             
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -5362,36 +5359,6 @@ signed distance must initially be positive when taper is used.
                 
               
                 
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
               
                 
               
@@ -5421,17 +5388,9 @@ signed distance must initially be positive when taper is used.
               
                 
               
-            
-              
-                
-              
-                
-              
                 
               
             
-              
-                
               
                 
               
@@ -5445,6 +5404,14 @@ signed distance must initially be positive when taper is used.
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -5454,6 +5421,16 @@ signed distance must initially be positive when taper is used.
                 
               
                 
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -5489,6 +5466,38 @@ signed distance must initially be positive when taper is used.
               
                 
               
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -5542,6 +5551,16 @@ signed distance must initially be positive when taper is used.
                 
               
                 
+              
+                
+              
+                
+              
+            
+              
+                
+              
+            
               
                 
               
@@ -5879,6 +5898,12 @@ signed distance must initially be positive when taper is used.
     
       
     
+      
+    
+      
+    
+      
+    
     
       
         
@@ -6080,6 +6105,16 @@ signed distance must initially be positive when taper is used.
         
       
         
+      
+        
+      
+        
+      
+    
+      
+        
+      
+    
       
         
       
@@ -6257,9 +6292,8 @@ Model source examples/profile_points_inside/model.py
 from cbpf import Circle2D, Rectangle2D, Sketch hole_mm = 8 with Sketch(&#34;Plate&#34;) as sketch: Rectangle2D(60, 40) Circle2D(d=hole_mm) model = sketch.extrude(10, profiles=[(0, 0)]) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit hole_mm 8 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;profiles&#34;: { &#34;points&#34;: [ [ 0, 0 ] ], &#34;type&#34;: &#34;points&#34; }, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 }, { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Plate&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 502.654824574367 Min: [-4,-4,0]
-Max: [4,4,10.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4, 4, 10.000000000000002 ], &#34;minimum&#34;: [ -4, -4, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 6, 6.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ -6, -6, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923253 } ], &#34;execution_id&#34;: &#34;d2f24ee5-3256-4f58-8f48-e4edf78dc3d3&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
+Max: [4,4,10.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4, 4, 10.000000000000002 ], &#34;minimum&#34;: [ -4, -4, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 6, 6.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ -6, -6, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923253 } ], &#34;execution_id&#34;: &#34;22ef98a4-1c99-4d33-9364-abc4b547de0b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
 Related record Overview API Reference extrude Extrude a sketch to create a solid or a cutting tool.
 sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)
 Extrude a completed sketch along its plane normal. Use the resulting solid on its own, add it to another body with &#43;, or subtract it with -. A through-all extrusion is a cutting tool, not a standalone solid. **Distance and direction.** Measure the extrusion along the positive normal of the sketch plane. The distance is in millimeters and must be finite and nonzero. A positive value follows the normal; a negative value reverses it. If you specify dir, the distance must be positive. Measured along the sketch normal, extrude(10) spans 0 to 10 mm, extrude(-10) spans -10 to 0 mm, and extrude(10, dir=Direction.BOTH) spans -5 to 5 mm. Direction.BOTH uses the total thickness, not the thickness on each side. **Extent bounds.** Instead of a single distance, use a tuple (lower, upper) with lower &lt;= 0 &lt;= upper and lower &lt; upper. For example, extrude((-2, 8)) spans -2 to 8 mm along the normal. Do not combine a tuple with dir. The scalar distance may contain parameter expressions; tuple bounds must be fixed numbers. **Profile selection.** Use local XY points to select the closed material regions to extrude. Each point identifies a region, not a radius or selection area. Nested boundaries form distinct regions. For a centered 60 x 40 mm rectangle containing a centered circle of diameter 8 mm, select (-20, 0) for the plate with a hole, (0, 0) for the circular disk, or both points for the entire rectangle. To extrude only selected members of a sketch pattern, pass a selection from that pattern. The selection refers to positions in the original grid. It does not suppress or remove curves from the sketch. **Through-all cuts.** Define the sketch on an actual Face or a supported cardinal body reference such as plate.top, not the origin or center reference. Set through_all=True and subtract the resulting tool from that same support body. This creates a through cut, not an independent infinite solid. To repeat the cut with a body pattern, retain the extrusion in a variable and pass that exact variable as the pattern source after subtraction. Omit distance, dir and name when using through_all=True. **Sketch plane and attached geometry.** An explicit Sketch retains its defined plane. A sketch defined on a Face remains attached to that face. A sketch on a supported top, bottom, front, back, left or right datum retains the coordinate system of that datum. SolidCraft uses the corresponding face or a construction plane linked to the source geometry, where supported. A finite extrusion used to add or remove material from a body can refer to a supported datum of an earlier extrusion. Its position and orientation follow that datum, while the Boolean operation acts on the current body. This is separate from through-all cutting. See the Sketch definition for supported side datums on simple profiles, fixed rotations and datums on joined bodies. Forge does not derive arbitrary contour-side datums or general extreme points of a cut or intersection from the initial SolidCraft geometry. **Supported regions.** SolidCraft extrusion is verified for simple closed sketch regions and strictly nested pairs of rectangles or circles. General planar regions have not yet been verified. A finite cut may use several separate closed regions in a sketch on a standard plane that is not attached to another body. The cutting tool must be unnamed, must not be moved or copied, and the sketch must not contain patterns. This does not establish support for standalone extrusion into multiple bodies, named or copied tools with multiple regions, or cuts that split the target body. **Taper.** A nonzero or symbolic taper_deg is supported for one finite, one-sided rectangle or circle. Positive angles expand the extrusion; negative angles contract it. Zero produces a straight extrusion. Taper currently excludes through-all, symmetric or interval extents, explicit region selection and patterned taper. A parameter-driven signed distance must initially be positive when taper is used. Parameters distance · Scalar | tuple[float, float] | None (mm) Signed scalar distance or ordered signed extent bounds. through_all · bool Cut through the entire support body. Use only in subtraction; omit distance, dir and name. dir · Direction | None Explicit direction for positive scalar magnitude; BOTH is total thickness. name · str | None Optional name of the resulting body. profiles · list[tuple[float, float]] | SketchProfileSelection | None Points in the sketch XY plane identifying closed regions, or a selection from a pattern in the same sketch. taper_deg · Scalar (deg) Signed draft angle away from the start plane, strictly between -90 and 90. Full API Reference
@@ -6274,7 +6308,7 @@ tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points[i
 Linked specifications BKS-SC-PROFSEL-POINT Bind exact local XY points to the native extrusion profile request.
 Realizes: SPEC-PROFSEL-POINT SPEC-PROFSEL-POINT Explicit finite local XY points select exact closed material regions, not a radius or area. Strictly nested boundaries distinguish the inner disk from surrounding material.
 Full specification">
-	<meta itemprop="wordCount" content="1819">
+	<meta itemprop="wordCount" content="1812">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Only the circular disk">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -6284,9 +6318,8 @@ Model source examples/profile_points_inside/model.py
 from cbpf import Circle2D, Rectangle2D, Sketch hole_mm = 8 with Sketch(&#34;Plate&#34;) as sketch: Rectangle2D(60, 40) Circle2D(d=hole_mm) model = sketch.extrude(10, profiles=[(0, 0)]) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit hole_mm 8 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;profiles&#34;: { &#34;points&#34;: [ [ 0, 0 ] ], &#34;type&#34;: &#34;points&#34; }, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 }, { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Plate&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;hole_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 502.654824574367 Min: [-4,-4,0]
-Max: [4,4,10.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4, 4, 10.000000000000002 ], &#34;minimum&#34;: [ -4, -4, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 6, 6.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ -6, -6, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923253 } ], &#34;execution_id&#34;: &#34;d2f24ee5-3256-4f58-8f48-e4edf78dc3d3&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0137 · passed (adopted)
-Source revision: b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56
-Original execution: e66094759fd8ebd5f689e269f498b8159eeebf6b · Adoption evidence.
+Max: [4,4,10.000000000000002] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4, 4, 10.000000000000002 ], &#34;minimum&#34;: [ -4, -4, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 6, 6.000000000000001, 10.000000000000002 ], &#34;minimum&#34;: [ -6, -6, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923253 } ], &#34;execution_id&#34;: &#34;22ef98a4-1c99-4d33-9364-abc4b547de0b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0138 · passed
+Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
 Related record Overview API Reference extrude Extrude a sketch to create a solid or a cutting tool.
 sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)
 Extrude a completed sketch along its plane normal. Use the resulting solid on its own, add it to another body with &#43;, or subtract it with -. A through-all extrusion is a cutting tool, not a standalone solid. **Distance and direction.** Measure the extrusion along the positive normal of the sketch plane. The distance is in millimeters and must be finite and nonzero. A positive value follows the normal; a negative value reverses it. If you specify dir, the distance must be positive. Measured along the sketch normal, extrude(10) spans 0 to 10 mm, extrude(-10) spans -10 to 0 mm, and extrude(10, dir=Direction.BOTH) spans -5 to 5 mm. Direction.BOTH uses the total thickness, not the thickness on each side. **Extent bounds.** Instead of a single distance, use a tuple (lower, upper) with lower &lt;= 0 &lt;= upper and lower &lt; upper. For example, extrude((-2, 8)) spans -2 to 8 mm along the normal. Do not combine a tuple with dir. The scalar distance may contain parameter expressions; tuple bounds must be fixed numbers. **Profile selection.** Use local XY points to select the closed material regions to extrude. Each point identifies a region, not a radius or selection area. Nested boundaries form distinct regions. For a centered 60 x 40 mm rectangle containing a centered circle of diameter 8 mm, select (-20, 0) for the plate with a hole, (0, 0) for the circular disk, or both points for the entire rectangle. To extrude only selected members of a sketch pattern, pass a selection from that pattern. The selection refers to positions in the original grid. It does not suppress or remove curves from the sketch. **Through-all cuts.** Define the sketch on an actual Face or a supported cardinal body reference such as plate.top, not the origin or center reference. Set through_all=True and subtract the resulting tool from that same support body. This creates a through cut, not an independent infinite solid. To repeat the cut with a body pattern, retain the extrusion in a variable and pass that exact variable as the pattern source after subtraction. Omit distance, dir and name when using through_all=True. **Sketch plane and attached geometry.** An explicit Sketch retains its defined plane. A sketch defined on a Face remains attached to that face. A sketch on a supported top, bottom, front, back, left or right datum retains the coordinate system of that datum. SolidCraft uses the corresponding face or a construction plane linked to the source geometry, where supported. A finite extrusion used to add or remove material from a body can refer to a supported datum of an earlier extrusion. Its position and orientation follow that datum, while the Boolean operation acts on the current body. This is separate from through-all cutting. See the Sketch definition for supported side datums on simple profiles, fixed rotations and datums on joined bodies. Forge does not derive arbitrary contour-side datums or general extreme points of a cut or intersection from the initial SolidCraft geometry. **Supported regions.** SolidCraft extrusion is verified for simple closed sketch regions and strictly nested pairs of rectangles or circles. General planar regions have not yet been verified. A finite cut may use several separate closed regions in a sketch on a standard plane that is not attached to another body. The cutting tool must be unnamed, must not be moved or copied, and the sketch must not contain patterns. This does not establish support for standalone extrusion into multiple bodies, named or copied tools with multiple regions, or cuts that split the target body. **Taper.** A nonzero or symbolic taper_deg is supported for one finite, one-sided rectangle or circle. Positive angles expand the extrusion; negative angles contract it. Zero produces a straight extrusion. Taper currently excludes through-all, symmetric or interval extents, explicit region selection and patterned taper. A parameter-driven signed distance must initially be positive when taper is used. Parameters distance · Scalar | tuple[float, float] | None (mm) Signed scalar distance or ordered signed extent bounds. through_all · bool Cut through the entire support body. Use only in subtraction; omit distance, dir and name. dir · Direction | None Explicit direction for positive scalar magnitude; BOTH is total thickness. name · str | None Optional name of the resulting body. profiles · list[tuple[float, float]] | SketchProfileSelection | None Points in the sketch XY plane identifying closed regions, or a selection from a pattern in the same sketch. taper_deg · Scalar (deg) Signed draft angle away from the start plane, strictly between -90 and 90. Full API Reference
@@ -11236,7 +11269,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/profile_points_inside/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/profile_points_inside/preview.png" alt="Native preview of Only the circular disk" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/profile_points_inside/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/profile_points_inside/preview.png" alt="Native preview of Only the circular disk" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11281,6 +11314,10 @@ Full specification">
           
         
       
+    
+  
+    
+  
     
   
     
@@ -11687,7 +11724,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56/examples/profile_points_inside/model.py"><code>examples/profile_points_inside/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e/examples/profile_points_inside/model.py"><code>examples/profile_points_inside/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">hole_mm</span> <span class="o">=</span> <span class="mi">8</span>
@@ -11849,19 +11886,19 @@ Full specification">
       "volume_mm3": 1130.9733552923253
     }
   ],
-  "execution_id": "d2f24ee5-3256-4f58-8f48-e4edf78dc3d3",
+  "execution_id": "22ef98a4-1c99-4d33-9364-abc4b547de0b",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/profile_points_inside/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/profile_points_inside/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/profile_points_inside/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/profile_points_inside/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/profile_points_inside/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/profile_points_inside/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/profile_points_inside/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/profile_points_inside/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/profile_points_inside/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/profile_points_inside/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/profile_points_inside/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/profile_points_inside/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0137 · passed (adopted)</p>
-  <p>Source revision: <code>b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56</code></p>
-  <p>Original execution: <code>e66094759fd8ebd5f689e269f498b8159eeebf6b</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/adoption.json">Adoption evidence</a>.</p>
+  <p>step0138 · passed</p>
+  <p>Source revision: <code>ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e</code></p>
+  
   
 </section>
 </div>
@@ -12151,19 +12188,13 @@ signed distance must initially be positive when taper is used.
             
               
             
+              
+            
+              
+            
+              
             
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -12173,36 +12204,6 @@ signed distance must initially be positive when taper is used.
                 
               
                 
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
               
                 
               
@@ -12232,17 +12233,9 @@ signed distance must initially be positive when taper is used.
               
                 
               
-            
-              
-                
-              
-                
-              
                 
               
             
-              
-                
               
                 
               
@@ -12256,6 +12249,14 @@ signed distance must initially be positive when taper is used.
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -12265,6 +12266,16 @@ signed distance must initially be positive when taper is used.
                 
               
                 
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -12300,6 +12311,38 @@ signed distance must initially be positive when taper is used.
               
                 
               
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -12353,6 +12396,16 @@ signed distance must initially be positive when taper is used.
                 
               
                 
+              
+                
+              
+                
+              
+            
+              
+                
+              
+            
               
                 
               
@@ -12509,10 +12562,10 @@ signed distance must initially be positive when taper is used.
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-PROFSEL-NATIVE-NESTED-POINTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56/tests/native_legacy/test_profile_selection_native.py#L81">Test source</a></p>
-                <code>tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points[inside]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-PROFSEL-NATIVE-NESTED-POINTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e/tests/native_legacy/test_profile_selection_native.py#L81">Test source</a></p>
+                <code>tests/native_legacy/test_profile_selection_native.py::test_exact_nested_points[inside]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/profile_points_inside/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/profile_points_inside/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/profile_points_inside/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/profile_points_inside/session.json">Wire trace</a>
 
 
               
@@ -12690,6 +12743,12 @@ signed distance must initially be positive when taper is used.
     
       
     
+      
+    
+      
+    
+      
+    
     
       
         
@@ -12891,6 +12950,16 @@ signed distance must initially be positive when taper is used.
         
       
         
+      
+        
+      
+        
+      
+    
+      
+        
+      
+    
       
         
       
@@ -13167,7 +13236,7 @@ signed distance must initially be positive when taper is used.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d5615d499852302d5cad6425f22c1d5b9cd44b623b09ebf65b6e42fae23f999d.js" integrity="sha256-1WFdSZhSMC1crWQl8iwdW5zUS2I7Cev2W25C&#43;uI/mZ0="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.8b1674b7fcb586a9455b0362e7e11fd79758986e741554aa4490f6421f3e84fb.js" integrity="sha256-ixZ0t/y1hqlFWwNi5&#43;Ef15dYmG50FVSqRJD2Qh8&#43;hPs="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
