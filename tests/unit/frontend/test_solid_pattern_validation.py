@@ -131,6 +131,4 @@ def test_whole_body_pattern_omission_is_not_implicit_feature_repetition():
     Then: Reject the unqualified body-omission scope.
     """
     with pytest.raises(ForgeError, match="rectangular feature pattern"):
-        Box(8, 8, 8).rectangular_pattern(
-            count=(3, 2), spacing=12, suppress=[(1, 0)]
-        )
+        Box(8, 8, 8).rectangular_pattern(count=(3, 2), spacing=12, suppress=[(1, 0)])

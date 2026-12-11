@@ -295,9 +295,7 @@ def _verify_omitted_grid(forge, backend, query, layout, values, grouped):
     x = layout["x"][int(values["columns_count"] == 3)]
     y = layout["y"][int(values["rows_count"] == 2)]
     steps = {(i, j) for i in x for j in y} - layout["omitted"]
-    centers = {
-        (i * values["pitch_x_mm"], j * values["pitch_y_mm"]) for i, j in steps
-    }
+    centers = {(i * values["pitch_x_mm"], j * values["pitch_y_mm"]) for i, j in steps}
     assert (0, 0) in centers
     (body,) = forge.measure()
     assert body.closed and body.name == "Plate"
