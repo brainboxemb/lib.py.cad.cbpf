@@ -24,11 +24,13 @@ and API of the step in which they appear.
   operation must produce one feature on the same body. Existing additive
   restrictions remain in effect; arbitrary histories, Boss patterns and
   multi-command groups are not supported.
-- **Added:** `rectangular_pattern(..., suppress=None)` accepts zero-based
-  `(i, j)` positions in the initial grid for an ordinary-solid feature
-  pattern. The original cannot be omitted. An omitted placement remains
-  omitted when its logical offset returns after saved count edits. Body,
-  sheet, linear, circular and path omission are not supported.
+- **Added:** The four pattern methods accept `suppress=None` or a list of
+  initial zero-based feature positions. Use `(i, j)` pairs for rectangular
+  grids and integer positions for linear, circular and path patterns.
+  Circular positions follow signed angular order; path positions follow
+  travel distance. The original cannot be omitted. An omitted step remains
+  omitted when restored after saved count edits. Body and sheet omission
+  are not supported.
 - **Changed:** `Edges.from_operation(name, faces=(Faces.TOP,))` selects
   the top rim of an unsuppressed named through hole without fixed XYZ
   edge picks. An intervening feature pattern is supported when the

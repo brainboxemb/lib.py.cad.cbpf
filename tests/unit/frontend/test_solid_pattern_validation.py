@@ -144,7 +144,9 @@ def test_whole_body_pattern_omission_is_not_implicit_feature_repetition():
         ("path", "start", False, 360, 0),
     ],
 )
-@pytest.mark.verifies("VER-SOLPAT-OMISSION-INVALID", id="TEST-SOLPAT-ROW-OMISSION-INVALID")
+@pytest.mark.verifies(
+    "VER-SOLPAT-OMISSION-INVALID", id="TEST-SOLPAT-ROW-OMISSION-INVALID"
+)
 def test_row_omission_rejects_seed_and_invalid_indices(
     kind, alignment, reverse, angle, seed
 ):

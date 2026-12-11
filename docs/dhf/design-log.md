@@ -10,7 +10,7 @@ release or archive.
 Reuse the existing applied-operation identity, receiver history and
 SolidCraft feature-pattern commands. Support immediate chamfer and
 fillet repetition, selected hole/modifier groups in timeline order,
-and rectangular feature-instance omission. Keep neutral geometry
+and feature-instance omission in all four pattern modes. Keep neutral geometry
 and source selection independent of the CAD backend. Preserve
 existing single-source serialization and body-pattern behavior.
 
@@ -26,17 +26,17 @@ Pinned SCPF stable bd9f4a4749c72be115eec78637ebf75667770cb1.
 Preserve existing single-source use and grouped rectangular/circular
 source selection. CBPF also supports its existing independent
 linear/path methods, exact receiver references, rectangular grid
-alignment and initial physical-grid suppression. Path groups and
-rectangular omission are candidate CBPF extensions beyond the
+alignment and initial physical-position suppression. Path groups and
+feature-instance omission are candidate CBPF extensions beyond the
 reviewed production pattern interface. Existing models do not
 require migration; new source sequences and omission need the
 candidate library. Production Forge is unchanged.
 
 ## Limits and deferred work
 
-Only ordinary-solid rectangular feature omission is supported in
-the candidate. Linear, circular and path omission index semantics
-remain a proposal in Change 0404. Each grouped application must
+Ordinary-solid feature omission is required in all four modes.
+Body and sheet omission remain excluded. See Change 0404 for the
+initial index and saved-edit behavior. Each grouped application must
 produce one feature on the receiver; additive joins retain the
 existing immediate rectangular subset. General cut-edge lineage,
 arbitrary histories, copied bodies, Boss patterns and grouped

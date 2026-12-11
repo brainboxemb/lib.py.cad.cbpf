@@ -11,8 +11,18 @@ description: |
 
   **Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges. Supply a sequence of distinct applied sources to repeat selected operations together in their original timeline order. Each selected operation must produce one feature on the same body.
 
-  **Limitations.** Arbitrary histories, copied bodies, composed multi-command groups, per-instance suppression, additive joins and Boss patterns are not qualified.
+  **Omitting instances.** Use suppress to omit zero-based initial positions in ascending signed angular order, without wrapping angles at 360 degrees. A negative angle or reversal changes the order. The angular pitch is angle/count for a full circle and angle/(count-1) for a partial circle. The original cannot be omitted. Excluded steps remain excluded when restored after a saved count reduction. Pitch or angle edits can move the corresponding position. Duplicate and out-of-range indices are invalid.
+
+  **Limitations.** Arbitrary histories, copied bodies, composed multi-command groups, body or sheet omission, additive joins and Boss patterns are not qualified.
 usage:
+  - description: Repeat a hole around an axis, leaving one empty position.
+    code: |
+      from cbpf import Box, Hole
+
+      plate = Box(100, 100, 10)
+      hole = Hole(d=8).on(plate.top, x=25)
+      plate = plate + hole
+      model = plate.circular_pattern(hole, count=4, suppress=[2])
   - description: Pattern a body.
     code: |
       from cbpf import Axis, Box
@@ -30,6 +40,7 @@ parameters:
   - {name: alignment, type: "str", kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse direction.}
   - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
+  - {name: suppress, type: "list[int] | None", kind: keyword-only, default: null, description: Initial zero-based feature positions to omit.}
 returns: Shape
 return_description: Pattern result.
 examples:

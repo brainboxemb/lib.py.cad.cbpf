@@ -218,7 +218,7 @@ verifications:
   - id: VER-SOLPAT-OMISSION-INVALID
     verifies: [SPEC-SOLPAT-OMISSION]
     owner: unit.frontend
-    method: Try to omit the original in start, end and center alignments including reversed and mixed axes.
+    method: Try to omit the original in every mode, including reversed and mixed grid axes and signed circular angles.
     criteria:
       - Every seed omission raises INVALID_SHAPE_PATTERN in model definition. Duplicates, invalid indices and body omission remain explicit failures.
   - id: VER-SOLPAT-OMISSION-EDIT
@@ -267,3 +267,17 @@ verifications:
     criteria:
       - An unsupported box join, non-rectangular cylinder join, earlier cylinder join or multi-command cut raises BACKEND_UNSUPPORTED_OPERATION during backend translation.
       - An immediate rectangular cylinder join and earlier direct cut bind two distinct target-bound commands in timeline order. This criterion verifies command planning, not measured geometry.
+  - id: VER-SOLPAT-ROW-OMISSION-EDIT
+    verifies: [SPEC-SOLPAT-OMISSION, BKS-SC-SOLPAT-OMISSION, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Repeat a single hole or hole with entry chamfer using centered reversed linear, negative full circular, reversed partial circular and closed turning path patterns. Omit two positions and save, reopen, reduce and restore count, and edit pitch or angle.
+    criteria:
+      - One closed plate has the exact surviving bore centers, independent volume and unchanged outside bounds.
+      - Each group retains the complete bore and chamfer or omits both; single-hole patterns retain sharp rims.
+      - SolidCraft receives the expected copy numbers and retains excluded steps across saved edits and reopen.
+  - id: VER-SOLPAT-OMISSION-PLAN
+    verifies: [BKS-SC-SOLPAT-OMISSION]
+    owner: unit.backend
+    method: Translate neutral feature patterns with fixed initial omission indices in all four modes.
+    criteria:
+      - The expected original-inclusive copy numbers agree for alignment, reversal, signed angular ordering and path travel order. The original is never excluded.
