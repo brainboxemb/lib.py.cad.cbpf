@@ -186,11 +186,18 @@ jobs:
           name: history-append-reader-proof
           path: build/history-append-preview/
           if-no-files-found: error
+      - name: Prepare inline archive append storage preview
+        run: python -m forge_dev_tools.pages.history_append_preview --source build/history-proof/accepted/render/public --output build/history-inline-append-preview --loader site/tests/history_inline_loader.js --lane dev --repository "$GITHUB_REPOSITORY" --records build/history-proof/accepted/projection/record.json --inline
+      - uses: actions/upload-artifact@v4
+        with:
+          name: history-inline-append-reader-proof
+          path: build/history-inline-append-preview/
+          if-no-files-found: error
       - name: Prepare bounded original History browser sample
-        if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all'))
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all')
         run: python -m forge_dev_tools.pages.history_original_sample --root . --site site --repository "$GITHUB_REPOSITORY" --loader site/tests/history_storage_loader.js --output build/history-original-sample --inline-loader site/tests/history_inline_loader.js
       - uses: actions/upload-artifact@v4
-        if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all'))
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all')
         with:
           name: history-original-reader-sample
           path: build/history-original-sample/
@@ -233,7 +240,7 @@ jobs:
           name: history-reader-proof
           path: build/history-reader-proof
       - uses: actions/download-artifact@v4
-        if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all'))
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all')
         with:
           name: history-original-reader-sample
           path: build/history-original-sample
@@ -241,6 +248,10 @@ jobs:
         with:
           name: history-append-reader-proof
           path: build/history-append-preview
+      - uses: actions/download-artifact@v4
+        with:
+          name: history-inline-append-reader-proof
+          path: build/history-inline-append-preview
       - name: Install existing browser test dependency
         run: python -m pip install playwright==1.56.0
       - name: Install Chromium and its dependencies
@@ -255,11 +266,13 @@ jobs:
         run: python site/tests/history_browser.py build/history-storage-preview build/history-browser/storage --storage
       - name: Verify newly generated archive reader and exact download
         run: python site/tests/history_browser.py build/history-append-preview/public build/history-browser/append --storage --archive-report build/history-append-preview/report.json
+      - name: Verify inline archive reader and exact download
+        run: python site/tests/history_browser.py build/history-inline-append-preview/public build/history-browser/inline-append --storage --inline --archive-report build/history-inline-append-preview/report.json
       - name: Compare original and gzip history across both lanes
-        if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all'))
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all')
         run: python site/tests/history_original_browser.py build/history-original-sample build/history-browser/original-comparison
       - name: Compare original and inline gzip history across both lanes
-        if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all'))
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all')
         run: python site/tests/history_original_browser.py build/history-original-sample build/history-browser/inline-comparison --inline
       - uses: actions/upload-artifact@v4
         if: always()
@@ -335,8 +348,8 @@ jobs:
           if-no-files-found: error
 
   verify-history-inline-candidate:
-    # Temporary issue-local read-only proof; restore explicit selection.
-    if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && inputs.step == 'storage-inline-all')
+    # Complete inline comparison is explicit read-only maintenance.
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && inputs.step == 'storage-inline-all'
     permissions:
       contents: read
     runs-on: ubuntu-latest

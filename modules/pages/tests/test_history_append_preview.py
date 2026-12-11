@@ -1,8 +1,10 @@
 """Verify newly rendered compressed bundles with real Git composition."""
 
+import base64
 import gzip
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 
@@ -44,8 +46,11 @@ def _render(root, steps):
     return raw.encode()
 
 
+@pytest.mark.parametrize("inline", [False, True])
 @pytest.mark.parametrize("lane", ["main", "dev"])
-def test_append_bundle_reconstructs_pages_and_retains_prior_objects(tmp_path, lane):
+def test_append_bundle_reconstructs_pages_and_retains_prior_objects(
+    tmp_path, lane, inline
+):
     repo = tmp_path / "repo"
     repo.mkdir()
     _git(repo, "init", "-q")
@@ -68,6 +73,7 @@ def test_append_bundle_reconstructs_pages_and_retains_prior_objects(tmp_path, la
         lane=lane,
         repository="owner/repo",
         records=[_record("step0040")],
+        inline=inline,
     )
     for folder in ("history", "steps"):
         shutil.copytree(old_preview / folder, baseline / prefix / folder)
@@ -87,9 +93,10 @@ def test_append_bundle_reconstructs_pages_and_retains_prior_objects(tmp_path, la
         lane=lane,
         repository="owner/repo",
         records=records,
+        inline=inline,
     )
     assert report["pages"] == len(steps)
-    assert report["objects"] == 1
+    assert report["objects"] == (0 if inline else 1)
     assert report["publication_authorized"] is False
     key = hashlib.sha256(raw).hexdigest()
     for step in steps:
@@ -100,7 +107,14 @@ def test_append_bundle_reconstructs_pages_and_retains_prior_objects(tmp_path, la
         assert f"/tree/{'c' * 40}" in entry
         assert f"/commit/{'a' * 40}" in entry
         assert "Original published HTML source" not in entry
-        assert f"../_history_storage/{key}.bin" in entry
+        if inline:
+            encoded = re.search(
+                r"data:application/gzip;base64,([A-Za-z0-9+/=]+)", entry
+            )
+            assert encoded is not None
+            assert gzip.decompress(base64.b64decode(encoded[1], validate=True)) == raw
+        else:
+            assert f"../_history_storage/{key}.bin" in entry
         assert (source / "history" / step / "index.html").read_bytes() == raw
     delta = stage(repo, target, None, "read-only append")
     if lane == "main":
@@ -111,7 +125,10 @@ def test_append_bundle_reconstructs_pages_and_retains_prior_objects(tmp_path, la
         )
     reader = GitSource(repo)
     store = prefix + "history/_history_storage/"
-    assert gzip.decompress(reader.read_bytes(candidate, store + key + ".bin")) == raw
+    if inline:
+        assert store + key + ".bin" not in reader.files(candidate)
+    else:
+        assert gzip.decompress(reader.read_bytes(candidate, store + key + ".bin")) == raw
     for path in reader.files(parent):
         if path.startswith(store) or path.startswith(prefix + "history/step0040/"):
             assert reader.read_bytes(candidate, path) == reader.read_bytes(parent, path)

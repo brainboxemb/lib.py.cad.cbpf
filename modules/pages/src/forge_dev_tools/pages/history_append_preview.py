@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 
 from forge_dev_tools.pages.history.records import append_record
+from forge_dev_tools.pages.history_inline import write_inline_entry
 from forge_dev_tools.pages.history_preview import write_entry, write_loader
 
 _STEP = re.compile(r"step[0-9]{4}")
@@ -21,6 +22,7 @@ def prepare_append_preview(
     lane: str,
     repository: str,
     records: list[dict[str, str]],
+    inline: bool = False,
 ) -> dict:
     """Preserve the exact new render and add immutable, lane-owned HTML objects."""
     if (
@@ -77,19 +79,30 @@ def prepare_append_preview(
     for page in pages:
         relative = page.relative_to(source).as_posix()
         record = by_step[relative.split("/")[1]]
-        entry = write_entry(
-            page.read_bytes(),
-            store,
-            prefix + relative,
-            store_route=prefix + "history/" + _STORE,
-            loader_name=loader_name,
-            fallback="",
-            archive_links=(
-                f"{root}/tree/{record['source']}",
-                f"{root}/tree/{record['evidence']}",
-                f"{root}/commit/{record['snapshot']}",
-            ),
+        links = (
+            f"{root}/tree/{record['source']}",
+            f"{root}/tree/{record['evidence']}",
+            f"{root}/commit/{record['snapshot']}",
         )
+        if inline:
+            entry = write_inline_entry(
+                page.read_bytes(),
+                prefix + relative,
+                store_route=prefix + "history/" + _STORE,
+                loader_name=loader_name,
+                repository=repository,
+                archive_links=links,
+            )
+        else:
+            entry = write_entry(
+                page.read_bytes(),
+                store,
+                prefix + relative,
+                store_route=prefix + "history/" + _STORE,
+                loader_name=loader_name,
+                fallback="",
+                archive_links=links,
+            )
         (target / relative).write_bytes(entry)
         entry_bytes += len(entry)
     for path in original.keys() - selected:
@@ -115,6 +128,7 @@ def prepare_append_preview(
         raise ValueError("Append reader byte accounting differs")
     return {
         "lane": lane,
+        "representation": "inline-gzip" if inline else "external-gzip",
         "records": records,
         "pages": len(selected),
         "original_bytes": before_bytes,
@@ -138,6 +152,7 @@ def main() -> None:
     parser.add_argument("--lane", choices=("main", "dev"), required=True)
     parser.add_argument("--repository", required=True)
     parser.add_argument("--records", type=Path, required=True)
+    parser.add_argument("--inline", action="store_true")
     args = parser.parse_args()
     records = json.loads(args.records.read_text(encoding="utf-8"))
     if isinstance(records, dict):
@@ -151,6 +166,7 @@ def main() -> None:
         lane=args.lane,
         repository=args.repository,
         records=records,
+        inline=args.inline,
     )
     (args.output / "report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8"

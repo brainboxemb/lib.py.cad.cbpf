@@ -887,3 +887,23 @@ both lanes, direct fragments, the actual no-script download and
 changed-data rejection. No production mode change or deployment.
 Temporarily select the issue-local inline proof, then restore explicit
 validate/storage-inline-all and storage-browser selection.
+
+
+The initial inline comparison at 049406d2 passed 114 History
+tests. Browser job 150088852770 in run 48814878475 passed both
+22-check original/external and original/inline comparisons, including
+an actual JavaScript-disabled data-URL download of the original
+S137 page and rejection of changed same-length HTML. Browser
+artifact 16539690236. Primary reported a single formatting delta
+in the inline entry generator; apply it.
+
+Extend the same inline representation to the read-only archive
+append rehearsal. Unlike migrated HTML, use the actual archive,
+source and evidence revisions with the embedded exact download.
+The existing static overview, aliases and non-step assets stay
+unchanged. Exercise DEV append and Stable fill with both
+representations, retaining prior loader versions; repeat the real
+S113 browser controls, actual download and corruption rejection.
+The two delivery alternatives remain distinct, and neither is
+activated in production. Restore complete inline and original-page
+browser measurements to explicit maintenance selection.
