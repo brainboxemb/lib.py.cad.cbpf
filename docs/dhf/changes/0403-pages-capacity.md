@@ -188,3 +188,24 @@ Require the same displayed qualification row and compare the old
 route inventory and fragments to the candidate. A discrepancy is a
 migration blocker, not permission to drop old routes or change the
 record. No publication or new legacy record is produced by this proof.
+
+
+## Compact historical desktop table of contents — next pilot
+
+Read-only inspection of published commit `c9ec232c3eee0614511ff69d94254007057861a7`
+shows that the Hextra sidebar alone occupies 12,576 bytes on S113 Stable
+Modeling Guide, 82,876 on S137 Stable Components, 36,298 on S40 DEV API
+and 77,202 on S113 DEV Components. The separate desktop table of contents
+also repeats long utility-class strings for each heading.
+
+Start with a bounded History-only override of the desktop table of contents.
+Keep the theme heading source, heading order, fragment links, active-link
+JavaScript selector, scroll container, and scroll-to-top control. Use short
+link styling and nested lists rather than repeated per-heading utility-class
+strings. Do not change the mobile sidebar, current/TEST templates, source,
+evidence or publication. History has no edit-link or tag configuration.
+Compare a real Hugo fixture against the pinned unmodified Hextra partial,
+including all TOC link targets and their IDs, and measure the rendered TOC.
+This is a presentation pilot, not migration authorization; confirm actual
+desktop/mobile browser behavior before acceptance. The full-site capacity
+target and historical compatibility requirements remain unchanged.
