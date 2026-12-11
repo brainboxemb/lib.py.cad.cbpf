@@ -109,7 +109,6 @@ beveled = plate.{modifier}(
         forge.save(output / "edited.sc")
 
 
-
 @pytest.mark.parametrize(
     "case,kind,args,indices,slots,full,small",
     [
@@ -280,9 +279,7 @@ def _omission_centers(case, steps, values):
     if case == "row":
         return {(step * pitch, 0) for step in steps}
     if case in ("full_circle", "partial_circle"):
-        step_angle = (
-            360 / n if case == "full_circle" else values["angle_deg"] / (n - 1)
-        )
+        step_angle = 360 / n if case == "full_circle" else values["angle_deg"] / (n - 1)
         return {
             (
                 round(20 * math.cos(math.radians(step * step_angle)), 6),
@@ -302,6 +299,7 @@ def _omission_centers(case, steps, values):
         else:
             centers.add((0, 100 - distance))
     return centers
+
 
 def _verify_modes(forge, backend, query, kind, modifier, values):
     n = values["count_count"]

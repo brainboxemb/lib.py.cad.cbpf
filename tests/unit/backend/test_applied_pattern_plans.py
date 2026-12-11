@@ -13,6 +13,7 @@ from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, Face, ShapeIR
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
 from cbpf.ir.sketch import (
+    Circle2DIR,
     ContourIR,
     ContourVertexIR,
     LineSegmentIR,
@@ -298,7 +299,10 @@ def test_sheet_feature_pattern_rejects_omission_before_execution():
         )
     )
     sketch = SketchIR(
-        "Opening", Plane.XY, (Rectangle2DIR(4, 6, (-15, -40)),), offset=2
+        "Opening",
+        Plane.XY,
+        (Circle2DIR(4, (-15, -40)), Circle2DIR(4, (-15, -30))),
+        offset=2,
     )
     cut = ShapeIR(BooleanIR(blank, ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
     for indices in ((), ((0, 1),)):
