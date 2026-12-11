@@ -1119,6 +1119,7 @@ class BodyPatternIR(SourceOperationIR):
                 "model_definition",
             )
 
+
 @dataclass(frozen=True)
 class Face:
     """An unresolved native planar face on an exact authored Shape snapshot."""
