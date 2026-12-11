@@ -328,10 +328,10 @@ class SiteGenerator:
                     # Stable output links to the live development landing, not its source.
                     lines.append("- [Development plan](dev/guide/plan/)")
                     continue
-                document = read_project_document(self._source, name, head, independent)
-                if document is None:
+                guide = read_project_document(self._source, name, head, independent)
+                if guide is None:
                     continue
-                revision, path, files = document.revision, document.path, document.files
+                revision, path, files = guide.revision, guide.path, guide.files
                 title = name.replace("-", " ").title()
                 if name == "plan":
                     # Retain the public navigation without publishing working notes.
@@ -342,7 +342,7 @@ class SiteGenerator:
                     )
                     title = "Development plan"
                 else:
-                    text = document.text
+                    text = guide.text
                     if path.startswith("docs/dhf/"):
                         text = self._project_document_links(text, revision, path, files)
                         text = (
