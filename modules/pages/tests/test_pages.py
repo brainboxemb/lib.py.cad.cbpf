@@ -8,8 +8,8 @@ from forge_dev_tools.evidence import qualification_document_digest
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
 from forge_dev_tools.pages.content.api_pages import reader_routes, write_modeling_pages
 from forge_dev_tools.pages.content.generator import SiteGenerator
-from forge_dev_tools.pages.content.test_reports import TestReport as JUnitReport
-from forge_dev_tools.pages.content.test_reports import coverage_percent
+from forge_dev_tools.pages.inputs.test_reports import TestReport as JUnitReport
+from forge_dev_tools.pages.inputs.test_reports import coverage_percent
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.prepare_checkout import _qualified_source
 

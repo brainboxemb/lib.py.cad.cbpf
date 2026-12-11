@@ -12,12 +12,12 @@ from forge_dev_tools.pages.content.site_data import (
     write_developer_data,
     write_modeling_data,
 )
-from forge_dev_tools.pages.content.test_reports import TestReport, coverage_percent
 from forge_dev_tools.pages.git_source import GitSource, blob_link, source_prefix
 from forge_dev_tools.pages.inputs.developer import read_developer_data
 from forge_dev_tools.pages.inputs.example_artifacts import read_model_results
 from forge_dev_tools.pages.inputs.modeling import ModelingInputs
 from forge_dev_tools.pages.inputs.qualification import QualificationInputs
+from forge_dev_tools.pages.inputs.test_reports import read_test_reports
 
 
 class SiteGenerator:
@@ -494,18 +494,8 @@ class SiteGenerator:
                     )
                     lines.append(f"- [{label}]({name}/)")
             lines.extend(["", "## Test results", ""])
-            reports = []
-            for path in sorted(evidence):
-                if (
-                    path.startswith(f"{step}/tests/")
-                    and path.endswith(".xml")
-                    and not path.endswith("/coverage.xml")
-                ):
-                    report = TestReport.parse(self._source.read(build, path))
-                    reports.append((path, report))
-                    counts[0] += report.passed
-                    counts[1] += report.failures + report.errors
-                    counts[2] += report.skipped
+            tests = read_test_reports(self._source, build, step, evidence)
+            reports, counts = tests.reports, list(tests.counts)
             if reports:
                 lines.extend(
                     [
@@ -545,12 +535,7 @@ class SiteGenerator:
                             )
             else:
                 lines.append("No JUnit reports available.")
-            coverage = f"{step}/tests/coverage.xml"
-            value = (
-                coverage_percent(self._source.read(build, coverage))
-                if coverage in evidence
-                else "Unavailable"
-            )
+            value = tests.coverage
             lines.extend(["", f"Line coverage: **{value}**", "", "## Raw evidence", ""])
             for path in sorted(evidence):
                 if path.startswith(f"{step}/"):

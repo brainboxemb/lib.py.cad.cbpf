@@ -1,7 +1,9 @@
-"""Interpret JUnit and coverage evidence for human readers."""
+"""Read and interpret retained JUnit and coverage evidence."""
 
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+
+from forge_dev_tools.pages.git_source import GitSource
 
 
 @dataclass(frozen=True)
@@ -70,6 +72,41 @@ class TestReport:
         if report.passed < 0:
             raise ValueError("Inconsistent JUnit totals")
         return report
+
+
+@dataclass(frozen=True)
+class TestResults:
+    """Selected reports, aggregate counts and recorded line coverage."""
+
+    reports: tuple[tuple[str, TestReport], ...]
+    counts: tuple[int, int, int]
+    coverage: str
+
+
+def read_test_reports(
+    source: GitSource, build: str, step: str, evidence: set[str]
+) -> TestResults:
+    """Read only the selected step's reports from the exact build revision."""
+    reports = []
+    passed = failed = skipped = 0
+    for path in sorted(evidence):
+        if (
+            path.startswith(f"{step}/tests/")
+            and path.endswith(".xml")
+            and not path.endswith("/coverage.xml")
+        ):
+            report = TestReport.parse(source.read(build, path))
+            reports.append((path, report))
+            passed += report.passed
+            failed += report.failures + report.errors
+            skipped += report.skipped
+    coverage = f"{step}/tests/coverage.xml"
+    value = (
+        coverage_percent(source.read(build, coverage))
+        if coverage in evidence
+        else "Unavailable"
+    )
+    return TestResults(tuple(reports), (passed, failed, skipped), value)
 
 
 def coverage_percent(xml: str) -> str:
