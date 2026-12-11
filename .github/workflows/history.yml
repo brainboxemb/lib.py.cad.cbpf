@@ -36,7 +36,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('history-qualification-{0}', github.ref) || inputs.mode == 'validate' && format('history-manual-validation-{0}', github.ref) || format('history-{0}', inputs.lane) }}
+  # Keep the initial read-only corpus proof on its original group while this issue verifies reader improvements.
+  group: ${{ github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint' && format('history-reader-qualification-{0}', github.ref) || github.event_name == 'pull_request' && format('history-qualification-{0}', github.ref) || inputs.mode == 'validate' && format('history-manual-validation-{0}', github.ref) || format('history-{0}', inputs.lane) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -227,7 +228,7 @@ jobs:
           if-no-files-found: ignore
 
   verify-history-corpus:
-    # First measured recovery candidate on the authorized issue branch only.
+    # Full corpus remains explicit maintenance; the issue branch exercises a bounded sample.
     if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && inputs.step == 'capacity-all')
     permissions:
       contents: read
@@ -255,7 +256,8 @@ jobs:
       - name: Compose and measure the historical corpus without publication
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python -m forge_dev_tools.pages.history_corpus --root . --site site --repository "$GITHUB_REPOSITORY" --output build/history-corpus
+          CORPUS_SELECTION: ${{ github.event_name == 'pull_request' && 'step0001,step0040,step0083,step0113,step0137' || 'all' }}
+        run: python -m forge_dev_tools.pages.history_corpus --root . --site site --repository "$GITHUB_REPOSITORY" --output build/history-corpus --selection "$CORPUS_SELECTION"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

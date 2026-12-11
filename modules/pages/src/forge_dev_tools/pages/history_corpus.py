@@ -31,7 +31,14 @@ from forge_dev_tools.pages.link_audit import _Page
 _TARGET = "refs/heads/gh-pages"
 
 
-def verify_corpus(repo: Path, site: Path, repository: str, output: Path) -> None:
+def verify_corpus(
+    repo: Path,
+    site: Path,
+    repository: str,
+    output: Path,
+    *,
+    selection: set[str] | None = None,
+) -> None:
     """Render every eligible record, retain failures, and measure one complete tree."""
     if output.exists():
         raise ValueError("Corpus proof destination already exists")
@@ -60,6 +67,10 @@ def verify_corpus(repo: Path, site: Path, repository: str, output: Path) -> None
         lane: history_publish.read_history_records(repo, published, lane)
         for lane in ("main", "dev")
     }
+    total_records = sum(len(records) for records in indexes.values())
+    all_steps = {step for records in indexes.values() for step in records}
+    if selection is not None and (not selection or selection - all_steps):
+        raise ValueError("Selected steps are absent from published history")
     output.mkdir(parents=True)
     results: dict[str, dict] = {}
     changed_prefixes: set[str] = set()
@@ -70,6 +81,8 @@ def verify_corpus(repo: Path, site: Path, repository: str, output: Path) -> None
             staged = work / lane / "public"
             receipts: list[dict] = []
             for step, record in sorted(records.items()):
+                if selection is not None and step not in selection:
+                    continue
                 prefix = ("dev/" if lane == "dev" else "") + f"history/{step}/"
                 key = f"{lane}/{step}"
                 with TemporaryDirectory(prefix=f"{step}-", dir=work) as temporary:
@@ -149,10 +162,7 @@ def verify_corpus(repo: Path, site: Path, repository: str, output: Path) -> None
             "history/.forge-history-migration.json",
         } and not relative.startswith(("history/css/", "history/js/")):
             raise ValueError(f"Corpus candidate changed unrelated path: {path}")
-    if remote_refs(repo, (_TARGET,)) != observed:
-        raise RuntimeError(
-            "Published site moved during corpus proof; repeat measurement"
-        )
+    current_published = remote_refs(repo, (_TARGET,))[_TARGET]
     after, after_count, after_lanes = _measure_tree(
         history_capacity._candidate_inventory(repo, candidate, known)
     )
@@ -163,6 +173,11 @@ def verify_corpus(repo: Path, site: Path, repository: str, output: Path) -> None
                 "published_sha": published,
                 "published_tree": baseline,
                 "candidate_tree": candidate,
+                "current_published_sha": current_published,
+                "baseline_current": current_published == published,
+                "total_records": total_records,
+                "full_inventory": len(results) == total_records,
+                "selection": sorted(selection) if selection is not None else "all",
                 "before_bytes": before,
                 "after_bytes": after,
                 "before_files": before_count,
@@ -372,12 +387,19 @@ def main() -> None:
     parser.add_argument("--site", type=Path, default=Path("site"))
     parser.add_argument("--repository", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--selection", default="all")
     args = parser.parse_args()
+    selection = None if args.selection == "all" else set(args.selection.split(","))
+    if selection is not None and any(
+        not re.fullmatch(r"step[0-9]{4}", step) for step in selection
+    ):
+        parser.error("Selection must be all or comma-separated step IDs")
     verify_corpus(
         args.root.resolve(),
         args.site.resolve(),
         args.repository,
         args.output.resolve(),
+        selection=selection,
     )
 
 

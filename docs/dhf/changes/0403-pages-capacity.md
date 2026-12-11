@@ -500,3 +500,15 @@ The candidate receipt records the original tree and whether a
 projection or retained-page compaction was used. This is a read-only
 capacity experiment; real browser compatibility remains required.
 A fallback is not permission to repair historical provenance.
+
+The initial full corpus run 48796742653 is retained on its original
+read-only workflow group while the next reader/fallback proof runs on
+this issue branch's temporary independent group. Ordinary PR feedback
+uses a bounded sample (S1, S40, S83, S113, S137); the explicit
+validate/capacity-all request selects the whole corpus. Restore the
+ordinary workflow group and remove the branch-specific sample trigger
+when the recovery work is complete. A moved published ref is reported
+as a stale baseline, never as publication permission. Progress and the
+final complete-tree measurement are separate artifacts within the
+report. The initial focused gate reported only formatting differences
+in the corpus module; apply those exact corrections.
