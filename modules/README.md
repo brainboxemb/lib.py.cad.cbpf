@@ -35,7 +35,7 @@ flowchart TD
     Pages --> Verification
     Pages --> Documentation
     Pages --> Common
-    CI["ci: classify changes and dispatch workflows"]
+    CI["ci: classify changes, dispatch workflows and publish releases"]
     Merge["merge-policy: trusted integration"]
 ```
 
