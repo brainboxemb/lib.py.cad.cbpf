@@ -259,3 +259,18 @@ its publication behavior intact; fill_records moves unchanged to the
 existing pure history/records.py owner and the two callers import it there.
 No direct change to DEV, MAIN or published history. Requalify the combined
 candidate, including the stable backfill tests.
+
+## Sixteenth bounded implementation slice — modeling evidence input
+
+SiteGenerator still reads and validates modeling/specification JSON,
+qualifies its source identity, resolves requirement rows, and attaches
+example/test artifact links inside the content writer. Move this existing
+read-only behavior to inputs/modeling.py. The new reader consumes the
+existing QualificationInputs and GitSource; content generation receives
+its normalized payload. Share the existing source layout and blob URL
+helpers with GitSource. Keep the payload, link semantics, catalog scope,
+qualification/adoption checks, stale handling and historical behavior
+unchanged. No new data format, workflow command, dependency or publisher.
+Move direct reader test calls to the new owner; retain their assertions.
+Prove that the reader does not import content generation or publication,
+then run the existing module, preview, history and browser checks.
