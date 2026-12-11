@@ -640,3 +640,38 @@ This fallback is not the full rendered reader. No changes to the
 production templates, publication entrypoints, current/TEST reader,
 historical records or source/evidence. Evaluate browser and hosting
 limitations before selecting any production architecture.
+
+
+### Actual 59-page reader and full original-HTML candidate
+
+Run 48807621523, browser job 150062770154, produced a real
+S113 DEV preview: 6,366,443 to 1,152,846 bytes including all
+unchanged assets, 59 entry pages (50,768 bytes), 59 gzip objects
+(698,164 bytes), and the loader (2,488 bytes). Original selected HTML
+was 5,965,017 bytes. Existing desktop and mobile controls, copy,
+deep fragment reload and rejection of changed same-length HTML
+reached completion. The final JavaScript-disabled message locator
+failed. Display the explanation as an ordinary entry paragraph
+(replaced on successful load), retain the immutable published source
+link, and repeat the original failure case. The primary gate reported
+only the formatting delta in the preview fallback URL expression;
+apply it without changing behavior.
+
+Measure a complete, separate candidate directly from the published
+original HTML rather than depending on reprojected or compact
+documents. For each of both exact published record inventories,
+read each original page at its pinned Git revision, generate the
+same-path entry and verify its gzip object against the original
+bytes. Share one object store across lanes, retain non-HTML step
+paths, update legacy history tree identities using the existing
+read-only replacement receipts, preserve original qualification
+rows, redirect trees, explicit records and pinned published parent.
+Compose with all unrelated paths unchanged and verify actual staged
+Git blob identities and complete candidate sizes. No ref or
+production renderer change. This alternative deliberately preserves
+all original historical HTML, including previously rejected or
+unqualified records; it changes only the proposed delivery format.
+The read-only candidate needs its own full browser coverage, future
+append/current publication ownership design, JS-disabled access
+review, and actual hosting verification before any production
+activation. Keep the existing compact full-corpus run independent.

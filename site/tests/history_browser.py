@@ -141,7 +141,7 @@ def _check_storage_failure(browser, url: str) -> None:
     page = context.new_page()
     page.goto(url)
     expect(
-        page.get_by_text("JavaScript is required by this experimental reader.")
+        page.get_by_text("JavaScript is required by this experimental reader.", exact=True)
     ).to_be_visible()
     link = page.get_by_role("link", name="Original published HTML source")
     expect(link).to_be_visible()

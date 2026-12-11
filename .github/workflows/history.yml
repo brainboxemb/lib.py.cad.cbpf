@@ -270,3 +270,31 @@ jobs:
           name: history-corpus-capacity
           path: build/history-corpus/
           if-no-files-found: warn
+
+  verify-history-gzip-candidate:
+    # Explicit read-only full-site proof; temporary issue-local selection.
+    if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && inputs.step == 'storage-all')
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install external history dependencies
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
+      - name: Compose all original historical HTML as a read-only gzip candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m forge_dev_tools.pages.history_gzip_candidate --root . --repository "$GITHUB_REPOSITORY" --loader site/tests/history_storage_loader.js --output build/history-gzip-candidate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: history-gzip-candidate
+          path: build/history-gzip-candidate/
+          if-no-files-found: error

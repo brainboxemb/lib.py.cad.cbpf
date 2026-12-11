@@ -45,20 +45,14 @@ def prepare_gzip_preview(
     for page in pages:
         relative = page.relative_to(source).as_posix()
         raw = page.read_bytes()
-        digest = hashlib.sha256(raw).hexdigest()
-        obj = store / (digest + ".bin")
-        if not obj.exists():
-            obj.write_bytes(gzip.compress(raw, compresslevel=6, mtime=0))
-        if gzip.decompress(obj.read_bytes()) != raw:
-            raise ValueError("Preview object does not reconstruct the original page")
-        parent = posixpath.dirname(relative)
-        asset = posixpath.relpath(f"{_STORE}/{obj.name}", parent)
-        script = posixpath.relpath(f"{_STORE}/loader.js", parent)
-        fallback = (
-            f"https://github.com/{repository}/blob/{published}/dev/"
-            + quote(relative, safe="/")
+        entry = write_gzip_entry(
+            raw,
+            store,
+            "dev/" + relative,
+            store_route="dev/" + _STORE,
+            repository=repository,
+            published=published,
         )
-        entry = _entry(asset, script, digest, len(raw), fallback).encode("utf-8")
         (target / relative).write_bytes(entry)
         old_bytes += len(raw)
         entry_bytes += len(entry)
@@ -85,6 +79,31 @@ def prepare_gzip_preview(
     }
 
 
+def write_gzip_entry(
+    raw: bytes,
+    store: Path,
+    route: str,
+    *,
+    store_route: str,
+    repository: str,
+    published: str,
+) -> bytes:
+    """Write an exact compressed object and return its same-route entry document."""
+    digest = hashlib.sha256(raw).hexdigest()
+    obj = store / (digest + ".bin")
+    if not obj.exists():
+        obj.write_bytes(gzip.compress(raw, compresslevel=6, mtime=0))
+    if gzip.decompress(obj.read_bytes()) != raw:
+        raise ValueError("Preview object does not reconstruct the original page")
+    parent = posixpath.dirname(route)
+    asset = posixpath.relpath(f"{store_route}/{obj.name}", parent)
+    script = posixpath.relpath(f"{store_route}/loader.js", parent)
+    fallback = f"https://github.com/{repository}/blob/{published}/" + quote(
+        route, safe="/"
+    )
+    return _entry(asset, script, digest, len(raw), fallback).encode("utf-8")
+
+
 def _entry(asset: str, script: str, digest: str, size: int, fallback: str) -> str:
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -93,7 +112,7 @@ def _entry(asset: str, script: str, digest: str, size: int, fallback: str) -> st
         f'<main id="history-storage-entry" data-object="{html.escape(asset)}" '
         f'data-sha256="{digest}" data-bytes="{size}">'
         '<p id="history-storage-status" role="status">Loading History page...</p>'
-        "<noscript>JavaScript is required by this experimental reader.</noscript>"
+        "<p>JavaScript is required by this experimental reader.</p>"
         f'<p><a href="{html.escape(fallback)}">Original published HTML source</a></p>'
         "</main>"
         f'<script src="{html.escape(script)}" defer></script></body></html>\n'
