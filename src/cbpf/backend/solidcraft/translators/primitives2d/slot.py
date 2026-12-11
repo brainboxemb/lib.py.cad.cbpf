@@ -10,7 +10,6 @@ from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
 from cbpf.ir.parameter import parameter_references
 from cbpf.ir.scalar import (
-    FunctionIR,
     ScalarIR,
     add_scalar,
     scalar_value,
@@ -26,7 +25,7 @@ class StraightSlotTranslator(EntityTranslator[StraightSlot2DIR]):
     geometry_type = StraightSlot2DIR
 
     def translate(self, entity: StraightSlot2DIR) -> SketchStraightSlotCommand:
-        """Use directly placed points when both have parameter dependencies."""
+        """Place each parameter-driven point and hold any fixed endpoint."""
         x, y = entity.position
         a = (add_scalar(entity.p0[0], x), add_scalar(entity.p0[1], y))
         b = (add_scalar(entity.p1[0], x), add_scalar(entity.p1[1], y))
@@ -34,59 +33,40 @@ class StraightSlotTranslator(EntityTranslator[StraightSlot2DIR]):
         dimensions: dict[str, float | str] = {}
         if not _has_parameters(entity.width):
             dimensions["width"] = width
-        if _has_parameters(*a) and _has_parameters(*b):
-            start: tuple[float | str, float | str]
-            end: tuple[float | str, float | str]
-            if entity.construction == "overall":
-                start, end = _overall_centers(a, b, width)
-                kind = "center_to_center"
-            else:
-                start = (native_scalar(a[0]), native_scalar(a[1]))
-                end = (native_scalar(b[0]), native_scalar(b[1]))
-                kind = entity.construction
-            return SketchStraightSlotCommand(kind, start, end, width, dimensions)
-        p0 = (scalar_value(a[0]), scalar_value(a[1]))
-        p1 = (scalar_value(b[0]), scalar_value(b[1]))
-        multiplier = 2 if entity.construction == "center_point" else 1
-        if not _has_parameters(*a, *b):
+        first_driven, second_driven = _has_parameters(*a), _has_parameters(*b)
+        if not first_driven and not second_driven:
+            p0 = (scalar_value(a[0]), scalar_value(a[1]))
+            p1 = (scalar_value(b[0]), scalar_value(b[1]))
+            multiplier = 2 if entity.construction == "center_point" else 1
             dimensions["length"] = multiplier * math.dist(p0, p1)
             return SketchStraightSlotCommand(
                 entity.construction, p0, p1, width, dimensions
             )
-        # A wholly fixed point is not placed by the SolidCraft creator.
-        # Keep the qualified shared-axis construction for mixed endpoints.
-        if a[1] == b[1] and p0[0] != p1[0]:
-            index, axis = 0, "horizontal"
-        elif a[0] == b[0] and p0[1] != p1[1]:
-            index, axis = 1, "vertical"
-        else:
-            raise ForgeError(
-                "BACKEND_UNSUPPORTED_OPERATION",
-                "Mixed fixed and parameter-driven slot endpoints require a "
-                "shared horizontal or vertical coordinate.",
-                "backend_translation",
+        if entity.construction == "overall":
+            start, end = _overall_centers(a, b, width)
+            return SketchStraightSlotCommand(
+                "center_to_center", start, end, width, dimensions
             )
-        delta = add_scalar(b[index], scale_scalar(a[index], -1))
-        length = (
-            FunctionIR("abs", (delta,)) if isinstance(delta, ScalarIR) else abs(delta)
+        start_point = (
+            (native_scalar(a[0]), native_scalar(a[1]))
+            if first_driven
+            else (scalar_value(a[0]), scalar_value(a[1]))
         )
-        middle = (
-            a
-            if entity.construction == "center_point"
-            else (
-                scale_scalar(add_scalar(a[0], b[0]), 0.5),
-                scale_scalar(add_scalar(a[1], b[1]), 0.5),
-            )
+        end_point = (
+            (native_scalar(b[0]), native_scalar(b[1]))
+            if second_driven
+            else (scalar_value(b[0]), scalar_value(b[1]))
         )
-        dimensions["length"] = native_scalar(scale_scalar(length, multiplier))
+        fixed_endpoint = (
+            None if first_driven and second_driven else 1 if first_driven else 0
+        )
         return SketchStraightSlotCommand(
             entity.construction,
-            p0,
-            p1,
+            start_point,
+            end_point,
             width,
             dimensions,
-            (native_scalar(middle[0]), native_scalar(middle[1])),
-            axis,
+            fixed_endpoint=fixed_endpoint,
         )
 
 

@@ -53,8 +53,9 @@ def test_curved_slot_literal_width_after_reopen(
 @pytest.mark.verifies("VER-SC-SLOT-DIRECT-EDIT", id="TEST-SC-SLOT-DIRECT-EDIT")
 @pytest.mark.parametrize("kind", ["center_to_center", "overall", "center_point"])
 @pytest.mark.parametrize("symbolic_width", [False, True])
+@pytest.mark.parametrize("placement", ["both", "first", "second"])
 def test_direct_slot_points_after_reopen(
-    kind, symbolic_width, native_case, native_session, native_query
+    kind, symbolic_width, placement, native_case, native_session, native_query
 ):
     """Measure independently editable endpoints for all three slot conventions.
 
@@ -62,11 +63,21 @@ def test_direct_slot_points_after_reopen(
     When: Save, reopen, edit the first X to 5 and second Y to -12 mm,
           and increase a parameter-driven width to 6 mm.
     Then: Both cap centers, radius, body volume and curve identities follow
-          the authored convention, without auxiliary placement commands.
+          the authored convention; only a wholly fixed point needs a fix.
     """
-    output, command = native_case(f"direct_slot_{kind}_{symbolic_width}")
-    x = ParameterIR("start_x_mm", LiteralIR(-12), "mm")
-    y = ParameterIR("end_y_mm", LiteralIR(14), "mm")
+    output, command = native_case(
+        f"direct_slot_{kind}_{symbolic_width}_{placement}"
+    )
+    x = (
+        ParameterIR("start_x_mm", LiteralIR(-12), "mm")
+        if placement in ("both", "first")
+        else -12
+    )
+    y = (
+        ParameterIR("end_y_mm", LiteralIR(14), "mm")
+        if placement in ("both", "second")
+        else 14
+    )
     width = ParameterIR("width_mm", LiteralIR(4), "mm") if symbolic_width else 4
     slot = StraightSlot2DIR(kind, (x, -6), (18, y), width)
     model = ModelIR((ShapeIR(ExtrudeIR(slot, 5)),))
@@ -78,16 +89,27 @@ def test_direct_slot_points_after_reopen(
         assert names.count("sketch.draw.dimensioned") == 1
         assert "sketch.dimension" not in names
         assert "sketch.constraint.horizontal_vertical" not in names
+        assert names.count("sketch.constraint.fix") == (
+            1 if placement != "both" and kind != "overall" else 0
+        )
         identities = _assert_straight_geometry(
             backend, native_query, sketch, kind, (-12, -6), (18, 14), 4
         )
         backend.save(path)
-    edits = [
-        ("start_x_mm", 5, (5, -6), (18, 14), 4),
-        ("end_y_mm", -12, (5, -6), (18, -12), 4),
-    ]
+    edits = []
+    p0, p1 = (-12, -6), (18, 14)
+    expected = set()
+    if isinstance(x, ParameterIR):
+        p0 = (5, -6)
+        edits.append((x.name, 5, p0, p1, 4))
+        expected.add(x.name)
+    if isinstance(y, ParameterIR):
+        p1 = (18, -12)
+        edits.append((y.name, -12, p0, p1, 4))
+        expected.add(y.name)
     if symbolic_width:
-        edits.append(("width_mm", 6, (5, -6), (18, -12), 6))
+        edits.append(("width_mm", 6, p0, p1, 6))
+        expected.add("width_mm")
     with native_session(output, command, "reopen-session.json") as backend:
         native_query(backend, "doc.open", {"path": str(path)})
         assert (
@@ -111,9 +133,6 @@ def test_direct_slot_points_after_reopen(
             )
         table = native_query(backend, "parameters.list", {"filter": "user"})
         assert table["cycles"] == []
-        expected = {"start_x_mm", "end_y_mm"}
-        if symbolic_width:
-            expected.add("width_mm")
         assert {row["name"] for row in table["parameters"]} == expected
         backend.save(output / "edited.sc")
 

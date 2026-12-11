@@ -18,12 +18,12 @@ verifications:
     owner: integration.backend
     method: >-
       Extrude all three slot conventions with independently parameter-driven
-      points and either literal or parameter-driven width. Reopen, edit
-      the coordinates through positive and negative values and edit the
-      parameter-driven width.
+      points or one fixed and one parameter-driven point, with either
+      literal or parameter-driven width. Reopen, edit the coordinates
+      through positive and negative values and edit the parameter-driven width.
     criteria:
-      - One dimensioned draw command and no separate orientation or placement commands.
+      - One dimensioned draw command, with at most one fix for a wholly literal cap or midpoint; no separate orientation or length command.
       - Both cap centers, radii and tangent-line lengths follow the authored convention at every edit.
       - The sketch has zero degrees of freedom and no failing constraints; all four boundary identities survive reopening and edits.
       - One closed body has the analytic stadium area times 5 mm extrusion depth.
-      - The user parameter inventory contains only the two point inputs and the width input when authored; edits report no errors.
+      - The user parameter inventory contains only the authored point and width inputs; edits report no errors.

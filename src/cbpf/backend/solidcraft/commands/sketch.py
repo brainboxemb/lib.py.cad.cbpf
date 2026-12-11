@@ -272,8 +272,7 @@ class SketchStraightSlotCommand(SketchEntityCommand):
     p1: tuple[float | str, float | str]
     width: float | str
     dimensions: dict[str, float | str]
-    midpoint: tuple[float | str, float | str] | None = None
-    axis: str | None = None
+    fixed_endpoint: int | None = None
 
     @property
     def construction_keys(self) -> tuple[str, ...]:
@@ -286,33 +285,20 @@ class SketchStraightSlotCommand(SketchEntityCommand):
         return "length" not in self.dimensions
 
     def finishing_constraints(self, result: dict[str, object]) -> tuple[Command, ...]:
-        """Constrain mixed endpoints using the authored midpoint and axis."""
-        if self.midpoint is None:
+        """Fix the wholly literal point by its observed sketch identity."""
+        if self.fixed_endpoint is None:
             return ()
-        centre_line = result.get("centre_line")
-        middle = result.get("middle")
-        if not isinstance(centre_line, str) or not isinstance(middle, str):
-            raise ValueError("Missing native slot centerline or midpoint.")
-        if self.axis not in ("horizontal", "vertical"):
-            raise ValueError("Expected a shared slot axis.")
-        commands: list[Command] = [SketchAlignmentCommand(self.axis, line=centre_line)]
-        x, y = self.midpoint
-        for direction, coordinate, align in (
-            ("horizontal", x, "vertical"),
-            ("vertical", y, "horizontal"),
-        ):
-            if coordinate == 0:
-                commands.append(
-                    SketchAlignmentCommand(align, points=("origin", middle))
-                )
-            else:
-                value = (
-                    f"abs({coordinate})"
-                    if isinstance(coordinate, str)
-                    else abs(coordinate)
-                )
-                commands.append(SketchSlotLocationCommand(middle, direction, value))
-        return tuple(commands)
+        if self.kind == "center_point" and self.fixed_endpoint == 0:
+            point = result.get("middle")
+        else:
+            curves = result.get("curves")
+            if not isinstance(curves, list) or len(curves) != self.curve_count:
+                raise ValueError("Missing slot boundary identities.")
+            cap = curves[3 if self.fixed_endpoint == 0 else 1]
+            point = f"{cap}.center" if isinstance(cap, str) else None
+        if not isinstance(point, str):
+            raise ValueError("Missing slot fixed point identity.")
+        return (SketchFixPointsCommand((point,)),)
 
     def to_dict(self) -> dict[str, object]:
         """Draw using placed points or explicit length and location dimensions."""
@@ -330,7 +316,7 @@ class SketchStraightSlotCommand(SketchEntityCommand):
                     "connect": False,
                 },
                 "dimensions": self.dimensions,
-                "locate": "length" in self.dimensions and self.midpoint is None,
+                "locate": "length" in self.dimensions,
             },
         }
 
@@ -385,27 +371,6 @@ class SketchAlignmentCommand(Command):
         else:
             raise ValueError("Expected a line or two point identities.")
         return {"command": "sketch.constraint.horizontal_vertical", "params": params}
-
-
-@dataclass(frozen=True)
-class SketchSlotLocationCommand(Command):
-    """Drive one midpoint coordinate with a length expression."""
-
-    point: str
-    direction: str
-    value: float | str
-
-    def to_dict(self) -> dict[str, object]:
-        """Dimension the midpoint from the actual sketch origin."""
-        return {
-            "command": "sketch.dimension",
-            "params": {
-                "entities": ["origin", self.point],
-                "type": self.direction,
-                "value": self.value,
-                "scale_sketch": False,
-            },
-        }
 
 
 @dataclass(frozen=True)

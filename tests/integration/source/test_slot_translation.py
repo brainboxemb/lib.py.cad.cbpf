@@ -101,17 +101,23 @@ def test_symbolic_straight_slot_keeps_endpoint_and_width_dependencies():
     assert command.finishing_constraints({}) == ()
 
 
-def test_symbolic_diagonal_slot_fails_as_backend_limit():
-    """Reject unsupported symbolic diagonal slot translation.
+def test_mixed_diagonal_slot_fixes_only_the_literal_cap():
+    """Translate a diagonal slot with one fixed and one editable point.
 
-    Given: A diagonal slot with a named endpoint X coordinate.
-    When: Translate the profile.
-    Then: ForgeError identifies the backend translation phase.
+    Given: A fixed origin and a named X coordinate for the other cap.
+    When: Translate and bind the actual created cap identities.
+    Then: The editable point stays symbolic and only the origin cap is fixed.
     """
     profile = SlotCenterToCenter2D((0, 0), (Parameter("x_mm", 20), 10), 8)
-    with pytest.raises(ForgeError) as caught:
-        StraightSlotTranslator().translate(profile.to_ir())
-    assert caught.value.phase == "backend_translation"
+    command = StraightSlotTranslator().translate(profile.to_ir())
+    assert command.p0 == (0, 0)
+    assert command.p1 == ("x_mm", 10)
+    assert command.dimensions == {"width": 8}
+    (fix,) = command.finishing_constraints({"curves": ["l1", "a1", "l2", "a2"]})
+    assert fix.to_dict() == {
+        "command": "sketch.constraint.fix",
+        "params": {"entities": ["a2.center"], "fixed": True},
+    }
 
 
 @pytest.mark.parametrize("angle", [30, 45, 135])
@@ -139,25 +145,20 @@ def test_fixed_diagonal_symbolic_translation_preserves_native_dimensions(angle):
     assert command.finishing_constraints({}) == ()
 
 
-def test_mixed_straight_slot_retains_shared_axis_constraints():
-    """Keep the wholly fixed end of a parameter-driven horizontal slot.
+def test_mixed_overall_slot_derives_both_cap_centers():
+    """Retain the fixed outer endpoint of an editable horizontal slot.
 
     Given: A fixed point and one parameter-driven X coordinate at Y=12.
     When: Translate the profile.
-    Then: Length and midpoint drive the geometry along the shared axis.
+    Then: Both cap centers depend on the signed direction and half width,
+          without a separate placement or length command.
     """
     end = Parameter("end_mm", 30)
     profile = SlotOverall2D((10, 12), (end, 12), 8)
     command = StraightSlotTranslator().translate(profile.to_ir())
-    assert command.p0 == (10, 12)
-    assert command.p1 == (30, 12)
-    assert command.axis == "horizontal"
-    assert command.dimensions["width"] == 8
-    assert "end_mm" in command.dimensions["length"]
-    assert command.midpoint is not None
-    assert "end_mm" in command.midpoint[0]
-    constraints = command.finishing_constraints({"centre_line": "l1", "middle": "p1"})
-    alignment, horizontal, vertical = [item.to_dict() for item in constraints]
-    assert alignment["params"] == {"mode": "horizontal", "line": "l1"}
-    assert horizontal["params"]["type"] == "horizontal"
-    assert vertical["params"]["type"] == "vertical"
+    request = command.to_dict()["params"]
+    assert request["command"] == "sketch.slot.center_to_center"
+    assert command.dimensions == {"width": 8}
+    assert request["locate"] is False
+    assert "end_mm" in command.p0[0] and "end_mm" in command.p1[0]
+    assert command.finishing_constraints({}) == ()
