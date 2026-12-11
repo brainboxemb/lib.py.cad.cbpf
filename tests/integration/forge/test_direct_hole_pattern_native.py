@@ -326,3 +326,132 @@ def _verify_omitted_grid(forge, backend, query, layout, values, grouped):
             tuple(round(v, 6) for v in f["cone"]["apex"][:2]) for f in cones
         } == centers
         assert all(f["cone"]["apex"][2] == pytest.approx(4.5) for f in cones)
+
+
+@pytest.mark.parametrize("kind", ["countersink", "revolve"])
+@pytest.mark.verifies("VER-SOLPAT-ALTERNATIVE-CUT", id="TEST-SOLPAT-ALTERNATIVE-CUT")
+def test_alternative_rectangular_cut_saved_edits(
+    kind, native_case, native_query, forge_session
+):
+    """Given: A direct countersink or a positioned revolved cutting profile.
+    When: Repeat the cut in a rectangular grid and edit the saved dimensions.
+    Then: Exact four bore stations, geometry and independent volume agree.
+    """
+    output, command = native_case(f"rectangular_{kind}")
+    source = """
+from cbpf import Axis, Box, CountersinkHole, Plane, Rectangle2D, Sketch
+
+station_mm = -20
+lateral_mm = -12
+pitch_x_mm = 40
+pitch_y_mm = 24
+radius_mm = 3
+
+plate = Box(100, 80, 12, name="Plate")
+"""
+    if kind == "countersink":
+        source += """
+recess_mm = 6
+tool = CountersinkHole(r=radius_mm, countersink_r=recess_mm).on(
+    plate.top, x=station_mm, y=lateral_mm
+)
+plate = plate + tool
+"""
+    else:
+        source += """
+with Sketch("Seat", plane=Plane.XZ.move(
+    x=station_mm, y=lateral_mm, z=-6
+)) as profile:
+    Rectangle2D(radius_mm, 12).move(x=radius_mm / 2, y=6)
+tool = profile.revolve(axis=Axis.Z)
+plate = plate - tool
+"""
+    source += """
+plate = plate.rectangular_pattern(
+    tool, count=(2, 2), spacing=(pitch_x_mm, pitch_y_mm)
+)
+"""
+    design = output / "model.sc"
+    values = {
+        "station_mm": -20,
+        "lateral_mm": -12,
+        "pitch_x_mm": 40,
+        "pitch_y_mm": 24,
+        "radius_mm": 3,
+        "recess_mm": 6,
+    }
+    with forge_session(output, command) as (forge, backend):
+        forge.execute(forge.load_model(source, filename="alternative_cut.py"))
+        commands = [c.to_dict() for c in backend.last_commands]
+        seed = "solid.hole" if kind == "countersink" else "solid.revolve"
+        assert sum(c["command"] == seed for c in commands) == 1
+        (pattern,) = [
+            c for c in commands if c["command"] == "solid.pattern.rectangular"
+        ]
+        assert len(pattern["params"]["features"]) == 1
+        assert "bodies" not in pattern["params"]
+        assert not any(c["command"] == "solid.combine" for c in commands)
+        _verify_alternative_grid(forge, backend, native_query, kind, values)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_alternative_grid(forge, backend, native_query, kind, values)
+        edits = [
+            ("station_mm", -18),
+            ("lateral_mm", -10),
+            ("pitch_x_mm", 36),
+            ("pitch_y_mm", 20),
+            ("radius_mm", 3.5),
+        ]
+        if kind == "countersink":
+            edits.append(("recess_mm", 5.5))
+        for name, value in edits:
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == [], (name, value, edit)
+            values[name] = value
+            _verify_alternative_grid(forge, backend, native_query, kind, values)
+        forge.save(output / "edited.sc")
+
+
+def _verify_alternative_grid(forge, backend, query, kind, values):
+    r = values["radius_mm"]
+    recess = values["recess_mm"]
+    depth = recess - r if kind == "countersink" else 0
+    centers = {
+        (
+            values["station_mm"] + i * values["pitch_x_mm"],
+            values["lateral_mm"] + j * values["pitch_y_mm"],
+        )
+        for i in range(2)
+        for j in range(2)
+    }
+    removal = math.pi * r**2 * (12 - depth)
+    removal += math.pi * depth * (r**2 + r * recess + recess**2) / 3
+    (body,) = forge.measure()
+    assert body.closed and body.name == "Plate"
+    assert body.minimum == pytest.approx((-50, -40, -6))
+    assert body.maximum == pytest.approx((50, 40, 6))
+    assert body.volume_mm3 == pytest.approx(
+        100 * 80 * 12 - 4 * removal, abs=1e-4, rel=0
+    )
+    faces = query(backend, "model.faces", {"body": body.name})["faces"]
+    bores = [
+        f
+        for f in faces
+        if f.get("cylinder") and f["cylinder"]["radius"] == pytest.approx(r)
+    ]
+    assert len(bores) == 4
+    assert {
+        tuple(round(v, 6) for v in f["cylinder"]["origin"][:2]) for f in bores
+    } == centers
+    for bore in bores:
+        assert bore["area"] == pytest.approx(2 * math.pi * r * (12 - depth))
+    cones = [f for f in faces if f.get("cone")]
+    assert len(cones) == (4 if kind == "countersink" else 0)
+    if cones:
+        assert {
+            tuple(round(v, 6) for v in f["cone"]["apex"][:2]) for f in cones
+        } == centers
+        assert all(f["cone"]["apex"][2] == pytest.approx(6 - recess) for f in cones)

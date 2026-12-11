@@ -81,3 +81,27 @@ exclusion engine, and do not conflate skip with skip_members.
 Initial scope: rectangular same-receiver feature patterns, including
 selected feature groups. Body-pattern, sheet and other-mode omission
 remain explicit exclusions pending their own geometry witnesses.
+
+## Rectangular instance omission checkpoint
+
+Focused qualification 48798360349 passed on 1a2ad15: 1,434 unit,
+475 source integration and 25 selected SolidCraft cases (39.60 s
+backend pytest). All affected module gates passed. Six added public
+model witnesses exercise single-hole and hole-plus-chamfer groups,
+start/mixed/center alignment, reversal, exact omitted stations,
+independent cylindrical/conical geometry and volume, saved count
+shrink/restore and pitch edits. The twelve additional validation cases
+reject invalid indices, the original and unsupported body omission.
+Earlier qualification attempts exposed import/format and declaration
+order violations; these were corrected without weakening gates.
+
+The new source sequence and suppression API remain Draft pending
+maintainer acceptance. No catalog geometry or pins changed.
+
+## Remaining representative constructions
+
+Verify a direct countersink and a positioned subtractive revolve
+through the same rectangular feature pattern, including independent
+geometry and saved placement/pitch/size edits. These tests are separate
+from the actual Simple MFT model and do not establish cut-generated
+edge selection, other modifier/group modes or general instance omission.

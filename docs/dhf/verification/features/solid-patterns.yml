@@ -229,3 +229,11 @@ verifications:
       - Initial native skip slots match independently derived physical positions, including reversed and even-centered axes.
       - One closed plate has the exact surviving bore and optional bevel stations, independent volume and unchanged outside bounds after every edit and reopen.
       - An inactive exclusion is restored at its original logical offset when the count increases, without moving or modifying other instances.
+  - id: VER-SOLPAT-ALTERNATIVE-CUT
+    verifies: [SPEC-SOLPAT-SOURCE, BKS-SC-SOLPAT-FEATURE, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Repeat a countersunk hole or positioned subtractive revolve in a rectangular grid and edit saved placement, pitches and radius.
+    criteria:
+      - One closed receiver has four exact bore centers, independent volume, cylindrical wall areas and unchanged bounds.
+      - Countersink cones occur only at the four expected stations, with independently derived apex heights and adjustable recess size.
+      - One target-bound native seed and one feature pattern are used, not separate bodies or combines.
