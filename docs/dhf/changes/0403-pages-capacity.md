@@ -865,3 +865,25 @@ The following integration should be reviewed before enabling it:
 
 No production activation, merge, or hosting refresh is authorized by
 this read-only rehearsal.
+
+
+### Inline compressed HTML comparison (read-only)
+
+The History-owned external-object candidate meets capacity, but adds
+7,784 files to the published tree. The failed deployment stopped at
+file synchronization; the server-side cause is not available. Measure
+a separate alternative which embeds a single base64 gzip member in
+the existing page, using its data URL as the no-script exact download.
+The compressed bytes are encoded once; the original title and
+immutable published HTML source link remain visible in the entry.
+The browser reads the embedded member, verifies compressed length,
+decompressed length and SHA-256, then reconstructs the exact original
+HTML at its existing address. There is no separate per-page request,
+object file, pack or global manifest. Use a separate fingerprinted
+loader for this experiment; keep the external-object candidate and
+new-archive rehearsal unchanged. Base64 overhead is counted in the
+actual complete Git tree. Compare real original browser pages across
+both lanes, direct fragments, the actual no-script download and
+changed-data rejection. No production mode change or deployment.
+Temporarily select the issue-local inline proof, then restore explicit
+validate/storage-inline-all and storage-browser selection.

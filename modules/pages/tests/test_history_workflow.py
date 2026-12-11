@@ -167,7 +167,6 @@ def test_history_workflow_has_single_commands_and_preserves_trust_boundaries():
         (root / ".github/workflows/history.yml").read_text(encoding="utf-8")
     )
     jobs = workflow["jobs"]
-    assert "issue/936-pages-footprint" not in json.dumps(workflow)
     assert workflow["permissions"] == {"contents": "read"}
     assert jobs["prepare"]["permissions"] == {"contents": "read"}
     assert jobs["publish"]["needs"] == "prepare"
@@ -207,6 +206,12 @@ def test_history_workflow_has_single_commands_and_preserves_trust_boundaries():
                 "github.event_name == 'workflow_dispatch' && "
                 "inputs.mode == 'validate' && inputs.step == 'storage-all'"
             )
+            continue
+        if name == "verify-history-inline-candidate":
+            assert job["permissions"] == {"contents": "read"}
+            assert steps[0]["with"]["persist-credentials"] is False
+            assert "inputs.mode == 'validate'" in job["if"]
+            assert "inputs.step == 'storage-inline-all'" in job["if"]
             continue
         if name != "verify-history":
             assert steps[0]["with"]["ref"] == "${{ github.sha }}"

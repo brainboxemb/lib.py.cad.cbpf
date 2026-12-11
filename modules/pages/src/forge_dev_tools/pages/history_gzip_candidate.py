@@ -13,6 +13,7 @@ from forge_dev_tools.pages import history_capacity, history_publish, publish
 from forge_dev_tools.pages.evidence_fetch import prefetch_blobs
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs, stage
 from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.history_inline import write_inline_entry
 from forge_dev_tools.pages.history_preview import write_gzip_entry, write_loader
 from forge_dev_tools.pages.hosting import _measure_tree
 
@@ -22,7 +23,7 @@ _STEP_PATH = re.compile(r"(dev/)?history/(step[0-9]{4})/(.+)")
 
 
 def verify_gzip_candidate(
-    repo: Path, repository: str, loader: Path, output: Path
+    repo: Path, repository: str, loader: Path, output: Path, *, inline: bool = False
 ) -> None:
     """Measure a complete candidate Git tree without updating any remote ref."""
     if output.exists():
@@ -46,7 +47,9 @@ def verify_gzip_candidate(
     if inventory["sha"] != baseline:
         raise ValueError("Published tree inventory identity differs")
     known = history_capacity._known_sizes(repo, baseline, inventory)
-    candidate, report = compose_gzip_candidate(repo, published, repository, loader)
+    candidate, report = compose_gzip_candidate(
+        repo, published, repository, loader, inline=inline
+    )
     after, after_count, after_lanes = _measure_tree(
         history_capacity._candidate_inventory(repo, candidate, known)
     )
@@ -74,7 +77,8 @@ def verify_gzip_candidate(
         json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )
     print(
-        f"Complete gzip candidate (not published): {before:,} -> {after:,} bytes; "
+        f"Complete {report['representation']} candidate (not published): "
+        f"{before:,} -> {after:,} bytes; "
         f"{before_count:,} -> {after_count:,} paths; "
         f"{report['pages']:,} exact History pages; tree {candidate}",
         flush=True,
@@ -82,7 +86,7 @@ def verify_gzip_candidate(
 
 
 def compose_gzip_candidate(
-    repo: Path, published: str, repository: str, loader: Path
+    repo: Path, published: str, repository: str, loader: Path, *, inline: bool = False
 ) -> tuple[str, dict]:
     """Reuse the existing History replacement proof for exact original pages."""
     if not re.fullmatch(r"[a-f0-9]{40}", published) or not re.fullmatch(
@@ -141,15 +145,25 @@ def compose_gzip_candidate(
                         raise ValueError("Published step blob identity differs")
                     result = raw
                     if path.endswith("/index.html"):
-                        result = write_gzip_entry(
-                            raw,
-                            store,
-                            path,
-                            store_route=store_route,
-                            loader_name=loader_name,
-                            repository=repository,
-                            published=published,
-                        )
+                        if inline:
+                            result = write_inline_entry(
+                                raw,
+                                path,
+                                store_route=store_route,
+                                loader_name=loader_name,
+                                repository=repository,
+                                published=published,
+                            )
+                        else:
+                            result = write_gzip_entry(
+                                raw,
+                                store,
+                                path,
+                                store_route=store_route,
+                                loader_name=loader_name,
+                                repository=repository,
+                                published=published,
+                            )
                         pages += 1
                         expected[path] = ("100644", _blob_sha(result))
                     else:
@@ -166,7 +180,7 @@ def compose_gzip_candidate(
                     "published_sha": published,
                     "lane": lane,
                     "record": record,
-                    "method": "exact-gzip-entry",
+                    "method": "inline-gzip-entry" if inline else "exact-gzip-entry",
                     "old_bytes": old_bytes,
                     "new_bytes": new_bytes,
                     "routes": pages,
@@ -225,6 +239,7 @@ def compose_gzip_candidate(
         "entry_step_bytes": sum(item["new_bytes"] for item in details.values()),
         "objects": object_count,
         "storage_ownership": "per-lane History",
+        "representation": "inline-gzip" if inline else "external-gzip",
         "object_bytes": object_bytes,
         "loader_bytes": loader_bytes,
         "details": details,
@@ -260,12 +275,14 @@ def main() -> None:
     parser.add_argument("--repository", required=True)
     parser.add_argument("--loader", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--inline", action="store_true")
     args = parser.parse_args()
     verify_gzip_candidate(
         args.root.resolve(),
         args.repository,
         args.loader.resolve(),
         args.output.resolve(),
+        inline=args.inline,
     )
 
 

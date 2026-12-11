@@ -13,6 +13,7 @@ on:
       - "site/history/**"
       - "site/tests/history_browser.py"
       - "site/tests/history_storage_loader.js"
+      - "site/tests/history_inline_loader.js"
       - "site/tests/history_original_browser.py"
       - "site/shared/**"
       - ".github/workflows/history*.yml"
@@ -30,7 +31,7 @@ on:
         options: [append, bootstrap, validate]
         default: append
       step:
-        description: Archived snapshot step for append, or shared-all, capacity-all, storage-all, storage-browser for read-only validation
+        description: Archived snapshot step for append, or shared-all, capacity-all, storage-all, storage-browser, storage-inline-all for read-only validation
         type: string
         required: false
 
@@ -186,10 +187,10 @@ jobs:
           path: build/history-append-preview/
           if-no-files-found: error
       - name: Prepare bounded original History browser sample
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all')
-        run: python -m forge_dev_tools.pages.history_original_sample --root . --site site --repository "$GITHUB_REPOSITORY" --loader site/tests/history_storage_loader.js --output build/history-original-sample
+        if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all'))
+        run: python -m forge_dev_tools.pages.history_original_sample --root . --site site --repository "$GITHUB_REPOSITORY" --loader site/tests/history_storage_loader.js --output build/history-original-sample --inline-loader site/tests/history_inline_loader.js
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all')
+        if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all'))
         with:
           name: history-original-reader-sample
           path: build/history-original-sample/
@@ -232,7 +233,7 @@ jobs:
           name: history-reader-proof
           path: build/history-reader-proof
       - uses: actions/download-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all')
+        if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all'))
         with:
           name: history-original-reader-sample
           path: build/history-original-sample
@@ -255,8 +256,11 @@ jobs:
       - name: Verify newly generated archive reader and exact download
         run: python site/tests/history_browser.py build/history-append-preview/public build/history-browser/append --storage --archive-report build/history-append-preview/report.json
       - name: Compare original and gzip history across both lanes
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all')
+        if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all'))
         run: python site/tests/history_original_browser.py build/history-original-sample build/history-browser/original-comparison
+      - name: Compare original and inline gzip history across both lanes
+        if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all' || inputs.step == 'storage-inline-all'))
+        run: python site/tests/history_original_browser.py build/history-original-sample build/history-browser/inline-comparison --inline
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -328,4 +332,32 @@ jobs:
         with:
           name: history-gzip-candidate
           path: build/history-gzip-candidate/
+          if-no-files-found: error
+
+  verify-history-inline-candidate:
+    # Temporary issue-local read-only proof; restore explicit selection.
+    if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && inputs.step == 'storage-inline-all')
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install external history dependencies
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
+      - name: Compose all original HTML with inline compressed downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m forge_dev_tools.pages.history_gzip_candidate --root . --repository "$GITHUB_REPOSITORY" --loader site/tests/history_inline_loader.js --output build/history-inline-candidate --inline
+      - uses: actions/upload-artifact@v4
+        with:
+          name: history-inline-candidate
+          path: build/history-inline-candidate/
           if-no-files-found: error

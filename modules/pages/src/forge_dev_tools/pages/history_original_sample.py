@@ -12,6 +12,7 @@ from forge_dev_tools.pages import history_capacity
 from forge_dev_tools.pages.evidence_fetch import prefetch_blobs
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs
 from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.history_inline import write_inline_entry
 from forge_dev_tools.pages.history_preview import write_gzip_entry, write_loader
 
 _TARGET = "refs/heads/gh-pages"
@@ -43,7 +44,13 @@ _ROUTES = (
 
 
 def prepare_sample(
-    repo: Path, site: Path, repository: str, loader: Path, output: Path
+    repo: Path,
+    site: Path,
+    repository: str,
+    loader: Path,
+    output: Path,
+    *,
+    inline_loader: Path | None = None,
 ) -> None:
     """Copy the exact selected published pages/assets and generate their entries."""
     if output.exists():
@@ -91,6 +98,25 @@ def prepare_sample(
                 published=published,
             )
         )
+    if inline_loader is not None:
+        inline_site = output / "inline"
+        shutil.copytree(original, inline_site)
+        for route in _ROUTES:
+            prefix = "dev/" if route.startswith("dev/") else ""
+            store_route = prefix + "history/" + _STORE
+            store = inline_site / store_route
+            store.mkdir(exist_ok=True)
+            loader_name = write_loader(store, inline_loader)
+            (inline_site / route).write_bytes(
+                write_inline_entry(
+                    (original / route).read_bytes(),
+                    route,
+                    store_route=store_route,
+                    loader_name=loader_name,
+                    repository=repository,
+                    published=published,
+                )
+            )
     base = urlsplit(
         tomllib.loads((site / "current/hugo.toml").read_text())["baseURL"]
     ).path.rstrip("/")
@@ -115,6 +141,7 @@ def main() -> None:
     parser.add_argument("--repository", required=True)
     parser.add_argument("--loader", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--inline-loader", type=Path)
     args = parser.parse_args()
     prepare_sample(
         args.root.resolve(),
@@ -122,6 +149,7 @@ def main() -> None:
         args.repository,
         args.loader.resolve(),
         args.output.resolve(),
+        inline_loader=args.inline_loader,
     )
 
 

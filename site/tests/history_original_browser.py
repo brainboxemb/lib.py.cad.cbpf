@@ -1,8 +1,12 @@
 """Compare published original History pages with their exact gzip reconstruction."""
 
+import base64
 import functools
+import gzip
+import hashlib
 import http.server
 import json
+import re
 import sys
 import tempfile
 import threading
@@ -84,7 +88,7 @@ def _deep_reload(page, origin, route, fragment):
     assert page.url == url
 
 
-def main(sample: Path, output: Path) -> None:
+def main(sample: Path, output: Path, *, representation: str = "gzip") -> None:
     """Verify both lanes against their exact original browser behavior."""
     report = json.loads((sample / "sample.json").read_text())
     prefix = report["base_path"]
@@ -92,7 +96,7 @@ def main(sample: Path, output: Path) -> None:
     results = []
     with (
         _serve(sample / "original", prefix) as original,
-        _serve(sample / "gzip", prefix) as compressed,
+        _serve(sample / representation, prefix) as compressed,
         sync_playwright() as playwright,
     ):
         browser = playwright.chromium.launch()
@@ -153,13 +157,64 @@ def main(sample: Path, output: Path) -> None:
                     page.locator("main#content").wait_for()
                     assert page.url == compressed + route.removesuffix("api/components/")
             context.close()
+        if representation == "inline":
+            _inline_failure_and_download(browser, sample, compressed, prefix)
         browser.close()
     (output / "comparison.json").write_text(
         json.dumps({"published_sha": report["published_sha"], "results": results}, indent=2)
         + "\n"
     )
-    print(f"Original/gzip browser parity: {len(results)} route/viewport checks", flush=True)
+    print(f"Original/{representation} browser parity: {len(results)} route/viewport checks", flush=True)
+
+
+def _inline_failure_and_download(browser, sample: Path, origin: str, prefix: str):
+    path = "history/step0137/api/components/index.html"
+    raw = (sample / "original" / path).read_bytes()
+    url = origin + prefix + "/" + path.removesuffix("index.html")
+    context = browser.new_context(java_script_enabled=False, accept_downloads=True)
+    page = context.new_page()
+    page.goto(url)
+    entry = page.locator("#history-storage-entry")
+    assert entry.get_attribute("data-sha256") == hashlib.sha256(raw).hexdigest()
+    link = page.get_by_role("link", name="Download rendered HTML (gzip)")
+    expect(link).to_be_visible()
+    with page.expect_download() as info:
+        link.click()
+    assert gzip.decompress(info.value.path().read_bytes()) == raw
+    expect(page.get_by_role("link", name="Original published HTML source")).to_be_visible()
+    context.close()
+
+    # Supply valid gzip containing changed, same-length HTML. The original
+    # declared digest is not changed, so no altered markup may be rendered.
+    changed = bytes([raw[0] ^ 1]) + raw[1:]
+    compressed = gzip.compress(changed, mtime=0)
+    encoded = base64.b64encode(compressed).decode("ascii")
+    source = (sample / "inline" / path).read_text(encoding="utf-8")
+    source, count = re.subn(
+        r"data:application/gzip;base64,[A-Za-z0-9+/=]+",
+        "data:application/gzip;base64," + encoded,
+        source,
+    )
+    assert count == 1
+    source, count = re.subn(
+        r'data-compressed-bytes="\d+"',
+        f'data-compressed-bytes="{len(compressed)}"',
+        source,
+    )
+    assert count == 1
+    context = browser.new_context()
+    page = context.new_page()
+    page.route(url, lambda route: route.fulfill(content_type="text/html; charset=utf-8", body=source))
+    page.goto(url)
+    expect(page.locator("#history-storage-status")).to_contain_text("digest mismatch")
+    assert page.locator("main#content").count() == 0
+    context.close()
+    print("Inline exact no-script download and changed data rejection passed", flush=True)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    main(
+        Path(sys.argv[1]),
+        Path(sys.argv[2]),
+        representation="inline" if "--inline" in sys.argv[3:] else "gzip",
+    )
