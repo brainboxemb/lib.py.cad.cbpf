@@ -162,3 +162,5 @@ jobs:
         run: python -m forge_dev_tools.pages.history_verify --root . --site site --scratch build/history-proof/dev --lane dev
       - name: Verify real accepted S113 projection and render
         run: python -m forge_dev_tools.pages.history_verify --root . --site site --scratch build/history-proof/accepted --lane dev --repository "$GITHUB_REPOSITORY" --accepted-step step0113
+      - name: Verify published legacy S40 projection and routes without publication
+        run: python -m forge_dev_tools.pages.history_verify --root . --site site --scratch build/history-proof/legacy --lane dev --repository "$GITHUB_REPOSITORY" --legacy-step step0040
