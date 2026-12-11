@@ -295,9 +295,7 @@ class SketchStraightSlotCommand(SketchEntityCommand):
             raise ValueError("Missing native slot centerline or midpoint.")
         if self.axis not in ("horizontal", "vertical"):
             raise ValueError("Expected a shared slot axis.")
-        commands: list[Command] = [
-            SketchAlignmentCommand(self.axis, line=centre_line)
-        ]
+        commands: list[Command] = [SketchAlignmentCommand(self.axis, line=centre_line)]
         x, y = self.midpoint
         for direction, coordinate, align in (
             ("horizontal", x, "vertical"),
