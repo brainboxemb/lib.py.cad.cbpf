@@ -17,7 +17,7 @@ def main() -> None:
     root = Path.cwd()
     repository = os.environ["GITHUB_REPOSITORY"]
     lane = os.environ["LANE"]
-    current_only = os.environ.get("CURRENT_ONLY") == "true"
+    current_only = lane != "test"
     if operation == "generate":
         generate_documents(root, repository, lane, current_only=current_only)
     elif operation == "publish-documents":
@@ -114,7 +114,7 @@ def render_documents(
     )
     _write_outputs(
         output,
-        scope="current" if current_only else "full",
+        scope="full" if lane == "test" else "current",
         **{"expected-refs": json.dumps(refs, sort_keys=True)},
     )
 
@@ -142,10 +142,8 @@ def publish_site(
     elif scope == "full":
         if current_only:
             raise ValueError("Full publication conflicts with current scope")
-        if lane != "test" and not all(
-            (site / route / "index.html").is_file() for route in ("history", "steps")
-        ):
-            raise ValueError("Missing full publication history routes")
+        if lane != "test":
+            raise ValueError("Website history publication is retired")
     else:
         raise ValueError("Missing or invalid render scope")
     refs = json.loads(expected_refs)

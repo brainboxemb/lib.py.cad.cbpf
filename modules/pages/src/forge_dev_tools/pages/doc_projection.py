@@ -53,8 +53,6 @@ def project_lane(
     source = refs[lane]
     if source is None or refs["renderer"] is None:
         raise ValueError("Missing documentation source or renderer identity")
-    if current_only and not independent:
-        raise ValueError("Current-only projection requires an independent lane")
     if independent and refs["renderer"] != source:
         raise ValueError("Independent projection requires its own source checkout")
     if not independent and refs["dev"] is None:
@@ -72,7 +70,7 @@ def project_lane(
             staged / "history-content",
             data_root=staged / "data",
             independent=independent,
-            include_history=not current_only,
+            include_history=False,
         )
         for path in sorted(reader.files(source)):
             if _controlled(path):
@@ -103,8 +101,7 @@ def project_lane(
             "inputs": refs,
             "agent": agent,
         }
-        if current_only:
-            manifest["scope"] = "current"
+        manifest["scope"] = "current"
         (staged / "manifest.json").write_text(
             json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )

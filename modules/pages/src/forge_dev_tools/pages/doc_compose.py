@@ -93,7 +93,7 @@ def compose_documents(
     expected: dict[str, str | None],
     output: Path,
 ) -> None:
-    """Stage exact, disjoint current/history/data inputs; no rendering."""
+    """Stage exact, disjoint current content and data; no rendering."""
     if set(expected) != set(REFS):
         raise ValueError("Incomplete publication input identities")
     if output.exists() or output.is_symlink():
@@ -123,8 +123,6 @@ def compose_documents(
             "content/_index.md",
             "content/dev/_index.md",
             "content/pr/_index.md",
-            "history-content/main/_index.md",
-            "history-content/dev/_index.md",
         ):
             if not (staged / path).is_file():
                 raise ValueError(f"Missing projected Pages input: {path}")
@@ -180,7 +178,7 @@ def compose_lane(
         raise ValueError("Invalid lane projection manifest")
     if current_only and lane == "test":
         raise ValueError("Current-only composition requires main or dev")
-    if manifest.get("scope", "full") != ("current" if current_only else "full"):
+    if manifest.get("scope", "full") != ("full" if lane == "test" else "current"):
         raise ValueError("Documentation projection scope differs")
     if lane == "test":
         owner = manifest.get("owner")
@@ -228,7 +226,7 @@ def compose_lane(
             independent=True,
             current_only=current_only,
         )
-        if current_only:
+        if lane != "test":
             folder = staged / "content"
             if lane == "dev":
                 folder /= "dev"
@@ -348,9 +346,9 @@ def _copy_lane(
         "agent",
     }:
         raise ValueError(f"Unexpected document root in {lane}")
-    if current_only and "history-content" in roots:
-        raise ValueError("Current projection contains history content")
-    selected = sorted(roots & {"content", "history-content", "data"})
+    if "history-content" in roots:
+        raise ValueError("Current projection contains retired history content")
+    selected = sorted(roots & {"content", "data"})
     if "content" not in selected:
         raise ValueError(f"Missing document content: {lane}")
     archive = temporary / f"{lane}.tar"
@@ -406,8 +404,6 @@ def _owned(lane: str, path: PurePosixPath, *, independent: bool = False) -> bool
             {"dev"} if lane == "dev" else {"pr", "test"} if independent else {"pr"}
         )
         return len(parts) >= 3 and parts[1] in allowed
-    if parts[0] == "history-content":
-        return lane != "test" and len(parts) >= 3 and parts[1] == lane
     return (
         path.as_posix()
         in {
