@@ -10,14 +10,14 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/site.webmanifest" rel="manifest" />
 <title>Path flange – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Add a path flange to a sheet.
 Model source examples/sheet_path_flange/model.py
 from cbpf import Plane, Rectangle2D, Sketch radius_mm = 3 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) with Sketch(&#34;Path&#34;, plane=Plane.XZ) as sketch: path = sketch.chain(start=(40, 2)).line_to((40, 14)).finish() model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit radius_mm 3 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edge&#34;: [ 40, 0, 2 ], &#34;path&#34;: { &#34;entities&#34;: [], &#34;name&#34;: &#34;Path&#34;, &#34;open_chain&#34;: { &#34;points&#34;: [ [ 40, 2 ], [ 40, 14 ] ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;line1&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;open_chain&#34; }, &#34;plane&#34;: &#34;XZ&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;radius&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_path_flange&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 7062.6548245600015 Min: [-40,-20,-1.7763568394002505e-15]
-Max: [40,20,11.99999999982041] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 11.99999999982041 ], &#34;minimum&#34;: [ -40, -20, -1.7763568394002505e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7062.6548245600015 } ], &#34;execution_id&#34;: &#34;2b47332e-670c-47ef-9ac3-d6ba5ae569e1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
-Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2
+Max: [40,20,11.99999999982041] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 11.99999999982041 ], &#34;minimum&#34;: [ -40, -20, -1.7763568394002505e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7062.6548245600015 } ], &#34;execution_id&#34;: &#34;da9236a6-5df6-45ff-a3fe-e27ca0ff540f&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0
 Related record Overview API Reference path_flange Add a sheet flange along a connected straight-segment path.
 shape.path_flange(*, edge, path, radius=None)
 Select a source sheet edge with a fixed XYZ point. Supply a completed open sketch chain belonging to the same owning context. SolidCraft supports one to 64 connected straight segments in this chain; circular arcs are not supported. The optional radius is a positive inside bend radius in millimeters. If omitted, the sheet rule supplies the bend radius. The path is consumed by the operation, which adds the flange to the existing sheet. Parameters edge · XYZ Fixed XYZ edge pick. path · OpenSketchChain Completed owned line-only chain. radius · Scalar | None (mm) Optional positive bend radius. Full API Reference
@@ -406,6 +406,320 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Reusable angled sketch support
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        
+      
+        
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               SlotArcCenter2D cut in plate
             
           
@@ -715,320 +1029,6 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
           
             
               Raised editable text
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-        
-      
-        
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              Reusable angled sketch support
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
             
           
             
@@ -5042,7 +5042,7 @@ model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
       &#34;volume_mm3&#34;: 7062.6548245600015
     }
   ],
-  &#34;execution_id&#34;: &#34;2b47332e-670c-47ef-9ac3-d6ba5ae569e1&#34;,
+  &#34;execution_id&#34;: &#34;da9236a6-5df6-45ff-a3fe-e27ca0ff540f&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5053,7 +5053,7 @@ model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
   
   Qualification context
   step0137 · passed
-  Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2
+  Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0
   
   
 
@@ -6200,14 +6200,14 @@ The optional radius is a positive inside bend radius in millimeters. If omitted,
 
 	<meta itemprop="name" content="Path flange">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Add a path flange to a sheet.
 Model source examples/sheet_path_flange/model.py
 from cbpf import Plane, Rectangle2D, Sketch radius_mm = 3 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) with Sketch(&#34;Path&#34;, plane=Plane.XZ) as sketch: path = sketch.chain(start=(40, 2)).line_to((40, 14)).finish() model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit radius_mm 3 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edge&#34;: [ 40, 0, 2 ], &#34;path&#34;: { &#34;entities&#34;: [], &#34;name&#34;: &#34;Path&#34;, &#34;open_chain&#34;: { &#34;points&#34;: [ [ 40, 2 ], [ 40, 14 ] ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;line1&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;open_chain&#34; }, &#34;plane&#34;: &#34;XZ&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;radius&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_path_flange&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 7062.6548245600015 Min: [-40,-20,-1.7763568394002505e-15]
-Max: [40,20,11.99999999982041] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 11.99999999982041 ], &#34;minimum&#34;: [ -40, -20, -1.7763568394002505e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7062.6548245600015 } ], &#34;execution_id&#34;: &#34;2b47332e-670c-47ef-9ac3-d6ba5ae569e1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
-Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2
+Max: [40,20,11.99999999982041] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 11.99999999982041 ], &#34;minimum&#34;: [ -40, -20, -1.7763568394002505e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7062.6548245600015 } ], &#34;execution_id&#34;: &#34;da9236a6-5df6-45ff-a3fe-e27ca0ff540f&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0
 Related record Overview API Reference path_flange Add a sheet flange along a connected straight-segment path.
 shape.path_flange(*, edge, path, radius=None)
 Select a source sheet edge with a fixed XYZ point. Supply a completed open sketch chain belonging to the same owning context. SolidCraft supports one to 64 connected straight segments in this chain; circular arcs are not supported. The optional radius is a positive inside bend radius in millimeters. If omitted, the sheet rule supplies the bend radius. The path is consumed by the operation, which adds the flange to the existing sheet. Parameters edge · XYZ Fixed XYZ edge pick. path · OpenSketchChain Completed owned line-only chain. radius · Scalar | None (mm) Optional positive bend radius. Full API Reference
@@ -6224,14 +6224,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Path flange">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube Reusable angled sketch support SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Add a path flange to a sheet.
 Model source examples/sheet_path_flange/model.py
 from cbpf import Plane, Rectangle2D, Sketch radius_mm = 3 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) with Sketch(&#34;Path&#34;, plane=Plane.XZ) as sketch: path = sketch.chain(start=(40, 2)).line_to((40, 14)).finish() model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit radius_mm 3 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edge&#34;: [ 40, 0, 2 ], &#34;path&#34;: { &#34;entities&#34;: [], &#34;name&#34;: &#34;Path&#34;, &#34;open_chain&#34;: { &#34;points&#34;: [ [ 40, 2 ], [ 40, 14 ] ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;line1&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;open_chain&#34; }, &#34;plane&#34;: &#34;XZ&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;radius&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_path_flange&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 7062.6548245600015 Min: [-40,-20,-1.7763568394002505e-15]
-Max: [40,20,11.99999999982041] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 11.99999999982041 ], &#34;minimum&#34;: [ -40, -20, -1.7763568394002505e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7062.6548245600015 } ], &#34;execution_id&#34;: &#34;2b47332e-670c-47ef-9ac3-d6ba5ae569e1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
-Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2
+Max: [40,20,11.99999999982041] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 11.99999999982041 ], &#34;minimum&#34;: [ -40, -20, -1.7763568394002505e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7062.6548245600015 } ], &#34;execution_id&#34;: &#34;da9236a6-5df6-45ff-a3fe-e27ca0ff540f&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0
 Related record Overview API Reference path_flange Add a sheet flange along a connected straight-segment path.
 shape.path_flange(*, edge, path, radius=None)
 Select a source sheet edge with a fixed XYZ point. Supply a completed open sketch chain belonging to the same owning context. SolidCraft supports one to 64 connected straight segments in this chain; circular arcs are not supported. The optional radius is a positive inside bend radius in millimeters. If omitted, the sheet rule supplies the bend radius. The path is consumed by the operation, which adds the flange to the existing sheet. Parameters edge · XYZ Fixed XYZ edge pick. path · OpenSketchChain Completed owned line-only chain. radius · Scalar | None (mm) Optional positive bend radius. Full API Reference
@@ -7148,6 +7148,320 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
           
         </optgroup>
       
+        <optgroup label="Transformations">
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </optgroup>
+      
         <optgroup label="Sketches and profiles">
           
             
@@ -7472,320 +7786,6 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
           
             
               <option value="text2d">Raised editable text</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-        </optgroup>
-      
-        <optgroup label="Transformations">
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-              <option value="reusable-construction-plane">Reusable angled sketch support</option>
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
-            
-          
             
           
             
@@ -11179,7 +11179,7 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/sheet_path_flange/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/sheet_path_flange/preview.png" alt="Native preview of Path flange" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/sheet_path_flange/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/sheet_path_flange/preview.png" alt="Native preview of Path flange" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11624,7 +11624,7 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2/examples/sheet_path_flange/model.py"><code>examples/sheet_path_flange/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/269c2ba9fcc64a343ec54f6918c6a42934d9eee0/examples/sheet_path_flange/model.py"><code>examples/sheet_path_flange/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">radius_mm</span> <span class="o">=</span> <span class="mi">3</span>
@@ -11799,18 +11799,18 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
       "volume_mm3": 7062.6548245600015
     }
   ],
-  "execution_id": "2b47332e-670c-47ef-9ac3-d6ba5ae569e1",
+  "execution_id": "da9236a6-5df6-45ff-a3fe-e27ca0ff540f",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/sheet_path_flange/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/sheet_path_flange/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/sheet_path_flange/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/sheet_path_flange/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/sheet_path_flange/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/sheet_path_flange/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/sheet_path_flange/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/sheet_path_flange/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/sheet_path_flange/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/sheet_path_flange/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0137 · passed</p>
-  <p>Source revision: <code>8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2</code></p>
+  <p>Source revision: <code>269c2ba9fcc64a343ec54f6918c6a42934d9eee0</code></p>
   
   
 </section>
@@ -12393,10 +12393,10 @@ The optional radius is a positive inside bend radius in millimeters. If omitted,
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-SHEET-ADDITIONAL-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2/tests/integration/forge/test_public_sheet_continuation.py#L58">Test source</a></p>
-                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_path_flange]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/native-workers/worker-4/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-SHEET-ADDITIONAL-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/269c2ba9fcc64a343ec54f6918c6a42934d9eee0/tests/integration/forge/test_public_sheet_continuation.py#L58">Test source</a></p>
+                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_path_flange]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/sheet_path_flange/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/sheet_path_flange/session.json">Wire trace</a>
 
 
               
@@ -13062,7 +13062,7 @@ The optional radius is a positive inside bend radius in millimeters. If omitted,
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.3d411311c3d11b81affcf97bd8e378aa2ee6b3188facd2f88a86109917f4b90f.js" integrity="sha256-PUETEcPRG4Gv/Pl72ON4qi7msxiPrNL4ioYQmRf0uQ8="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.396db2c290c61480845aba612edc1116b607db6c3df296efa4ba9bd89a44c689.js" integrity="sha256-OW2ywpDGFICEWrphLtwRFrYH22w98pbvpLqb2JpExok="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

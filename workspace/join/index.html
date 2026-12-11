@@ -16,8 +16,8 @@ from cbpf import Box lower = Box(10, 10, 5) upper = Box(20, 20, 8).move(z=6.5) m
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 6.5 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 3700 Min: [-10,-10,-2.5]
-Max: [10,10,10.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;4d71128d-5b25-4ced-adfb-0a79f71c618d&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 10, 10.5 ], &#34;minimum&#34;: [ -10, -10, -2.5 ], &#34;volume_mm3&#34;: 3700 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 10, 10.5 ], &#34;minimum&#34;: [ -10, -10, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 3700 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
-Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2
+Max: [10,10,10.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;285e3b01-3999-4b35-9385-69c7d1a0390c&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 10, 10.5 ], &#34;minimum&#34;: [ -10, -10, -2.5 ], &#34;volume_mm3&#34;: 3700 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 10, 10.5 ], &#34;minimum&#34;: [ -10, -10, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 3700 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
+Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0
 Related record Overview API Reference Addition Join two solids or apply a placed feature.
 a &#43; b
 Use &#43; to join two solid shapes. For solids this is the same Boolean union as |. **Placed features.** When the right operand is a positioned Hole, &#43; applies the drilling operation to the receiving body and removes material. This is not a Boolean union. Place the hole using at or on before applying it. Placed Boss, Lip, Rest and SnapFit features are also applied directly to a body. For example, plate &#43; Hole(r=3).on(plate.top) drills a 6 mm diameter hole in the plate. The hole constructors and their placement methods are described under 3D Primitives. Parameters a · Shape Left solid receiver. b · Shape | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature Right solid or placed feature; an unplaced feature is rejected. Full API Reference
@@ -4972,7 +4972,7 @@ model = lower | upper
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;4d71128d-5b25-4ced-adfb-0a79f71c618d&#34;,
+  &#34;execution_id&#34;: &#34;285e3b01-3999-4b35-9385-69c7d1a0390c&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -5018,7 +5018,7 @@ model = lower | upper
   
   Qualification context
   step0137 · passed
-  Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2
+  Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0
   
   
 
@@ -5110,8 +5110,8 @@ from cbpf import Box lower = Box(10, 10, 5) upper = Box(20, 20, 8).move(z=6.5) m
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 6.5 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 3700 Min: [-10,-10,-2.5]
-Max: [10,10,10.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;4d71128d-5b25-4ced-adfb-0a79f71c618d&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 10, 10.5 ], &#34;minimum&#34;: [ -10, -10, -2.5 ], &#34;volume_mm3&#34;: 3700 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 10, 10.5 ], &#34;minimum&#34;: [ -10, -10, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 3700 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
-Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2
+Max: [10,10,10.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;285e3b01-3999-4b35-9385-69c7d1a0390c&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 10, 10.5 ], &#34;minimum&#34;: [ -10, -10, -2.5 ], &#34;volume_mm3&#34;: 3700 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 10, 10.5 ], &#34;minimum&#34;: [ -10, -10, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 3700 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
+Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0
 Related record Overview API Reference Addition Join two solids or apply a placed feature.
 a &#43; b
 Use &#43; to join two solid shapes. For solids this is the same Boolean union as |. **Placed features.** When the right operand is a positioned Hole, &#43; applies the drilling operation to the receiving body and removes material. This is not a Boolean union. Place the hole using at or on before applying it. Placed Boss, Lip, Rest and SnapFit features are also applied directly to a body. For example, plate &#43; Hole(r=3).on(plate.top) drills a 6 mm diameter hole in the plate. The hole constructors and their placement methods are described under 3D Primitives. Parameters a · Shape Left solid receiver. b · Shape | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature Right solid or placed feature; an unplaced feature is rejected. Full API Reference
@@ -5130,8 +5130,8 @@ from cbpf import Box lower = Box(10, 10, 5) upper = Box(20, 20, 8).move(z=6.5) m
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 6.5 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 3700 Min: [-10,-10,-2.5]
-Max: [10,10,10.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;4d71128d-5b25-4ced-adfb-0a79f71c618d&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 10, 10.5 ], &#34;minimum&#34;: [ -10, -10, -2.5 ], &#34;volume_mm3&#34;: 3700 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 10, 10.5 ], &#34;minimum&#34;: [ -10, -10, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 3700 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
-Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2
+Max: [10,10,10.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;285e3b01-3999-4b35-9385-69c7d1a0390c&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 10, 10.5 ], &#34;minimum&#34;: [ -10, -10, -2.5 ], &#34;volume_mm3&#34;: 3700 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 10, 10.5 ], &#34;minimum&#34;: [ -10, -10, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 3700 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
+Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0
 Related record Overview API Reference Addition Join two solids or apply a placed feature.
 a &#43; b
 Use &#43; to join two solid shapes. For solids this is the same Boolean union as |. **Placed features.** When the right operand is a positioned Hole, &#43; applies the drilling operation to the receiving body and removes material. This is not a Boolean union. Place the hole using at or on before applying it. Placed Boss, Lip, Rest and SnapFit features are also applied directly to a body. For example, plate &#43; Hole(r=3).on(plate.top) drills a 6 mm diameter hole in the plate. The hole constructors and their placement methods are described under 3D Primitives. Parameters a · Shape Left solid receiver. b · Shape | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature Right solid or placed feature; an unplaced feature is rejected. Full API Reference
@@ -10075,7 +10075,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/join/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/join/preview.png" alt="Native preview of Stack two boxes" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/join/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/join/preview.png" alt="Native preview of Stack two boxes" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10525,7 +10525,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2/examples/join/model.py"><code>examples/join/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/269c2ba9fcc64a343ec54f6918c6a42934d9eee0/examples/join/model.py"><code>examples/join/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">lower</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
@@ -10629,7 +10629,7 @@ No explicit example-to-verification evidence link in this projection.">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "4d71128d-5b25-4ced-adfb-0a79f71c618d",
+  "execution_id": "285e3b01-3999-4b35-9385-69c7d1a0390c",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -10671,11 +10671,11 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/join/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/join/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/join/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/join/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/join/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/join/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/join/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/join/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0137 · passed</p>
-  <p>Source revision: <code>8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2</code></p>
+  <p>Source revision: <code>269c2ba9fcc64a343ec54f6918c6a42934d9eee0</code></p>
   
   
 </section>
@@ -10866,7 +10866,7 @@ For example, plate &#43; Hole(r=3).on(plate.top) drills a 6 mm diameter hole in 
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.3d411311c3d11b81affcf97bd8e378aa2ee6b3188facd2f88a86109917f4b90f.js" integrity="sha256-PUETEcPRG4Gv/Pl72ON4qi7msxiPrNL4ioYQmRf0uQ8="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.396db2c290c61480845aba612edc1116b607db6c3df296efa4ba9bd89a44c689.js" integrity="sha256-OW2ywpDGFICEWrphLtwRFrYH22w98pbvpLqb2JpExok="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

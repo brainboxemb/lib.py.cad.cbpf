@@ -16,8 +16,8 @@ from cbpf import Axis, Plane, Rectangle2D, Sketch plane = Plane.XZ.rotate(y=-90)
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angle&#34;: 360, &#34;axis&#34;: { &#34;direction&#34;: [ 1, 0, 0 ], &#34;origin&#34;: [ 3, 4, 8 ] }, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 4, &#34;position&#34;: [ 2, 5 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 10 } ], &#34;name&#34;: &#34;Radial&#34;, &#34;plane&#34;: { &#34;base&#34;: &#34;XZ&#34;, &#34;origin&#34;: [ 3, 4, 8 ], &#34;rotations&#34;: [ [ 0, -90, 0 ] ], &#34;type&#34;: &#34;construction_plane&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;sym&#34;: false, &#34;type&#34;: &#34;revolve&#34; }, &#34;name&#34;: &#34;Turned&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Turned true 502.654824574367 Min: [-7,0,4]
-Max: [3.0000000000000004,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 3.0000000000000004, 8, 12 ], &#34;minimum&#34;: [ -7, 0, 4 ], &#34;name&#34;: &#34;Turned&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;execution_id&#34;: &#34;b860325c-c1e2-47be-94df-6c125b2eb3ac&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
-Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/examples/positioned-revolve/" itemprop="url" />
+Max: [3.0000000000000004,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 3.0000000000000004, 8, 12 ], &#34;minimum&#34;: [ -7, 0, 4 ], &#34;name&#34;: &#34;Turned&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;execution_id&#34;: &#34;ce4e1fca-a2cc-4e41-84f6-870614682cc6&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/examples/positioned-revolve/" itemprop="url" />
 
 <meta property="og:title" content="Positioned cylinder">
 <meta
@@ -603,7 +603,7 @@ model = profile.revolve(axis=Axis.X, name=&#34;Turned&#34;)
       &#34;volume_mm3&#34;: 502.654824574367
     }
   ],
-  &#34;execution_id&#34;: &#34;b860325c-c1e2-47be-94df-6c125b2eb3ac&#34;,
+  &#34;execution_id&#34;: &#34;ce4e1fca-a2cc-4e41-84f6-870614682cc6&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -614,7 +614,7 @@ model = profile.revolve(axis=Axis.X, name=&#34;Turned&#34;)
   
   Qualification context
   step0137 · passed
-  Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2
+  Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0
   
   
 
@@ -638,8 +638,8 @@ from cbpf import Axis, Plane, Rectangle2D, Sketch plane = Plane.XZ.rotate(y=-90)
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angle&#34;: 360, &#34;axis&#34;: { &#34;direction&#34;: [ 1, 0, 0 ], &#34;origin&#34;: [ 3, 4, 8 ] }, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 4, &#34;position&#34;: [ 2, 5 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 10 } ], &#34;name&#34;: &#34;Radial&#34;, &#34;plane&#34;: { &#34;base&#34;: &#34;XZ&#34;, &#34;origin&#34;: [ 3, 4, 8 ], &#34;rotations&#34;: [ [ 0, -90, 0 ] ], &#34;type&#34;: &#34;construction_plane&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;sym&#34;: false, &#34;type&#34;: &#34;revolve&#34; }, &#34;name&#34;: &#34;Turned&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Turned true 502.654824574367 Min: [-7,0,4]
-Max: [3.0000000000000004,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 3.0000000000000004, 8, 12 ], &#34;minimum&#34;: [ -7, 0, 4 ], &#34;name&#34;: &#34;Turned&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;execution_id&#34;: &#34;b860325c-c1e2-47be-94df-6c125b2eb3ac&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
-Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2">
+Max: [3.0000000000000004,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 3.0000000000000004, 8, 12 ], &#34;minimum&#34;: [ -7, 0, 4 ], &#34;name&#34;: &#34;Turned&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;execution_id&#34;: &#34;ce4e1fca-a2cc-4e41-84f6-870614682cc6&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0">
 	<meta itemprop="wordCount" content="792">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Positioned cylinder">
@@ -650,8 +650,8 @@ from cbpf import Axis, Plane, Rectangle2D, Sketch plane = Plane.XZ.rotate(y=-90)
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angle&#34;: 360, &#34;axis&#34;: { &#34;direction&#34;: [ 1, 0, 0 ], &#34;origin&#34;: [ 3, 4, 8 ] }, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 4, &#34;position&#34;: [ 2, 5 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 10 } ], &#34;name&#34;: &#34;Radial&#34;, &#34;plane&#34;: { &#34;base&#34;: &#34;XZ&#34;, &#34;origin&#34;: [ 3, 4, 8 ], &#34;rotations&#34;: [ [ 0, -90, 0 ] ], &#34;type&#34;: &#34;construction_plane&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;sym&#34;: false, &#34;type&#34;: &#34;revolve&#34; }, &#34;name&#34;: &#34;Turned&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Turned true 502.654824574367 Min: [-7,0,4]
-Max: [3.0000000000000004,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 3.0000000000000004, 8, 12 ], &#34;minimum&#34;: [ -7, 0, 4 ], &#34;name&#34;: &#34;Turned&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;execution_id&#34;: &#34;b860325c-c1e2-47be-94df-6c125b2eb3ac&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
-Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2">
+Max: [3.0000000000000004,8,12] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 3.0000000000000004, 8, 12 ], &#34;minimum&#34;: [ -7, 0, 4 ], &#34;name&#34;: &#34;Turned&#34;, &#34;volume_mm3&#34;: 502.654824574367 } ], &#34;execution_id&#34;: &#34;ce4e1fca-a2cc-4e41-84f6-870614682cc6&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 269c2ba9fcc64a343ec54f6918c6a42934d9eee0">
 
     <link rel="preload" href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
     <link href="/lib.py.cad.cbpf/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
@@ -1210,7 +1210,7 @@ Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/positioned_revolve/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/positioned_revolve/preview.png" alt="Native preview of Positioned cylinder" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/positioned_revolve/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/positioned_revolve/preview.png" alt="Native preview of Positioned cylinder" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1652,7 +1652,7 @@ Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2/examples/positioned_revolve/model.py"><code>examples/positioned_revolve/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/269c2ba9fcc64a343ec54f6918c6a42934d9eee0/examples/positioned_revolve/model.py"><code>examples/positioned_revolve/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">plane</span> <span class="o">=</span> <span class="n">Plane</span><span class="o">.</span><span class="n">XZ</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">y</span><span class="o">=-</span><span class="mi">90</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
@@ -1780,18 +1780,18 @@ Source revision: 8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2">
       "volume_mm3": 502.654824574367
     }
   ],
-  "execution_id": "b860325c-c1e2-47be-94df-6c125b2eb3ac",
+  "execution_id": "ce4e1fca-a2cc-4e41-84f6-870614682cc6",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/positioned_revolve/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/positioned_revolve/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/positioned_revolve/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/positioned_revolve/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/positioned_revolve/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/positioned_revolve/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/positioned_revolve/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/positioned_revolve/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/positioned_revolve/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/positioned_revolve/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0137 · passed</p>
-  <p>Source revision: <code>8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2</code></p>
+  <p>Source revision: <code>269c2ba9fcc64a343ec54f6918c6a42934d9eee0</code></p>
   
   
 </section>
@@ -2374,10 +2374,10 @@ An unnamed and untransformed revolve can be applied directly to a body with &#43
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-REVOLVE-POSITIONED-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8dc0e4f3a10e11fb5042b7b022aa17e75c62e0d2/tests/integration/forge/test_revolve_native.py#L115">Test source</a></p>
-                <code>tests/integration/forge/test_revolve_native.py::test_positioned_revolve_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/native-workers/worker-4/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-REVOLVE-POSITIONED-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/269c2ba9fcc64a343ec54f6918c6a42934d9eee0/tests/integration/forge/test_revolve_native.py#L115">Test source</a></p>
+                <code>tests/integration/forge/test_revolve_native.py::test_positioned_revolve_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/64e7d3a8e62d5b7e49aa8d7a3bef4e236326b175/current/step0137/examples/positioned_revolve/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/positioned_revolve/session.json">Wire trace</a>
 
 
               
@@ -3042,7 +3042,7 @@ An unnamed and untransformed revolve can be applied directly to a body with &#43
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/js/main.min.40434b07eab5db30ae4e4949dcb5d12798407999e73cb86ef67c2f4ce4849a2e.js" integrity="sha256-QENLB&#43;q12zCuTklJ3LXRJ5hAeZnnPLhu9nwvTOSEmi4="></script>
-<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.3d411311c3d11b81affcf97bd8e378aa2ee6b3188facd2f88a86109917f4b90f.js" integrity="sha256-PUETEcPRG4Gv/Pl72ON4qi7msxiPrNL4ioYQmRf0uQ8="></script>
+<script defer src="/lib.py.cad.cbpf/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/en.search.min.396db2c290c61480845aba612edc1116b607db6c3df296efa4ba9bd89a44c689.js" integrity="sha256-OW2ywpDGFICEWrphLtwRFrYH22w98pbvpLqb2JpExok="></script>
     <script defer src="/lib.py.cad.cbpf/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
