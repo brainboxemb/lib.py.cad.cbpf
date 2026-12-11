@@ -7,6 +7,7 @@ from cbpf.backend.core.references import local_owner_orientation
 from cbpf.backend.solidcraft.commands import MoveCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
 from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
+from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
@@ -424,6 +425,10 @@ class ShapeTranslator:
                     (
                         isinstance(geometry, HoleIR)
                         and isinstance(step.command, HoleCommand)
+                    )
+                    or (
+                        isinstance(geometry, EdgeModifierIR)
+                        and isinstance(step.command, EdgeModifierCommand)
                     )
                     or (
                         isinstance(geometry, BooleanIR)
