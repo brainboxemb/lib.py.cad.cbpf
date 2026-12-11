@@ -25,4 +25,14 @@ No public CAD API, runtime, test inventory, workflow, merge authorization, reuse
 3. Observe an exact full Draft-to-Ready reuse on an eligible future candidate. Do not claim end-to-end reuse solely from successful extraction.
 4. Integrate independently after S139 permanent qualification and archive completion, using the existing owner merge policy. No changes to the accepted S139 source or archive.
 
-Status: proposed internal correction; maintainer requested a quick fix on 2026-12-11.
+Status: internal correction requested by the maintainer on 2026-12-11; candidate pending full qualification.
+
+## Verification evidence
+
+Local replay of the actual S139 ZIP, SHA-256
+`992551a695b61e1362700cbce5b8ddcbc963318606b003db55cc28b32b948502`,
+confirmed the original extractor (Git blob 73b0c3e3) refuses the archive
+without writing files. The corrected extractor accepted all 5,024 files
+(115,017,079 bytes); every extracted file was compared with its ZIP entry
+and matched exactly. The new small boundary test passed locally. This is
+extraction evidence, not proof of complete Ready reuse or permanent adoption.
