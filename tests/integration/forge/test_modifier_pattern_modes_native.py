@@ -233,12 +233,16 @@ plate = plate.chamfer(
         if grouped:
             assert pattern["features"][-1] == "Rim"
         centers = _omission_centers(case, full, values)
-        _verify_station_geometry(forge, backend, native_query, modifier, values, centers)
+        _verify_station_geometry(
+            forge, backend, native_query, modifier, values, centers
+        )
         forge.save(design)
     with forge_session(output, command, "reopen-session.json") as (forge, backend):
         native_query(backend, "doc.open", {"path": str(design)})
         centers = _omission_centers(case, full, values)
-        _verify_station_geometry(forge, backend, native_query, modifier, values, centers)
+        _verify_station_geometry(
+            forge, backend, native_query, modifier, values, centers
+        )
         edits = [("count_count", 3)]
         if kind == "linear":
             edits.append(("pitch_mm", 22))
@@ -264,7 +268,9 @@ plate = plate.chamfer(
     with forge_session(output, command, "edited-session.json") as (forge, backend):
         native_query(backend, "doc.open", {"path": str(edited)})
         centers = _omission_centers(case, full, values)
-        _verify_station_geometry(forge, backend, native_query, modifier, values, centers)
+        _verify_station_geometry(
+            forge, backend, native_query, modifier, values, centers
+        )
 
 
 def _omission_centers(case, steps, values):

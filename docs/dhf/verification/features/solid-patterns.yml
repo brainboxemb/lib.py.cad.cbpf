@@ -281,3 +281,9 @@ verifications:
     method: Translate neutral feature patterns with fixed initial omission indices in all four modes.
     criteria:
       - The expected original-inclusive copy numbers agree for alignment, reversal, signed angular ordering and path travel order. The original is never excluded.
+  - id: VER-SOLPAT-SHEET-OMISSION
+    verifies: [SPEC-SOLPAT-OMISSION]
+    owner: unit.backend
+    method: Plan an ordinary rectangular sheet cut pattern with and without an omitted position.
+    criteria:
+      - The existing sheet cut pattern generates a plan on the same sheet; the omission is rejected before CAD execution.

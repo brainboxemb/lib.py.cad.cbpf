@@ -11,6 +11,7 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, Face, ShapeIR
+from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
 from cbpf.ir.sketch import (
     ContourIR,
     ContourVertexIR,
@@ -282,3 +283,44 @@ def test_pattern_omission_command_numbers(
     assert command.params[key] == "copies_count"
     if kind == "circular":
         assert command.params["angle"] == "extent_deg"
+
+
+@pytest.mark.verifies("VER-SOLPAT-SHEET-OMISSION", id="TEST-SOLPAT-SHEET-OMISSION")
+def test_sheet_feature_pattern_rejects_omission_before_execution():
+    """Given: A flat sheet and a supported applied sketch extrusion cut.
+    When: Plan the same rectangular cut pattern with and without omission.
+    Then: Preserve the supported sheet pattern and reject sheet omission.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 120),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    sketch = SketchIR(
+        "Opening", Plane.XY, (Rectangle2DIR(4, 6, (-15, -40)),), offset=2
+    )
+    cut = ShapeIR(BooleanIR(blank, ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
+    for indices in ((), ((0, 1),)):
+        pattern = ShapeIR(
+            BodyPatternIR(
+                cut,
+                "rectangular",
+                (1, 3),
+                (10, 30),
+                (1, 0, 0),
+                direction2=(0, 1, 0),
+                alignment=("start", "start"),
+                reversed=(False, False),
+                source_step=0,
+                suppress=indices,
+            )
+        )
+        if indices:
+            with pytest.raises(ForgeError, match="one standalone sheet root"):
+                ShapeTranslator().translate_shape(pattern)
+        else:
+            plan = ShapeTranslator().translate_shape(pattern)
+            assert isinstance(plan[-1].command, PatternCommand)
+            assert plan[-1].sheet_receiver
+            assert "skip" not in plan[-1].command.params
