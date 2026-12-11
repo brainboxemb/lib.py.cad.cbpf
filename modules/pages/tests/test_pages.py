@@ -92,6 +92,14 @@ def test_step_model_results_image_first(tmp_path: Path, monkeypatch) -> None:
         f"{prefix}join/session.md": "native session",
         f"{prefix}stub_join/execution.json": "{}",
         f"{prefix}unsupported_sphere/diagnostic.json": "{}",
+        f"{step}/tests/backend.xml": (
+            '<testsuite tests="3" failures="0" errors="0" skipped="1" time="1.5">'
+            '<testcase name="first_passed" time="0.5"/>'
+            '<testcase name="second_passed" time="1.0"/>'
+            '<testcase name="optional_case"><skipped message="not configured"/>'
+            "</testcase></testsuite>"
+        ),
+        f"{step}/tests/coverage.xml": '<coverage line-rate="0.925"/>',
     }
     reader = GitSource(tmp_path)
     monkeypatch.setattr(reader, "revision", lambda ref: ref)
@@ -127,6 +135,47 @@ def test_step_model_results_image_first(tmp_path: Path, monkeypatch) -> None:
     assert page.count(" — native preview]") == 2
     assert "[Diagnostic]" in page
     assert "## Raw evidence" in page
+    assert "first_passed" in page and "second_passed" in page
+    assert "from forge import Box" in page
+    assert f"tests/backend.xml ]({generator._link(build, f'{step}/tests/backend.xml')})" in page
+
+    compact = tmp_path / "compact"
+    generator._step(
+        step,
+        source,
+        build,
+        set(models),
+        set(artifacts),
+        compact,
+        section="",
+        compact_history=True,
+    )
+    summary = (compact / step / "_index.md").read_text(encoding="utf-8")
+    for title in (
+        "## Model results",
+        "### Single box",
+        "### Join",
+        "### Unsupported sphere",
+        "## Qualification checks",
+        "## Test results",
+        "### backend cases",
+        "## Raw evidence",
+    ):
+        assert title in summary
+    assert "Volume: 3700 mm³. Bodies: 1." in summary
+    assert preview in summary
+    assert "[Model source]" in summary
+    assert generator._link(source, f"{prefix}join/model.py") in summary
+    assert "from forge import Box" not in summary
+    assert "| [backend]" in summary and "| 2 | 0 | 0 | 1 | 1.500 |" in summary
+    assert f"[Complete case results]({generator._link(build, f'{step}/tests/backend.xml')})" in summary
+    assert "first_passed" not in summary and "second_passed" not in summary
+    assert "optional_case | skipped" in summary and "not configured" in summary
+    assert "Line coverage: **92.5%**" in summary
+    assert f"[Browse all {len(artifacts)} retained evidence files]" in summary
+    assert f"https://github.com/owner/repo/tree/{build}/{step}" in summary
+    assert generator._link(build, f"{step}/manifest.json") in summary
+    assert len(summary) < len(page)
 
 
 def test_step_documents_route_exact_evidence(tmp_path: Path, monkeypatch) -> None:
