@@ -22,11 +22,15 @@ def test_adapter_modifier_pattern_saved_edits(
     When: Repeat only the exact modifier, save, reopen and edit dimensions.
     Then: All four top rims regenerate; the original sharp bottom rims remain.
     """
-    _exercise_modifier_pattern(modifier, False, native_case, native_session, native_query)
+    _exercise_modifier_pattern(
+        modifier, False, native_case, native_session, native_query
+    )
 
 
 @pytest.mark.parametrize("modifier", ["chamfer", "fillet"])
-@pytest.mark.verifies("VER-SOLPAT-GROUP-RECTANGULAR", id="TEST-SOLPAT-GROUP-RECTANGULAR")
+@pytest.mark.verifies(
+    "VER-SOLPAT-GROUP-RECTANGULAR", id="TEST-SOLPAT-GROUP-RECTANGULAR"
+)
 def test_adapter_grouped_pattern_saved_edits(
     modifier, native_case, native_session, native_query
 ):
@@ -34,7 +38,9 @@ def test_adapter_grouped_pattern_saved_edits(
     When: Repeat both operations together and edit saved parameters.
     Then: One closed plate has the four exact modified bores.
     """
-    _exercise_modifier_pattern(modifier, True, native_case, native_session, native_query)
+    _exercise_modifier_pattern(
+        modifier, True, native_case, native_session, native_query
+    )
 
 
 def _exercise_modifier_pattern(

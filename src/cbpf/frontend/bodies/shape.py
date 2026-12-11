@@ -515,7 +515,9 @@ class Shape:
         feature: Feature | None = None,
     ) -> Shape:
         """Repeat the body or an applied operation along one local direction."""
-        name, step, operation_ref, operation_refs = self._pattern_source(source, feature)
+        name, step, operation_ref, operation_refs = self._pattern_source(
+            source, feature
+        )
         return self._pattern(
             BodyPatternIR(
                 self._intent,
@@ -567,7 +569,9 @@ class Shape:
             Plane.YZ: (Axis.Y, Axis.Z),
         }
         first, second = axes[plane]
-        name, step, operation_ref, operation_refs = self._pattern_source(source, feature)
+        name, step, operation_ref, operation_refs = self._pattern_source(
+            source, feature
+        )
         return self._pattern(
             BodyPatternIR(
                 self._intent,
@@ -601,7 +605,9 @@ class Shape:
         feature: Feature | None = None,
     ) -> Shape:
         """Repeat the body or an applied operation around the owner origin."""
-        name, step, operation_ref, operation_refs = self._pattern_source(source, feature)
+        name, step, operation_ref, operation_refs = self._pattern_source(
+            source, feature
+        )
         return self._pattern(
             BodyPatternIR(
                 self._intent,
@@ -647,7 +653,9 @@ class Shape:
                 "model_definition",
             )
         require_owned(self, path)
-        name, step, operation_ref, operation_refs = self._pattern_source(source, feature)
+        name, step, operation_ref, operation_refs = self._pattern_source(
+            source, feature
+        )
         intent = BodyPatternIR(
             self._intent,
             "path",

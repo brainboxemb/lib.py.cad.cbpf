@@ -56,7 +56,9 @@ def test_direct_hole_pattern_native(kind, native_case, native_query, forge_sessi
 
 @pytest.mark.parametrize("reverse", [False, True])
 @pytest.mark.verifies("VER-SOLPAT-GROUP-CIRCULAR", id="TEST-SOLPAT-GROUP-CIRCULAR")
-def test_circular_hole_and_two_chamfers(reverse, native_case, native_query, forge_session):
+def test_circular_hole_and_two_chamfers(
+    reverse, native_case, native_query, forge_session
+):
     """Given: A disc with an off-center hole and two chamfers.
     When: Repeat the three exact sources in either selection order.
     Then: All six holes have both chamfers, including after saved edits.

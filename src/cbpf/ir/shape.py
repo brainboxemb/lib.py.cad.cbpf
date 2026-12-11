@@ -920,7 +920,10 @@ class BodyPatternIR(SourceOperationIR):
         return any(
             value is not None
             for value in (
-                self.feature, self.source_step, self.operation_ref, self.operation_refs
+                self.feature,
+                self.source_step,
+                self.operation_ref,
+                self.operation_refs,
             )
         )
 
@@ -1004,7 +1007,10 @@ class BodyPatternIR(SourceOperationIR):
         if refs is None:
             return (self.feature_source(),) if self.has_feature_source else ()
         if (
-            any(v is not None for v in (self.feature, self.source_step, self.operation_ref))
+            any(
+                v is not None
+                for v in (self.feature, self.source_step, self.operation_ref)
+            )
             or not isinstance(refs, tuple)
             or len(refs) < 2
             or any(type(v) is not int or v < 0 for v in refs)

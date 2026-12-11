@@ -24,7 +24,8 @@ def plan_pattern(
 ) -> int:
     """Emit one native pattern with its exact qualified feature-source span."""
     if geometry.operation_refs is not None and geometry.kind not in (
-        "rectangular", "circular"
+        "rectangular",
+        "circular",
     ):
         raise _unqualified_pattern()
     if geometry.operation_ref is not None:
