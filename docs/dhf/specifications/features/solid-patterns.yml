@@ -26,3 +26,5 @@ specifications:
     statement: Select a sequence of distinct previously applied operations on the exact receiver. Repeat only those operations in their original timeline order regardless of selection order. Preserve existing single-source behavior and reject duplicate, ambiguous, unrelated and empty source sequences.
   - id: SPEC-SOLPAT-OMISSION
     statement: Omit selected non-original instances of a rectangular feature pattern using distinct in-range zero-based initial physical grid indices. Preserve the seed and surviving geometry, and retain omitted logical offsets after saved count changes and restoration.
+  - id: SPEC-SOLPAT-RIM
+    statement: Select the top rim of an unsuppressed named through hole with Edges.from_operation and Faces.TOP on the same receiver. Exclude unrelated holes and the outer boundary; reject missing, ambiguous or suppressed source names.

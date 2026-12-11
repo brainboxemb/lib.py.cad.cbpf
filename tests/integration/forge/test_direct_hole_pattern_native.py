@@ -455,3 +455,96 @@ def _verify_alternative_grid(forge, backend, query, kind, values):
             tuple(round(v, 6) for v in f["cone"]["apex"][:2]) for f in cones
         } == centers
         assert all(f["cone"]["apex"][2] == pytest.approx(6 - recess) for f in cones)
+
+
+@pytest.mark.verifies("VER-SOLPAT-RIM-EDIT", id="TEST-SOLPAT-RIM-EDIT")
+def test_semantic_hole_rim_group_saved_edits(native_case, native_query, forge_session):
+    """Given: A named hole and an unrelated bore on a parameterized plate.
+    When: Select the named hole's top rim and repeat the two operations.
+    Then: Only the four intended bores have a bevel through saved edits.
+    """
+    output, command = native_case("semantic_hole_rim_group")
+    source = """
+from cbpf import Anchor, Box, Edges, Faces, Hole, feature
+
+diameter_mm = 6
+thickness_mm = 8
+pitch_mm = 20
+bevel_mm = 0.5
+station_mm = -10
+
+plate = Box(100, 80, thickness_mm, anchor=Anchor.BOTTOM, name="Plate")
+hole = Hole(d=diameter_mm).on(plate.top, x=station_mm, y=-10)
+with feature("Bore"):
+    plate = plate + hole
+plate = plate + Hole(d=4).on(plate.top, x=35, y=25)
+beveled = plate.chamfer(
+    bevel_mm, edges=Edges.from_operation("Bore", faces=(Faces.TOP,)), name="Bevel"
+)
+plate = beveled.rectangular_pattern([hole, beveled], count=(2, 2), spacing=pitch_mm)
+"""
+    design = output / "model.sc"
+    values = {"diameter_mm": 6, "thickness_mm": 8, "pitch_mm": 20,
+              "bevel_mm": 0.5, "station_mm": -10}
+    with forge_session(output, command) as (forge, backend):
+        forge.execute(forge.load_model(source, filename="semantic_rim.py"))
+        commands = [c.to_dict() for c in backend.last_commands]
+        (bevel,) = [c for c in commands if c["command"] == "solid.chamfer"]
+        assert len(bevel["params"]["edges"]) == 1
+        (pattern,) = [
+            c for c in commands if c["command"] == "solid.pattern.rectangular"
+        ]
+        assert len(pattern["params"]["features"]) == 2
+        _verify_semantic_rim(forge, backend, native_query, values)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_semantic_rim(forge, backend, native_query, values)
+        for name, value in (
+            ("station_mm", -12),
+            ("diameter_mm", 7),
+            ("thickness_mm", 10),
+            ("pitch_mm", 22),
+            ("bevel_mm", 0.7),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == [], (name, value, edit)
+            values[name] = value
+            _verify_semantic_rim(forge, backend, native_query, values)
+        forge.save(output / "edited.sc")
+
+
+def _verify_semantic_rim(forge, backend, query, values):
+    h = values["thickness_mm"]
+    r = values["diameter_mm"] / 2
+    c = values["bevel_mm"]
+    pitch = values["pitch_mm"]
+    x = values["station_mm"]
+    centers = {(x + i * pitch, -10 + j * pitch) for i in range(2) for j in range(2)}
+    (body,) = forge.measure()
+    assert body.closed and body.name == "Plate"
+    assert body.minimum == pytest.approx((-50, -40, 0))
+    assert body.maximum == pytest.approx((50, 40, h))
+    removal = math.pi * r**2 * h + math.pi * c**2 * (r + c / 3)
+    assert body.volume_mm3 == pytest.approx(
+        100 * 80 * h - 4 * removal - math.pi * 4 * h, abs=1e-4, rel=0
+    )
+    faces = query(backend, "model.faces", {"body": body.name})["faces"]
+    bores = [f for f in faces if f.get("cylinder")]
+    assert len(bores) == 5
+    for bore in bores:
+        cylinder = bore["cylinder"]
+        center = tuple(round(v, 6) for v in cylinder["origin"][:2])
+        if center == (35, 25):
+            assert cylinder["radius"] == pytest.approx(2)
+            assert bore["area"] == pytest.approx(4 * math.pi * h)
+        else:
+            assert center in centers
+            assert cylinder["radius"] == pytest.approx(r)
+            assert bore["area"] == pytest.approx(2 * math.pi * r * (h - c))
+    cones = [f for f in faces if f.get("cone")]
+    assert len(cones) == 4
+    assert {tuple(round(v, 6) for v in f["cone"]["apex"][:2]) for f in cones} == centers
+    assert all(f["cone"]["apex"][2] == pytest.approx(h - r - c) for f in cones)

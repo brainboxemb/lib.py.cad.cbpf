@@ -68,6 +68,14 @@ usage:
       body = Box(60, 40, 24).chamfer(4, edges=FRONT + RIGHT, name="outer_corner")
       model = body.chamfer(0.5, edges=Edges.from_operation("outer_corner", faces=(Faces.TOP,)))
 
+  - description: Select only the top rim of a named through hole, not the outer plate edges or other holes.
+    code: |
+      from cbpf import Box, Edges, Faces, Hole, feature
+      plate = Box(80, 60, 10)
+      with feature("Bore"):
+          plate = plate + Hole(d=8).on(plate.top)
+      model = plate.chamfer(0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,)))
+
   - description: Select the shared edge between a named chamfer and the surviving side face of a profile segment. Both names must identify adjacent geometry on the same body; stale or ambiguous names are rejected.
     code: |
       from cbpf import Edges, Polygon2D

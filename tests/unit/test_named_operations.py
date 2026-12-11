@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf import FRONT, RIGHT, Box, Edges, Faces, ForgeError, Polygon2D
+from cbpf import FRONT, RIGHT, Box, Edges, Faces, ForgeError, Hole, Polygon2D, feature
 from cbpf.backend.solidcraft.edges import (
     generated_faces,
     select_operation_edges,
@@ -149,3 +149,38 @@ def test_named_profile_single_extent_preserves_solid_contract(sides, expected):
     model = body.chamfer(1, edges=Edges.from_profile("a", sides=sides))
     plan = ShapeTranslator().translate(ModelIR((model.to_ir(),)))
     assert tuple(pick.extent for pick in plan[-1].named_picks) == expected
+
+
+def test_named_hole_cap_binds_the_exact_prior_cut():
+    """Given: A named hole followed by an unrelated hole on one plate.
+    When: Select only the top boundary of the named hole.
+    Then: Bind the first hole's plan index, not the last cut or the plate.
+    """
+    base = Box(80, 60, 10)
+    with feature("Bore"):
+        plate = base + Hole(d=8).on(base.top, x=-15)
+    plate = plate + Hole(d=6).on(plate.top, x=15)
+    model = plate.chamfer(0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,)))
+    plan = ShapeTranslator().translate(ModelIR((model.to_ir(),)))
+    assert plan[-1].operation_sources == (1,)
+    assert plan[1].named_feature == "Bore"
+    assert plan[2].named_feature is None
+
+
+def test_suppressed_and_ambiguous_named_holes_are_rejected():
+    """Given: A suppressed hole and a plate with two equally named holes.
+    When: Select a rim by either unavailable or ambiguous name.
+    Then: Reject the selector before backend execution.
+    """
+    base = Box(80, 60, 10)
+    selector = Edges.from_operation("Bore", faces=(Faces.TOP,))
+    with feature("Bore", suppressed=True):
+        suppressed = base + Hole(d=8).on(base.top)
+    with pytest.raises(ForgeError, match="receiver history"):
+        suppressed.chamfer(0.5, edges=selector)
+    with feature("Bore"):
+        first = base + Hole(d=8).on(base.top, x=-15)
+    with feature("Bore"):
+        second = first + Hole(d=6).on(first.top, x=15)
+    with pytest.raises(ForgeError, match="receiver history"):
+        second.chamfer(0.5, edges=selector)

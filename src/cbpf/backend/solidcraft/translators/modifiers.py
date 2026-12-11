@@ -199,7 +199,13 @@ def _operation_source(context: PlanContext, source: int, name: str) -> int:
     while True:
         step = context.step(source)
         command = step.command
-        if isinstance(command, EdgeModifierCommand) and command.name == name:
+        if (
+            isinstance(command, EdgeModifierCommand) and command.name == name
+        ) or (
+            isinstance(command, HoleCommand)
+            and step.named_feature == name
+            and not step.feature_suppressed
+        ):
             matches.append(source)
         if (
             not isinstance(

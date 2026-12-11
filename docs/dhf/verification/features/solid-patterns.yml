@@ -237,3 +237,10 @@ verifications:
       - One closed receiver has four exact bore centers, independent volume, cylindrical wall areas and unchanged bounds.
       - Countersink cones occur only at the four expected stations, with independently derived apex heights and adjustable recess size.
       - One target-bound native seed and one feature pattern are used, not separate bodies or combines.
+  - id: VER-SOLPAT-RIM-EDIT
+    verifies: [SPEC-SOLPAT-RIM, BKS-SC-SOLPAT-RIM, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Select a named hole's top rim in the presence of an unrelated hole, then repeat the hole and bevel and edit saved parameters.
+    criteria:
+      - Exactly one seed rim is selected; four beveled bores and one unchanged unrelated bore have exact positions, radii, surface areas and independent volume.
+      - Saved placement, diameter, thickness, pitch and bevel edits preserve the selected rim geometry and outside bounds.

@@ -273,6 +273,12 @@ class ShapeIR:
         while True:
             if current.operation_name is not None:
                 names.append(current.operation_name)
+            elif (
+                isinstance(current.geometry, HoleIR)
+                and current.feature_name is not None
+                and not current.feature_suppressed
+            ):
+                names.append(current.feature_name)
             lineage = lineage_of(current)
             if lineage is None or lineage.continuity is Continuity.BOUNDARY:
                 return tuple(names)
