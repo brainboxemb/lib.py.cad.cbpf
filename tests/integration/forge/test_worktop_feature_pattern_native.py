@@ -132,9 +132,7 @@ def _verify_worktop(forge, backend, query, values):
         assert cap["centroid"][2] == pytest.approx(h / 2)
     cones = [f for f in faces if f.get("cone")]
     assert len(cones) == 51
-    assert {
-        tuple(round(v, 6) for v in f["cone"]["apex"][:2]) for f in cones
-    } == centers
+    assert {tuple(round(v, 6) for v in f["cone"]["apex"][:2]) for f in cones} == centers
     for cone in cones:
         assert cone["cone"]["apex"][2] == pytest.approx(h - r - c)
         assert cone["area"] == pytest.approx(math.pi * (2 * r + c) * c * math.sqrt(2))
