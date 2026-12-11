@@ -181,3 +181,11 @@ verifications:
     method: Plan a rectangular pattern of an exact applied fillet or chamfer after a cut grid.
     criteria:
       - The single selected feature is the immediate modifier command, not the preceding cut, its pattern or the whole body.
+  - id: VER-SOLPAT-MODIFIER-EDIT
+    verifies: [SPEC-SOLPAT-MODIFIER, BKS-SC-SOLPAT-MODIFIER, SPEC-SOLPAT-EDIT]
+    owner: integration.backend.solidcraft
+    method: Repeat a top rim chamfer or fillet on four existing circular holes and edit the saved thickness, diameter, pitches and modifier size.
+    criteria:
+      - One closed plate retains the four exact bore stations, independent analytic volume, four modified top rims, sharp lower rims and unchanged outside bounds.
+      - One hole, one modifier and two feature patterns are observed; the second pattern selects only the modifier, not the hole or body.
+      - All saved edits, restoration and reopen agree with the independent geometry.
