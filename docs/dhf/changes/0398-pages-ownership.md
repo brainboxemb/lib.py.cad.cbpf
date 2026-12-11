@@ -305,3 +305,16 @@ in this change: they are not required dependencies of the current render
 or trusted publication stages, and removal before the coordinated MAIN
 promotion would create an unnecessary compatibility risk. Review removal
 as a bounded follow-up after the current independent pipeline is promoted.
+
+## Eighteenth bounded implementation slice — historical example inputs
+
+Move the historical model inventory, source-to-artifact association and
+exact source/report reads out of the Markdown writer into the existing
+example_artifacts input owner. Return ordered records containing case,
+source path, source code, artifact paths and observed verification data.
+Preserve the current preview-first/root-first ordering, historical layouts,
+stub association, unqualified source output and evidence paths. Keep
+presentation labels and Markdown in the content writer. Do not expand
+the supported historical artifact naming convention in this refactor.
+Retain history and model-result rendering tests and add direct inventory
+coverage with an arbitrary declared alias and source-only results.
