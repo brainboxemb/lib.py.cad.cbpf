@@ -13,6 +13,10 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+### Dependencies and compatibility
+
+- **Changed:** License project-owned CBPF source and documentation under MIT. The Python distribution includes the license notice; external CAD backends retain their own license terms.
+
 ### Documentation
 
 - **Added:** Record changes to the API, CAD behavior and compatibility for each numbered step. New
