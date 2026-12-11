@@ -1,0 +1,21 @@
+title: Slot profiles
+api:
+  - primitives2d.slot-arc-center
+  - primitives2d.slot-center-to-center
+  - primitives2d.slot-overall
+  - primitives2d.slot-center-point
+specifications:
+  - id: SPEC-SLOT-CURVED-WIDTH
+    title: Constant width of a curved profile
+    statement: >-
+      A curved slot has the specified full width along its centerline.
+      With a parameter-driven centerline radius, a fixed width remains
+      unchanged when the radius changes within the valid geometric range.
+      The closed profile may be extruded as material or used to remove material.
+  - id: SPEC-SLOT-STRAIGHT-EDIT
+    title: Editable straight profile points
+    statement: >-
+      The specified cap centers, overall ends or midpoint and cap center
+      define the slot according to the selected constructor. Each authored
+      parameter-driven point follows its expressions independently while
+      a fixed point retains its coordinates and the specified width is preserved.

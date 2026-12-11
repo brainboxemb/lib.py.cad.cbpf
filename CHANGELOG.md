@@ -14,6 +14,20 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+- Fixed curved-slot width after parameter-driven radius edits. Straight-slot
+  defining points can change direction independently, including mixed fixed
+  and editable points, with the three size conventions and width retained.
+- Regular polygons support parameter-driven center coordinates while retaining
+  their size convention and orientation after saved edits.
+- Standard drawing views inherit the selected front occurrence without a
+  redundant isometric source assignment.
+
+- SolidCraft runtime candidate upgraded to 0.61.0. Existing modeling signatures are retained.
+  New full drawing title blocks include the units; a standard isometric
+  view inherits an explicitly set tangent-edge preference from its linked
+  front view when its own setting is omitted. Existing saved-file
+  compatibility with earlier SolidCraft versions is not guaranteed.
+
 ## [0.1.0] - 2026-12-11
 
 First packaged release of CBPF, based on the qualified S0137 milestone.

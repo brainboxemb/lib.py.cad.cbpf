@@ -729,3 +729,34 @@ def test_invalid_active_root_order_is_rejected_before_execution(tmp_path):
         tmp_path / "runtime",
     )
     assert [c.name for c in checks][-2:] == ["runtime_health", "backend"]
+
+
+def test_backend_only_validates_composition_before_runtime(tmp_path, monkeypatch):
+    manifest = tmp_path / "tests/composition.yml"
+    manifest.parent.mkdir()
+    manifest.touch()
+    checks = build_checks(
+        tmp_path,
+        tmp_path,
+        tmp_path / "output",
+        ["backend"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+    )
+    names = [check.name for check in checks]
+    assert names.index("composition_contract") < names.index("runtime_health")
+    runner = CheckRunner("continue-on-error", tmp_path, dict(os.environ))
+
+    def execute(check):
+        assert check.name not in {"runtime_health", "backend"}
+        return CheckResult(
+            "failed" if check.name == "composition_contract" else "passed"
+        )
+
+    monkeypatch.setattr(runner, "_execute", execute)
+    results = runner.run(checks)
+    assert results["composition_contract"].status == "failed"
+    assert results["runtime_health"].status == "blocked"
+    assert results["backend"].status == "blocked"
