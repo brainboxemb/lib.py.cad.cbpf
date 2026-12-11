@@ -79,7 +79,13 @@ def test_hosting_capacity_counts_every_published_path():
 
 
 def _file(path, size):
-    return {"path": path, "type": "blob", "mode": "100644", "sha": "b" * 40, "size": size}
+    return {
+        "path": path,
+        "type": "blob",
+        "mode": "100644",
+        "sha": "b" * 40,
+        "size": size,
+    }
 
 
 def _tree(size):
