@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Test architecture – CBPF</title>
   <meta name="description" content="Developer documentation · Authoritative source
-Guidance revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437.
+Guidance revision: eaea743cd1e55a095b2f8c6c9b2493060ac79316.
 The purpose of a test is to establish a specific engineering fact, not to exercise as much code as possible. Use the smallest boundary that can prove the required behavior. A test is useful only when its input, action, independent expectation and result can be understood.
 For CI execution, selection and publication, see the development workflow. For the relationship between specifications, tests and observed results, see traceability." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/guides/testing/" itemprop="url" />
 
@@ -21,7 +21,7 @@ For CI execution, selection and publication, see the development workflow. For t
     
       Developer documentation · Authoritative source
 
-Guidance revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437.
+Guidance revision: eaea743cd1e55a095b2f8c6c9b2493060ac79316.
 
 
 
@@ -62,14 +62,14 @@ see traceability.
 
 	<meta itemprop="name" content="Test architecture">
 	<meta itemprop="description" content="Developer documentation · Authoritative source
-Guidance revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437.
+Guidance revision: eaea743cd1e55a095b2f8c6c9b2493060ac79316.
 The purpose of a test is to establish a specific engineering fact, not to exercise as much code as possible. Use the smallest boundary that can prove the required behavior. A test is useful only when its input, action, independent expectation and result can be understood.
 For CI execution, selection and publication, see the development workflow. For the relationship between specifications, tests and observed results, see traceability.">
 	<meta itemprop="wordCount" content="1619">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Test architecture">
 	<meta name="twitter:description" content="Developer documentation · Authoritative source
-Guidance revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437.
+Guidance revision: eaea743cd1e55a095b2f8c6c9b2493060ac79316.
 The purpose of a test is to establish a specific engineering fact, not to exercise as much code as possible. Use the smallest boundary that can prove the required behavior. A test is useful only when its input, action, independent expectation and result can be understood.
 For CI execution, selection and publication, see the development workflow. For the relationship between specifications, tests and observed results, see traceability.">
 
@@ -639,9 +639,9 @@ For CI execution, selection and publication, see the development workflow. For t
           
           
 
-<p><a href="../../">Developer documentation</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/docs/dhf/architecture/testing.md">Authoritative source</a></p>
+<p><a href="../../">Developer documentation</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eaea743cd1e55a095b2f8c6c9b2493060ac79316/docs/dhf/architecture/testing.md">Authoritative source</a></p>
 
-<p>Guidance revision: <code>fe15634f097e096fe3dd83fd51c3e8608ae1b437</code>.</p>
+<p>Guidance revision: <code>eaea743cd1e55a095b2f8c6c9b2493060ac79316</code>.</p>
 
 
 
@@ -808,7 +808,7 @@ facts, not three interchangeable tests of the same volume.</p>
   </button>
 </div>
 </div>
-<p>The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/tests/qualification.yml" target="_blank" rel="noopener">qualification inventory</a> assigns every
+<p>The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eaea743cd1e55a095b2f8c6c9b2493060ac79316/tests/qualification.yml" target="_blank" rel="noopener">qualification inventory</a> assigns every
 CAD module to exactly one scope: primary, Extended or retired. The legacy
 list identifies modules whose ownership has not yet been reviewed. Legacy
 does not mean disabled; primary legacy cases still execute. Module
@@ -818,15 +818,15 @@ tests <code>tests/integration/test_docs.py</code> and <code>tests/integration/te
 are selected separately by the documentation qualification stages; they are
 not part of ordinary source integration. Their fixed paths are part of the
 current runner contract.</p>
-<p>The shared <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/tests/conftest.py" target="_blank" rel="noopener">pytest fixtures</a> own model workspaces,
+<p>The shared <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eaea743cd1e55a095b2f8c6c9b2493060ac79316/tests/conftest.py" target="_blank" rel="noopener">pytest fixtures</a> own model workspaces,
 SolidCraft session lifetimes, explicit command queries and evidence writing.
 Source-only tests do not request the runtime batch. A CAD test requesting a
 workspace activates the worker&rsquo;s runtime batch; each ordinary session opens
 and closes its own adapter and writes its observed trace. Only tests that
 explicitly request a persistent build or verify role share a session, and
 that session must pass the existing empty-model reset before use. The
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/fe15634f097e096fe3dd83fd51c3e8608ae1b437/tests/fixtures" target="_blank" rel="noopener">fixture inputs</a> are not executable test modules.
-The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/tests/tube_geometry.py" target="_blank" rel="noopener">Tube volume calculation</a> remains an
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/eaea743cd1e55a095b2f8c6c9b2493060ac79316/tests/fixtures" target="_blank" rel="noopener">fixture inputs</a> are not executable test modules.
+The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eaea743cd1e55a095b2f8c6c9b2493060ac79316/tests/tube_geometry.py" target="_blank" rel="noopener">Tube volume calculation</a> remains an
 independent expectation for the preserved retired Tube tests, not an active
 primary test or a product geometry implementation.</p>
 <table>
@@ -842,19 +842,19 @@ primary test or a product geometry implementation.</p>
 					<td>Which concrete cases exist?</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/ci.yml" target="_blank" rel="noopener">ci.yml</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eaea743cd1e55a095b2f8c6c9b2493060ac79316/ci.yml" target="_blank" rel="noopener">ci.yml</a></td>
 					<td>Which layers must pass?</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/tests/qualification.yml" target="_blank" rel="noopener">qualification.yml</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eaea743cd1e55a095b2f8c6c9b2493060ac79316/tests/qualification.yml" target="_blank" rel="noopener">qualification.yml</a></td>
 					<td>Which CAD cases belong to each scope?</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/build.yml" target="_blank" rel="noopener">build.yml</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eaea743cd1e55a095b2f8c6c9b2493060ac79316/build.yml" target="_blank" rel="noopener">build.yml</a></td>
 					<td>Which cases are requested for temporary feedback?</td>
 			</tr>
 			<tr>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/docs/dhf/verification/authoring.md" target="_blank" rel="noopener">Verification criteria</a> and <code>pytest.mark.verifies</code></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eaea743cd1e55a095b2f8c6c9b2493060ac79316/docs/dhf/verification/authoring.md" target="_blank" rel="noopener">Verification criteria</a> and <code>pytest.mark.verifies</code></td>
 					<td>What does this test claim to prove?</td>
 			</tr>
 			<tr>
@@ -878,9 +878,9 @@ or serialize evidence. It must not hide an unrelated assertion or become
 a second implementation of the operation under test. Prefer direct
 expressions over generic test frameworks. Parameterize genuinely identical
 behavior with distinct inputs; give ambiguous cases readable IDs.</p>
-<p>The actual <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/tests/integration/backend/solidcraft/test_adapter_box.py" target="_blank" rel="noopener">Box geometry test</a>
+<p>The actual <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eaea743cd1e55a095b2f8c6c9b2493060ac79316/tests/integration/backend/solidcraft/test_adapter_box.py" target="_blank" rel="noopener">Box geometry test</a>
 demonstrates the adapter boundary. Its criterion is
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/docs/dhf/verification/primitives3d/box.yml" target="_blank" rel="noopener">VER-BOX-NATIVE-GEOMETRY</a>.</p>
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eaea743cd1e55a095b2f8c6c9b2493060ac79316/docs/dhf/verification/primitives3d/box.yml" target="_blank" rel="noopener">VER-BOX-NATIVE-GEOMETRY</a>.</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 
 <div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="nd">@pytest.mark.verifies</span><span class="p">(</span><span class="s2">&#34;VER-BOX-NATIVE-GEOMETRY&#34;</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">&#34;TEST-BOX-NATIVE-GEOMETRY&#34;</span><span class="p">)</span>
@@ -956,7 +956,7 @@ second test registry.</p>
 			</tr>
 	</tbody>
 </table>
-<p>The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/fe15634f097e096fe3dd83fd51c3e8608ae1b437/docs/dhf/verification" target="_blank" rel="noopener">verification sources</a> own detailed methods and
+<p>The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/eaea743cd1e55a095b2f8c6c9b2493060ac79316/docs/dhf/verification" target="_blank" rel="noopener">verification sources</a> own detailed methods and
 acceptance values. A test without a declared relationship is not proof of
 an identified VER merely because it passed. A test with a relationship
 still needs review of its assertions. Never add links just to increase
@@ -978,7 +978,7 @@ The percentage is neither a count of verification criteria nor proof that
 executed lines are correct.</p>
 <p>The static review validates module responsibility, ordered Given/When/Then
 descriptions and direct import boundaries in owned test directories.
-The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/modules/verification/src/forge_dev_tools/test_layout.py" target="_blank" rel="noopener">test layout implementation</a>
+The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eaea743cd1e55a095b2f8c6c9b2493060ac79316/modules/verification/src/forge_dev_tools/test_layout.py" target="_blank" rel="noopener">test layout implementation</a>
 writes <code>tests/review-inventory.json</code> with source location, owner, scope,
 function description and documentation status. Legacy files remain visible.</p>
 <p>This check cannot establish whether the description is meaningful, the
@@ -1103,7 +1103,7 @@ See <a href="../traceability/">traceability</a> for what the published evidence 
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.57b07ce0c2a72972733c94f31fd7f6d1cf39fbd9f8ee68d01a00bf9b70e280fa.js" integrity="sha256-V7B84MKnKXJzPJTzH9f20c85&#43;9n47mjQGgC/m3DigPo="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.4da2141cd8a910168ceef4f769d9c46a3ca93e149fc92fde80a1085f4f85ddde.js" integrity="sha256-TaIUHNipEBaM7vT3adnEajypPhSfyS/egKEIX0&#43;F3d4="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script><script defer src="/lib.py.cad.cbpf/dev/js/mermaid.min.9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820.js" integrity="sha256-m1KT/UuT7oQQENEIkUfFhdKimn&#43;WBQcNKg2NPDL5CCA=" crossorigin="anonymous"></script><script>
   document.addEventListener("DOMContentLoaded", () => {
     

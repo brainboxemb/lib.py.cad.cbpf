@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Configuration and Presentation – CBPF</title>
   <meta name="description" content="Define model variants and assign material or appearance without changing the meaning of the underlying geometry. For signatures, see the API reference. The verification matrix lists all obligations.
-Source and qualification · step0139 passed
+Source and qualification · step0139 passed (stale)
 Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
 Contents Model configurations Body and component material and appearance Model configurations Use one parametric model for multiple sizes or options. A configuration is a named set of parameter values and feature states, not a second body. Detailed family reference
 Create two sizes of the same plate Define the length once, build the plate, then attach the size table to the completed body. Medium is the initially active row. from cbpf import Box, Parameter size_mm = Parameter(&#34;size_mm&#34;, 80) model = Box(size_mm, 20, 4) model.configure( active=&#34;Medium&#34;, columns=(size_mm,), rows={&#34;Medium&#34;: (80,), &#34;Small&#34;: (60,)} ) Select Small to change the length without changing the model script. In SolidCraft the saved document retains the native table; reopening it allows selecting another row. The same mechanism supports named cut suppression and independent parameter drives, as described below. Medium — SolidCraft capture Small — SolidCraft capture Captures may use different view scales.
@@ -205,7 +205,7 @@ The verification matrix lists all obligations.
 
   Source and qualification · step0139
   
-    passed
+    passed (stale)
     Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
     
   
@@ -2226,7 +2226,7 @@ tests/integration/source/test_configuration_source.py::test_creation_feature_rej
 
 	<meta itemprop="name" content="Configuration and Presentation">
 	<meta itemprop="description" content="Define model variants and assign material or appearance without changing the meaning of the underlying geometry. For signatures, see the API reference. The verification matrix lists all obligations.
-Source and qualification · step0139 passed
+Source and qualification · step0139 passed (stale)
 Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
 Contents Model configurations Body and component material and appearance Model configurations Use one parametric model for multiple sizes or options. A configuration is a named set of parameter values and feature states, not a second body. Detailed family reference
 Create two sizes of the same plate Define the length once, build the plate, then attach the size table to the completed body. Medium is the initially active row. from cbpf import Box, Parameter size_mm = Parameter(&#34;size_mm&#34;, 80) model = Box(size_mm, 20, 4) model.configure( active=&#34;Medium&#34;, columns=(size_mm,), rows={&#34;Medium&#34;: (80,), &#34;Small&#34;: (60,)} ) Select Small to change the length without changing the model script. In SolidCraft the saved document retains the native table; reopening it allows selecting another row. The same mechanism supports named cut suppression and independent parameter drives, as described below. Medium — SolidCraft capture Small — SolidCraft capture Captures may use different view scales.
@@ -2403,11 +2403,11 @@ Front, Rear, Both and None contain 2, 2, 3 and 1 closed bodies with exact positi
 Owner: integration.forge
 Verifies: SPEC-CONFIG-COMPONENT-BOX BKS-SC-CONFIG-COMPONENT-BOX TEST-CONFIG-PUBLIC-COMPONENT-BOX
 tests/integration/forge/test_configuration_native.py::test_public_optional_display_components — passed · Report · Wire trace · Wire trace">
-	<meta itemprop="wordCount" content="5224">
+	<meta itemprop="wordCount" content="5225">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Configuration and Presentation">
 	<meta name="twitter:description" content="Define model variants and assign material or appearance without changing the meaning of the underlying geometry. For signatures, see the API reference. The verification matrix lists all obligations.
-Source and qualification · step0139 passed
+Source and qualification · step0139 passed (stale)
 Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
 Contents Model configurations Body and component material and appearance Model configurations Use one parametric model for multiple sizes or options. A configuration is a named set of parameter values and feature states, not a second body. Detailed family reference
 Create two sizes of the same plate Define the length once, build the plate, then attach the size table to the completed body. Medium is the initially active row. from cbpf import Box, Parameter size_mm = Parameter(&#34;size_mm&#34;, 80) model = Box(size_mm, 20, 4) model.configure( active=&#34;Medium&#34;, columns=(size_mm,), rows={&#34;Medium&#34;: (80,), &#34;Small&#34;: (60,)} ) Select Small to change the length without changing the model script. In SolidCraft the saved document retains the native table; reopening it allows selecting another row. The same mechanism supports named cut suppression and independent parameter drives, as described below. Medium — SolidCraft capture Small — SolidCraft capture Captures may use different view scales.
@@ -3175,7 +3175,7 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
 <details class="forge-details">
   <summary>Source and qualification · step0139</summary>
   <div class="forge-details-body">
-    <p>passed</p>
+    <p>passed (stale)</p>
     <p>Source revision: <code>fe15634f097e096fe3dd83fd51c3e8608ae1b437</code></p>
     
   </div>
@@ -7022,7 +7022,7 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.57b07ce0c2a72972733c94f31fd7f6d1cf39fbd9f8ee68d01a00bf9b70e280fa.js" integrity="sha256-V7B84MKnKXJzPJTzH9f20c85&#43;9n47mjQGgC/m3DigPo="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.4da2141cd8a910168ceef4f769d9c46a3ca93e149fc92fde80a1085f4f85ddde.js" integrity="sha256-TaIUHNipEBaM7vT3adnEajypPhSfyS/egKEIX0&#43;F3d4="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
