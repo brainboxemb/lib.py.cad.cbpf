@@ -148,7 +148,9 @@ html.dark .forge-status-failed { background: #4c2226; color: #ffb9b9; }
   outline: 2px solid var(--cad-accent); outline-offset: 2px;
 }
 .forge-contract-anchor { font-weight: 600; scroll-margin-top: 5rem; }
-.forge-record-body { scroll-margin-top: 5rem; }
+div.forge-contract-anchor { font-weight: normal; }
+/* Leave room for the disclosure summary above a targeted record body. */
+.forge-record-body { scroll-margin-top: 8rem; }
 @media (max-width: 860px) {
   .forge-size-example { grid-template-columns: 1fr; gap: .75rem; }
   .forge-size-figure svg { max-height: 200px; }

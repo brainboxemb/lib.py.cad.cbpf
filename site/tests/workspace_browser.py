@@ -255,13 +255,23 @@ def _check_specification_navigation(page, url: str, output: Path) -> None:
         spec = page.locator("#spec-joinedge-intent")
         record = page.locator("#ver-joinedge-native-fillet")
         expect(spec).to_be_visible()
+        if name == "chapter":
+            expect(spec.locator("p").nth(1)).to_have_css("font-weight", "400")
+            expect(spec.locator("strong").first).to_have_css("font-weight", "700")
         expect(record).to_have_count(1)
         link = page.locator('a[href="#ver-joinedge-native-fillet"]').first
         expect(link).to_be_visible()
         link.click()
         expect(record).to_be_visible()
         assert page.evaluate("location.hash") == "#ver-joinedge-native-fillet"
-        expect(record.locator("xpath=..")).to_have_js_property("open", True)
+        disclosure = record.locator("xpath=..")
+        expect(disclosure).to_have_js_property("open", True)
+        summary = disclosure.locator("summary")
+        navbar = page.locator("nav.hextra-max-navbar-width")
+        expect(summary).to_be_in_viewport()
+        assert summary.bounding_box()["y"] >= (
+            navbar.bounding_box()["y"] + navbar.bounding_box()["height"]
+        )
         expect(record.get_by_text("Acceptance criteria", exact=True)).to_be_visible()
         expect(
             record.get_by_text("100 × h + 520 + 2 × (1 - pi/4) × 0.8^2 × 16")
