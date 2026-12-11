@@ -1,0 +1,320 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.61.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0139/native-workers/worker-3/examples/curved_slot_literal_width/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 2,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0139/native-workers/worker-3/examples/curved_slot_literal_width/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"a\": 0,\n      \"b\": 2,\n      \"id\": \"k1\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 1,\n      \"b\": 2,\n      \"id\": \"k2\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 3,\n      \"id\": \"k3\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 1,\n      \"b\": 3,\n      \"id\": \"k4\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"c\": 4,\n      \"id\": \"k5\",\n      \"name\": \"Coincident\",\n      \"p\": 4,\n      \"type\": \"point_on_curve\"\n    },\n    {\n      \"a\": 5,\n      \"b\": 6,\n      \"id\": \"k6\",\n      \"name\": \"Equal\",\n      \"type\": \"equal\"\n    },\n    {\n      \"c\": 4,\n      \"expression\": \"(((tube_d_mm - interference_mm) + 2 mm) / 2)\",\n      \"id\": \"k7\",\n      \"name\": \"RadialDimension\",\n      \"param\": \"d1\",\n      \"type\": \"radius\",\n      \"value\": 5.8\n    },\n    {\n      \"c\": 4,\n      \"expression\": \"270\",\n      \"id\": \"k8\",\n      \"name\": \"AngularDimension\",\n      \"param\": \"d2\",\n      \"type\": \"arc_sweep\",\n      \"value\": 4.71238898038469\n    },\n    {\n      \"c\": 2,\n      \"expression\": \"2\",\n      \"id\": \"k9\",\n      \"name\": \"DiameterDimension\",\n      \"param\": \"d3\",\n      \"type\": \"diameter\",\n      \"value\": 2.0\n    },\n    {\n      \"c\": 7,\n      \"id\": \"k10\",\n      \"name\": \"Coincident\",\n      \"p\": 1,\n      \"type\": \"point_on_curve\"\n    },\n    {\n      \"c\": 8,\n      \"id\": \"k11\",\n      \"name\": \"Coincident\",\n      \"p\": 1,\n      \"type\": \"point_on_curve\"\n    },\n    {\n      \"c\": 8,\n      \"id\": \"k12\",\n      \"name\": \"Coincident\",\n      \"p\": 2,\n      \"type\": \"point_on_curve\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"center\": \"p1\",\n      \"center_at\": [\n        0.0,\n        0.0\n      ],\n      \"construction\": false,\n      \"end\": \"p7\",\n      \"end_at\": [\n        -1.2491397351303002e-15,\n        -6.8\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a1\",\n      \"radius\": 6.8,\n      \"start\": \"p5\",\n      \"start_at\": [\n        6.8,\n        0.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p1\",\n      \"center_at\": [\n        0.0,\n        0.0\n      ],\n      \"construction\": false,\n      \"end\": \"p8\",\n      \"end_at\": [\n        -8.817456953860942e-16,\n        -4.8\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a2\",\n      \"radius\": 4.8,\n      \"start\": \"p6\",\n      \"start_at\": [\n        4.8,\n        0.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p3\",\n      \"center_at\": [\n        -1.0654427152581972e-15,\n        -5.8\n      ],\n      \"construction\": false,\n      \"end\": \"p8\",\n      \"end_at\": [\n        -8.817456953860942e-16,\n        -4.8\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a3\",\n      \"radius\": 1.0,\n      \"start\": \"p7\",\n      \"start_at\": [\n        -1.2491397351303002e-15,\n        -6.8\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p2\",\n      \"center_at\": [\n        5.8,\n        0.0\n      ],\n      \"construction\": false,\n      \"end\": \"p5\",\n      \"end_at\": [\n        6.8,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a4\",\n      \"radius\": 1.0,\n      \"start\": \"p6\",\n      \"start_at\": [\n        4.8,\n        0.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p1\",\n      \"center_at\": [\n        0.0,\n        0.0\n      ],\n      \"construction\": true,\n      \"end\": \"p3\",\n      \"end_at\": [\n        -1.0654427152581972e-15,\n        -5.8\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a5\",\n      \"radius\": 5.8,\n      \"start\": \"p2\",\n      \"start_at\": [\n        5.8,\n        0.0\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": true,\n      \"end\": \"p2\",\n      \"end_at\": [\n        5.8,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l1\",\n      \"start\": \"p4\",\n      \"start_at\": [\n        -4.1012193308819755,\n        4.1012193308819755\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": true,\n      \"end\": \"p3\",\n      \"end_at\": [\n        -1.0654427152581972e-15,\n        -5.8\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l2\",\n      \"start\": \"p4\",\n      \"start_at\": [\n        -4.1012193308819755,\n        4.1012193308819755\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": true,\n      \"end\": \"p10\",\n      \"end_at\": [\n        0.0,\n        100.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"l3\",\n      \"link\": \"j1\",\n      \"start\": \"p9\",\n      \"start_at\": [\n        0.0,\n        -100.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": true,\n      \"end\": \"p12\",\n      \"end_at\": [\n        100.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"l4\",\n      \"link\": \"j2\",\n      \"start\": \"p11\",\n      \"start_at\": [\n        -100.0,\n        0.0\n      ],\n      \"type\": \"line\"\n    }\n  ],\n  \"dof\": 0,\n  \"failing\": [],\n  \"fully_constrained\": true,\n  \"id\": 1,\n  \"links\": [\n    {\n      \"id\": \"j1\",\n      \"kind\": \"project\",\n      \"source\": {\n        \"name\": \"y\",\n        \"type\": \"sketch_axis\"\n      }\n    },\n    {\n      \"id\": \"j2\",\n      \"kind\": \"project\",\n      \"source\": {\n        \"name\": \"x\",\n        \"type\": \"sketch_axis\"\n      }\n    }\n  ],\n  \"name\": \"Profile1\",\n  \"planar_dof\": 0,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p1\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        5.8,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p2\",\n      \"link\": null,\n      \"world\": [\n        5.8,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -1.0654427152581972e-15,\n        -5.8\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p3\",\n      \"link\": null,\n      \"world\": [\n        -1.0654427152581972e-15,\n        -5.8,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -4.1012193308819755,\n        4.1012193308819755\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p4\",\n      \"link\": null,\n      \"world\": [\n        -4.1012193308819755,\n        4.1012193308819755,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        6.8,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p5\",\n      \"link\": null,\n      \"world\": [\n        6.8,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        4.8,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p6\",\n      \"link\": null,\n      \"world\": [\n        4.8,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -1.2491397351303002e-15,\n        -6.8\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p7\",\n      \"link\": null,\n      \"world\": [\n        -1.2491397351303002e-15,\n        -6.8,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -8.817456953860942e-16,\n        -4.8\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p8\",\n      \"link\": null,\n      \"world\": [\n        -8.817456953860942e-16,\n        -4.8,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        -100.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p9\",\n      \"link\": \"j1\",\n      \"world\": [\n        0.0,\n        -100.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        100.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p10\",\n      \"link\": \"j1\",\n      \"world\": [\n        0.0,\n        100.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -100.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p11\",\n      \"link\": \"j2\",\n      \"world\": [\n        -100.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        100.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p12\",\n      \"link\": \"j2\",\n      \"world\": [\n        100.0,\n        0.0,\n        0.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 57.80530482605216,\n      \"centroid_sketch\": [\n        -1.00643287145655,\n        1.006432871456551\n      ],\n      \"curves\": [\n        \"a1\",\n        \"a3\",\n        \"a2\",\n        \"a4\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": false,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          6.8,\n          6.8,\n          12.000000000000002\n        ],\n        \"min\": [\n          -6.8,\n          -6.8,\n          -5.878304635907296e-16\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 693.663657912626\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 693.663657912626\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 2,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"name\": \"tube_d_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.4,\n      \"error\": null,\n      \"expression\": \"0.4\",\n      \"favorite\": false,\n      \"name\": \"interference_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 0.4\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "interference_mm",
+            "expression": "0.3 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 0.3,\n  \"errors\": [],\n  \"expression\": \"0.3 mm\",\n  \"name\": \"interference_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 0.3\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"a\": 0,\n      \"b\": 2,\n      \"id\": \"k1\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 1,\n      \"b\": 2,\n      \"id\": \"k2\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 3,\n      \"id\": \"k3\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"a\": 1,\n      \"b\": 3,\n      \"id\": \"k4\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    },\n    {\n      \"c\": 4,\n      \"id\": \"k5\",\n      \"name\": \"Coincident\",\n      \"p\": 4,\n      \"type\": \"point_on_curve\"\n    },\n    {\n      \"a\": 5,\n      \"b\": 6,\n      \"id\": \"k6\",\n      \"name\": \"Equal\",\n      \"type\": \"equal\"\n    },\n    {\n      \"c\": 4,\n      \"expression\": \"(((tube_d_mm - interference_mm) + 2 mm) / 2)\",\n      \"id\": \"k7\",\n      \"name\": \"RadialDimension\",\n      \"param\": \"d1\",\n      \"type\": \"radius\",\n      \"value\": 5.85\n    },\n    {\n      \"c\": 4,\n      \"expression\": \"270\",\n      \"id\": \"k8\",\n      \"name\": \"AngularDimension\",\n      \"param\": \"d2\",\n      \"type\": \"arc_sweep\",\n      \"value\": 4.71238898038469\n    },\n    {\n      \"c\": 2,\n      \"expression\": \"2\",\n      \"id\": \"k9\",\n      \"name\": \"DiameterDimension\",\n      \"param\": \"d3\",\n      \"type\": \"diameter\",\n      \"value\": 2.0\n    },\n    {\n      \"c\": 7,\n      \"id\": \"k10\",\n      \"name\": \"Coincident\",\n      \"p\": 1,\n      \"type\": \"point_on_curve\"\n    },\n    {\n      \"c\": 8,\n      \"id\": \"k11\",\n      \"name\": \"Coincident\",\n      \"p\": 1,\n      \"type\": \"point_on_curve\"\n    },\n    {\n      \"c\": 8,\n      \"id\": \"k12\",\n      \"name\": \"Coincident\",\n      \"p\": 2,\n      \"type\": \"point_on_curve\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"center\": \"p1\",\n      \"center_at\": [\n        0.0,\n        0.0\n      ],\n      \"construction\": false,\n      \"end\": \"p7\",\n      \"end_at\": [\n        -5.598455758687478e-13,\n        -6.84999999969884\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a1\",\n      \"radius\": 6.8499999997375545,\n      \"start\": \"p5\",\n      \"start_at\": [\n        6.8499999997375545,\n        -3.523489893931499e-13\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p1\",\n      \"center_at\": [\n        0.0,\n        0.0\n      ],\n      \"construction\": false,\n      \"end\": \"p8\",\n      \"end_at\": [\n        -3.772143107878446e-13,\n        -4.849999999682791\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a2\",\n      \"radius\": 4.849999999719046,\n      \"start\": \"p6\",\n      \"start_at\": [\n        4.849999999719046,\n        -2.367491908075044e-13\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p3\",\n      \"center_at\": [\n        -4.2602031015082323e-13,\n        -5.849999999697666\n      ],\n      \"construction\": false,\n      \"end\": \"p8\",\n      \"end_at\": [\n        -3.772143107878446e-13,\n        -4.849999999682791\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a3\",\n      \"radius\": 1.0000000000011733,\n      \"start\": \"p7\",\n      \"start_at\": [\n        -5.598455758687478e-13,\n        -6.84999999969884\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p2\",\n      \"center_at\": [\n        5.849999999768384,\n        -2.6633611090744027e-13\n      ],\n      \"construction\": false,\n      \"end\": \"p5\",\n      \"end_at\": [\n        6.8499999997375545,\n        -3.523489893931499e-13\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a4\",\n      \"radius\": 1.0000000000493383,\n      \"start\": \"p6\",\n      \"start_at\": [\n        4.849999999719046,\n        -2.367491908075044e-13\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"center\": \"p1\",\n      \"center_at\": [\n        0.0,\n        0.0\n      ],\n      \"construction\": true,\n      \"end\": \"p3\",\n      \"end_at\": [\n        -4.2602031015082323e-13,\n        -5.849999999697666\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"a5\",\n      \"radius\": 5.849999999768384,\n      \"start\": \"p2\",\n      \"start_at\": [\n        5.849999999768384,\n        -2.6633611090744027e-13\n      ],\n      \"type\": \"arc\"\n    },\n    {\n      \"construction\": true,\n      \"end\": \"p2\",\n      \"end_at\": [\n        5.849999999768384,\n        -2.6633611090744027e-13\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l1\",\n      \"start\": \"p4\",\n      \"start_at\": [\n        -4.136574669716494,\n        4.136574669838043\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": true,\n      \"end\": \"p3\",\n      \"end_at\": [\n        -4.2602031015082323e-13,\n        -5.849999999697666\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l2\",\n      \"start\": \"p4\",\n      \"start_at\": [\n        -4.136574669716494,\n        4.136574669838043\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": true,\n      \"end\": \"p10\",\n      \"end_at\": [\n        0.0,\n        100.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"l3\",\n      \"link\": \"j1\",\n      \"start\": \"p9\",\n      \"start_at\": [\n        0.0,\n        -100.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"construction\": true,\n      \"end\": \"p12\",\n      \"end_at\": [\n        100.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"l4\",\n      \"link\": \"j2\",\n      \"start\": \"p11\",\n      \"start_at\": [\n        -100.0,\n        0.0\n      ],\n      \"type\": \"line\"\n    }\n  ],\n  \"dof\": 0,\n  \"failing\": [],\n  \"fully_constrained\": true,\n  \"id\": 1,\n  \"links\": [\n    {\n      \"id\": \"j1\",\n      \"kind\": \"project\",\n      \"source\": {\n        \"name\": \"y\",\n        \"type\": \"sketch_axis\"\n      }\n    },\n    {\n      \"id\": \"j2\",\n      \"kind\": \"project\",\n      \"source\": {\n        \"name\": \"x\",\n        \"type\": \"sketch_axis\"\n      }\n    }\n  ],\n  \"name\": \"Profile1\",\n  \"planar_dof\": 0,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p1\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        5.849999999768384,\n        -2.6633611090744027e-13\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p2\",\n      \"link\": null,\n      \"world\": [\n        5.849999999768384,\n        -2.6633611090744027e-13,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -4.2602031015082323e-13,\n        -5.849999999697666\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p3\",\n      \"link\": null,\n      \"world\": [\n        -4.2602031015082323e-13,\n        -5.849999999697666,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -4.136574669716494,\n        4.136574669838043\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p4\",\n      \"link\": null,\n      \"world\": [\n        -4.136574669716494,\n        4.136574669838043,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        6.8499999997375545,\n        -3.523489893931499e-13\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p5\",\n      \"link\": null,\n      \"world\": [\n        6.8499999997375545,\n        -3.523489893931499e-13,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        4.849999999719046,\n        -2.367491908075044e-13\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p6\",\n      \"link\": null,\n      \"world\": [\n        4.849999999719046,\n        -2.367491908075044e-13,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -5.598455758687478e-13,\n        -6.84999999969884\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p7\",\n      \"link\": null,\n      \"world\": [\n        -5.598455758687478e-13,\n        -6.84999999969884,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -3.772143107878446e-13,\n        -4.849999999682791\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"p8\",\n      \"link\": null,\n      \"world\": [\n        -3.772143107878446e-13,\n        -4.849999999682791,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        -100.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p9\",\n      \"link\": \"j1\",\n      \"world\": [\n        0.0,\n        -100.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        100.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p10\",\n      \"link\": \"j1\",\n      \"world\": [\n        0.0,\n        100.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        -100.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p11\",\n      \"link\": \"j2\",\n      \"world\": [\n        -100.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        100.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"p12\",\n      \"link\": \"j2\",\n      \"world\": [\n        100.0,\n        0.0,\n        0.0\n      ]\n    }\n  ],\n  \"profiles\": [\n    {\n      \"area_mm2\": 58.27654372219855,\n      \"centroid_sketch\": [\n        -1.0169378688734358,\n        1.0169378688891961\n      ],\n      \"curves\": [\n        \"a1\",\n        \"a3\",\n        \"a2\",\n        \"a4\"\n      ],\n      \"holes\": [],\n      \"index\": 0\n    }\n  ],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": false,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      0.0,\n      1.0,\n      0.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          6.849999999817722,\n          6.8499999997375545,\n          12.000000000000002\n        ],\n        \"min\": [\n          -6.8499999997375545,\n          -6.8499999997375545,\n          -5.939536975520593e-16\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 699.3185246677848\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 699.3185246677848\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "user"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 2,\n  \"cycles\": [],\n  \"parameters\": [\n    {\n      \"comment\": \"\",\n      \"display_value\": 10.0,\n      \"error\": null,\n      \"expression\": \"10\",\n      \"favorite\": false,\n      \"name\": \"tube_d_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 10.0\n    },\n    {\n      \"comment\": \"\",\n      \"display_value\": 0.3,\n      \"error\": null,\n      \"expression\": \"0.3 mm\",\n      \"favorite\": false,\n      \"name\": \"interference_mm\",\n      \"source\": \"user\",\n      \"unit\": \"mm\",\n      \"used_by\": [\n        \"d1\"\n      ],\n      \"uses\": [],\n      \"value\": 0.3\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0139/native-workers/worker-3/examples/curved_slot_literal_width/edited.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 31212,\n  \"name\": \"edited\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0139/native-workers/worker-3/examples/curved_slot_literal_width/edited.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
