@@ -203,4 +203,4 @@ def test_history_workflow_has_single_commands_and_preserves_trust_boundaries():
     assert checks[1].endswith("--scratch build/history-proof/dev --lane dev")
     assert checks[2].endswith("--accepted-step step0113")
     assert checks[3].endswith("--legacy-step step0040")
-    assert checks[4].endswith("--shared-step step0137")
+    assert checks[4].endswith("--shared-step all")

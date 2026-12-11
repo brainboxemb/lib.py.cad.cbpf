@@ -2,7 +2,11 @@
 
 import pytest
 
-from forge_dev_tools.pages.history_verify import _legacy_inputs, _shared_detail_reason
+from forge_dev_tools.pages.history_verify import (
+    _legacy_inputs,
+    _shared_candidates,
+    _shared_detail_reason,
+)
 
 _SOURCE = "a" * 40
 _EVIDENCE = "b" * 40
@@ -59,3 +63,31 @@ def test_shared_detail_retains_content_fragments_and_navigation():
         _shared_detail_reason(stable, "<p>Other page</p>", "/forge/")
         == "Main HTML unavailable or ambiguous"
     )
+
+
+def test_shared_candidates_do_not_equate_legacy_rows_with_identity():
+    record = {"row": "passed", "source": _SOURCE, "evidence": _EVIDENCE}
+    legacy = {"row": "passed", "legacy": True}
+    stable = {
+        "step0001": record,
+        "step0002": record,
+        "step0003": legacy,
+        "step0004": record,
+        "step0005": record,
+    }
+    development = {
+        "step0001": record,
+        "step0002": legacy,
+        "step0003": legacy,
+        "step0004": {**legacy, "row": "unavailable"},
+        "step0005": {**record, "source": _EVIDENCE},
+        "step0006": record,
+    }
+    selected, rejected = _shared_candidates(stable, development)
+    assert selected == {"step0001": "explicit", "step0002": "legacy"}
+    assert rejected == {
+        "step0003": "Published records differ",
+        "step0004": "Published records differ",
+        "step0005": "Published records differ",
+        "step0006": "Stable step missing",
+    }

@@ -5,6 +5,7 @@ import json
 import re
 import subprocess
 import tomllib
+from collections import Counter
 from pathlib import Path
 from time import perf_counter
 from urllib.parse import unquote, urlsplit
@@ -363,15 +364,7 @@ def verify_shared_history(repo: Path, site: Path, scratch: Path, step: str) -> N
     config = tomllib.loads((site / "current/hugo.toml").read_text())
     base = urlsplit(config["baseURL"]).path.rstrip("/") + "/"
     reader = GitSource(repo)
-    rows = []
-    for route in sorted(dev_blobs):
-        if route not in common:
-            rows.append({"route": route, "reason": "Stable route missing"})
-            continue
-        old = reader.read_bytes(parent, f"dev/history/{step}/{route}")
-        target = reader.read_bytes(parent, f"history/{step}/{route}")
-        reason = _shared_detail_reason(target.decode(), old.decode(), base)
-        rows.append({"route": route, "reason": reason, "dev_bytes": len(old)})
+    rows = _shared_rows(reader, parent, step, base, stable_blobs, dev_blobs)
     compatible = [row for row in rows if row["reason"] is None]
     gross = sum(row["dev_bytes"] for row in compatible)
     scratch.mkdir(parents=True)
@@ -391,6 +384,130 @@ def verify_shared_history(repo: Path, site: Path, scratch: Path, step: str) -> N
     print(
         f"{step}: {len(compatible)}/{len(rows)} compatible DEV detail routes; "
         f"{gross:,} gross DEV bytes, not realized savings; "
+        f"published {parent}; no publication performed.",
+        flush=True,
+    )
+
+
+def verify_shared_inventory(
+    repo: Path, site: Path, scratch: Path, repository: str
+) -> None:
+    """Compare every identity-supported history pair without publishing."""
+    if scratch.exists():
+        raise ValueError("Invalid shared history inventory destination")
+    observed = remote_refs(repo, (_TARGET,))
+    parent = observed[_TARGET]
+    if parent is None:
+        raise RuntimeError("Published history unavailable")
+    fetch_tips(repo, observed)
+    stable = read_history_records(repo, parent, "main")
+    development = read_history_records(repo, parent, "dev")
+    reader = GitSource(repo)
+    selected, rejected = _shared_candidates(stable, development)
+    legacy = {}
+    evidence_commits = set()
+    for step, kind in selected.items():
+        if kind != "legacy":
+            continue
+        try:
+            source, evidence = _legacy_inputs(
+                reader.read(parent, f"dev/history/{step}/index.html"),
+                repository,
+                step,
+            )
+        except ValueError as exc:
+            rejected[step] = str(exc)
+            continue
+        if source != stable[step]["source"]:
+            rejected[step] = "Legacy source differs"
+            continue
+        legacy[step] = evidence
+        evidence_commits.update((evidence, stable[step]["evidence"]))
+    missing = sorted(
+        sha for sha in evidence_commits if reader.revision(sha) != sha
+    )
+    if missing:
+        _git(
+            repo,
+            "fetch",
+            "--depth=1",
+            "--no-tags",
+            "--filter=blob:none",
+            "origin",
+            *missing,
+        )
+    for step, evidence in legacy.items():
+        original = reader.tree(evidence, step)
+        target = reader.tree(stable[step]["evidence"], step)
+        if not original or original != target:
+            rejected[step] = "Legacy evidence subtree differs or is unavailable"
+    config = tomllib.loads((site / "current/hugo.toml").read_text())
+    base = urlsplit(config["baseURL"]).path.rstrip("/") + "/"
+    reports = {}
+    steps = sorted(selected.keys() - rejected.keys())
+    # Restrict the transfer to HTML detail blobs for a bounded set of steps.
+    for offset in range(0, len(steps), 5):
+        group = steps[offset : offset + 5]
+        pairs = {
+            step: (
+                _detail_blobs(repo, parent, step, "main"),
+                _detail_blobs(repo, parent, step, "dev"),
+            )
+            for step in group
+        }
+        identities = sorted(
+            {
+                blobs[route]
+                for main_blobs, dev_blobs in pairs.values()
+                for route in main_blobs.keys() & dev_blobs.keys()
+                for blobs in (main_blobs, dev_blobs)
+            }
+        )
+        for start in range(0, len(identities), 256):
+            prefetch_blobs(repo, identities[start : start + 256])
+        for step, (main_blobs, dev_blobs) in pairs.items():
+            rows = _shared_rows(reader, parent, step, base, main_blobs, dev_blobs)
+            compatible = [row for row in rows if row["reason"] is None]
+            gross = sum(row["dev_bytes"] for row in compatible)
+            reports[step] = {
+                "identity": selected[step],
+                "stable_record": stable[step],
+                "dev_record": development[step],
+                "legacy_evidence": legacy.get(step),
+                "details": rows,
+                "compatible_routes": len(compatible),
+                "gross_dev_bytes": gross,
+            }
+            reasons = Counter(row["reason"] for row in rows if row["reason"])
+            print(
+                f"{step} ({selected[step]}): {len(compatible)}/{len(rows)} "
+                f"compatible detail routes, {gross:,} gross DEV bytes; "
+                f"rejected: {dict(reasons)}",
+                flush=True,
+            )
+    compatible_count = sum(report["compatible_routes"] for report in reports.values())
+    route_count = sum(len(report["details"]) for report in reports.values())
+    gross = sum(report["gross_dev_bytes"] for report in reports.values())
+    scratch.mkdir(parents=True)
+    (scratch / "comparison.json").write_text(
+        json.dumps(
+            {
+                "published_sha": parent,
+                "reports": reports,
+                "rejected_steps": rejected,
+                "compatible_routes": compatible_count,
+                "detail_routes": route_count,
+                "gross_dev_bytes": gross,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    print(
+        f"Complete shared inventory: {len(reports)} identity-supported steps, "
+        f"{len(rejected)} rejected; {compatible_count}/{route_count} "
+        f"compatible DEV detail routes; {gross:,} gross DEV bytes; "
         f"published {parent}; no publication performed.",
         flush=True,
     )
@@ -429,6 +546,15 @@ def main() -> None:
             args.repository,
             args.legacy_step,
         )
+    elif args.shared_step == "all":
+        if args.lane != "dev" or not args.repository:
+            parser.error("Complete shared history validation requires dev and repository")
+        verify_shared_inventory(
+            args.root.resolve(),
+            args.site.resolve(),
+            args.scratch.resolve(),
+            args.repository,
+        )
     elif args.shared_step:
         if args.lane != "dev":
             parser.error("Shared history validation requires dev")
@@ -446,6 +572,50 @@ def main() -> None:
             args.lane,
             args.repository,
         )
+
+
+def _shared_candidates(
+    stable: dict[str, dict], development: dict[str, dict]
+) -> tuple[dict[str, str], dict[str, str]]:
+    """Select explicit identities and legacy rows that still need proof."""
+    selected = {}
+    rejected = {}
+    for step in sorted(development):
+        left = stable.get(step)
+        right = development[step]
+        if not left:
+            rejected[step] = "Stable step missing"
+        elif not left.get("legacy") and left == right:
+            selected[step] = "explicit"
+        elif (
+            not left.get("legacy")
+            and right.get("legacy")
+            and left["row"] == right["row"]
+        ):
+            selected[step] = "legacy"
+        else:
+            rejected[step] = "Published records differ"
+    return selected, rejected
+
+
+def _shared_rows(
+    reader: GitSource,
+    parent: str,
+    step: str,
+    base: str,
+    stable_blobs: dict[str, str],
+    dev_blobs: dict[str, str],
+) -> list[dict]:
+    rows = []
+    for route in sorted(dev_blobs):
+        if route not in stable_blobs:
+            rows.append({"route": route, "reason": "Stable route missing"})
+            continue
+        old = reader.read_bytes(parent, f"dev/history/{step}/{route}")
+        target = reader.read_bytes(parent, f"history/{step}/{route}")
+        reason = _shared_detail_reason(target.decode(), old.decode(), base)
+        rows.append({"route": route, "reason": reason, "dev_bytes": len(old)})
+    return rows
 
 
 def _detail_blobs(repo: Path, parent: str, step: str, lane: str) -> dict[str, str]:
