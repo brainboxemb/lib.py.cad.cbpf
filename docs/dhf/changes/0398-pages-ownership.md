@@ -274,3 +274,34 @@ unchanged. No new data format, workflow command, dependency or publisher.
 Move direct reader test calls to the new owner; retain their assertions.
 Prove that the reader does not import content generation or publication,
 then run the existing module, preview, history and browser checks.
+
+The first extraction exposed a local variable shadowing the shared source
+layout helper and an unused import. Both were corrected in a4cab584;
+module and draft qualification, history, publisher, template and preview
+checks passed at that revision. Preview audits retained 154 examples and
+61 exact verification links on DEV. Chromium is not yet confirmed at this
+checkpoint.
+
+## Seventeenth bounded implementation slice — developer evidence input
+
+Move the existing developer-data bundle identity check, accepted baseline
+linking, and current Markdown guidance selection out of the landing-page
+writer. Use one read-only function consuming the already selected
+LaneInputs and GitSource. Preserve the separation of retained test evidence
+from current guidance; missing bundles remain absent, mismatched identities
+remain errors, and a documentation-only change does not require a CAD
+build. The page writer stages the returned data and adds navigation only.
+Test the reader directly for absent and inconsistent bundles and matching
+or mismatched baseline indexes; retain the real source guidance test.
+
+## Legacy combined publication entrypoints
+
+The active MAIN and DEV Pages workflows at 8dc0e4f3 use lane_workflow and
+test_lane; neither invokes the combined pr_output or doc_publish CLI.
+Their current source callers are compatibility tests or the legacy
+entrypoints themselves. The live recovery commands documented in site/README
+use independent projection/rendering. Retain the old combined entrypoints
+in this change: they are not required dependencies of the current render
+or trusted publication stages, and removal before the coordinated MAIN
+promotion would create an unnecessary compatibility risk. Review removal
+as a bounded follow-up after the current independent pipeline is promoted.
