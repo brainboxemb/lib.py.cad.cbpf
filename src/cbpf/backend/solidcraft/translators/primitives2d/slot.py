@@ -35,6 +35,8 @@ class StraightSlotTranslator(EntityTranslator[StraightSlot2DIR]):
         if not _has_parameters(entity.width):
             dimensions["width"] = width
         if _has_parameters(*a) and _has_parameters(*b):
+            start: tuple[float | str, float | str]
+            end: tuple[float | str, float | str]
             if entity.construction == "overall":
                 start, end = _overall_centers(a, b, width)
                 kind = "center_to_center"
@@ -178,7 +180,7 @@ def _overall_centers(
 
 
 def _length_expression(value: float | str) -> str:
-    return value if isinstance(value, str) else f"{value:g} mm"
+    return value if isinstance(value, str) else f"{value} mm"
 
 
 def _has_parameters(*values: float | ScalarIR) -> bool:
