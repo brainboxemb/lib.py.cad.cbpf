@@ -247,7 +247,7 @@ def reader_routes(
         routes.append(
             (
                 "modeling-guide/",
-                "Learn by example",
+                "Modeling Guide",
                 "Start with a practical modeling task.",
             )
         )
@@ -255,23 +255,23 @@ def reader_routes(
         routes.append(
             (
                 "specifications/",
-                "Understand expected behavior",
-                "Read the modeling contracts and their limitations.",
+                "Specifications",
+                "Functional requirements and supported behavior.",
             )
         )
         if verification:
             routes.append(
                 (
                     "specifications/verification-matrix/",
-                    "Inspect verification",
-                    "Find observed test outcomes and trace their source.",
+                    "Verification",
+                    "Acceptance criteria, test cases and observed results.",
                 )
             )
     if authoring:
         routes.append(
             (
                 "model-authoring/",
-                "Write reliable models",
+                "Model Authoring",
                 "Read the modeling rules for this published revision.",
             )
         )

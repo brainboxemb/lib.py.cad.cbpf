@@ -196,20 +196,45 @@ def _family_reading_view(
         elif example.get("preview"):
             url = example["preview"]
             lines.extend([f"![Native model preview]({url})", ""])
-    lines.extend(
-        [
-            "## Expected behavior",
-            "",
-            "| Behavior | What Forge must do |",
-            "| --- | --- |",
-        ]
-    )
+    lines.extend(["## Expected behavior", ""])
     for clause in clauses:
+        identifier = clause["id"]
         title = _spec_title(clause)
-        anchor = clause["id"].lower()
+        anchor = identifier.lower()
         label = f'{{{{< forge-anchor "{anchor}" {json.dumps(title, ensure_ascii=False)} >}}}}'
-        lines.append(f"| {label} | {table_cell(clause['statement'])} |")
-    lines.append("")
+        direct = [
+            record for record in verifications if identifier in record["verifies"]
+        ]
+        backend_ids = {
+            record["id"] for record in backends if identifier in record["realizes"]
+        }
+        indirect = [
+            record
+            for record in verifications
+            if record not in direct and backend_ids.intersection(record["verifies"])
+        ]
+        direct_links = (
+            " · ".join(
+                f"[{_spec_title(record)}](#{record['id'].lower()})" for record in direct
+            )
+            or "No direct verification"
+        )
+        lines.extend(
+            [
+                f"**{label}** — `{identifier}`",
+                "",
+                table_cell(clause["statement"]),
+                "",
+                "**Verification:** " + direct_links,
+                "",
+            ]
+        )
+        if indirect:
+            backend_links = " · ".join(
+                f"[{_spec_title(record)}](#{record['id'].lower()})"
+                for record in indirect
+            )
+            lines.extend(["**Backend verification:** " + backend_links, ""])
     if selected or selected_geometry:
         lines.extend(
             [

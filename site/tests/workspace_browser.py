@@ -243,6 +243,51 @@ def _check_api_navigation_alignment(page, url: str) -> None:
         assert (landing[2] > 0) == (width >= 1280)
 
 
+def _check_specification_navigation(page, url: str, output: Path) -> None:
+    """Follow actual forward and reverse verification links in both views."""
+    page.set_viewport_size({"width": 1600, "height": 1000})
+    root = url.removesuffix("api/") + "specifications/"
+    for name, path in (
+        ("family", "features/boolean-join-edges/"),
+        ("chapter", "solid-modeling/"),
+    ):
+        page.goto(root + path, wait_until="load")
+        spec = page.locator("#spec-joinedge-intent")
+        record = page.locator("#ver-joinedge-native-fillet")
+        expect(spec).to_be_visible()
+        if name == "chapter":
+            expect(spec.locator("p").nth(1)).to_have_css("font-weight", "400")
+            expect(spec.locator("strong").first).to_have_css("font-weight", "700")
+        expect(record).to_have_count(1)
+        link = page.locator('a[href="#ver-joinedge-native-fillet"]').first
+        expect(link).to_be_visible()
+        link.click()
+        expect(record).to_be_visible()
+        assert page.evaluate("location.hash") == "#ver-joinedge-native-fillet"
+        disclosure = record.locator("xpath=..")
+        expect(disclosure).to_have_js_property("open", True)
+        summary = disclosure.locator("summary")
+        navbar = page.locator("nav.hextra-max-navbar-width")
+        expect(summary).to_be_in_viewport()
+        assert summary.bounding_box()["y"] >= (
+            navbar.bounding_box()["y"] + navbar.bounding_box()["height"]
+        )
+        expect(record.get_by_text("Acceptance criteria", exact=True)).to_be_visible()
+        expect(
+            record.get_by_text("100 × h + 520 + 2 × (1 - pi/4) × 0.8^2 × 16")
+        ).to_be_visible()
+        source = record.locator('a[href*="/blob/"]').first
+        expect(source).to_be_visible()
+        revision = source.get_attribute("href").split("/blob/", 1)[1].split("/", 1)[0]
+        assert len(revision) == 40 and all(c in "0123456789abcdef" for c in revision)
+        page.screenshot(path=str(output / f"specification-{name}-verification.png"))
+        back = record.locator('a[href="#spec-joinedge-intent"]')
+        expect(back).to_be_visible()
+        back.click()
+        expect(spec).to_be_visible()
+        assert page.evaluate("location.hash") == "#spec-joinedge-intent"
+
+
 def _check_api_pages(origin: str, url: str, output: Path) -> None:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
@@ -256,6 +301,7 @@ def _check_api_pages(origin: str, url: str, output: Path) -> None:
                     else route.abort()
                 ),
             )
+            _check_specification_navigation(page, url, output)
             _check_api_navigation_alignment(page, url)
             for size, width, height in (
                 ("desktop", 1600, 1000),
