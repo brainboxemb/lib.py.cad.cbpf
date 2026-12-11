@@ -120,3 +120,51 @@ Primary qualification rejected formatting, corrected in `73efaa82`;
 the subsequent run rejected a changed DEV base, not a code assertion.
 DEV advanced to `3f6aeae2` via S138's independent documentation closeout
 only. No S138 files have been modified by this issue.
+
+## Measured real S113 reduction
+
+Independent History run [48781657408](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48781657408)
+passed at `6b84c583`, including 73 tests and the read-only real archive
+comparison. Identical accepted source/evidence, qualification record
+and 59 HTML paths; root/overview heading fragments and direct API
+detail links verified.
+
+| Scope | Full HTML bytes | Compact HTML bytes |
+| --- | ---: | ---: |
+| Milestone overview | 2,958,931 | 947,147 |
+| API root | 2,263,636 | 221,751 |
+| Complete step | 14,313,198 | 10,259,529 |
+
+This is 28.32% less HTML for the complete real step. No existing History
+tree was replaced.
+
+All 31 additional pairs identified above have now been individually
+checked against the published failure revision. The DEV overview's
+qualified source matches the explicit Stable record, its manifest link
+pins aggregate evidence commit
+`8fbf5042d66ec66ea0469d86c6c2a5f2aa77f240`, and the selected per-step
+Git evidence subtree matches the Stable evidence commit byte-for-byte.
+S107 is excluded. Thus 53 pairs have source/evidence identity support
+(22 explicitly matching record triples and 31 matching selected
+subtrees). Historical route/anchor equivalence and legacy tree-bound
+record migration are still required before sharing rendered pages.
+
+## Additional bounded rendering reduction
+
+The previous two reductions and even all matching duplicate-detail
+bytes do not guarantee the 900 MB target: the combined raw size of the
+API roots, milestone overviews and duplicate-detail candidates is only
+about 1.16 GB. Actual pages retain headings, navigation and summary
+content. Measure further lossless presentation savings within the
+existing History Hugo root.
+
+Historical fenced code currently repeats Hextra/Chroma token spans
+and copy-button markup. Keep the existing code block and copy behavior;
+render ordinary unattributed fences as escaped plain code, with their
+language class retained. Preserve Hextra's original component for
+attributed or option-bearing blocks, where filename, link or line
+formatting may be meaningful. Current and TEST use the unchanged shared
+theme. Test original code text and escaping in actual Hugo output and
+measure the complete real archive comparison again. This is a
+presentation-only change (syntax coloring is reduced in ordinary
+History code blocks), not a change to the source files or code examples.
