@@ -167,7 +167,8 @@ def test_selected_dev_lane_does_not_fetch_broken_main_evidence(tmp_path):
     prepare_checkout(checkout, lane="dev")
     reader = GitSource(checkout)
     assert reader.revision("refs/remotes/origin/build/main") is None
-    assert reader.revision("refs/tags/snapshot/step0001") == snapshot
+    assert reader.revision("refs/tags/snapshot/step0001") is None
+    assert reader.revision(snapshot) is None
 
 
 def test_current_preview_fetches_only_latest_qualified_source(tmp_path: Path) -> None:
@@ -244,13 +245,6 @@ def test_current_inputs_leave_old_and_binary_evidence_unfetched(tmp_path):
 )
 def test_current_inputs_resolve_only_selected_legacy_index_step(tmp_path, index_path):
     repo, checkout, qualified, snapshot, _ = _repositories(tmp_path, index_path)
-    _git(repo, "checkout", "-q", "build/main")
-    _commit(
-        repo,
-        "step0001/manifest.json",
-        json.dumps({"source_sha": qualified, "result": "passed"}),
-    )
-    _git(repo, "push", "-q", "origin", "build/main")
     # The legacy register binds the needed comparison source even without its tag.
     _git(repo, "push", "-q", "origin", ":refs/tags/snapshot/step0001")
     prepare_checkout(checkout, current_only=True)
