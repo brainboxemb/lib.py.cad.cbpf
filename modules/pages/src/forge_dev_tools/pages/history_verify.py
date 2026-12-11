@@ -1,12 +1,14 @@
 """Prove the incremental migration against existing published Git trees, read-only."""
 
 import argparse
+import json
 import subprocess
 from pathlib import Path
 from time import perf_counter
 
 from forge_dev_tools.archive import INVESTIGATIONS, PARKED_STEPS
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs, stage
+from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.history.records import investigation_row
 from forge_dev_tools.pages.history_bootstrap import bootstrap_index
 from forge_dev_tools.pages.history_projection import (
@@ -15,18 +17,25 @@ from forge_dev_tools.pages.history_projection import (
 )
 from forge_dev_tools.pages.history_publish import (
     compose_append,
+    compose_stable_fill,
     history_identity,
     read_history_records,
 )
 from forge_dev_tools.pages.history_render import render_append
-from forge_dev_tools.pages.history_update import resolve_accepted
+from forge_dev_tools.pages.history_update import (
+    missing_stable_steps,
+    prepare_stable_history,
+    resolve_accepted,
+)
 from forge_dev_tools.pages.publish import _tree_entries
 
 _TARGET = "refs/heads/gh-pages"
 
 
-def verify_published_history(repo: Path, site: Path, scratch: Path, lane: str) -> None:
-    """Validate bootstrap and one synthetic append without pushing any refs."""
+def verify_published_history(
+    repo: Path, site: Path, scratch: Path, lane: str, repository: str | None = None
+) -> None:
+    """Validate real stable gaps or incremental append without pushing refs."""
     if lane not in {"main", "dev"} or scratch.exists():
         raise ValueError("Invalid history validation destination")
     observed = remote_refs(repo, (_TARGET,))
@@ -51,6 +60,18 @@ def verify_published_history(repo: Path, site: Path, scratch: Path, lane: str) -
         }
         for route, revision in (("history", history), ("steps", aliases))
     }
+    if lane == "main" and repository:
+        names = ("refs/heads/main",)
+        refs = remote_refs(repo, names)
+        fetch_tips(repo, refs)
+        source = refs[names[0]]
+        boundary = GitSource(repo).active_step(source) if source else None
+        if boundary is None:
+            raise ValueError("Stable source has no milestone")
+        missing = missing_stable_steps(boundary, records)
+        if missing:
+            verify_stable_gap(repo, scratch, repository, boundary, bootstrap, records)
+            return
     number = int(max(records)[4:]) + 1
     while f"step{number:04d}" in PARKED_STEPS or (
         lane == "main" and f"step{number:04d}" in INVESTIGATIONS
@@ -98,6 +119,44 @@ def verify_published_history(repo: Path, site: Path, scratch: Path, lane: str) -
     print(
         f"{lane}: {len(records)} old step trees and redirects preserved; "
         f"one synthetic {step} appended; no publication performed.",
+        flush=True,
+    )
+
+
+def verify_stable_gap(
+    repo: Path,
+    scratch: Path,
+    repository: str,
+    boundary: str,
+    parent: str,
+    records: dict,
+) -> None:
+    """Exercise the actual missing stable inventory and Git composition read-only."""
+    bundle = scratch / "bundle"
+    prepare_stable_history(repo, repository, boundary, bundle)
+    metadata = json.loads((bundle / "manifest.json").read_text())
+    additions = metadata["records"]
+    missing = missing_stable_steps(boundary, records)
+    if [row["step"] for row in additions] != missing:
+        raise ValueError("Stable gap proof inventory differs")
+    delta = stage(repo, bundle / "public", None, "validation only")
+    combined = compose_stable_fill(repo, parent, delta, additions)
+    after = read_history_records(repo, combined, "main")
+    if missing_stable_steps(boundary, after):
+        raise ValueError("Stable history gap remains")
+    for route in ("history", "steps"):
+        old = _tree_entries(repo, f"{parent}:{route}")
+        new = _tree_entries(repo, f"{combined}:{route}")
+        if any(new.get(name.encode()) != old[name.encode()] for name in records):
+            raise ValueError("Existing stable step trees changed")
+    changed = _git(repo, "diff", "--name-only", "--no-renames", parent, combined)
+    if any(
+        not path.startswith(("history/", "steps/")) for path in changed.splitlines()
+    ):
+        raise ValueError("Stable gap repair changed another publication scope")
+    print(
+        f"main: real stable gap proof filled {len(missing)} missing pages; "
+        f"{len(after)} total records; no publication performed.",
         flush=True,
     )
 
@@ -179,7 +238,11 @@ def main() -> None:
         )
     else:
         verify_published_history(
-            args.root.resolve(), args.site.resolve(), args.scratch.resolve(), args.lane
+            args.root.resolve(),
+            args.site.resolve(),
+            args.scratch.resolve(),
+            args.lane,
+            args.repository,
         )
 
 
