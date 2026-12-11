@@ -1,352 +1,654 @@
-# Change 0404 — S139 feature pattern recovery
+# Change 0404 — S139 solid feature patterns
 
-Issue #939; maintainer approved the SolidCraft-led implementation direction on 2026-12-11. Baseline DEV 3f6aeae2196501c79bfe29f46eea8006ca330cd1, accepted snapshot S138 7719327bfd2292f112d3172acc262825d6c08ccf; SolidCraft 0.61.0. Preserve S138 and independent test/Pages work.
+| Item | Definition |
+| --- | --- |
+| Change category | Public API extension and SolidCraft adapter correction |
+| Objective | Repeat applied modeling operations, including edge modifications, with optional omission of individual pattern instances |
+| Affected library | CBPF |
+| Accepted baseline | S138, [snapshot 7719327b](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/7719327bfd2292f112d3172acc262825d6c08ccf) |
+| Development baseline | `3f6aeae2196501c79bfe29f46eea8006ca330cd1` |
+| CAD system | SolidCraft 0.61.0 |
+| Change request | [#939](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/939) |
+| Consumer requirement | [Simple MFT dog-hole chamfers, catalog #286](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/286) |
+| Implementation | [PR #941](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/941), Draft |
+| Decision | All four pattern methods, including suppression, belong to S139; maintainer confirmed 2026-12-11 |
 
-## Objective and public behavior
+This document defines the change from the accepted S138 baseline to the
+intended S139 behavior. Examples describe the target API, not a released
+library. Implementation progress and qualification results do not replace
+the requirements or the acceptance criteria below.
 
-Close the gap between exact authored feature selection and actual SolidCraft repetition. Use the existing source argument and exact operation references, not a feature-ID API or MFT-specific implementation. Source review: #475, #784, #807, catalog #286, and SolidCraft revision 4779e45a4dc7e81bded1b43a708281fc55cd3988, patterns_tests.rs. The upstream grouped circular bore + top/bottom chamfers and timeline-order tests (4206, 4226), groove/fillet (5300), skips (2234, 2390, 5811) and existing executed S135 rectangular tests (#789, run 48330779800) are the implementation reference. The independent non-mergeable replay #940 checks the retained witnesses on 0.61.0; it is not a prerequisite for implementing the existing source selector.
+## 1. Existing situation
 
-First implementation slice: rectangular repetition of the immediate exact fillet/chamfer result on pre-existing corresponding edges. No new public signature or IR serialization. Existing explicit edge picks can prove the repetition mechanism independently; generated cut-edge selection remains separate from pattern eligibility. Existing Python source selection is already supported; only backend realization is missing. Other modifier modes, earlier operations and grouped source collections remain explicit staged work. Do not claim arbitrary geometry is valid or introduce coordinate-derived consumer workarounds.
+### 1.1 Body patterns and feature patterns
 
-## Design
+CBPF provides four methods on `Shape`: `linear_pattern`,
+`rectangular_pattern`, `circular_pattern` and `path_pattern`.
+Without a source argument, these methods copy an entire body. With a
+source argument, they repeat a previously applied operation on the same
+body, such as a hole or a cut. The original is included in the count.
 
-1. Preserve exact receiver history, legacy source selectors, existing additive subset and shell lineage predicate. Extend the operation-reference backend eligibility to the immediate rectangular modifier case. Recognize the actual EdgeModifierCommand realization at the existing demanded-span gate. Reuse the same PatternCommand and observed ordered feature identity binding. Keep one immediate target-bound feature without a separate tool. Do not make the shell predicate more permissive.
-2. Use the existing backend-neutral HoleIR/BodyPatternIR/EdgeModifierIR to qualify one hole grid followed by one modifier and one modifier pattern; verify source identity, no body copies, exact stations, boundaries, independent volume and saved parameter edits. Preserve the S135 analytic oracle, including sharp bottom rims. Existing explicit seed edge picks are the test input, not a new selector mechanism. Add a public usage witness once backend proof passes.
-3. Review the existing grouped source collection precedent in SCPF and SolidCraft timeline ordering. Propose a collection of exact authored sources in the same argument, preserving single selector serialization and rejecting duplicate/foreign/ambiguous applications. Review before changing public signatures or wire format.
-4. Review instance omission using existing sketch-pattern index semantics and upstream skip mapping; preserve seed, surviving stations and regeneration behavior. Review before introducing new public parameters.
-5. Apply exact generated-edge selection and actual MFT consumer verification. Compare one semantic multi-edge chamfer to repeated seed. Do not change catalog geometry here.
+S138 can identify an exact fillet or chamfer result in the modeling
+history, but the SolidCraft adapter rejects that result as a pattern
+source. Only one applied source can be selected. A designer cannot
+repeat a hole and its entry chamfer together as a single feature pattern.
 
-Qualification: focused static/unit/source/backend, then complete current-base Ready qualification and normal owner integration, permanent qualification, archive and separate Extended. No history or gate weakening. The initial candidate remains Draft; full S139 scope is not declared complete by the first slice.
+S138 also supports sketch-grid suppression, using zero-based grid
+positions. Solid feature patterns do not expose this facility. A sketch
+pattern creates sketch entities; it does not repeat the subsequent hole,
+chamfer or fillet features. Sketch profile exclusion is a separate
+operation and does not solve solid feature-instance omission.
 
-## First implementation checkpoint
+### 1.2 Consumer problem
 
-Focused qualification 48794406834 passed on c9101e26: 1,399 unit, 475
-source integration and 15 selected SolidCraft cases, including both new
-modifier-only saved-edit witnesses, count-one, additive, composed cut,
-direct Hole and shell lineage regressions. All affected module gates
-passed. Total focused qualification 81.3 s (SolidCraft pytest 21.31 s).
-Research replay 48792810952 independently passed all six prior witnesses.
+The Simple MFT worktop is 805 × 555 × 18 mm. Its 9 × 7 grid uses
+76 mm pitch and nominal Ø20 mm dog holes. Twelve of the 63 grid
+positions must not become independent dog holes: four are deliberately
+absent and eight are incorporated into clamp slots. The required result
+has 51 circular holes, eight slots and four corner chamfers.
 
-## Proposed grouped source design (Draft)
+The designer must be able to apply one hole and one entry chamfer,
+repeat both together and omit the twelve reserved positions. Selecting
+the top rim of that hole must not require a fixed XYZ edge pick.
+Changing the board thickness, hole diameter or grid pitch must not
+select another edge or introduce a chamfer on a clamp slot.
 
-Use the production SCPF precedent: the existing source argument accepts
-a sequence of authored operands or exact applied results. No separate
-pattern type, feature context or native name. A single item uses the
-existing selector representation; a group has distinct exact receiver
-offsets in timeline order. Reject empty, repeated, ambiguous and foreign
-sources, including an operand and result referring to the same application.
-Do not add dependencies that were not selected. Resolve each application
-to its already observed native feature span, sort by execution order and
-reject missing/overlapping spans. Retain the single-source serialization.
-First group realization scope: rectangular and circular patterns with one
-target-bound feature per selected application; other group modes and
-composed multi-command groups remain unqualified. Sheet and shell lineage
-restrictions remain unchanged. Review this proposed API before acceptance.
+A 0.5 mm entry chamfer is used for library verification. This change
+does not approve that dimension for the actual catalog product.
 
-## Grouped feature checkpoint
+### 1.3 Existing API limitations
 
-Focused qualification 48796121013 on a2d5e771 passed all gates: 1,422
-unit, 475 source integration and 19 selected SolidCraft cases, including
-the two rectangular dependent groups and the upstream circular
-hole-plus-two-chamfers witness in both source selection orders. Both
-group cases retained saved dimension edits; circular count edits also
-passed. Total qualification 69.3 s (SolidCraft pytest 22.32 s). The
-public source sequence is proposed in Draft; no merge or consumer release
-has occurred.
+| Operation | S138 behavior | Required S139 behavior |
+| --- | --- | --- |
+| Repeat a single applied hole or supported cut | Available within existing geometry limits | Preserve |
+| Repeat an exact fillet or chamfer result | Source can be identified; SolidCraft model generation rejects it | Repeat on corresponding edges in all four modes |
+| Repeat several applied operations together | No source collection | Accept a collection on the same body in all four modes |
+| Omit a solid feature-pattern instance | No public argument | Add `suppress` to all four modes |
+| Select the original top rim of a named Hole | Not supported by the existing operation-edge lookup | Extend the existing selector |
+| Repeat a whole body | Existing behavior | Preserve; omitted body copies are outside this change |
 
-## Proposed rectangular feature-instance omission
+## 2. Proposed public API
 
-Reuse the existing sketch pattern's physical, zero-based initial grid
-indices (ascending along authored axes, independent of reversal). The
-original cannot be omitted, duplicate and out-of-range indices fail
-during model definition, and no new raw SolidCraft IDs are exposed.
+### 2.1 Method signatures
 
-Source review of SolidCraft 0.61.0 at 4779e45a: sketch/pattern.rs
-PatternAlignment::multiplier starts at the original and center alternates
-+1,-1,+2,-2. doc/eval.rs PatternRow::offsets and the rectangular loop
-(23135, 23705) enumerate first-axis slots outside second-axis slots.
-pattern_slots (24679) numbers copies from 2, using persistent two-axis
-step addresses. The 2390 upstream engine test proves an exclusion stays
-on the same step after the second count shrinks and is restored.
+Extend the existing `source` argument. Add one optional keyword-only
+argument, `suppress`, to each method. Retain the existing return type,
+count, spacing, direction, axis, plane, alignment, reversal and named
+feature arguments.
 
-Translate the physical initial grid index to the native slot once:
-sort each axis's native signed offsets to obtain physical index -> slot,
-then encode 1 + first_slot * second_count + second_slot. Native document
-exclusions retain those logical steps after saved count edits. When a
-step becomes inactive, restoring count reactivates the saved omission;
-this differs from the sketch construction-curve lifetime. It is not a
-dynamic complement of changing grid indices. Do not copy the SolidCraft
-exclusion engine, and do not conflate skip with skip_members.
+The following type alias is used only to present the signatures
+concisely. It is not a new symbol that designers need to import.
 
-Initial scope: rectangular same-receiver feature patterns, including
-selected feature groups. Body-pattern, sheet and other-mode omission
-remain explicit exclusions pending their own geometry witnesses.
+```python
+PatternSource = Shape | PlacedHole | PlacedPlasticFeature
+SourceSelection = PatternSource | Sequence[PatternSource] | None
 
-## Rectangular instance omission checkpoint
+def linear_pattern(
+    self, source: SourceSelection = None, *,
+    count: Scalar, spacing: Scalar,
+    direction: Axis | Vector = Axis.X,
+    alignment: str = "start", reversed: bool = False,
+    feature: Feature | None = None,
+    suppress: list[int] | None = None,
+) -> Shape: ...
 
-Focused qualification 48798360349 passed on 1a2ad15: 1,434 unit,
-475 source integration and 25 selected SolidCraft cases (39.60 s
-backend pytest). All affected module gates passed. Six added public
-model witnesses exercise single-hole and hole-plus-chamfer groups,
-start/mixed/center alignment, reversal, exact omitted stations,
-independent cylindrical/conical geometry and volume, saved count
-shrink/restore and pitch edits. The twelve additional validation cases
-reject invalid indices, the original and unsupported body omission.
-Earlier qualification attempts exposed import/format and declaration
-order violations; these were corrected without weakening gates.
+def rectangular_pattern(
+    self, source: SourceSelection = None, *,
+    count: tuple[Scalar, Scalar],
+    spacing: Scalar | tuple[Scalar, Scalar],
+    plane: Plane = Plane.XY,
+    alignment: str | tuple[str, str] = "start",
+    reversed: bool | tuple[bool, bool] = False,
+    feature: Feature | None = None,
+    suppress: list[tuple[int, int]] | None = None,
+) -> Shape: ...
 
-The new source sequence and suppression API remain Draft pending
-maintainer acceptance. No catalog geometry or pins changed.
+def circular_pattern(
+    self, source: SourceSelection = None, *,
+    count: Scalar, angle: Scalar = 360,
+    axis: Axis | Vector = Axis.Z,
+    alignment: str = "start", reversed: bool = False,
+    feature: Feature | None = None,
+    suppress: list[int] | None = None,
+) -> Shape: ...
 
-## Remaining representative constructions
+def path_pattern(
+    self, source: SourceSelection = None, *,
+    path: Sketch, count: Scalar, spacing: Scalar,
+    feature: Feature | None = None,
+    suppress: list[int] | None = None,
+) -> Shape: ...
+```
 
-Verify a direct countersink and a positioned subtractive revolve
-through the same rectangular feature pattern, including independent
-geometry and saved placement/pitch/size edits. These tests are separate
-from the actual Simple MFT model and do not establish cut-generated
-edge selection, other modifier/group modes or general instance omission.
+All counts include the original. Linear and rectangular patterns permit
+a count of one; circular and path patterns require at least two
+instances. The existing limit of 500 total instances remains.
+Spacing is positive and expressed in millimeters. Circular angle is
+signed, nonzero and at most 360 degrees in magnitude. Path patterns
+retain the existing closed, unrounded, principal-plane contour and
+identical-orientation requirements.
 
-## Alternative cut checkpoint and semantic rim selection
+### 2.2 Source selection
 
-Focused qualification 48798972400 passed on ef59f1f: 1,434 unit,
-475 source integration and 27 selected SolidCraft cases, including
-the countersink and positioned revolve grids with saved edits.
+| Source argument | Meaning |
+| --- | --- |
+| `None`, without `feature` | Copy the whole body |
+| One applied operand or exact operation result | Repeat that operation |
+| A sequence containing one source | Equivalent to the existing single-source form |
+| A sequence of distinct sources | Repeat exactly the selected operations together, in their original modeling order |
+| Existing `feature=...` | Select one completed named feature; mutually exclusive with `source` |
 
-For the next slice, reuse the existing Edges.from_operation(name,
-faces=(Faces.TOP,)) selector and the existing feature(name) context
-for one applied Hole. No new selector, coordinate pick or public
-signature is required. Extend the existing named-operation history
-lookup to recognize the named, unsuppressed Hole on that receiver,
-and bind the same observed before/after face lineage as for a named
-chamfer. Do not select the whole top perimeter or other bores. Keep
-the feature context optional for patterns that do not need a name.
+A source refers to the actual operation applied to the receiver, not to
+another object with equal dimensions. An operand and the corresponding
+applied result identify the same application and must not both appear
+in a group. Reject empty, repeated, ambiguous, unrelated, unapplied and
+foreign-component selections during model definition. A failed
+selection must not register another model root.
 
-First qualify a named through hole in a plate with another unrelated
-bore, then select only its top rim, repeat the hole and modifier as a
-group, and edit saved dimensions. Reject unrelated, suppressed and
-ambiguous labels. Other cut constructors require independent evidence.
+The order of a supplied sequence does not change the order in which the
+operations are repeated. Selecting a chamfer alone does not repeat the
+hole on which it was originally applied. Selecting both repeats the
+hole before its chamfer. Do not silently include unselected operations.
 
-The catalog worktop currently removes four ring-2 diagonal grid
-positions and eight ring-1/ring-3 diagonal positions become slot ends.
-Use the union of those twelve positions for a worktop-size library
-witness, retaining the existing catalog implementation and physical
-design approval boundary. No catalog pin or geometry changes.
+The presence of a type in the signature does not establish that every
+combination of geometry and pattern is supported. Preserve the existing
+rectangular additive subset: an immediate direct cylinder join or an
+immediate sketch extrusion attached to a face. Other additive joins and
+Boss patterns are not included. A group requires each selected
+application to produce one feature on the same body. Preserve the
+existing singular composed cylinder/cone cutter capability for
+rectangular patterns; do not extend it to multi-command source groups.
 
-The semantic named-hole rim witness passed on 12e1101 in focused
-qualification 48805386707 (1,436 unit, 475 source integration and 28
-selected SolidCraft cases). The unrelated bore remains sharp and
-the four repeated bores retain their top bevels through saved
-placement, diameter, thickness, pitch and bevel changes.
+### 2.3 Select the edge of a named hole
 
-The next witness matches the catalog layout at DEV 6a2fce2ec734004a17aaa72556beea69b4b5009f
-but is a library test, not a consumer acceptance. The independent
-volume sums the rectangular plate, four corner triangles, eight
-stadium cuts and 51 disjoint cylindrical bores with conical entry
-bevels. Inspect all bore and slot-cap stations and surface areas.
-The pattern follows the existing sketch suppression index convention;
-the eight slots use the existing sketch pattern and mirrors.
+Reuse `feature(name)` and the existing
+`Edges.from_operation(name, faces=(Faces.TOP,))` API. No new edge
+selector or selector parameter is necessary.
 
-## Worktop-size geometry checkpoint
+```python
+from cbpf import Box, Edges, Faces, Hole, feature
 
-Focused qualification 48806173550 passed on 1bfda1f, 1,436 unit,
-475 source integration and 29 selected SolidCraft cases. The full-size
-worktop case passed, including all 51 bevels, 16 slot caps, eight slots,
-outside bounds, independent volume and four saved dimension edits.
-The additional worktop case took 40.86 s; total focused qualification
-was 142.6 s. Retain the byte-identical consumer-like witness in Extended
-alongside the existing pinned worktop regression, rather than adding a
-second full worktop to the primary library gate. The small independent
-rim, grouped pattern, omission, and saved-edit tests remain primary.
-The Extended relocation requires its own accepted-revision run.
+plate = Box(100, 80, 10)
+hole = Hole(d=8, through_all=True).on(plate.top)
+with feature("Bore"):
+    plate = plate + hole
 
-## Other existing pattern modes
+beveled = plate.chamfer(
+    0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,))
+)
+```
 
-Production Forge main bd9f4a4749c72be115eec78637ebf75667770cb1
-(cadlib/src/scpf/frontend/patterns.py) accepts a Shape or a list/tuple
-of applied Shapes for rectangular and circular features. Its first
-rectangular direction is also its linear mode. It has no matching
-path group or public instance-omission argument in that module.
-CBPF retains its own established count pairs, plane, start/center/end
-alignment and exact receiver identity. No compatibility migration
-or production change is required.
+The selection identifies the circular boundary between the cylindrical
+wall of the named through hole and the top face of its receiver. It must
+not select the bottom rim, the outside perimeter or an unrelated bore.
+The original rim may be selected after a feature pattern if it still
+exists. Copied rims are not selected implicitly. Missing, suppressed,
+ambiguous and removed geometry must fail explicitly. Independent body
+copies remain a boundary for this lookup.
 
-For existing feature pattern methods, qualify dependent groups in
-linear and path modes and immediate modifiers in linear, circular
-and path modes. Keep the existing additive restrictions, exact
-single-command-per-application requirement and whole-body boundary.
-For the modifier-only witness, allow the existing named rim selector
-to follow a feature pattern on the same receiver, but only where the
-original generated face identity remains exact and survives. Reject
-whole-body patterns and stale topology; never substitute a copy's
-edge. This changes supported combinations, not public signatures.
+This extension is limited to the top rim of a named through hole.
+General selection of edges generated by arbitrary Boolean cuts and
+joins remains separate work.
 
-Other-mode instance omission needs a separate review of index meaning
-for circular wraparound and path orientation. Keep it rectangular-only
-in this candidate; do not silently reinterpret indices as SolidCraft
-slot numbers.
+### 2.4 Repeat a modifier or a group
 
-## Shared path sketch correction
+The following alternatives use the preceding plate example. Each is
+an independent continuation, not a sequence of four patterns on the
+same plate.
 
-Focused run 48807567739 passed 1,437 unit and 475 source integration
-cases and the separate linear/circular chamfer witnesses. The second
-path pattern failed with a duplicate Path label: the same completed
-SketchIR was being created twice within one solid execution. The
-frontend already preserves its exact identity. Retain the observed
-path sketch and ordered curve identities by object identity within
-that execution only. Never merge equal but separately authored
-sketches or cross component owners. Verify one path creation and
-identical observed path references for both operations, including
-saved dimension edits. This is a path realization correction, not a
-new pattern interface.
+```python
+# Repeat both the hole and its chamfer along X.
+model = beveled.linear_pattern(
+    [hole, beveled], count=5, spacing=18, alignment="center",
+    suppress=[0, 4],
+)
 
-Focused qualification 48808692020 passed on 51532859: 1,437 unit,
-475 source integration and 40 selected SolidCraft cases, including all
-12 new combinations of linear, circular and turning path patterns,
-fillet/chamfer and separate/grouped feature repetition. The shared
-path correction is proven by exactly one path sketch and the same
-observed sketch/curve identities for both patterns. Every saved edit
-retains exact bore locations, ring lengths and analytic volume.
-All five qualification layers and affected module gates passed.
+# Repeat both operations on a two-dimensional grid.
+model = beveled.rectangular_pattern(
+    [hole, beveled], count=(3, 3), spacing=20,
+    alignment="center", suppress=[(0, 0)],
+)
+```
 
-## Remaining omission design review
+The first model has three beveled holes at X = −18, 0 and +18 mm.
+The second has eight beveled holes, with one corner of the grid absent.
 
-SolidCraft 0.61.0 eval.rs (23724–23883, 24679) derives path transforms
-from successive arc-length offsets, wrapping closed paths, and circular
-transforms from signed alignment multipliers and a count-dependent angle
-step. The format v78 exclusion record stores whole placements separately
-from member exclusions. A proposed one-dimensional public omission index
-would sort linear and circular offsets in authored positive-axis order,
-using unwrapped signed angles for a circular pattern, and follow path
-travel order for path patterns. Convert the initial index to the stable
-step address once, never to the current physical angle or position on
-subsequent edits. Review this proposal, especially the seam and negative
-angle behavior, before introducing parameters. No additional public
-omission mode is accepted or implemented here.
+A modifier-only pattern is a separate modeling operation. For example:
 
-## Complete primary qualification request
+```python
+from cbpf import Box, Edges, Faces, Hole, feature
 
-The candidate is ready for the full active-step primary test suite on
-its current base. Request all library tests without changing the
-permanent qualification policy. The PR remains Draft until review of
-the proposed API and all acceptance evidence. Catalog changes, permanent
-qualification, archive and separate Extended are still outside this
-request.
+plate = Box(100, 80, 10)
+hole = Hole(d=8).on(plate.top, x=-30)
+with feature("Bore"):
+    plate = plate + hole
+plate = plate.linear_pattern(hole, count=4, spacing=20)
+beveled = plate.chamfer(
+    0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,))
+)
+model = beveled.linear_pattern(beveled, count=4, spacing=20)
+```
 
-## Complete Draft qualification and review — 2026-12-11
+The result contains four holes and four entry chamfers. The second
+pattern repeats only the chamfer, not the four existing holes.
 
-[Full primary qualification 48809362247](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48809362247)
-passed on `2996f6ed6a3a3fc65d2b2e995926015269b2ca23` against DEV
-`3f6aeae2196501c79bfe29f46eea8006ca330cd1`. All five layers
-and four affected independent modules (build, documentation,
-verification, Pages) passed. The runner reports 1,437 unit, 475
-source integration, 606 primary SolidCraft and 538 tooling tests.
-The complete primary inventory used four CAD workers; qualification
-took 202.1 s, of which the backend phase took 134.5 s. Eighteen
-of the 624 collected CAD cases were outside the primary inventory.
-This is Draft evidence, not Ready qualification or permanent acceptance.
+A circular group uses a hole away from the rotation axis:
 
-Review of the group planning path found a scope gap: the singular
-operation-reference path applies the existing immediate rectangular
-additive eligibility predicate, but the grouped path only validates
-feature spans and target ownership. A sequence could therefore bypass
-the declared additive restriction. Preserve the existing predicate for
-every selected additive join in a group, including the requirement that
-the join be immediate, rectangular and a direct cylinder or exact
-face-attached extrusion. Keep all already-qualified hole, cut and
-modifier group paths unchanged. Do not extend additive pattern support
-by inference from command count.
+```python
+from cbpf import Cylinder, Edges, Faces, Hole, feature
 
-Add neutral backend-unit witnesses for a box join, a non-rectangular
-cylinder join and an earlier cylinder join inside a group; reject these
-at backend translation with the existing unsupported-operation
-diagnostic. Verify that a supported immediate rectangular cylinder
-join can still bind its exact source alongside an earlier direct cut
-in the plan; this is a planning check, not new measured geometry
-qualification. Add a negative witness for a multi-command composed
-cutter selected alongside a separate modifier. Retain the existing
-singular composed-cutter behavior. No public signature or new geometry
-scope is requested. Requalify the complete candidate after this repair.
+disc = Cylinder(d=100, h=10)
+hole = Hole(d=8).on(disc.top, x=25)
+with feature("Bore"):
+    disc = disc + hole
+beveled = disc.chamfer(
+    0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,))
+)
+model = beveled.circular_pattern(
+    [hole, beveled], count=4, suppress=[2],
+)
+```
 
-## Scope repair and candidate documentation
+The original at (25, 0) mm and copies at (0, 25) and (0, −25) mm
+remain. The hole at (−25, 0) mm is absent.
 
-The grouped additive check is now shared with the single-source
-eligibility check. The three invalid additive cases, the valid
-two-command plan and the rejected multi-command cut are linked to
-VER-SOLPAT-GROUP-SCOPE. The latter two tests are neutral backend-unit
-cases, not additional SolidCraft geometry witnesses. The API text
-now states that additive restrictions also apply to grouped sources.
-The current design log, plan and Unreleased changelog describe the
-candidate without claiming integration or archive acceptance.
+A path group follows successive distances along a closed contour:
 
-## One-dimensional omission proposal — concrete index examples
+```python
+from cbpf import Box, Edges, Faces, Hole, Polygon2D, Sketch, feature
 
-Source review at SolidCraft 4779e45a:
-[pattern tests](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L5811-L5923)
-cover invalid whole-placement exclusions, canonical step storage,
-undo/redo, and dormant exclusions retained across count reduction
-and restoration for rectangular, circular and path commands.
-[Transform generation](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/doc/src/eval.rs#L23724-L23883)
-shows that a full circle uses angle/count, a partial circle uses
-angle/(count-1), and a closed path wraps successive travel distances.
-The upstream tests were read, not rerun in this session.
+plate = Box(100, 100, 10)
+hole = Hole(d=8).on(plate.top)
+with feature("Bore"):
+    plate = plate + hole
+beveled = plate.chamfer(
+    0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,))
+)
+with Sketch("Guide") as path:
+    Polygon2D([(0, 0), (20, 0), (20, 30), (0, 30)])
+model = beveled.path_pattern(
+    [hole, beveled], path=path, count=4, spacing=20,
+    suppress=[1],
+)
+```
 
-Proposed public argument for later review: `suppress: list[int] | None`
-on linear, circular and path feature patterns. The indices describe
-initial positions, not SolidCraft slot numbers. Reject duplicates,
-non-integers (including bool), out-of-range values and the original.
-Keep body and sheet omissions outside this proposal.
+The original and the stations at distances 40 and 60 mm remain.
+The station at 20 mm is absent. The path changes the positions but
+not the orientation of the copied operations.
 
-| Mode and initial arguments | Ordered public positions | Omitted public index | SolidCraft skip slot |
-| --- | --- | ---: | ---: |
-| Linear, count 5, center | -2, -1, 0, +1, +2 pitch units | 0 | 5 |
-| Linear, count 4, center, reversed | -2, -1, 0, +1 pitch units | 0 | 4 |
-| Circular, count 4, +360 degrees, start | 0, 90, 180, 270 degrees | 2 | 3 |
-| Circular, count 4, -360 degrees, start | -270, -180, -90, 0 degrees | 0 | 4 |
-| Circular, count 5, +120 degrees, center | -60, -30, 0, 30, 60 degrees | 1 | 3 |
-| Path, count 4, pitch 20 mm | 0, 20, 40, 60 mm from seed station | 2 | 3 |
+### 2.5 Suppression: index meaning
 
-Circular indices sort unwrapped signed angles around the authored
-positive axis; a full circle must not be re-sorted at the angular
-seam. Negative angles invert the order, as does reversal. Path
-indices follow cumulative travel from the seed station, even
-when the physical path wraps across its starting point. The seed
-always survives; it need not have public index zero in centered
-or reversed patterns.
+`suppress=None` or an empty list leaves every instance present.
+A nonempty list omits complete feature-pattern instances, not individual
+members of a source group. A suppressed hole-plus-chamfer station
+therefore contains neither operation.
 
-Persist the selected logical placement step when building the
-SolidCraft model. On subsequent saved count or angle/pitch edits,
-do not recompute the omission from the new physical index. Circular
-angles can change with count and extent; this does not promise a
-fixed world angle. A path pitch edit can move a station around a
-turn; this does not promise fixed coordinates. An inactive step
-must become omitted again when the count is restored. A fresh
-Python execution validates indices against its own initial count.
+Indices are zero-based and refer to the initial pattern defined by
+the Python model. They are not SolidCraft feature identifiers or copy
+numbers.
 
-Implementation only after review: reuse existing physical-axis index
-validation and SolidCraft slot translation; map linear to one-axis
-rectangular, circular to signed angular ordering, path to travel
-ordering. Do not copy the persistent exclusion engine into CBPF.
-Use unit tests for the table above, seed rejection and duplicate
-validation; then small SolidCraft fixtures for single-hole and
-hole-plus-modifier groups, count shrink/restore, partial/full circle,
-negative angle, reversal, path turn/seam and saved pitch changes.
-Prove exact surviving stations, independent volumes and reopened
-history. The complete group must disappear, not merely one member.
-Do not add this API or claim measured geometry until approved.
+| Mode | Index order |
+| --- | --- |
+| Linear | Ascending distance along the authored direction |
+| Rectangular | A pair `(i, j)` along the two authored plane axes |
+| Circular | Ascending signed, unwrapped angle around the authored axis |
+| Path | Increasing distance along the authored path from the original station |
 
-## Maintainer scope confirmation — 2026-12-11
+Alignment and reversal determine the position of the original in this
+order. A negative circular angle reverses angular order; a negative
+angle combined with reversal restores the positive order. Do not sort
+angles again at the 0/360-degree boundary. A closed path may cross its
+starting point; indices still follow increasing traveled distance.
 
-The maintainer explicitly confirmed that linear, circular and path omission
-belong to S139; do not defer them to another milestone. Implement the
-one-dimensional index proposal above alongside existing rectangular omission.
-Keep the public default None and existing no-omission serialization. Use
-zero-based ordered positions, reject the seed and invalid indices at model
-definition, and translate to SolidCraft skip slots at backend translation.
-For circular patterns sort by unwrapped signed angle, including negative
-angles and reversal. Path indices follow travel order, not world coordinates.
-Retain step identity through saved edits. Scope is ordinary-solid feature
-patterns only; no body/member or sheet omission extension. Add frontend
-validation, backend slot mapping and measured SolidCraft cases for single and
-grouped sources, including saved shrink/restore and pitch/angle edits. Update
-public API, specification, verification, changelog and candidate summary in
-the same PR. Complete full qualification before integration.
+| Arguments | Positions in index order | Original index | Example omission |
+| --- | --- | ---: | --- |
+| Linear, count 5, center, pitch 10 mm | −20, −10, 0, 10, 20 mm | 2 | `[0, 4]` |
+| Linear, count 4, center, reversed, pitch 10 mm | −20, −10, 0, 10 mm | 2 | `[0]` |
+| Rectangular, count (4, 3), center | X: −1, 0, 1, 2 pitches; Y: −1, 0, 1 pitches | (1, 1) | `[(0, 0)]` |
+| Circular, count 4, +360°, start | 0°, 90°, 180°, 270° | 0 | `[2]` |
+| Circular, count 4, −360°, start | −270°, −180°, −90°, 0° | 3 | `[0]` |
+| Circular, count 5, +120°, center | −60°, −30°, 0°, 30°, 60° | 2 | `[1]` |
+| Path, count 4, pitch 20 mm | 0, 20, 40, 60 mm | 0 | `[2]` |
+
+Reject the original position, repeated indices, negative indices,
+indices outside the initial count, non-integers including booleans,
+and incorrect index shapes. Use `INVALID_SHAPE_PATTERN` during model
+definition. A nonempty suppression list without a feature source is
+also invalid. Sheet feature suppression is outside the supported
+scope; reject it explicitly.
+
+### 2.6 Saved parameter edits
+
+Suppression follows the selected logical copy step, not the physical
+index in a newly sorted list. For example, a linear start-aligned
+pattern with count 5, pitch 20 mm and `suppress=[3]` retains positions
+0, 20, 40 and 80 mm. Reducing the saved count to 3 leaves 0, 20 and
+40 mm. Restoring count 5 excludes 60 mm again. Editing the pitch to
+25 mm produces 0, 25, 50 and 100 mm, not a fixed exclusion at 60 mm.
+
+A full circle uses an angular pitch of angle/count. A partial circle
+uses angle/(count−1). Changing count or angle can move an omitted
+logical step to another angle. A path pitch edit can move a step
+around a corner. These are intentional consequences of the existing
+pattern placement rules.
+
+A fresh Python execution validates the supplied indices against its
+new initial count. It is not equivalent to editing an existing saved
+SolidCraft model.
+
+## 3. Design and compatibility
+
+### 3.1 Implementation approach
+
+Use the existing model history, pattern representation, SolidCraft
+adapter and command execution path. Do not introduce a second pattern
+class, feature wrapper, public feature-ID interface or consumer-specific
+operation.
+
+1. The frontend resolves each selected operand or applied result to
+   the exact operation on the current body. It validates collections
+   and preserves the existing single-source representation.
+2. The neutral IR stores distinct operation references in modeling
+   order and the authored suppression indices. It validates the
+   original position, index range and uniqueness without consulting
+   SolidCraft.
+3. The SolidCraft translator resolves each application to its observed
+   feature-producing command on the same body. It retains the existing
+   restrictions for additive joins and composite tools. A missing,
+   overlapping or foreign command reference is an error, not a
+   request to copy the body.
+4. The translator maps suppression indices to SolidCraft copy numbers
+   once, when generating the pattern. It uses the existing
+   `PatternCommand` and `skip` parameter, not repeated Python cuts
+   or individual member exclusion.
+5. The SolidCraft model stores the excluded logical steps. CBPF does
+   not implement a separate regeneration mechanism.
+6. For named hole rims, reuse the existing observed face and edge
+   selection. Confirm the generated hole wall still meets the
+   requested top face; never substitute coordinates or a copied rim.
+7. For two patterns using the same authored path sketch, reuse its
+   observed sketch and curve identifiers within one body execution.
+   Do not merge separate sketches that happen to have equal geometry.
+
+### 3.2 Suppression translation
+
+SolidCraft numbers the original as 1. Its centered copy order is
+0, +1, −1, +2, −2 and so on, expressed in pitch units from the
+original. The translator sorts these signed offsets to map an initial
+public index to a zero-based SolidCraft copy position.
+
+For a rectangular grid, if the mapped zero-based positions are
+`a` and `b`, the SolidCraft copy number is
+`1 + a * second_count + b`. A one-dimensional pattern uses the same
+mapping with a second count of one. Circular mapping also accounts
+for the initial angle sign; path mapping follows travel order.
+
+| Input | Public index | Expected SolidCraft copy number |
+| --- | ---: | ---: |
+| Linear, count 5, center | 0 | 5 |
+| Linear, count 4, center, reversed | 0 | 4 |
+| Circular, count 4, +360°, start | 2 | 3 |
+| Circular, count 4, −360°, start | 0 | 4 |
+| Circular, count 5, +120°, center | 1 | 3 |
+| Path, count 4 | 2 | 3 |
+
+The translator must never send copy number 1 for an omission. The
+existing SolidCraft exclusion storage handles saved count reduction
+and restoration. This design does not use `skip_members`, which
+selects a different level of geometry.
+
+### 3.3 Representation and compatibility
+
+Existing single-source fields (`feature`, `source_step` and
+`operation_ref`) retain their meaning and serialized form.
+A group uses `operation_refs`, containing distinct history offsets
+in modeling order. A nonempty `suppress` is serialized as a list of
+integer positions or a list of two-element grid positions.
+An omitted argument must not introduce new serialized fields.
+
+No migration is required for existing model source. Existing
+whole-body patterns, single-source patterns, sketch patterns, supported
+sheet cuts and shell face selection must continue to work. A model
+using the new source collection or suppression argument requires S139
+or a later compatible library. Compatibility of its saved SolidCraft
+model with older SolidCraft versions is not claimed.
+
+### 3.4 Reference implementations
+
+Production Forge at
+[bd9f4a47](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/bd9f4a4749c72be115eec78637ebf75667770cb1/cadlib/src/scpf/frontend/patterns.py)
+accepts applied source collections for rectangular and circular
+patterns. Its one-direction rectangular form provides linear
+repetition. It does not expose a matching path group or public
+instance suppression in that module. Preserve CBPF's existing public
+method names, count pairs, plane and alignment conventions. The
+additional CBPF capabilities do not require a production Forge change.
+
+SolidCraft 0.61.0 provides the relevant operation repetition and
+omission mechanisms. Implementation references at revision
+`4779e45a4dc7e81bded1b43a708281fc55cd3988`:
+
+| Source | Relevant behavior |
+| --- | --- |
+| [Pattern tests: hole and chamfers](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L4197-L4221) | Repeat a bore and both chamfers; check independent volume |
+| [Pattern tests: rectangular omission](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L2233-L2268) | Exact surviving positions, original protection and reopening |
+| [Pattern tests: omission persistence](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L5811-L5923) | Validation, stored step identity and count reduction/restoration |
+| [Alignment](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/sketch/src/pattern.rs#L10-L33) | Original-first centered order and reversal |
+| [Transform generation](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/doc/src/eval.rs#L23724-L23883) | Path travel, circular angle step and alignment |
+
+These upstream sources were inspected, not independently rerun.
+CBPF qualification must establish the behavior of the complete
+translation and modeling chain.
+
+## 4. File-level implementation plan
+
+Paths in this section are relative to the repository root.
+Files already changed in the Draft are included; the table defines
+their responsibility rather than claiming that each change is complete.
+
+### 4.1 Product code
+
+| File | Required change |
+| --- | --- |
+| `src/cbpf/frontend/bodies/shape.py` | Extend the four public methods and their shared source resolver. Normalize a one-item sequence; reject invalid source collections before registration. Forward authored suppression indices. |
+| `src/cbpf/ir/shape.py` | Extend `BodyPatternIR` source collections, validation and serialization. Validate suppression for all modes. Extend operation-name lookup to named holes and same-body feature patterns. |
+| `src/cbpf/ir/sketch_pattern.py` | Reuse zero-based grid validation and provide the original's index for each alignment/reversal. Preserve sketch behavior. |
+| `src/cbpf/ir/sheet_metal.py` | Keep existing sheet history restrictions; reject new group or suppression combinations that are not supported. |
+| `src/cbpf/backend/solidcraft/pattern_sources.py` | Permit immediate edge modifiers and share the existing additive eligibility rule between singular and grouped sources. |
+| `src/cbpf/backend/solidcraft/pattern_alignment.py` | Map authored positions to SolidCraft copy numbers using alignment and reversal. Reuse the same mapping for a single axis. |
+| `src/cbpf/backend/solidcraft/translators/patterns.py` | Bind distinct command references in modeling order; translate all suppression modes to `skip`; retain existing pattern command forms. |
+| `src/cbpf/backend/solidcraft/translators/shape.py` | Collect all selected applied operations and record edge-modifier command references. Preserve the existing body realization order. |
+| `src/cbpf/backend/solidcraft/translators/modifiers.py` | Locate a named unsuppressed hole and allow same-body feature patterns in the lookup without relaxing independent body boundaries. |
+| `src/cbpf/backend/solidcraft/shell_faces.py` | Preserve existing shell-face restrictions when a source collection is used. |
+| `src/cbpf/backend/solidcraft/executors/solid.py` | Reuse an identical authored path sketch and its curves for multiple patterns in one execution. |
+
+The existing `PatternCommand`, receiver history and face observation
+mechanisms remain in use. No new execution subsystem or runtime
+dependency is planned.
+
+### 4.2 API, specifications and development records
+
+| File | Required change |
+| --- | --- |
+| `api/modeling/features/shape-linear-pattern.yml` | Document the source collection, integer suppression indices and a concrete example. |
+| `api/modeling/features/shape-rectangular-pattern.yml` | Document the source collection, grid suppression, modifier group example and additive limitations. |
+| `api/modeling/features/shape-circular-pattern.yml` | Document integer suppression, signed angular ordering, full/partial circle behavior and example. |
+| `api/modeling/features/shape-path-pattern.yml` | Document integer suppression, travel order, closed-path limitations and example. |
+| `api/modeling/geometry/edges.yml` | Explain named through-hole rim selection with a concrete model example. |
+| `docs/dhf/specifications/features/solid-patterns.yml` | Extend `SPEC-SOLPAT-SOURCE`; specify modifier repetition, groups, all omission modes and named rim selection. |
+| `docs/dhf/specifications/backends/solidcraft/solid-patterns.yml` | Specify command references, group restrictions, skip mapping and named rim resolution. |
+| `docs/dhf/verification/features/solid-patterns.yml` | Define independent expectations and map each test to the relevant specification. Extend omission verification to all modes. |
+| `docs/dhf/design-log.md` | Summarize the design, production comparison and remaining limitations. |
+| `docs/notes/plan.md` | Record S139 as the active change; all four omission modes must be complete before closure. |
+| `CHANGELOG.md` | Describe the public changes and migration impact under Unreleased; finalize the milestone entry on acceptance. |
+| `ci.yml` | Select S139 and retain the five required qualification layers. |
+| `build.yml` | Use the existing branch-local qualification request for development feedback. |
+| `tests/qualification.yml` | Register small integration cases as primary and the full-size worktop case as Extended. |
+| `docs/dhf/changes/0404-feature-pattern-recovery.md` | Maintain this change definition. Keep execution history separate from the design. |
+
+### 4.3 Test implementation files
+
+| File | Required change |
+| --- | --- |
+| `tests/unit/frontend/test_generic_pattern_source.py` | Source collection identity, ordering, one-item compatibility and invalid selections. |
+| `tests/unit/frontend/test_solid_pattern_validation.py` | Suppression indices, original protection, invalid lists and body omission for every mode. |
+| `tests/unit/ir/test_receiver_history.py` | Exact history offsets, duplicate and invalid group selectors, body boundaries. |
+| `tests/unit/backend/test_applied_pattern_plans.py` | Exact modifier and group command references; add independent copy-number mapping cases for every omission mode. |
+| `tests/unit/backend/test_unqualified_pattern_sources.py` | Reject unsupported grouped joins and composed multi-command selections without issuing CAD commands. |
+| `tests/unit/test_named_operations.py` | Named hole recognition, missing or suppressed sources, feature-pattern continuity and independent body boundaries. |
+| `tests/integration/backend/solidcraft/test_adapter_feature_pattern.py` | Measure modifier-only and grouped rectangular patterns using neutral IR. |
+| `tests/integration/forge/test_direct_hole_pattern_native.py` | Public circular group, rectangular omission, countersink and revolve alternatives, named rim selection. |
+| `tests/integration/forge/test_modifier_pattern_modes_native.py` | Public linear, circular and path modifier/group repetition; add single-hole and grouped omission cases with saved edits. |
+| `tests/integration/extended/test_worktop_feature_pattern_native.py` | Verify the full-size worktop independently of the catalog. |
+| `tests/static/test_architecture.py` | Permit only the intended IR and adapter dependencies; retain all other architecture assertions. |
+
+Names containing `native` are existing source file or test identifiers,
+not terminology for the CAD system.
+
+## 5. Verification plan
+
+Use the existing test layers. Unit tests prove source identity,
+validation and command parameters. Adapter integration tests consume
+neutral IR and measure the SolidCraft model. Forge integration tests
+verify public authoring, translation and saved-model edits together.
+Do not use the code under test to calculate the expected geometry.
+
+### 5.1 Source and validation tests
+
+| Test case | Given / when | Expected result |
+| --- | --- | --- |
+| `test_grouped_sources_keep_exact_timeline_order` | Hole and two modifiers; select in either order using each method | Identical canonical history offsets; only selected operations |
+| `test_invalid_group_rejected_before_registration` | Empty, duplicate, aliased or unapplied group | Model-definition error; unchanged registered roots |
+| `test_group_rejects_foreign_source_before_registration` | Source from a different component | Cross-component error |
+| `test_single_item_sequence_preserves_existing_wire_format` | Same source supplied alone or in a one-item sequence | Identical serialized IR |
+| `test_invalid_group_selectors` | Direct IR with conflicting, invalid or repeated offsets | Explicit rejection |
+| `test_feature_grid_cannot_omit_original` | Odd/even, start/end/center and reversed grid | Original cannot be omitted |
+| `test_feature_grid_rejects_invalid_indices` | Duplicate, negative, out-of-range or Boolean grid coordinate | `INVALID_SHAPE_PATTERN` |
+| `test_row_omission_rejects_seed_and_invalid_indices` | Each one-dimensional mode; alignment, reversal and angle sign variants | Reject original, duplicates, wrong types and out-of-range positions; valid list serialized; absent list preserves old form |
+| Additional sheet-omission rejection case (planned) | A sheet with an otherwise valid cut pattern and nonempty suppression | Explicit rejection without generating unsupported sheet geometry |
+
+### 5.2 Command planning and edge selection tests
+
+| Test case | Given / when | Expected result |
+| --- | --- | --- |
+| `test_modifier_pattern_binds_exact_feature` | Immediate chamfer or fillet after a hole grid | One modifier reference; earlier cut and grid excluded |
+| `test_group_binds_supported_immediate_join` | Earlier cut and supported immediate rectangular cylinder join | Two distinct command references in modeling order; command planning only |
+| `test_group_cannot_bypass_additive_scope` | Box join, non-rectangular cylinder join or earlier cylinder join | `BACKEND_UNSUPPORTED_OPERATION` before CAD execution |
+| `test_group_rejects_multi_command_cut` | Composed cutter selected with a modifier | Explicit rejection; singular composed cutter remains supported |
+| Copy-number mapping test (planned) | Inputs from §3.2 plus mixed rectangular axes, centered even counts, negative circular angle with reversal and count one | Exact `skip` list; never copy number 1; symbolic count/angle remain expressions |
+| `test_named_hole_cap_binds_the_exact_prior_cut` | Named hole and adjacent top face | Correct applied hole reference |
+| `test_suppressed_and_ambiguous_named_holes_are_rejected` | Suppressed or repeated hole label | No fallback selection |
+| `test_named_hole_remains_addressable_across_feature_pattern_only` | Same-body feature pattern versus independent body pattern | Original hole accessible only across the valid same-body history |
+
+### 5.3 Measured SolidCraft models
+
+Use plates or discs with disjoint holes. Assert one closed body,
+unchanged outer bounds, exact bore locations and radii, and the
+expected cylindrical wall and entry-edge geometry. Inspect the
+actual feature references and reject whole-body copies or repeated
+independent cuts as substitutes.
+
+| Test case | Initial geometry and action | Independent expected result |
+| --- | --- | --- |
+| `test_adapter_modifier_pattern_saved_edits` | Four existing holes; repeat one top chamfer or fillet in a rectangular grid | Four modified top rims, four sharp bottom rims; modifier-only pattern |
+| `test_adapter_grouped_pattern_saved_edits` | Repeat a hole with one chamfer or fillet as a group | Four bores, two selected operations in order, independent volume |
+| `test_circular_hole_and_two_chamfers` | Circular group with top and bottom chamfers; vary selection order | Both chamfers on every intended bore; equal geometry for both source orders |
+| `test_feature_grid_omission_saved_edits` | Single hole or hole-plus-chamfer; start, mixed and centered/reversed grids | Exact surviving stations through count reduction, restoration and pitch changes |
+| `test_alternative_rectangular_cut_saved_edits` | Countersunk hole or positioned subtractive revolve | Four expected cuts, exact measured geometry and saved dimension changes |
+| `test_semantic_hole_rim_group_saved_edits` | Named hole plus unrelated bore; select and repeat the named top rim | Four beveled bores; unrelated bore remains sharp |
+| `test_modifier_modes_saved_edits` | Linear, circular and turning path; chamfer or fillet; group or separate modifier | Twelve combinations; exact bore locations and rim geometry, saved edits; shared path created once |
+| One-dimensional omission model cases (planned) | Four layouts in §5.4, each with a single hole and a hole-plus-chamfer group | Eight combinations, exact surviving geometry and saved step identity |
+| `test_worktop_group_and_slot_geometry` | 805 × 555 × 18 mm plate, 9 × 7 grid, 76 mm pitch, twelve omissions, eight slots and four corners | 51 Ø20 mm bores and 51 top bevels; 16 slot caps; exact volume and bounds; saved edits |
+
+For a plate with disjoint cylindrical through holes of radius
+`r`, thickness `h`, and a 45° entry chamfer of size `c`, each
+finished hole removes
+
+```text
+V = pi * r² * h + pi * c² * (r + c/3)
+```
+
+The cylindrical wall area is `2 * pi * r * (h - c)`.
+For a top fillet, calculate the removed volume from the circular
+cross-section and its radial first moment, independently of the CAD
+measurements. Verify upper and lower rim lengths, not merely total
+volume. For the worktop, subtract the four corner triangles, eight
+stadium-shaped slots and 51 finished bores from the rectangular plate.
+Compare the complete set of bore and slot-cap centers.
+
+### 5.4 Planned one-dimensional omission cases
+
+The expected step sequences below are specified independently of
+the CBPF index mapping. Use a seed hole at the origin for the row
+and path, and at radius 20 mm for circular patterns. Each layout
+uses initial count 5 and then saved count 3, followed by restoration
+to 5. A step is expressed in pitch units, angular pitch units or
+path pitch units.
+
+| Layout | Initial omission indices | Expected surviving steps, count 5 | Expected surviving steps, count 3 |
+| --- | --- | --- | --- |
+| Linear, center, reversed | [0, 1] | 0, +1, +2 | 0, +1 |
+| Full circular, −360°, start | [0, 3] | 0, −2, −3 | 0, −2 |
+| Partial circular, +120°, center, reversed | [0, 1] | 0, +1, +2 | 0, +1 |
+| Closed turning path, start | [1, 3] | 0, 2, 4 | 0, 2 |
+
+For the path, use a 20 × 30 mm closed contour with an initial
+28 mm pitch; step 4 travels 112 mm and wraps around its 100 mm
+perimeter. Verify the actual position after the wrap, not an
+unbounded straight-line extrapolation. Edit pitch while retaining
+the omissions. Edit the partial angle and verify the resulting
+centers using the new angular pitch. The single-hole versions must
+contain no entry chamfers; the grouped versions must contain a
+chamfer at every surviving hole and none at an omitted station.
+
+Save and reopen before editing. Check error-free parameter changes,
+exact station sets after shrinking and restoring, and an additional
+reopen of the edited model. Keep the existing rectangular tests and
+all earlier regression assertions.
+
+## 6. Work plan and acceptance
+
+| Order | Work package | Required evidence before moving on |
+| ---: | --- | --- |
+| 1 | Confirm the complete API and design in this change document | Review of §§1–4, including every suppression mode |
+| 2 | Implement source groups, modifier repetition and hole-rim lookup | Source/IR tests and command-planning tests |
+| 3 | Implement suppression for all four modes | Invalid-index tests, exact copy-number mapping, API extraction |
+| 4 | Execute small measured SolidCraft cases | All geometry and saved-edit cases in §§5.3–5.4 |
+| 5 | Execute full-size worktop regression | 51 beveled bores, unchanged slots and corners, expected volume and saved edits |
+| 6 | Review API text, examples, specifications and verification links | All signatures match source; examples load; required measured evidence is linked |
+| 7 | Complete full current-head/current-base Ready qualification | All five configured layers and affected independent modules pass |
+| 8 | Integrate through the owner-authorized merge policy | Accepted DEV source, permanent qualification, exact S139 snapshot; separate Extended evidence |
+
+A Draft run, a green Markdown-only check or successful unit tests
+alone do not establish acceptance. Do not weaken assertions, change
+the qualification policy or start a dependent modeling step before
+S139 is accepted. Extended and Pages follow their existing independent
+execution routes.
+
+The primary deliverable is a library capability. Actual Simple MFT
+geometry adoption, dog fit and catalog release remain catalog work.
+General Boolean-edge selection, omitted body copies, per-member
+omission, new sheet pattern modes and new additive geometry are not
+included in this change.
+
+## 7. Existing evidence and remaining work
+
+This section is an evidence index, not the development log. The
+previous chronological document remains available in the
+[Git history before this rewrite](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/492bfcf564b5839d4b781ba0206dbee80b299df4/docs/dhf/changes/0404-feature-pattern-recovery.md).
+
+| Earlier evidence | Scope |
+| --- | --- |
+| [48798360349](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48798360349) | Rectangular omission, saved edits and source validation |
+| [48805386707](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48805386707) | Named hole-rim selection, countersink and revolve grids |
+| [48806173550](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48806173550) | Full-size worktop geometry |
+| [48808692020](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48808692020) | Twelve linear/circular/path modifier and group cases |
+| [48809362247](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48809362247) | Full primary qualification of earlier revision `2996f6ed`: 1,437 unit, 475 source integration, 606 SolidCraft and 538 tooling tests |
+| [48811701002](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48811701002) | Later revision: 1,442 unit tests passed; formatting failed and the CAD phase did not run |
+
+One-dimensional suppression implementation was started on the Draft
+before this document was reorganized. Its remaining test cases, API
+descriptions and specification updates are not yet qualified. Review
+the planned behavior against the actual code before proceeding.
+No S139 integration, permanent qualification or accepted snapshot is
+claimed.
