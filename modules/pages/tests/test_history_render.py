@@ -325,6 +325,12 @@ def test_history_copy_button_and_sidebar_keep_reader_controls(tmp_path):
             assert "history.min." in output
             assert list((build / "public/history/css").glob("history.min.*.css"))
 
-    assert rendered[0][:2] == rendered[1][:2]
+    # Keep the original site navigation and toggles exactly. The mobile
+    # page-heading list is now independent of the menu tree.
+    assert [link for link in rendered[0][0] if not link.startswith("#")] == [
+        link for link in rendered[1][0] if not link.startswith("#")
+    ]
+    assert [link for link in rendered[1][0] if link.startswith("#")] == ["#example"]
+    assert rendered[0][1] == rendered[1][1]
     assert rendered[1][2] < rendered[0][2]
     assert rendered[1][3] < rendered[0][3]
