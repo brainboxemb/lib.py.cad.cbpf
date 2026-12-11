@@ -302,34 +302,78 @@ def verify_legacy_history(
     build = scratch / "render"
     _render_steps(site, projection, build, "dev", records, {step})
     folder = build / "public/history" / step
-    old_routes = {
-        Path(path.removeprefix(prefix))
-        for path in reader.files(parent)
-        if path.startswith(prefix) and path.endswith("index.html")
-    }
-    new_routes = {path.relative_to(folder) for path in folder.rglob("index.html")}
-    if not old_routes or not old_routes <= new_routes:
-        raise ValueError(f"Missing legacy routes: {sorted(old_routes - new_routes)}")
-    old_bytes = 0
-    for route in sorted(old_routes):
-        original = reader.read(parent, prefix + route.as_posix())
-        old_page = _Page()
-        old_page.feed(original)
-        old_page.close()
-        candidate = _read_page(folder / route)
-        missing_ids = old_page.ids.keys() - candidate.ids.keys()
-        if missing_ids:
-            raise ValueError(
-                f"Missing legacy fragments at {route}: {sorted(missing_ids)}"
-            )
-        old_bytes += len(original.encode("utf-8"))
-    new_bytes = sum((folder / route).stat().st_size for route in new_routes)
-    if new_bytes >= old_bytes:
-        raise ValueError("Legacy projection did not reduce the complete step")
+    old_bytes, new_bytes, count = _compare_legacy_routes(
+        reader, parent, prefix, folder
+    )
     print(
         f"{step}: legacy source {source}, evidence {evidence}; "
         f"{old_bytes:,} -> {new_bytes:,} bytes, "
-        f"{len(old_routes)} old routes retained; no publication performed.",
+        f"{count} old routes retained; no publication performed.",
+        flush=True,
+    )
+
+
+def verify_source_only_history(
+    repo: Path, site: Path, scratch: Path, repository: str, step: str
+) -> None:
+    """Compare a legacy Stable source-only record without adding evidence."""
+    if scratch.exists() or not re.fullmatch(r"step[0-9]{4}", step):
+        raise ValueError("Invalid source-only history comparison")
+    observed = remote_refs(repo, (_TARGET,))
+    parent = observed[_TARGET]
+    if parent is None:
+        raise RuntimeError("Published history unavailable")
+    fetch_tips(repo, observed)
+    records = read_history_records(repo, parent, "main")
+    record = records.get(step)
+    if (
+        not record
+        or record.get("legacy") is not True
+        or record["row"].split(" | ")[1] != "unavailable"
+    ):
+        raise ValueError("Expected a published source-only legacy record")
+    reader = GitSource(repo)
+    prefix = f"history/{step}/"
+    source = _legacy_source_only(
+        reader.read(parent, prefix + "index.html"), repository, step
+    )
+    if reader.revision(source) != source:
+        _git(
+            repo,
+            "fetch",
+            "--depth=1",
+            "--no-tags",
+            "--filter=blob:none",
+            "origin",
+            source,
+        )
+    if reader.revision(source) != source or (
+        reader.active_step(source) != step and reader.tree(source, step) is None
+    ):
+        raise ValueError("Published source-only step identity differs")
+    projection = scratch / "projection"
+    row = SiteGenerator(reader, repository)._step(
+        step,
+        source,
+        None,
+        set(reader.files(source)),
+        set(),
+        projection / "content",
+        section="",
+        compact_history=True,
+    )
+    if row != record["row"]:
+        raise ValueError("Compact source-only projection changed the qualification row")
+    build = scratch / "render"
+    _render_steps(site, projection, build, "main", records, {step})
+    folder = build / "public/history" / step
+    old_bytes, new_bytes, count = _compare_legacy_routes(
+        reader, parent, prefix, folder
+    )
+    print(
+        f"{step}: Stable source-only {source}; qualification unavailable; "
+        f"{old_bytes:,} -> {new_bytes:,} bytes, "
+        f"{count} old routes retained; no publication performed.",
         flush=True,
     )
 
@@ -521,6 +565,7 @@ def main() -> None:
     step_group = parser.add_mutually_exclusive_group()
     step_group.add_argument("--accepted-step")
     step_group.add_argument("--legacy-step")
+    step_group.add_argument("--source-only-step")
     step_group.add_argument("--shared-step")
     parser.add_argument("--repository")
     args = parser.parse_args()
@@ -543,6 +588,16 @@ def main() -> None:
             args.scratch.resolve(),
             args.repository,
             args.legacy_step,
+        )
+    elif args.source_only_step:
+        if args.lane != "main" or not args.repository:
+            parser.error("Source-only history validation requires main and repository")
+        verify_source_only_history(
+            args.root.resolve(),
+            args.site.resolve(),
+            args.scratch.resolve(),
+            args.repository,
+            args.source_only_step,
         )
     elif args.shared_step == "all":
         if args.lane != "dev" or not args.repository:
@@ -671,6 +726,55 @@ def _shared_detail_reason(stable: str, development: str, base: str) -> str | Non
     if pages[1].ids.keys() - pages[0].ids.keys():
         return "Stable fragments missing"
     return None
+
+
+def _compare_legacy_routes(
+    reader: GitSource, parent: str, prefix: str, folder: Path
+) -> tuple[int, int, int]:
+    """Require every published route and fragment before counting reduction."""
+    old_routes = {
+        Path(path.removeprefix(prefix))
+        for path in reader.files(parent)
+        if path.startswith(prefix) and path.endswith("index.html")
+    }
+    new_routes = {path.relative_to(folder) for path in folder.rglob("index.html")}
+    if not old_routes or not old_routes <= new_routes:
+        raise ValueError(f"Missing legacy routes: {sorted(old_routes - new_routes)}")
+    old_bytes = 0
+    for route in sorted(old_routes):
+        original = reader.read(parent, prefix + route.as_posix())
+        old_page = _Page()
+        old_page.feed(original)
+        old_page.close()
+        candidate = _read_page(folder / route)
+        missing_ids = old_page.ids.keys() - candidate.ids.keys()
+        if missing_ids:
+            raise ValueError(
+                f"Missing legacy fragments at {route}: {sorted(missing_ids)}"
+            )
+        old_bytes += len(original.encode("utf-8"))
+    new_bytes = sum((folder / route).stat().st_size for route in new_routes)
+    if new_bytes >= old_bytes:
+        raise ValueError("Legacy projection did not reduce the complete step")
+    return old_bytes, new_bytes, len(old_routes)
+
+
+def _legacy_source_only(html: str, repository: str, step: str) -> str:
+    """Recover the source pin without inventing qualified evidence."""
+    if (
+        "Qualification: <strong>unavailable</strong>" not in html
+        or "Qualified source: <code>Unavailable</code>" not in html
+    ):
+        raise ValueError("Published record is not source-only")
+    pattern = (
+        rf'<a href="https://github\.com/{re.escape(repository)}/blob/'
+        rf'([a-f0-9]{{40}})/(?:{re.escape(step)}/)?README\.md"[^>]*>'
+        r"Step design and README</a>"
+    )
+    sources = set(re.findall(pattern, html))
+    if len(sources) != 1:
+        raise ValueError("Published source-only identity is ambiguous")
+    return sources.pop()
 
 
 def _legacy_inputs(html: str, repository: str, step: str) -> tuple[str, str]:

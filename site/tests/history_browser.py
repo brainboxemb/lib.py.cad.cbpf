@@ -1,0 +1,112 @@
+"""Verify the actual compact historical render in Chromium."""
+
+import functools
+import http.server
+import sys
+import tempfile
+import threading
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+
+def main(public: Path, output: Path) -> None:
+    """Serve the real S113 render and exercise its existing reader controls."""
+    output.mkdir(parents=True, exist_ok=True)
+    relative = "history/step0113/api/components/"
+    assert (public / relative / "index.html").is_file()
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        project = root / "lib.py.cad.cbpf"
+        project.mkdir()
+        (project / "dev").symlink_to(public.resolve(), target_is_directory=True)
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=root)
+        with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            origin = f"http://127.0.0.1:{server.server_port}"
+            url = f"{origin}/lib.py.cad.cbpf/dev/{relative}"
+            try:
+                _check_browser(url, origin, output)
+            finally:
+                server.shutdown()
+                thread.join()
+
+
+def _check_browser(url: str, origin: str, output: Path) -> None:
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        context = browser.new_context(
+            viewport={"width": 1600, "height": 1000},
+            permissions=["clipboard-read", "clipboard-write"],
+        )
+        context.route(
+            "**/*",
+            lambda route: route.continue_()
+            if route.request.url.startswith(origin + "/")
+            else route.abort(),
+        )
+        page = context.new_page()
+        page.goto(url, wait_until="load")
+        sidebar = page.locator("aside.hextra-sidebar-container")
+        active = sidebar.locator(".hextra-sidebar-active-item:visible").first
+        expect(active).to_be_visible()
+        assert active.evaluate("(link) => getComputedStyle(link).display") == "flex"
+        assert page.locator('link[href*="history.min."]').evaluate(
+            "(link) => Boolean(link.sheet)"
+        )
+        toggle = sidebar.locator(".hextra-sidebar-collapsible-button:visible").first
+        expect(toggle).to_be_visible()
+        previous = toggle.get_attribute("aria-expanded")
+        assert previous in {"true", "false"}
+        toggle.click()
+        expect(toggle).to_have_attribute(
+            "aria-expanded", "false" if previous == "true" else "true"
+        )
+        toggle.click()
+        expect(toggle).to_have_attribute("aria-expanded", previous)
+        toc = page.locator('.hextra-toc a[href^="#"]:visible').first
+        _follow_heading(page, toc)
+        copy = page.locator(".forge-history-copy .hextra-code-copy-btn").first
+        expected = copy.evaluate(
+            "(button) => button.parentElement.previousElementSibling"
+            ".querySelector('code').innerText"
+        )
+        assert expected.strip()
+        copy.click()
+        expect(copy).to_have_attribute("aria-label", "Copied!")
+        assert page.evaluate("navigator.clipboard.readText()") == expected
+        page.screenshot(path=str(output / "desktop.png"))
+
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.goto(url, wait_until="load")
+        menu = page.locator(".hextra-hamburger-menu")
+        expect(menu).to_have_attribute("aria-expanded", "false")
+        menu.click()
+        expect(menu).to_have_attribute("aria-expanded", "true")
+        expect(sidebar).to_have_attribute("aria-hidden", "false")
+        heading = sidebar.locator(".forge-history-sidebar-heading:visible").first
+        expect(heading).to_be_visible()
+        page.screenshot(path=str(output / "mobile-menu.png"))
+        _follow_heading(page, heading)
+        expect(menu).to_have_attribute("aria-expanded", "false")
+        expect(sidebar).to_have_attribute("aria-hidden", "true")
+        page.screenshot(path=str(output / "mobile-heading.png"))
+        context.close()
+        browser.close()
+
+
+def _follow_heading(page, link) -> None:
+    expect(link).to_be_visible()
+    fragment = link.get_attribute("href")
+    assert fragment and fragment.startswith("#")
+    assert page.evaluate(
+        "(fragment) => Boolean(document.getElementById(decodeURIComponent(fragment.slice(1))))",
+        fragment,
+    )
+    link.click()
+    assert page.evaluate("location.hash") == fragment
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]), Path(sys.argv[2]))

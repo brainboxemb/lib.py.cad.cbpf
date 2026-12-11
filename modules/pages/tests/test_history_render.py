@@ -322,7 +322,7 @@ def test_history_copy_button_and_sidebar_keep_reader_controls(tmp_path):
         if name == "compact":
             assert "forge-history-copy" in copy[0]
             assert 'class="language-python"' in output
-            assert 'history.min.' in output
+            assert "history.min." in output
             assert list((build / "public/history/css").glob("history.min.*.css"))
 
     assert rendered[0][:2] == rendered[1][:2]

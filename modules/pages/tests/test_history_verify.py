@@ -4,6 +4,7 @@ import pytest
 
 from forge_dev_tools.pages.history_verify import (
     _legacy_inputs,
+    _legacy_source_only,
     _shared_candidates,
     _shared_detail_reason,
 )
@@ -91,3 +92,32 @@ def test_shared_candidates_do_not_equate_legacy_rows_with_identity():
         "step0005": "Published records differ",
         "step0006": "Stable step missing",
     }
+
+
+_SOURCE_ONLY = (
+    "<p>Qualification: <strong>unavailable</strong></p>"
+    "<p>Qualified source: <code>Unavailable</code></p>"
+    f'<a href="https://github.com/owner/repo/blob/{_SOURCE}/README.md" '
+    'target="_blank" rel="noopener">Step design and README</a>'
+)
+
+
+def test_source_only_recovers_exact_source_without_evidence():
+    assert _legacy_source_only(_SOURCE_ONLY, "owner/repo", "step0040") == _SOURCE
+    old_layout = _SOURCE_ONLY.replace("/README.md", "/step0040/README.md")
+    assert _legacy_source_only(old_layout, "owner/repo", "step0040") == _SOURCE
+
+
+@pytest.mark.parametrize(
+    "html",
+    [
+        _SOURCE_ONLY.replace("unavailable</strong>", "passed</strong>"),
+        _SOURCE_ONLY.replace("Unavailable</code>", _SOURCE + "</code>"),
+        _SOURCE_ONLY.replace("/README.md", "/step0041/README.md"),
+        _SOURCE_ONLY.replace("owner/repo", "other/repo"),
+        _SOURCE_ONLY + _SOURCE_ONLY.replace(_SOURCE, _EVIDENCE),
+    ],
+)
+def test_source_only_rejects_other_or_ambiguous_identity(html):
+    with pytest.raises(ValueError, match="source-only"):
+        _legacy_source_only(html, "owner/repo", "step0040")

@@ -183,8 +183,14 @@ def test_history_workflow_has_single_commands_and_preserves_trust_boundaries():
         steps = job["steps"]
         commands = [step["run"] for step in steps if "run" in step]
         assert all(len(command.splitlines()) == 1 for command in commands)
-        assert sum("source_setup.py" in command for command in commands) == 1
         assert not any("pip install ./modules" in command for command in commands)
+        if name == "verify-history-browser":
+            assert job["permissions"] == {"contents": "read"}
+            assert job["needs"] == "verify-history"
+            assert steps[0]["with"]["persist-credentials"] is False
+            assert not any("source_setup.py" in command for command in commands)
+            continue
+        assert sum("source_setup.py" in command for command in commands) == 1
         if name != "verify-history":
             assert steps[0]["with"]["ref"] == "${{ github.sha }}"
             assert "github.ref_name == 'main'" in job["if"]
@@ -198,14 +204,15 @@ def test_history_workflow_has_single_commands_and_preserves_trust_boundaries():
         for step in jobs["verify-history"]["steps"]
         if "history_verify" in step.get("run", "")
     ]
-    assert len(checks) == 6
+    assert len(checks) == 7
     assert checks[0].endswith("--scratch build/history-proof/main --lane main")
     assert checks[1].endswith("--scratch build/history-proof/dev --lane dev")
     assert checks[2].endswith("--accepted-step step0113")
     assert checks[3].endswith("--legacy-step step0040")
-    assert checks[4].endswith("--shared-step step0137")
-    assert checks[5].endswith("--shared-step all")
-    bulk = jobs["verify-history"]["steps"][-2]
+    assert checks[4].endswith("--source-only-step step0040")
+    assert checks[5].endswith("--shared-step step0137")
+    assert checks[6].endswith("--shared-step all")
+    bulk = jobs["verify-history"]["steps"][-3]
     assert "github.event_name == 'workflow_dispatch'" in bulk["if"]
     assert "inputs.mode == 'validate'" in bulk["if"]
     assert "inputs.step == 'shared-all'" in bulk["if"]
