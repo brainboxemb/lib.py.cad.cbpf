@@ -144,7 +144,8 @@ def stable_visibility(repo: Path, step: str) -> dict[str, str]:
     reader = GitSource(repo)
     if reader.active_step(source) != step:
         raise ValueError("Step is not the current stable milestone")
-    manifest = json.loads(reader.read(evidence, f"{step}/manifest.json"))
+    root = f"current/{step}" if reader.tree(evidence, f"current/{step}") else step
+    manifest = json.loads(reader.read(evidence, f"{root}/manifest.json"))
     gates = {"static", "unit", "integration", "docs", "backend"}
     if (
         manifest.get("step") != step
