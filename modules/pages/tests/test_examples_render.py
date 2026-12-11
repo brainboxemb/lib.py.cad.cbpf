@@ -61,7 +61,7 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
             (folder / "_index.md").write_text(
                 f"---\ntitle: Index\n{params}---\n\n{{{{< forge-examples-index >}}}}\n"
             )
-            for slug in ("demo-box", "unlinked"):
+            for slug in ("demo-box", "unlinked", "alpha-model", "zeta-model"):
                 (folder / f"{slug}.md").write_text(
                     f"---\ntitle: Example\n{params}exampleID: {slug}\n---\n\n"
                     "{{< forge-example-detail >}}\n"
@@ -81,8 +81,25 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
     assert index.index('id="category-anchors-local-frames"') < index.index(
         'data-example-id="demo-box"'
     )
+    expected = [
+        "basic-geometry",
+        "alpha-category",
+        "zeta-category",
+        "anchors-local-frames",
+    ]
+    for route in ("examples", "workspace"):
+        html = (public / f"dev/{route}/index.html").read_text()
+        assert [
+            html.index(f'id="category-{category}"') for category in expected
+        ] == sorted(html.index(f'id="category-{category}"') for category in expected)
+        assert [
+            html.index(f'href="#category-{category}"') for category in expected
+        ] == sorted(html.index(f'href="#category-{category}"') for category in expected)
     normal = (public / "dev/examples/demo-box/index.html").read_text()
     workspace = (public / "dev/workspace/demo-box/index.html").read_text()
+    assert workspace.index('<optgroup label="Alpha category">') < workspace.index(
+        '<optgroup label="Zeta category">'
+    )
     for html in (normal, workspace):
         for identifier in ("VER-FIRST", "VER-SECOND"):
             assert html.count(f'data-example-verification="{identifier}"') == 1
@@ -138,6 +155,38 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
         html = (public / route / "index.html").read_text()
         assert "No explicit example-to-verification evidence link" in html
         assert "data-example-verification" not in html
+
+    # Compare independent builds of the same input, including the category picker.
+    repeated = tmp_path / "repeated"
+    subprocess.run(
+        ["hugo", "--source", str(tmp_path), "--destination", str(repeated)],
+        check=True,
+    )
+    for lane in ("dev", "candidate"):
+        for route in ("examples", "workspace"):
+            folder = public / lane / route
+            for path in folder.rglob("*.html"):
+                assert path.read_bytes() == (
+                    repeated / path.relative_to(public)
+                ).read_bytes()
+
+    # Operation insertion order must not decide ties between category IDs.
+    for lane in ("dev", "candidate"):
+        target = tmp_path / f"data/forge/modeling/{lane}.json"
+        data = json.loads(target.read_text())
+        data["operations"][-2:] = reversed(data["operations"][-2:])
+        target.write_text(json.dumps(data))
+    reordered = tmp_path / "reordered"
+    subprocess.run(
+        ["hugo", "--source", str(tmp_path), "--destination", str(reordered)],
+        check=True,
+    )
+    for lane in ("dev", "candidate"):
+        for route in ("examples", "workspace"):
+            for path in (public / lane / route).rglob("*.html"):
+                assert path.read_bytes() == (
+                    reordered / path.relative_to(public)
+                ).read_bytes()
 
 
 def _payload() -> dict:
@@ -252,6 +301,28 @@ def _payload() -> dict:
             "examples": [{**example, "catalog_category": "anchors-local-frames"}],
         },
     ]
+    for name in ("zeta", "alpha"):
+        operations.append(
+            {
+                "id": f"arbitrary.{name}",
+                "name": name.title(),
+                "summary": "Example for a tied category",
+                "categories": [
+                    {
+                        "id": f"{name}-category",
+                        "title": f"{name.title()} category",
+                        "order": 20,
+                    }
+                ],
+                "examples": [
+                    {
+                        "file": f"examples/{name}_model/model.py",
+                        "name": f"{name.title()} model",
+                        "code": "Box(1, 1, 1)",
+                    }
+                ],
+            }
+        )
     return {
         "step": "step0111",
         "source_sha": SHA,

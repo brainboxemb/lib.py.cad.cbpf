@@ -91,4 +91,16 @@
   {{- $result.SetInMap "entries" $slug (dict "slug" $slug "file" $entry.file "example" $entry.example "category" $category "operations" $entry.operations "artifacts" $entry.artifacts "cases" ($cases.Get "items") "verifications" (sort $verifications)) -}}
   {{- $result.SetInMap "categories" $category.id $category -}}
 {{- end -}}
-{{- return (dict "entries" ($result.Get "entries") "categories" ($result.Get "categories")) -}}
+{{- /* Apply a total order once, including ties between authored and fallback categories. */ -}}
+{{- $categories := sort ($result.Get "categories") "id" -}}
+{{- $orders := slice -}}
+{{- range $categories -}}
+  {{- $orders = $orders | append .order -}}
+{{- end -}}
+{{- $ordered := slice -}}
+{{- range $order := sort (uniq $orders) -}}
+  {{- range where $categories "order" $order -}}
+    {{- $ordered = $ordered | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "entries" ($result.Get "entries") "categories" $ordered) -}}
