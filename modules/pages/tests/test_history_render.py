@@ -1,5 +1,7 @@
 """Prove history append renders only the new step and the compact overview."""
 
+import html
+import re
 import shutil
 from pathlib import Path
 
@@ -197,3 +199,31 @@ def test_real_hugo_compact_history_api_preserves_fragments(tmp_path):
         'href="../api/#primitives-box"'
         in (compact / "cheatsheet/index.html").read_text()
     )
+
+
+@pytest.mark.skipif(
+    shutil.which("hugo") is None or shutil.which("go") is None,
+    reason="Actual history rendering requires Hugo and Go",
+)
+def test_history_plain_code_preserves_source_and_attributed_fences(tmp_path):
+    site = Path(__file__).resolve().parents[3] / "site"
+    projection = tmp_path / "projection"
+    page = projection / "content/step0114/_index.md"
+    page.parent.mkdir(parents=True)
+    source = 'value = "<tag> & text"'
+    page.write_text(
+        '---\ntitle: "Code"\n---\n\n'
+        f"```python\n{source}\n```\n\n"
+        '```python {filename="example.py"}\nvalue = 1\n```\n'
+    )
+    build = tmp_path / "render"
+    history_render.render_append(site, projection, build, "dev", {}, _record("step0114"))
+    output = (build / "public/history/step0114/index.html").read_text()
+    ordinary = re.search(
+        r'<pre><code class="language-python">(.*?)</code></pre>', output, re.S
+    )
+    assert ordinary is not None
+    assert html.unescape(ordinary[1]).strip() == source
+    assert "<tag>" not in ordinary[1] and "<span" not in ordinary[1]
+    assert "example.py" in output and 'class="chroma"' in output
+    assert output.count('aria-label="Copy code"') == 2
