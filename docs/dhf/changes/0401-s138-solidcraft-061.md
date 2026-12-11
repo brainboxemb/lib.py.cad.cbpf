@@ -86,3 +86,9 @@ operation; do not change it during this upgrade. No new public feature
 is part of this initial step.
 
 No CBPF execution on the released runtime is established yet.
+
+## Initial full qualification and correction
+
+Ready [48756465265](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48756465265), head 704b0e4e, merge fc4ac391, executed all 2,952 JUnit cases with no failures or skips, including all 547 SolidCraft cases. Runtime health observed the released v0.3.14 digest and CLI 0.61.0. The independent composition evidence gate rejected the candidate: tests/composition.yml still required the previous runtime identity. Artifact 16507072328 reports all 26 composition rows as runtime_mismatch and all 28 observed test links passed. This is a missed configuration update, not a measured geometry failure.
+
+Correct only the expected CLI version and image digest in the active composition specification. Preserve its 26 cases, checks and test mappings, the runtime-matching rule and all other gates. Require fresh full qualification after the correction. Initial measured total 146.224 s (runner summary), SolidCraft phase 92.887 s, 775 CLI launches; identical prior product/test tree on 0.57.0: 221.273 s, 151.497 s, 775 launches. Different runners and an incomplete acceptance result prevent a controlled speed claim.
