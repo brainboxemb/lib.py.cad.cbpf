@@ -25,9 +25,12 @@ def write_modeling_pages(
     *,
     native_specifications: bool = False,
     compact_reference: bool = False,
+    compact_history_index: bool = False,
     example_lane: str | None = None,
 ) -> bool:
     """Write API and guide pages, and report whether walkthroughs exist."""
+    if compact_reference and compact_history_index:
+        raise ValueError("Current and historical API index modes are exclusive")
     data = _modeling_presentation(data)
     walkthroughs = False
     if data.get("specifications"):
@@ -128,6 +131,8 @@ def write_modeling_pages(
             }
         )
         reference = _compact_api_index(data, destinations)
+    elif compact_history_index:
+        reference = _history_api_index(data)
     else:
         reference = render_reference(data, geometry_path="geometry/")
     navigation = "\n".join(["## Categories", "", *links, ""])
@@ -352,6 +357,46 @@ def _api_task_navigation(routes: dict[str, str]) -> str:
         )
         lines.extend(["", "{{< /forge-api-category >}}", ""])
     lines.extend(["{{< /forge-api-categories >}}", ""])
+    return "\n".join(lines)
+
+
+def _history_api_index(data: dict[str, Any]) -> str:
+    """Preserve historical root fragments and link to unchanged detail pages."""
+    lines = [
+        render_reference({**data, "operations": []}, include_geometry=False),
+        "",
+        "Read the full operation descriptions, examples and verification "
+        "links in the corresponding category pages.",
+        "",
+    ]
+    current = None
+    for category, op in operation_sections(data["operations"]):
+        if category != current:
+            lines.extend([f"## {table_cell(category)}", ""])
+            current = category
+        anchor = operation_anchor(op["id"])
+        target = op["categories"][-1]["id"]
+        lines.extend(
+            [
+                f"### {table_cell(op['name'])} {{#{anchor}}}",
+                "",
+                f"[Read operation details]({target}/#{anchor})",
+                "",
+            ]
+        )
+    if geometry := data.get("geometry_types"):
+        lines.extend(["## Geometry", ""])
+        for entry in geometry:
+            name = entry["name"]
+            slug = name.lower()
+            lines.extend(
+                [
+                    f"### {name} {{#geometry-{slug}}}",
+                    "",
+                    f"[Read type details](geometry/{slug}/#geometry-{slug})",
+                    "",
+                ]
+            )
     return "\n".join(lines)
 
 
