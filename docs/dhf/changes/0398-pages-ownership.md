@@ -318,3 +318,17 @@ presentation labels and Markdown in the content writer. Do not expand
 the supported historical artifact naming convention in this refactor.
 Retain history and model-result rendering tests and add direct inventory
 coverage with an arbitrary declared alias and source-only results.
+
+## Nineteenth implementation slice — historical test evidence
+
+Synchronize the DEV same-step Stable history repair (eef5711c), retaining
+its new current-evidence selection, real gap proof and regression test.
+The synchronization preserves the independent history record owner and
+workflow path coverage. No stable publication is performed by this PR.
+
+Move JUnit and coverage parsing, report selection and aggregation to
+inputs/test_reports.py. The writer consumes a report inventory, counts and
+recorded coverage, preserving sorting, missing-data behavior, evidence
+links and exact history totals. Retain all parser and rendered output
+assertions and add a direct reader test with unrelated and missing files.
+No qualification or publication changes.
