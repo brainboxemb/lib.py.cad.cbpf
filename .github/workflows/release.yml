@@ -1,0 +1,96 @@
+# Adopt the library template's explicit owner release command. CBPF binds
+# the exact MAIN primary manifest and checks the installable distributions.
+name: Publish CBPF release
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request:
+    branches: [main, dev]
+    paths:
+      - LICENSE
+      - pyproject.toml
+      - .github/workflows/release.yml
+      - modules/ci/src/forge_dev_ci/release*.py
+      - modules/ci/tests/test_release*.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cbpf-release-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: >-
+      github.event_name == 'pull_request' ||
+      (!github.event.issue.pull_request &&
+      github.actor == github.repository_owner &&
+      startsWith(github.event.comment.body, '/release '))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      source_sha: ${{ steps.package.outputs.source_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+          fetch-tags: false
+      - uses: actions/checkout@v4
+        if: github.event_name == 'issue_comment'
+        with:
+          ref: build/main
+          path: primary-evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /current/step*/manifest.json
+            /step*/manifest.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install release preparation dependencies
+        run: python -m pip install build==1.2.2.post1 PyYAML==6.0.2
+      - name: Build and verify both distributions
+        id: package
+        working-directory: source
+        env:
+          PYTHONPATH: modules/ci/src
+        run: python -m forge_dev_ci.release prepare --evidence ../primary-evidence --output "$RUNNER_TEMP/cbpf-release"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbpf-release
+          path: ${{ runner.temp }}/cbpf-release
+          if-no-files-found: error
+
+  publish:
+    needs: prepare
+    if: github.event_name == 'issue_comment'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.source_sha }}
+          path: source
+          persist-credentials: false
+          fetch-tags: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install release validation dependencies
+        run: python -m pip install PyYAML==6.0.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: cbpf-release
+          path: ${{ runner.temp }}/cbpf-release
+      - name: Publish exact Stable release and verify assets
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/ci/src
+        run: python -m forge_dev_ci.release publish --output "$RUNNER_TEMP/cbpf-release"
