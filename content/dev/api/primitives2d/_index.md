@@ -9,9 +9,9 @@ Create geometry here. For methods on existing objects, see [Shape2D operations](
 
 ## Reference {#modeling-api}
 
-Step: **step0137** · Qualification: **passed (adopted)**
+Step: **step0138** · Qualification: **passed**
 
-Source revision: `b53c1d8db3cbbf7697685a9c7db4e7e1a3c08f56`
+Source revision: `ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -121,13 +121,13 @@ model = sketch
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/sketch_plate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/sketch_plate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/sketch_plate/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/stub_sketch_plate/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.circle/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.circle/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.circle/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/sketch_plate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/sketch_plate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/sketch_plate/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/stub_sketch_plate/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.circle/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.circle/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.circle/3.json)
 
 {{< /forge-details >}}
 
@@ -190,10 +190,10 @@ model = Ellipse2D(60, 30).extrude(10)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/ellipse2d/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/ellipse2d/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/ellipse2d/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.ellipse/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/ellipse2d/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/ellipse2d/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/ellipse2d/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.ellipse/1.json)
 
 {{< /forge-details >}}
 
@@ -301,12 +301,12 @@ profile.extrude(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/path_mixed/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/path_mixed/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/path_mixed/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/stub_path_mixed/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.path/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.path/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/path_mixed/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/path_mixed/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/path_mixed/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/stub_path_mixed/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.path/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.path/2.json)
 
 {{< /forge-details >}}
 
@@ -410,13 +410,13 @@ profile.extrude(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/polygon/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/polygon/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/polygon/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/stub_polygon/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.polygon/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.polygon/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.polygon/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/polygon/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/polygon/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/polygon/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/stub_polygon/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.polygon/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.polygon/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.polygon/3.json)
 
 {{< /forge-details >}}
 
@@ -509,12 +509,12 @@ sketch.extrude(height_mm)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/sketch_plate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/sketch_plate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/sketch_plate/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/stub_sketch_plate/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.rectangle/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.rectangle/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/sketch_plate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/sketch_plate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/sketch_plate/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/stub_sketch_plate/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.rectangle/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.rectangle/2.json)
 
 {{< /forge-details >}}
 
@@ -554,7 +554,7 @@ Create a centered polygon with equal side lengths and equal angles. Specify an e
 
 **Use in a model.** Create the profile independently or inside a Sketch. Independent profiles can be reused. A curve created in a sketch can be changed only while that sketch is active; leaving the sketch completes its definition. Coordinates are relative to the selected sketch plane. The profile itself does not create a solid.
 
-**Limitations.** The side count must be a fixed integer. Position changes driven by parameters have not yet been verified. Named contour references are not supported by this definition.
+**Limitations.** The side count must be a fixed integer. Parameter-driven center coordinates and size remain editable after saving, retaining the selected size convention and orientation. Named contour references are not supported by this definition.
 
 {{< forge-details "Complete examples" >}}
 
@@ -580,10 +580,10 @@ model = RegularPolygon2D(sides=6, across_flats=13).extrude(10)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/regular_polygon2d/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/regular_polygon2d/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/regular_polygon2d/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.regular-polygon/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/regular_polygon2d/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/regular_polygon2d/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/regular_polygon2d/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.regular-polygon/1.json)
 
 {{< /forge-details >}}
 
@@ -649,10 +649,10 @@ model = RoundedRectangle2D(60, 40, radius=5).extrude(10)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/rounded_rectangle2d/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/rounded_rectangle2d/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/rounded_rectangle2d/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.rounded-rectangle/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/rounded_rectangle2d/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/rounded_rectangle2d/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/rounded_rectangle2d/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.rounded-rectangle/1.json)
 
 {{< /forge-details >}}
 
@@ -702,7 +702,7 @@ Specify exactly one of end or sweep. The end point defines a direction from the 
 
 - SlotArcCenter2D((0, 0), (20, 0), 6, sweep=180) - SlotArcThreePoint2D((20, 0), (0, 20), (-20, 0), 6)
 
-**Parameter changes.** Support for parameter-driven coordinates and angles is limited to verified SolidCraft expressions.
+**Parameter changes.** With a fixed center, a start point on its positive X radius and an explicit sweep, the radius and sweep can depend on parameters. The specified width remains constant during radius changes unless the width itself is edited. Other parameter-driven point coordinates and placements are not supported.
 
 {{< forge-details "Complete examples" >}}
 
@@ -732,10 +732,10 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/arc_center_slot/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/arc_center_slot/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/arc_center_slot/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.slot-arc-center/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/arc_center_slot/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/arc_center_slot/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/arc_center_slot/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.slot-arc-center/1.json)
 
 {{< /forge-details >}}
 
@@ -812,10 +812,10 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/arc_three_point_slot/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/arc_three_point_slot/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/arc_three_point_slot/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.slot-arc-three-point/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/arc_three_point_slot/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/arc_three_point_slot/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/arc_three_point_slot/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.slot-arc-three-point/1.json)
 
 {{< /forge-details >}}
 
@@ -857,7 +857,7 @@ Define a straight slot by its overall midpoint and the center of one semicircula
 
 **Dimensions.** Width is the full diameter of each semicircular end, in millimeters. The defining points are expressed in local sketch coordinates and must be distinct.
 
-**Parameter changes.** Fixed points can define a slot in any direction. Points driven by parameters must lie on the same horizontal or vertical axis. The sketch retains the specified length, position and width when these parameters change.
+**Parameter changes.** Fixed points can define a slot in any direction. Either or both defining points can depend on parameters, including changes in direction. A fixed point retains its authored coordinates. Keep the defining points distinct and all dimensions within their valid ranges.
 
 **Equivalent definitions.** For a slot 28 mm long and 8 mm wide, the end radii are 4 mm, the semicircle centers are (-10, 0) and (10, 0), and the outermost points are (-14, 0) and (14, 0). The following three calls produce the same outline:
 
@@ -891,10 +891,10 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/center_point_slot/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/center_point_slot/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/center_point_slot/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.slot-center-point/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/center_point_slot/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/center_point_slot/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/center_point_slot/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.slot-center-point/1.json)
 
 {{< /forge-details >}}
 
@@ -936,7 +936,7 @@ Define a straight slot by the centers of its two semicircular ends. The overall 
 
 **Dimensions.** Width is the full diameter of each semicircular end, in millimeters. The defining points are expressed in local sketch coordinates and must be distinct.
 
-**Parameter changes.** Fixed points can define a slot in any direction. Points driven by parameters must lie on the same horizontal or vertical axis. The sketch retains the specified length, position and width when these parameters change.
+**Parameter changes.** Fixed points can define a slot in any direction. Either or both defining points can depend on parameters, including changes in direction. A fixed point retains its authored coordinates. Keep the defining points distinct and all dimensions within their valid ranges.
 
 **Equivalent definitions.** For a slot 28 mm long and 8 mm wide, the end radii are 4 mm, the semicircle centers are (-10, 0) and (10, 0), and the outermost points are (-14, 0) and (14, 0). The following three calls produce the same outline:
 
@@ -970,10 +970,10 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/center_to_center_slot/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/center_to_center_slot/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/center_to_center_slot/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.slot-center-to-center/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/center_to_center_slot/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/center_to_center_slot/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/center_to_center_slot/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.slot-center-to-center/1.json)
 
 {{< /forge-details >}}
 
@@ -1015,7 +1015,7 @@ Define a straight slot by the two outermost points along its longitudinal axis. 
 
 **Dimensions.** Width is the full diameter of each semicircular end, in millimeters. The defining points are expressed in local sketch coordinates and must be distinct.
 
-**Parameter changes.** Fixed points can define a slot in any direction. Points driven by parameters must lie on the same horizontal or vertical axis. The sketch retains the specified length, position and width when these parameters change.
+**Parameter changes.** Fixed points can define a slot in any direction. Either or both defining points can depend on parameters, including changes in direction. A fixed point retains its authored coordinates. Keep the defining points distinct and all dimensions within their valid ranges.
 
 **Equivalent definitions.** For a slot 28 mm long and 8 mm wide, the end radii are 4 mm, the semicircle centers are (-10, 0) and (10, 0), and the outermost points are (-14, 0) and (14, 0). The following three calls produce the same outline:
 
@@ -1049,10 +1049,10 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/overall_slot/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/overall_slot/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/overall_slot/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.slot-overall/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/overall_slot/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/overall_slot/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/overall_slot/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.slot-overall/1.json)
 
 {{< /forge-details >}}
 
@@ -1122,10 +1122,10 @@ model = plate + sketch.extrude(1)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/text2d/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/text2d/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/examples/text2d/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5821270559aca3916f82d30b3944d2ce66477f26/current/step0137/api-examples/primitives2d.text/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/text2d/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/text2d/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/text2d/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/api-examples/primitives2d.text/1.json)
 
 {{< /forge-details >}}
 

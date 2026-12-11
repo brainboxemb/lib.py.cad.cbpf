@@ -38,6 +38,7 @@ verifications:
       - One native Box construction precedes one parameter change batch.
       - Independent measured closed-body bounds and volume agree at 50 and 80 mm.
       - Native parameter identities and symbolic driver relation survive saved reopen.
+      - An atomic mixed-unit dependency batch preserves canonical values and display units, and a later driver edit updates both measured dimensions.
   - id: VER-PARAM-SET-SC-FAILURE
     title: Invalidate failed native edit session
     verifies: [SPEC-PARAM-SET-RESULT, BKS-SC-PARAM-SET]

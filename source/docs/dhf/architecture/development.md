@@ -251,11 +251,15 @@ identity and stale flag before treating a record as current.
 The existing [SCPF project configuration](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/main/ci.yml)
 and its [qualified library template](https://github.com/brainboxemb/template.cad.library/tree/e9fb95cd22cb574d615d0bf9a8115c30bbac7ddf)
 are the reference for separating permanent CI configuration from branch-local
-build selection. SolidCraft image/version are read from the same
-`runtimes.solidcraft` mapping; the CBPF host path grants are an extension of
-that runtime role. The shared [configuration reader](../../../modules/common/src/forge_dev_tools/layout.py)
-retains the original format only when reading historical snapshots. No new
-workflow or alternate configuration file is needed.
+build selection. The SolidCraft image, expected CLI version and repository
+digest are defined together in `ci.yml` under `runtimes.solidcraft`.
+The CBPF host path grants are an extension of that runtime role.
+The shared [configuration reader](../../../modules/common/src/forge_dev_tools/layout.py)
+retains the original format for historical snapshots. Composition cases
+identify the backend role without duplicating its runtime configuration.
+Validate that configuration before starting CAD, including in backend-only
+feedback, and retain the actual runtime identity in `runtime.json`.
+No new workflow or alternate configuration file is needed.
 
 #### Configuration alignment with SCPF
 
@@ -265,7 +269,7 @@ differences.
 
 | Reference field | CBPF today and its owner |
 | --- | --- |
-| `schema`, `runtimes.solidcraft` | Shared configuration shape, read by [common layout](../../../modules/common/src/forge_dev_tools/layout.py); CBPF additionally records its host font path policy. |
+| `schema`, `runtimes.solidcraft` | Shared configuration shape, read by [common layout](../../../modules/common/src/forge_dev_tools/layout.py); CBPF additionally records the expected repository digest and host font path policy. |
 | `branches` | SCPF declares stable/development roles and temporary prefixes. CBPF's allowed integration directions and prefixes remain in the [merge policy](../../../modules/merge-policy/src/forge_dev_merge_policy/merge.py), with actual triggers in GitHub workflow YAML. A candidate configuration must not grant itself merge authority. |
 | `generated` | SCPF declares build and Pages branch names. CBPF currently publishes `build/main`, `build/dev`, document projections and `gh-pages` through the build and Pages owners. See [evidence publication](../../../modules/build/src/forge_dev_tools/publish_evidence.py) and [Pages workflow](../../../.github/workflows/pages.yml). |
 | `qualification.pull_requests.docs_only` | SCPF uses configured documentation prefixes; CBPF deliberately classifies Markdown-only diffs, because YAML specifications and verification definitions under docs/ are executable qualification inputs. The [classifier](../../../modules/ci/src/forge_dev_ci/classify.py) verifies the actual comparison before deciding. |
