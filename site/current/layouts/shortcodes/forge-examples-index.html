@@ -6,9 +6,9 @@
 <p>{{ if $workspace }}Select an example to inspect its model and related records side by side. The ordinary documentation remains available.{{ else }}Browse file-backed modeling examples from this revision. Native previews and formal verification links are shown when available. Inline API snippets and test-only artifacts are not separate model pages.{{ end }}</p>
 <p>{{ len $catalog.entries }} examples · <a href="{{ if $workspace }}../examples/{{ else }}../workspace/{{ end }}">{{ if $workspace }}Visual Examples catalog{{ else }}Open Workspace{{ end }}</a></p>
 <nav aria-label="Example categories">
-  {{ range sort $catalog.categories "order" }}<a href="#category-{{ .id }}">{{ .title }}</a> · {{ end }}
+  {{ range $catalog.categories }}<a href="#category-{{ .id }}">{{ .title }}</a> · {{ end }}
 </nav>
-{{ range $category := sort $catalog.categories "order" }}
+{{ range $category := $catalog.categories }}
   <h2 id="category-{{ $category.id }}">{{ $category.title }}</h2>
   <div class="forge-example-grid">
     {{ range $slug, $entry := $catalog.entries }}

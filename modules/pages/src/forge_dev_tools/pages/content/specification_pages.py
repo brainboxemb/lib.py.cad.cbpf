@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.modeling_render import render_reference
-from forge_dev_tools.pages.markdown import code_block, table_cell, write_page
+from forge_dev_tools.pages.content.markdown import code_block, table_cell, write_page
 
 
 def write_specification_pages(
@@ -186,14 +186,13 @@ def _family_reading_view(
                 ]
             )
         if variants := example.get("variant_previews"):
-            if len(variants) == 2:
-                args = " ".join(json.dumps(url) for url in variants)
-                lines.extend(
-                    [
-                        f"{{{{< forge-variant-previews {args} >}}}}",
-                        "",
-                    ]
-                )
+            args = " ".join(json.dumps(url) for url in variants)
+            lines.extend(
+                [
+                    f"{{{{< forge-variant-previews {args} >}}}}",
+                    "",
+                ]
+            )
         elif example.get("preview"):
             url = example["preview"]
             lines.extend([f"![Native model preview]({url})", ""])

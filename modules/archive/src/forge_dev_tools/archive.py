@@ -105,6 +105,14 @@ _RECOVERY = (
 )
 
 
+def archive_index_path(files: set[str]) -> str | None:
+    """Resolve the single archive register in an exact Git source inventory."""
+    paths = files.intersection((INDEX, *LEGACY_INDICES))
+    if len(paths) > 1:
+        raise ValueError("Mixed historical archive indices")
+    return next(iter(paths), None)
+
+
 def verify_legacy(repo: Path) -> dict[str, dict[str, str]]:
     """Prove the complete ordered migration against the original Git trees."""
     paths = [

@@ -10,7 +10,7 @@
   <form class="forge-workspace-picker" data-forge-workspace-picker hidden>
     <label for="forge-example-select">Example</label>
     <select id="forge-example-select" name="example">
-      {{ range $category := sort $catalog.categories "order" }}
+      {{ range $category := $catalog.categories }}
         <optgroup label="{{ $category.title }}">
           {{ range $slug, $other := $catalog.entries }}
             {{ if eq $other.category.id $category.id }}

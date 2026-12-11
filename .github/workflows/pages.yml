@@ -89,7 +89,7 @@ jobs:
       - name: Test atomic publisher and freshness guards
         env:
           PYTHONPATH: modules/common/src:modules/pages/src
-        run: python -m pytest -q modules/pages/tests/test_pages_publish.py
+        run: python -m pytest -q modules/pages/tests/test_pages_publish.py modules/pages/tests/test_publication_dependencies.py
 
   render-preview:
     if: github.event_name == 'pull_request'

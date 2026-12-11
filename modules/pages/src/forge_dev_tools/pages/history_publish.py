@@ -13,7 +13,7 @@ from forge_dev_tools.pages.git_snapshot import (
     remote_refs,
     stage,
 )
-from forge_dev_tools.pages.history_projection import append_record, fill_records
+from forge_dev_tools.pages.history.records import append_record, fill_records
 from forge_dev_tools.pages.publish import (
     _replace_lane_entries,
     _split_history,

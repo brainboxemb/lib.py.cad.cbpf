@@ -3,8 +3,9 @@
 Changes to CAD-Bridge Python Forge (CBPF), newest first.
 
 Step numbers identify development milestones, not Python package releases.
-Dates are in UTC and refer to the original integration or recorded completion of the step,
-not a later archive or promotion to main. Entries describe the features, fixes,
+Versioned releases use the actual UTC release date. Step dates refer to the
+original integration or recorded completion of the step, not a later archive
+or promotion to main. Entries describe the features, fixes,
 compatibility changes and known limits of that step. Research and design steps
 without accepted software changes are marked separately. Historical entries
 are based on available source and documentation; not every old signature or
@@ -13,10 +14,39 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-11
+
+First packaged release of CBPF, based on the qualified S0137 milestone.
+
+### Public API and behavior
+
+- Backend-independent Python modeling API, including 2D sketches, 3D
+  primitives, parameters, Boolean operations, construction planes, features,
+  component assemblies, sheet metal and drawing authoring. See the qualified
+  API reference and individual milestone entries for supported operations.
+- SolidCraft is the qualified CAD backend. MitCAD remains experimental.
+  S0136 feature patterns of fillet/chamfer results are not executable in
+  SolidCraft; S0137 revolution support retains the plane and profile
+  restrictions described below. This is not a claim of full production Forge parity.
+
+### Dependencies and compatibility
+
+- Python 3.12 or later; the product package has no mandatory Python dependencies.
+  The qualified SolidCraft CLI is version 0.57.0 and is supplied separately.
+- Project-owned CBPF source and documentation are licensed under MIT.
+  The package includes the license notice; external backends and third-party
+  material retain their own license terms.
+
+### Infrastructure and tooling
+
+- Installable wheel and source distribution, verified in separate clean
+  Python environments before publication; release artifacts include SHA-256
+  checksums.
+
 ### Documentation
 
-- **Added:** Record changes to the API, CAD behavior and compatibility for each numbered step. New
-  steps must describe these changes before implementation.
+- Qualified API reference, examples, specifications, verification evidence and
+  complete Stable milestone history through S0137.
 
 ## [Step 0137] - 2026-12-10
 

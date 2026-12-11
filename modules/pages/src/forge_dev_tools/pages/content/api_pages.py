@@ -14,9 +14,9 @@ from forge_dev_tools.modeling_render import (
     render_geometry,
     render_reference,
 )
-from forge_dev_tools.pages.markdown import table_cell, write_page
-from forge_dev_tools.pages.site_data import reader_api_category
-from forge_dev_tools.pages.specification_pages import write_specification_pages
+from forge_dev_tools.pages.content.markdown import table_cell, write_page
+from forge_dev_tools.pages.content.site_data import reader_api_category
+from forge_dev_tools.pages.content.specification_pages import write_specification_pages
 
 
 def write_modeling_pages(

@@ -9,10 +9,10 @@ from forge_dev_tools.documentation import generate
 from forge_dev_tools.layout import step_name
 from forge_dev_tools.modeling_api import _load_yaml, load_contract, validate_bindings
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
-from forge_dev_tools.pages.api_pages import write_modeling_pages
-from forge_dev_tools.pages.generator import SiteGenerator
+from forge_dev_tools.pages.content.api_pages import write_modeling_pages
+from forge_dev_tools.pages.content.generator import SiteGenerator
+from forge_dev_tools.pages.content.site_data import write_modeling_data
 from forge_dev_tools.pages.git_source import GitSource
-from forge_dev_tools.pages.site_data import write_modeling_data
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -352,7 +352,7 @@ def test_current_reader_distinguishes_creators_and_receivers(
         lambda ref, path: json.dumps({"source_sha": source, "result": "passed"}),
     )
     generator = SiteGenerator(reader, "owner/repo")
-    monkeypatch.setattr(generator, "_modeling_data", lambda *args, **kwargs: data)
+    monkeypatch.setattr(generator._modeling, "read", lambda *args, **kwargs: data)
     generator._step(
         step, source, build, set(), {manifest}, tmp_path / "test", candidate=True
     )

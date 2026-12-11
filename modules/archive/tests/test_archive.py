@@ -8,7 +8,47 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools import archive, archive_workflow
-from forge_dev_tools.archive import archive_accepted, maintenance_entries, verify_legacy
+from forge_dev_tools.archive import (
+    archive_accepted,
+    archive_index_path,
+    maintenance_entries,
+    verify_legacy,
+)
+
+
+@pytest.mark.parametrize(
+    "index_path",
+    [
+        "modules/archive/data/legacy-snapshots.json",
+        "docs/history/snapshots.json",
+        "docs/dhf/history/snapshots.json",
+    ],
+)
+def test_archive_index_path_resolves_each_layout(index_path: str) -> None:
+    assert archive_index_path({index_path, "unrelated.json"}) == index_path
+
+
+def test_archive_index_path_rejects_mixed_indices() -> None:
+    assert archive_index_path(set()) is None
+    with pytest.raises(ValueError, match="Mixed historical archive indices"):
+        archive_index_path(
+            {
+                "docs/dhf/history/snapshots.json",
+                "modules/archive/data/legacy-snapshots.json",
+            }
+        )
+
+
+@pytest.mark.parametrize(
+    "index_paths",
+    [
+        {"docs/history/snapshots.json", "docs/dhf/history/snapshots.json"},
+        {"docs/history/snapshots.json", "modules/archive/data/legacy-snapshots.json"},
+    ],
+)
+def test_archive_index_path_rejects_other_mixed_layouts(index_paths: set[str]) -> None:
+    with pytest.raises(ValueError, match="Mixed historical archive indices"):
+        archive_index_path(index_paths)
 
 
 @pytest.mark.parametrize("targeted_checkout", [False, True])

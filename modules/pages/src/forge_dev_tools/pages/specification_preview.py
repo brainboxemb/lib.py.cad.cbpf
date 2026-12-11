@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -13,9 +14,13 @@ from forge_dev_tools.agent_bundle import build_bundle, render_bundle
 from forge_dev_tools.developer_context import checkout_identity, load_context_inventory
 from forge_dev_tools.documentation import generate
 from forge_dev_tools.layout import step_name
-from forge_dev_tools.pages.api_pages import reader_routes, write_modeling_pages
-from forge_dev_tools.pages.markdown import write_page
-from forge_dev_tools.pages.site_data import write_developer_data, write_modeling_data
+from forge_dev_tools.pages.content.api_pages import reader_routes, write_modeling_pages
+from forge_dev_tools.pages.content.markdown import write_page
+from forge_dev_tools.pages.content.site_data import (
+    write_developer_data,
+    write_modeling_data,
+)
+from forge_dev_tools.pages.inputs.example_artifacts import example_cases
 from forge_dev_tools.verification_links import declarations
 
 
@@ -61,12 +66,8 @@ def render_preview(
     # Local run paths are not published build-branch links.
     for op in data["operations"]:
         op["evidence"] = {}
-        if (
-            observed is not None
-            and evidence is not None
-            and manifest["result"] == "passed"
-        ):
-            _copy_size_previews(op, evidence, output)
+    if observed is not None and evidence is not None and manifest["result"] == "passed":
+        _copy_example_previews(data, evidence, output)
     if data_root is not None:
         write_modeling_data(data_root, "candidate", data)
     walkthroughs = write_modeling_pages(
@@ -97,27 +98,55 @@ def render_preview(
     )
 
 
-def _copy_size_previews(
-    operation: dict[str, Any], evidence: Path, output: Path
-) -> None:
-    """Expose only the existing exact-run PNGs in the Configuration page bundle."""
-    if operation["id"] != "body.configure":
-        return
-    names = ("preview-medium.png", "preview-small.png")
-    sources = [evidence / "examples/configured_body" / name for name in names]
-    if not all(
-        path.is_file() and path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
-        for path in sources
-    ):
-        return
-    for example in operation["examples"]:
-        if example.get("file") != "examples/configured_body/model.py":
+def _copy_example_previews(data: dict[str, Any], evidence: Path, output: Path) -> None:
+    """Copy exact-run captures for the examples selected by family metadata."""
+    operations = {op["id"]: op for op in data["operations"]}
+    captured: dict[str, tuple[list[str], str]] = {}
+    evidence_root = evidence.resolve()
+    inventory = evidence / "docs/api.json"
+    cases = example_cases(_read(inventory), data["step"]) if inventory.is_file() else {}
+    for family in data["specifications"]["families"]:
+        selected = [operations[api] for api in family["api"] if api in operations]
+        preferred = family.get("guide", {}).get("example_api")
+        primary = next(
+            (op for op in selected if op["id"] == preferred),
+            selected[0] if selected else None,
+        )
+        if primary is None or not primary["examples"]:
             continue
-        bundle = output / "specifications/features/configuration"
-        bundle.mkdir(parents=True, exist_ok=True)
-        for source in sources:
+        filename = primary["examples"][0].get("file", "")
+        if not re.fullmatch(r"examples/(?:[A-Za-z0-9_-]+/)*model\.py", filename):
+            continue
+        key = family["key"]
+        if not re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)*", key):
+            raise ValueError(f"Invalid specification family: {key}")
+        case = cases.get(
+            filename,
+            filename.removeprefix("examples/").removesuffix("model.py").rstrip("/"),
+        )
+        source_folder = evidence / "examples" / case
+        bundle_path = f"specifications/{key}"
+        bundle = output / bundle_path
+        names = []
+        for source in sorted(source_folder.glob("preview-*.png")):
+            if (
+                not source.is_file()
+                or source.is_symlink()
+                or not source.resolve().is_relative_to(evidence_root)
+                or not re.fullmatch(r"preview-[^/]+\.png", source.name)
+                or not source.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+            ):
+                continue
+            bundle.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, bundle / source.name)
-        example["variant_previews"] = list(names)
+            names.append(source.name)
+        if names:
+            captured.setdefault(filename, (names, bundle_path))
+    # A model may be referenced by several API operations.
+    for op in data["operations"]:
+        for example in op["examples"]:
+            if entry := captured.get(example.get("file", "")):
+                example["variant_previews"], example["variant_preview_bundle"] = entry
 
 
 def main() -> None:
