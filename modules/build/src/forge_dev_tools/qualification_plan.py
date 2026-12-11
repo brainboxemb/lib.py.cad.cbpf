@@ -198,11 +198,14 @@ def build_checks(
                 )
             )
         checks.extend(_api_checks(root, step, tests, stop))
-    if "static" in layers and test_config_path(step, "composition.yml").is_file():
+    if (
+        {"static", "backend"} & set(layers)
+        and test_config_path(step, "composition.yml").is_file()
+    ):
         checks.append(
             Check(
                 "composition_contract",
-                "static",
+                "static" if "static" in layers else "backend",
                 (
                     host,
                     "-m",

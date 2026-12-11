@@ -188,6 +188,10 @@ def test_digest_mismatch_rejected_before_runtime_evidence(
     assert not (step / "runtime.json").exists()
     assert inspect.call_count == 1
     assert len(list(cache.iterdir())) == int(cached)
+    config.write_text(config.read_text().replace(expected, other))
+    prepare(step, step, cache=cache)
+    assert json.loads((step / "runtime.json").read_text()) == evidence
+    assert inspect.call_count == (1 if cached else 2)
 
 
 def _step(

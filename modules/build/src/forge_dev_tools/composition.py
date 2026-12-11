@@ -58,6 +58,8 @@ def load_manifest(step: Path) -> dict[str, Any]:
         fields.add("image")
     elif data["schema"] != 1 or not isinstance(data["backends"], dict):
         raise ValueError("Invalid composition schema or backends.")
+    elif (step / "ci.yml").is_file() and "digest" in runtime_config(step)["solidcraft"]:
+        raise ValueError("Composition must not repeat a centrally configured runtime.")
     backends = data["backends"]
     inventory = load_scope(step)
     if inventory is not None and set(backends) != {"solidcraft"}:

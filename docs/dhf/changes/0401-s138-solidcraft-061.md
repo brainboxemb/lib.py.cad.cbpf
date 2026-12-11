@@ -108,3 +108,14 @@ Maintainer decision 2026-12-11 10:09 UTC: remove the duplicate runtime pin in th
 Keep the released image tag, expected CLI version and full repository digest together in ci.yml. The active composition manifest uses schema 2 to identify the SolidCraft backend role without repeating its runtime identity. Its cases, evidence mappings, rejection criteria and gaps remain unchanged. The static composition validation resolves the role through the existing common runtime configuration reader and rejects a missing or malformed digest. Runtime preparation verifies the observed digest and version before publishing runtime.json or running CAD tests, including on job-local cache reuse. Batch execution and verification evidence also check the expected digest when the central pin declares one. The composition collector still checks passing test identities and expected versus observed runtime data; it does not accept the observation as the expectation. Retain the report schema and legacy schema 1 composition inputs for historical checkouts, with no change to accepted snapshots.
 
 Use the existing modules, runner and test framework. No public modeling API, product source, numerical tolerances or test scope changes. Add focused tests for ci-only runtime change, early invalid configuration and incorrect observed digest, including cache reuse, and retain all historical proof tests. Requalify the entire candidate and verify permanent evidence and snapshot acceptance before closing S138. The prior Ready 48759529303 is green but is not final acceptance of this correction.
+
+The first central-runtime candidate (d270fbbd) failed formatting in
+run 48761527807 before CAD execution; all eight affected modules passed.
+The exact Ruff correction was applied at 2b9a16aa. Follow-up review found
+that backend-only feedback did not execute the composition input validator.
+Run that same existing check before runtime preparation in this selection,
+not after CAD execution, and reject legacy duplicate composition pins when
+the central digest is configured. Add negative witnesses at batch execution
+and verification collection; check successful preparation after an invalid
+digest is corrected, both cold and cached. This retains historical schema 1
+inputs without permitting two active runtime authorities.

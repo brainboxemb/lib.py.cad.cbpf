@@ -303,6 +303,13 @@ def test_central_composition_rejects_mismatched_runtime(fixture, field):
     assert report["cases"][0]["evidence"]["solidcraft"]["status"] == "runtime_mismatch"
 
 
+def test_legacy_manifest_cannot_repeat_central_pin(fixture):
+    step, _, _ = fixture
+    _central_pin(step, "example:v1", "0.61.0", "example@sha256:" + "a" * 64)
+    with pytest.raises(ValueError, match="must not repeat"):
+        load_manifest(step)
+
+
 def _central_manifest(step, data):
     data["schema"] = 2
     data["backends"] = ["solidcraft"]

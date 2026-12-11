@@ -10,7 +10,8 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 Start S138 with the released SolidCraft 0.61.0 runtime and existing CBPF
 source and tests unchanged. See [Change 0401](../dhf/changes/0401-s138-solidcraft-061.md)
 and #930. Diagnose compatibility failures before considering optional
-backend simplification or public API extensions. Keep independent Pages,
+backend simplification or public API extensions. Resolve the duplicate
+runtime pin in this step as directed on 2026-12-11. Keep independent Pages,
 test ownership and release work separate; preserve the S137 snapshot.
 
 ## Previous API documentation priority (2026-12-09)

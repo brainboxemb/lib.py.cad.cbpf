@@ -32,5 +32,8 @@ The runtime-only baseline passes all 2,952 JUnit cases and all 26 composition
 rows after correcting the runtime evidence pin. Review of drawing exports
 identified the title-block units cell and linked isometric view inheritance.
 Retain that upstream behavior; clarify the API and extend the existing
-projection verification. Final qualification and archive acceptance remain
-separate gates. See Change 0401 for exact runs and comparison limits.
+projection verification. Centralize the runtime identity in ci.yml, resolve composition backend
+roles from that configuration, and reject incorrect observed digests
+before CAD execution or evidence acceptance. Final qualification and
+archive acceptance remain separate gates. See Change 0401 for exact runs
+and comparison limits.
