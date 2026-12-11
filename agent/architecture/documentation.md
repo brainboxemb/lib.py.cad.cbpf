@@ -9,15 +9,15 @@ source of required product behavior.
 
 | Subject | Authoritative source |
 | --- | --- |
-| Public modeling operations and value types | [api/modeling](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/baad72d8a62ee4a0f1914187513fd92164027bba/api/modeling) |
-| API-to-implementation relationships | [API bindings](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/api/api-bindings.yml) |
-| Public concept classification | [API concepts](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/api/api-concepts.yml) |
-| Required functional and backend behavior | [Specifications](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/baad72d8a62ee4a0f1914187513fd92164027bba/docs/dhf/specifications) |
-| Verification methods and expected results | [Verification definitions](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/baad72d8a62ee4a0f1914187513fd92164027bba/docs/dhf/verification) and [authoring guidance](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/docs/dhf/verification/authoring.md) |
-| Actual executable cases and examples | [tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/baad72d8a62ee4a0f1914187513fd92164027bba/tests) and [examples](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/baad72d8a62ee4a0f1914187513fd92164027bba/examples) |
-| Current architecture and design limits | [Architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/docs/dhf/architecture/README.md) and [design impact](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/docs/dhf/risks/design-impact.md) |
+| Public modeling operations and value types | [api/modeling](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/api/modeling) |
+| API-to-implementation relationships | [API bindings](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/api/api-bindings.yml) |
+| Public concept classification | [API concepts](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/api/api-concepts.yml) |
+| Required functional and backend behavior | [Specifications](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/docs/dhf/specifications) |
+| Verification methods and expected results | [Verification definitions](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/docs/dhf/verification) and [authoring guidance](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/docs/dhf/verification/authoring.md) |
+| Actual executable cases and examples | [tests](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/tests) and [examples](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/examples) |
+| Current architecture and design limits | [Architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/docs/dhf/architecture/README.md) and [design impact](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/docs/dhf/risks/design-impact.md) |
 | Observed qualification results | Exact-revision build evidence, including manifests, JUnit and CAD results |
-| Presentation | [site](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/baad72d8a62ee4a0f1914187513fd92164027bba/site) |
+| Presentation | [site](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/site) |
 
 One operation YAML describes syntax, parameters, defaults, units,
 usage, constraints and examples. Separate value-type definitions describe
@@ -25,8 +25,8 @@ the public geometry types. Stable operation IDs and explicit bindings link
 them to the Python implementation. Do not copy signatures or test results
 into manually maintained reference tables.
 
-Controlled sources live in [docs/dhf](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/docs/dhf/README.md). Planning and proposals
-in [docs/notes](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/baad72d8a62ee4a0f1914187513fd92164027bba/docs/notes) are not authoritative product documentation.
+Controlled sources live in [docs/dhf](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/docs/dhf/README.md). Planning and proposals
+in [docs/notes](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/docs/notes) are not authoritative product documentation.
 Changes and historical records explain the evolution of the product;
 they are not prerequisites for reading its current architecture.
 
@@ -103,23 +103,23 @@ flowchart TD
     O --> H["Hugo/Hextra static site"]
 ```
 
-[Documentation extraction](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/modules/documentation/src/forge_dev_tools/documentation.py)
+[Documentation extraction](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/modules/documentation/src/forge_dev_tools/documentation.py)
 uses [Griffe](https://mkdocstrings.github.io/griffe/) to inspect Python
 source, validate public symbols and produce JSON and Markdown without
 importing a running CAD backend.
-[Modeling API validation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/modules/documentation/src/forge_dev_tools/modeling_api.py)
+[Modeling API validation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/modules/documentation/src/forge_dev_tools/modeling_api.py)
 checks actual signatures and declared bindings and emits the public
 reference and cheatsheet from the same API definitions.
 [Sphinx autodoc](https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html)
 would normally import modules; this is why source extraction was chosen.
 A second documentation system is not needed to generate website HTML.
 
-The [verification module](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/baad72d8a62ee4a0f1914187513fd92164027bba/modules/verification) joins declared
+The [verification module](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/modules/verification) joins declared
 API, specifications, verification methods and executable test identities.
-The [build module](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/baad72d8a62ee4a0f1914187513fd92164027bba/modules/build) executes qualification and
+The [build module](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/modules/build) executes qualification and
 retains actual observations. Source declarations are not evidence that
 a test ran, that geometry was measured, or that a backend supports every
-declared operation. Use the [traceability guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/docs/dhf/architecture/traceability.md) for
+declared operation. Use the [traceability guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/docs/dhf/architecture/traceability.md) for
 the exact relationship and evidence rules.
 
 ## Publication and identity
@@ -131,10 +131,10 @@ the exact relationship and evidence rules.
 | `build/test`, `doc/test` | Shared claim-bound candidate evidence and documents, not permanent qualification. |
 | `gh-pages` | Static HTML, navigation, search and assets for independent stable, development and test lanes. |
 
-[Document projection](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/modules/pages/src/forge_dev_tools/pages/doc_projection.py)
+[Document projection](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/modules/pages/src/forge_dev_tools/pages/doc_projection.py)
 pins the selected source and build commits, copies controlled text,
 stages site data and checks that its inputs have not moved.
-[Pages generation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/modules/pages/src/forge_dev_tools/pages/content/generator.py)
+[Pages generation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/modules/pages/src/forge_dev_tools/pages/content/generator.py)
 selects the current authored guides separately from retained evidence.
 A Markdown-only update can therefore appear without rerunning CAD.
 When generated evidence or agent records are older than the source,
@@ -151,9 +151,9 @@ rather than the entire CAD build. The same agent JSON file has the same
 content and payload size whether read from build/dev or doc/dev. Independent
 per-agent token and cost savings have not been established.
 
-The [CI architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/docs/dhf/architecture/development.md#continuous-integration-ci) explains
+The [CI architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/docs/dhf/architecture/development.md#continuous-integration-ci) explains
 the trusted publication boundaries, failure handling and qualification
-flows. The [site instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/site/README.md) own executable
+flows. The [site instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/site/README.md) own executable
 rendering and recovery commands. Pages must not install the build runner
 or start a CAD session.
 
@@ -183,17 +183,17 @@ presentation.
 
 ## Developer and agent access
 
-Start with the same [repository architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/docs/dhf/architecture/orientation.md) and
-[development guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/docs/dhf/architecture/development.md) for both humans and agents.
+Start with the same [repository architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/docs/dhf/architecture/orientation.md) and
+[development guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/docs/dhf/architecture/development.md) for both humans and agents.
 The public website renders these current guides. With ordinary GitHub
 file access an agent can read the relevant authored document and follow
 its pinned source links without installing development tools.
 
-[Developer context extraction](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/modules/verification/src/forge_dev_tools/developer_context.py)
+[Developer context extraction](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/modules/verification/src/forge_dev_tools/developer_context.py)
 derives API, implementation, specification and test relationships.
-[Agent records](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/modules/verification/src/forge_dev_tools/agent_bundle.py)
+[Agent records](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/modules/verification/src/forge_dev_tools/agent_bundle.py)
 organize those relationships into selective file lookups;
-[publication](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/modules/verification/src/forge_dev_tools/publish_agent.py)
+[publication](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/modules/verification/src/forge_dev_tools/publish_agent.py)
 refreshes the existing agent subtree on build/dev.
 The document projection copies it to doc/dev. Start at its manifest
 and index, check the exact source identity, and read the relevant feature
