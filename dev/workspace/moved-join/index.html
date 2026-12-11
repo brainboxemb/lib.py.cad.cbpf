@@ -16,8 +16,8 @@ from cbpf import Box a = Box(30, 30, 5) b = Box(20, 20, 8).move(z=6.5) c = Box(1
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;offset&#34;: [ 2, 0, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 30, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 30 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 6.5 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 13 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_move&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 8200 Min: [-13,-15,-2.5]
-Max: [17,15,15.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;337459f5-fa81-4965-a8aa-f64562796e5d&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 17, 15, 15.5 ], &#34;minimum&#34;: [ -13, -15, -2.5 ], &#34;volume_mm3&#34;: 8200 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 17, 15, 15.5 ], &#34;minimum&#34;: [ -13, -15, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8200 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0138 · passed
-Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+Max: [17,15,15.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;873bcedb-bc16-49d1-af23-1227e4a3073e&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 17, 15, 15.5 ], &#34;minimum&#34;: [ -13, -15, -2.5 ], &#34;volume_mm3&#34;: 8200 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 17, 15, 15.5 ], &#34;minimum&#34;: [ -13, -15, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8200 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0139 · passed
+Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
 Related record Overview API Reference move Translate a body by relative XYZ distances.
 shape.move(x=0, y=0, z=0)
 Move a primitive or combined body by the specified X, Y and Z displacements in millimeters. The displacements are measured in the owning coordinate system, and omitted values are zero. The original shape is unchanged. For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the negative Y direction and 6.5 mm along Z. **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect. Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions. Parameters x · Scalar (mm) Relative X displacement. y · Scalar (mm) Relative Y displacement. z · Scalar (mm) Relative Z displacement. Full API Reference
@@ -5018,7 +5018,7 @@ model = (a &#43; (b &#43; c)).move(x=2)
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;337459f5-fa81-4965-a8aa-f64562796e5d&#34;,
+  &#34;execution_id&#34;: &#34;873bcedb-bc16-49d1-af23-1227e4a3073e&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -5063,8 +5063,8 @@ model = (a &#43; (b &#43; c)).move(x=2)
     Execution evidenceGeometry verificationIRNative session trace
   
   Qualification context
-  step0138 · passed
-  Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+  step0139 · passed
+  Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
   
   
 
@@ -5158,8 +5158,8 @@ from cbpf import Box a = Box(30, 30, 5) b = Box(20, 20, 8).move(z=6.5) c = Box(1
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;offset&#34;: [ 2, 0, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 30, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 30 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 6.5 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 13 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_move&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 8200 Min: [-13,-15,-2.5]
-Max: [17,15,15.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;337459f5-fa81-4965-a8aa-f64562796e5d&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 17, 15, 15.5 ], &#34;minimum&#34;: [ -13, -15, -2.5 ], &#34;volume_mm3&#34;: 8200 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 17, 15, 15.5 ], &#34;minimum&#34;: [ -13, -15, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8200 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0138 · passed
-Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+Max: [17,15,15.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;873bcedb-bc16-49d1-af23-1227e4a3073e&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 17, 15, 15.5 ], &#34;minimum&#34;: [ -13, -15, -2.5 ], &#34;volume_mm3&#34;: 8200 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 17, 15, 15.5 ], &#34;minimum&#34;: [ -13, -15, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8200 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0139 · passed
+Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
 Related record Overview API Reference move Translate a body by relative XYZ distances.
 shape.move(x=0, y=0, z=0)
 Move a primitive or combined body by the specified X, Y and Z displacements in millimeters. The displacements are measured in the owning coordinate system, and omitted values are zero. The original shape is unchanged. For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the negative Y direction and 6.5 mm along Z. **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect. Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions. Parameters x · Scalar (mm) Relative X displacement. y · Scalar (mm) Relative Y displacement. z · Scalar (mm) Relative Z displacement. Full API Reference
@@ -5178,8 +5178,8 @@ from cbpf import Box a = Box(30, 30, 5) b = Box(20, 20, 8).move(z=6.5) c = Box(1
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;offset&#34;: [ 2, 0, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 30, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 30 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 20 }, &#34;position&#34;: [ 0, 0, 6.5 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 13 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_move&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 8200 Min: [-13,-15,-2.5]
-Max: [17,15,15.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;337459f5-fa81-4965-a8aa-f64562796e5d&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 17, 15, 15.5 ], &#34;minimum&#34;: [ -13, -15, -2.5 ], &#34;volume_mm3&#34;: 8200 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 17, 15, 15.5 ], &#34;minimum&#34;: [ -13, -15, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8200 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0138 · passed
-Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+Max: [17,15,15.5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;873bcedb-bc16-49d1-af23-1227e4a3073e&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 17, 15, 15.5 ], &#34;minimum&#34;: [ -13, -15, -2.5 ], &#34;volume_mm3&#34;: 8200 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 17, 15, 15.5 ], &#34;minimum&#34;: [ -13, -15, -2.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 8200 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0139 · passed
+Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
 Related record Overview API Reference move Translate a body by relative XYZ distances.
 shape.move(x=0, y=0, z=0)
 Move a primitive or combined body by the specified X, Y and Z displacements in millimeters. The displacements are measured in the owning coordinate system, and omitted values are zero. The original shape is unchanged. For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the negative Y direction and 6.5 mm along Z. **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect. Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions. Parameters x · Scalar (mm) Relative X displacement. y · Scalar (mm) Relative Y displacement. z · Scalar (mm) Relative Z displacement. Full API Reference
@@ -10123,7 +10123,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/moved_join/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/moved_join/preview.png" alt="Native preview of Move the result of a nested union" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/moved_join/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/moved_join/preview.png" alt="Native preview of Move the result of a nested union" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10579,7 +10579,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e/examples/moved_join/model.py"><code>examples/moved_join/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/examples/moved_join/model.py"><code>examples/moved_join/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
@@ -10723,7 +10723,7 @@ No explicit example-to-verification evidence link in this projection.">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "337459f5-fa81-4965-a8aa-f64562796e5d",
+  "execution_id": "873bcedb-bc16-49d1-af23-1227e4a3073e",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -10765,11 +10765,11 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/moved_join/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/moved_join/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/moved_join/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/moved_join/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/moved_join/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/moved_join/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/moved_join/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/moved_join/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0138 · passed</p>
-  <p>Source revision: <code>ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e</code></p>
+  <p>step0139 · passed</p>
+  <p>Source revision: <code>fe15634f097e096fe3dd83fd51c3e8608ae1b437</code></p>
   
   
 </section>
@@ -10962,7 +10962,7 @@ Displacements may contain parameter expressions. Primitive positioning and order
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.3d98930827e2d229d2fd16f024b852f85650197e01d3b9f8ee8e334387562dd4.js" integrity="sha256-PZiTCCfi0inS/RbwJLhS&#43;FZQGX4B07n47o4zQ4dWLdQ="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.57b07ce0c2a72972733c94f31fd7f6d1cf39fbd9f8ee68d01a00bf9b70e280fa.js" integrity="sha256-V7B84MKnKXJzPJTzH9f20c85&#43;9n47mjQGgC/m3DigPo="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

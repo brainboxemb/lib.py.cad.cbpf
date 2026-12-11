@@ -16,8 +16,8 @@ Model source examples/sheet_perforate/model.py
 from cbpf import Rectangle2D, Sketch diameter_mm = 5 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(60, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;square&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit diameter_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;margin&#34;: 5, &#34;pattern&#34;: &#34;square&#34;, &#34;pitch&#34;: 10, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_perforate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 4210.951377451914 Min: [-30,-20,0]
-Max: [30,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 2 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 4210.951377451914 } ], &#34;execution_id&#34;: &#34;c76b4f7a-97e5-4987-866b-6d7aadba761b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0138 · passed
-Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+Max: [30,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 2 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 4210.951377451914 } ], &#34;execution_id&#34;: &#34;c9ab08b2-66e8-4d57-8cd2-32819f7f8528&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0139 · passed
+Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
 Related record Overview API Reference perforate Specify a manufacturing perforation pattern on a sheet.
 shape.perforate(*, diameter, pitch, margin=None, pattern=&#39;staggered&#39;)
 Define round perforations by their positive diameter and center-to-center pitch in millimeters. The pitch must exceed the diameter. Choose staggered or square spacing and optionally specify a positive edge clearance. **Manufacturing output.** The operation affects the flat pattern, DXF and reported net material volume. It does not create physical holes in the 3D boundary representation of the sheet. Use supported cutting operations when actual 3D openings are required. Parameters diameter · Scalar (mm) Positive perforation diameter. pitch · Scalar (mm) Positive center spacing. margin · Scalar | None (mm) Optional positive edge clearance. pattern · str Staggered or square pattern. Full API Reference
@@ -5016,7 +5016,7 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
       &#34;volume_mm3&#34;: 4210.951377451914
     }
   ],
-  &#34;execution_id&#34;: &#34;c76b4f7a-97e5-4987-866b-6d7aadba761b&#34;,
+  &#34;execution_id&#34;: &#34;c9ab08b2-66e8-4d57-8cd2-32819f7f8528&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5026,8 +5026,8 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0138 · passed
-  Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+  step0139 · passed
+  Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
   
   
 
@@ -5084,6 +5084,14 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
             Authored IR matches the independently committed expected intent.Native body and manufacturing measurements match independent geometry.Retain model, execution, verification, saved design and preview.
             Linked specifications and requirements
             
+            
+              
+            
+              
+            
+              
+            
+              
             
               
             
@@ -5468,6 +5476,14 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
               
                 
               
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -5642,6 +5658,14 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
   
   
     Linked specifications
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -6037,6 +6061,14 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -6212,8 +6244,8 @@ Model source examples/sheet_perforate/model.py
 from cbpf import Rectangle2D, Sketch diameter_mm = 5 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(60, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;square&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit diameter_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;margin&#34;: 5, &#34;pattern&#34;: &#34;square&#34;, &#34;pitch&#34;: 10, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_perforate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 4210.951377451914 Min: [-30,-20,0]
-Max: [30,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 2 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 4210.951377451914 } ], &#34;execution_id&#34;: &#34;c76b4f7a-97e5-4987-866b-6d7aadba761b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0138 · passed
-Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+Max: [30,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 2 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 4210.951377451914 } ], &#34;execution_id&#34;: &#34;c9ab08b2-66e8-4d57-8cd2-32819f7f8528&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0139 · passed
+Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
 Related record Overview API Reference perforate Specify a manufacturing perforation pattern on a sheet.
 shape.perforate(*, diameter, pitch, margin=None, pattern=&#39;staggered&#39;)
 Define round perforations by their positive diameter and center-to-center pitch in millimeters. The pitch must exceed the diameter. Choose staggered or square spacing and optionally specify a positive edge clearance. **Manufacturing output.** The operation affects the flat pattern, DXF and reported net material volume. It does not create physical holes in the 3D boundary representation of the sheet. Use supported cutting operations when actual 3D openings are required. Parameters diameter · Scalar (mm) Positive perforation diameter. pitch · Scalar (mm) Positive center spacing. margin · Scalar | None (mm) Optional positive edge clearance. pattern · str Staggered or square pattern. Full API Reference
@@ -6236,8 +6268,8 @@ Model source examples/sheet_perforate/model.py
 from cbpf import Rectangle2D, Sketch diameter_mm = 5 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(60, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;square&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit diameter_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;margin&#34;: 5, &#34;pattern&#34;: &#34;square&#34;, &#34;pitch&#34;: 10, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_perforate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 4210.951377451914 Min: [-30,-20,0]
-Max: [30,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 2 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 4210.951377451914 } ], &#34;execution_id&#34;: &#34;c76b4f7a-97e5-4987-866b-6d7aadba761b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0138 · passed
-Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+Max: [30,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 2 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 4210.951377451914 } ], &#34;execution_id&#34;: &#34;c9ab08b2-66e8-4d57-8cd2-32819f7f8528&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0139 · passed
+Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
 Related record Overview API Reference perforate Specify a manufacturing perforation pattern on a sheet.
 shape.perforate(*, diameter, pitch, margin=None, pattern=&#39;staggered&#39;)
 Define round perforations by their positive diameter and center-to-center pitch in millimeters. The pitch must exceed the diameter. Choose staggered or square spacing and optionally specify a positive edge clearance. **Manufacturing output.** The operation affects the flat pattern, DXF and reported net material volume. It does not create physical holes in the 3D boundary representation of the sheet. Use supported cutting operations when actual 3D openings are required. Parameters diameter · Scalar (mm) Positive perforation diameter. pitch · Scalar (mm) Positive center spacing. margin · Scalar | None (mm) Optional positive edge clearance. pattern · str Staggered or square pattern. Full API Reference
@@ -11185,7 +11217,7 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/sheet_perforate/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/sheet_perforate/preview.png" alt="Native preview of Perforate" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/sheet_perforate/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/sheet_perforate/preview.png" alt="Native preview of Perforate" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11634,7 +11666,7 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e/examples/sheet_perforate/model.py"><code>examples/sheet_perforate/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/examples/sheet_perforate/model.py"><code>examples/sheet_perforate/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">diameter_mm</span> <span class="o">=</span> <span class="mi">5</span>
@@ -11779,18 +11811,18 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
       "volume_mm3": 4210.951377451914
     }
   ],
-  "execution_id": "c76b4f7a-97e5-4987-866b-6d7aadba761b",
+  "execution_id": "c9ab08b2-66e8-4d57-8cd2-32819f7f8528",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/sheet_perforate/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/sheet_perforate/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/sheet_perforate/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/sheet_perforate/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/sheet_perforate/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/sheet_perforate/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/sheet_perforate/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/sheet_perforate/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/sheet_perforate/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/sheet_perforate/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0138 · passed</p>
-  <p>Source revision: <code>ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e</code></p>
+  <p>step0139 · passed</p>
+  <p>Source revision: <code>fe15634f097e096fe3dd83fd51c3e8608ae1b437</code></p>
   
   
 </section>
@@ -11847,6 +11879,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             <ul><li>Authored IR matches the independently committed expected intent.</li><li>Native body and manufacturing measurements match independent geometry.</li><li>Retain model, execution, verification, saved design and preview.</li></ul>
             <h3>Linked specifications and requirements</h3>
             
+            
+              
+            
+              
+            
+              
+            
+              
             
               
             
@@ -12231,6 +12271,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
               
                 
               
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -12389,10 +12437,10 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-SHEET-ADDITIONAL-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e/tests/integration/forge/test_public_sheet_continuation.py#L58">Test source</a></p>
-                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_perforate]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/native-workers/worker-4/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-SHEET-ADDITIONAL-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/tests/integration/forge/test_public_sheet_continuation.py#L58">Test source</a></p>
+                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_perforate]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/87741070d2264975909b9efe0c200245adae61ae/step0138/examples/sheet_perforate/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/sheet_perforate/session.json">Wire trace</a>
 
 
               
@@ -12405,6 +12453,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
   
   
     <h2>Linked specifications</h2>
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -12800,6 +12856,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -13074,7 +13138,7 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.3d98930827e2d229d2fd16f024b852f85650197e01d3b9f8ee8e334387562dd4.js" integrity="sha256-PZiTCCfi0inS/RbwJLhS&#43;FZQGX4B07n47o4zQ4dWLdQ="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.57b07ce0c2a72972733c94f31fd7f6d1cf39fbd9f8ee68d01a00bf9b70e280fa.js" integrity="sha256-V7B84MKnKXJzPJTzH9f20c85&#43;9n47mjQGgC/m3DigPo="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

@@ -18,8 +18,8 @@ from cbpf import Circle2D, Rectangle2D rectangle = Rectangle2D(60, 40) circle = 
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;left&#34;: { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;diameter&#34;: 20, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; }, &#34;type&#34;: &#34;boolean2d&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0138 · passed
-Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+Qualification context step0139 · passed
+Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
 Related record Overview API Reference Union 2D Combine the material areas of two planar profiles.
 a &#43; b a | b
 Use &#43; or | to combine the planar areas of two independent profiles. A circle lying entirely inside a rectangle does not create an opening in their union; use - to subtract its area instead. Use independent profiles rather than entities inside an active Sketch. The operands remain unchanged. The planar relationship is evaluated when extruded within the supported profile cases. Parameters a · Shape2D Left planar operand. b · Shape2D Right planar operand. Full API Reference
@@ -4915,8 +4915,8 @@ model = rectangle &#43; circle
     No native files are linked in this projection.
   
   Qualification context
-  step0138 · passed
-  Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+  step0139 · passed
+  Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
   
   
 
@@ -4989,8 +4989,8 @@ from cbpf import Circle2D, Rectangle2D rectangle = Rectangle2D(60, 40) circle = 
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;left&#34;: { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;diameter&#34;: 20, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; }, &#34;type&#34;: &#34;boolean2d&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0138 · passed
-Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+Qualification context step0139 · passed
+Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
 Related record Overview API Reference Union 2D Combine the material areas of two planar profiles.
 a &#43; b a | b
 Use &#43; or | to combine the planar areas of two independent profiles. A circle lying entirely inside a rectangle does not create an opening in their union; use - to subtract its area instead. Use independent profiles rather than entities inside an active Sketch. The operands remain unchanged. The planar relationship is evaluated when extruded within the supported profile cases. Parameters a · Shape2D Left planar operand. b · Shape2D Right planar operand. Full API Reference
@@ -5008,8 +5008,8 @@ from cbpf import Circle2D, Rectangle2D rectangle = Rectangle2D(60, 40) circle = 
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;left&#34;: { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;diameter&#34;: 20, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; }, &#34;type&#34;: &#34;boolean2d&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0138 · passed
-Source revision: ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e
+Qualification context step0139 · passed
+Source revision: fe15634f097e096fe3dd83fd51c3e8608ae1b437
 Related record Overview API Reference Union 2D Combine the material areas of two planar profiles.
 a &#43; b a | b
 Use &#43; or | to combine the planar areas of two independent profiles. A circle lying entirely inside a rectangle does not create an opening in their union; use - to subtract its area instead. Use independent profiles rather than entities inside an active Sketch. The operands remain unchanged. The planar relationship is evaluated when extruded within the supported profile cases. Parameters a · Shape2D Left planar operand. b · Shape2D Right planar operand. Full API Reference
@@ -10396,7 +10396,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e/examples/union2d/model.py"><code>examples/union2d/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/examples/union2d/model.py"><code>examples/union2d/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Rectangle2D</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">rectangle</span> <span class="o">=</span> <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
@@ -10448,8 +10448,8 @@ No explicit example-to-verification evidence link in this projection.">
     <p>No native files are linked in this projection.</p>
   
   <h2>Qualification context</h2>
-  <p>step0138 · passed</p>
-  <p>Source revision: <code>ce6a2b6ea9dc87e1b901057a7c6910fc013dd49e</code></p>
+  <p>step0139 · passed</p>
+  <p>Source revision: <code>fe15634f097e096fe3dd83fd51c3e8608ae1b437</code></p>
   
   
 </section>
@@ -10619,7 +10619,7 @@ Use independent profiles rather than entities inside an active Sketch. The opera
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.3d98930827e2d229d2fd16f024b852f85650197e01d3b9f8ee8e334387562dd4.js" integrity="sha256-PZiTCCfi0inS/RbwJLhS&#43;FZQGX4B07n47o4zQ4dWLdQ="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.57b07ce0c2a72972733c94f31fd7f6d1cf39fbd9f8ee68d01a00bf9b70e280fa.js" integrity="sha256-V7B84MKnKXJzPJTzH9f20c85&#43;9n47mjQGgC/m3DigPo="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
