@@ -2,9 +2,11 @@
 
 import argparse
 import json
+import re
 import subprocess
 from pathlib import Path
 from time import perf_counter
+from urllib.parse import unquote, urlsplit
 
 from forge_dev_tools.archive import INVESTIGATIONS, PARKED_STEPS
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs, stage
@@ -27,6 +29,7 @@ from forge_dev_tools.pages.history_update import (
     prepare_stable_history,
     resolve_accepted,
 )
+from forge_dev_tools.pages.link_audit import _Page
 from forge_dev_tools.pages.publish import _tree_entries
 
 _TARGET = "refs/heads/gh-pages"
@@ -207,6 +210,16 @@ def verify_accepted_history(
     if (build / "public/history" / max(records)).exists():
         raise ValueError("Previous step was rendered again")
     count = sum(1 for _ in folder.rglob("index.html"))
+    full_projection = scratch / "full-projection"
+    full_record = project_accepted_step(
+        repo, repository, step, snapshot, source, evidence, full_projection, compact=False
+    )
+    if full_record != record:
+        raise ValueError("Compact history changed the accepted qualification record")
+    full_build = scratch / "full-render"
+    render_append(site, full_projection, full_build, "dev", records, full_record)
+    full_folder = full_build / "public/history" / step
+    _compare_compact_history(full_folder, folder)
     print(
         f"{step}: accepted archive {snapshot}, source {source}, evidence {evidence}; "
         f"{count} HTML pages, {record['row']}; "
@@ -244,6 +257,60 @@ def main() -> None:
             args.lane,
             args.repository,
         )
+
+
+def _compare_compact_history(full: Path, compact: Path) -> None:
+    """Compare rendered routes, heading fragments and compact reference targets."""
+    full_routes = {path.relative_to(full) for path in full.rglob("index.html")}
+    compact_routes = {path.relative_to(compact) for path in compact.rglob("index.html")}
+    if full_routes != compact_routes:
+        raise ValueError("Compact history changed the rendered page inventory")
+    for route in ("index.html", "api/index.html"):
+        original = (full / route).read_text(encoding="utf-8")
+        reduced = (compact / route).read_text(encoding="utf-8")
+        headings = r'data-hextra-search-id="([^"]+)"'
+        if set(re.findall(headings, original)) != set(re.findall(headings, reduced)):
+            raise ValueError(f"Compact history changed heading fragments: {route}")
+        if len(reduced.encode()) >= len(original.encode()):
+            raise ValueError(f"Compact history did not reduce {route}")
+        print(
+            f"{route}: {len(original.encode()):,} -> {len(reduced.encode()):,} bytes",
+            flush=True,
+        )
+    root = _read_page(compact / "api/index.html")
+    targets: dict[Path, _Page] = {}
+    for href in root.links:
+        url = urlsplit(href)
+        if url.scheme or url.netloc or not url.path or not url.fragment:
+            continue
+        if url.path.startswith(("/", "../")):
+            continue
+        target = (compact / "api" / unquote(url.path) / "index.html").resolve()
+        fragment = unquote(url.fragment)
+        if not target.is_relative_to(compact.resolve()) or not target.is_file():
+            raise ValueError(f"Compact history reference target is missing: {href}")
+        if target not in targets:
+            targets[target] = _read_page(target)
+        if fragment not in root.ids or fragment not in targets[target].ids:
+            raise ValueError(f"Compact history reference fragment is missing: {href}")
+    if not targets:
+        raise ValueError("Compact history reference has no detail links")
+    full_size = sum((full / route).stat().st_size for route in full_routes)
+    compact_size = sum((compact / route).stat().st_size for route in compact_routes)
+    if compact_size >= full_size:
+        raise ValueError("Compact history did not reduce the complete step")
+    print(
+        f"Complete step HTML: {full_size:,} -> {compact_size:,} bytes "
+        f"({len(full_routes)} routes); exact qualification record retained.",
+        flush=True,
+    )
+
+
+def _read_page(path: Path) -> _Page:
+    page = _Page()
+    page.feed(path.read_text(encoding="utf-8"))
+    page.close()
+    return page
 
 
 def _git(repo: Path, *args: str) -> str:
