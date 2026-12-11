@@ -85,7 +85,8 @@ beveled = plate.{modifier}(
             assert first["features"] != second["features"]
         if kind == "path":
             path_sketches = [
-                c["params"] for c in commands
+                c["params"]
+                for c in commands
                 if c["command"] == "sketch.create" and c["params"]["name"] == "Path"
             ]
             assert len(path_sketches) == 1
