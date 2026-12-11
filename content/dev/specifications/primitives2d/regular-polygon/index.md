@@ -7,7 +7,7 @@ excludeSearch: true
 
 Create a regular polygon from a flat-to-flat or corner-to-corner dimension.
 
-Snapshot **step0139** · passed (stale)
+Snapshot **step0139** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -19,9 +19,9 @@ from cbpf import RegularPolygon2D
 model = RegularPolygon2D(sides=6, across_flats=13).extrude(10)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/regular_polygon2d/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/regular_polygon2d/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/regular_polygon2d/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/regular_polygon2d/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/regular_polygon2d/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/regular_polygon2d/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/regular_polygon2d/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/regular_polygon2d/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/regular_polygon2d/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/regular_polygon2d/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/regular_polygon2d/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/regular_polygon2d/preview.png)
 
 ## Expected behavior
 
@@ -37,9 +37,9 @@ model = RegularPolygon2D(sides=6, across_flats=13).extrude(10)
 
 Snapshot: **step0139**
 
-Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
+Qualified source: `eaea743cd1e55a095b2f8c6c9b2493060ac79316`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 ### Primitives 2D
 
@@ -94,10 +94,10 @@ model = RegularPolygon2D(sides=6, across_flats=13).extrude(10)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/regular_polygon2d/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/regular_polygon2d/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/examples/regular_polygon2d/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/api-examples/primitives2d.regular-polygon/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/regular_polygon2d/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/regular_polygon2d/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/regular_polygon2d/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/api-examples/primitives2d.regular-polygon/1.json)
 
 
 {{< /forge-details >}}
@@ -116,9 +116,9 @@ Realizes: [`SPEC-POLYGON-CENTER-EDIT`](#spec-polygon-center-edit)
 
 **1 verification obligations** · 1 functional specifications · 1 backend specifications
 
-Snapshot: **step0139** · Qualification: **passed (stale)**
+Snapshot: **step0139** · Qualification: **passed**
 
-Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
+Qualified source: `eaea743cd1e55a095b2f8c6c9b2493060ac79316`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -144,22 +144,22 @@ Verifies: [`BKS-SC-POLYGON-CENTER-EDIT`](#bks-sc-polygon-center-edit)
 
 Owner: integration.backend
 
-Test: **[TEST-SC-POLYGON-CENTER-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fe15634f097e096fe3dd83fd51c3e8608ae1b437/tests/integration/backend/solidcraft/test_adapter_polygon_edits.py#L17)**
+Test: **[TEST-SC-POLYGON-CENTER-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eaea743cd1e55a095b2f8c6c9b2493060ac79316/tests/integration/backend/solidcraft/test_adapter_polygon_edits.py#L17)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;False-corners-4-x&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;False-corners-6-both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;False-corners-8-y&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;False-flats-4-x&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;False-flats-6-both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;False-flats-8-y&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;True-corners-4-x&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;True-corners-6-both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;True-corners-8-y&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;True-flats-4-x&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;True-flats-6-both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;True-flats-8-y&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b69a0405fedfe412f04d4adcfd4051796bef33ca/step0139/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;False-corners-4-x&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;False-corners-6-both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;False-corners-8-y&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;False-flats-4-x&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;False-flats-6-both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;False-flats-8-y&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;True-corners-4-x&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;True-corners-6-both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;True-corners-8-y&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;True-flats-4-x&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;True-flats-6-both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen&#91;True-flats-8-y&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 

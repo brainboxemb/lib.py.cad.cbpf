@@ -32,15 +32,15 @@ Lane: **Development**
 
 Source revision: `eaea743cd1e55a095b2f8c6c9b2493060ac79316`
 
-Evidence revision: `b69a0405fedfe412f04d4adcfd4051796bef33ca`
+Evidence revision: `4afa35405f21a6d1eb559d95b01d2777f22c3574`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 
 Latest source step: **step0139**
 
-Latest published qualification: **[step0139](history/step0139/)**
+Latest published qualification: **step0139 (current revision)**
 
-Qualified source: `fe15634f097e096fe3dd83fd51c3e8608ae1b437`
+Qualified source: `eaea743cd1e55a095b2f8c6c9b2493060ac79316`
 
 History is published independently.
 
