@@ -61,7 +61,7 @@ usage:
           count=(count_count, 2), spacing=(pitch_mm, 20), plane=Plane.XY
       )
 parameters:
-  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None", default: null, description: Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body.}
+  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None", default: null, description: "Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body."}
   - {name: count, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Instance counts along the two plane axes.}
   - {name: spacing, type: "Scalar | tuple[Scalar, Scalar]", kind: keyword-only, description: Shared pitch or two pitches in mm.}
   - {name: plane, type: Plane, kind: keyword-only, default: Plane.XY, default_kind: symbol, description: Grid plane in the owning component.}
