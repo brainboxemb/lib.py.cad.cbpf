@@ -2,6 +2,8 @@
 
 import functools
 import gzip
+import hashlib
+import json
 import http.server
 import sys
 import tempfile
@@ -11,7 +13,9 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
-def main(public: Path, output: Path, *, storage: bool = False) -> None:
+def main(
+    public: Path, output: Path, *, storage: bool = False, archive: dict | None = None
+) -> None:
     """Serve the real S113 render and exercise its existing reader controls."""
     output.mkdir(parents=True, exist_ok=True)
     relative = "history/step0113/api/components/"
@@ -28,13 +32,15 @@ def main(public: Path, output: Path, *, storage: bool = False) -> None:
             origin = f"http://127.0.0.1:{server.server_port}"
             url = f"{origin}/lib.py.cad.cbpf/dev/{relative}"
             try:
-                _check_browser(url, origin, output, storage=storage)
+                _check_browser(url, origin, output, storage=storage, archive=archive)
             finally:
                 server.shutdown()
                 thread.join()
 
 
-def _check_browser(url: str, origin: str, output: Path, *, storage: bool) -> None:
+def _check_browser(
+    url: str, origin: str, output: Path, *, storage: bool, archive: dict | None
+) -> None:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         context = browser.new_context(
@@ -114,11 +120,11 @@ def _check_browser(url: str, origin: str, output: Path, *, storage: bool) -> Non
         page.screenshot(path=str(output / "mobile-heading.png"))
         context.close()
         if storage:
-            _check_storage_failure(browser, url)
+            _check_storage_failure(browser, url, archive)
         browser.close()
 
 
-def _check_storage_failure(browser, url: str) -> None:
+def _check_storage_failure(browser, url: str, archive: dict | None) -> None:
     context = browser.new_context()
     page = context.new_page()
 
@@ -143,9 +149,27 @@ def _check_storage_failure(browser, url: str) -> None:
     expect(
         page.get_by_text("JavaScript is required by this experimental reader.", exact=True)
     ).to_be_visible()
-    link = page.get_by_role("link", name="Original published HTML source")
-    expect(link).to_be_visible()
-    assert "/blob/" in (link.get_attribute("href") or "")
+    if archive is None:
+        link = page.get_by_role("link", name="Original published HTML source")
+        expect(link).to_be_visible()
+        assert "/blob/" in (link.get_attribute("href") or "")
+    else:
+        for name, kind, revision in (
+            ("Archived source revision", "tree", archive["source"]),
+            ("Archived evidence revision", "tree", archive["evidence"]),
+            ("Immutable milestone archive", "commit", archive["snapshot"]),
+        ):
+            link = page.get_by_role("link", name=name)
+            expect(link).to_be_visible()
+            assert (link.get_attribute("href") or "").endswith(f"/{kind}/{revision}")
+        link = page.get_by_role("link", name="Download rendered HTML (gzip)")
+        expect(link).to_be_visible()
+        entry = page.locator("#history-storage-entry")
+        response = page.request.get(link.evaluate("(element) => element.href"))
+        assert response.ok
+        raw = gzip.decompress(response.body())
+        assert len(raw) == int(entry.get_attribute("data-bytes") or "0")
+        assert hashlib.sha256(raw).hexdigest() == entry.get_attribute("data-sha256")
     context.close()
 
 
@@ -162,4 +186,13 @@ def _follow_heading(page, link) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]), storage="--storage" in sys.argv[3:])
+    archive = None
+    if "--archive-report" in sys.argv[3:]:
+        report = Path(sys.argv[sys.argv.index("--archive-report") + 1])
+        archive = json.loads(report.read_text(encoding="utf-8"))["records"][0]
+    main(
+        Path(sys.argv[1]),
+        Path(sys.argv[2]),
+        storage="--storage" in sys.argv[3:],
+        archive=archive,
+    )

@@ -178,6 +178,13 @@ jobs:
           name: history-capacity-pilot
           path: build/history-capacity/candidate.json
           if-no-files-found: error
+      - name: Prepare read-only archive append storage preview
+        run: python -m forge_dev_tools.pages.history_append_preview --source build/history-proof/accepted/render/public --output build/history-append-preview --loader site/tests/history_storage_loader.js --lane dev --repository "$GITHUB_REPOSITORY" --records build/history-proof/accepted/projection/record.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: history-append-reader-proof
+          path: build/history-append-preview/
+          if-no-files-found: error
       - name: Prepare bounded original History browser sample
         if: github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint'
         run: python -m forge_dev_tools.pages.history_original_sample --root . --site site --repository "$GITHUB_REPOSITORY" --loader site/tests/history_storage_loader.js --output build/history-original-sample
@@ -229,6 +236,10 @@ jobs:
         with:
           name: history-original-reader-sample
           path: build/history-original-sample
+      - uses: actions/download-artifact@v4
+        with:
+          name: history-append-reader-proof
+          path: build/history-append-preview
       - name: Install existing browser test dependency
         run: python -m pip install playwright==1.56.0
       - name: Install Chromium and its dependencies
@@ -241,6 +252,8 @@ jobs:
         run: python -m forge_dev_tools.pages.history_preview --source build/history-reader-proof --target build/history-storage-preview --loader site/tests/history_storage_loader.js --step step0113 --repository "$GITHUB_REPOSITORY" --published c9ec232c3eee0614511ff69d94254007057861a7
       - name: Check compressed reader desktop, mobile, fragments and corruption
         run: python site/tests/history_browser.py build/history-storage-preview build/history-browser/storage --storage
+      - name: Verify newly generated archive reader and exact download
+        run: python site/tests/history_browser.py build/history-append-preview/public build/history-browser/append --storage --archive-report build/history-append-preview/report.json
       - name: Compare original and gzip history across both lanes
         if: github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint'
         run: python site/tests/history_original_browser.py build/history-original-sample build/history-browser/original-comparison
@@ -252,8 +265,8 @@ jobs:
           if-no-files-found: ignore
 
   verify-history-corpus:
-    # Explicit full proof; this issue temporarily exercises a bounded storage sample.
-    if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && inputs.step == 'capacity-all')
+    # Full-corpus capacity measurements are explicit maintenance.
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && inputs.step == 'capacity-all'
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -280,7 +293,7 @@ jobs:
       - name: Compose and measure the historical corpus without publication
         env:
           GH_TOKEN: ${{ github.token }}
-          CORPUS_SELECTION: ${{ github.event_name == 'pull_request' && 'step0001,step0040,step0083,step0113,step0137' || 'all' }}
+          CORPUS_SELECTION: all
         run: python -m forge_dev_tools.pages.history_corpus --root . --site site --repository "$GITHUB_REPOSITORY" --output build/history-corpus --selection "$CORPUS_SELECTION" --pack-proof
       - uses: actions/upload-artifact@v4
         if: always()
@@ -290,8 +303,8 @@ jobs:
           if-no-files-found: warn
 
   verify-history-gzip-candidate:
-    # One issue-local full proof for the History-owned representation; restore explicit selection.
-    if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && inputs.step == 'storage-all')
+    # Full-site gzip experiments are explicit read-only maintenance.
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && inputs.step == 'storage-all'
     permissions:
       contents: read
     runs-on: ubuntu-latest

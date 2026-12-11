@@ -749,3 +749,34 @@ ownership, not the complete production append generation or its
 immutable fallback design for newly generated pages. Re-measure the
 complete candidate once on this issue branch; restore explicit
 maintenance selection before acceptance.
+
+
+### Qualified History-owned candidate and append rehearsal
+
+Run 48811600615, job 150076112440, composed and measured the complete
+lane-owned candidate at 6ec58da0: 409,189,636 bytes (from
+2,110,242,005), 25,047 paths, all 275 records and 7,780 exact original
+HTML pages. Candidate tree `49b382af952d3910b9e28bcc87806bb6df21198d`;
+report artifact 16536583459. The same run's browser job 150076848685
+passed all 22 original-vs-gzip comparisons (18 desktop, four mobile),
+including both lanes' deep links and navigation, plus the real compact
+S113 reader checks. Browser artifact 16535498260. History passed 110
+tests and all eight infrastructure modules. Primary reported only the
+assertion formatting delta; correct it. Both complete proofs are now
+retained, so remove issue-specific full-corpus and full-gzip triggers.
+
+The next read-only rehearsal transforms a newly generated History
+append or Stable fill bundle. Unlike a migrated page, a new page has
+no immutable published original HTML URL yet. Keep the same rendered
+bytes and lane-owned object layout; retain static History overview,
+compatibility aliases and all non-step assets. Entry documents expose
+a direct exact compressed HTML download and the original source,
+evidence and snapshot revisions, without claiming a full rendered
+JavaScript-disabled reader. Preserve the actual rendered title.
+Validate selected records, exact page inventory, bytes and scope;
+exercise the existing Git append/fill composer, including immutable
+loader versions and old assets. Test the actual archived S113 render
+in Chromium with existing controls, deep links, corrupted data
+rejection and JavaScript-disabled download integrity. No production
+publication entrypoint or generated ref changes. The design decision
+about activation, hosting and the no-script reader remains open.

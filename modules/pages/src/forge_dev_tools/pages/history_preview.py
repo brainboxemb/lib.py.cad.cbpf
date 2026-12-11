@@ -102,6 +102,30 @@ def write_gzip_entry(
     published: str,
 ) -> bytes:
     """Write an exact compressed object and return its same-route entry document."""
+    fallback = f"https://github.com/{repository}/blob/{published}/" + quote(
+        route, safe="/"
+    )
+    return write_entry(
+        raw,
+        store,
+        route,
+        store_route=store_route,
+        loader_name=loader_name,
+        fallback=fallback,
+    )
+
+
+def write_entry(
+    raw: bytes,
+    store: Path,
+    route: str,
+    *,
+    store_route: str,
+    loader_name: str,
+    fallback: str,
+    archive_links: tuple[str, str, str] | None = None,
+) -> bytes:
+    """Store exact HTML and choose an honest fallback for its provenance."""
     digest = hashlib.sha256(raw).hexdigest()
     obj = store / (digest + ".bin")
     if not obj.exists():
@@ -111,23 +135,47 @@ def write_gzip_entry(
     parent = posixpath.dirname(route)
     asset = posixpath.relpath(f"{store_route}/{obj.name}", parent)
     script = posixpath.relpath(f"{store_route}/{loader_name}", parent)
-    fallback = f"https://github.com/{repository}/blob/{published}/" + quote(
-        route, safe="/"
+    if archive_links is None:
+        return _entry(asset, script, digest, len(raw), fallback).encode("utf-8")
+    # Newly rendered pages do not have a pre-existing published HTML commit.
+    # Preserve the exact downloadable bytes and link only to real archive inputs.
+    match = re.search(r"<title>(.*?)</title>", raw.decode("utf-8"), re.S)
+    title = html.unescape(match[1]) if match else route
+    source, evidence, snapshot = archive_links
+    links = (
+        f'<p><a href="{html.escape(asset)}" download="index.html.gz">'
+        "Download rendered HTML (gzip)</a></p>"
+        f'<p><a href="{html.escape(source)}">Archived source revision</a></p>'
+        f'<p><a href="{html.escape(evidence)}">Archived evidence revision</a></p>'
+        f'<p><a href="{html.escape(snapshot)}">Immutable milestone archive</a></p>'
     )
-    return _entry(asset, script, digest, len(raw), fallback).encode("utf-8")
+    return _entry(
+        asset, script, digest, len(raw), fallback, title=title, links=links
+    ).encode("utf-8")
 
 
-def _entry(asset: str, script: str, digest: str, size: int, fallback: str) -> str:
+def _entry(
+    asset: str,
+    script: str,
+    digest: str,
+    size: int,
+    fallback: str,
+    *,
+    title: str = "History reader experiment",
+    links: str | None = None,
+) -> str:
+    if links is None:
+        links = f'<p><a href="{html.escape(fallback)}">Original published HTML source</a></p>'
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        "<title>History reader experiment</title></head><body>"
+        f"<title>{html.escape(title)}</title></head><body>"
         f'<main id="history-storage-entry" data-object="{html.escape(asset)}" '
         f'data-sha256="{digest}" data-bytes="{size}">'
         '<p id="history-storage-status" role="status">Loading History page...</p>'
         "<p>JavaScript is required by this experimental reader.</p>"
-        f'<p><a href="{html.escape(fallback)}">Original published HTML source</a></p>'
-        "</main>"
+        + links
+        + "</main>"
         f'<script src="{html.escape(script)}" defer></script></body></html>\n'
     )
 

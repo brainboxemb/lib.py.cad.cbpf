@@ -125,7 +125,8 @@ def test_full_gzip_candidate_preserves_record_and_unrelated_paths(tmp_path):
         "history/_history_storage/" + key + ".bin",
     ):
         assert reader.read_bytes(updated, route) == reader.read_bytes(candidate, route)
-    assert reader.read_bytes(
-        updated, "dev/history/_history_storage/new-object.bin"
-    ) == b"fixture object"
+    assert (
+        reader.read_bytes(updated, "dev/history/_history_storage/new-object.bin")
+        == b"fixture object"
+    )
     assert _git(repo, "for-each-ref") == ""

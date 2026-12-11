@@ -194,15 +194,18 @@ def test_history_workflow_has_single_commands_and_preserves_trust_boundaries():
         if name == "verify-history-corpus":
             assert job["permissions"] == {"contents": "read"}
             assert steps[0]["with"]["persist-credentials"] is False
-            assert "inputs.mode == 'validate'" in job["if"]
-            assert "inputs.step == 'capacity-all'" in job["if"]
+            assert job["if"] == (
+                "github.event_name == 'workflow_dispatch' && "
+                "inputs.mode == 'validate' && inputs.step == 'capacity-all'"
+            )
             continue
         if name == "verify-history-gzip-candidate":
             assert job["permissions"] == {"contents": "read"}
             assert steps[0]["with"]["persist-credentials"] is False
-            assert "github.event_name == 'workflow_dispatch'" in job["if"]
-            assert "inputs.mode == 'validate'" in job["if"]
-            assert "inputs.step == 'storage-all'" in job["if"]
+            assert job["if"] == (
+                "github.event_name == 'workflow_dispatch' && "
+                "inputs.mode == 'validate' && inputs.step == 'storage-all'"
+            )
             continue
         if name != "verify-history":
             assert steps[0]["with"]["ref"] == "${{ github.sha }}"
