@@ -90,9 +90,7 @@ def prefetch_source_text(repo: Path, source: str, step: str) -> int:
             sha
             for path, sha in entries.items()
             if path in documents
-            or (
-                path.startswith(prefix + "examples/") and path.endswith("/model.py")
-            )
+            or (path.startswith(prefix + "examples/") and path.endswith("/model.py"))
         }
     )
     fetched = 0
