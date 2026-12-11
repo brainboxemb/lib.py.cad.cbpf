@@ -118,10 +118,13 @@ def plan_pattern(
     if geometry.suppress:
         grid_shape = (
             int(scalar_value(geometry.counts[0])),
-            int(scalar_value(geometry.counts[1])),
+            int(scalar_value(geometry.counts[1]))
+            if geometry.kind == "rectangular"
+            else 1,
         )
+        alignment, reversed_axes = geometry.suppression_axes()
         params["skip"] = native_grid_skips(
-            grid_shape, geometry.alignment, geometry.reversed, geometry.suppress
+            grid_shape, alignment, reversed_axes, geometry.suppression_grid()
         )
     count = math.prod(int(scalar_value(v)) for v in geometry.counts)
     return context.emit(

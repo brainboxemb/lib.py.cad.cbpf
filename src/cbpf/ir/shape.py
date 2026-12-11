@@ -928,7 +928,7 @@ class BodyPatternIR(SourceOperationIR):
     source_step: int | None = None
     operation_ref: int | None = None
     operation_refs: tuple[int, ...] | None = None
-    suppress: tuple[tuple[int, int], ...] = ()
+    suppress: tuple[int | tuple[int, int], ...] = ()
 
     @property
     def has_feature_source(self) -> bool:
@@ -1100,38 +1100,61 @@ class BodyPatternIR(SourceOperationIR):
         if self.operation_refs is not None:
             result["operation_refs"] = list(self.operation_refs)
         if self.suppress:
-            result["suppress"] = [list(index) for index in self.suppress]
+            result["suppress"] = [
+                list(index) if isinstance(index, tuple) else index
+                for index in self.suppress
+            ]
         if self.path is not None:
             result["path"] = self.path.to_dict()
         return result
 
+    def suppression_grid(self) -> tuple[tuple[int, int], ...]:
+        """Represent omitted positions on a grid, using one row for other modes."""
+        if self.kind == "rectangular":
+            if any(not isinstance(index, tuple) for index in self.suppress):
+                raise self._invalid_suppression("Expected zero-based grid index pairs.")
+            return tuple(index for index in self.suppress if isinstance(index, tuple))
+        if any(type(index) is not int for index in self.suppress):
+            raise self._invalid_suppression("Expected zero-based integer indices.")
+        return tuple((index, 0) for index in self.suppress if isinstance(index, int))
+
+    def suppression_axes(self) -> tuple[tuple[str, str], tuple[bool, bool]]:
+        """Order initial positions by authored axis or path travel direction."""
+        if self.kind == "rectangular":
+            return (
+                (self.alignment[0], self.alignment[1]),
+                (self.reversed[0], self.reversed[1]),
+            )
+        if self.kind == "path":
+            return ("start", "start"), (False, False)
+        reverse = self.reversed[0]
+        if self.kind == "circular" and scalar_value(self.angle) < 0:
+            reverse = not reverse
+        return (self.alignment[0], "start"), (reverse, False)
+
     def _validate_suppression(self, counts: list[float]) -> None:
-        """Validate physical grid positions independently of native slot numbers."""
-        if self.kind != "rectangular" or not self.has_feature_source:
-            raise ForgeError(
-                "INVALID_SHAPE_PATTERN",
-                "Instance suppression requires a rectangular feature pattern.",
-                "model_definition",
+        """Validate initial positions independently of SolidCraft slot numbers."""
+        if not self.has_feature_source:
+            raise self._invalid_suppression(
+                "Instance suppression requires a feature pattern."
             )
-        shape = (int(counts[0]), int(counts[1]))
+        shape = (int(counts[0]), int(counts[1]) if len(counts) == 2 else 1)
+        indices = self.suppression_grid()
+        alignment, reversed_axes = self.suppression_axes()
         try:
-            validate_grid_indices(self.suppress, shape)
+            validate_grid_indices(indices, shape)
         except ForgeError as error:
-            raise ForgeError(
-                "INVALID_SHAPE_PATTERN", str(error), "model_definition"
-            ) from error
+            raise self._invalid_suppression(str(error)) from error
         original = tuple(
-            grid_origin_index(n, alignment, reverse)
-            for n, alignment, reverse in zip(
-                shape, self.alignment, self.reversed, strict=True
-            )
+            grid_origin_index(n, align, reverse)
+            for n, align, reverse in zip(shape, alignment, reversed_axes, strict=True)
         )
-        if original in self.suppress:
-            raise ForgeError(
-                "INVALID_SHAPE_PATTERN",
-                "The original seed cannot be suppressed.",
-                "model_definition",
-            )
+        if original in indices:
+            raise self._invalid_suppression("The original seed cannot be suppressed.")
+
+    @staticmethod
+    def _invalid_suppression(message: str) -> ForgeError:
+        return ForgeError("INVALID_SHAPE_PATTERN", message, "model_definition")
 
 
 @dataclass(frozen=True)

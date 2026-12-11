@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf import Box, Cylinder, ForgeError, Hole, feature
+from cbpf import Box, Cylinder, ForgeError, Hole, Polygon2D, Sketch, feature
 
 
 @pytest.mark.verifies("VER-SOLPAT-FOREIGN-FEATURE", id="TEST-SOLPAT-FOREIGN-FEATURE")
@@ -130,5 +130,51 @@ def test_whole_body_pattern_omission_is_not_implicit_feature_repetition():
     When: Request omitted instances.
     Then: Reject the unqualified body-omission scope.
     """
-    with pytest.raises(ForgeError, match="rectangular feature pattern"):
+    with pytest.raises(ForgeError, match="feature pattern"):
         Box(8, 8, 8).rectangular_pattern(count=(3, 2), spacing=12, suppress=[(1, 0)])
+
+
+@pytest.mark.parametrize(
+    "kind,alignment,reverse,angle,seed",
+    [
+        ("linear", "start", False, 360, 0),
+        ("linear", "center", True, 360, 2),
+        ("circular", "start", False, -360, 3),
+        ("circular", "center", True, -120, 1),
+        ("path", "start", False, 360, 0),
+    ],
+)
+@pytest.mark.verifies("VER-SOLPAT-OMISSION-INVALID", id="TEST-SOLPAT-ROW-OMISSION-INVALID")
+def test_row_omission_rejects_seed_and_invalid_indices(
+    kind, alignment, reverse, angle, seed
+):
+    """Given: A one-dimensional feature pattern with four initial positions.
+    When: Omit the seed, duplicate or invalid index, or omit a body copy.
+    Then: Reject each invalid request and retain valid initial indices.
+    """
+    base = Box(120, 100, 8)
+    hole = Hole(d=6).on(base.top)
+    plate = base + hole
+    with Sketch("Path") as path:
+        Polygon2D([(0, 0), (40, 0), (40, 40), (0, 40)])
+    if kind == "path":
+        pattern = plate.path_pattern
+        args = {"path": path, "spacing": 12}
+    elif kind == "linear":
+        pattern = plate.linear_pattern
+        args = {"spacing": 12, "alignment": alignment, "reversed": reverse}
+    else:
+        pattern = plate.circular_pattern
+        args = {"angle": angle, "alignment": alignment, "reversed": reverse}
+    valid = next(i for i in range(4) if i != seed)
+    for indices in ([seed], [valid, valid], [-1], [4], [True], [1.5], [(1, 0)]):
+        with pytest.raises(ForgeError) as caught:
+            pattern(hole, count=4, suppress=indices, **args)
+        assert caught.value.code == "INVALID_SHAPE_PATTERN"
+        assert caught.value.phase == "model_definition"
+    with pytest.raises(ForgeError, match="feature pattern"):
+        pattern(count=4, suppress=[valid], **args)
+    result = pattern(hole, count=4, suppress=[valid], **args).to_ir()
+    assert result.geometry.to_dict()["suppress"] == [valid]
+    ordinary = pattern(hole, count=4, **args).to_ir()
+    assert "suppress" not in ordinary.geometry.to_dict()

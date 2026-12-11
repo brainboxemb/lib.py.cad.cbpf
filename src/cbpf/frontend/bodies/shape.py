@@ -513,6 +513,7 @@ class Shape:
         alignment: str = "start",
         reversed: bool = False,
         feature: Feature | None = None,
+        suppress: list[int] | None = None,
     ) -> Shape:
         """Repeat the body or an applied operation along one local direction."""
         name, step, operation_ref, operation_refs = self._pattern_source(
@@ -531,6 +532,7 @@ class Shape:
                 source_step=step,
                 operation_ref=operation_ref,
                 operation_refs=operation_refs,
+                suppress=() if suppress is None else tuple(suppress),
             )
         )
 
@@ -605,6 +607,7 @@ class Shape:
         alignment: str = "start",
         reversed: bool = False,
         feature: Feature | None = None,
+        suppress: list[int] | None = None,
     ) -> Shape:
         """Repeat the body or an applied operation around the owner origin."""
         name, step, operation_ref, operation_refs = self._pattern_source(
@@ -624,6 +627,7 @@ class Shape:
                 source_step=step,
                 operation_ref=operation_ref,
                 operation_refs=operation_refs,
+                suppress=() if suppress is None else tuple(suppress),
             )
         )
 
@@ -639,6 +643,7 @@ class Shape:
         count: Scalar,
         spacing: Scalar,
         feature: Feature | None = None,
+        suppress: list[int] | None = None,
     ) -> Shape:
         """Repeat a body or applied operation along one completed contour sketch.
 
@@ -668,6 +673,7 @@ class Shape:
             source_step=step,
             operation_ref=operation_ref,
             operation_refs=operation_refs,
+            suppress=() if suppress is None else tuple(suppress),
             path=path.to_ir(),
         )
         result = Shape(ShapeIR(intent))
