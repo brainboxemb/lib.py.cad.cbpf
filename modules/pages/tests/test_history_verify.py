@@ -7,9 +7,10 @@ from forge_dev_tools.pages.history_verify import _legacy_inputs
 _SOURCE = "a" * 40
 _EVIDENCE = "b" * 40
 _HTML = (
+    '<div class="content">'
     f"<p>Qualified source: <code>{_SOURCE}</code></p>"
     f'<a href="https://github.com/owner/repo/blob/{_EVIDENCE}/'
-    'step0040/manifest.json">manifest</a>'
+    'step0040/manifest.json">manifest</a></div>'
 )
 
 
