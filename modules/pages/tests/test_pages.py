@@ -137,7 +137,10 @@ def test_step_model_results_image_first(tmp_path: Path, monkeypatch) -> None:
     assert "## Raw evidence" in page
     assert "first_passed" in page and "second_passed" in page
     assert "from forge import Box" in page
-    assert f"tests/backend.xml ]({generator._link(build, f'{step}/tests/backend.xml')})" in page
+    assert (
+        f"tests/backend.xml ]({generator._link(build, f'{step}/tests/backend.xml')})"
+        in page
+    )
 
     compact = tmp_path / "compact"
     generator._step(
@@ -168,7 +171,10 @@ def test_step_model_results_image_first(tmp_path: Path, monkeypatch) -> None:
     assert generator._link(source, f"{prefix}join/model.py") in summary
     assert "from forge import Box" not in summary
     assert "| [backend]" in summary and "| 2 | 0 | 0 | 1 | 1.500 |" in summary
-    assert f"[Complete case results]({generator._link(build, f'{step}/tests/backend.xml')})" in summary
+    assert (
+        f"[Complete case results]({generator._link(build, f'{step}/tests/backend.xml')})"
+        in summary
+    )
     assert "first_passed" not in summary and "second_passed" not in summary
     assert "optional_case | skipped" in summary and "not configured" in summary
     assert "Line coverage: **92.5%**" in summary
