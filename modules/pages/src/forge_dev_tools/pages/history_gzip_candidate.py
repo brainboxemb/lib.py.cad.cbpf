@@ -172,10 +172,10 @@ def compose_gzip_candidate(
                 repo, candidate, published, lane, delta, receipts
             )
             print(f"{lane}: {len(receipts)} records reconstructed", flush=True)
-        for path in sorted(store.iterdir()):
-            expected[f"{_STORE}/{path.name}"] = (
+        for object_path in sorted(store.iterdir()):
+            expected[f"{_STORE}/{object_path.name}"] = (
                 "100644",
-                _blob_sha(path.read_bytes()),
+                _blob_sha(object_path.read_bytes()),
             )
         object_files = list(store.glob("*.bin"))
         object_bytes = sum(path.stat().st_size for path in object_files)

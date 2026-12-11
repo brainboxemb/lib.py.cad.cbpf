@@ -691,3 +691,34 @@ future full gzip measurements require explicit validate/storage-all.
 The remaining branch-specific compact sample selection still needs
 cleanup before acceptance. No test assertion or production gate is
 relaxed.
+
+
+### Complete original HTML candidate measured
+
+The full gzip candidate job 150065716962 in run 48808621518
+succeeded on the complete pinned published tree. The actual candidate
+has 408,757,240 bytes (down from 2,110,242,005) and 25,046 files
+(up from 17,263). All 275 records and 7,780 original HTML pages
+were processed using the exact original bytes; the actual composed
+Git tree is `209ddd03171fbace6548f33b49332d246e35625b`. Artifact
+16534124815 retains the report. The size target is met in this
+candidate, not in the live site. No publication or ref update.
+
+Run 48809091354 passed the 110 History tests and both the ordinary
+compact and experimental gzip reader checks including the corrected
+JS-disabled fallback, direct fragment reload and corrupted-object
+rejection. Primary types found a reused path variable in the new
+composer; rename it without changing generated content.
+
+Extend the independent browser sample to 18 original published
+routes across both lanes and source-only, stale, qualified and
+unqualified milestones. Copy the exact existing lane CSS/JS and
+other History assets; generate entries with the same helper as the
+complete candidate. Compare the original and reconstructed main DOM,
+title, IDs, links, TOC and address in Chromium at desktop and selected
+mobile widths; verify S137 deep-link reload and navigation in both
+lanes. Report any preexisting script errors separately and reject
+new errors. This is representative browser qualification, not proof
+of every route's interactive behavior or production hosting. The
+branch-local sample trigger must be removed or replaced by reviewed
+maintenance selection before acceptance.

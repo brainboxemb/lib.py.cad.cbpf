@@ -13,6 +13,7 @@ on:
       - "site/history/**"
       - "site/tests/history_browser.py"
       - "site/tests/history_storage_loader.js"
+      - "site/tests/history_original_browser.py"
       - "site/shared/**"
       - ".github/workflows/history*.yml"
       - ".github/workflows/archive.yml"
@@ -177,6 +178,15 @@ jobs:
           name: history-capacity-pilot
           path: build/history-capacity/candidate.json
           if-no-files-found: error
+      - name: Prepare bounded original History browser sample
+        if: github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint'
+        run: python -m forge_dev_tools.pages.history_original_sample --root . --site site --repository "$GITHUB_REPOSITORY" --loader site/tests/history_storage_loader.js --output build/history-original-sample
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint'
+        with:
+          name: history-original-reader-sample
+          path: build/history-original-sample/
+          if-no-files-found: error
       - name: Compare exact-record S137 detail pages across both history lanes
         run: python -m forge_dev_tools.pages.history_verify --root . --site site --scratch build/history-proof/shared --lane dev --shared-step step0137
       - name: Compare the complete identity-supported history inventory read-only
@@ -214,6 +224,11 @@ jobs:
         with:
           name: history-reader-proof
           path: build/history-reader-proof
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint'
+        with:
+          name: history-original-reader-sample
+          path: build/history-original-sample
       - name: Install existing browser test dependency
         run: python -m pip install playwright==1.56.0
       - name: Install Chromium and its dependencies
@@ -226,6 +241,9 @@ jobs:
         run: python -m forge_dev_tools.pages.history_preview --source build/history-reader-proof --target build/history-storage-preview --loader site/tests/history_storage_loader.js --step step0113 --repository "$GITHUB_REPOSITORY" --published c9ec232c3eee0614511ff69d94254007057861a7
       - name: Check compressed reader desktop, mobile, fragments and corruption
         run: python site/tests/history_browser.py build/history-storage-preview build/history-browser/storage --storage
+      - name: Compare original and gzip history across both lanes
+        if: github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint'
+        run: python site/tests/history_original_browser.py build/history-original-sample build/history-browser/original-comparison
       - uses: actions/upload-artifact@v4
         if: always()
         with:
