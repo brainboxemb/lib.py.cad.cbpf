@@ -1,5 +1,6 @@
 """Retain the history workflow's read/write separation and command contracts."""
 
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -15,6 +16,8 @@ from forge_dev_tools.pages import history_update, hosting
 def test_hosting_refresh_is_optional(monkeypatch, capsys, failure):
     command = ["gh", "api", "--method", "POST", "repos/owner/repo/pages/builds"]
     run = Mock()
+    inventory = Mock(return_value=json.dumps(_tree(100)))
+    monkeypatch.setattr(hosting.subprocess, "check_output", inventory)
     if failure is OSError:
         run.side_effect = OSError("gh unavailable")
     elif failure is subprocess.CalledProcessError:
@@ -24,8 +27,102 @@ def test_hosting_refresh_is_optional(monkeypatch, capsys, failure):
 
     hosting.main()
 
+    inventory.assert_called_once_with(
+        ["gh", "api", "repos/owner/repo/git/trees/gh-pages?recursive=1"], text=True
+    )
     run.assert_called_once_with(command, check=True)
-    assert ("::warning::" in capsys.readouterr().out) is (failure is not None)
+    output = capsys.readouterr().out
+    assert ("::warning::" in output) is (failure is not None)
+    assert ("deployment success is not verified" in output) is (failure is None)
+
+
+@pytest.mark.parametrize(
+    ("size", "warn", "requested"),
+    [
+        (900_000_000, False, True),
+        (900_000_001, True, True),
+        (1_000_000_000, True, True),
+        (1_000_000_001, True, False),
+    ],
+)
+def test_hosting_capacity_thresholds(monkeypatch, capsys, size, warn, requested):
+    inventory = Mock(return_value=json.dumps(_tree(size)))
+    run = Mock()
+    monkeypatch.setattr(hosting.subprocess, "check_output", inventory)
+    monkeypatch.setattr(hosting.subprocess, "run", run)
+
+    hosting.request_hosting_refresh("owner/repo")
+
+    assert run.called is requested
+    assert ("::warning::" in capsys.readouterr().out) is warn
+
+
+def test_hosting_capacity_counts_every_published_path():
+    inventory = _tree(10)
+    inventory["tree"].extend(
+        [
+            {"path": "dev", "mode": "040000", "type": "tree"},
+            _file("history/step0001/index.html", 20),
+            _file("steps/step0001/index.html", 2),
+            _file("dev/index.html", 30),
+            _file("dev/history/step0001/index.html", 20),
+            _file("dev/steps/step0001/index.html", 2),
+            _file("test/index.html", 40),
+            _file("pr/index.html", 3),
+        ]
+    )
+    assert hosting._measure_tree(inventory) == (
+        127,
+        8,
+        {"main": 10, "main history": 22, "dev": 30, "dev history": 22, "test": 43},
+    )
+
+
+def _file(path, size):
+    return {"path": path, "type": "blob", "mode": "100644", "sha": "b" * 40, "size": size}
+
+
+def _tree(size):
+    return {"sha": "a" * 40, "truncated": False, "tree": [_file("index.html", size)]}
+
+
+@pytest.mark.parametrize(
+    "inventory",
+    [
+        {"truncated": True, "tree": [], "sha": "a" * 40},
+        {"truncated": False, "tree": [], "sha": "a" * 40},
+        {**_tree(10), "sha": ""},
+        {**_tree(10), "tree": [_file("index.html", 10)] * 2},
+        _tree(-1),
+        _tree(True),
+        _tree(None),
+        {**_tree(10), "tree": [{"path": "index.html", "type": "commit"}]},
+    ],
+)
+def test_hosting_rejects_unverifiable_capacity(monkeypatch, capsys, inventory):
+    run = Mock()
+    monkeypatch.setattr(
+        hosting.subprocess, "check_output", Mock(return_value=json.dumps(inventory))
+    )
+    monkeypatch.setattr(hosting.subprocess, "run", run)
+
+    hosting.request_hosting_refresh("owner/repo")
+
+    run.assert_not_called()
+    assert "refresh not requested" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("failure", [OSError, subprocess.CalledProcessError])
+def test_hosting_inventory_failure_is_optional(monkeypatch, capsys, failure):
+    error = OSError() if failure is OSError else subprocess.CalledProcessError(1, "gh")
+    run = Mock()
+    monkeypatch.setattr(hosting.subprocess, "check_output", Mock(side_effect=error))
+    monkeypatch.setattr(hosting.subprocess, "run", run)
+
+    hosting.request_hosting_refresh("owner/repo")
+
+    run.assert_not_called()
+    assert "refresh not requested" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("step", ["", "step0133"])
