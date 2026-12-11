@@ -261,7 +261,13 @@ def verify_legacy_history(
     missing = [sha for sha in {source, evidence} if reader.revision(sha) != sha]
     if missing:
         _git(
-            repo, "fetch", "--depth=1", "--no-tags", "--filter=blob:none", "origin", *missing
+            repo,
+            "fetch",
+            "--depth=1",
+            "--no-tags",
+            "--filter=blob:none",
+            "origin",
+            *missing,
         )
     if any(reader.revision(sha) != sha for sha in (source, evidence)):
         raise ValueError("Published legacy input unavailable")
@@ -311,7 +317,9 @@ def verify_legacy_history(
         candidate = _read_page(folder / route)
         missing_ids = old_page.ids.keys() - candidate.ids.keys()
         if missing_ids:
-            raise ValueError(f"Missing legacy fragments at {route}: {sorted(missing_ids)}")
+            raise ValueError(
+                f"Missing legacy fragments at {route}: {sorted(missing_ids)}"
+            )
         old_bytes += len(original.encode("utf-8"))
     new_bytes = sum((folder / route).stat().st_size for route in new_routes)
     if new_bytes >= old_bytes:
