@@ -68,7 +68,9 @@ def verify_capacity_pilot(
         ):
             raise ValueError("Render proof byte or route counts differ")
         delta = stage(repo, rendered, None, "validation-only compact history")
-        candidate = _compose_replacement(repo, candidate, published, lane, delta, receipt)
+        candidate = _compose_replacement(
+            repo, candidate, published, lane, delta, receipt
+        )
         receipts[lane] = receipt
 
     changed = _git(repo, "diff", "--name-only", "--no-renames", published, candidate)
@@ -124,7 +126,10 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     verify_capacity_pilot(
-        args.root.resolve(), args.repository, args.proofs.resolve(), args.output.resolve()
+        args.root.resolve(),
+        args.repository,
+        args.proofs.resolve(),
+        args.output.resolve(),
     )
 
 
@@ -228,7 +233,11 @@ def _candidate_inventory(repo: Path, tree: str, known: dict[str, int]) -> dict:
     missing = {sha for _, sha in entries.values()} - sizes.keys()
     if missing:
         raw = subprocess.check_output(
-            ["git", "cat-file", "--batch-check=%(objectname) %(objecttype) %(objectsize)"],
+            [
+                "git",
+                "cat-file",
+                "--batch-check=%(objectname) %(objecttype) %(objectsize)",
+            ],
             cwd=repo,
             input="\n".join(sorted(missing)) + "\n",
             text=True,

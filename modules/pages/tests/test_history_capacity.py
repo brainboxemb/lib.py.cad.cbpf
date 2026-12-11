@@ -56,7 +56,9 @@ def test_candidate_preserves_other_paths_and_original_legacy_identity(tmp_path):
     )
     assert migration["original_record"] == record
     assert migration["candidate_record"] == after
-    assert history_publish.read_history_records(repo, parent, "main")["step0040"] == record
+    assert (
+        history_publish.read_history_records(repo, parent, "main")["step0040"] == record
+    )
 
 
 def test_candidate_size_counts_each_path_and_new_blob(tmp_path):

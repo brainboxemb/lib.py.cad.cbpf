@@ -406,3 +406,20 @@ and complete accounting in a read-only artifact. The first pilot is
 not expected to reach the 900 MB target; it proves the full-tree
 composition and measurement mechanism before scaling to the remaining
 records. No actual deployment or generated-ref updates.
+
+
+### Read-only complete-tree pilot and mobile reader correction
+
+History run 48794042144 verified 93 tests, the S113 and DEV S40
+projections, and Stable S40 source-only (409,433 to 100,109 bytes; one
+original route retained, no qualification attributed). The complete Git
+tree composition with only the two S40 replacements measured
+2,110,242,005 to 2,106,800,121 bytes (17,263 to 17,267 paths), candidate
+tree `08d6db21fcd78e5b8b17bb4b461ca1ea1dfb8ef4`, report artifact
+16527560269. This is a pilot, not the complete migration or deployment.
+No publication was performed. The desktop Chromium checks reached
+completion, but the mobile menu contained no current-page heading links.
+Render the mobile current-page headings once, independently of whether
+that page is included in the site navigation tree; retain the existing
+anchor and hamburger checks. Correct the reported Ruff formatting without
+relaxing any verification gate.
