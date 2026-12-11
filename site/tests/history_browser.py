@@ -1,6 +1,7 @@
 """Verify the actual compact historical render in Chromium."""
 
 import functools
+import gzip
 import http.server
 import sys
 import tempfile
@@ -10,7 +11,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
-def main(public: Path, output: Path) -> None:
+def main(public: Path, output: Path, *, storage: bool = False) -> None:
     """Serve the real S113 render and exercise its existing reader controls."""
     output.mkdir(parents=True, exist_ok=True)
     relative = "history/step0113/api/components/"
@@ -27,13 +28,13 @@ def main(public: Path, output: Path) -> None:
             origin = f"http://127.0.0.1:{server.server_port}"
             url = f"{origin}/lib.py.cad.cbpf/dev/{relative}"
             try:
-                _check_browser(url, origin, output)
+                _check_browser(url, origin, output, storage=storage)
             finally:
                 server.shutdown()
                 thread.join()
 
 
-def _check_browser(url: str, origin: str, output: Path) -> None:
+def _check_browser(url: str, origin: str, output: Path, *, storage: bool) -> None:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         context = browser.new_context(
@@ -48,6 +49,8 @@ def _check_browser(url: str, origin: str, output: Path) -> None:
         )
         page = context.new_page()
         page.goto(url, wait_until="load")
+        page.locator("main#content").wait_for()
+        page.wait_for_function("document.readyState === 'complete'")
         sidebar = page.locator("aside.hextra-sidebar-container")
         active = sidebar.locator(".hextra-sidebar-active-item:visible").first
         expect(active).to_be_visible()
@@ -66,7 +69,22 @@ def _check_browser(url: str, origin: str, output: Path) -> None:
         toggle.click()
         expect(toggle).to_have_attribute("aria-expanded", previous)
         toc = page.locator('.hextra-toc a[href^="#"]:visible').first
+        fragment = toc.get_attribute("href")
         _follow_heading(page, toc)
+        if storage:
+            assert fragment
+            page.reload(wait_until="load")
+            page.locator("main#content").wait_for()
+            page.wait_for_function(
+                """fragment => {
+                    const target = document.getElementById(decodeURIComponent(fragment.slice(1)));
+                    if (!target || location.hash !== fragment) return false;
+                    const rect = target.getBoundingClientRect();
+                    return rect.top >= 0 && rect.top < innerHeight;
+                }""",
+                arg=fragment,
+            )
+            assert page.url == url + fragment
         copy = page.locator(".forge-history-copy .hextra-code-copy-btn").first
         expected = copy.evaluate(
             "(button) => button.parentElement.previousElementSibling"
@@ -80,6 +98,8 @@ def _check_browser(url: str, origin: str, output: Path) -> None:
 
         page.set_viewport_size({"width": 390, "height": 844})
         page.goto(url, wait_until="load")
+        page.locator("main#content").wait_for()
+        page.wait_for_function("document.readyState === 'complete'")
         menu = page.locator(".hextra-hamburger-menu")
         expect(menu).to_have_attribute("aria-expanded", "false")
         menu.click()
@@ -93,7 +113,40 @@ def _check_browser(url: str, origin: str, output: Path) -> None:
         expect(sidebar).to_have_attribute("aria-hidden", "true")
         page.screenshot(path=str(output / "mobile-heading.png"))
         context.close()
+        if storage:
+            _check_storage_failure(browser, url)
         browser.close()
+
+
+def _check_storage_failure(browser, url: str) -> None:
+    context = browser.new_context()
+    page = context.new_page()
+
+    def corrupt(route):
+        response = route.fetch()
+        raw = gzip.decompress(response.body())
+        changed = bytes([raw[0] ^ 1]) + raw[1:]
+        route.fulfill(
+            status=200,
+            content_type="application/octet-stream",
+            body=gzip.compress(changed, mtime=0),
+        )
+
+    page.route("**/_history_storage/*.bin", corrupt)
+    page.goto(url)
+    expect(page.locator("#history-storage-status")).to_contain_text("digest mismatch")
+    assert page.locator("main#content").count() == 0
+    context.close()
+    context = browser.new_context(java_script_enabled=False)
+    page = context.new_page()
+    page.goto(url)
+    expect(
+        page.get_by_text("JavaScript is required by this experimental reader.")
+    ).to_be_visible()
+    link = page.get_by_role("link", name="Original published HTML source")
+    expect(link).to_be_visible()
+    assert "/blob/" in (link.get_attribute("href") or "")
+    context.close()
 
 
 def _follow_heading(page, link) -> None:
@@ -109,4 +162,4 @@ def _follow_heading(page, link) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    main(Path(sys.argv[1]), Path(sys.argv[2]), storage="--storage" in sys.argv[3:])

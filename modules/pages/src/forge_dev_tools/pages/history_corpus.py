@@ -169,8 +169,6 @@ def verify_corpus(
     after, after_count, after_lanes = _measure_tree(
         history_capacity._candidate_inventory(repo, candidate, known)
     )
-    if pack_proof:
-        _measure_packed_history(repo, published, candidate, results, output)
     replaced = sum("retained" not in result for result in results.values())
     (output / "candidate.json").write_text(
         json.dumps(
@@ -215,6 +213,8 @@ def verify_corpus(
         f"tree {candidate}; no publication performed.",
         flush=True,
     )
+    if pack_proof:
+        _measure_packed_history(repo, published, candidate, results, output)
 
 
 def _measure_packed_history(

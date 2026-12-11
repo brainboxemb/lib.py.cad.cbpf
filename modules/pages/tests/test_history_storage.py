@@ -10,8 +10,8 @@ from forge_dev_tools.pages.history_storage import measure_storage, verify_storag
 
 def test_exact_lane_pages_share_fragments_and_keep_route_identity(tmp_path):
     body = ("<p>Measured geometry Ω</p>" * 100).encode()
-    left = b"<html><main><nav class=\"forge-history-nav\">MAIN</nav>" + body
-    right = b"<html><main><nav class=\"forge-history-nav\">DEV</nav>" + body
+    left = b'<html><main><nav class="forge-history-nav">MAIN</nav>' + body
+    right = b'<html><main><nav class="forge-history-nav">DEV</nav>' + body
     pages = [
         ("history/step0001/index.html", left + b"</main></html>"),
         ("dev/history/step0001/index.html", right + b"</main></html>"),

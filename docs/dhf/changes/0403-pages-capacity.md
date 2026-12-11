@@ -604,3 +604,39 @@ failed before assertions during external dependency installation
 (HTTP 403); retain the original browser test and repeat it. Before
 acceptance restore ordinary concurrency and explicit maintenance-only
 corpus selection. Any browser delivery architecture needs design review.
+
+
+### Qualified storage sample and browser experiment
+
+Run 48806623654, corpus job 150058632534 (artifact 16534173215),
+verified both representations of 341 exact routes across ten lane
+records. Original 83,577,737 bytes became 5,243,966 bytes in the
+fragment store; compact 34,193,967 bytes became 3,660,021 bytes.
+All 341 pages in each variant reconstructed with matching length and
+digest. The compact store includes 701 unique fragments, 14 packs
+(maximum 261,946 bytes), a 106,063-byte fragment index and a
+169,060-byte route manifest. The same compact pages need 3,974,091
+bytes as individual gzip members, only 314,070 more than the packed
+representation. The 107 History tests and ordinary real History
+Chromium controls passed; primary qualification rejected only the
+two quoted byte literals' Ruff formatting. Apply the exact delta.
+The existing complete corpus measurement is written before the
+optional storage experiment, so an experiment failure cannot erase
+the static measurement.
+
+For the next non-publishing browser experiment, select the simpler
+individual compressed HTML objects rather than a global manifest or
+several pack requests per page. Copy the real S113 DEV output and
+keep the existing URL paths with small entry documents, one local
+loader, and content-addressed gzip objects. Fetch from the same
+origin, bound decompression to the declared byte count, verify
+SHA-256 of the entire original page, and only then reconstruct the
+trusted original Hugo document at its existing address. The
+experiment must preserve current links, heading identifiers,
+desktop/mobile navigation and copy behavior. Test direct deep-link
+reload, corrupt same-length data rejection and the explicitly labeled
+original published HTML source link when scripting is disabled.
+This fallback is not the full rendered reader. No changes to the
+production templates, publication entrypoints, current/TEST reader,
+historical records or source/evidence. Evaluate browser and hosting
+limitations before selecting any production architecture.

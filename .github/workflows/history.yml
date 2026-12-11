@@ -220,6 +220,12 @@ jobs:
         run: python -m playwright install --with-deps chromium
       - name: Check real historical desktop and mobile controls
         run: python site/tests/history_browser.py build/history-reader-proof build/history-browser
+      - name: Prepare read-only compressed HTML reader
+        env:
+          PYTHONPATH: modules/pages/src
+        run: python -m forge_dev_tools.pages.history_preview --source build/history-reader-proof --target build/history-storage-preview --loader site/tests/history_storage_loader.js --step step0113 --repository "$GITHUB_REPOSITORY" --published c9ec232c3eee0614511ff69d94254007057861a7
+      - name: Check compressed reader desktop, mobile, fragments and corruption
+        run: python site/tests/history_browser.py build/history-storage-preview build/history-browser/storage --storage
       - uses: actions/upload-artifact@v4
         if: always()
         with:
