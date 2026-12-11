@@ -8,6 +8,7 @@ from cbpf.backend.solidcraft.commands.sketch import (
 )
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
+from cbpf.ir.parameter_edits import parameter_references
 from cbpf.ir.scalar import (
     FunctionIR,
     ScalarIR,
@@ -156,10 +157,17 @@ class CurvedSlotTranslator(EntityTranslator[CurvedSlot2DIR]):
             )
             if entity.sweep is not None or entity.construction == "arc_three_point":
                 seed_sweep = sweep
+        width = native_scalar(entity.width)
+        # SolidCraft only drives creator widths that reference parameters.
+        # Dimension a fixed width before locating the remaining sketch points.
+        if not isinstance(entity.width, ScalarIR) or not parameter_references(
+            entity.width
+        ):
+            dimensions["width"] = width
         return SketchCurvedSlotCommand(
             kind,
             points,
-            native_scalar(entity.width),
+            width,
             dimensions,
             seed_sweep,
         )

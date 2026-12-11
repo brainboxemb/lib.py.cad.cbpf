@@ -155,3 +155,13 @@ final qualification. No exclusive acceptance window is requested yet.
    inherited draft selection before acceptance, run complete current-base
    Ready qualification and then coordinate the short owner integration and
    archive window. Do not edit the qualified catalog clamp or production SCPF.
+
+### Curved-slot width reproduction and correction
+
+DEV advanced independently through #934 to b53c1d8d. The initial focused
+run 48765497992 correctly refused mismatched checkout parents. All seven
+accepted DEV paths and 28 candidate paths were disjoint; merged the exact
+combined tree and verified all 1,934 non-tree entries before moving the
+issue branch. No merge or reservation of DEV was requested.
+
+Focused [48765705187](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48765705187), head affde18c, executed the new neutral-IR test. Static checks passed. The nominal and reopened 5.8 mm geometry passed. After changing interference to 0.3 mm, the centerline is correctly at 5.85 mm, but the boundary radii are 0.95, 0.95, 4.9 and 6.8 mm instead of 1, 1, 4.85 and 6.85 mm. The prior consumer failure is independently reproduced on 0.61.0. The width is not driven; automatic location freezes the outer start point. Retained 0.61 command evidence for the existing arc_center_slot example shows creator curve order a1, a3, a2, a4, so the wrapper's width role at curves[1] really targets a cap. Use a width dimension before locate for fixed expressions (including explicit-unit and constant expressions); keep the creator's existing parameter-driven width dimension for expressions referencing parameters. Reuse the neutral parameter reference walker rather than parsing expression strings. Verify the unchanged failing test and all existing curved-slot cases before further changes.
