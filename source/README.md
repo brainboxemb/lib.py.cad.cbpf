@@ -2,6 +2,8 @@
 
 A lightweight, kernel-less Python library for parametric CAD. Author PythonSCAD-style models with a backend-independent modeling API and execute them through external CAD backends. SolidCraft is the qualified backend; MitCAD is experimental. This project remains independent of production Forge (`scpf`).
 
+Project-owned CBPF source and documentation are available under the [MIT License](LICENSE). External CAD backends and third-party material retain their own license terms.
+
 ## Choose a qualified version
 
 The library uses the `cbpf` distribution, import and CLI. The stable
