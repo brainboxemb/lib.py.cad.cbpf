@@ -368,3 +368,41 @@ archive register, requiring its resolved result to equal the published
 source pin. Do not change the shared source selection or qualification
 logic. The browser job did not run because its render prerequisite
 failed. Apply the reported Ruff format changes as well.
+
+The next source-only comparison (run 48793086321) resolved the exact
+archive source but found a real route-compatibility issue: the old
+S40 source-only root example is headed "Single box" (fragment
+single-box), while the current generator calls an evidence-free root
+example "Root model". Its published Model source link is the exact
+same pinned examples/model.py. Preserve the old root title in the
+read-only source-only projection only when that original heading
+directly precedes the exact matching source link. Do not infer a case
+name or change the shared generator. Require the complete old fragment
+inventory again. The static type gate also identified four annotation
+issues in the new comparison implementation; correct those without
+changing its assertions.
+
+## Complete-tree composition pilot
+
+The complete published inventory includes 72 explicitly qualified lane
+records (1,012,203,707 bytes) and 114 legacy passed lane records
+(794,867,516 bytes). The 84 source-only records account for 30,859,097
+bytes; the stale legacy S1 and four investigation closures remain
+separate. Prioritize a data-only composition proof before attempting
+the full corpus. Stage the two verified S40 render folders into the
+existing Pages tree without advancing any ref; preserve current lanes,
+all other step trees, compatibility redirects and exact historical row
+text. Record old and new legacy tree identities and the pinned
+published commit in a candidate-only migration receipt. Keep the
+original records available at that immutable published commit. This
+receipt is a proposed migration format, not a change to the trusted
+publication contract.
+
+Measure the entire assembled tree by published path, using the exact
+GitHub tree inventory for unchanged blobs and local object metadata for
+new blobs. Reject missing sizes, unexpected changed paths, missing
+legacy routes or record changes. Retain the candidate tree identity
+and complete accounting in a read-only artifact. The first pilot is
+not expected to reach the 900 MB target; it proves the full-tree
+composition and measurement mechanism before scaling to the remaining
+records. No actual deployment or generated-ref updates.
