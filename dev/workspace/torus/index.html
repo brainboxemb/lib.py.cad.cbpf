@@ -16,8 +16,9 @@ from cbpf import Torus Torus(major=30, minor=5) Model parameters Declared parame
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;major&#34;: 30, &#34;minor&#34;: 5, &#34;type&#34;: &#34;torus&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Torus true 14804.40660163404 Min: [-35,-35,-5]
-Max: [35,35,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 35, 5 ], &#34;minimum&#34;: [ -35, -35, -5 ], &#34;name&#34;: &#34;Torus&#34;, &#34;volume_mm3&#34;: 14804.40660163404 } ], &#34;execution_id&#34;: &#34;07b98117-b02e-4cfe-a453-6d2d5c961e75&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
-Source revision: eef5711ca9c4fbabf509f3fd089042575a4735ad
+Max: [35,35,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 35, 5 ], &#34;minimum&#34;: [ -35, -35, -5 ], &#34;name&#34;: &#34;Torus&#34;, &#34;volume_mm3&#34;: 14804.40660163404 } ], &#34;execution_id&#34;: &#34;ae971858-eb55-4a53-9fc5-a498c83a78e7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed (adopted)
+Source revision: baad72d8a62ee4a0f1914187513fd92164027bba
+Original execution: 9d00295aeec491eeaa35e7d782bbc54be4756a3d · Adoption evidence.
 Related record Overview API Reference Torus Create a ring-shaped solid with a circular cross-section.
 Torus(*, major, minor, anchor=Anchor.CENTER, name=None)
 Create a ring-shaped solid with a circular cross-section around the Z axis. **Dimensions.** The major radius is the distance from the axis to the center of the circular cross-section. The minor radius is the radius of that cross-section. Both are in millimeters, and the minor radius must be greater than zero and smaller than the major radius. **Orientation and origin.** Use rotate to change the orientation. Anchor selects the origin from the XYZ bounding box. **Resizing.** Dimensions can be numbers or parameter expressions. The selected anchor remains fixed during dimension changes. **Limitations.** Attachment to another body using a relative datum has not yet been verified for this shape.
@@ -4936,7 +4937,7 @@ Torus(major=30, minor=5)
       &#34;volume_mm3&#34;: 14804.40660163404
     }
   ],
-  &#34;execution_id&#34;: &#34;07b98117-b02e-4cfe-a453-6d2d5c961e75&#34;,
+  &#34;execution_id&#34;: &#34;ae971858-eb55-4a53-9fc5-a498c83a78e7&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4946,9 +4947,9 @@ Torus(major=30, minor=5)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0137 · passed
-  Source revision: eef5711ca9c4fbabf509f3fd089042575a4735ad
-  
+  step0137 · passed (adopted)
+  Source revision: baad72d8a62ee4a0f1914187513fd92164027bba
+  Original execution: 9d00295aeec491eeaa35e7d782bbc54be4756a3d · Adoption evidence.
   
 
 
@@ -5029,15 +5030,16 @@ from cbpf import Torus Torus(major=30, minor=5) Model parameters Declared parame
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;major&#34;: 30, &#34;minor&#34;: 5, &#34;type&#34;: &#34;torus&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Torus true 14804.40660163404 Min: [-35,-35,-5]
-Max: [35,35,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 35, 5 ], &#34;minimum&#34;: [ -35, -35, -5 ], &#34;name&#34;: &#34;Torus&#34;, &#34;volume_mm3&#34;: 14804.40660163404 } ], &#34;execution_id&#34;: &#34;07b98117-b02e-4cfe-a453-6d2d5c961e75&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
-Source revision: eef5711ca9c4fbabf509f3fd089042575a4735ad
+Max: [35,35,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 35, 5 ], &#34;minimum&#34;: [ -35, -35, -5 ], &#34;name&#34;: &#34;Torus&#34;, &#34;volume_mm3&#34;: 14804.40660163404 } ], &#34;execution_id&#34;: &#34;ae971858-eb55-4a53-9fc5-a498c83a78e7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed (adopted)
+Source revision: baad72d8a62ee4a0f1914187513fd92164027bba
+Original execution: 9d00295aeec491eeaa35e7d782bbc54be4756a3d · Adoption evidence.
 Related record Overview API Reference Torus Create a ring-shaped solid with a circular cross-section.
 Torus(*, major, minor, anchor=Anchor.CENTER, name=None)
 Create a ring-shaped solid with a circular cross-section around the Z axis. **Dimensions.** The major radius is the distance from the axis to the center of the circular cross-section. The minor radius is the radius of that cross-section. Both are in millimeters, and the minor radius must be greater than zero and smaller than the major radius. **Orientation and origin.** Use rotate to change the orientation. Anchor selects the origin from the XYZ bounding box. **Resizing.** Dimensions can be numbers or parameter expressions. The selected anchor remains fixed during dimension changes. **Limitations.** Attachment to another body using a relative datum has not yet been verified for this shape.
 Parameters major · Scalar (mm) Radius from axis to tube center. minor · Scalar (mm) Positive tube radius smaller than major. anchor · Anchor | str Point on the bounding box placed at the local origin. name · str | None Optional name of the body. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="899">
+	<meta itemprop="wordCount" content="906">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Torus">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -5047,8 +5049,9 @@ from cbpf import Torus Torus(major=30, minor=5) Model parameters Declared parame
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;major&#34;: 30, &#34;minor&#34;: 5, &#34;type&#34;: &#34;torus&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Torus true 14804.40660163404 Min: [-35,-35,-5]
-Max: [35,35,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 35, 5 ], &#34;minimum&#34;: [ -35, -35, -5 ], &#34;name&#34;: &#34;Torus&#34;, &#34;volume_mm3&#34;: 14804.40660163404 } ], &#34;execution_id&#34;: &#34;07b98117-b02e-4cfe-a453-6d2d5c961e75&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
-Source revision: eef5711ca9c4fbabf509f3fd089042575a4735ad
+Max: [35,35,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 35, 5 ], &#34;minimum&#34;: [ -35, -35, -5 ], &#34;name&#34;: &#34;Torus&#34;, &#34;volume_mm3&#34;: 14804.40660163404 } ], &#34;execution_id&#34;: &#34;ae971858-eb55-4a53-9fc5-a498c83a78e7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed (adopted)
+Source revision: baad72d8a62ee4a0f1914187513fd92164027bba
+Original execution: 9d00295aeec491eeaa35e7d782bbc54be4756a3d · Adoption evidence.
 Related record Overview API Reference Torus Create a ring-shaped solid with a circular cross-section.
 Torus(*, major, minor, anchor=Anchor.CENTER, name=None)
 Create a ring-shaped solid with a circular cross-section around the Z axis. **Dimensions.** The major radius is the distance from the axis to the center of the circular cross-section. The minor radius is the radius of that cross-section. Both are in millimeters, and the minor radius must be greater than zero and smaller than the major radius. **Orientation and origin.** Use rotate to change the orientation. Anchor selects the origin from the XYZ bounding box. **Resizing.** Dimensions can be numbers or parameter expressions. The selected anchor remains fixed during dimension changes. **Limitations.** Attachment to another body using a relative datum has not yet been verified for this shape.
@@ -9990,7 +9993,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/torus/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/torus/preview.png" alt="Native preview of Torus" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/torus/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/torus/preview.png" alt="Native preview of Torus" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10430,7 +10433,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eef5711ca9c4fbabf509f3fd089042575a4735ad/examples/torus/model.py"><code>examples/torus/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/baad72d8a62ee4a0f1914187513fd92164027bba/examples/torus/model.py"><code>examples/torus/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Torus</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">Torus</span><span class="p">(</span><span class="n">major</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">minor</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
@@ -10510,19 +10513,19 @@ No explicit example-to-verification evidence link in this projection.">
       "volume_mm3": 14804.40660163404
     }
   ],
-  "execution_id": "07b98117-b02e-4cfe-a453-6d2d5c961e75",
+  "execution_id": "ae971858-eb55-4a53-9fc5-a498c83a78e7",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/torus/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/torus/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/torus/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/torus/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ceeaf9d5de6bb29d736e7226c211999b590c7eee/current/step0137/examples/torus/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/torus/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/torus/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/torus/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/torus/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/examples/torus/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0137 · passed</p>
-  <p>Source revision: <code>eef5711ca9c4fbabf509f3fd089042575a4735ad</code></p>
-  
+  <p>step0137 · passed (adopted)</p>
+  <p>Source revision: <code>baad72d8a62ee4a0f1914187513fd92164027bba</code></p>
+  <p>Original execution: <code>9d00295aeec491eeaa35e7d782bbc54be4756a3d</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91232896d780396b2c3b096fbb1722127f660516/current/step0137/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -10702,7 +10705,7 @@ has not yet been verified for this shape.</p>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.f175e915f094bdf05ed3f4eddb2f53e2482b30e49a220a83b055e2b45465e977.js" integrity="sha256-8XXpFfCUvfBe0/Tt2y9T4kgrMOSaIgqDsFXitFRl6Xc="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.afbd163f6f7fa7b7b4113c5838a904e3aaa01754c70c2d4a32269fd930bd0ed3.js" integrity="sha256-r70WP29/p7e0ETxYOKkE46qgF1THDC1KMiaf2TC9DtM="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
