@@ -189,3 +189,29 @@ verifications:
       - One closed plate retains the four exact bore stations, independent analytic volume, four modified top rims, sharp lower rims and unchanged outside bounds.
       - One hole, one modifier and two feature patterns are observed; the second pattern selects only the modifier, not the hole or body.
       - All saved edits, restoration and reopen agree with the independent geometry.
+  - id: VER-SOLPAT-GROUP-IDENTITY
+    verifies: [SPEC-SOLPAT-GROUP]
+    owner: unit.frontend
+    method: Select an applied hole and two modifiers in both orders with all four pattern methods.
+    criteria:
+      - Exact receiver snapshots and canonical timeline offsets agree regardless of source order; singular selectors are not fabricated.
+  - id: VER-SOLPAT-GROUP-INVALID
+    verifies: [SPEC-SOLPAT-GROUP]
+    owner: unit.frontend
+    method: Select empty, duplicate, aliased or unapplied group sources.
+    criteria:
+      - Invalid source identity raises a model-definition error before a new root is registered.
+  - id: VER-SOLPAT-GROUP-RECTANGULAR
+    verifies: [SPEC-SOLPAT-GROUP, BKS-SC-SOLPAT-GROUP, SPEC-SOLPAT-EDIT]
+    owner: integration.backend.solidcraft
+    method: Repeat a hole with its top chamfer or fillet; edit saved pitches, diameter, thickness and modifier size.
+    criteria:
+      - One rectangular pattern uses the two observed feature names in timeline order, not a body source.
+      - Four exact bores have modified top rims, sharp lower rims, independent analytic volume and unchanged outside bounds through saved edits.
+  - id: VER-SOLPAT-GROUP-CIRCULAR
+    verifies: [SPEC-SOLPAT-GROUP, BKS-SC-SOLPAT-GROUP, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Port the SolidCraft disc-with-two-chamfers witness to public CBPF, selecting three operations in both orders and editing count and dimensions.
+    criteria:
+      - One native circular pattern repeats the hole and both chamfers in timeline order on one closed disc.
+      - Analytic volume, exact bore centers and wall areas, two cones at each station and outside bounds agree through saved edits.

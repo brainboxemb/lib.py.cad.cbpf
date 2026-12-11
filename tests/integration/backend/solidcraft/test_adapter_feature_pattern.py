@@ -22,7 +22,26 @@ def test_adapter_modifier_pattern_saved_edits(
     When: Repeat only the exact modifier, save, reopen and edit dimensions.
     Then: All four top rims regenerate; the original sharp bottom rims remain.
     """
-    output, command = native_case(f"adapter_{modifier}_pattern")
+    _exercise_modifier_pattern(modifier, False, native_case, native_session, native_query)
+
+
+@pytest.mark.parametrize("modifier", ["chamfer", "fillet"])
+@pytest.mark.verifies("VER-SOLPAT-GROUP-RECTANGULAR", id="TEST-SOLPAT-GROUP-RECTANGULAR")
+def test_adapter_grouped_pattern_saved_edits(
+    modifier, native_case, native_session, native_query
+):
+    """Given: A through hole with a modified top rim.
+    When: Repeat both operations together and edit saved parameters.
+    Then: One closed plate has the four exact modified bores.
+    """
+    _exercise_modifier_pattern(modifier, True, native_case, native_session, native_query)
+
+
+def _exercise_modifier_pattern(
+    modifier, combined, native_case, native_session, native_query
+):
+    mode = "group" if combined else "single"
+    output, command = native_case(f"adapter_{modifier}_{mode}_pattern")
     values = {
         "thickness_mm": 8,
         "diameter_mm": 6,
@@ -42,27 +61,36 @@ def test_adapter_modifier_pattern_saved_edits(
     bore = ShapeIR(
         HoleIR(base, diameter, Depth.THROUGH_ALL, (-20, -15, thickness), (0, 0, -1))
     )
-    grid = _grid(bore, spacing, source_step=0)
+    grid = bore if combined else _grid(bore, spacing, source_step=0)
     seed = ShapeIR(
         EdgeModifierIR(
             grid, size, Edges("points", points=((-17, -15, 8),)), kind=modifier
         ),
         operation_name="BoreModifier",
     )
-    model = ModelIR((_grid(seed, spacing, operation_ref=0),))
+    selectors = {"operation_refs": (0, 1)} if combined else {"operation_ref": 0}
+    model = ModelIR((_grid(seed, spacing, **selectors),))
     design = output / "model.sc"
     with native_session(output, command, role="build") as backend:
         executed = backend.execute(model)
         assert executed.created_bodies == ("Plate",)
         commands = [c.to_dict() for c in backend.last_commands]
         (operation,) = [c for c in commands if c["command"] == f"solid.{modifier}"]
-        hole_grid, modifier_grid = [
+        grids = [
             c["params"] for c in commands if c["command"] == "solid.pattern.rectangular"
         ]
         assert sum(c["command"] == "solid.hole" for c in commands) == 1
-        assert modifier_grid["features"] == [operation["params"]["name"]]
-        assert hole_grid["features"] != modifier_grid["features"]
-        assert "bodies" not in hole_grid and "bodies" not in modifier_grid
+        assert all("bodies" not in grid for grid in grids)
+        if combined:
+            (group,) = grids
+            assert group["features"] == [
+                _observed_feature(backend, native_query, "solid.hole"),
+                operation["params"]["name"],
+            ]
+        else:
+            hole_grid, modifier_grid = grids
+            assert modifier_grid["features"] == [operation["params"]["name"]]
+            assert hole_grid["features"] != modifier_grid["features"]
         _verify(backend, native_query, values, modifier)
         backend.save(design)
     with native_session(
@@ -93,7 +121,7 @@ def test_adapter_modifier_pattern_saved_edits(
         _verify(backend, native_query, values, modifier)
 
 
-def _grid(source, spacing, *, source_step=None, operation_ref=None):
+def _grid(source, spacing, **selectors):
     return ShapeIR(
         BodyPatternIR(
             source,
@@ -104,10 +132,25 @@ def _grid(source, spacing, *, source_step=None, operation_ref=None):
             direction2=(0, 1, 0),
             alignment=("start", "start"),
             reversed=(False, False),
-            source_step=source_step,
-            operation_ref=operation_ref,
+            **selectors,
         )
     )
+
+
+def _observed_feature(backend, query, command):
+    (request,) = [
+        row["request"]
+        for row in backend.trace
+        if row.get("request", {}).get("params", {}).get("arguments", {}).get("command")
+        == command
+    ]
+    (response,) = [
+        row["response"]
+        for row in backend.trace
+        if row.get("response", {}).get("id") == request["id"]
+    ]
+    identity = backend._payload(response["result"])["feature"]
+    return query(backend, "timeline.inspect", {"feature": identity})["name"]
 
 
 def _verify(backend, query, values, modifier, *, holes=4, modified=4):
