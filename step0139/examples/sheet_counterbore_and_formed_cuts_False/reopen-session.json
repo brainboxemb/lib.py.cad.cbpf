@@ -1,0 +1,604 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 427,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 427,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"eb66f8eebf2b7f958ad571b086f2ff59-49\",\n  \"revision\": 931636604686642\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 428,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 428,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 429,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 429,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"eb66f8eebf2b7f958ad571b086f2ff59-50\",\n  \"revision\": 931636604686644\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 430,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 430,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 431,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 431,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 432,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 432,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 433,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 433,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 434,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0139/native-workers/worker-1/examples/sheet_counterbore_and_formed_cuts_False/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 434,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 7,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0139/native-workers/worker-1/examples/sheet_counterbore_and_formed_cuts_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 435,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 435,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          21.64380550980766,\n          20.000000000000004,\n          21.643805509807656\n        ],\n        \"min\": [\n          -40.0,\n          -20.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 15,\n      \"name\": \"Sheet\",\n      \"volume_mm3\": 6342.835580075278\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 6342.835580075278\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 436,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Sheet",
+            "summary": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 436,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [\n    [\n      17.643805509807656,\n      22.356194490192344,\n      -20.0,\n      20.0\n    ]\n  ],\n  \"bends\": [\n    {\n      \"allowance\": 4.71238898038469,\n      \"angle_deg\": 90.0,\n      \"bend\": 1,\n      \"direction\": \"up\",\n      \"end\": [\n        20.0,\n        20.0\n      ],\n      \"included_angle_deg\": 90.0,\n      \"length\": 40.0,\n      \"radius\": 2.0,\n      \"start\": [\n        20.0,\n        -20.0\n      ]\n    }\n  ],\n  \"blank_angle_deg\": 0.0,\n  \"blank_axes\": \"bends\",\n  \"blank_size_mm\": [\n    80.0,\n    40.0\n  ],\n  \"body\": \"Sheet\",\n  \"cutout_shapes\": [\n    {\n      \"circle\": {\n        \"center\": [\n          -20.0,\n          -0.0\n        ],\n        \"radius\": 1.5999999999999985\n      }\n    },\n    {\n      \"circle\": {\n        \"center\": [\n          0.0,\n          10.0\n        ],\n        \"radius\": 2.0\n      }\n    },\n    {\n      \"circle\": {\n        \"center\": [\n          30.35619449,\n          -10.0\n        ],\n        \"radius\": 1.5000000000000027\n      }\n    }\n  ],\n  \"flat_size_mm\": [\n    80.0,\n    40.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline_shapes\": [\n    {\n      \"segments\": [\n        {\n          \"line\": [\n            [\n              -40.0,\n              20.0\n            ],\n            [\n              -40.0,\n              -20.0\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              -40.0,\n              -20.0\n            ],\n            [\n              40.0,\n              -20.0\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              40.0,\n              -20.0\n            ],\n            [\n              40.0,\n              20.0\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              40.0,\n              20.0\n            ],\n            [\n              -40.0,\n              20.0\n            ]\n          ]\n        }\n      ]\n    }\n  ],\n  \"perforations\": [],\n  \"pockets\": [\n    {\n      \"cutout_shapes\": [\n        {\n          \"circle\": {\n            \"center\": [\n              -20.0,\n              -3.1086244689504383e-15\n            ],\n            \"radius\": 1.599999999999997\n          }\n        }\n      ],\n      \"depth_mm\": 0.40000000000000036,\n      \"outline_shape\": {\n        \"circle\": {\n          \"center\": [\n            -20.0,\n            4.488378612095366e-15\n          ],\n          \"radius\": 2.0000000000000036\n        }\n      },\n      \"side\": \"bottom\",\n      \"z0_mm\": 0.0,\n      \"z1_mm\": 0.40000000000000036\n    }\n  ],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 437,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "seat_depth_mm",
+            "expression": "0.6 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 437,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 0.6,\n  \"errors\": [],\n  \"expression\": \"0.6 mm\",\n  \"name\": \"seat_depth_mm\",\n  \"recomputed\": 5,\n  \"restored\": 0,\n  \"value\": 0.6\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 438,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 438,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          21.64380550980766,\n          20.000000000000004,\n          21.643805509807656\n        ],\n        \"min\": [\n          -40.0,\n          -20.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 15,\n      \"name\": \"Sheet\",\n      \"volume_mm3\": 6341.930801391044\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 6341.930801391044\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 439,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Sheet",
+            "summary": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 439,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [\n    [\n      17.643805509807656,\n      22.356194490192344,\n      -20.0,\n      20.0\n    ]\n  ],\n  \"bends\": [\n    {\n      \"allowance\": 4.71238898038469,\n      \"angle_deg\": 90.0,\n      \"bend\": 1,\n      \"direction\": \"up\",\n      \"end\": [\n        20.0,\n        20.0\n      ],\n      \"included_angle_deg\": 90.0,\n      \"length\": 40.0,\n      \"radius\": 2.0,\n      \"start\": [\n        20.0,\n        -20.0\n      ]\n    }\n  ],\n  \"blank_angle_deg\": 0.0,\n  \"blank_axes\": \"bends\",\n  \"blank_size_mm\": [\n    80.0,\n    40.0\n  ],\n  \"body\": \"Sheet\",\n  \"cutout_shapes\": [\n    {\n      \"circle\": {\n        \"center\": [\n          -20.0,\n          -0.0\n        ],\n        \"radius\": 1.5999999999999985\n      }\n    },\n    {\n      \"circle\": {\n        \"center\": [\n          0.0,\n          10.0\n        ],\n        \"radius\": 2.0\n      }\n    },\n    {\n      \"circle\": {\n        \"center\": [\n          30.35619449,\n          -10.0\n        ],\n        \"radius\": 1.5000000000000027\n      }\n    }\n  ],\n  \"flat_size_mm\": [\n    80.0,\n    40.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline_shapes\": [\n    {\n      \"segments\": [\n        {\n          \"line\": [\n            [\n              -40.0,\n              20.0\n            ],\n            [\n              -40.0,\n              -20.0\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              -40.0,\n              -20.0\n            ],\n            [\n              40.0,\n              -20.0\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              40.0,\n              -20.0\n            ],\n            [\n              40.0,\n              20.0\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              40.0,\n              20.0\n            ],\n            [\n              -40.0,\n              20.0\n            ]\n          ]\n        }\n      ]\n    }\n  ],\n  \"perforations\": [],\n  \"pockets\": [\n    {\n      \"cutout_shapes\": [\n        {\n          \"circle\": {\n            \"center\": [\n              -20.0,\n              -3.1086244689504383e-15\n            ],\n            \"radius\": 1.599999999999997\n          }\n        }\n      ],\n      \"depth_mm\": 0.5999999999999992,\n      \"outline_shape\": {\n        \"circle\": {\n          \"center\": [\n            -20.0,\n            4.488378612095366e-15\n          ],\n          \"radius\": 2.0000000000000036\n        }\n      },\n      \"side\": \"bottom\",\n      \"z0_mm\": 0.0,\n      \"z1_mm\": 0.5999999999999992\n    }\n  ],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 440,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "seat_depth_mm",
+            "expression": "0.4 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 440,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 0.4,\n  \"errors\": [],\n  \"expression\": \"0.4 mm\",\n  \"name\": \"seat_depth_mm\",\n  \"recomputed\": 0,\n  \"restored\": 5,\n  \"value\": 0.4\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 441,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 441,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          21.64380550980766,\n          20.000000000000004,\n          21.643805509807656\n        ],\n        \"min\": [\n          -40.0,\n          -20.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 15,\n      \"name\": \"Sheet\",\n      \"volume_mm3\": 6342.835580075278\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 6342.835580075278\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 442,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Sheet",
+            "summary": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 442,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [\n    [\n      17.643805509807656,\n      22.356194490192344,\n      -20.0,\n      20.0\n    ]\n  ],\n  \"bends\": [\n    {\n      \"allowance\": 4.71238898038469,\n      \"angle_deg\": 90.0,\n      \"bend\": 1,\n      \"direction\": \"up\",\n      \"end\": [\n        20.0,\n        20.0\n      ],\n      \"included_angle_deg\": 90.0,\n      \"length\": 40.0,\n      \"radius\": 2.0,\n      \"start\": [\n        20.0,\n        -20.0\n      ]\n    }\n  ],\n  \"blank_angle_deg\": 0.0,\n  \"blank_axes\": \"bends\",\n  \"blank_size_mm\": [\n    80.0,\n    40.0\n  ],\n  \"body\": \"Sheet\",\n  \"cutout_shapes\": [\n    {\n      \"circle\": {\n        \"center\": [\n          -20.0,\n          -0.0\n        ],\n        \"radius\": 1.5999999999999985\n      }\n    },\n    {\n      \"circle\": {\n        \"center\": [\n          0.0,\n          10.0\n        ],\n        \"radius\": 2.0\n      }\n    },\n    {\n      \"circle\": {\n        \"center\": [\n          30.35619449,\n          -10.0\n        ],\n        \"radius\": 1.5000000000000027\n      }\n    }\n  ],\n  \"flat_size_mm\": [\n    80.0,\n    40.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline_shapes\": [\n    {\n      \"segments\": [\n        {\n          \"line\": [\n            [\n              -40.0,\n              20.0\n            ],\n            [\n              -40.0,\n              -20.0\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              -40.0,\n              -20.0\n            ],\n            [\n              40.0,\n              -20.0\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              40.0,\n              -20.0\n            ],\n            [\n              40.0,\n              20.0\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              40.0,\n              20.0\n            ],\n            [\n              -40.0,\n              20.0\n            ]\n          ]\n        }\n      ]\n    }\n  ],\n  \"perforations\": [],\n  \"pockets\": [\n    {\n      \"cutout_shapes\": [\n        {\n          \"circle\": {\n            \"center\": [\n              -20.0,\n              -3.1086244689504383e-15\n            ],\n            \"radius\": 1.599999999999997\n          }\n        }\n      ],\n      \"depth_mm\": 0.40000000000000036,\n      \"outline_shape\": {\n        \"circle\": {\n          \"center\": [\n            -20.0,\n            4.488378612095366e-15\n          ],\n          \"radius\": 2.0000000000000036\n        }\n      },\n      \"side\": \"bottom\",\n      \"z0_mm\": 0.0,\n      \"z1_mm\": 0.40000000000000036\n    }\n  ],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 443,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0139/native-workers/worker-1/examples/sheet_counterbore_and_formed_cuts_False/edited.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 443,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 75089,\n  \"name\": \"edited\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0139/native-workers/worker-1/examples/sheet_counterbore_and_formed_cuts_False/edited.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 444,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0139/native-workers/worker-1/examples/sheet_counterbore_and_formed_cuts_False/edited.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 444,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 7,\n  \"name\": \"edited\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0139/native-workers/worker-1/examples/sheet_counterbore_and_formed_cuts_False/edited.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 445,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 445,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          21.64380550980766,\n          20.000000000000004,\n          21.643805509807656\n        ],\n        \"min\": [\n          -40.0,\n          -20.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 15,\n      \"name\": \"Sheet\",\n      \"volume_mm3\": 6342.835580075278\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 6342.835580075278\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 446,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Sheet",
+            "summary": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 446,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [\n    [\n      17.643805509807656,\n      22.356194490192344,\n      -20.0,\n      20.0\n    ]\n  ],\n  \"bends\": [\n    {\n      \"allowance\": 4.71238898038469,\n      \"angle_deg\": 90.0,\n      \"bend\": 1,\n      \"direction\": \"up\",\n      \"end\": [\n        20.0,\n        20.0\n      ],\n      \"included_angle_deg\": 90.0,\n      \"length\": 40.0,\n      \"radius\": 2.0,\n      \"start\": [\n        20.0,\n        -20.0\n      ]\n    }\n  ],\n  \"blank_angle_deg\": 0.0,\n  \"blank_axes\": \"bends\",\n  \"blank_size_mm\": [\n    80.0,\n    40.0\n  ],\n  \"body\": \"Sheet\",\n  \"cutout_shapes\": [\n    {\n      \"circle\": {\n        \"center\": [\n          -20.0,\n          -0.0\n        ],\n        \"radius\": 1.5999999999999985\n      }\n    },\n    {\n      \"circle\": {\n        \"center\": [\n          0.0,\n          10.0\n        ],\n        \"radius\": 2.0\n      }\n    },\n    {\n      \"circle\": {\n        \"center\": [\n          30.35619449,\n          -10.0\n        ],\n        \"radius\": 1.5000000000000027\n      }\n    }\n  ],\n  \"flat_size_mm\": [\n    80.0,\n    40.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline_shapes\": [\n    {\n      \"segments\": [\n        {\n          \"line\": [\n            [\n              -40.0,\n              20.0\n            ],\n            [\n              -40.0,\n              -20.0\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              -40.0,\n              -20.0\n            ],\n            [\n              40.0,\n              -20.0\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              40.0,\n              -20.0\n            ],\n            [\n              40.0,\n              20.0\n            ]\n          ]\n        },\n        {\n          \"line\": [\n            [\n              40.0,\n              20.0\n            ],\n            [\n              -40.0,\n              20.0\n            ]\n          ]\n        }\n      ]\n    }\n  ],\n  \"perforations\": [],\n  \"pockets\": [\n    {\n      \"cutout_shapes\": [\n        {\n          \"circle\": {\n            \"center\": [\n              -20.0,\n              -3.1086244689504383e-15\n            ],\n            \"radius\": 1.599999999999997\n          }\n        }\n      ],\n      \"depth_mm\": 0.40000000000000036,\n      \"outline_shape\": {\n        \"circle\": {\n          \"center\": [\n            -20.0,\n            4.488378612095366e-15\n          ],\n          \"radius\": 2.0000000000000036\n        }\n      },\n      \"side\": \"bottom\",\n      \"z0_mm\": 0.0,\n      \"z1_mm\": 0.40000000000000036\n    }\n  ],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
