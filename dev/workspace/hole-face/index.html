@@ -16,8 +16,8 @@ from cbpf import Box, Hole plate = Box(60, 40, 10, name=&#34;Plate&#34;) model =
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: null, &#34;entry&#34;: [ 10, 5, 0 ], &#34;face&#34;: &#34;top&#34;, &#34;face_frame&#34;: &#34;local&#34;, &#34;options&#34;: null, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23717.256661176918 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23717.256661176918 } ], &#34;execution_id&#34;: &#34;ce069fff-daea-4426-92da-a190491cafc1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
-Source revision: 3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23717.256661176918 } ], &#34;execution_id&#34;: &#34;b98ea89e-f113-4459-b62f-845ed25bbe4b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 5c0bf9d15363fd53a17fc17fbdabb08523433ef6
 Related record Overview API Reference on Position a hole on a planar face.
 hole.on(target, *, x=0, y=0)
 Position a hole on a planar face of the body, using a Face or a supported reference such as plate.top. Use x and y to specify offsets in the coordinate system of that face. The default drilling direction is into the face; an explicit direction can be supplied to the hole constructor. **Parameter changes.** The hole position follows changes to the supporting face and its position parameters. **Face selection.** On a combined body, a local top reference selects the unique highest outward-facing planar surface in the body&#39;s local top direction. A Face selector requires a unique face matching its normal. Missing faces, equal-height highest faces and references to a different body version are rejected. **Extruded plates.** For independent sketches in Plane.XY, both the top and bottom faces of positive and negative extrusions can be used. The selected face determines the drilling direction. On the bottom face, the local Y direction is reversed relative to the XY plane. For an unshifted extrusion, a hole at XY coordinates (10, 5) therefore uses x=10 and y=-5 on its bottom face. Other extrusion planes and general rotated local references have not yet been verified. **Repeated holes.** Keep the placed hole in a variable if it will be used as the source of a feature pattern. Apply the hole using &#43; to the same body from which the face was selected. Parameters target · Face | Reference Planar face or supported reference of the body being drilled. x · Scalar X offset in the face coordinate system in mm. y · Scalar Y offset in the face coordinate system in mm. Full API Reference
@@ -4983,7 +4983,7 @@ model = plate &#43; Hole(d=6).on(plate.top, x=10, y=5)
       &#34;volume_mm3&#34;: 23717.256661176918
     }
   ],
-  &#34;execution_id&#34;: &#34;ce069fff-daea-4426-92da-a190491cafc1&#34;,
+  &#34;execution_id&#34;: &#34;b98ea89e-f113-4459-b62f-845ed25bbe4b&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -4994,7 +4994,7 @@ model = plate &#43; Hole(d=6).on(plate.top, x=10, y=5)
   
   Qualification context
   step0137 · passed
-  Source revision: 3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a
+  Source revision: 5c0bf9d15363fd53a17fc17fbdabb08523433ef6
   
   
 
@@ -6185,8 +6185,8 @@ from cbpf import Box, Hole plate = Box(60, 40, 10, name=&#34;Plate&#34;) model =
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: null, &#34;entry&#34;: [ 10, 5, 0 ], &#34;face&#34;: &#34;top&#34;, &#34;face_frame&#34;: &#34;local&#34;, &#34;options&#34;: null, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23717.256661176918 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23717.256661176918 } ], &#34;execution_id&#34;: &#34;ce069fff-daea-4426-92da-a190491cafc1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
-Source revision: 3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23717.256661176918 } ], &#34;execution_id&#34;: &#34;b98ea89e-f113-4459-b62f-845ed25bbe4b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 5c0bf9d15363fd53a17fc17fbdabb08523433ef6
 Related record Overview API Reference on Position a hole on a planar face.
 hole.on(target, *, x=0, y=0)
 Position a hole on a planar face of the body, using a Face or a supported reference such as plate.top. Use x and y to specify offsets in the coordinate system of that face. The default drilling direction is into the face; an explicit direction can be supplied to the hole constructor. **Parameter changes.** The hole position follows changes to the supporting face and its position parameters. **Face selection.** On a combined body, a local top reference selects the unique highest outward-facing planar surface in the body&#39;s local top direction. A Face selector requires a unique face matching its normal. Missing faces, equal-height highest faces and references to a different body version are rejected. **Extruded plates.** For independent sketches in Plane.XY, both the top and bottom faces of positive and negative extrusions can be used. The selected face determines the drilling direction. On the bottom face, the local Y direction is reversed relative to the XY plane. For an unshifted extrusion, a hole at XY coordinates (10, 5) therefore uses x=10 and y=-5 on its bottom face. Other extrusion planes and general rotated local references have not yet been verified. **Repeated holes.** Keep the placed hole in a variable if it will be used as the source of a feature pattern. Apply the hole using &#43; to the same body from which the face was selected. Parameters target · Face | Reference Planar face or supported reference of the body being drilled. x · Scalar X offset in the face coordinate system in mm. y · Scalar Y offset in the face coordinate system in mm. Full API Reference
@@ -6217,8 +6217,8 @@ from cbpf import Box, Hole plate = Box(60, 40, 10, name=&#34;Plate&#34;) model =
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: null, &#34;entry&#34;: [ 10, 5, 0 ], &#34;face&#34;: &#34;top&#34;, &#34;face_frame&#34;: &#34;local&#34;, &#34;options&#34;: null, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23717.256661176918 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23717.256661176918 } ], &#34;execution_id&#34;: &#34;ce069fff-daea-4426-92da-a190491cafc1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
-Source revision: 3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23717.256661176918 } ], &#34;execution_id&#34;: &#34;b98ea89e-f113-4459-b62f-845ed25bbe4b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0137 · passed
+Source revision: 5c0bf9d15363fd53a17fc17fbdabb08523433ef6
 Related record Overview API Reference on Position a hole on a planar face.
 hole.on(target, *, x=0, y=0)
 Position a hole on a planar face of the body, using a Face or a supported reference such as plate.top. Use x and y to specify offsets in the coordinate system of that face. The default drilling direction is into the face; an explicit direction can be supplied to the hole constructor. **Parameter changes.** The hole position follows changes to the supporting face and its position parameters. **Face selection.** On a combined body, a local top reference selects the unique highest outward-facing planar surface in the body&#39;s local top direction. A Face selector requires a unique face matching its normal. Missing faces, equal-height highest faces and references to a different body version are rejected. **Extruded plates.** For independent sketches in Plane.XY, both the top and bottom faces of positive and negative extrusions can be used. The selected face determines the drilling direction. On the bottom face, the local Y direction is reversed relative to the XY plane. For an unshifted extrusion, a hole at XY coordinates (10, 5) therefore uses x=10 and y=-5 on its bottom face. Other extrusion planes and general rotated local references have not yet been verified. **Repeated holes.** Keep the placed hole in a variable if it will be used as the source of a feature pattern. Apply the hole using &#43; to the same body from which the face was selected. Parameters target · Face | Reference Planar face or supported reference of the body being drilled. x · Scalar X offset in the face coordinate system in mm. y · Scalar Y offset in the face coordinate system in mm. Full API Reference
@@ -11174,7 +11174,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/hole_face/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/hole_face/preview.png" alt="Native preview of Face hole" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/examples/hole_face/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/examples/hole_face/preview.png" alt="Native preview of Face hole" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11622,7 +11622,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a/examples/hole_face/model.py"><code>examples/hole_face/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5c0bf9d15363fd53a17fc17fbdabb08523433ef6/examples/hole_face/model.py"><code>examples/hole_face/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Hole</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Plate&#34;</span><span class="p">)</span>
@@ -11727,18 +11727,18 @@ Full specification">
       "volume_mm3": 23717.256661176918
     }
   ],
-  "execution_id": "ce069fff-daea-4426-92da-a190491cafc1",
+  "execution_id": "b98ea89e-f113-4459-b62f-845ed25bbe4b",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/hole_face/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/hole_face/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/hole_face/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/hole_face/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/hole_face/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/examples/hole_face/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/examples/hole_face/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/examples/hole_face/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/examples/hole_face/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/examples/hole_face/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0137 · passed</p>
-  <p>Source revision: <code>3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a</code></p>
+  <p>Source revision: <code>5c0bf9d15363fd53a17fc17fbdabb08523433ef6</code></p>
   
   
 </section>
@@ -12363,10 +12363,10 @@ For example, plate &#43; Hole(r=3).on(plate.top) drills a 6 mm diameter hole in 
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-DRILL-VARIANTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a/tests/integration/forge/test_hole_native.py#L56">Test source</a></p>
-                <code>tests/integration/forge/test_hole_native.py::test_native_hole_variants[face]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-DRILL-VARIANTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5c0bf9d15363fd53a17fc17fbdabb08523433ef6/tests/integration/forge/test_hole_native.py#L56">Test source</a></p>
+                <code>tests/integration/forge/test_hole_native.py::test_native_hole_variants[face]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/hole_face/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/examples/hole_face/session.json">Wire trace</a>
 
 
               
@@ -13028,7 +13028,7 @@ For example, plate &#43; Hole(r=3).on(plate.top) drills a 6 mm diameter hole in 
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.b3af56fae48caa256ed196d25279f59dbd86ba5d968b37e42e8ff3165fe2e49a.js" integrity="sha256-s69W&#43;uSMqiVu0ZbSUnn1nb2Gul2WizfkLo/zFl/i5Jo="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5868637b8f3f6065d5966ad07ce79ca37063760c01cd647c593814ade1b328cb.js" integrity="sha256-WGhje48/YGXVlmrQfOeco3BjdgwBzWR8WTgUreGzKMs="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

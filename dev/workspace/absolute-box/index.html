@@ -17,8 +17,8 @@ from cbpf import Anchor, Box model = Box(60, 40, 10, anchor=Anchor.BOTTOM).move(
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 20 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,20]
-Max: [30,20,30] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;9b9b01a6-b6ce-4169-8566-e13ad5daca0c&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 30 ], &#34;minimum&#34;: [ -30, -20, 20 ], &#34;volume_mm3&#34;: 24000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 30 ], &#34;minimum&#34;: [ -30, -20, 20 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
-Source revision: 3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a
+Max: [30,20,30] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;cd2938dd-fa0c-4a75-8588-7b410f2fcec9&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 30 ], &#34;minimum&#34;: [ -30, -20, 20 ], &#34;volume_mm3&#34;: 24000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 30 ], &#34;minimum&#34;: [ -30, -20, 20 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
+Source revision: 5c0bf9d15363fd53a17fc17fbdabb08523433ef6
 Related record Overview API Reference at Position a body at absolute coordinates.
 shape.at(x=0, y=0, z=0, *, anchor=None)
 Place the body&#39;s local origin at the specified X, Y and Z coordinates in millimeters in the owning coordinate system. Unlike move, at specifies the final position, not a displacement from the current position. Unspecified coordinates are zero. **Alternative anchor.** For a primitive, an explicit anchor selects another point on its bounding box to place at the given coordinates. This does not redefine the body&#39;s local origin. For example, at(z=20, anchor=Anchor.BOTTOM) places the bottom bounding-box point at Z=20. **Combined bodies.** A Boolean result retains the local origin of its left operand, even if SolidCraft chooses a different body internally. Positioning a combined body translates it from that inherited origin. Explicit alternate anchors are not supported for combined bodies. Coordinates may contain parameter expressions. Primitive placement and ordered translations and rotations preserve the chosen origin and its parameter dependencies. For relative placement against another body, use the separately documented reference methods; their support for parameter-dependent positions is more limited. Parameters x · Scalar (mm) Absolute X coordinate. y · Scalar (mm) Absolute Y coordinate. z · Scalar (mm) Absolute Z coordinate. anchor · Anchor | str | None Primitive bounding-box point; None uses the local origin. Full API Reference
@@ -4942,7 +4942,7 @@ model = Box(60, 40, 10, anchor=Anchor.BOTTOM).move(z=5).at(z=20)
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;9b9b01a6-b6ce-4169-8566-e13ad5daca0c&#34;,
+  &#34;execution_id&#34;: &#34;cd2938dd-fa0c-4a75-8588-7b410f2fcec9&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -4988,7 +4988,7 @@ model = Box(60, 40, 10, anchor=Anchor.BOTTOM).move(z=5).at(z=20)
   
   Qualification context
   step0137 · passed
-  Source revision: 3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a
+  Source revision: 5c0bf9d15363fd53a17fc17fbdabb08523433ef6
   
   
 
@@ -5063,8 +5063,8 @@ from cbpf import Anchor, Box model = Box(60, 40, 10, anchor=Anchor.BOTTOM).move(
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 20 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,20]
-Max: [30,20,30] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;9b9b01a6-b6ce-4169-8566-e13ad5daca0c&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 30 ], &#34;minimum&#34;: [ -30, -20, 20 ], &#34;volume_mm3&#34;: 24000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 30 ], &#34;minimum&#34;: [ -30, -20, 20 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
-Source revision: 3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a
+Max: [30,20,30] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;cd2938dd-fa0c-4a75-8588-7b410f2fcec9&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 30 ], &#34;minimum&#34;: [ -30, -20, 20 ], &#34;volume_mm3&#34;: 24000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 30 ], &#34;minimum&#34;: [ -30, -20, 20 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
+Source revision: 5c0bf9d15363fd53a17fc17fbdabb08523433ef6
 Related record Overview API Reference at Position a body at absolute coordinates.
 shape.at(x=0, y=0, z=0, *, anchor=None)
 Place the body&#39;s local origin at the specified X, Y and Z coordinates in millimeters in the owning coordinate system. Unlike move, at specifies the final position, not a displacement from the current position. Unspecified coordinates are zero. **Alternative anchor.** For a primitive, an explicit anchor selects another point on its bounding box to place at the given coordinates. This does not redefine the body&#39;s local origin. For example, at(z=20, anchor=Anchor.BOTTOM) places the bottom bounding-box point at Z=20. **Combined bodies.** A Boolean result retains the local origin of its left operand, even if SolidCraft chooses a different body internally. Positioning a combined body translates it from that inherited origin. Explicit alternate anchors are not supported for combined bodies. Coordinates may contain parameter expressions. Primitive placement and ordered translations and rotations preserve the chosen origin and its parameter dependencies. For relative placement against another body, use the separately documented reference methods; their support for parameter-dependent positions is more limited. Parameters x · Scalar (mm) Absolute X coordinate. y · Scalar (mm) Absolute Y coordinate. z · Scalar (mm) Absolute Z coordinate. anchor · Anchor | str | None Primitive bounding-box point; None uses the local origin. Full API Reference
@@ -5081,8 +5081,8 @@ from cbpf import Anchor, Box model = Box(60, 40, 10, anchor=Anchor.BOTTOM).move(
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 20 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,20]
-Max: [30,20,30] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;9b9b01a6-b6ce-4169-8566-e13ad5daca0c&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 30 ], &#34;minimum&#34;: [ -30, -20, 20 ], &#34;volume_mm3&#34;: 24000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 30 ], &#34;minimum&#34;: [ -30, -20, 20 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
-Source revision: 3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a
+Max: [30,20,30] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;cd2938dd-fa0c-4a75-8588-7b410f2fcec9&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 30 ], &#34;minimum&#34;: [ -30, -20, 20 ], &#34;volume_mm3&#34;: 24000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 30 ], &#34;minimum&#34;: [ -30, -20, 20 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
+Source revision: 5c0bf9d15363fd53a17fc17fbdabb08523433ef6
 Related record Overview API Reference at Position a body at absolute coordinates.
 shape.at(x=0, y=0, z=0, *, anchor=None)
 Place the body&#39;s local origin at the specified X, Y and Z coordinates in millimeters in the owning coordinate system. Unlike move, at specifies the final position, not a displacement from the current position. Unspecified coordinates are zero. **Alternative anchor.** For a primitive, an explicit anchor selects another point on its bounding box to place at the given coordinates. This does not redefine the body&#39;s local origin. For example, at(z=20, anchor=Anchor.BOTTOM) places the bottom bounding-box point at Z=20. **Combined bodies.** A Boolean result retains the local origin of its left operand, even if SolidCraft chooses a different body internally. Positioning a combined body translates it from that inherited origin. Explicit alternate anchors are not supported for combined bodies. Coordinates may contain parameter expressions. Primitive placement and ordered translations and rotations preserve the chosen origin and its parameter dependencies. For relative placement against another body, use the separately documented reference methods; their support for parameter-dependent positions is more limited. Parameters x · Scalar (mm) Absolute X coordinate. y · Scalar (mm) Absolute Y coordinate. z · Scalar (mm) Absolute Z coordinate. anchor · Anchor | str | None Primitive bounding-box point; None uses the local origin. Full API Reference
@@ -10023,7 +10023,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/absolute_box/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/absolute_box/preview.png" alt="Native preview of Absolute box" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/examples/absolute_box/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/examples/absolute_box/preview.png" alt="Native preview of Absolute box" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10470,7 +10470,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a/examples/absolute_box/model.py"><code>examples/absolute_box/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5c0bf9d15363fd53a17fc17fbdabb08523433ef6/examples/absolute_box/model.py"><code>examples/absolute_box/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">z</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
@@ -10549,7 +10549,7 @@ No explicit example-to-verification evidence link in this projection.">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "9b9b01a6-b6ce-4169-8566-e13ad5daca0c",
+  "execution_id": "cd2938dd-fa0c-4a75-8588-7b410f2fcec9",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -10591,11 +10591,11 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/absolute_box/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/absolute_box/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/absolute_box/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/absolute_box/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/examples/absolute_box/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/examples/absolute_box/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/examples/absolute_box/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/301dcc13437c6b9538c7958a506adf3f03e37275/current/step0137/examples/absolute_box/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0137 · passed</p>
-  <p>Source revision: <code>3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a</code></p>
+  <p>Source revision: <code>5c0bf9d15363fd53a17fc17fbdabb08523433ef6</code></p>
   
   
 </section>
@@ -10768,7 +10768,7 @@ Coordinates may contain parameter expressions. Primitive placement and ordered t
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.b3af56fae48caa256ed196d25279f59dbd86ba5d968b37e42e8ff3165fe2e49a.js" integrity="sha256-s69W&#43;uSMqiVu0ZbSUnn1nb2Gul2WizfkLo/zFl/i5Jo="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.5868637b8f3f6065d5966ad07ce79ca37063760c01cd647c593814ade1b328cb.js" integrity="sha256-WGhje48/YGXVlmrQfOeco3BjdgwBzWR8WTgUreGzKMs="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
