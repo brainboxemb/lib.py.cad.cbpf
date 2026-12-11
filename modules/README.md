@@ -14,7 +14,7 @@ without forwarding modules or duplicate files.
 | build | Qualification runner, model selection, runtime, native execution and evidence publication |
 | archive | Immutable snapshot policy, verification and maintenance |
 | pages | Qualified website and PR output; no CAD execution |
-| ci | Software change classification |
+| ci | Software change classification, workflow operations and exact-source release delivery |
 | merge-policy | Owner-authorized integration policy (separate trusted workflow) |
 
 ## Module dependencies

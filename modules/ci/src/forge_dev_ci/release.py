@@ -155,8 +155,13 @@ def prepare(root: Path, output: Path, evidence: Path | None) -> None:
         ) + "\n",
         encoding="utf-8",
     )
+    identity = (
+        f"Primary qualification: {step} at {evidence_sha}"
+        if release is not None
+        else "Read-only package preparation; not a Stable release."
+    )
     (output / "release-notes.md").write_text(
-        notes + f"\nSource: {source}\n\nPrimary qualification: {step} at {evidence_sha}\n",
+        notes + f"\nSource: {source}\n\n{identity}\n",
         encoding="utf-8",
     )
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as handle:
@@ -288,14 +293,19 @@ def publish(root: Path, output: Path) -> None:
         or (output / "SHA256SUMS").read_text(encoding="utf-8") != _checksums(hashes)
     ):
         raise ValueError("Release artifact identities differ from the qualified preparation")
-    release_notes(root, version, True)
+    notes = release_notes(root, version, True) + (
+        f"\nSource: {source}\n\nPrimary qualification: "
+        f"{record['step']} at {record['evidence_sha']}\n"
+    )
+    if (output / "release-notes.md").read_text(encoding="utf-8") != notes:
+        raise ValueError("Release notes differ from the qualified source")
     repository = os.environ["GITHUB_REPOSITORY"]
     result = publish_exact_release(
         repository,
         version,
         source,
         os.environ["GH_TOKEN"],
-        notes=(output / "release-notes.md").read_text(encoding="utf-8"),
+        notes=notes,
     )
     files = [output / name for name in (*hashes, "SHA256SUMS", "release.json")]
     ensure_assets(repository, result.tag, files)
@@ -306,10 +316,11 @@ def ensure_assets(repository: str, tag: str, files: list[Path]) -> None:
     """Attach missing assets and reject any conflicting existing asset."""
     expected = {path.name: f"sha256:{_sha256(path)}" for path in files}
     existing = _assets(repository, tag)
+    for name in expected.keys() & existing.keys():
+        if existing[name] != expected[name]:
+            raise ValueError(f"Existing release asset differs: {name}")
     for path in files:
         if path.name in existing:
-            if existing[path.name] != expected[path.name]:
-                raise ValueError(f"Existing release asset differs: {path.name}")
             continue
         subprocess.run(
             ["gh", "release", "upload", tag, str(path), "--repo", repository],
@@ -327,6 +338,12 @@ def _assets(repository: str, tag: str) -> dict[str, str]:
             text=True,
         )
     )
+    if (
+        data.get("tag_name") != tag
+        or data.get("draft") is not False
+        or data.get("prerelease") is not False
+    ):
+        raise ValueError("GitHub release is not the expected published Stable release")
     return {asset["name"]: asset.get("digest", "") for asset in data["assets"]}
 
 

@@ -1,15 +1,18 @@
 """Verify the release boundary without building CAD models or publishing anything."""
 
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from forge_dev_ci.release import (
+    _validate_metadata,
     ensure_assets,
     parse_request,
     primary_evidence,
+    publish,
     validate_primary,
 )
 
@@ -81,13 +84,35 @@ class ReleaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "cbpf.whl"
             path.write_bytes(b"wheel")
+            other = Path(directory) / "cbpf.tar.gz"
+            other.write_bytes(b"sdist")
             with (
                 patch("forge_dev_ci.release._assets", return_value={path.name: "other"}),
                 patch("forge_dev_ci.release.subprocess.run") as upload,
             ):
                 with self.assertRaisesRegex(ValueError, "Existing release asset differs"):
-                    ensure_assets("owner/repo", "v0.1.0", [path])
+                    ensure_assets("owner/repo", "v0.1.0", [other, path])
                 upload.assert_not_called()
+
+
+    def test_candidate_cannot_enter_publication(self):
+        with patch.dict(os.environ, {"GITHUB_EVENT_NAME": "pull_request"}):
+            with self.assertRaisesRegex(ValueError, "must never publish"):
+                publish(Path("."), Path("missing-artifacts"))
+
+    def test_license_metadata_is_required(self):
+        valid = (
+            b"Metadata-Version: 2.4\nName: cbpf\nVersion: 0.1.0\n"
+            b"License-Expression: MIT\nLicense-File: LICENSE\n\n"
+        )
+        _validate_metadata(valid, "0.1.0")
+        for invalid in (
+            valid.replace(b"License-Expression: MIT", b"License-Expression: Apache-2.0"),
+            valid.replace(b"License-File: LICENSE\n", b""),
+            valid.replace(b"Version: 0.1.0", b"Version: 0.2.0"),
+        ):
+            with self.assertRaises(ValueError):
+                _validate_metadata(invalid, "0.1.0")
 
 
 if __name__ == "__main__":

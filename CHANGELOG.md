@@ -3,8 +3,9 @@
 Changes to CAD-Bridge Python Forge (CBPF), newest first.
 
 Step numbers identify development milestones, not Python package releases.
-Dates are in UTC and refer to the original integration or recorded completion of the step,
-not a later archive or promotion to main. Entries describe the features, fixes,
+Versioned releases use the actual UTC release date. Step dates refer to the
+original integration or recorded completion of the step, not a later archive
+or promotion to main. Entries describe the features, fixes,
 compatibility changes and known limits of that step. Research and design steps
 without accepted software changes are marked separately. Historical entries
 are based on available source and documentation; not every old signature or
