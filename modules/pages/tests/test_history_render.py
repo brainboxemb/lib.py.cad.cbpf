@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools.pages import history_render
+from forge_dev_tools.pages.content.api_pages import write_modeling_pages
 
 
 def _record(step: str) -> dict[str, str]:
@@ -116,3 +117,84 @@ def test_real_stable_fill_renders_gaps_not_existing_steps(tmp_path):
     for record in additions:
         assert (build / "public/history" / record["step"] / "index.html").is_file()
         assert (build / "public/steps" / record["step"] / "index.html").is_file()
+
+
+@pytest.mark.skipif(
+    shutil.which("hugo") is None or shutil.which("go") is None,
+    reason="Actual history rendering requires Hugo and Go",
+)
+def test_real_hugo_compact_history_api_preserves_fragments(tmp_path):
+    site = Path(__file__).resolve().parents[3] / "site"
+    step = "step0114"
+    data = {
+        "step": step,
+        "source_sha": "b" * 40,
+        "qualification": "passed",
+        "operations": [
+            {
+                "id": "primitives.box",
+                "name": "Box",
+                "categories": [{"id": "primitives", "title": "Primitives"}],
+                "description": "Create a box.",
+                "syntax": "Box(length=10)",
+                "parameters": [
+                    {"name": "length", "type": "float", "description": "Length."}
+                ],
+                "returns": "Shape",
+                "return_description": "Box body.",
+                "examples": [{"name": "Box", "code": "Box(length=10)"}],
+                "support": {"Frontend": "available"},
+                "evidence": {},
+            }
+        ],
+        "geometry_types": [
+            {
+                "name": "Axis",
+                "value_type": "enum",
+                "description": "Cartesian direction.",
+                "members": [],
+                "values": [{"name": "X", "value": "X"}],
+                "usage": [],
+            }
+        ],
+    }
+    outputs = []
+    for compact in (False, True):
+        scratch = tmp_path / str(compact)
+        projection = scratch / "projection"
+        folder = projection / "content" / step
+        folder.mkdir(parents=True)
+        (folder / "_index.md").write_text(
+            '---\ntitle: "step0114"\n---\n\nAccepted step.\n'
+        )
+        write_modeling_pages(folder, data, compact_history_index=compact)
+        build = scratch / "render"
+        history_render.render_append(
+            site, projection, build, "dev", {}, _record(step)
+        )
+        outputs.append(build / "public/history" / step)
+
+    full, compact = outputs
+    assert {p.relative_to(full) for p in full.rglob("index.html")} == {
+        p.relative_to(compact) for p in compact.rglob("index.html")
+    }
+    full_root = full / "api/index.html"
+    compact_root = compact / "api/index.html"
+    html = compact_root.read_text()
+    for fragment, target in (
+        ("primitives-box", "primitives/"),
+        ("geometry-axis", "geometry/axis/"),
+    ):
+        assert f'id="{fragment}"' in full_root.read_text()
+        assert f'id="{fragment}"' in html
+        assert f'href="{target}#{fragment}"' in html
+        detail = compact / "api" / target / "index.html"
+        assert f'id="{fragment}"' in detail.read_text()
+    for fragment in ("modeling-api", "primitives", "geometry"):
+        assert f'id="{fragment}"' in html
+    assert "b" * 40 in html and "passed" in html
+    assert "Box(length=10)" not in html
+    assert compact_root.stat().st_size < full_root.stat().st_size
+    assert 'href="../api/#primitives-box"' in (
+        compact / "cheatsheet/index.html"
+    ).read_text()
