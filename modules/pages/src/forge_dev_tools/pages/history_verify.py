@@ -9,9 +9,9 @@ from time import perf_counter
 from forge_dev_tools.archive import INVESTIGATIONS, PARKED_STEPS
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs, stage
 from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.history.records import investigation_row
 from forge_dev_tools.pages.history_bootstrap import bootstrap_index
 from forge_dev_tools.pages.history_projection import (
-    investigation_row,
     prefetch_step_evidence,
     project_accepted_step,
 )

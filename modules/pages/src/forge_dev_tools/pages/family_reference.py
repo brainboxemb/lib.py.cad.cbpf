@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from forge_dev_tools.pages.api_pages import write_modeling_pages
+from forge_dev_tools.pages.content.api_pages import write_modeling_pages
 
 
 def main() -> None:

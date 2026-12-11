@@ -4,6 +4,7 @@ import os
 import re
 import subprocess
 from pathlib import Path
+from urllib.parse import quote
 
 from forge_dev_tools.layout import active_step_from_config
 
@@ -152,3 +153,14 @@ class GitSource:
         return subprocess.check_output(
             ["git", "show", f"{revision}:{path}"], cwd=self._root
         )
+
+
+def source_prefix(step: str, files: set[str]) -> str:
+    """Map logical step IDs to legacy subdirectories or root source files."""
+    prefix = f"{step}/"
+    return prefix if any(path.startswith(prefix) for path in files) else ""
+
+
+def blob_link(repository_url: str, revision: str, path: str) -> str:
+    """Link an exact repository blob, escaping the file path."""
+    return f"{repository_url}/{revision}/{quote(path, safe='/')}"

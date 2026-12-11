@@ -1,7 +1,9 @@
 """Prove the TEST source boundary with separate repositories and real Git refs."""
 
+import builtins
 import hashlib
 import json
+import runpy
 import shutil
 import subprocess
 from pathlib import Path
@@ -10,7 +12,8 @@ import pytest
 
 from forge_dev_tools.pages import site_build, test_lane
 from forge_dev_tools.pages.git_snapshot import stage
-from forge_dev_tools.pr_output import PROutput
+from forge_dev_tools.pages.inputs.test_evidence import ClaimEvidenceSource
+from forge_dev_tools.pages.workflow import test_slot
 
 REPO = "owner/repo"
 
@@ -48,7 +51,7 @@ def slot(tmp_path, monkeypatch):
         "base": "dev",
         "base_sha": main,
     }
-    monkeypatch.setattr(PROutput, "claim", lambda self: dict(claim))
+    monkeypatch.setattr(ClaimEvidenceSource, "claim", lambda self: dict(claim))
 
     def collect(self, selected, output):
         assert selected == claim
@@ -58,7 +61,7 @@ def slot(tmp_path, monkeypatch):
         )
         return {"status": "published", "run_id": 1, "conclusion": "success"}
 
-    monkeypatch.setattr(PROutput, "collect", collect)
+    monkeypatch.setattr(ClaimEvidenceSource, "collect", collect)
     published = tmp_path / "published"
     _write(published / "index.html", "stable bytes")
     _write(published / "dev/index.html", "development bytes")
@@ -77,14 +80,31 @@ def test_candidate_produces_its_own_site(slot, tmp_path, monkeypatch, actual_hug
         monkeypatch.setattr(site_build, "render_lane", _render_fixture)
     preparation = tmp_path / "preparation"
     before = _git(origin, "show-ref")
-    context = test_lane.prepare(trusted, REPO, preparation)
+    context = test_slot.prepare(trusted, REPO, preparation)
     digest = hashlib.sha256((preparation / "context.json").read_bytes()).hexdigest()
     assert context["renderer"] == claim["merge_sha"]
     assert context["trusted"] != context["renderer"]
     assert _git(origin, "show-ref") == before
 
-    # Import the evidence pack into a different checkout with no staged commit.
-    test_lane.render(candidate, REPO, preparation, digest)
+    # The trusted driver runs against the selected source. An older
+    # candidate need not have the new trusted-only claim/evidence reader.
+    real_import = builtins.__import__
+
+    def candidate_import(name, *args, **kwargs):
+        if name in {
+            "forge_dev_tools.pages.inputs.test_evidence",
+            "forge_dev_tools.pages.workflow.test_slot",
+            "forge_dev_tools.pages.git_snapshot",
+            "forge_dev_tools.pages.publish",
+            "forge_dev_tools.pr_output",
+        }:
+            raise AssertionError(f"Trusted claim reader imported by renderer: {name}")
+        return real_import(name, *args, **kwargs)
+
+    with monkeypatch.context() as render_only:
+        render_only.setattr(builtins, "__import__", candidate_import)
+        trusted_driver = runpy.run_path(str(Path(test_lane.__file__)))
+        trusted_driver["render"](candidate, REPO, preparation, digest)
     projection = candidate / "build/projection"
     site = candidate / "build/lane/public"
     manifest = json.loads((projection / "manifest.json").read_text())
@@ -101,7 +121,7 @@ def test_candidate_produces_its_own_site(slot, tmp_path, monkeypatch, actual_hug
 
     main_blob = _git(origin, "rev-parse", "gh-pages:index.html")
     dev_tree = _git(origin, "rev-parse", "gh-pages:dev")
-    test_lane.publish(trusted, REPO, preparation, projection, site, digest)
+    test_slot.publish(trusted, REPO, preparation, projection, site, digest)
     assert _git(origin, "rev-parse", "build/test") == context["build"]
     assert json.loads(_git(origin, "show", "doc/test:manifest.json")) == manifest
     assert "candidate-only-template" in _git(origin, "show", "gh-pages:test/index.html")
@@ -115,7 +135,7 @@ def test_rejects_moved_claim_and_mismatched_data(slot, tmp_path, monkeypatch):
     origin, trusted, candidate, claim = slot
     monkeypatch.setattr(site_build, "render_lane", _render_fixture)
     preparation = tmp_path / "preparation"
-    context = test_lane.prepare(trusted, REPO, preparation)
+    context = test_slot.prepare(trusted, REPO, preparation)
     digest = hashlib.sha256((preparation / "context.json").read_bytes()).hexdigest()
     with pytest.raises(ValueError, match="preparation digest differs"):
         test_lane.render(candidate, REPO, preparation, "0" * 64)
@@ -137,26 +157,26 @@ def test_rejects_moved_claim_and_mismatched_data(slot, tmp_path, monkeypatch):
     path.write_text(json.dumps(manifest))
     before = _git(origin, "show-ref")
     with pytest.raises(ValueError, match="projection differs"):
-        test_lane.publish(trusted, REPO, preparation, projection, site, digest)
+        test_slot.publish(trusted, REPO, preparation, projection, site, digest)
     path.write_text(original)
     (site / ".gitmodules").write_text("unsafe")
     with pytest.raises(ValueError, match="Unsafe TEST"):
-        test_lane.publish(trusted, REPO, preparation, projection, site, digest)
+        test_slot.publish(trusted, REPO, preparation, projection, site, digest)
     (site / ".gitmodules").unlink()
     assert _git(origin, "show-ref") == before
 
     # Moving the base or either target rejects the complete publication.
     _git(candidate, "push", "origin", "HEAD:dev")
     with pytest.raises(RuntimeError, match="target or base moved"):
-        test_lane.publish(trusted, REPO, preparation, projection, site, digest)
+        test_slot.publish(trusted, REPO, preparation, projection, site, digest)
     _git(origin, "update-ref", "refs/heads/dev", claim["base_sha"])
     _git(origin, "update-ref", "refs/heads/doc/test", context["trusted"])
     with pytest.raises(RuntimeError, match="target or base moved"):
-        test_lane.publish(trusted, REPO, preparation, projection, site, digest)
+        test_slot.publish(trusted, REPO, preparation, projection, site, digest)
     _git(origin, "update-ref", "-d", "refs/heads/doc/test")
     claim["head_sha"] = "b" * 40
     with pytest.raises(RuntimeError, match="claim changed"):
-        test_lane.publish(trusted, REPO, preparation, projection, site, digest)
+        test_slot.publish(trusted, REPO, preparation, projection, site, digest)
     assert _git(origin, "show-ref") == before
 
 
@@ -166,7 +186,7 @@ def test_unclaimed_slot_uses_status_only_source(slot, tmp_path, monkeypatch):
     claim.update({"status": "unclaimed", "claims": []})
     monkeypatch.setattr(site_build, "render_lane", _render_fixture)
     preparation = tmp_path / "preparation"
-    context = test_lane.prepare(trusted, REPO, preparation)
+    context = test_slot.prepare(trusted, REPO, preparation)
     digest = hashlib.sha256((preparation / "context.json").read_bytes()).hexdigest()
     assert context["renderer"] == context["trusted"]
     test_lane.render(trusted, REPO, preparation, digest)
@@ -175,7 +195,7 @@ def test_unclaimed_slot_uses_status_only_source(slot, tmp_path, monkeypatch):
     assert manifest["source_available"] is False
     assert not (projection / "source").exists()
     assert "unclaimed" in (projection / "content/test/_index.md").read_text()
-    test_lane.publish(
+    test_slot.publish(
         trusted, REPO, preparation, projection, trusted / "build/lane/public", digest
     )
     assert _git(origin, "ls-tree", "--name-only", "build/test") == "owner.json"
@@ -190,16 +210,16 @@ def test_only_matching_qualification_wakes_test():
         "head_sha": claim["head_sha"],
         "head_branch": "issue/7",
     }
-    assert test_lane.should_refresh({}, {})
-    assert test_lane.should_refresh({"workflow_run": {"name": "PR claim change"}}, {})
-    assert test_lane.should_refresh({"workflow_run": run}, claim)
-    assert not test_lane.should_refresh({"workflow_run": run}, {})
+    assert test_slot.should_refresh({}, {})
+    assert test_slot.should_refresh({"workflow_run": {"name": "PR claim change"}}, {})
+    assert test_slot.should_refresh({"workflow_run": run}, claim)
+    assert not test_slot.should_refresh({"workflow_run": run}, {})
     run["head_sha"] = "b" * 40
-    assert not test_lane.should_refresh({"workflow_run": run}, claim)
+    assert not test_slot.should_refresh({"workflow_run": run}, claim)
     run.update(event="push", head_branch="main")
-    assert not test_lane.should_refresh({"workflow_run": run}, claim)
+    assert not test_slot.should_refresh({"workflow_run": run}, claim)
     run["head_branch"] = "dev"
-    assert test_lane.should_refresh({"workflow_run": run}, claim)
+    assert test_slot.should_refresh({"workflow_run": run}, claim)
 
 
 def _site(root: Path, marker: str) -> None:
