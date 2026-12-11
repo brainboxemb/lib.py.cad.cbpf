@@ -185,16 +185,16 @@ def test_examples_exact_multi_verification_and_workspace(tmp_path: Path) -> None
     for lane in ("dev", "candidate"):
         for route in ("examples", "workspace"):
             index_path = Path(lane) / route / "index.html"
-            assert (
-                (public / index_path).read_bytes()
-                == (reordered / index_path).read_bytes()
-            )
+            assert (public / index_path).read_bytes() == (
+                reordered / index_path
+            ).read_bytes()
         for path in (public / lane / "workspace").glob("*/index.html"):
             before = path.read_text()
             after = (reordered / path.relative_to(public)).read_text()
             picker_start = '<select id="forge-example-select"'
-            assert before.split(picker_start)[1].split("</select>")[0] == (
-                after.split(picker_start)[1].split("</select>")[0]
+            assert (
+                before.split(picker_start)[1].split("</select>")[0]
+                == (after.split(picker_start)[1].split("</select>")[0])
             )
 
 
