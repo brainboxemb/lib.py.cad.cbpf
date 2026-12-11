@@ -89,7 +89,7 @@ jobs:
       - name: Test atomic publisher and freshness guards
         env:
           PYTHONPATH: modules/common/src:modules/pages/src
-        run: python -m pytest -q modules/pages/tests/test_pages_publish.py
+        run: python -m pytest -q modules/pages/tests/test_pages_publish.py modules/pages/tests/test_publication_dependencies.py
 
   render-preview:
     if: github.event_name == 'pull_request'
@@ -179,12 +179,16 @@ jobs:
         with:
           name: homepage-review-input
           path: build/homepage-review
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-specification-preview
+          path: build/candidate-review
       - name: Install browser test dependency
         run: python -m pip install playwright==1.56.0
       - name: Install Chromium and its dependencies
         run: python -m playwright install --with-deps chromium
       - name: Check actual rendered workspace in Chromium (no CAD)
-        run: python site/tests/workspace_browser.py build/site/public build/workspace-browser build/workspace-preview-fixture
+        run: python site/tests/workspace_browser.py build/site/public build/workspace-browser build/workspace-preview-fixture build/candidate-review
       - name: Check actual lane homepage alignment in Chromium (no CAD)
         if: "!github.event.pull_request.draft"
         env:

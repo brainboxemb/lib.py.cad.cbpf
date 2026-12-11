@@ -2,16 +2,15 @@ id: sketch.mirror
 name: mirror
 form: method
 receiver: sketch
-summary: Mirror sketch curves with native symmetry constraints.
+summary: Create linked reflected copies of sketch geometry.
 description: |
-  Creates constrained copies across local Axis.X or Axis.Y. Source geometry
-  and generated curves remain distinct. The returned handle refers only to the
-  reflected copies; a linear, rectangular or circular pattern handle includes
-  its original source. Mirroring an earlier mirror therefore does not mirror
-  the earlier original again. Native chained operations bind initial observed
-  curve identities; newly added instances after count edits are not implied.
+  Reflect earlier geometry in the same sketch across its local X or Y axis. The reflected curves are linked to the source by symmetry constraints, and the original curves remain in the sketch.
+
+  The returned pattern refers only to the reflected copies. Unlike a linear, rectangular or circular pattern, it excludes the original source. Mirroring the result of an earlier mirror therefore does not mirror that earlier original again.
+
+  **Parameter changes.** When a mirror or another pattern uses an earlier pattern, it refers to that pattern's initial set of curves. Curves newly created by a later count change are not automatically included.
 usage:
-  - description: Mirror sketch curves with native symmetry constraints.
+  - description: Create linked reflected sketch curves.
     code: |
       from cbpf import Axis, Box, Circle2D, Faces, Sketch
       
@@ -28,8 +27,8 @@ parameters:
   - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
   - {name: axis, type: Axis, description: Local X or Y axis.}
 returns: SketchPattern
-return_description: Owner-local reflected copies for later sketch operations.
+return_description: The reflected curves for subsequent sketch operations.
 examples:
-  - name: Mirror sketch curves with native symmetry constraints.
+  - name: Create linked reflected sketch curves.
     file: examples/sketch_pattern_mirror/model.py
     expected_file: examples/sketch_pattern_mirror/expected-ir.yml

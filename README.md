@@ -2,25 +2,39 @@
 
 A lightweight, kernel-less Python library for parametric CAD. Author PythonSCAD-style models with a backend-independent modeling API and execute them through external CAD backends. SolidCraft is the qualified backend; MitCAD is experimental. This project remains independent of production Forge (`scpf`).
 
+Project-owned CBPF source and documentation are available under the [MIT License](LICENSE). External CAD backends and third-party material retain their own license terms.
+
 ## Choose a qualified version
 
 The library uses the `cbpf` distribution, import and CLI. The stable
 source lane is `main`; development uses `dev`. Each accepted step has
 an immutable snapshot tag and matching qualification evidence.
+Read the [changelog](CHANGELOG.md) for notable changes by milestone.
 Read [main's current step](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/main/ci.yml)
 for the stable milestone, and [dev's current step](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dev/ci.yml)
 for development. Do not infer the available features from a different
 revision. A published package release is a separate action.
 
-Install a qualified source revision (Python 3.12 or later). For example,
-the promoted S121 baseline has an immutable tag:
+Install the versioned release (Python 3.12 or later) from the
+[GitHub releases](https://github.com/brainboxemb/lib.py.cad.cbpf/releases).
+The v0.1.0 release uses Stable milestone S0137.
 
 ```sh
-python -m pip install 'git+https://github.com/brainboxemb/lib.py.cad.cbpf.git@snapshot/step0121'
+python -m pip install 'git+https://github.com/brainboxemb/lib.py.cad.cbpf.git@v0.1.0'
 ```
 
-Select the exact snapshot required by your project; the example is not
-a claim that S121 is always the latest version.
+Alternatively, download `cbpf-0.1.0-py3-none-any.whl` from the release,
+verify its SHA-256 checksum and install it with:
+
+```sh
+python -m pip install ./cbpf-0.1.0-py3-none-any.whl
+```
+
+The source distribution is available alongside the wheel. An external
+SolidCraft installation is required to generate SolidCraft models; the
+Python modeling package itself has no mandatory dependencies.
+Historical snapshot tags remain available for projects pinned to earlier
+milestones. Do not infer the available features from a different revision.
 
 ```python
 from cbpf import Box, Anchor
@@ -34,7 +48,7 @@ body = Box(size_mm, size_mm, size_mm, anchor=Anchor.BOTTOM)
 Library developers start with the [developer workflow](docs/dhf/architecture/development.md), and new developers read the [fundamentals](docs/dhf/architecture/fundamentals.md) first.
 Start with the [documentation map](docs/README.md). It distinguishes controlled DHF documentation from working notes. The public API remains canonical at [api/](api/).
 
-The repository contains one active Python package in `src/cbpf`, with tests, examples, API contracts and runtime configuration at the root. Install with `python -m pip install .`. The current milestone is recorded by `active_step` in `ci.yml`; ordinary PR integrations do not advance it. See the [PR integration lifecycle](docs/dhf/architecture/development.md#pr-integration-lifecycle).
+The repository contains one active Python package in `src/cbpf`. Tests, examples, API definitions and controlled documentation have separate owners. The root `ci.yml` pins the CAD runtime and qualification selection. Install with `python -m pip install .`. Read the [repository architecture](docs/dhf/architecture/orientation.md) for directory ownership. The current milestone is recorded by `active_step` in `ci.yml`; ordinary PR integrations do not advance it. See the [PR integration lifecycle](docs/dhf/architecture/development.md#pr-integration-lifecycle).
 
 Historical steps are immutable source snapshots on `archive/steps`, tagged `snapshot/stepXXXX`; see the [legacy snapshot index](modules/archive/data/legacy-snapshots.json). Normal qualification uses only the active source. Historical maintenance is a separate operation. Stable promotion to main remains reviewed.
 

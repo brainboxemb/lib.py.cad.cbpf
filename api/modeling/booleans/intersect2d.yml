@@ -2,14 +2,13 @@ id: booleans.intersect2d
 name: Intersect 2D
 form: binary
 operators: ["&"]
-summary: Retain the planar material shared by both operands.
+summary: Keep only the overlapping area of two planar profiles.
 description: |
-  Retain the planar material shared by both operands.
-  Use independent 2D values, not an active Sketch context.
-  The operands remain unchanged. S11 preserves the authored Boolean tree;
-  native material realization is deferred to S12 extrusion.
+  Use & to keep the planar material common to both profiles. For example, intersecting a rectangle with a circle lying entirely inside it defines the circular region.
+
+  Use independent profiles rather than entities inside an active Sketch. The operands remain unchanged. The planar relationship is evaluated when extruded within the supported profile cases.
 usage:
-  - description: Compose independent planar material.
+  - description: Combine independent planar profiles.
     code: |
       from cbpf import Circle2D, Rectangle2D
 
@@ -20,7 +19,7 @@ parameters:
   - {name: a, type: Shape2D, description: Left planar operand.}
   - {name: b, type: Shape2D, description: Right planar operand.}
 returns: Shape2D
-return_description: An independent planar material expression.
+return_description: An independent planar region definition.
 examples:
   - name: Intersect 2D
     file: examples/intersect2d/model.py

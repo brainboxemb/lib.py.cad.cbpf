@@ -1,11 +1,13 @@
 id: primitives2d.close
 name: Close
 form: constructor
-summary: Close the path with one straight line if needed. An already closed path adds no line and rejects a closing name or radius.
-description: Close the path with one straight line if needed. An already closed path adds no line and rejects a closing name or radius.
-  Coordinates, dimensions and corner radii accept symbolic scalars.
+summary: Finish a closed path and add a closing line if needed.
+description: |
+  Finish Path2D. If the current point differs from the initial point, add a straight line to the initial point. Use radius to round the corner at the start of this closing line. The optional name identifies the closing line.
+
+  If the path is already closed, no line is created and neither name nor radius may be specified on Close. Coincident endpoints defined by parameters must have identical expressions. Use Start to round the initial vertex.
 usage:
-  - description: Author a connected contour.
+  - description: Create a closed profile using connected lines and an arc.
     code: |
       from cbpf import ArcBy, Close, Left, Path2D, Right, Start, Up
       
@@ -22,16 +24,16 @@ usage:
 parameters:
   - name: radius
     type: "Scalar | None"
-    description: Optional tangent rounding at the theoretical transition.
+    description: Optional corner radius at the start of this line in mm.
     kind: keyword-only
     default: null
   - name: name
     type: "str | None"
-    description: Optional contour-local semantic name.
+    description: Optional name of the line.
     kind: keyword-only
     default: null
 returns: Close
-return_description: The authored path element.
+return_description: A path element for use in Path2D.
 examples:
   - name: Connected profile
     file: examples/path_mixed/model.py

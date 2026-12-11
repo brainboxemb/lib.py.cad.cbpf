@@ -10,7 +10,7 @@ on:
       operation:
         description: Historical maintenance or explicit developer diagnostic
         type: choice
-        options: [verify, qualify, publish, contracts, developer-source, developer-native]
+        options: [verify, qualify, publish, contracts, developer-native]
         default: verify
       step:
         description: Exact step identifier or all (publish rebuilds the site from existing evidence)
@@ -152,33 +152,6 @@ jobs:
           name: historical-api-evidence
           path: historical-api.xml
           if-no-files-found: warn
-
-  source-route:
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'developer-source')
-    permissions:
-      contents: read
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-          fetch-tags: false
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install only the launcher's external dependency
-        run: python -I modules/common/src/forge_dev_tools/source_setup.py modules/common
-      - name: Execute the documented source-only change route
-        env:
-          PYTHONPATH: modules/common/src:modules/build/src
-        run: python -m forge_dev_tools.developer_smoke --out build/developer-pilot
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: developer-workflow-pilot
-          path: build/developer-pilot/
-          if-no-files-found: error
 
   native-case:
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'developer-native')

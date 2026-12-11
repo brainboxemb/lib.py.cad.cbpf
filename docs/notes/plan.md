@@ -5,7 +5,45 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current execution order (maintainer decision 2026-12-04)
+## Current priority — S138 runtime compatibility (maintainer decision 2026-12-11)
+
+Start S138 with the released SolidCraft 0.61.0 runtime and existing CBPF
+source and tests unchanged. See [Change 0401](../dhf/changes/0401-s138-solidcraft-061.md)
+and #930. The baseline and central runtime configuration are qualified.
+Continue the approved backend adaptation and improvement within S138:
+curved-slot width, direct straight-slot coordinates, polygon placement,
+parameter and drawing behavior. Preserve existing geometry and public
+signatures. Independent test-track integrations may proceed during draft
+work; refresh against DEV before final acceptance. Preserve S137.
+
+## Previous API documentation priority (2026-12-09)
+
+The public API reference is the primary deliverable. Suspend the product
+source restructuring program #809, including the unmerged A03b #841 and
+the prepared A04a/A04b changes. Preserve their branches and evidence.
+S137 (#840) is accepted on DEV with permanent evidence and its immutable
+snapshot verified. The catalog consumer acceptance remains independent.
+Resume the API review before starting A05/A06 or additional modeling
+features. The independent documentation architecture and test workstreams
+retain their approved scope.
+
+1. Review the completed prose and presentation candidate #845/#846:
+   173 operations, 11 geometry value types and 13 category definitions.
+   The change record documents the family-by-family source review and
+   the rendered-page checks.
+2. Verify the current PR head and current DEV base, then publish the
+   reviewed candidate through the existing TEST lane for maintainer
+   acceptance. Keep older preview evidence distinct from the current tree.
+3. After owner-authorized integration, verify permanent qualification and
+   the actual published DEV API Reference and Cheatsheet. Track any
+   outstanding reader issues; a green build alone is not visual acceptance.
+4. Resume the remaining product architecture work only after the API
+   documentation is corrected. The independent test-infrastructure
+   workstream is not changed by this product-track priority decision.
+
+Writing and acceptance rules: [API writing standard](../dhf/architecture/documentation.md#api-writing-and-review-standard).
+
+## Existing execution order and accepted history (2026-12-04 onward)
 
 | Step | Scope | State / dependency |
 | --- | --- | --- |
@@ -68,11 +106,12 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 | A01 | Source structure: frontend scalar authoring (#812) | Accepted #813 at `a7354e12`; Ready 48365750444 and permanent 48366606922 passed. No milestone advance. |
 | A02 | Source structure: compilation (#826) | Accepted #830 at `5e503e35`; Ready 48377714899 and permanent qualification 48378524715 passed. No milestone advance. |
 | A03a | Common body facade ownership (#833) | Change 0373; candidate implementation and qualification pending. Source structure #809 remains planned; the maintainer prioritized consumer #840 as S137. |
-| S137 | Positioned sketch revolution (#840) | Maintainer-prioritized Corner Bracket consumer; [Change 0397](../dhf/changes/0397-s137-positioned-sketch-revolve.md), candidate implementation and qualification pending. |
+| S137 | Positioned sketch revolution (#840) | Accepted #898 at `5d128adc`; permanent primary evidence `5485490b` passed (227.0 s, SolidCraft phase 151.2 s); `snapshot/step0137` at `a85f37be` matches the accepted source tree. [Change 0397](../dhf/changes/0397-s137-positioned-sketch-revolve.md). Catalog consumer acceptance independent. |
 | Deferred | Feature patterns | Qualify individual modifiers, then dependent operation sets if supported; retain existing cases. |
-| S138 (proposed) | Geometric references and selection | Unify exact cut, join and modifier lineage and face scope without coordinate fallback. |
-| S139 (proposed) | Edge modifiers and composition | Verify connected groups, operation identity, replay and performance where grouping is required. |
-| S140 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |
+| S138 | SolidCraft 0.61.0 compatibility (#930) | Runtime baseline and focused backend adaptation qualified; full current-base qualification and owner integration remain. [Change 0401](../dhf/changes/0401-s138-solidcraft-061.md). |
+| S139 (proposed) | Geometric references and selection | Unify exact cut, join and modifier lineage and face scope without coordinate fallback. |
+| S140 (proposed) | Edge modifiers and composition | Verify connected groups, operation identity, replay and performance where grouping is required. |
+| S141 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |

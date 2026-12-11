@@ -11,7 +11,7 @@ from cbpf.shared.geometry.frame import XYZ, Frame, cross, dot
 
 @dataclass(frozen=True)
 class AnchorFrame:
-    """A fixed component-local origin, rotation axis Z and clocking axis X."""
+    """An attachment frame with a local origin and two perpendicular axes."""
 
     origin: XYZ
     z: XYZ
@@ -37,11 +37,11 @@ class AnchorFrame:
             raise invalid_joint("AnchorFrame axes must be orthonormal.")
 
     def to_frame(self) -> Frame:
-        """Use the shared right-handed Cartesian frame representation."""
+        """Return a right-handed frame with Y derived from Z cross X."""
         return Frame(self.origin, self.x, cross(self.z, self.x), self.z)
 
     def to_dict(self) -> dict[str, object]:
-        """Serialize component-local coordinates, not native handles."""
+        """Return the origin and axis vectors as numeric coordinates."""
         return {"origin": list(self.origin), "z": list(self.z), "x": list(self.x)}
 
 

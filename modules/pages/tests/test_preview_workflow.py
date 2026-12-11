@@ -7,7 +7,7 @@ from unittest.mock import Mock, call
 
 import pytest
 
-from forge_dev_tools.pages import preview_workflow as workflow
+from forge_dev_tools.pages.workflow import preview as workflow
 
 REPO = "owner/repository"
 CANDIDATE = "candidate-specification-preview"

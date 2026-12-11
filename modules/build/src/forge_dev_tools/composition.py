@@ -11,6 +11,12 @@ from typing import Any
 
 import yaml
 
+from forge_dev_tools.layout import (
+    runtime_config,
+    runtime_digest_matches,
+    test_config_path,
+)
+from forge_dev_tools.modeling_api import api_metadata_path
 from forge_dev_tools.qualification_scope import load_scope, proof_scope
 from forge_dev_tools.test_layout import native_roots
 
@@ -25,7 +31,8 @@ _KINDS = {
 
 def load_manifest(step: Path) -> dict[str, Any]:
     """Validate exact API operation references, test nodes and backend pins."""
-    data = yaml.safe_load((step / "composition.yml").read_text(encoding="utf-8"))
+    path = test_config_path(step, "composition.yml")
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict) or set(data) != {
         "schema",
         "backends",
@@ -33,8 +40,26 @@ def load_manifest(step: Path) -> dict[str, Any]:
         "gaps",
     }:
         raise ValueError("Invalid composition manifest.")
-    if data["schema"] != 1 or not isinstance(data["backends"], dict):
+    fields = {"version", "runtime", "digest"}
+    if data["schema"] == 2:
+        if data["backends"] != ["solidcraft"] or not (step / "ci.yml").is_file():
+            raise ValueError("Composition requires the central SolidCraft runtime.")
+        pin = runtime_config(step)["solidcraft"]
+        if "digest" not in pin:
+            raise ValueError("Missing central SolidCraft runtime digest.")
+        data["backends"] = {
+            "solidcraft": {
+                "image": pin["image"],
+                "version": f"solidcraft-cli {pin['version']}",
+                "runtime": "runtime.json",
+                "digest": pin["digest"],
+            }
+        }
+        fields.add("image")
+    elif data["schema"] != 1 or not isinstance(data["backends"], dict):
         raise ValueError("Invalid composition schema or backends.")
+    elif (step / "ci.yml").is_file() and "digest" in runtime_config(step)["solidcraft"]:
+        raise ValueError("Composition must not repeat a centrally configured runtime.")
     backends = data["backends"]
     inventory = load_scope(step)
     if inventory is not None and set(backends) != {"solidcraft"}:
@@ -45,16 +70,15 @@ def load_manifest(step: Path) -> dict[str, Any]:
         if (
             not isinstance(name, str)
             or not isinstance(runtime, dict)
-            or set(runtime) != {"version", "runtime", "digest"}
+            or set(runtime) != fields
             or not all(isinstance(value, str) and value for value in runtime.values())
             or Path(runtime["runtime"]).name != runtime["runtime"]
             or not runtime["runtime"].endswith(".json")
             or not re.fullmatch(r".+@sha256:[0-9a-f]{64}", runtime["digest"])
         ):
             raise ValueError("Invalid composition runtime pin.")
-    bindings = yaml.safe_load((step / "api-bindings.yml").read_text(encoding="utf-8"))[
-        "operations"
-    ]
+    bindings_path = api_metadata_path(step, "api-bindings.yml")
+    bindings = yaml.safe_load(bindings_path.read_text(encoding="utf-8"))["operations"]
     if not _strings(data["gaps"]) or not isinstance(data["cases"], list):
         raise ValueError("Expected composition cases and explicit gaps.")
     seen: set[str] = set()
@@ -274,11 +298,10 @@ def _test_results(path: Path) -> dict[str, str]:
 def _runtime(output: Path, expected: dict[str, str]) -> dict[str, Any]:
     path = output / expected["runtime"]
     observed = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-    digests = observed.get("repo_digests", [])
     matches = (
         observed.get("cli_version") == expected["version"]
-        and isinstance(digests, list)
-        and expected["digest"] in digests
+        and ("image" not in expected or observed.get("image") == expected["image"])
+        and runtime_digest_matches(expected, observed)
     )
     return {"expected": expected, "observed": observed, "matches": matches}
 

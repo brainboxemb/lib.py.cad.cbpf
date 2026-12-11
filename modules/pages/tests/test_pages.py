@@ -6,12 +6,13 @@ import pytest
 
 from forge_dev_tools.evidence import qualification_document_digest
 from forge_dev_tools.modeling_render import render_cheatsheet, render_reference
-from forge_dev_tools.pages.api_pages import reader_routes, write_modeling_pages
-from forge_dev_tools.pages.generator import SiteGenerator
+from forge_dev_tools.pages.content.api_pages import reader_routes, write_modeling_pages
+from forge_dev_tools.pages.content.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
+from forge_dev_tools.pages.inputs.documents import history_scope
+from forge_dev_tools.pages.inputs.test_reports import TestReport as JUnitReport
+from forge_dev_tools.pages.inputs.test_reports import coverage_percent
 from forge_dev_tools.pages.prepare_checkout import _qualified_source
-from forge_dev_tools.pages.test_reports import TestReport as JUnitReport
-from forge_dev_tools.pages.test_reports import coverage_percent
 
 
 def test_primary_reference_routes_keep_exact_names_and_order() -> None:
@@ -69,6 +70,18 @@ def test_step_model_results_image_first(tmp_path: Path, monkeypatch) -> None:
     }
     artifacts = {
         f"{step}/manifest.json": json.dumps(manifest),
+        f"{step}/docs/api.json": json.dumps(
+            {
+                "schema": 1,
+                "step": step,
+                "symbols": [
+                    {
+                        "example": "examples/model.py",
+                        "ir_evidence": "../examples/single_box/ir.json",
+                    }
+                ],
+            }
+        ),
         f"{prefix}single_box/ir.json": "{}",
         f"{prefix}single_box/preview.png": "",
         f"{prefix}join/preview.png": "",
@@ -192,16 +205,20 @@ def test_candidate_model_results_use_candidate_evidence(tmp_path: Path) -> None:
     assert "[Model source]" not in text
 
 
+@pytest.mark.parametrize("historical", [True, False])
 def test_candidate_model_source_matches_tested_merge(
-    tmp_path: Path, monkeypatch
+    tmp_path: Path, monkeypatch, historical: bool
 ) -> None:
     step = "step0006"
     merge = "a" * 40
     build = "b" * 40
     prefix = f"{step}/examples/"
+    source_prefix = f"{step}/" if historical else ""
+    source_model = f"{source_prefix}examples/cut/model.py"
+    design_log = f"{step}/design-log.md" if historical else "docs/dhf/design-log.md"
     models = {
-        f"{prefix}cut/model.py": "from forge import Box\nmodel = Box(60, 40, 10) - Box(20, 10, 20)",
-        f"{step}/design-log.md": "# Design log",
+        source_model: "from forge import Box\nmodel = Box(60, 40, 10) - Box(20, 10, 20)",
+        design_log: "# Step0006 — Model scope",
     }
     manifest_path = f"{step}/manifest.json"
     artifacts = {
@@ -219,8 +236,15 @@ def test_candidate_model_source_matches_tested_merge(
     generator._step(step, merge, build, set(), set(artifacts), tmp_path, candidate=True)
     page = page_path.read_text(encoding="utf-8")
     assert page.index("preview.png") < page.index("model = Box(60, 40, 10)")
-    assert f"/{merge}/{prefix}cut/model.py" in page
-    assert f"/{merge}/{step}/design-log.md" in page
+    assert f"/{merge}/{source_model}" in page
+    assert f"/{merge}/{design_log}" in page
+    scope = history_scope(generator._source, step, merge, set(models), source_prefix)
+    assert scope == "Model scope"
+    if not historical:
+        with pytest.raises(ValueError, match="Mixed current and historical"):
+            history_scope(
+                generator._source, step, merge, {*models, "design-log.md"}, ""
+            )
     generator._step(
         step, "c" * 40, build, set(), set(artifacts), tmp_path, candidate=True
     )
@@ -351,6 +375,9 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
     root = (compact / "api/_index.md").read_text()
     cheat = (compact / "cheatsheet/index.md").read_text()
     detail = (compact / "api/primitives/_index.md").read_text()
+    for path in ("api/geometry/axis/index.md", "cheatsheet/index.md"):
+        assert 'type: "docs"\n' in (compact / path).read_text()
+        assert 'type: "docs"\n' not in (tmp_path / path).read_text()
     assert '{{< forge-anchor "primitives-cylinder" "" >}}' in root
     assert "[Cylinder](primitives/#primitives-cylinder)" in root
     assert '{{< forge-anchor "geometry-axis" "" >}}' in root
@@ -361,7 +388,7 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
     assert "```python" not in root and "```python" not in cheat
     assert "#### Cylinder {#primitives-cylinder}" in detail
     assert "Cylinder(axis=Axis.Z)" in detail
-    assert "**Complete examples**" in detail
+    assert '{{< forge-details "Complete examples" >}}' in detail
     assert "## Reference {#modeling-api}" in detail
     assert "# Modeling API\n" not in detail
     assert "# Modeling API\n" in (api / "_index.md").read_text()
@@ -394,12 +421,12 @@ def test_historical_tree_qualification(tmp_path: Path) -> None:
     later = reader.revision("HEAD")
     generator = SiteGenerator(reader, "owner/repo")
     assert original != later
-    assert generator._matches_step("step0001", original, later, False)
-    assert not generator._matches_step("step0001", original, later, True)
-    assert not generator._matches_step("missing", original, later, False)
+    assert generator._inputs.matches_step("step0001", original, later, False)
+    assert not generator._inputs.matches_step("step0001", original, later, True)
+    assert not generator._inputs.matches_step("missing", original, later, False)
     model.write_text("changed", encoding="utf-8")
     subprocess.run(["git", "-C", str(tmp_path), "commit", "-am", "changed"], check=True)
-    assert not generator._matches_step(
+    assert not generator._inputs.matches_step(
         "step0001", original, reader.revision("HEAD"), False
     )
 
@@ -540,12 +567,18 @@ def test_model_authoring_uses_current_controlled_source(
     files = [guide, example]
     monkeypatch.setattr(reader, "files", lambda ref: files if ref == source else [])
     monkeypatch.setattr(
-        reader, "read", lambda ref, path: "[Example](../../examples/box/model.py)"
+        reader,
+        "read",
+        lambda ref, path: "# Model authoring\n\n## Example\n\n"
+        "[Example](../../examples/box/model.py)",
     )
     generator = SiteGenerator(reader, "owner/repo")
     assert generator._authoring_page(tmp_path, "step0136", source)
     page = (tmp_path / "model-authoring/index.md").read_text(encoding="utf-8")
     assert f"https://github.com/owner/repo/blob/{source}/{example}" in page
+    assert 'title: "Model Authoring Guide"' in page
+    assert "# Model authoring" not in page
+    assert "## Example" in page
     files.append("model-authoring.md")
     with pytest.raises(ValueError, match="Mixed current and historical"):
         generator._authoring_page(tmp_path, "step0136", source)
@@ -598,9 +631,9 @@ def test_root_snapshot_preserves_historical_qualification(
     git("commit", "-m", "root")
     active = git("rev-parse", "HEAD")
     generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
-    assert generator._matches_step("step0082", legacy, active, False)
-    assert generator._step_source(active, "step0082") == archive
-    assert generator._step_source(active, "step0083") == active
+    assert generator._inputs.matches_step("step0082", legacy, active, False)
+    assert generator._inputs.step_source(active, "step0082") == archive
+    assert generator._inputs.step_source(active, "step0083") == active
     page = "\n".join(
         generator._model_results("step0083", active, {"examples/model.py"}, None, set())
     )
@@ -610,10 +643,12 @@ def test_root_snapshot_preserves_historical_qualification(
     (tmp_path / "docs/plan.md").write_text("Changed plan")
     git("add", ".")
     git("commit", "-m", "plan")
-    assert generator._matches_step("step0083", active, git("rev-parse", "HEAD"), False)
+    assert generator._inputs.matches_step(
+        "step0083", active, git("rev-parse", "HEAD"), False
+    )
     (tmp_path / "examples/model.py").write_text("changed")
     git("commit", "-am", "changed model")
-    assert not generator._matches_step(
+    assert not generator._inputs.matches_step(
         "step0083", active, git("rev-parse", "HEAD"), False
     )
 
@@ -644,9 +679,9 @@ def test_accepted_root_history_and_current_plan(tmp_path: Path) -> None:
     git("update-ref", "refs/remotes/origin/dev", active)
     generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
 
-    assert generator._step_source(active, "step0083") == original
-    assert generator._matches_step("step0083", original, active, False)
-    assert not generator._matches_step("step0084", original, active, False)
+    assert generator._inputs.step_source(active, "step0083") == original
+    assert generator._inputs.matches_step("step0083", original, active, False)
+    assert not generator._inputs.matches_step("step0084", original, active, False)
     output = tmp_path / "site"
     generator.generate(output)
     for lane in (output, output / "dev"):
@@ -866,7 +901,7 @@ def test_current_modeling_evidence_links_do_not_use_historical_paths(
     monkeypatch.setattr(reader, "revision", lambda ref: ref)
     monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
     generator = SiteGenerator(reader, "owner/repo")
-    data = generator._modeling_data(
+    data = generator._modeling.read(
         build, step, set(artifacts), head=source, evidence_root=root
     )
     assert data is not None
@@ -960,7 +995,7 @@ def test_current_adopted_modeling_uses_accepted_source_and_original_observation(
     reader = GitSource(tmp_path)
     monkeypatch.setattr(reader, "read", lambda ref, path: json.dumps(artifacts[path]))
     generator = SiteGenerator(reader, "owner/repo")
-    data = generator._modeling_data(
+    data = generator._modeling.read(
         build, step, set(artifacts), head=accepted, evidence_root=root
     )
     assert data["source_sha"] == accepted
@@ -977,13 +1012,13 @@ def test_current_adopted_modeling_uses_accepted_source_and_original_observation(
         )
         == accepted
     )
-    stale = generator._modeling_data(
+    stale = generator._modeling.read(
         build, step, set(artifacts), head="9" * 40, evidence_root=root
     )
     assert stale["qualification"] == "passed (stale)"
     adoption["validation"]["artifact_id"] = 501
     with pytest.raises(ValueError, match="adoption identity"):
-        generator._modeling_data(
+        generator._modeling.read(
             build, step, set(artifacts), head=accepted, evidence_root=root
         )
 
@@ -1059,3 +1094,50 @@ def test_current_guidance_does_not_depend_on_agent_evidence_revision(
     source_path = f"/blob/{current}/docs/dhf/architecture/orientation.md"
     assert source_path in guide["markdown"]
     assert source_path in guide["source_link"]
+
+
+@pytest.mark.parametrize(
+    "names",
+    [(), ("preview-zeta.png",), ("preview-zeta.png", "preview-alpha.png")],
+)
+def test_example_variants_follow_exact_build_inventory(
+    tmp_path: Path, monkeypatch, names: tuple[str, ...]
+) -> None:
+    step = "step0125"
+    source, build = "a" * 40, "b" * 40
+    root = f"current/{step}"
+    prefix = f"{root}/examples/arbitrary_model/"
+    artifacts = {
+        f"{root}/manifest.json": json.dumps(
+            {"source_sha": source, "step": step, "result": "passed"}
+        ),
+        f"{root}/docs/modeling.json": json.dumps(
+            {
+                "schema": 1,
+                "step": step,
+                "operations": [
+                    {
+                        "evidence": {},
+                        "examples": [{"file": "examples/arbitrary_model/model.py"}],
+                    }
+                ],
+            }
+        ),
+        prefix + "preview.png": "",
+        prefix + "nested/preview-other.png": "",
+        prefix + "preview-other.pdf": "",
+        f"{root}/examples/unrelated/preview-other.png": "",
+        **{prefix + name: "" for name in names},
+    }
+    reader = GitSource(tmp_path)
+    monkeypatch.setattr(reader, "revision", lambda ref: ref)
+    monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
+    generator = SiteGenerator(reader, "owner/repo")
+    data = generator._modeling.read(
+        build, step, set(artifacts), head=source, evidence_root=root
+    )
+    assert data is not None
+    example = data["operations"][0]["examples"][0]
+    raw = f"https://raw.githubusercontent.com/owner/repo/{build}/{prefix}"
+    assert example["preview"] == raw + "preview.png"
+    assert example.get("variant_previews", []) == [raw + name for name in sorted(names)]

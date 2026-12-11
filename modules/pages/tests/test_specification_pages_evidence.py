@@ -4,8 +4,8 @@ import json
 import subprocess
 from pathlib import Path
 
-from forge_dev_tools.pages.api_pages import write_modeling_pages
-from forge_dev_tools.pages.generator import SiteGenerator
+from forge_dev_tools.pages.content.api_pages import write_modeling_pages
+from forge_dev_tools.pages.content.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 
 STEP = "step0087"
@@ -20,7 +20,7 @@ def test_exact_candidate_evidence_renders_combined_page_and_matrix(
     reader = GitSource(tmp_path)
     monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
     generator = SiteGenerator(reader, "owner/repo")
-    data = generator._modeling_data(
+    data = generator._modeling.read(
         BUILD, STEP, set(artifacts), head=None, candidate=True
     )
     assert data is not None
@@ -73,7 +73,7 @@ def test_missing_old_evidence_and_stale_results_do_not_appear_as_passed(
     report = json.loads(artifacts[report_path])
     report["source_sha"] = "c" * 40
     artifacts[report_path] = json.dumps(report)
-    data = generator._modeling_data(
+    data = generator._modeling.read(
         BUILD, STEP, set(artifacts), head=None, candidate=True
     )
     assert data is not None
@@ -87,7 +87,7 @@ def test_missing_old_evidence_and_stale_results_do_not_appear_as_passed(
     assert "Stale or incompatible test evidence" in matrix
     assert "passed: 1" not in matrix
     del artifacts[f"{STEP}/docs/specifications.json"]
-    data = generator._modeling_data(
+    data = generator._modeling.read(
         BUILD, STEP, set(artifacts), head=None, candidate=True
     )
     assert data is not None
@@ -104,8 +104,8 @@ def test_matrix_identifies_retained_stale_source(tmp_path: Path, monkeypatch) ->
     monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
     monkeypatch.setattr(reader, "revision", lambda ref: ref)
     generator = SiteGenerator(reader, "owner/repo")
-    monkeypatch.setattr(generator, "_matches_step", lambda *args: False)
-    data = generator._modeling_data(BUILD, STEP, set(artifacts), head="d" * 40)
+    monkeypatch.setattr(generator._inputs, "matches_step", lambda *args: False)
+    data = generator._modeling.read(BUILD, STEP, set(artifacts), head="d" * 40)
     assert data is not None
     write_modeling_pages(tmp_path, data)
     matrix = (tmp_path / "specifications/verification-matrix/index.md").read_text()
@@ -144,14 +144,14 @@ def test_specification_input_changes_mark_evidence_stale(tmp_path: Path) -> None
     qualified = commit("qualified")
     (tmp_path / "plan.md").write_text("ordinary planning notes", encoding="utf-8")
     planning = commit("planning")
-    assert generator._matches_step(STEP, qualified, planning, False)
+    assert generator._inputs.matches_step(STEP, qualified, planning, False)
     for path in inputs:
         path.write_text("initial: false\n", encoding="utf-8")
         changed = commit("changed contract")
-        assert not generator._matches_step(STEP, qualified, changed, False)
+        assert not generator._inputs.matches_step(STEP, qualified, changed, False)
         path.write_text("initial: true\n", encoding="utf-8")
         restored = commit("restored contract")
-        assert generator._matches_step(STEP, qualified, restored, False)
+        assert generator._inputs.matches_step(STEP, qualified, restored, False)
 
 
 def test_current_catalog_reuses_exact_root_model_reports(
@@ -167,6 +167,18 @@ def test_current_catalog_reuses_exact_root_model_reports(
     ]
     artifacts[path] = json.dumps(modeling)
     prefix = f"{STEP}/examples/single_box/"
+    artifacts[f"{STEP}/docs/api.json"] = json.dumps(
+        {
+            "schema": 1,
+            "step": STEP,
+            "symbols": [
+                {
+                    "example": "examples/model.py",
+                    "ir_evidence": "../examples/single_box/ir.json",
+                }
+            ],
+        }
+    )
     geometry = {"result": "passed", "observed": {"volume_mm3": 6}}
     artifacts[prefix + "verification.json"] = json.dumps(geometry)
     artifacts[prefix + "session.json"] = "{}"
@@ -187,7 +199,7 @@ def test_current_catalog_reuses_exact_root_model_reports(
         lambda ref: ["examples/model.py", "docs/dhf/requirements/README.md"],
     )
     generator = SiteGenerator(reader, "owner/repo")
-    data = generator._modeling_data(
+    data = generator._modeling.read(
         BUILD, STEP, set(artifacts), head=None, candidate=True, catalog=True
     )
     assert data is not None
@@ -218,8 +230,12 @@ def test_current_catalog_reuses_exact_root_model_reports(
         example_lane="dev",
     )
     api = (tmp_path / "api/features/_index.md").read_text()
-    assert '{{< forge-example-link "dev" "examples/model.py" >}}' in api
-    historical = generator._modeling_data(
+    link = '{{< forge-example-link "dev" "examples/model.py" >}}'
+    examples = api.index('{{< forge-details "Complete examples" >}}')
+    end = api.index("{{< /forge-details >}}", examples)
+    support = api.index('{{< forge-details "Support and verification" >}}')
+    assert end < api.index(link) < support
+    historical = generator._modeling.read(
         BUILD, STEP, set(artifacts), head=None, candidate=True
     )
     assert historical is not None

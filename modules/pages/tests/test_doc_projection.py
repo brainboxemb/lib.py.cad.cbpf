@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from forge_dev_tools.pages.content.generator import SiteGenerator
 from forge_dev_tools.pages.doc_projection import project_lane
-from forge_dev_tools.pages.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 
 
@@ -22,6 +22,9 @@ def test_dev_projection_preserves_pages_and_separates_stale_agent(
     git = _init(repo)
     old = git("rev-parse", "HEAD")
     _write(repo, guide_path, "current source guide")
+    api_prefix = "" if guide_path == "model-authoring.md" else "api/"
+    for name in ("api-bindings.yml", "api-concepts.yml"):
+        _write(repo, api_prefix + name, "exact metadata")
     git("add", ".")
     git("commit", "-m", "source-only change")
     current = git("rev-parse", "HEAD")
@@ -61,6 +64,9 @@ def test_dev_projection_preserves_pages_and_separates_stale_agent(
     assert (out / "source" / guide_path).read_text() == "current source guide"
     assert len(list((out / "source").rglob("model-authoring.md"))) == 1
     assert (out / "source/api/Box.md").is_file()
+    for name in ("api-bindings.yml", "api-concepts.yml"):
+        assert (out / "source" / (api_prefix + name)).read_text() == "exact metadata"
+        assert len(list((out / "source").rglob(name))) == 1
     assert (out / "source/docs/dhf/requirements/README.md").is_file()
     assert not (out / "source/docs/notes").exists()
     assert not (out / "source/src").exists()

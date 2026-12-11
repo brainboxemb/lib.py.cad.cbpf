@@ -6,6 +6,7 @@ on:
     paths:
       - "modules/archive/src/forge_dev_tools/archive.py"
       - "modules/pages/src/forge_dev_tools/pages/history_*.py"
+      - "modules/pages/src/forge_dev_tools/pages/history/**"
       - "modules/pages/src/forge_dev_tools/pages/evidence_fetch.py"
       - "modules/pages/src/forge_dev_tools/pages/publish.py"
       - "modules/pages/tests/test_history_*.py"
@@ -155,8 +156,8 @@ jobs:
         run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
       - name: Verify incremental history and real Hugo output
         run: python -m pytest -q modules/pages/tests/test_history_*.py
-      - name: Verify published MAIN history migration and append without publication
-        run: python -m forge_dev_tools.pages.history_verify --root . --site site --scratch build/history-proof/main --lane main
+      - name: Verify real missing Stable history or incremental append without publication
+        run: python -m forge_dev_tools.pages.history_verify --root . --site site --repository "$GITHUB_REPOSITORY" --scratch build/history-proof/main --lane main
       - name: Verify published DEV history migration and append without publication
         run: python -m forge_dev_tools.pages.history_verify --root . --site site --scratch build/history-proof/dev --lane dev
       - name: Verify real accepted S113 projection and render

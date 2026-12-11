@@ -190,5 +190,170 @@ def _check_browser(
             browser.close()
 
 
+def check_api_reader(public: Path, output: Path) -> None:
+    """Review the actual proposed API, not the accepted base-lane inventory."""
+    root = public / "candidate-specification-preview" / "api"
+    assert (root / "index.html").is_file()
+    with tempfile.TemporaryDirectory() as temporary:
+        server_root = Path(temporary)
+        (server_root / "lib.py.cad.cbpf").symlink_to(
+            public.resolve(), target_is_directory=True
+        )
+        handler = functools.partial(
+            http.server.SimpleHTTPRequestHandler, directory=server_root
+        )
+        with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            origin = f"http://127.0.0.1:{server.server_port}"
+            url = f"{origin}/lib.py.cad.cbpf/candidate-specification-preview/api/"
+            try:
+                _check_api_pages(origin, url, output)
+            finally:
+                server.shutdown()
+                thread.join()
+
+
+def _check_api_navigation_alignment(page, url: str) -> None:
+    """The desktop TOC must not move or resize the reading column."""
+    for width in (390, 768, 1024, 1279, 1280, 1440, 1600, 1920):
+        page.set_viewport_size({"width": width, "height": 1000})
+        positions = []
+        for category in ("", "body/", "geometry/axis/", "../cheatsheet/"):
+            page.goto(url + category, wait_until="load")
+            positions.append(
+                page.locator("main .content").evaluate(
+                    """element => {
+                        const rect = element.getBoundingClientRect();
+                        const toc = document.querySelector(".hextra-toc");
+                        const sidebar = document.querySelector(".hextra-sidebar-container");
+                        return [
+                            rect.x, rect.width, toc.getBoundingClientRect().width,
+                            sidebar.getBoundingClientRect().width,
+                        ];
+                    }"""
+                )
+            )
+        landing, *details = positions
+        for detail in details:
+            assert all(abs(a - b) <= 1 for a, b in zip(landing, detail)), (
+                f"API navigation shifts the reading column at {width}px: "
+                f"{landing} versus {detail}"
+            )
+        assert (landing[2] > 0) == (width >= 1280)
+
+
+def _check_api_pages(origin: str, url: str, output: Path) -> None:
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        try:
+            page = browser.new_page()
+            page.route(
+                "**/*",
+                lambda route: (
+                    route.continue_()
+                    if route.request.url.startswith(origin + "/")
+                    else route.abort()
+                ),
+            )
+            _check_api_navigation_alignment(page, url)
+            for size, width, height in (
+                ("desktop", 1600, 1000),
+                ("mobile", 390, 844),
+            ):
+                page.set_viewport_size({"width": width, "height": height})
+                for theme in ("light", "dark"):
+                    for category in ("", "primitives3d/", "features/", "components/"):
+                        page.goto(url + category, wait_until="load")
+                        page.evaluate(
+                            "(dark) => document.documentElement.classList.toggle('dark', dark)",
+                            theme == "dark",
+                        )
+                        content = page.locator(".content").filter(
+                            has=page.locator("#forge-api-reference-marker")
+                        )
+                        expect(content).to_be_visible()
+                        assert page.locator("h1").count() == 1
+                        assert page.evaluate(
+                            "document.documentElement.scrollWidth <= innerWidth + 1"
+                        ), f"{category} {size} {theme} horizontal overflow"
+                        label = category.rstrip("/") or "index"
+                        if not category:
+                            grid = content.locator(".forge-api-categories")
+                            expect(grid).to_have_css("display", "grid")
+                            groups = grid.locator(".forge-api-category")
+                            assert groups.count() == 5
+                            card = grid.locator("li > a").first
+                            expect(card).to_be_visible()
+                            expect(card).to_have_css("display", "block")
+                            index_link = content.get_by_role(
+                                "link", name="Complete operation index", exact=True
+                            )
+                            expect(index_link).to_be_visible()
+                            assert content.locator(
+                                "ul li > a[href='primitives3d/']"
+                            ).count() == 1
+                            if size == "desktop":
+                                expect(page.locator(".hextra-toc")).not_to_be_visible()
+                                expect(page.locator(".hextra-sidebar-container")).to_be_visible()
+                                panel = grid.bounding_box()
+                                assert panel is not None
+                                assert panel["y"] + panel["height"] < height
+                                entries = content.locator(
+                                    "ul:has(> li > .forge-contract-anchor)"
+                                ).first
+                                expect(entries).to_have_css("column-count", "2")
+                            else:
+                                first = groups.nth(0).bounding_box()
+                                second = groups.nth(1).bounding_box()
+                                assert first is not None and second is not None
+                                assert second["y"] >= first["y"] + first["height"]
+                        else:
+                            heading = content.locator("h4").first
+                            expect(heading).to_be_visible()
+                            expect(heading).to_have_css("border-left-width", "3px")
+                            assert content.locator(".hextra-code-block").count() > 0
+                            expect(content.locator("table").first).to_be_visible()
+                            box = heading.bounding_box()
+                            assert box is not None and box["y"] < height
+                            signature = content.locator(
+                                ".hextra-code-block:has(+ table) pre"
+                            ).first
+                            expect(signature).to_be_visible()
+                            expect(signature).to_have_css("border-left-width", "3px")
+                            examples = content.locator(".forge-details").filter(
+                                has=page.get_by_text("Complete examples", exact=True)
+                            ).first
+                            expect(examples).to_have_js_property("open", False)
+                            examples.locator("summary").click()
+                            expect(examples.locator("pre").first).to_be_visible()
+                            examples.locator("summary").click()
+                            expect(examples).to_have_js_property("open", False)
+                            support = content.locator(".forge-details").filter(
+                                has=page.get_by_text(
+                                    "Support and verification", exact=True
+                                )
+                            ).first
+                            expect(support).to_have_js_property("open", False)
+                            expect(support.locator("summary")).to_have_text(
+                                "Support and verification"
+                            )
+                            # Keep the reading view at the beginning for the
+                            # screenshot; verify the disclosure separately.
+                            support.locator("summary").click()
+                            expect(support).to_have_js_property("open", True)
+                            expect(support.locator("table")).to_be_visible()
+                            support.locator("summary").click()
+                            page.evaluate("window.scrollTo(0, 0)")
+                        page.screenshot(
+                            path=str(output / f"api-{label}-{size}-{theme}.png"),
+                            animations="disabled",
+                        )
+        finally:
+            browser.close()
+
+
 if __name__ == "__main__":
     main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))
+    if len(sys.argv) > 4:
+        check_api_reader(Path(sys.argv[4]), Path(sys.argv[2]))

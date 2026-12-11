@@ -107,16 +107,15 @@ def create_native_drawing(
         }
         if len(set(views.values())) != 4:
             raise _invalid("Standard views do not have distinct IDs.")
-        for name in ("front", "iso"):
-            call(
-                DrawingCommand(
-                    "drawing.view.edit",
-                    {
-                        "view": views[name],
-                        "set": {"source": {"occurrences": [[occurrence]]}},
-                    },
-                )
+        call(
+            DrawingCommand(
+                "drawing.view.edit",
+                {
+                    "view": views["front"],
+                    "set": {"source": {"occurrences": [[occurrence]]}},
+                },
             )
+        )
         for name, view in intent.views:
             changes: dict[str, Any] = {}
             if view.at is not None:

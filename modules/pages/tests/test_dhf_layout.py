@@ -10,7 +10,7 @@ import pytest
 
 from forge_dev_tools.layout import step_name
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
-from forge_dev_tools.pages.generator import SiteGenerator
+from forge_dev_tools.pages.content.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.specifications import load_specifications
 
@@ -21,8 +21,16 @@ def test_dhf_is_the_single_current_authority(tmp_path: Path) -> None:
     docs = ROOT / "docs"
     assert {path.name for path in docs.iterdir()} == {"README.md", "dhf", "notes"}
     assert (ROOT / "api").is_dir()
+    for name in ("api-bindings.yml", "api-concepts.yml"):
+        assert (ROOT / "api" / name).is_file()
+        assert not (ROOT / name).exists()
     assert (docs / "dhf/model-authoring.md").is_file()
     assert not (ROOT / "model-authoring.md").exists()
+    assert (docs / "dhf/design-log.md").is_file()
+    assert not (ROOT / "design-log.md").exists()
+    for name in ("qualification.yml", "composition.yml"):
+        assert (ROOT / "tests" / name).is_file()
+        assert not (ROOT / name).exists()
     assert (docs / "dhf/changes").is_dir()
     assert not (docs / "dhf/api").exists()
     assert not (docs / "notes/specifications").exists()
@@ -119,15 +127,15 @@ def test_dhf_contract_changes_invalidate_retained_evidence(tmp_path: Path) -> No
     note.parent.mkdir()
     note.write_text("working notes")
     planning = commit("notes only")
-    assert generator._matches_step("step0094", accepted, planning, False)
+    assert generator._inputs.matches_step("step0094", accepted, planning, False)
     for path in (requirement, spec, verification):
         original = path.read_text()
         path.write_text("changed")
         changed = commit("changed formal source")
-        assert not generator._matches_step("step0094", accepted, changed, False)
+        assert not generator._inputs.matches_step("step0094", accepted, changed, False)
         path.write_text(original)
         restored = commit("restored formal source")
-        assert generator._matches_step("step0094", accepted, restored, False)
+        assert generator._inputs.matches_step("step0094", accepted, restored, False)
 
 
 def test_active_documentation_map_has_resolvable_relative_links() -> None:
@@ -136,7 +144,7 @@ def test_active_documentation_map_has_resolvable_relative_links() -> None:
     paths = [
         ROOT / "AGENTS.md",
         ROOT / "README.md",
-        ROOT / "design-log.md",
+        dhf / "design-log.md",
         dhf / "model-authoring.md",
         docs / "notes/archive/infrastructure/test-migration.md",
         docs / "README.md",

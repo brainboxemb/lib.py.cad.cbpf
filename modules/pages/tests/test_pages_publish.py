@@ -1,3 +1,4 @@
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -5,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools.pages import publish as publisher
+from forge_dev_tools.pages.publication.documents import accept_projection
 from forge_dev_tools.pages.publish import publish, publish_lane
 
 
@@ -460,3 +462,45 @@ def test_initialized_history_rejects_obsolete_full_publisher(
     assert _git(origin, "rev-parse", "gh-pages") == before
     current = _lane_output(tmp_path, "current")
     assert publish_lane(repo, current, lane, expected, current_only=True)
+
+
+def test_independent_document_acceptance_without_producer(tmp_path, lane_repository):
+    origin, repo, refs = lane_repository
+    projection = tmp_path / "projection"
+    content = projection / "content/dev"
+    content.mkdir(parents=True)
+    (content / "_index.md").write_text("Prepared development documentation")
+    manifest = {
+        "schema": 1,
+        "kind": "documentation-projection",
+        "repository": "owner/repo",
+        "lane": "dev",
+        "scope": "current",
+        "inputs": {
+            "dev": refs["dev"],
+            "build/dev": refs["build/dev"],
+            "renderer": refs["dev"],
+        },
+    }
+    (projection / "manifest.json").write_text(json.dumps(manifest))
+    source, revision = accept_projection(
+        repo, "owner/repo", "dev", projection, current_only=True
+    )
+    assert source == refs["dev"]
+    assert _git(origin, "rev-parse", "doc/dev") == revision
+    assert _git(origin, "rev-parse", "doc/main") == refs["doc/main"]
+    assert _git(origin, "show", "doc/dev:content/dev/_index.md") == (
+        "Prepared development documentation"
+    )
+    assert accept_projection(
+        repo, "owner/repo", "dev", projection, current_only=True
+    ) == (source, revision)
+    (content / "unsafe").symlink_to(repo / "source.txt")
+    with pytest.raises(ValueError, match="Unsafe documentation artifact"):
+        accept_projection(repo, "owner/repo", "dev", projection, current_only=True)
+    (content / "unsafe").unlink()
+    _git(origin, "update-ref", "-d", "refs/heads/build/dev")
+    with pytest.raises(RuntimeError, match="source or evidence moved"):
+        accept_projection(repo, "owner/repo", "dev", projection, current_only=True)
+    assert _git(origin, "rev-parse", "doc/dev") == revision
+    assert _git(origin, "rev-parse", "doc/main") == refs["doc/main"]

@@ -2,20 +2,20 @@ id: booleans.add
 name: Addition
 form: binary
 operators: ["+"]
-summary: Join solid shapes or apply a placed native feature.
+summary: Join two solids or apply a placed feature.
 description: |
-  For two Shapes, + forms a Boolean union, with the same solid semantics as |.
-  For a placed Hole, + applies the native drilling operation to its receiver;
-  this is not a Boolean union. The hole must be placed before application.
-  Placed Boss, Lip, Rest and SnapFit features also apply directly to the receiver.
-  The entire Hole family is documented under Primitives 3D.
+  Use + to join two solid shapes. For solids this is the same Boolean union as |.
+
+  **Placed features.** When the right operand is a positioned Hole, + applies the drilling operation to the receiving body and removes material. This is not a Boolean union. Place the hole using at or on before applying it. Placed Boss, Lip, Rest and SnapFit features are also applied directly to a body.
+
+  For example, plate + Hole(r=3).on(plate.top) drills a 6 mm diameter hole in the plate. The hole constructors and their placement methods are described under 3D Primitives.
 usage:
   - description: Join two overlapping boxes.
     code: |
       from cbpf import Box
 
       model = Box(20, 20, 10) + Box(10, 10, 20)
-  - description: Apply a native hole.
+  - description: Drill a hole in a plate.
     code: |
       from cbpf import Box, Hole
 
@@ -23,13 +23,13 @@ usage:
       model = plate + Hole(r=3).on(plate.top)
 parameters:
   - {name: a, type: Shape, description: Left solid receiver.}
-  - {name: b, type: 'Shape | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature', description: Right solid or placed native feature; an unplaced feature is rejected.}
+  - {name: b, type: 'Shape | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature', description: Right solid or placed feature; an unplaced feature is rejected.}
 returns: Shape
-return_description: New authored shape retaining the operation history.
+return_description: A new shape retaining the modeling operations.
 examples:
   - name: Stack two boxes
     file: examples/join/model.py
     expected_file: examples/join/expected-ir.yml
-  - name: Face-attached native hole
+  - name: Hole positioned on a face
     file: examples/hole_face/model.py
     expected_file: examples/hole_face/expected-ir.yml

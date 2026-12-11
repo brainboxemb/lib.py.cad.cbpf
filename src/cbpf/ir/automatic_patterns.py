@@ -10,7 +10,7 @@ from cbpf.ir.configuration import (
 )
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.history import receiver_history
-from cbpf.ir.parameter_edits import parameter_references
+from cbpf.ir.parameter import parameter_references
 from cbpf.ir.scalar import LiteralIR, ScalarIR
 from cbpf.ir.shape import BooleanIR, ShapeIR
 from cbpf.ir.sheet_metal import is_optional_sheet_cut, valid_sheet_history

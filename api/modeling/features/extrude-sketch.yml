@@ -2,47 +2,85 @@ id: features.extrude-sketch
 name: extrude
 form: method
 receiver: sketch
-summary: Extrude an authored planar source into a solid.
+summary: Extrude a sketch to create a solid or a cutting tool.
 description: |
-  Create a solid Shape from the original planar intent. Explicit + or -
-  selects the geometric operation. For through_all=True, subtract from the
-  exact support body; no independent infinite solid. Explicit Face support
-  remains unchanged. The bounded cardinal datum path preserves its authored
-  frame, with native face history when equivalent or an associative explicit
-  datum plane when qualified. See the Step0073 design log.
-  Finite joins and cuts on a supported extrusion's historical datum use
-  its original associative frame and the current exact material receiver.
-  Exact simple-profile side datums, literal rotation and bounded union
-  supports follow the Sketch contract. This is distinct from through-all.
-  General cut/intersection extrema and arbitrary contour-side support are
-  not inferred from initial native geometry.
-  A scalar distance follows the sketch normal (negative reverses it).
-  Direction.BOTH splits total thickness equally. A tuple defines independent
-  signed extent bounds spanning zero.
-  Explicit profiles select the closed material region containing each local
-  XY point; a point is not a radius or a selection area. Nested boundaries
-  divide the sketch into distinct regions. In a centered 60 x 40 rectangle
-  with a centered diameter-8 circle, (-20, 0) selects the outer region
-  (plate with hole), (0, 0) selects the disk, and both points select the
-  entire rectangle. Pattern handles select fixed initial grid identities;
-  unlike suppress, they do not change the sketch.
-  Independent profiles use XY. Explicit Sketch preserves the authored plane.
-  Native support is restricted to simple closed sketch regions and strictly
-  nested pairs of rectangles/circles until general planar regions are proven.
-  Keep a through-all cut extrusion in a variable, subtract it from its receiver,
-  then pass that exact variable to the body pattern to repeat the native cut.
-  A finite cut can apply multiple independent closed regions from one
-  detached explicit standard-plane sketch directly to the receiver, when
-  the tool is unnamed, unshifted, not copied and has no sketch patterns.
-  Standalone multi-body extrusion, named/copied tools, and split receiver
-  results are not implied by this contract.
-  Scalar extrusion distance may retain a parameter expression; tuple bounds
-  currently remain literal. Nonzero or symbolic taper_deg supports one
-  finite one-sided rectangle or circle; positive expands, negative contracts.
-  The initial scope excludes through-all, symmetric/interval, explicit
-  region selection and patterned taper. Zero preserves straight extrusion.
+  Extrude a completed sketch along its plane normal. Use the resulting
+  solid on its own, add it to another body with +, or subtract it with -.
+  A through-all extrusion is a cutting tool, not a standalone solid.
+
+  **Distance and direction.** Measure the extrusion along the positive
+  normal of the sketch plane. The distance is in millimeters and must be
+  finite and nonzero. A positive value follows the normal; a negative
+  value reverses it. If you specify dir, the distance must be positive.
+
+  Measured along the sketch normal, extrude(10) spans 0 to 10 mm,
+  extrude(-10) spans -10 to 0 mm, and extrude(10, dir=Direction.BOTH)
+  spans -5 to 5 mm. Direction.BOTH uses the total thickness, not the
+  thickness on each side.
+
+  **Extent bounds.** Instead of a single distance, use a tuple
+  (lower, upper) with lower <= 0 <= upper and lower < upper.
+  For example, extrude((-2, 8)) spans -2 to 8 mm along the normal.
+  Do not combine a tuple with dir. The scalar distance may contain
+  parameter expressions; tuple bounds must be fixed numbers.
+
+  **Profile selection.** Use local XY points to select the closed material
+  regions to extrude. Each point identifies a region, not a radius or
+  selection area. Nested boundaries form distinct regions.
+
+  For a centered 60 x 40 mm rectangle containing a centered circle of
+  diameter 8 mm, select (-20, 0) for the plate with a hole, (0, 0) for the
+  circular disk, or both points for the entire rectangle.
+
+  To extrude only selected members of a sketch pattern, pass a selection
+  from that pattern. The selection refers to positions in the original
+  grid. It does not suppress or remove curves from the sketch.
+
+  **Through-all cuts.** Define the sketch on an actual Face or a
+  supported cardinal body reference such as plate.top, not the
+  origin or center reference. Set through_all=True and subtract the
+  resulting tool from that same support body. This creates a through cut, not an
+  independent infinite solid. To repeat the cut with a body pattern,
+  retain the extrusion in a variable and pass that exact variable as
+  the pattern source after subtraction. Omit distance, dir and name
+  when using through_all=True.
+
+  **Sketch plane and attached geometry.** An explicit Sketch retains
+  its defined plane. A sketch defined on a Face
+  remains attached to that face. A sketch on a supported top, bottom,
+  front, back, left or right datum retains the coordinate system of
+  that datum. SolidCraft uses the corresponding face or a construction
+  plane linked to the source geometry, where supported.
+
+  A finite extrusion used to add or remove material from a body can
+  refer to a supported datum of an earlier extrusion. Its position and
+  orientation follow that datum, while the Boolean operation acts on
+  the current body. This is separate from through-all cutting.
+
+  See the Sketch definition for supported side datums on simple profiles,
+  fixed rotations and datums on joined bodies. Forge does not derive
+  arbitrary contour-side datums or general extreme points of a cut or
+  intersection from the initial SolidCraft geometry.
+
+  **Supported regions.** SolidCraft extrusion is verified for simple
+  closed sketch regions and strictly nested pairs of rectangles or
+  circles. General planar regions have not yet been verified.
+
+  A finite cut may use several separate closed regions in a sketch on
+  a standard plane that is not attached to another body. The cutting
+  tool must be unnamed, must not be moved or copied, and the sketch
+  must not contain patterns. This does not establish support for
+  standalone extrusion into multiple bodies, named or copied tools
+  with multiple regions, or cuts that split the target body.
+
+  **Taper.** A nonzero or symbolic taper_deg is supported for one finite,
+  one-sided rectangle or circle. Positive angles expand the extrusion;
+  negative angles contract it. Zero produces a straight extrusion.
+  Taper currently excludes through-all, symmetric or interval extents,
+  explicit region selection and patterned taper. A parameter-driven
+  signed distance must initially be positive when taper is used.
 usage:
-  - description: Extrude the source into a solid.
+  - description: Extrude an annular sketch into a 40 mm long tube.
     code: |
       from cbpf import Circle2D, Sketch
       
@@ -94,7 +132,7 @@ parameters:
     type: bool
     kind: keyword-only
     default: false
-    description: Native through cut in exact source subtraction; no distance or dir.
+    description: Cut through the entire support body. Use only in subtraction; omit distance, dir and name.
   - name: dir
     type: Direction | None
     kind: keyword-only
@@ -104,12 +142,12 @@ parameters:
     type: str | None
     kind: keyword-only
     default: null
-    description: Optional authored body name.
+    description: Optional name of the resulting body.
   - name: profiles
     type: "list[tuple[float, float]] | SketchProfileSelection | None"
     kind: keyword-only
     default: null
-    description: Exact local XY points or a fixed owner-local grid subset.
+    description: Points in the sketch XY plane identifying closed regions, or a selection from a pattern in the same sketch.
   - name: taper_deg
     type: Scalar
     kind: keyword-only
@@ -117,15 +155,15 @@ parameters:
     unit: deg
     description: Signed draft angle away from the start plane, strictly between -90 and 90.
 returns: Shape
-return_description: An extrusion Shape or deferred through-all tool.
+return_description: A solid Shape or a cutting tool to subtract from the support body.
 examples:
   - name: Face-attached through cut
     file: examples/face_through/model.py
     expected_file: examples/face_through/expected-ir.yml
-  - name: extrude_tube
+  - name: Tube extruded from two concentric circles
     file: examples/extrude_tube/model.py
     expected_file: examples/extrude_tube/expected-ir.yml
-  - name: extrude_xz
+  - name: Extrusion from the XZ sketch plane
     file: examples/extrude_xz/model.py
     expected_file: examples/extrude_xz/expected-ir.yml
   - name: Editable plate with movable hole

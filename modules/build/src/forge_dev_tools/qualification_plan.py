@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.checks import Check
-from forge_dev_tools.layout import package_name, step_name
+from forge_dev_tools.layout import package_name, step_name, test_config_path
 from forge_dev_tools.selection import validate_layer_order
 from forge_dev_tools.source_setup import qualification_packages, source_path
 from forge_dev_tools.test_layout import layered, native_roots
@@ -198,11 +198,13 @@ def build_checks(
                 )
             )
         checks.extend(_api_checks(root, step, tests, stop))
-    if "static" in layers and (step / "composition.yml").is_file():
+    if {"static", "backend"} & set(layers) and test_config_path(
+        step, "composition.yml"
+    ).is_file():
         checks.append(
             Check(
                 "composition_contract",
-                "static",
+                "static" if "static" in layers else "backend",
                 (
                     host,
                     "-m",
@@ -347,7 +349,7 @@ def build_checks(
                 ),
             ]
         )
-    if "backend" in layers and (step / "composition.yml").is_file():
+    if "backend" in layers and test_config_path(step, "composition.yml").is_file():
         checks.append(
             Check(
                 "composition_evidence",

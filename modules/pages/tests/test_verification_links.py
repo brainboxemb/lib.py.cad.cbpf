@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
-from forge_dev_tools.pages.specification_pages import _verification_cases
+from forge_dev_tools.pages.content.specification_pages import _verification_cases
 from forge_dev_tools.specifications import load_specifications
 from forge_dev_tools.verification_links import collect_results, declarations
 
@@ -232,6 +232,19 @@ def test_native_result_needs_runtime_and_omissions_are_explicit(tmp_path: Path) 
         "image_id": "sha256:example",
         "repo_digests": ["example@sha256:example"],
     }
+    (output / "runtime.json").write_text(json.dumps(runtime))
+    report = _report(tmp_path, output, tests)
+    assert report["tests"][0]["cases"][0]["status"] == "passed"
+    assert report["runtime"] == runtime
+    (tmp_path / "runtime.yml").unlink()
+    digest = "example@sha256:" + "a" * 64
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nruntimes:\n  solidcraft:\n    image: example:v1\n"
+        f'    version: "1.0"\n    digest: {digest}\n'
+    )
+    report = _report(tmp_path, output, tests)
+    assert report["tests"][0]["cases"][0]["status"] == "runtime_unverified"
+    runtime["repo_digests"] = [digest]
     (output / "runtime.json").write_text(json.dumps(runtime))
     report = _report(tmp_path, output, tests)
     assert report["tests"][0]["cases"][0]["status"] == "passed"

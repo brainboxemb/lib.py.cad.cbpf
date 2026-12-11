@@ -91,3 +91,28 @@ def test_real_hugo_history_append_has_only_new_step(tmp_path, lane):
     redirect = (output / "steps/step0114/index.html").read_text()
     assert "../../history/step0114/" in redirect
     assert not list(output.rglob("*search-data*.json"))
+
+
+@pytest.mark.skipif(
+    shutil.which("hugo") is None or shutil.which("go") is None,
+    reason="Actual history rendering requires Hugo and Go",
+)
+def test_real_stable_fill_renders_gaps_not_existing_steps(tmp_path):
+    site = Path(__file__).resolve().parents[3] / "site"
+    projection = tmp_path / "projection"
+    additions = [_record("step0126"), _record("step0136")]
+    for record in additions:
+        page = projection / "content" / record["step"] / "_index.md"
+        page.parent.mkdir(parents=True)
+        page.write_text('---\ntitle: "Missing step"\n---\n\nHistorical evidence.\n')
+    old = {"step0137": _record("step0137")}
+    build = tmp_path / "render"
+    updated = history_render.render_stable_fill(site, projection, build, old, additions)
+    assert set(updated) == {"step0126", "step0136", "step0137"}
+    overview = (build / "public/history/index.html").read_text()
+    for step in updated:
+        assert f'href="{step}/"' in overview
+    assert not (build / "public/history/step0137").exists()
+    for record in additions:
+        assert (build / "public/history" / record["step"] / "index.html").is_file()
+        assert (build / "public/steps" / record["step"] / "index.html").is_file()

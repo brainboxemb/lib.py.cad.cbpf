@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from forge_dev_tools.pages.markdown import code_block, table_cell, write_page
+from forge_dev_tools.pages.content.markdown import code_block, table_cell, write_page
 
 
 def test_page_front_matter_and_body_are_exact(tmp_path: Path) -> None:

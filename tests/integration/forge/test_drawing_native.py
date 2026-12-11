@@ -1,6 +1,7 @@
 """Public authoring, explicit creation and native persisted dimensions."""
 
 import json
+from math import sqrt
 
 import pytest
 
@@ -68,7 +69,7 @@ def test_public_drawing_saved_dimension(
 def test_public_drawing_tangent_edges(native_case, forge_session, native_query):
     """Given: A 40x20 plate with R5 vertical rounds and three drawing intents.
     When: Create default, visible and explicitly overridden tangent-edge views.
-    Then: The front and right silhouettes remain and tangent lines follow intent.
+    Then: Silhouettes remain, and the linked isometric view follows the front.
     """
     output, command = native_case("drawing_tangent_edges")
     source = """
@@ -134,6 +135,41 @@ model.with_drawing(
                         assert tangent is not None and tangent["source"]["tangent"]
                     else:
                         assert tangent is None
+
+                (front,) = [view for view in sheet["views"] if view["kind"] == "base"]
+                (iso,) = [
+                    view for view in sheet["views"] if view["kind"] == "pictorial"
+                ]
+                assert iso["parent"] == front["id"]
+                iso_view = native_query(
+                    backend, "drawing.view.inspect", {"view": iso["id"]}
+                )
+                assert iso_view["linked"]
+                settings = iso_view["settings"]["tangent_edges"]
+                visible = drawing.name != "Inherited"
+                assert settings["set"] is None
+                assert settings["value"] == ("show" if visible else "hide")
+                if drawing.name == "Mixed":
+                    assert settings["from"] == "parent"
+                    assert settings["parent"] == front["id"]
+
+                # Project the midpoint (15, -10, 0) of the vertical
+                # tangent edge into the standard front-right isometric view.
+                tangent = native_query(
+                    backend,
+                    "drawing.scene.line",
+                    {
+                        "sheet": sheet["id"],
+                        "point_mm": [220 + 5 / sqrt(2), 150 - 25 / sqrt(6)],
+                        "band_mm": 0.1,
+                    },
+                )["line"]
+                if visible:
+                    assert tangent is not None
+                    assert tangent["view"] == iso["id"]
+                    assert tangent["source"]["tangent"]
+                else:
+                    assert tangent is None
             finally:
                 native_query(backend, "drawing.close", {})
             forge.export(drawing, output / f"{drawing.name}.png")

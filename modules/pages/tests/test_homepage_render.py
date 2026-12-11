@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from forge_dev_tools.pages.generator import SiteGenerator
+from forge_dev_tools.pages.content.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -50,10 +50,10 @@ def test_homepage_information(tmp_path, monkeypatch, lane, available):
     monkeypatch.setattr(reader, "candidate_revision", lambda *args: QUALIFIED)
     generator = SiteGenerator(reader, "owner/repo")
     monkeypatch.setattr(
-        generator, "_modeling_data", lambda *args, **kwargs: {} if available else None
+        generator._modeling, "read", lambda *args, **kwargs: {} if available else None
     )
     monkeypatch.setattr(
-        "forge_dev_tools.pages.generator.write_modeling_pages",
+        "forge_dev_tools.pages.content.generator.write_modeling_pages",
         lambda *args, **kwargs: False,
     )
     monkeypatch.setattr(generator, "_authoring_page", lambda *args: False)

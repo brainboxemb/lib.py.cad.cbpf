@@ -23,11 +23,14 @@
   {{ end }}
   {{ with $example.variant_previews }}
     <div class="forge-native-variants">
-      {{ range $i, $image := . }}
+      {{ range $image := . }}
         {{ $url := $image }}
-        {{ if not (hasPrefix $image "https://") }}{{ $url = printf "%sspecifications/features/configuration/%s" $prefix $image | relURL }}{{ end }}
-        <figure><a href="{{ $url }}"><img src="{{ $url }}" alt="Published configuration {{ add $i 1 }}" loading="lazy"></a>
-          <figcaption>Configuration {{ add $i 1 }} — native capture</figcaption></figure>
+        {{ if not (hasPrefix $image "https://") }}
+          {{ $url = printf "%s%s/%s" $prefix $example.variant_preview_bundle $image | relURL }}
+        {{ end }}
+        {{ $label := humanize (strings.TrimSuffix ".png" (strings.TrimPrefix "preview-" (path.Base $image))) }}
+        <figure><a href="{{ $url }}"><img src="{{ $url }}" alt="Published configuration {{ $label }}" loading="lazy"></a>
+          <figcaption>{{ $label }} — SolidCraft capture</figcaption></figure>
       {{ end }}
     </div>
   {{ end }}

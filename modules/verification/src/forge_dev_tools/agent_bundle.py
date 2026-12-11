@@ -143,7 +143,8 @@ def render_bundle(
         {
             **manifest,
             "instructions": [
-                "Paths are relative to agent/ unless identified as source paths.",
+                "Generated record paths are relative to agent/; source and raw "
+                "evidence paths use their stated base.",
                 "Check source_sha against the active checkout before editing.",
                 "If new to Forge, read fundamentals then architecture orientation.",
                 "Select the development workflow before looking up reference records.",
@@ -165,9 +166,10 @@ def render_bundle(
             "guides": {key: guide["record"] for key, guide in guides.items()},
             "qualification": {
                 "branch": "build/dev",
-                "manifest": f"{identity['step']}/manifest.json",
-                "verification": f"{identity['step']}/tests/verification.json",
-                "rule": "Require matching source_sha and source_clean; otherwise historical only.",
+                "rule": (
+                    "Source-only context has no observed results. Use a separately "
+                    "published baseline and compare source and execution identities."
+                ),
             },
         }
     )

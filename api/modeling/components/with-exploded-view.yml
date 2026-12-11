@@ -15,19 +15,19 @@
       "type": "float | None",
       "kind": "keyword-only",
       "default": null,
-      "description": "Positive automatic scale, at most 100. Omit for native default."
+      "description": "Positive automatic scale at most 100; omit for the SolidCraft default."
     },
     {
       "name": "moves",
       "type": "Iterable[tuple[Component | Occurrence | ChildReference, tuple[float, float, float]]] | None",
       "kind": "keyword-only",
       "default": null,
-      "description": "Exact occurrences and nonzero fixed world XYZ offsets in mm, instead of automatic scale."
+      "description": "Occurrence references and fixed nonzero world-coordinate XYZ displacements in mm; use instead of scale."
     }
   ],
   "returns": "Assembly",
-  "description": "Declare a native presentation view on the final assembly. Compose and copy before declaring views. Explicit moves are absolute world-space displacements relative to physical positions, not replacement transforms. Select the view-bearing assembly as model. Shared nested occurrence targets are ambiguous and rejected.",
-  "return_description": "The same final Assembly handle.",
+  "description": "Define a view that separates the displayed positions of assembly members without changing their physical placement. Complete the assembly, including copies, before defining its views. Select the assembly carrying the views as the final model. The assembly must contain at least two occurrences.\n\n**Automatic spacing.** Supply a positive scale not exceeding 100, or omit it to use the SolidCraft default.\n\n**Explicit displacements.** Instead of scale, supply a nonempty moves iterable of exact occurrence references paired with XYZ displacements in millimeters. The displacements are measured in world coordinates relative to the physical positions; they are not absolute replacement positions. Each displacement must be finite and nonzero with magnitude less than 10,000,000 mm. Each occurrence may be displaced once per view, with at most 10,000 moves.\n\nUse exact member references or unambiguous ChildReference paths. A shared nested target that identifies more than one physical occurrence is rejected. Do not move the named document root itself. Each view name must be unique.\n\nUse show_exploded(name) to select a defined view or show_assembled() to display the assembled positions.",
+  "return_description": "The same final assembly.",
   "usage": [
     {
       "description": "After composing the final assembly, define an automatically spaced view. The complete example below also shows exact per-occurrence moves.",

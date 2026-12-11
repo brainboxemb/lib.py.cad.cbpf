@@ -27,10 +27,14 @@ views. An agent can read the same generated relationships as ordinary files.
    [agent/index.json](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/agent/index.json)
    and the relevant category index. Follow the optional details record
    only if needed. Read these records from the same pinned document commit.
-4. Read only the indicated source/test files and, if required, the
-   observed per-test evidence record. Resolve retained raw evidence paths
-   using `agent.build_sha` from the projection manifest. Do not equate
-   an API relationship with execution evidence or complete impact coverage.
+4. Read only the indicated source/test files. For observed results, follow
+   the published [baseline index](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/doc/dev/agent/evidence/index.json)
+   at the same documentation revision. It identifies the selected evidence
+   and whether it applies directly, through validated adoption, or only
+   historically. Resolve retained raw evidence paths using
+   `agent.build_sha` from the projection manifest. If the baseline is
+   unavailable, do not infer a result from a milestone path.
+   An API relationship is not execution evidence or complete impact coverage.
 5. For editing and test execution, prepare the applicable development
    environment below. Read the actual affected implementation and
    assertions; the generated reading plan is not a substitute.
@@ -247,11 +251,36 @@ identity and stale flag before treating a record as current.
 The existing [SCPF project configuration](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/main/ci.yml)
 and its [qualified library template](https://github.com/brainboxemb/template.cad.library/tree/e9fb95cd22cb574d615d0bf9a8115c30bbac7ddf)
 are the reference for separating permanent CI configuration from branch-local
-build selection. SolidCraft image/version are read from the same
-`runtimes.solidcraft` mapping; the CBPF host path grants are an extension of
-that runtime role. The shared [configuration reader](../../../modules/common/src/forge_dev_tools/layout.py)
-retains the original format only when reading historical snapshots. No new
-workflow or alternate configuration file is needed.
+build selection. The SolidCraft image, expected CLI version and repository
+digest are defined together in `ci.yml` under `runtimes.solidcraft`.
+The CBPF host path grants are an extension of that runtime role.
+The shared [configuration reader](../../../modules/common/src/forge_dev_tools/layout.py)
+retains the original format for historical snapshots. Composition cases
+identify the backend role without duplicating its runtime configuration.
+Validate that configuration before starting CAD, including in backend-only
+feedback, and retain the actual runtime identity in `runtime.json`.
+No new workflow or alternate configuration file is needed.
+
+#### Configuration alignment with SCPF
+
+The reference configuration is not copied without its consumers. The
+following table distinguishes the current shared design from remaining
+differences.
+
+| Reference field | CBPF today and its owner |
+| --- | --- |
+| `schema`, `runtimes.solidcraft` | Shared configuration shape, read by [common layout](../../../modules/common/src/forge_dev_tools/layout.py); CBPF additionally records the expected repository digest and host font path policy. |
+| `branches` | SCPF declares stable/development roles and temporary prefixes. CBPF's allowed integration directions and prefixes remain in the [merge policy](../../../modules/merge-policy/src/forge_dev_merge_policy/merge.py), with actual triggers in GitHub workflow YAML. A candidate configuration must not grant itself merge authority. |
+| `generated` | SCPF declares build and Pages branch names. CBPF currently publishes `build/main`, `build/dev`, document projections and `gh-pages` through the build and Pages owners. See [evidence publication](../../../modules/build/src/forge_dev_tools/publish_evidence.py) and [Pages workflow](../../../.github/workflows/pages.yml). |
+| `qualification.pull_requests.docs_only` | SCPF uses configured documentation prefixes; CBPF deliberately classifies Markdown-only diffs, because YAML specifications and verification definitions under docs/ are executable qualification inputs. The [classifier](../../../modules/ci/src/forge_dev_ci/classify.py) verifies the actual comparison before deciding. |
+| `qualification.permanent.reuse_pr_qualification` | SCPF selects reuse branches in configuration. CBPF reuses exact Ready evidence on DEV only through trusted merge-policy binding and permanent validation. A configuration flag alone must not permit reuse. |
+| `roots` | SCPF declares owner roots and output. CBPF has fixed product/module roots and a fixed build output; the current consumers include [module selection](../../../modules/ci/src/forge_dev_ci/module_selection.py), [selection](../../../modules/build/src/forge_dev_tools/selection.py) and [Pages source lookup](../../../modules/pages/src/forge_dev_tools/pages/git_source.py). |
+| `active_step`, `steps`, `run_strategy` | CBPF-specific qualification selection and ordering, read by the existing build owner. |
+
+The branch, publication and root configuration migration is not complete.
+A further alignment must update the existing consumers together, preserve
+the default-branch trust boundary, and qualify actual branch and publication
+behavior. Do not declare unused keys to make the two YAML files look alike.
 
 Workflow YAML owns events, permissions, job dependencies and artifact
 transport. Shared actions perform the same classification and qualification
@@ -324,7 +353,7 @@ for exact publication and recovery procedures.
 flowchart TD
     A["ci.yml: step and required layers"] --> B["Build module resolves check plan"]
     R["build.yml: optional draft-only selection"] -.-> B
-    S["qualification.yml: primary / Extended / retired"] --> B
+    S["tests/qualification.yml: primary / Extended / retired"] --> B
     B --> C["Lint, format, API and architecture checks"]
     B --> D["Prepare development environment and run unit tests"]
     B --> E["Clean installation and source integration"]
@@ -356,8 +385,8 @@ parallel with primary feedback, not in place of it.
 | --- | --- |
 | [ci.yml](../../../ci.yml) | Active milestone, required layers, execution priority and pinned runtime roles |
 | [build.yml](../../../build.yml) | Explicit temporary-branch feedback request; ignored for Ready/permanent acceptance |
-| [qualification.yml](../../../qualification.yml) | Complete, disjoint SolidCraft integration module scopes |
-| [composition.yml](../../../composition.yml) | Required operation-composition observations |
+| [qualification.yml](../../../tests/qualification.yml) | Complete, disjoint SolidCraft integration module scopes |
+| [composition.yml](../../../tests/composition.yml) | Required operation-composition observations |
 | [Test architecture](testing.md) | Test ownership and acceptance expectations |
 | [Traceability](traceability.md) | How specification, test and observed result are connected |
 
@@ -477,7 +506,7 @@ is required for the active source.
 
 This is developer feedback, not qualification: Ready and permanent
 runs ignore the draft subset and execute the complete primary scope in
-ci.yml. Extended and retired test ownership remains in qualification.yml;
+ci.yml. Extended and retired test ownership remains in `tests/qualification.yml`;
 retired tests do not qualify. Accepted historical group requests retain
 their original meaning.
 
@@ -588,12 +617,11 @@ tests/backend.xml, runtime.json, the listed trace-index files and their raw
 artifact paths. The
 result remains exploratory even if clean and passed. A dirty checkout
 is allowed but marked; no SolidCraft test pass is claimed without an observed
-CLI launch. This pilot is separate from full qualification.
+CLI launch. This targeted diagnostic is separate from full qualification.
 
 ## Other task entry points
 
-These use the existing authorities; the modify/fix and SolidCraft reproduction routes above are
-the operational pilot. The others are not yet independently demonstrated.
+These entry points use the existing authorities and direct development commands. The SolidCraft reproduction route is a targeted diagnostic, not acceptance qualification.
 
 | Task | Start with | Completion / limit |
 | --- | --- | --- |

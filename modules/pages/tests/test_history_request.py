@@ -257,10 +257,10 @@ def test_maintenance_diagnostics_are_isolated_from_archive_publication():
         "qualify",
         "publish",
         "contracts",
-        "developer-source",
         "developer-native",
     ]
     jobs = workflow["jobs"]
+    assert "source-route" not in jobs
     for name in ("select", "qualify", "publish"):
         assert "github.event_name == 'workflow_dispatch'" in jobs[name]["if"]
     assert jobs["qualify"]["needs"] == "select"
@@ -268,7 +268,6 @@ def test_maintenance_diagnostics_are_isolated_from_archive_publication():
     assert jobs["publish"]["permissions"] == {"actions": "write"}
     for name, operation in (
         ("contracts", "contracts"),
-        ("source-route", "developer-source"),
         ("native-case", "developer-native"),
     ):
         job = jobs[name]

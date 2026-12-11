@@ -2,11 +2,11 @@
   "id": "body.configure",
   "name": "configure",
   "form": "method",
-  "summary": "Attach native editable configurations to a final body.",
-  "description": "One final body, ordered parameter and named Feature columns, rows and independent drives. Numeric cells use declared units; expression text is validated by the native backend. True suppresses a feature. The active row is applied after native geometry is built.",
+  "summary": "Define editable configurations for a completed body.",
+  "description": "Create a table of named design variants for one final body. Each row specifies parameter values and feature suppression states. The active row is applied after SolidCraft builds the geometry.\n\n**Columns and rows.** Supply the actual editable Parameter objects or completed named Feature objects as columns, in the intended order. Each row supplies one value per column. Numeric parameter values use the declared parameter units. Expression strings are validated by SolidCraft. A Boolean True in a feature column suppresses that feature.\n\n**Independent controls.** Use drives to define named checkboxes that override configured parameter values independently of the selected row. The configuration is attached to the completed body; it does not create separate bodies for the different rows.",
   "usage": [
     {
-      "description": "Define a native size table.",
+      "description": "Define an editable size table.",
       "code": "from cbpf import Box, Parameter\n\nsize_mm = Parameter(\"size_mm\", 80)\nmodel = Box(size_mm, 20, 4)\nmodel.configure(active=\"Medium\", columns=(size_mm,), rows={\"Medium\": (80,), \"Small\": (60,)})\n"
     }
   ],
@@ -20,19 +20,19 @@
     {
       "name": "columns",
       "type": "tuple[Parameter | Feature, ...]",
-      "description": "Exact editable model parameters and completed named features.",
+      "description": "Editable parameters and completed named features, in column order.",
       "kind": "keyword-only"
     },
     {
       "name": "rows",
       "type": "dict[str, tuple[Cell, ...]]",
-      "description": "Ordered row values.",
+      "description": "Named rows with one value per column.",
       "kind": "keyword-only"
     },
     {
       "name": "drives",
       "type": "dict[str, tuple[Parameter, Cell]] | None",
-      "description": "Independent checkbox overrides.",
+      "description": "Independent checkbox controls for parameter overrides.",
       "default": null,
       "kind": "keyword-only"
     }
