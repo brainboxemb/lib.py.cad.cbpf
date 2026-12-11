@@ -86,6 +86,7 @@ class StraightSlotTranslator(EntityTranslator[StraightSlot2DIR]):
             axis,
         )
 
+
 class CurvedSlotTranslator(EntityTranslator[CurvedSlot2DIR]):
     """Lower fixed centreline points or an associative axial radius and sweep."""
 
@@ -162,8 +163,7 @@ class CurvedSlotTranslator(EntityTranslator[CurvedSlot2DIR]):
 
 def _has_parameters(*values: float | ScalarIR) -> bool:
     return any(
-        isinstance(value, ScalarIR) and parameter_references(value)
-        for value in values
+        isinstance(value, ScalarIR) and parameter_references(value) for value in values
     )
 
 
