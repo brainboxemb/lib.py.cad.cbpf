@@ -13,7 +13,6 @@ from forge_dev_tools.pages.evidence_fetch import prefetch_evidence_text
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.inputs.lane_identity import SOURCE_REFS
 
-_BRANCHES = (*SOURCE_REFS, "gh-pages")
 _SHA = re.compile(r"[0-9a-f]{40}")
 _MANIFEST = re.compile(r"(?:current/)?step[0-9]{4}/manifest\.json")
 
@@ -37,37 +36,30 @@ def prepare_checkout(
     lane: str | None = None,
     current_only: bool = False,
 ) -> None:
-    """Fetch exact tips, snapshot tags and missing qualified-source commits.
+    """Fetch current lane inputs and exact selected qualification sources.
 
-    Required historical sources must resolve. No fallback to current source.
-    Current previews resolve only the latest passing source per lane.
+    The current_only option remains accepted for existing callers.
     """
     started = time.monotonic()
     head = _git(repo, "rev-parse", "HEAD")
-    refs = _advertised_refs(
-        repo, stable_only=stable_only, lane=lane, current_only=current_only
-    )
+    refs = _advertised_refs(repo, stable_only=stable_only, lane=lane)
     destinations = {
         ref: ref.replace("refs/heads/", "refs/remotes/origin/", 1)
         if ref.startswith("refs/heads/")
         else ref
         for ref in refs
     }
-    if current_only:
-        # The stable/development build refs contain historical binaries and
-        # reports. Fetch their metadata, not their complete blob corpus.
-        builds = {"refs/heads/build/main", "refs/heads/build/dev"}
-        _fetch(
-            repo,
-            [f"+{ref}:{destinations[ref]}" for ref in sorted(refs.keys() - builds)],
-        )
-        _fetch(
-            repo,
-            [f"+{ref}:{destinations[ref]}" for ref in sorted(refs.keys() & builds)],
-            partial=True,
-        )
-    else:
-        _fetch(repo, [f"+{ref}:{destinations[ref]}" for ref in sorted(refs)])
+    # Fetch build metadata, not the complete historical evidence corpus.
+    builds = {"refs/heads/build/main", "refs/heads/build/dev"}
+    _fetch(
+        repo,
+        [f"+{ref}:{destinations[ref]}" for ref in sorted(refs.keys() - builds)],
+    )
+    _fetch(
+        repo,
+        [f"+{ref}:{destinations[ref]}" for ref in sorted(refs.keys() & builds)],
+        partial=True,
+    )
     for ref, sha in refs.items():
         if _git(repo, "rev-parse", destinations[ref]) != sha:
             raise RuntimeError(f"Pages input moved during fetch: {ref}")
@@ -75,10 +67,7 @@ def prepare_checkout(
 
     reader = GitSource(repo)
     lanes = (lane,) if lane else ("main", "dev")
-    if current_only:
-        required = _current_sources(reader, repo, lanes)
-    else:
-        required = _required_sources(reader, lanes=lanes)
+    required = _current_sources(reader, repo, lanes)
     missing = sorted(sha for sha in required if reader.revision(sha) is None)
     _fetch(repo, missing)
     unresolved = [sha for sha in missing if reader.revision(sha) != sha]
@@ -99,59 +88,26 @@ def _advertised_refs(
     *,
     stable_only: bool = False,
     lane: str | None = None,
-    current_only: bool = False,
 ) -> dict[str, str]:
     if lane not in (None, "main", "dev"):
         raise ValueError("Invalid source publication lane")
     branches = (
-        (lane, f"build/{lane}") if lane else _BRANCHES[:4] if stable_only else _BRANCHES
+        (lane, f"build/{lane}") if lane else SOURCE_REFS[:4] if stable_only else SOURCE_REFS
     )
     patterns = [f"refs/heads/{name}" for name in branches]
-    if current_only:
-        patterns = [pattern for pattern in patterns if pattern != "refs/heads/gh-pages"]
-    requested = patterns if current_only else [*patterns, "refs/tags/snapshot/*"]
-    output = _git(repo, "ls-remote", "--refs", "origin", *requested)
+    output = _git(repo, "ls-remote", "--refs", "origin", *patterns)
     refs = {}
     for line in output.splitlines():
         sha, ref = line.split()
         if not _SHA.fullmatch(sha):
             raise ValueError(f"Invalid advertised object ID: {sha}")
-        if ref not in patterns and not re.fullmatch(
-            r"refs/tags/snapshot/step[0-9]{4}", ref
-        ):
+        if ref not in patterns:
             continue
         refs[ref] = sha
     for name in (lane,) if lane else ("main", "dev"):
         if f"refs/heads/{name}" not in refs:
             raise RuntimeError(f"Missing Pages source branch: {name}")
     return refs
-
-
-def _required_sources(
-    reader: GitSource, *, lanes: tuple[str, ...] = ("main", "dev")
-) -> set[str]:
-    required: set[str] = set()
-    for lane in lanes:
-        source = reader.revision(f"refs/remotes/origin/{lane}")
-        if source is not None:
-            files = set(reader.files(source))
-            path = archive_index_path(files)
-            if path is not None:
-                data = json.loads(reader.read(source, path))
-                for row in data["steps"].values():
-                    required.add(_source_sha(row["commit"]))
-        evidence = reader.revision(f"refs/remotes/origin/build/{lane}")
-        if evidence is not None:
-            evidence_files = set(reader.files(evidence))
-            for path in evidence_files:
-                if _MANIFEST.fullmatch(path):
-                    data = json.loads(reader.read(evidence, path))
-                    sha = _qualified_source(
-                        reader, evidence, evidence_files, path, data
-                    )
-                    if isinstance(sha, str) and _SHA.fullmatch(sha):
-                        required.add(sha)
-    return required
 
 
 def _current_sources(reader: GitSource, repo: Path, lanes: tuple[str, ...]) -> set[str]:

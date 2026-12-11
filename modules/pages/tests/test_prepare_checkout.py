@@ -20,7 +20,7 @@ from forge_dev_tools.pages.publish import publish
         "modules/archive/data/legacy-snapshots.json",
     ],
 )
-def test_exact_refs_and_historical_sources(tmp_path: Path, index_path: str) -> None:
+def test_exact_current_refs_and_selected_sources(tmp_path: Path, index_path: str) -> None:
     repo, checkout, qualified, snapshot, unrelated = _repositories(tmp_path, index_path)
     head = _git(checkout, "rev-parse", "HEAD")
     prepare_checkout(checkout)
@@ -32,9 +32,10 @@ def test_exact_refs_and_historical_sources(tmp_path: Path, index_path: str) -> N
     )
     assert reader.revision("refs/remotes/origin/dev") == _git(repo, "rev-parse", "dev")
     assert reader.revision("refs/remotes/origin/build/main") is not None
-    assert reader.revision("refs/remotes/origin/gh-pages") is not None
+    assert reader.revision("refs/remotes/origin/gh-pages") is None
     assert reader.revision("refs/remotes/origin/build/test") is None
-    assert reader.revision("refs/tags/snapshot/step0001") == snapshot
+    assert reader.revision("refs/tags/snapshot/step0001") is None
+    assert reader.revision(snapshot) == snapshot
     assert reader.revision(qualified) == qualified
     assert reader.read(qualified, "step.txt") == "step0001"
     assert reader.revision("refs/remotes/origin/unrelated") is None
@@ -48,7 +49,7 @@ def test_missing_required_source_does_not_render_from_current(tmp_path: Path) ->
     _commit(
         repo,
         "step0001/manifest.json",
-        json.dumps({"source_sha": "f" * 40}),
+        json.dumps({"source_sha": "f" * 40, "result": "passed"}),
     )
     _git(repo, "push", "-q", "origin", "build/main")
     head = _git(checkout, "rev-parse", "HEAD")
@@ -112,7 +113,11 @@ def _repositories(
     )
     _git(repo, "branch", "dev")
     _git(repo, "checkout", "-qb", "build/main")
-    _commit(repo, "step0001/manifest.json", json.dumps({"source_sha": qualified}))
+    _commit(
+        repo,
+        "step0001/manifest.json",
+        json.dumps({"source_sha": qualified, "result": "passed"}),
+    )
     _git(repo, "checkout", "-qb", "gh-pages", "main")
     _commit(repo, "index.html", "page")
     _git(repo, "checkout", "-qb", "unrelated", "main")

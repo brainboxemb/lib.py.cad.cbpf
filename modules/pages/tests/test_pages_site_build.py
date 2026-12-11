@@ -17,7 +17,11 @@ def test_stage_current_hugo_root(tmp_path: Path) -> None:
     assert config["cascade"]["params"]["breadcrumbs"] is True
     assert (current / "layouts/_partials/breadcrumb.html").is_file()
     assert not (ROOT / "site/history").exists()
-    for path in ("assets/css/custom.css", "layouts/shortcodes/forge-route.html", "go.mod"):
+    for path in (
+        "assets/css/custom.css",
+        "layouts/shortcodes/forge-route.html",
+        "go.mod",
+    ):
         assert (current / path).is_file()
 
 
