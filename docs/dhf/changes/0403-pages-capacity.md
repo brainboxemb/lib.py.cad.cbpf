@@ -462,3 +462,41 @@ to an explicit validate/capacity-all request; it has read-only
 permissions and no publication authority. A partial candidate with
 retained blockers is useful measurement, not acceptance. Full
 historical compatibility and the 900 MB target remain mandatory.
+
+
+### Additional intra-milestone detail reuse and retained-page compaction
+
+Published S137 Stable contains 4,319,298 bytes of specification HTML,
+4,289,830 bytes of API detail HTML and 662,671 bytes of cheatsheet
+HTML. Eight inspected large specification pages include repeated
+complete API definitions (for example 154,262 bytes in the sheet-metal
+page and 125,560 bytes in the drawing page). The same operation
+definitions are already present in the corresponding historical
+category pages at the same source/evidence identity. The cheatsheet
+also repeats examples; geometry overview repeats individual types.
+
+For compact History only, keep specification behavior, walkthrough,
+backend and verification records unchanged. Keep the existing API
+definition heading and every operation/type/category fragment, with
+direct links to the full definition on its exact milestone category
+or type route. Keep cheatsheet syntax and summary tables, original
+heading fragments and a link to the full examples, without repeating
+the examples themselves. Compact the geometry overview the same way.
+Current/TEST and full projection remain unchanged. Compare every
+full-render page ID against the compact render, and require every
+new intra-step detail fragment link to resolve to an existing page
+and identifier. Do not remove historical material from its canonical
+detail route.
+
+For a legacy record that cannot be reconstructed without changing
+its identity, evaluate a conservative presentation-only fallback:
+retain the original HTML verbatim except plain Hextra/Chroma code
+blocks. Remove only balanced, allowlisted token spans inside a
+recognized plain code block; preserve exact decoded source text,
+all surrounding markup, all routes, IDs, qualification wording and
+pinned links. Skip attributed/line-number/highlighted or ambiguous
+markup. Do not reclassify any stale or unavailable qualification.
+The candidate receipt records the original tree and whether a
+projection or retained-page compaction was used. This is a read-only
+capacity experiment; real browser compatibility remains required.
+A fallback is not permission to repair historical provenance.
