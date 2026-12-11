@@ -217,6 +217,8 @@ class SketchRegularPolygonCommand(SketchEntityCommand):
     center: tuple[float | str, float | str]
     diameter: float | str
     sides: int
+    center_driven: bool = False
+    fixed_radius: float | str | None = None
 
     @property
     def curve_count(self) -> int:
@@ -228,16 +230,36 @@ class SketchRegularPolygonCommand(SketchEntityCommand):
         """Identify the native construction support circle."""
         return ("support_circle",)
 
+    def finishing_constraints(self, result: dict[str, object]) -> tuple[Command, ...]:
+        """Preserve the horizontal upper flat during parameter edits."""
+        if not self.center_driven:
+            return ()
+        curves = result.get("curves")
+        if not isinstance(curves, list) or len(curves) != self.sides:
+            raise ValueError("Missing polygon boundary identities.")
+        line = curves[-1]
+        if not isinstance(line, str):
+            raise ValueError("Missing polygon upper flat identity.")
+        return (SketchAlignmentCommand("horizontal", line=line),)
+
     def to_dict(self) -> dict[str, object]:
-        """Return native polygon geometry measured across flats."""
-        return {
-            "command": "sketch.polygon.circumscribed",
-            "params": {
-                "center": list(self.center),
-                "diameter": self.diameter,
-                "sides": self.sides,
-            },
+        """Return polygon geometry measured across flats."""
+        params: dict[str, object] = {
+            "center": list(self.center),
+            "diameter": self.diameter,
+            "sides": self.sides,
         }
+        command = "sketch.polygon.circumscribed"
+        if self.fixed_radius is not None:
+            return {
+                "command": "sketch.draw.dimensioned",
+                "params": {
+                    "command": command,
+                    "params": params,
+                    "dimensions": {"radius": self.fixed_radius},
+                },
+            }
+        return {"command": command, "params": params}
 
 
 @dataclass(frozen=True)
@@ -274,7 +296,7 @@ class SketchStraightSlotCommand(SketchEntityCommand):
         if self.axis not in ("horizontal", "vertical"):
             raise ValueError("Expected a shared slot axis.")
         commands: list[Command] = [
-            SketchSlotAlignmentCommand(self.axis, line=centre_line)
+            SketchAlignmentCommand(self.axis, line=centre_line)
         ]
         x, y = self.midpoint
         for direction, coordinate, align in (
@@ -283,7 +305,7 @@ class SketchStraightSlotCommand(SketchEntityCommand):
         ):
             if coordinate == 0:
                 commands.append(
-                    SketchSlotAlignmentCommand(align, points=("origin", middle))
+                    SketchAlignmentCommand(align, points=("origin", middle))
                 )
             else:
                 value = (
@@ -348,8 +370,8 @@ class SketchCurvedSlotCommand(SketchEntityCommand):
 
 
 @dataclass(frozen=True)
-class SketchSlotAlignmentCommand(Command):
-    """Constrain a slot line or the origin-to-midpoint direction."""
+class SketchAlignmentCommand(Command):
+    """Constrain a line or two points horizontally or vertically."""
 
     mode: str
     line: str | None = None

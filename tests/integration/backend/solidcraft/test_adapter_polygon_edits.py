@@ -81,6 +81,7 @@ def _assert_polygon(backend, query, sketch, convention, center, size):
     apothem = radius * math.cos(math.pi / 6)
     observed = query(backend, "sketch.inspect", {"sketch": sketch})
     assert observed["failing"] == []
+    assert observed["dof"] == 0
     boundary = [curve for curve in observed["curves"] if not curve["construction"]]
     circles = [curve for curve in observed["curves"] if curve["construction"]]
     assert len(boundary) == 6
