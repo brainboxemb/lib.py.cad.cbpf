@@ -29,7 +29,9 @@ def _record(step):
 
 
 def _render(root, steps):
-    raw = '<html><title>History &amp; Geometry</title><main id="content">Ω</main></html>'
+    raw = (
+        '<html><title>History &amp; Geometry</title><main id="content">Ω</main></html>'
+    )
     for folder in ("history", "steps"):
         (root / folder).mkdir(parents=True)
         (root / folder / "index.html").write_text(folder + " overview")
@@ -104,7 +106,9 @@ def test_append_bundle_reconstructs_pages_and_retains_prior_objects(tmp_path, la
     if lane == "main":
         candidate = history_publish.compose_stable_fill(repo, parent, delta, records)
     else:
-        candidate = history_publish.compose_append(repo, parent, lane, delta, records[0])
+        candidate = history_publish.compose_append(
+            repo, parent, lane, delta, records[0]
+        )
     reader = GitSource(repo)
     store = prefix + "history/_history_storage/"
     assert gzip.decompress(reader.read_bytes(candidate, store + key + ".bin")) == raw
@@ -112,15 +116,23 @@ def test_append_bundle_reconstructs_pages_and_retains_prior_objects(tmp_path, la
         if path.startswith(store) or path.startswith(prefix + "history/step0040/"):
             assert reader.read_bytes(candidate, path) == reader.read_bytes(parent, path)
     for step in steps:
-        assert reader.read_bytes(
-            candidate, prefix + "steps/" + step + "/index.html"
-        ) == (source / "steps" / step / "index.html").read_bytes()
+        assert (
+            reader.read_bytes(candidate, prefix + "steps/" + step + "/index.html")
+            == (source / "steps" / step / "index.html").read_bytes()
+        )
     assert history_publish.read_history_records(repo, candidate, lane) == {
         record["step"]: record for record in [_record("step0040"), *records]
     }
-    assert len(
-        [path for path in reader.files(candidate) if path.startswith(store + "loader-")]
-    ) == 2
+    assert (
+        len(
+            [
+                path
+                for path in reader.files(candidate)
+                if path.startswith(store + "loader-")
+            ]
+        )
+        == 2
+    )
     assert _git(repo, "for-each-ref") == ""
 
 

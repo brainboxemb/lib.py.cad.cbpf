@@ -55,9 +55,10 @@ def prepare_append_preview(
         raise ValueError("Append render and selected records differ")
     pages = []
     for step in sorted(by_step):
-        if not (history / step / "index.html").is_file() or not (
-            aliases / step / "index.html"
-        ).is_file():
+        if (
+            not (history / step / "index.html").is_file()
+            or not (aliases / step / "index.html").is_file()
+        ):
             raise ValueError("Append step or compatibility alias unavailable")
         pages.extend(sorted((history / step).rglob("index.html")))
     original = {

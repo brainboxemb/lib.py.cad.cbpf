@@ -780,3 +780,88 @@ in Chromium with existing controls, deep links, corrupted data
 rejection and JavaScript-disabled download integrity. No production
 publication entrypoint or generated ref changes. The design decision
 about activation, hosting and the no-script reader remains open.
+
+
+### Qualified archive append and maintenance selection
+
+Run 48813191243 passed 113 History tests and the existing Git
+append/Stable fill composer tests. The real archived S113 render
+retained snapshot ab007c5e92d1093656e3a4df6f406f38b6b51a9e, source
+da542ecdb8bf229dcaa35ea695b9ebb6873f2e4e, and evidence
+b27df4997a4fe6e9bdcfd24414e6267a7bccac85. It has 59 HTML pages and
+79 unchanged static paths. The actual archive append preview measured
+6,366,443 -> 1,178,982 bytes, including entry pages (76,904), objects
+(698,164) and fingerprinted loader (2,488). Report/artifact
+16537554128. Browser job 150082481811 passed the static reader,
+original-source gzip reader, newly generated archive reader including
+the exact no-script gzip download and record-bound links, and all 22
+original-vs-gzip comparisons. Browser artifact 16537922462. Pages
+module passed 393 tests, 20 skipped. Primary reported three Ruff
+formatting differences; apply the exact reported formatting. Restore
+original published-page comparison to explicit validate/storage-browser
+or validate/storage-all. The bounded real archive append preview
+remains in independent History qualification; complete corpus and
+gzip proofs require explicit maintenance. No issue branch names
+remain in the workflow.
+
+## Production integration proposal — review required
+
+The measured History-owned migration is a candidate, not an enabled
+publication mode. The live site still has the original size. The
+complete proof at 6ec58da0 is 409,189,636 bytes, leaving 490,810,364
+bytes against the 900 MB target. The 25,047-file count is an increase
+of 7,784 files. The archive append proof is a separate real generated
+bundle, not a published milestone or a measured combined future site.
+
+The following integration should be reviewed before enabling it:
+
+1. Retain the existing static lane History index and compatibility
+   aliases. Only milestone HTML routes use exact-byte gzip objects;
+   current, TEST, all qualification/source/evidence references, and
+   archived snapshots are outside the migration scope. The proposed
+   reader requires JavaScript, secure-context SHA-256, and gzip
+   decompression. No-script fallback is explicitly original published
+   HTML source (migration) or exact gzip download plus original
+   archive inputs (new render); neither is a fully rendered offline
+   site. The initial migration entries also use a generic title.
+   Review discoverability, browser support and whether to add original
+   titles/downloads to those entries before activation.
+2. Keep the two object stores and fingerprinted loaders within their
+   existing History ownership. A future append must preserve the old
+   object and loader bytes; if identical decoded content has a
+   different gzip representation after a compressor upgrade, do not
+   silently replace the immutable old object. Reuse its verified bytes
+   or refuse the conflict. The existing Git composer already rejects
+   conflicting asset bytes. The local append/fill fixtures prove
+   preservation, not the production trigger.
+3. Add a reviewed storage-format marker and explicit trusted migration
+   operation, not a new unguarded write path. Compose from the current
+   observed published revision with the existing Git tree helpers.
+   Require full inventory, measured candidate <=900,000,000 bytes,
+   verified reconstruction, exact record receipts and explicit owner
+   approval. Preserve the old published commit and the original source
+   and evidence identities. Recompose if the published tip moves.
+   Use the existing exact-lease push mechanism and the trusted MAIN
+   entrypoint; no direct API edit of generated refs. The former
+   >2 GB tree is a recoverable data parent, not a proven deployable
+   rollback site.
+4. After the approved mode is installed, existing DEV append and
+   Stable fill preparation should transform only newly rendered pages
+   when their captured published lane advertises the storage format.
+   Bind the representation to the existing bundle digest and history
+   lease. The trusted publish step rechecks archive authority, storage
+   format and lease; a stale bundle must be prepared again. Retain the
+   current static path until migration is explicitly activated, and
+   retain the independent current/History publication separation.
+   Qualify both lane update paths and conflicting asset handling.
+5. The deployment gate is a real successful GitHub-managed Pages
+   deployment at the exact candidate revision and live browser
+   verification, not the successful tree composition, upload or
+   refresh request. If synchronization still fails despite the lower
+   size, retain logs and assess file count before retrying. Bounded
+   compressed page packs are a measured-storage alternative, but
+   require separate browser/download design review; do not activate
+   speculative packing or repeatedly retry the same failed payload.
+
+No production activation, merge, or hosting refresh is authorized by
+this read-only rehearsal.

@@ -167,6 +167,7 @@ def test_history_workflow_has_single_commands_and_preserves_trust_boundaries():
         (root / ".github/workflows/history.yml").read_text(encoding="utf-8")
     )
     jobs = workflow["jobs"]
+    assert "issue/936-pages-footprint" not in json.dumps(workflow)
     assert workflow["permissions"] == {"contents": "read"}
     assert jobs["prepare"]["permissions"] == {"contents": "read"}
     assert jobs["publish"]["needs"] == "prepare"

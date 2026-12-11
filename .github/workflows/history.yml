@@ -30,7 +30,7 @@ on:
         options: [append, bootstrap, validate]
         default: append
       step:
-        description: Archived snapshot step for append, or shared-all, capacity-all, storage-all for read-only validation
+        description: Archived snapshot step for append, or shared-all, capacity-all, storage-all, storage-browser for read-only validation
         type: string
         required: false
 
@@ -186,10 +186,10 @@ jobs:
           path: build/history-append-preview/
           if-no-files-found: error
       - name: Prepare bounded original History browser sample
-        if: github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all')
         run: python -m forge_dev_tools.pages.history_original_sample --root . --site site --repository "$GITHUB_REPOSITORY" --loader site/tests/history_storage_loader.js --output build/history-original-sample
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all')
         with:
           name: history-original-reader-sample
           path: build/history-original-sample/
@@ -232,7 +232,7 @@ jobs:
           name: history-reader-proof
           path: build/history-reader-proof
       - uses: actions/download-artifact@v4
-        if: github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all')
         with:
           name: history-original-reader-sample
           path: build/history-original-sample
@@ -255,7 +255,7 @@ jobs:
       - name: Verify newly generated archive reader and exact download
         run: python site/tests/history_browser.py build/history-append-preview/public build/history-browser/append --storage --archive-report build/history-append-preview/report.json
       - name: Compare original and gzip history across both lanes
-        if: github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && (inputs.step == 'storage-browser' || inputs.step == 'storage-all')
         run: python site/tests/history_original_browser.py build/history-original-sample build/history-browser/original-comparison
       - uses: actions/upload-artifact@v4
         if: always()

@@ -173,9 +173,7 @@ def _entry(
         f'<main id="history-storage-entry" data-object="{html.escape(asset)}" '
         f'data-sha256="{digest}" data-bytes="{size}">'
         '<p id="history-storage-status" role="status">Loading History page...</p>'
-        "<p>JavaScript is required by this experimental reader.</p>"
-        + links
-        + "</main>"
+        "<p>JavaScript is required by this experimental reader.</p>" + links + "</main>"
         f'<script src="{html.escape(script)}" defer></script></body></html>\n'
     )
 
