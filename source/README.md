@@ -2,6 +2,8 @@
 
 A lightweight, kernel-less Python library for parametric CAD. Author PythonSCAD-style models with a backend-independent modeling API and execute them through external CAD backends. SolidCraft is the qualified backend; MitCAD is experimental. This project remains independent of production Forge (`scpf`).
 
+Project-owned CBPF source and documentation are available under the [MIT License](LICENSE). External CAD backends and third-party material retain their own license terms.
+
 ## Choose a qualified version
 
 The library uses the `cbpf` distribution, import and CLI. The stable
@@ -13,15 +15,26 @@ for the stable milestone, and [dev's current step](https://github.com/brainboxem
 for development. Do not infer the available features from a different
 revision. A published package release is a separate action.
 
-Install a qualified source revision (Python 3.12 or later). For example,
-the promoted S121 baseline has an immutable tag:
+Install the versioned release (Python 3.12 or later) from the
+[GitHub releases](https://github.com/brainboxemb/lib.py.cad.cbpf/releases).
+The v0.1.0 release uses Stable milestone S0137.
 
 ```sh
-python -m pip install 'git+https://github.com/brainboxemb/lib.py.cad.cbpf.git@snapshot/step0121'
+python -m pip install 'git+https://github.com/brainboxemb/lib.py.cad.cbpf.git@v0.1.0'
 ```
 
-Select the exact snapshot required by your project; the example is not
-a claim that S121 is always the latest version.
+Alternatively, download `cbpf-0.1.0-py3-none-any.whl` from the release,
+verify its SHA-256 checksum and install it with:
+
+```sh
+python -m pip install ./cbpf-0.1.0-py3-none-any.whl
+```
+
+The source distribution is available alongside the wheel. An external
+SolidCraft installation is required to generate SolidCraft models; the
+Python modeling package itself has no mandatory dependencies.
+Historical snapshot tags remain available for projects pinned to earlier
+milestones. Do not infer the available features from a different revision.
 
 ```python
 from cbpf import Box, Anchor

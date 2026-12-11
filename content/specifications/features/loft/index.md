@@ -23,9 +23,9 @@ with Sketch("Tip", offset=12) as tip:
 model = Loft([foot, tip], name="Frustum")
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/loft_frustum/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/loft_frustum/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/loft_frustum/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/loft_frustum/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/loft_frustum/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/loft_frustum/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/loft_frustum/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/loft_frustum/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/loft_frustum/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/loft_frustum/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/loft_frustum/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/loft_frustum/preview.png)
 
 ## Expected behavior
 
@@ -43,7 +43,7 @@ model = Loft([foot, tip], name="Frustum")
 
 Snapshot: **step0137**
 
-Qualified source: `269c2ba9fcc64a343ec54f6918c6a42934d9eee0`
+Qualified source: `8d0165964345185735d80102f9eea09f9621813c`
 
 Qualification: **passed**
 
@@ -105,10 +105,10 @@ model = Loft([foot, tip], name="Frustum")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/loft_frustum/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/loft_frustum/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/examples/loft_frustum/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/api-examples/features.loft/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/loft_frustum/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/loft_frustum/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/examples/loft_frustum/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/api-examples/features.loft/1.json)
 
 
 {{< /forge-details >}}
@@ -135,7 +135,7 @@ Realizes: [`SPEC-LOFT-APPLIED`](#spec-loft-applied)
 
 Snapshot: **step0137** · Qualification: **passed**
 
-Qualified source: `269c2ba9fcc64a343ec54f6918c6a42934d9eee0`
+Qualified source: `8d0165964345185735d80102f9eea09f9621813c`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -158,11 +158,11 @@ Verifies: [`SPEC-LOFT-SECTIONS`](#spec-loft-sections), [`BKS-SC-LOFT-NATIVE`](#b
 
 Owner: unit.legacy
 
-Test: **[TEST-LOFT-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/269c2ba9fcc64a343ec54f6918c6a42934d9eee0/tests/unit/test_loft.py#L14)**
+Test: **[TEST-LOFT-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8d0165964345185735d80102f9eea09f9621813c/tests/unit/test_loft.py#L14)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_loft.py::test_loft_consumes_both_roots_and_preserves_symbolic_sections | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/tests/unit.xml) |
+| tests/unit/test_loft.py::test_loft_consumes_both_roots_and_preserves_symbolic_sections | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -180,12 +180,12 @@ Verifies: [`SPEC-LOFT-APPLIED`](#spec-loft-applied), [`BKS-SC-LOFT-APPLIED`](#bk
 
 Owner: unit.legacy
 
-Test: **[TEST-LOFT-APPLIED-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/269c2ba9fcc64a343ec54f6918c6a42934d9eee0/tests/unit/test_loft.py#L44)**
+Test: **[TEST-LOFT-APPLIED-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8d0165964345185735d80102f9eea09f9621813c/tests/unit/test_loft.py#L44)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_loft.py::test_direct_loft_binds_exact_receiver&#91;cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/tests/unit.xml) |
-| tests/unit/test_loft.py::test_direct_loft_binds_exact_receiver&#91;join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/tests/unit.xml) |
+| tests/unit/test_loft.py::test_direct_loft_binds_exact_receiver&#91;cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/tests/unit.xml) |
+| tests/unit/test_loft.py::test_direct_loft_binds_exact_receiver&#91;join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -203,11 +203,11 @@ Verifies: [`SPEC-LOFT-INVALID`](#spec-loft-invalid)
 
 Owner: unit.legacy
 
-Test: **[TEST-LOFT-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/269c2ba9fcc64a343ec54f6918c6a42934d9eee0/tests/unit/test_loft.py#L61)**
+Test: **[TEST-LOFT-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8d0165964345185735d80102f9eea09f9621813c/tests/unit/test_loft.py#L61)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_loft.py::test_loft_rejects_ambiguous_sections | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/tests/unit.xml) |
+| tests/unit/test_loft.py::test_loft_rejects_ambiguous_sections | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -226,11 +226,11 @@ Verifies: `features.loft`, [`BKS-SC-LOFT-NATIVE`](#bks-sc-loft-native)
 
 Owner: integration.forge
 
-Test: **[TEST-SC-LOFT-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/269c2ba9fcc64a343ec54f6918c6a42934d9eee0/tests/integration/forge/test_loft_native.py#L16)**
+Test: **[TEST-SC-LOFT-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8d0165964345185735d80102f9eea09f9621813c/tests/integration/forge/test_loft_native.py#L16)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_loft_native.py::test_loft_documented_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_loft_native.py::test_loft_documented_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -249,11 +249,11 @@ Verifies: [`SPEC-LOFT-SECTIONS`](#spec-loft-sections), [`BKS-SC-LOFT-NATIVE`](#b
 
 Owner: integration.forge
 
-Test: **[TEST-SC-LOFT-SAVED-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/269c2ba9fcc64a343ec54f6918c6a42934d9eee0/tests/integration/forge/test_loft_native.py#L53)**
+Test: **[TEST-SC-LOFT-SAVED-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8d0165964345185735d80102f9eea09f9621813c/tests/integration/forge/test_loft_native.py#L53)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_loft_native.py::test_loft_saved_height_and_radius | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_loft_native.py::test_loft_saved_height_and_radius | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -274,11 +274,11 @@ Verifies: [`BKS-SC-LOFT-NATIVE`](#bks-sc-loft-native), [`BKS-SC-LOFT-APPLIED`](#
 
 Owner: native.legacy
 
-Test: **[TEST-SC-LOFT-HUB75-SEAM](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/269c2ba9fcc64a343ec54f6918c6a42934d9eee0/tests/native_legacy/test_hub75_seam_loft_native.py#L19)**
+Test: **[TEST-SC-LOFT-HUB75-SEAM](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8d0165964345185735d80102f9eea09f9621813c/tests/native_legacy/test_hub75_seam_loft_native.py#L19)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_hub75_seam_loft_native.py::test_hub75_exact_seam_loft_and_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/935c0a8e4bda8bae86fac9097eaa6a7e105af6d6/current/step0137/native-workers/worker-2/tests/backend.xml) |
+| tests/native_legacy/test_hub75_seam_loft_native.py::test_hub75_exact_seam_loft_and_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/71ce4dc3b5b04d6ff169f86a0ac85830ae0ebdc7/current/step0137/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
