@@ -195,7 +195,10 @@ def test_group_binds_supported_immediate_join():
         assert step.target == index - 1
         assert step.tool is None
         assert step.pattern_source
-        assert step.command.bind("Plate", None).to_dict()["params"]["operation"] == operation
+        assert (
+            step.command.bind("Plate", None).to_dict()["params"]["operation"]
+            == operation
+        )
     command = plan[-1].command
     assert isinstance(command, PatternCommand)
     assert plan[-1].target == 2
