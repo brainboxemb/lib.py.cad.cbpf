@@ -9,8 +9,22 @@ description: |
 
   **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
 
-  **Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
+  **Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges, or supply a sequence of distinct applied sources to repeat selected operations together in their original order. Each group source must create one feature on the same body.
+
+  **Omitting instances.** Use suppress to omit zero-based initial positions in ascending order along the authored direction. Alignment and reversal determine the original's index. For a centered five-instance row, suppress=[0, 4] leaves the middle three positions. The original cannot be omitted. Excluded steps remain excluded when restored after a saved count reduction. Pitch or angle edits can move the corresponding position. Duplicate and out-of-range indices are invalid.
+
+  **Limitations.** Arbitrary histories, copied bodies, composed multi-operation groups and body or sheet omission are not supported. Direct additive joins outside the documented rectangular cases and Boss patterns are not supported.
 usage:
+  - description: Repeat a hole along a row, leaving two empty positions.
+    code: |
+      from cbpf import Box, Hole
+
+      plate = Box(100, 80, 10)
+      hole = Hole(d=8).on(plate.top)
+      plate = plate + hole
+      model = plate.linear_pattern(
+          hole, count=5, spacing=18, alignment="center", suppress=[0, 4]
+      )
   - description: Repeat a previously applied cutter directly.
     code: |
       from cbpf import Box, Cylinder
@@ -29,13 +43,14 @@ usage:
       seed = Box(10, 6, 4)
       seed = seed.linear_pattern(count=count_count, spacing=pitch_mm, direction=Axis.X)
 parameters:
-  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Previously applied tool or operation result; omit to repeat the whole body.}
+  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None", default: null, description: "Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body."}
   - {name: count, type: "Scalar", kind: keyword-only, description: Number of instances including the original.}
   - {name: spacing, type: "Scalar", kind: keyword-only, description: Positive center-to-center pitch in mm.}
   - {name: direction, type: "Axis | Vector", kind: keyword-only, default: Axis.X, default_kind: symbol, description: Direction in the owning component.}
   - {name: alignment, type: "str", kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse direction.}
   - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
+  - {name: suppress, type: "list[int] | None", kind: keyword-only, default: null, description: Initial zero-based feature positions to omit.}
 returns: Shape
 return_description: Pattern result.
 examples:

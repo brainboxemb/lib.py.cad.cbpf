@@ -57,13 +57,83 @@ def test_new_selector_fails_closed_before_native_lowering(kind):
 @pytest.mark.parametrize("kind", ["fillet", "chamfer"])
 def test_modifier_source_is_identified_but_not_realized(kind):
     """Given: An exact edge modifier result selected by a neutral pattern.
-    When: Plan the rectangular feature pattern in the SolidCraft adapter.
+    When: Plan the earlier modifier after an intervening body move.
     Then: Reject unsupported realization before executing a CAD command.
     """
     base = ShapeIR(BoxIR(30, 20, 6))
     applied = ShapeIR(EdgeModifierIR(base, 1, Edges.VERTICAL, kind=kind))
+    receiver = ShapeIR(BodyMoveIR(applied, (1, 0, 0)))
     geometry = BodyPatternIR(
-        applied,
+        receiver,
+        "linear",
+        (2,),
+        (15,),
+        (1, 0, 0),
+        operation_ref=1,
+    )
+    assert geometry.feature_source() is applied
+    with pytest.raises(ForgeError) as caught:
+        ShapeTranslator().translate_shape(ShapeIR(geometry))
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert caught.value.phase == "backend_translation"
+
+
+@pytest.mark.verifies("VER-SOLPAT-GROUP-SCOPE", id="TEST-SOLPAT-GROUP-ADDITIVE-SCOPE")
+@pytest.mark.parametrize("kind", ["box", "linear-cylinder", "earlier-cylinder"])
+def test_group_cannot_bypass_additive_scope(kind):
+    """Given: A group containing a join outside the supported additive scope.
+    When: Plan the group together with a separate cut.
+    Then: Reject before executing a SolidCraft command.
+    """
+    base = ShapeIR(BoxIR(60, 40, 8))
+    cutter = ShapeIR(CylinderIR(2, 20), position=(-15, 0, 0))
+    cut = ShapeIR(BooleanIR(base, cutter, "cut"))
+    tool = ShapeIR(
+        BoxIR(3, 3, 8) if kind == "box" else CylinderIR(3, 5),
+        position=(0, 0, 5),
+    )
+    joined = ShapeIR(BooleanIR(cut, tool, "join"))
+    receiver = joined
+    refs = (1, 0)
+    if kind == "earlier-cylinder":
+        receiver = ShapeIR(EdgeModifierIR(joined, 0.5, Edges.VERTICAL))
+        refs = (2, 1)
+    if kind == "linear-cylinder":
+        pattern = BodyPatternIR(
+            receiver, "linear", (2,), (15,), (1, 0, 0), operation_refs=refs
+        )
+    else:
+        pattern = BodyPatternIR(
+            receiver,
+            "rectangular",
+            (2, 2),
+            (15, 10),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            operation_refs=refs,
+        )
+    with pytest.raises(ForgeError) as caught:
+        ShapeTranslator().translate_shape(ShapeIR(pattern))
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert caught.value.phase == "backend_translation"
+
+
+@pytest.mark.verifies("VER-SOLPAT-GROUP-SCOPE", id="TEST-SOLPAT-GROUP-COMPOSED-SCOPE")
+def test_group_rejects_multi_command_cut():
+    """Given: A composed cut followed by a separate modifier.
+    When: Plan both applied operations as one rectangular group.
+    Then: Reject the multi-command cut instead of expanding the group.
+    """
+    base = ShapeIR(BoxIR(60, 40, 8))
+    first = ShapeIR(CylinderIR(2, 20), position=(-15, 0, 0))
+    second = ShapeIR(CylinderIR(3, 5), position=(-15, 0, 3))
+    tool = ShapeIR(BooleanIR(first, second, "join"))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    receiver = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.VERTICAL))
+    pattern = BodyPatternIR(
+        receiver,
         "rectangular",
         (2, 2),
         (15, 10),
@@ -71,10 +141,9 @@ def test_modifier_source_is_identified_but_not_realized(kind):
         direction2=(0, 1, 0),
         alignment=("start", "start"),
         reversed=(False, False),
-        operation_ref=0,
+        operation_refs=(1, 0),
     )
-    assert geometry.feature_source() is applied
     with pytest.raises(ForgeError) as caught:
-        ShapeTranslator().translate_shape(ShapeIR(geometry))
+        ShapeTranslator().translate_shape(ShapeIR(pattern))
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
     assert caught.value.phase == "backend_translation"

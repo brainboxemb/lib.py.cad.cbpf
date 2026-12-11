@@ -1,14 +1,26 @@
-"""Shared eligibility policy for exact applied additive native pattern sources."""
+"""Eligibility policy for exact applied feature patterns."""
 
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.primitives3d import CylinderIR
-from cbpf.ir.shape import BodyPatternIR, BooleanIR, Face
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, Face, ShapeIR
 from cbpf.ir.sketch import SketchIR
+
+
+def is_immediate_feature_pattern(pattern: BodyPatternIR) -> bool:
+    """Recognize the supported exact immediate operation-reference subset."""
+    return pattern.feature_source() is pattern.source and (
+        isinstance(pattern.source.geometry, EdgeModifierIR)
+        or is_immediate_additive_pattern(pattern)
+    )
 
 
 def is_immediate_additive_pattern(pattern: BodyPatternIR) -> bool:
     """Recognize the qualified immediate rectangular additive native seed subset."""
-    selected = pattern.feature_source()
+    return is_eligible_additive_source(pattern, pattern.feature_source())
+
+
+def is_eligible_additive_source(pattern: BodyPatternIR, selected: ShapeIR) -> bool:
+    """Apply the existing additive restriction to each selected source."""
     applied = selected.geometry
     if (
         pattern.kind != "rectangular"

@@ -395,3 +395,31 @@ def test_dual_role_result_and_operand_remains_ambiguous():
     assert earliest is first
     with pytest.raises(ForgeError, match="exactly one applied cut"):
         resolve_applied(later, first, eligible=is_pattern_source)
+
+
+@pytest.mark.parametrize(
+    "selectors",
+    [
+        {"operation_refs": ()},
+        {"operation_refs": (0,)},
+        {"operation_refs": (0, 0)},
+        {"operation_refs": (True, 1)},
+        {"operation_refs": (-1, 0)},
+        {"operation_refs": (0, 2)},
+        {"operation_refs": (0, 1), "source_step": 0},
+        {"operation_refs": (0, 1), "operation_ref": 0},
+        {"operation_refs": (0, 1), "feature": "Bore"},
+    ],
+)
+def test_invalid_group_selectors(selectors):
+    """Given: Two applied operations on the same receiver.
+    When: Construct invalid group offsets or conflicting selectors.
+    Then: Reject the inconsistent intent before backend execution.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    cutter = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, cutter, "cut"))
+    modifier = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    with pytest.raises(ForgeError) as caught:
+        BodyPatternIR(modifier, "circular", (3,), (), (0, 0, 1), **selectors)
+    assert caught.value.code == "INVALID_FEATURE"

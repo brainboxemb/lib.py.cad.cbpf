@@ -7,6 +7,7 @@ from cbpf.backend.core.references import local_owner_orientation
 from cbpf.backend.solidcraft.commands import MoveCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
 from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
+from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
@@ -426,6 +427,10 @@ class ShapeTranslator:
                         and isinstance(step.command, HoleCommand)
                     )
                     or (
+                        isinstance(geometry, EdgeModifierIR)
+                        and isinstance(step.command, EdgeModifierCommand)
+                    )
+                    or (
                         isinstance(geometry, BooleanIR)
                         and getattr(step.command, "operation", None)
                         == geometry.operation
@@ -629,10 +634,11 @@ class _CopyPlan:
             self.names.add(shape.name)
         geometry = shape.geometry
         if isinstance(geometry, BodyPatternIR) and geometry.has_feature_source:
-            selected = id(geometry.feature_source())
-            self.pattern_sources.add(selected)
-            if geometry.feature is None:
-                self.direct_pattern_sources.add(selected)
+            for source in geometry.feature_sources():
+                selected = id(source)
+                self.pattern_sources.add(selected)
+                if geometry.feature is None:
+                    self.direct_pattern_sources.add(selected)
         if isinstance(geometry, BodyCopyIR):
             self.dependencies.setdefault(id(geometry.source), []).append(shape)
         # Relative placement has its own support scheduling; do not treat its

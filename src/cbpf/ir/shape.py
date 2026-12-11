@@ -67,6 +67,7 @@ from cbpf.ir.sheet_metal import (
     SheetPerforateIR,
 )
 from cbpf.ir.sketch import ContourIR, SketchIR
+from cbpf.ir.sketch_pattern import grid_origin_index, validate_grid_indices
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Edges, Faces, Plane, Vector
 from cbpf.shared.geometry.faces import CARDINAL_FACES
@@ -272,16 +273,30 @@ class ShapeIR:
         while True:
             if current.operation_name is not None:
                 names.append(current.operation_name)
+            elif (
+                isinstance(current.geometry, HoleIR)
+                and current.feature_name is not None
+                and not current.feature_suppressed
+            ):
+                names.append(current.feature_name)
             lineage = lineage_of(current)
             if lineage is None or lineage.continuity is Continuity.BOUNDARY:
                 return tuple(names)
-            # Named edge provenance retains its original stop at Boolean joins
-            # and patterns; native attached additive operations have no tool body.
-            if lineage.relation in (
-                Relation.CUT,
-                Relation.MODIFIER,
-                Relation.TRANSFORM,
-            ) or (lineage.relation is Relation.JOIN and not lineage.tools):
+            # A feature pattern retains the receiver, unlike a body pattern.
+            # The backend must still observe surviving exact generated faces.
+            if (
+                lineage.relation
+                in (
+                    Relation.CUT,
+                    Relation.MODIFIER,
+                    Relation.TRANSFORM,
+                )
+                or (lineage.relation is Relation.JOIN and not lineage.tools)
+                or (
+                    isinstance(current.geometry, BodyPatternIR)
+                    and current.geometry.has_feature_source
+                )
+            ):
                 current = lineage.receiver
             else:
                 return tuple(names)
@@ -897,7 +912,7 @@ class BodyRotateIR(SourceOperationIR):
 
 @dataclass(frozen=True)
 class BodyPatternIR(SourceOperationIR):
-    """Repeat one body or one exact applied operation in its history."""
+    """Repeat one body or exact applied operations in its history."""
 
     source: ShapeIR
     kind: Literal["linear", "rectangular", "circular", "path"]
@@ -912,13 +927,20 @@ class BodyPatternIR(SourceOperationIR):
     path: SketchIR | None = None
     source_step: int | None = None
     operation_ref: int | None = None
+    operation_refs: tuple[int, ...] | None = None
+    suppress: tuple[int | tuple[int, int], ...] = ()
 
     @property
     def has_feature_source(self) -> bool:
         """Distinguish a feature selector from a whole-body pattern."""
         return any(
             value is not None
-            for value in (self.feature, self.source_step, self.operation_ref)
+            for value in (
+                self.feature,
+                self.source_step,
+                self.operation_ref,
+                self.operation_refs,
+            )
         )
 
     def lineage(self) -> Lineage:
@@ -989,10 +1011,45 @@ class BodyPatternIR(SourceOperationIR):
                 "INVALID_SHAPE_PATTERN", "Unexpected path.", "model_definition"
             )
         if self.has_feature_source:
-            self.feature_source()
+            self.feature_sources()
+        if self.suppress:
+            self._validate_suppression(counts)
+        if self.operation_refs is not None:
+            object.__setattr__(
+                self, "operation_refs", tuple(sorted(self.operation_refs, reverse=True))
+            )
+
+    def feature_sources(self) -> tuple[ShapeIR, ...]:
+        """Resolve exact applied operations in timeline order."""
+        refs = self.operation_refs
+        if refs is None:
+            return (self.feature_source(),) if self.has_feature_source else ()
+        if (
+            any(
+                v is not None
+                for v in (self.feature, self.source_step, self.operation_ref)
+            )
+            or not isinstance(refs, tuple)
+            or len(refs) < 2
+            or any(type(v) is not int or v < 0 for v in refs)
+            or len(set(refs)) != len(refs)
+        ):
+            raise ForgeError(
+                "INVALID_FEATURE",
+                "Expected distinct applied operation selectors.",
+                "model_definition",
+            )
+        return tuple(
+            at_history_offset(self.source, ref, eligible=is_pattern_source)
+            for ref in sorted(refs, reverse=True)
+        )
 
     def feature_source(self) -> ShapeIR:
         """Resolve one exact operation from a legacy selector or spine offset."""
+        if self.operation_refs is not None:
+            raise ForgeError(
+                "INVALID_FEATURE", "Expected one applied source.", "model_definition"
+            )
         if self.operation_ref is not None:
             if self.feature is not None or self.source_step is not None:
                 raise ForgeError(
@@ -1040,9 +1097,64 @@ class BodyPatternIR(SourceOperationIR):
             result["source_step"] = self.source_step
         if self.operation_ref is not None:
             result["operation_ref"] = self.operation_ref
+        if self.operation_refs is not None:
+            result["operation_refs"] = list(self.operation_refs)
+        if self.suppress:
+            result["suppress"] = [
+                list(index) if isinstance(index, tuple) else index
+                for index in self.suppress
+            ]
         if self.path is not None:
             result["path"] = self.path.to_dict()
         return result
+
+    def suppression_grid(self) -> tuple[tuple[int, int], ...]:
+        """Represent omitted positions on a grid, using one row for other modes."""
+        if self.kind == "rectangular":
+            if any(not isinstance(index, tuple) for index in self.suppress):
+                raise self._invalid_suppression("Expected zero-based grid index pairs.")
+            return tuple(index for index in self.suppress if isinstance(index, tuple))
+        if any(type(index) is not int for index in self.suppress):
+            raise self._invalid_suppression("Expected zero-based integer indices.")
+        return tuple((index, 0) for index in self.suppress if isinstance(index, int))
+
+    def suppression_axes(self) -> tuple[tuple[str, str], tuple[bool, bool]]:
+        """Order initial positions by authored axis or path travel direction."""
+        if self.kind == "rectangular":
+            return (
+                (self.alignment[0], self.alignment[1]),
+                (self.reversed[0], self.reversed[1]),
+            )
+        if self.kind == "path":
+            return ("start", "start"), (False, False)
+        reverse = self.reversed[0]
+        if self.kind == "circular" and scalar_value(self.angle) < 0:
+            reverse = not reverse
+        return (self.alignment[0], "start"), (reverse, False)
+
+    def _validate_suppression(self, counts: list[float]) -> None:
+        """Validate initial positions independently of SolidCraft slot numbers."""
+        if not self.has_feature_source:
+            raise self._invalid_suppression(
+                "Instance suppression requires a feature pattern."
+            )
+        shape = (int(counts[0]), int(counts[1]) if len(counts) == 2 else 1)
+        indices = self.suppression_grid()
+        alignment, reversed_axes = self.suppression_axes()
+        try:
+            validate_grid_indices(indices, shape)
+        except ForgeError as error:
+            raise self._invalid_suppression(str(error)) from error
+        original = tuple(
+            grid_origin_index(n, align, reverse)
+            for n, align, reverse in zip(shape, alignment, reversed_axes, strict=True)
+        )
+        if original in indices:
+            raise self._invalid_suppression("The original seed cannot be suppressed.")
+
+    @staticmethod
+    def _invalid_suppression(message: str) -> ForgeError:
+        return ForgeError("INVALID_SHAPE_PATTERN", message, "model_definition")
 
 
 @dataclass(frozen=True)

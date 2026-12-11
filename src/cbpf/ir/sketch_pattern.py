@@ -188,6 +188,12 @@ def validate_grid_indices(
         raise _invalid("Repeated grid index.")
 
 
+def grid_origin_index(count: int, alignment: str, reversed: bool) -> int:
+    """Locate the original in ascending physical grid-index order."""
+    index = {"start": 0, "center": (count - 1) // 2, "end": count - 1}[alignment]
+    return count - 1 - index if reversed else index
+
+
 def _count(value: float | ScalarIR) -> int:
     result = _nonzero(value)
     if not 1 <= result <= 500 or not result.is_integer():
