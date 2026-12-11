@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from forge_dev_tools.pages.git_source import GitSource
-from forge_dev_tools.pages.prepare_checkout import archive_index_path, prepare_checkout
+from forge_dev_tools.pages.prepare_checkout import prepare_checkout
 from forge_dev_tools.pages.publish import publish
 
 
@@ -225,17 +225,6 @@ def test_current_inputs_leave_old_and_binary_evidence_unfetched(tmp_path):
     assert reader.read(evidence, "step0002/current.json") == (
         '{"new": "selected current evidence"}'
     )
-
-
-def test_archive_index_path_rejects_mixed_indices() -> None:
-    assert archive_index_path(set()) is None
-    with pytest.raises(ValueError, match="Mixed historical archive indices"):
-        archive_index_path(
-            {
-                "docs/dhf/history/snapshots.json",
-                "modules/archive/data/legacy-snapshots.json",
-            }
-        )
 
 
 @pytest.mark.parametrize(

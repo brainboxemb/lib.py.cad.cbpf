@@ -2,6 +2,7 @@
 
 import ast
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -64,6 +65,14 @@ def load_contract(step: Path) -> list[dict[str, Any]]:
         for example in op["examples"]:
             if ("code" in example) == ("file" in example):
                 raise ValueError(f"Example must have exactly one code or file: {path}")
+            if "catalog_category" in example:
+                category_id = example["catalog_category"]
+                if (
+                    "file" not in example
+                    or not isinstance(category_id, str)
+                    or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", category_id)
+                ):
+                    raise ValueError(f"Invalid example catalog category: {path}")
             if "file" in example:
                 source = (step / example["file"]).resolve()
                 if not source.is_relative_to((step / "examples").resolve()):

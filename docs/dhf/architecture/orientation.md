@@ -52,6 +52,7 @@ resolved against the reference and actual consumers before moving files.
 | [.github](../../../.github/) | Workflow triggers, job permissions and orchestration. Python modules perform the work. |
 | [site](../../../site/) | Hugo presentation and site tests; consumes existing documents and evidence. |
 | [AGENTS.md](../../../AGENTS.md), [README.md](../../../README.md) | Repository entry points. |
+| [CHANGELOG.md](../../../CHANGELOG.md) | External change summary for all numbered milestones; engineering history remains separate. |
 | [Model authoring](../model-authoring.md) | Controlled modeling guidance for users and agents. |
 | [Milestone design summary](../design-log.md) | Historical index input for the active milestone; not current architecture or agent instructions. |
 

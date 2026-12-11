@@ -116,3 +116,13 @@ link, assert that the disclosure opens, inspect the test source link and
 follow the reverse link to the specification. No new workflow, dependency,
 CAD run or preview architecture. Review the current-head checks before
 accepting this existing pilot.
+
+## Pages integration (2026-12-11)
+
+Change 0398 / PR #911 has integrated in DEV. Synchronize this existing
+pilot with the accepted Pages source tree; retain its input readers,
+dynamic preview variants, current route inventory and tests. Apply only
+the existing route-label and specification-navigation changes to the
+new content owners and the chapter partial. No new behavior or evidence
+claim. Obtain fresh exact-head qualification and browser review before
+integration.

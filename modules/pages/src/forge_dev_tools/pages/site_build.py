@@ -14,6 +14,11 @@ from pathlib import Path
 from time import perf_counter
 from urllib.parse import urlsplit
 
+from forge_dev_tools.pages.verification.search import (
+    audit_combined_site,
+    audit_independent_lane,
+)
+
 
 def main() -> None:
     """Stage both Hugo projects and assemble one verified publication tree."""
@@ -99,7 +104,7 @@ def render(
             flush=True,
         )
         _legacy_redirects(output, route)
-    audit(output, urlsplit(base).path)
+    audit_combined_site(output, urlsplit(base).path)
 
 
 def render_lane(
@@ -172,7 +177,7 @@ def render_lane(
             lane=lane,
         )
         audit_readers(data, output, base_path, lane=lane)
-    _audit_independent_lane(output, urlsplit(base).path, lane)
+    audit_independent_lane(output, urlsplit(base).path, lane)
 
 
 def _lane_configuration(project: Path, lane: str, content: Path) -> str:
@@ -211,39 +216,6 @@ def _lane_configuration(project: Path, lane: str, content: Path) -> str:
     tomllib.loads(text)
     config.write_text(text, encoding="utf-8")
     return base
-
-
-def _audit_independent_lane(output: Path, base_path: str, lane: str) -> None:
-    if not (output / "index.html").is_file():
-        raise ValueError("Missing generated lane landing page")
-    indexes = sorted(output.rglob("*search-data*.json"))
-    if lane == "test":
-        if indexes:
-            raise ValueError("Test evidence unexpectedly contains a search index")
-        return
-    if not indexes:
-        raise ValueError("Current lane search index is missing")
-    for path in indexes:
-        if path.parent != output:
-            raise ValueError(f"Search index outside current lane: {path}")
-        for key in json.loads(path.read_text(encoding="utf-8")):
-            route = urlsplit(key).path
-            if not route.startswith(base_path):
-                raise ValueError(f"Search route outside lane: {key}")
-            relative = route.removeprefix(base_path)
-            if (
-                set(relative.strip("/").split("/")).intersection(
-                    {
-                        "history",
-                        "steps",
-                        "pr",
-                        "test",
-                        "candidate-specification-preview",
-                    }
-                )
-                or not (output / relative / "index.html").is_file()
-            ):
-                raise ValueError(f"Invalid current lane search route: {key}")
 
 
 _HISTORY_MANIFEST = ".forge-history-build.json"
@@ -357,45 +329,6 @@ def _restore_history(
             shutil.rmtree(output)
         return False
     return True
-
-
-def audit(output: Path, base_path: str) -> None:
-    """Check that the actual search data never crosses the site boundary."""
-    required = (
-        "index.html",
-        "dev/index.html",
-        "pr/index.html",
-        "history/index.html",
-        "dev/history/index.html",
-        "steps/index.html",
-        "dev/steps/index.html",
-    )
-    for name in required:
-        if not (output / name).is_file():
-            raise ValueError(f"Missing generated page: {name}")
-    indexes = sorted(output.rglob("*search-data*.json"))
-    if not indexes:
-        raise ValueError("Current search index is missing")
-    for path in indexes:
-        if "history" in path.relative_to(output).parts:
-            raise ValueError(f"History unexpectedly contains a search index: {path}")
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(data, dict):
-            raise ValueError(f"Invalid search index: {path}")
-        for key in data:
-            route = urlsplit(key).path
-            if not route.startswith(base_path):
-                raise ValueError(f"Search route outside site: {key}")
-            relative = route.removeprefix(base_path)
-            parts = relative.strip("/").split("/")
-            if any(
-                part in ("history", "steps", "pr", "candidate-specification-preview")
-                for part in parts
-            ):
-                raise ValueError(f"Non-current search route: {key}")
-            if not (output / relative / "index.html").is_file():
-                raise ValueError(f"Search page is missing: {key}")
-        print(f"Current search: {len(data)} pages, {path.stat().st_size} bytes")
 
 
 def _stage(site: Path, project: Path, kind: str) -> Path:

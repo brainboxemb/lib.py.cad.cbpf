@@ -163,3 +163,38 @@ def test_history_append_retries_disjoint_current_publication(tmp_path, monkeypat
     assert not history_publish.publish_append(
         repo, new, "main", record, history_identity(repo, parent, "main")
     )
+
+
+def test_stable_backfill_preserves_later_step_and_other_lanes(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-q")
+    existing = tmp_path / "existing"
+    _output(existing, "step0137")
+    old = {"step0137": _record("step0137")}
+    (existing / "history/.forge-history-records.json").write_text(json.dumps(old))
+    for lane in ("dev", "test"):
+        (existing / lane).mkdir()
+        (existing / lane / "index.html").write_text(lane)
+    (existing / "index.html").write_text("stable current")
+    parent = stage(repo, existing, None, "published")
+    delta = tmp_path / "delta"
+    _output(delta, "step0126")
+    for route in ("history", "steps"):
+        folder = delta / route / "step0136"
+        folder.mkdir()
+        (folder / "index.html").write_text("new step")
+    additions = [_record("step0126"), _record("step0136")]
+    staged = stage(repo, delta, None, "missing steps")
+    combined = history_publish.compose_stable_fill(repo, parent, staged, additions)
+    for path in ("history/step0137", "steps/step0137", "index.html", "dev", "test"):
+        assert _git(repo, "rev-parse", f"{combined}:{path}") == _git(
+            repo, "rev-parse", f"{parent}:{path}"
+        )
+    after = history_publish.read_history_records(repo, combined, "main")
+    assert set(after) == {"step0126", "step0136", "step0137"}
+    assert after["step0137"] == old["step0137"]
+    assert (
+        history_publish.compose_stable_fill(repo, combined, staged, additions)
+        == combined
+    )

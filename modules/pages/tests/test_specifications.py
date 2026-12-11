@@ -12,8 +12,8 @@ from forge_dev_tools.documentation import generate
 from forge_dev_tools.modeling_api import load_contract, specification_api_ids
 from forge_dev_tools.modeling_render import render_reference
 from forge_dev_tools.pages import specification_preview
-from forge_dev_tools.pages.api_pages import write_modeling_pages
-from forge_dev_tools.pages.generator import SiteGenerator
+from forge_dev_tools.pages.content.api_pages import write_modeling_pages
+from forge_dev_tools.pages.content.generator import SiteGenerator
 from forge_dev_tools.pages.git_source import GitSource
 from forge_dev_tools.pages.specification_preview import render_preview
 from forge_dev_tools.specifications import generate_specifications, load_specifications
@@ -252,7 +252,7 @@ def test_pages_never_substitute_other_step_specifications(
     reader = GitSource(tmp_path)
     monkeypatch.setattr(reader, "read", lambda ref, path: artifacts[path])
     generator = SiteGenerator(reader, "owner/repo")
-    data = generator._modeling_data(
+    data = generator._modeling.read(
         build, step, set(artifacts), head=None, candidate=True
     )
     assert data is not None
@@ -260,9 +260,9 @@ def test_pages_never_substitute_other_step_specifications(
     path = f"{prefix}specifications.json"
     artifacts[path] = json.dumps({"schema": 1, "step": "step0085", "families": []})
     with pytest.raises(ValueError, match="Invalid specification evidence metadata"):
-        generator._modeling_data(build, step, set(artifacts), head=None, candidate=True)
+        generator._modeling.read(build, step, set(artifacts), head=None, candidate=True)
     artifacts[path] = json.dumps({"schema": 1, "step": step, "families": []})
-    data = generator._modeling_data(
+    data = generator._modeling.read(
         build, step, set(artifacts), head=None, candidate=True
     )
     assert data is not None
@@ -270,7 +270,16 @@ def test_pages_never_substitute_other_step_specifications(
     assert data["specifications"]["step"] == step
 
 
-def test_candidate_preview_uses_only_exact_evidence(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "names",
+    [
+        ("preview-zeta.png",),
+        ("preview-medium.png", "preview-small.png", "preview-alpha.png"),
+    ],
+)
+def test_candidate_preview_uses_only_exact_evidence(
+    tmp_path: Path, names: tuple[str, ...]
+) -> None:
     evidence = tmp_path / "evidence"
     docs = evidence / "docs"
     generate(ROOT, docs)
@@ -301,14 +310,18 @@ def test_candidate_preview_uses_only_exact_evidence(tmp_path: Path) -> None:
     )
     variants = evidence / "examples/configured_body"
     variants.mkdir(parents=True)
-    for name in ("preview-medium.png", "preview-small.png"):
+    for name in names:
         (variants / name).write_bytes(png)
+    (variants / "preview-invalid.png").write_bytes(b"not a PNG")
     out = tmp_path / "preview"
     render_preview(ROOT, out, source, "owner/repo", evidence=evidence, run_id=123)
     config = out / "specifications/features/configuration"
-    assert (config / "preview-medium.png").read_bytes() == png
-    assert (config / "preview-small.png").read_bytes() == png
-    assert "forge-variant-previews" in (config / "index.md").read_text()
+    page_text = (config / "index.md").read_text()
+    assert "forge-variant-previews" in page_text
+    for name in names:
+        assert (config / name).read_bytes() == png
+        assert name in page_text
+    assert not (config / "preview-invalid.png").exists()
     page = out / "specifications/primitives3d/box/index.md"
     rendered = page.read_text(encoding="utf-8")
     assert "TEST-BOX-NATIVE-GEOMETRY" in rendered
@@ -325,9 +338,8 @@ def test_candidate_preview_uses_only_exact_evidence(tmp_path: Path) -> None:
     assert "| passed |" not in rendered
     assert "no executed test evidence" in rendered
     assert "actions/runs/123" not in (stale / "_index.md").read_text(encoding="utf-8")
-    assert not (
-        stale / "specifications/features/configuration/preview-medium.png"
-    ).exists()
+    for name in names:
+        assert not (stale / "specifications/features/configuration" / name).exists()
 
 
 def test_shell_and_hole_pages_use_existing_api_and_geometry(
@@ -464,3 +476,44 @@ def test_agent_preview_reuses_the_written_bundle(tmp_path, monkeypatch):
     )
     specification_preview.main()
     assert calls == ["bundle", "website"]
+
+
+def test_candidate_captures_follow_arbitrary_family_and_source(tmp_path: Path) -> None:
+    evidence = tmp_path / "evidence"
+    output = tmp_path / "preview"
+    source = evidence / "examples/other_model"
+    source.mkdir(parents=True)
+    (source / "preview-larger.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    (source / "preview-smaller.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    (source / "preview.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    (source / "preview-invalid.png").write_bytes(b"invalid")
+    (source / "nested").mkdir()
+    (source / "nested/preview-other.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    filename = "examples/other_model/model.py"
+    first: dict[str, Any] = {"file": filename}
+    duplicate: dict[str, Any] = {"file": filename}
+    unrelated: dict[str, Any] = {"file": "examples/unrelated/model.py"}
+    data = {
+        "operations": [
+            {"id": "test.first", "examples": [unrelated]},
+            {"id": "test.second", "examples": [first]},
+            {"id": "test.third", "examples": [duplicate]},
+        ],
+        "specifications": {
+            "families": [
+                {
+                    "key": "other-family/size",
+                    "api": ["test.first", "test.second"],
+                    "guide": {"example_api": "test.second"},
+                }
+            ]
+        },
+    }
+    specification_preview._copy_example_previews(data, evidence, output)
+    bundle = "specifications/other-family/size"
+    expected = ["preview-larger.png", "preview-smaller.png"]
+    assert sorted(path.name for path in (output / bundle).iterdir()) == expected
+    for example in (first, duplicate):
+        assert example["variant_previews"] == expected
+        assert example["variant_preview_bundle"] == bundle
+    assert "variant_previews" not in unrelated
