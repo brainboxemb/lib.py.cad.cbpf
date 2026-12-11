@@ -137,7 +137,9 @@ model.with_drawing(
                         assert tangent is None
 
                 (front,) = [view for view in sheet["views"] if view["kind"] == "base"]
-                (iso,) = [view for view in sheet["views"] if view["kind"] == "pictorial"]
+                (iso,) = [
+                    view for view in sheet["views"] if view["kind"] == "pictorial"
+                ]
                 assert iso["parent"] == front["id"]
                 iso_view = native_query(
                     backend, "drawing.view.inspect", {"view": iso["id"]}
