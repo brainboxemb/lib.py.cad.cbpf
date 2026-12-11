@@ -15,10 +15,12 @@ and API of the step in which they appear.
 ## [Unreleased]
 
 - Fixed curved-slot width after parameter-driven radius edits. Straight-slot
-  defining points can change direction independently when both depend on
-  parameters, with the original three size conventions and width retained.
-  Mixed fixed and editable points still require a shared horizontal or
-  vertical coordinate.
+  defining points can change direction independently, including mixed fixed
+  and editable points, with the three size conventions and width retained.
+- Regular polygons support parameter-driven center coordinates while retaining
+  their size convention and orientation after saved edits.
+- Standard drawing views inherit the selected front occurrence without a
+  redundant isometric source assignment.
 
 - SolidCraft runtime candidate upgraded to 0.61.0. Existing modeling signatures are retained.
   New full drawing title blocks include the units; a standard isometric

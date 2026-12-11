@@ -108,7 +108,7 @@ Writing and acceptance rules: [API writing standard](../dhf/architecture/documen
 | A03a | Common body facade ownership (#833) | Change 0373; candidate implementation and qualification pending. Source structure #809 remains planned; the maintainer prioritized consumer #840 as S137. |
 | S137 | Positioned sketch revolution (#840) | Accepted #898 at `5d128adc`; permanent primary evidence `5485490b` passed (227.0 s, SolidCraft phase 151.2 s); `snapshot/step0137` at `a85f37be` matches the accepted source tree. [Change 0397](../dhf/changes/0397-s137-positioned-sketch-revolve.md). Catalog consumer acceptance independent. |
 | Deferred | Feature patterns | Qualify individual modifiers, then dependent operation sets if supported; retain existing cases. |
-| S138 | SolidCraft 0.61.0 compatibility (#930) | Approved; baseline qualified, backend adaptation in progress. [Change 0401](../dhf/changes/0401-s138-solidcraft-061.md). |
+| S138 | SolidCraft 0.61.0 compatibility (#930) | Runtime baseline and focused backend adaptation qualified; full current-base qualification and owner integration remain. [Change 0401](../dhf/changes/0401-s138-solidcraft-061.md). |
 | S139 (proposed) | Geometric references and selection | Unify exact cut, join and modifier lineage and face scope without coordinate fallback. |
 | S140 (proposed) | Edge modifiers and composition | Verify connected groups, operation identity, replay and performance where grouping is required. |
 | S141 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |

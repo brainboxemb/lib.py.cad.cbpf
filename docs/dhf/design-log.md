@@ -41,3 +41,10 @@ archive acceptance remain separate gates. See Change 0401 for exact runs
 and comparison limits. Ready 48762973919 is an intermediate checkpoint
 (2,964 cases and 26 composition rows); backend work continues in draft.
 Independent test-track integrations need not wait for S138.
+
+Focused backend qualification now covers curved-slot width, all 18 straight-slot
+saved-edit combinations, 12 polygon saved-edit combinations, drawing occurrence
+inheritance and mixed cm/mm parameter batches. The 89 selected CAD cases in
+48776058933 passed with the eight affected module jobs. Exact PNG comparison
+retains both drawing exports. Public API signatures remain unchanged. The full
+current-base qualification is still required before acceptance.
