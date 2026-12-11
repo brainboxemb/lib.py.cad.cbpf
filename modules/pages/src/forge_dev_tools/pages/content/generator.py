@@ -4,7 +4,6 @@ import json
 import posixpath
 import re
 from pathlib import Path
-from typing import Any
 from urllib.parse import quote
 
 from forge_dev_tools.agent_bundle import guide_records
@@ -690,10 +689,10 @@ class SiteGenerator:
             if build
             else {}
         )
-        source_prefix = f"{source_prefix(step, files)}examples/"
+        examples_prefix = f"{source_prefix(step, files)}examples/"
         for path in sorted(files) if source else []:
-            if path.startswith(source_prefix) and path.endswith("/model.py"):
-                relative = path.removeprefix(source_prefix)
+            if path.startswith(examples_prefix) and path.endswith("/model.py"):
+                relative = path.removeprefix(examples_prefix)
                 case = cases.get(
                     f"examples/{relative}",
                     relative.removesuffix("model.py").rstrip("/"),
@@ -710,7 +709,7 @@ class SiteGenerator:
             models,
             key=lambda name: (
                 "preview.png" not in models[name],
-                sources.get(name) != f"{source_prefix}model.py",
+                sources.get(name) != f"{examples_prefix}model.py",
                 name,
             ),
         ):
