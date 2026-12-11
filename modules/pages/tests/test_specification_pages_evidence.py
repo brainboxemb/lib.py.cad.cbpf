@@ -96,7 +96,9 @@ def test_compact_history_links_to_exact_definitions_and_examples(
     cheatsheet = (compact / "cheatsheet/index.md").read_text()
     assert "## Examples" in cheatsheet
     assert "../api/features/#features-shell" in cheatsheet
-    assert len(cheatsheet) < len((full / "cheatsheet/index.md").read_text())
+    assert "```python" not in cheatsheet
+    assert "body.shell(2)" in detail
+    assert "```python" in (full / "cheatsheet/index.md").read_text()
 
 
 def test_missing_old_evidence_and_stale_results_do_not_appear_as_passed(

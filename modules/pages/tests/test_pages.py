@@ -470,8 +470,23 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
     assert "[Read type details](geometry/vector/#geometry-vector)" in root_text
     assert "Cylinder(axis=Axis.Z)" not in root_text
     assert historical_root.stat().st_size < (api / "_index.md").stat().st_size
-    for route in full_routes - {Path("api/_index.md")}:
+    compact_indexes = {
+        Path("api/_index.md"),
+        Path("api/geometry/_index.md"),
+        Path("cheatsheet/index.md"),
+    }
+    for route in full_routes - compact_indexes:
         assert (historical / route).read_bytes() == (api.parent / route).read_bytes()
+    geometry_index = (historical / "api/geometry/_index.md").read_text()
+    assert "### Axis {#geometry-axis}" in geometry_index
+    assert "### Vector {#geometry-vector}" in geometry_index
+    assert "(axis/#geometry-axis)" in geometry_index
+    assert "(vector/#geometry-vector)" in geometry_index
+    cheat = (historical / "cheatsheet/index.md").read_text()
+    assert "[Cylinder](../api/primitives/#primitives-cylinder)" in cheat
+    assert "[Axis](../api/geometry/axis/#geometry-axis)" in cheat
+    assert "## Examples" in cheat
+    assert "```python" not in cheat
 
 
 def test_historical_tree_qualification(tmp_path: Path) -> None:

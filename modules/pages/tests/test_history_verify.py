@@ -3,7 +3,6 @@
 import pytest
 
 from forge_dev_tools.pages.git_source import GitSource
-
 from forge_dev_tools.pages.history_verify import (
     _legacy_inputs,
     _legacy_source_only,
