@@ -895,10 +895,10 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.sketch",
             "cbpf.backend.solidcraft.translators.parameters",
             "cbpf.backend.solidcraft.translators.primitives2d.primitive",
+            "cbpf.ir.parameter",
             "cbpf.ir.scalar",
             "cbpf.ir.sketch",
             "math",
-            "cbpf.shared.diagnostics",
         },
         "frontend/primitives2d/rectangle.py": {
             "cbpf.frontend.parameters",

@@ -3,13 +3,14 @@ verifications:
     verifies: [BKS-SC-POLYGON-CENTER-EDIT]
     owner: integration.backend
     method: >-
-      Extrude a hexagon by 5 mm using each size convention with a fixed
-      or parameter-driven size of 13 mm. Save, reopen, change center
-      coordinates from (-8, 12) to (5, -3), and change the parameter-driven
-      size to 16 mm.
+      Extrude four-, six- and eight-sided polygons by 5 mm using each size
+      convention with a fixed or parameter-driven size of 13 mm. Save,
+      reopen, edit both center coordinates for the hexagon, or the X or Y
+      coordinate for the other polygons, and change a parameter-driven size
+      to 16 mm.
     criteria:
-      - Six measured vertices and two construction circles agree with the analytic geometry at every edit.
+      - All measured vertices and two construction circles agree with the analytic geometry at every edit.
       - The sketch retains zero degrees of freedom and the positive-Y flat remains horizontal.
       - Boundary and construction identities remain unchanged.
-      - The closed body's volume and bounds agree with the analytic hexagon and extrusion depth.
+      - The closed body's volume and bounds agree with the analytic regular polygon and extrusion depth.
       - Only the authored parameters appear in the user table; edits report no errors.

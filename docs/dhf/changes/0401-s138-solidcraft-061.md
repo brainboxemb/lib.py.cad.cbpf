@@ -218,3 +218,12 @@ Check zero remaining sketch freedom, all original geometry assertions and
 stable identities. Verify mixed constant/parameter center coordinates and
 multiple even side counts before removing the API's previous placement
 limitation. No new public signature or numerical tolerance changes.
+
+Run 48773834017 stopped at formatting after the shared alignment command
+rename; 48774027558 stopped at the explicit architecture import check.
+The regular polygon translator needs the same backend-neutral reference
+walker as the slot translator. Record that single allowed dependency and
+remove its obsolete diagnostic dependency; no broader architecture
+permission. Extend the new, not-yet-accepted polygon test matrix to four,
+six and eight sides with mixed and fully parameter-driven centers. Keep
+the original analytic hexagon checks and tolerance as the six-sided case.
