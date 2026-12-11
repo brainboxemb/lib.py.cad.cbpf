@@ -57,20 +57,17 @@ def test_new_selector_fails_closed_before_native_lowering(kind):
 @pytest.mark.parametrize("kind", ["fillet", "chamfer"])
 def test_modifier_source_is_identified_but_not_realized(kind):
     """Given: An exact edge modifier result selected by a neutral pattern.
-    When: Plan the rectangular feature pattern in the SolidCraft adapter.
+    When: Plan an unqualified linear feature pattern in the SolidCraft adapter.
     Then: Reject unsupported realization before executing a CAD command.
     """
     base = ShapeIR(BoxIR(30, 20, 6))
     applied = ShapeIR(EdgeModifierIR(base, 1, Edges.VERTICAL, kind=kind))
     geometry = BodyPatternIR(
         applied,
-        "rectangular",
-        (2, 2),
-        (15, 10),
+        "linear",
+        (2,),
+        (15,),
         (1, 0, 0),
-        direction2=(0, 1, 0),
-        alignment=("start", "start"),
-        reversed=(False, False),
         operation_ref=0,
     )
     assert geometry.feature_source() is applied
