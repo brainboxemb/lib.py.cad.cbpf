@@ -169,9 +169,7 @@ def test_real_hugo_compact_history_api_preserves_fragments(tmp_path):
         )
         write_modeling_pages(folder, data, compact_history_index=compact)
         build = scratch / "render"
-        history_render.render_append(
-            site, projection, build, "dev", {}, _record(step)
-        )
+        history_render.render_append(site, projection, build, "dev", {}, _record(step))
         outputs.append(build / "public/history" / step)
 
     full, compact = outputs
@@ -195,6 +193,7 @@ def test_real_hugo_compact_history_api_preserves_fragments(tmp_path):
     assert "b" * 40 in html and "passed" in html
     assert "Box(length=10)" not in html
     assert compact_root.stat().st_size < full_root.stat().st_size
-    assert 'href="../api/#primitives-box"' in (
-        compact / "cheatsheet/index.html"
-    ).read_text()
+    assert (
+        'href="../api/#primitives-box"'
+        in (compact / "cheatsheet/index.html").read_text()
+    )
