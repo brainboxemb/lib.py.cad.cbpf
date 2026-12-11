@@ -58,6 +58,49 @@ def prefetch_evidence_text(
     )
 
 
+def prefetch_source_text(repo: Path, source: str, step: str) -> int:
+    """Fetch only immutable source text consumed by a historical projection."""
+    if not _SHA.fullmatch(source) or not re.fullmatch(r"step[0-9]{4}", step):
+        raise ValueError("Invalid history source selection")
+    raw = subprocess.check_output(["git", "ls-tree", "-r", "-z", source], cwd=repo)
+    entries = {}
+    for entry in raw.split(b"\0"):
+        if not entry:
+            continue
+        header, name = entry.split(b"\t", 1)
+        mode, kind, sha = header.decode().split()
+        path = name.decode("utf-8")
+        if mode == "100644" and kind == "blob" and _SHA.fullmatch(sha):
+            entries[path] = sha
+    prefix = step + "/" if any(path.startswith(step + "/") for path in entries) else ""
+    documents = {
+        prefix + name
+        for name in (
+            "README.md",
+            "design-log.md",
+            "model-authoring.md",
+            "docs/dhf/design-log.md",
+            "docs/dhf/model-authoring.md",
+            "docs/dhf/requirements/README.md",
+        )
+    }
+    documents.update(("step.txt", "ci.yml"))
+    identities = sorted(
+        {
+            sha
+            for path, sha in entries.items()
+            if path in documents
+            or (
+                path.startswith(prefix + "examples/") and path.endswith("/model.py")
+            )
+        }
+    )
+    fetched = 0
+    for start in range(0, len(identities), 256):
+        fetched += prefetch_blobs(repo, identities[start : start + 256])
+    return fetched
+
+
 def prefetch_blobs(repo: Path, identities: list[str]) -> int:
     """Fetch missing selected blobs in one batch and return their count."""
     if not identities or any(not _SHA.fullmatch(sha) for sha in identities):

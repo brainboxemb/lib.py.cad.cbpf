@@ -202,7 +202,9 @@ def test_real_hugo_compact_history_api_preserves_fragments(tmp_path):
     geometry = (compact / "api/geometry/index.html").read_text()
     assert 'id="geometry-axis"' in geometry
     assert 'href="axis/#geometry-axis"' in geometry
-    assert 'id="geometry-axis"' in (compact / "api/geometry/axis/index.html").read_text()
+    assert (
+        'id="geometry-axis"' in (compact / "api/geometry/axis/index.html").read_text()
+    )
 
 
 @pytest.mark.skipif(

@@ -21,6 +21,7 @@ from forge_dev_tools.pages.history_render import _render_steps
 from forge_dev_tools.pages.history_update import resolve_accepted
 from forge_dev_tools.pages.history_verify import (
     _compare_legacy_routes,
+    _preserve_authoring_coverage,
     _write_render_proof,
     verify_legacy_history,
     verify_source_only_history,
@@ -323,9 +324,17 @@ def _prove_record(
         generated = json.loads((projection / "record.json").read_text(encoding="utf-8"))
     if generated != record:
         raise ValueError("Compact projection changed the accepted record")
+    prefix = ("dev/" if lane == "dev" else "") + f"history/{step}/"
+    projection = _preserve_authoring_coverage(
+        GitSource(repo),
+        published,
+        prefix,
+        projection,
+        scratch / "coverage-projection",
+        step,
+    )
     build = scratch / "render"
     _render_steps(site, projection, build, lane, records, {step})
-    prefix = ("dev/" if lane == "dev" else "") + f"history/{step}/"
     before, after, count = _compare_legacy_routes(
         GitSource(repo), published, prefix, build / "public/history" / step
     )

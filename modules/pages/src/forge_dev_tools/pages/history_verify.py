@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import tomllib
 from collections import Counter
@@ -14,7 +15,11 @@ from urllib.parse import unquote, urlsplit
 from forge_dev_tools.archive import INVESTIGATIONS, PARKED_STEPS
 from forge_dev_tools.pages.content.generator import SiteGenerator
 from forge_dev_tools.pages.content.markdown import table_cell
-from forge_dev_tools.pages.evidence_fetch import evidence_blobs, prefetch_blobs
+from forge_dev_tools.pages.evidence_fetch import (
+    evidence_blobs,
+    prefetch_blobs,
+    prefetch_source_text,
+)
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs, stage
 from forge_dev_tools.pages.git_source import GitSource, blob_link, source_prefix
 from forge_dev_tools.pages.history.records import investigation_row
@@ -287,6 +292,7 @@ def verify_legacy_history(
         )
     if any(reader.revision(sha) != sha for sha in (source, evidence)):
         raise ValueError("Published legacy input unavailable")
+    prefetch_source_text(repo, source, step)
     prefetch_step_evidence(repo, evidence, step)
     artifacts = set(evidence_blobs(repo, evidence, step))
     manifest = json.loads(reader.read(evidence, f"{step}/manifest.json"))
@@ -313,6 +319,9 @@ def verify_legacy_history(
     )
     if row != record["row"]:
         raise ValueError("Compact legacy projection changed the qualification row")
+    projection = _preserve_authoring_coverage(
+        reader, parent, prefix, projection, scratch / "coverage-projection", step
+    )
     build = scratch / "render"
     _render_steps(site, projection, build, lane, records, {step})
     folder = build / "public/history" / step
@@ -384,6 +393,7 @@ def verify_source_only_history(
         or inputs.step_source(head, step) != source
     ):
         raise ValueError("Published source-only step identity differs")
+    prefetch_source_text(repo, source, step)
     projection = scratch / "projection"
     row = SiteGenerator(reader, repository)._step(
         step,
@@ -403,6 +413,9 @@ def verify_source_only_history(
     text = page.read_text(encoding="utf-8")
     page.write_text(
         _retain_legacy_root_title(original, text, source_url), encoding="utf-8"
+    )
+    projection = _preserve_authoring_coverage(
+        reader, parent, prefix, projection, scratch / "coverage-projection", step
     )
     build = scratch / "render"
     _render_steps(site, projection, build, lane, records, {step})
@@ -767,6 +780,35 @@ def _shared_detail_reason(stable: str, development: str, base: str) -> str | Non
     if pages[1].ids.keys() - pages[0].ids.keys():
         return "Stable fragments missing"
     return None
+
+
+def _preserve_authoring_coverage(
+    reader: GitSource,
+    published: str,
+    prefix: str,
+    projection: Path,
+    destination: Path,
+    step: str,
+) -> Path:
+    """Do not introduce a guide that the exact original lane did not publish."""
+    root = projection / "content" / step
+    guide = root / "model-authoring"
+    if not guide.exists() or reader.tree(published, prefix + "model-authoring"):
+        return projection
+    if {path.relative_to(guide).as_posix() for path in guide.rglob("*")} != {
+        "index.md"
+    }:
+        raise ValueError("Unexpected authoring projection inventory")
+    overview = root / "_index.md"
+    text = overview.read_text(encoding="utf-8")
+    link = "- [Model Authoring Guide](model-authoring/)\n"
+    if text.count(link) != 1:
+        raise ValueError("Expected generated authoring guide overview link")
+    shutil.copytree(projection, destination)
+    target = destination / "content" / step
+    shutil.rmtree(target / "model-authoring")
+    (target / "_index.md").write_text(text.replace(link, ""), encoding="utf-8")
+    return destination
 
 
 def _compare_legacy_routes(

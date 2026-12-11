@@ -2,9 +2,12 @@
 
 import pytest
 
+from forge_dev_tools.pages.git_source import GitSource
+
 from forge_dev_tools.pages.history_verify import (
     _legacy_inputs,
     _legacy_source_only,
+    _preserve_authoring_coverage,
     _retain_legacy_root_title,
     _shared_candidates,
     _shared_detail_reason,
@@ -139,3 +142,35 @@ def test_legacy_root_title_requires_exact_source_link():
     assert _retain_legacy_root_title(original, markdown, url + "-other") == markdown
     with pytest.raises(ValueError, match="source link differs"):
         _retain_legacy_root_title(original, "Other source", url)
+
+
+def test_authoring_coverage_retains_old_lane_inventory(tmp_path, monkeypatch):
+    projection = tmp_path / "projection"
+    step = "step0137"
+    folder = projection / "content" / step
+    (folder / "model-authoring").mkdir(parents=True)
+    (folder / "model-authoring/index.md").write_text("Original guide")
+    overview = folder / "_index.md"
+    link = "- [Model Authoring Guide](model-authoring/)\n"
+    overview.write_text("Overview\n" + link + "Other links\n")
+    reader = GitSource(tmp_path)
+    monkeypatch.setattr(reader, "tree", lambda *args: None)
+    destination = tmp_path / "lane"
+    assert (
+        _preserve_authoring_coverage(
+            reader, _SOURCE, f"dev/history/{step}/", projection, destination, step
+        )
+        == destination
+    )
+    result = destination / "content" / step
+    assert not (result / "model-authoring").exists()
+    assert (result / "_index.md").read_text() == "Overview\nOther links\n"
+    assert overview.read_text() == "Overview\n" + link + "Other links\n"
+    assert (folder / "model-authoring/index.md").is_file()
+    monkeypatch.setattr(reader, "tree", lambda *args: _EVIDENCE)
+    assert (
+        _preserve_authoring_coverage(
+            reader, _SOURCE, f"history/{step}/", projection, tmp_path / "stable", step
+        )
+        == projection
+    )
