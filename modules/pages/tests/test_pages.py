@@ -416,9 +416,7 @@ def test_geometry_pages_from_dev_evidence(tmp_path: Path) -> None:
     assert "Cylinder(axis=Axis.Z)" not in root_text
     assert historical_root.stat().st_size < (api / "_index.md").stat().st_size
     for route in full_routes - {Path("api/_index.md")}:
-        assert (historical / route).read_bytes() == (
-            api.parent / route
-        ).read_bytes()
+        assert (historical / route).read_bytes() == (api.parent / route).read_bytes()
 
 
 def test_historical_tree_qualification(tmp_path: Path) -> None:
