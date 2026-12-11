@@ -91,7 +91,9 @@ def test_baseline_index_requires_exact_identity(tmp_path, monkeypatch, matching_
     assert data is not None
     observed = data["accepted_baseline"]
     assert observed["manifest_link"] == f"{URL}/{BUILD}/{ROOT}/manifest.json"
-    assert observed["verification_link"] == f"{URL}/{BUILD}/{ROOT}/tests/verification.json"
+    assert (
+        observed["verification_link"] == f"{URL}/{BUILD}/{ROOT}/tests/verification.json"
+    )
     if matching_index:
         assert observed["index_link"] == f"{URL}/{BUILD}/agent/evidence/index.json"
     else:

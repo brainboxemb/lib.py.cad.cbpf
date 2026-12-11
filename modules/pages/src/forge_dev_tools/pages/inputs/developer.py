@@ -35,13 +35,13 @@ def read_developer_data(
         developer["accepted_baseline"] = {
             **baseline,
             "manifest_link": blob_link(repository_url, build, baseline["manifest"]),
-            "verification_link": blob_link(repository_url, build, baseline["verification"]),
+            "verification_link": blob_link(
+                repository_url, build, baseline["verification"]
+            ),
         }
         if "agent/evidence/index.json" in evidence:
             published = json.loads(source.read(build, "agent/evidence/index.json"))
-            if all(
-                published.get(key) == value for key, value in baseline.items()
-            ):
+            if all(published.get(key) == value for key, value in baseline.items()):
                 developer["accepted_baseline"]["index_link"] = blob_link(
                     repository_url, build, "agent/evidence/index.json"
                 )
@@ -49,9 +49,7 @@ def read_developer_data(
         # The authored guidance is current source, not observed test data.
         # A Markdown-only change must not require a new CAD build.
         directories = {
-            parent.as_posix()
-            for path in source_files
-            for parent in Path(path).parents
+            parent.as_posix() for path in source_files for parent in Path(path).parents
         }
 
         def path_kind(path: str) -> str | None:
