@@ -217,7 +217,9 @@ def test_history_plain_code_preserves_source_and_attributed_fences(tmp_path):
         '```python {filename="example.py"}\nvalue = 1\n```\n'
     )
     build = tmp_path / "render"
-    history_render.render_append(site, projection, build, "dev", {}, _record("step0114"))
+    history_render.render_append(
+        site, projection, build, "dev", {}, _record("step0114")
+    )
     output = (build / "public/history/step0114/index.html").read_text()
     ordinary = re.search(
         r'<pre><code class="language-python">(.*?)</code></pre>', output, re.S
