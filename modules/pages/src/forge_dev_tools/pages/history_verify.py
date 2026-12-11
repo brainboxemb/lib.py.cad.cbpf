@@ -214,7 +214,14 @@ def verify_accepted_history(
     count = sum(1 for _ in folder.rglob("index.html"))
     full_projection = scratch / "full-projection"
     full_record = project_accepted_step(
-        repo, repository, step, snapshot, source, evidence, full_projection, compact=False
+        repo,
+        repository,
+        step,
+        snapshot,
+        source,
+        evidence,
+        full_projection,
+        compact=False,
     )
     if full_record != record:
         raise ValueError("Compact history changed the accepted qualification record")
@@ -253,7 +260,9 @@ def verify_legacy_history(
     )
     missing = [sha for sha in {source, evidence} if reader.revision(sha) != sha]
     if missing:
-        _git(repo, "fetch", "--depth=1", "--no-tags", "--filter=blob:none", "origin", *missing)
+        _git(
+            repo, "fetch", "--depth=1", "--no-tags", "--filter=blob:none", "origin", *missing
+        )
     if any(reader.revision(sha) != sha for sha in (source, evidence)):
         raise ValueError("Published legacy input unavailable")
     prefetch_step_evidence(repo, evidence, step)
@@ -264,9 +273,8 @@ def verify_legacy_history(
         or manifest.get("source_sha") != source
         or manifest.get("branch") != "dev"
         or manifest.get("result") != "passed"
-        or set(manifest.get("gates", {})) != {
-            "static", "unit", "integration", "docs", "backend"
-        }
+        or set(manifest.get("gates", {}))
+        != {"static", "unit", "integration", "docs", "backend"}
         or set(manifest["gates"].values()) != {"passed"}
     ):
         raise ValueError("Legacy source or qualification identity differs")
