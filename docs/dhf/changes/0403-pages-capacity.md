@@ -357,3 +357,14 @@ mobile menu/heading navigation and the local fingerprinted CSS.
 External resources are blocked; no CAD execution or new publication
 authority. Retain screenshots as review evidence. This verifies reader
 controls, not the full site migration or hosting result.
+
+The first source-only proof (run 48792400562) passed 90 tests but
+rejected the exact S40 pin because the standalone legacy archive
+contains neither an active-step marker nor a nested step directory.
+Its commit explicitly records the original subtree, and the existing
+archive register binds S40 to that commit and root tree. Reuse
+QualificationInputs.step_source with the exact current checkout's
+archive register, requiring its resolved result to equal the published
+source pin. Do not change the shared source selection or qualification
+logic. The browser job did not run because its render prerequisite
+failed. Apply the reported Ruff format changes as well.

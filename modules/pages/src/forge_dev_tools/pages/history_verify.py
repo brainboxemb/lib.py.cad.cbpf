@@ -33,6 +33,7 @@ from forge_dev_tools.pages.history_update import (
     prepare_stable_history,
     resolve_accepted,
 )
+from forge_dev_tools.pages.inputs.qualification import QualificationInputs
 from forge_dev_tools.pages.link_audit import _Page
 from forge_dev_tools.pages.publish import _tree_entries
 
@@ -302,9 +303,7 @@ def verify_legacy_history(
     build = scratch / "render"
     _render_steps(site, projection, build, "dev", records, {step})
     folder = build / "public/history" / step
-    old_bytes, new_bytes, count = _compare_legacy_routes(
-        reader, parent, prefix, folder
-    )
+    old_bytes, new_bytes, count = _compare_legacy_routes(reader, parent, prefix, folder)
     print(
         f"{step}: legacy source {source}, evidence {evidence}; "
         f"{old_bytes:,} -> {new_bytes:,} bytes, "
@@ -347,16 +346,20 @@ def verify_source_only_history(
             "origin",
             source,
         )
-    if reader.revision(source) != source or (
-        reader.active_step(source) != step and reader.tree(source, step) is None
-    ):
+    inputs = QualificationInputs(reader)
+    # Legacy standalone archives have no active-step marker. Resolve the
+    # published pin through the existing archive register, never a substitute.
+    head = source
+    if inputs.step_source(head, step) != source:
+        head = reader.revision("HEAD")
+    if reader.revision(source) != source or inputs.step_source(head, step) != source:
         raise ValueError("Published source-only step identity differs")
     projection = scratch / "projection"
     row = SiteGenerator(reader, repository)._step(
         step,
-        source,
+        head,
         None,
-        set(reader.files(source)),
+        set(reader.files(head)),
         set(),
         projection / "content",
         section="",
@@ -367,9 +370,7 @@ def verify_source_only_history(
     build = scratch / "render"
     _render_steps(site, projection, build, "main", records, {step})
     folder = build / "public/history" / step
-    old_bytes, new_bytes, count = _compare_legacy_routes(
-        reader, parent, prefix, folder
-    )
+    old_bytes, new_bytes, count = _compare_legacy_routes(reader, parent, prefix, folder)
     print(
         f"{step}: Stable source-only {source}; qualification unavailable; "
         f"{old_bytes:,} -> {new_bytes:,} bytes, "
