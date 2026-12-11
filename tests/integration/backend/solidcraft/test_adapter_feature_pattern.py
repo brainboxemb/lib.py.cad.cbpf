@@ -14,9 +14,7 @@ from cbpf.shared.geometry import Anchor, Edges
 
 
 @pytest.mark.parametrize("modifier", ["chamfer", "fillet"])
-@pytest.mark.verifies(
-    "VER-SOLPAT-MODIFIER-EDIT", id="TEST-SOLPAT-MODIFIER-EDIT"
-)
+@pytest.mark.verifies("VER-SOLPAT-MODIFIER-EDIT", id="TEST-SOLPAT-MODIFIER-EDIT")
 def test_adapter_modifier_pattern_saved_edits(
     modifier, native_case, native_session, native_query
 ):
@@ -57,13 +55,9 @@ def test_adapter_modifier_pattern_saved_edits(
         executed = backend.execute(model)
         assert executed.created_bodies == ("Plate",)
         commands = [c.to_dict() for c in backend.last_commands]
-        (operation,) = [
-            c for c in commands if c["command"] == f"solid.{modifier}"
-        ]
+        (operation,) = [c for c in commands if c["command"] == f"solid.{modifier}"]
         hole_grid, modifier_grid = [
-            c["params"]
-            for c in commands
-            if c["command"] == "solid.pattern.rectangular"
+            c["params"] for c in commands if c["command"] == "solid.pattern.rectangular"
         ]
         assert sum(c["command"] == "solid.hole" for c in commands) == 1
         assert modifier_grid["features"] == [operation["params"]["name"]]
@@ -95,9 +89,7 @@ def test_adapter_modifier_pattern_saved_edits(
             values[name] = value
             _verify(backend, native_query, values, modifier)
         backend.save(output / "restored.sc")
-        native_query(
-            backend, "doc.open", {"path": str(output / "restored.sc")}
-        )
+        native_query(backend, "doc.open", {"path": str(output / "restored.sc")})
         _verify(backend, native_query, values, modifier)
 
 
