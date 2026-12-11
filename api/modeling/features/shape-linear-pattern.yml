@@ -9,7 +9,7 @@ description: |
 
   **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
 
-  **Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
+  **Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created. Source sequences can be authored but are not qualified in this pattern mode.
 usage:
   - description: Repeat a previously applied cutter directly.
     code: |
@@ -29,7 +29,7 @@ usage:
       seed = Box(10, 6, 4)
       seed = seed.linear_pattern(count=count_count, spacing=pitch_mm, direction=Axis.X)
 parameters:
-  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Previously applied tool or operation result; omit to repeat the whole body.}
+  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None", default: null, description: Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body.}
   - {name: count, type: "Scalar", kind: keyword-only, description: Number of instances including the original.}
   - {name: spacing, type: "Scalar", kind: keyword-only, description: Positive center-to-center pitch in mm.}
   - {name: direction, type: "Axis | Vector", kind: keyword-only, default: Axis.X, default_kind: symbol, description: Direction in the owning component.}

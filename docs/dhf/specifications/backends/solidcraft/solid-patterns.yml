@@ -21,3 +21,6 @@ specifications:
   - id: BKS-SC-SOLPAT-MODIFIER
     realizes: [SPEC-SOLPAT-MODIFIER, SPEC-SOLPAT-EDIT]
     statement: Bind the observed feature identity of one immediate target-bound edge modifier to the rectangular feature pattern. Do not copy the receiver or include an earlier hole pattern implicitly.
+  - id: BKS-SC-SOLPAT-GROUP
+    realizes: [SPEC-SOLPAT-GROUP, SPEC-SOLPAT-EDIT]
+    statement: Bind the distinct observed feature identities of the selected target-bound operations in native timeline order to one rectangular or circular pattern. The initial grouped scope requires one feature per selected application; other modes and multi-command groups fail explicitly.

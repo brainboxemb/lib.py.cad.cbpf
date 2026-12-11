@@ -22,3 +22,5 @@ specifications:
       intent; zero original-inclusive quantity remains invalid.
   - id: SPEC-SOLPAT-MODIFIER
     statement: Repeat the exact immediate fillet or chamfer result on one receiver in a rectangular grid of corresponding existing edges, without repeating the earlier operations that created them.
+  - id: SPEC-SOLPAT-GROUP
+    statement: Select a sequence of distinct previously applied operations on the exact receiver. Repeat only those operations in their original timeline order regardless of selection order. Preserve existing single-source behavior and reject duplicate, ambiguous, unrelated and empty source sequences.

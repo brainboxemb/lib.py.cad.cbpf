@@ -9,7 +9,7 @@ description: |
 
   **Count and pitch.** Count includes the original and must evaluate to an integer from 2 to 500. Spacing is a positive distance in millimeters measured along the path.
 
-  **Limitations.** Open paths and other orientation modes are not supported. Repetition of cuts is restricted to the documented hole and Boolean histories; arbitrary modifiers and multiple selected operations have not been verified. Fillet and chamfer can be selected in the Python definition but cannot be repeated in SolidCraft. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
+  **Limitations.** Open paths and other orientation modes are not supported. Repetition of cuts is restricted to the documented hole and Boolean histories; arbitrary modifiers and multiple selected operations have not been verified. Fillet and chamfer can be selected in the Python definition but cannot be repeated in SolidCraft. Boss patterns are not supported by the qualified implementation; no substitute geometry is created. Source sequences can be authored but are not qualified in this pattern mode.
 usage:
   - description: Repeat a body along a closed path.
     code: |
@@ -24,7 +24,7 @@ usage:
       seed = Box(10, 6, 4)
       seed = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 parameters:
-  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Previously applied tool or operation result; omit to repeat the whole body.}
+  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None", default: null, description: Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body.}
   - {name: path, type: Sketch, kind: keyword-only, description: Completed one-contour path sketch.}
   - {name: count, type: Scalar, kind: keyword-only, description: Number of instances including the original.}
   - {name: spacing, type: Scalar, kind: keyword-only, description: Pitch along the path in mm.}

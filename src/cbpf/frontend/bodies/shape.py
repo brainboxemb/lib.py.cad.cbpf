@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from fnmatch import fnmatchcase
-from typing import TYPE_CHECKING, Literal, overload
+from typing import TYPE_CHECKING, Literal, Sequence, overload
 
 from cbpf.frontend.authoring import (
     atomic_registration,
@@ -501,7 +501,11 @@ class Shape:
 
     def linear_pattern(
         self,
-        source: Shape | PlacedHole | PlacedPlasticFeature | None = None,
+        source: Shape
+        | PlacedHole
+        | PlacedPlasticFeature
+        | Sequence[Shape | PlacedHole | PlacedPlasticFeature]
+        | None = None,
         *,
         count: Scalar,
         spacing: Scalar,
@@ -511,7 +515,7 @@ class Shape:
         feature: Feature | None = None,
     ) -> Shape:
         """Repeat the body or an applied operation along one local direction."""
-        name, step, operation_ref = self._pattern_source(source, feature)
+        name, step, operation_ref, operation_refs = self._pattern_source(source, feature)
         return self._pattern(
             BodyPatternIR(
                 self._intent,
@@ -524,12 +528,17 @@ class Shape:
                 feature=name,
                 source_step=step,
                 operation_ref=operation_ref,
+                operation_refs=operation_refs,
             )
         )
 
     def rectangular_pattern(
         self,
-        source: Shape | PlacedHole | PlacedPlasticFeature | None = None,
+        source: Shape
+        | PlacedHole
+        | PlacedPlasticFeature
+        | Sequence[Shape | PlacedHole | PlacedPlasticFeature]
+        | None = None,
         *,
         count: tuple[Scalar, Scalar],
         spacing: Scalar | tuple[Scalar, Scalar],
@@ -558,7 +567,7 @@ class Shape:
             Plane.YZ: (Axis.Y, Axis.Z),
         }
         first, second = axes[plane]
-        name, step, operation_ref = self._pattern_source(source, feature)
+        name, step, operation_ref, operation_refs = self._pattern_source(source, feature)
         return self._pattern(
             BodyPatternIR(
                 self._intent,
@@ -572,12 +581,17 @@ class Shape:
                 feature=name,
                 source_step=step,
                 operation_ref=operation_ref,
+                operation_refs=operation_refs,
             )
         )
 
     def circular_pattern(
         self,
-        source: Shape | PlacedHole | PlacedPlasticFeature | None = None,
+        source: Shape
+        | PlacedHole
+        | PlacedPlasticFeature
+        | Sequence[Shape | PlacedHole | PlacedPlasticFeature]
+        | None = None,
         *,
         count: Scalar,
         angle: Scalar = 360,
@@ -587,7 +601,7 @@ class Shape:
         feature: Feature | None = None,
     ) -> Shape:
         """Repeat the body or an applied operation around the owner origin."""
-        name, step, operation_ref = self._pattern_source(source, feature)
+        name, step, operation_ref, operation_refs = self._pattern_source(source, feature)
         return self._pattern(
             BodyPatternIR(
                 self._intent,
@@ -601,12 +615,17 @@ class Shape:
                 feature=name,
                 source_step=step,
                 operation_ref=operation_ref,
+                operation_refs=operation_refs,
             )
         )
 
     def path_pattern(
         self,
-        source: Shape | PlacedHole | PlacedPlasticFeature | None = None,
+        source: Shape
+        | PlacedHole
+        | PlacedPlasticFeature
+        | Sequence[Shape | PlacedHole | PlacedPlasticFeature]
+        | None = None,
         *,
         path: Sketch,
         count: Scalar,
@@ -628,7 +647,7 @@ class Shape:
                 "model_definition",
             )
         require_owned(self, path)
-        name, step, operation_ref = self._pattern_source(source, feature)
+        name, step, operation_ref, operation_refs = self._pattern_source(source, feature)
         intent = BodyPatternIR(
             self._intent,
             "path",
@@ -638,6 +657,7 @@ class Shape:
             feature=name,
             source_step=step,
             operation_ref=operation_ref,
+            operation_refs=operation_refs,
             path=path.to_ir(),
         )
         result = Shape(ShapeIR(intent))
@@ -1092,30 +1112,61 @@ class Shape:
 
     def _pattern_source(
         self,
-        source: Shape | PlacedHole | PlacedPlasticFeature | None,
+        source: Shape
+        | PlacedHole
+        | PlacedPlasticFeature
+        | Sequence[Shape | PlacedHole | PlacedPlasticFeature]
+        | None,
         feature: Feature | None,
-    ) -> tuple[str | None, int | None, int | None]:
-        """Bind exactly one authored source, preserving legacy selectors."""
+    ) -> tuple[str | None, int | None, int | None, tuple[int, ...] | None]:
+        """Bind exact authored sources, preserving singular legacy selectors."""
         if source is None:
             name = None if feature is None else feature._reference(self._intent)
-            return name, None, None
-        if feature is not None or not isinstance(source, Operand):
+            return name, None, None, None
+        if feature is not None:
             raise ForgeError(
                 "INVALID_FEATURE",
-                "Pass one applied source, or a named feature, not both.",
+                "Pass an applied source, or a named feature, not both.",
                 "model_definition",
             )
-        key = source._source_key()
-        require_owned(self, key)
-        target = resolve_applied(self._intent, key, eligible=is_pattern_source)
+        sources = tuple(source) if isinstance(source, Sequence) else (source,)
+        if not sources:
+            raise ForgeError(
+                "INVALID_FEATURE", "Expected applied sources.", "model_definition"
+            )
+        targets = tuple(self._resolve_pattern_source(item) for item in sources)
+        if len(targets) > 1:
+            refs = tuple(
+                history_offset(self._intent, target, eligible=is_pattern_source)
+                for target in targets
+            )
+            if len(set(refs)) != len(refs):
+                raise ForgeError(
+                    "INVALID_FEATURE",
+                    "Expected distinct applied operation sources.",
+                    "model_definition",
+                )
+            return None, None, None, tuple(sorted(refs, reverse=True))
+        target = targets[0]
         for index, operation in enumerate(self._intent.pattern_history()):
             if operation is target:
-                return None, index, None
+                return None, index, None, None
         return (
             None,
             None,
             history_offset(self._intent, target, eligible=is_pattern_source),
+            None,
         )
+
+    def _resolve_pattern_source(self, source: object) -> ShapeIR:
+        """Resolve one exact authored operand or applied result."""
+        if not isinstance(source, Operand):
+            raise ForgeError(
+                "INVALID_FEATURE", "Expected an applied source.", "model_definition"
+            )
+        key = source._source_key()
+        require_owned(self, key)
+        return resolve_applied(self._intent, key, eligible=is_pattern_source)
 
     def _pattern(self, intent: BodyPatternIR) -> Shape:
         require_owned(self)

@@ -634,10 +634,11 @@ class _CopyPlan:
             self.names.add(shape.name)
         geometry = shape.geometry
         if isinstance(geometry, BodyPatternIR) and geometry.has_feature_source:
-            selected = id(geometry.feature_source())
-            self.pattern_sources.add(selected)
-            if geometry.feature is None:
-                self.direct_pattern_sources.add(selected)
+            for source in geometry.feature_sources():
+                selected = id(source)
+                self.pattern_sources.add(selected)
+                if geometry.feature is None:
+                    self.direct_pattern_sources.add(selected)
         if isinstance(geometry, BodyCopyIR):
             self.dependencies.setdefault(id(geometry.source), []).append(shape)
         # Relative placement has its own support scheduling; do not treat its

@@ -23,6 +23,10 @@ def plan_pattern(
     context: PlanContext,
 ) -> int:
     """Emit one native pattern with its exact qualified feature-source span."""
+    if geometry.operation_refs is not None and geometry.kind not in (
+        "rectangular", "circular"
+    ):
+        raise _unqualified_pattern()
     if geometry.operation_ref is not None:
         _validate_operation_pattern(geometry)
     if parent != (0, 0, 0) or shape.position != (0, 0, 0):
@@ -30,13 +34,20 @@ def plan_pattern(
     source = context.realize(geometry.source, parent)
     feature_indices: tuple[int, ...] = ()
     if geometry.has_feature_source:
-        feature_indices = context.feature_indices(geometry.feature_source())
+        spans = tuple(
+            context.feature_indices(node) for node in geometry.feature_sources()
+        )
+        feature_indices = tuple(sorted(index for span in spans for index in span))
         ancestors: set[int] = set()
         ancestor: int | None = source
         while ancestor is not None:
             ancestors.add(ancestor)
             ancestor = context.step(ancestor).target
-        if not feature_indices or not set(feature_indices) <= ancestors:
+        if (
+            any(not span for span in spans)
+            or len(set(feature_indices)) != len(feature_indices)
+            or not set(feature_indices) <= ancestors
+        ):
             if geometry.feature is not None:
                 raise planning_error("Missing named feature in source history.")
             raise planning_error("Missing exact applied operation in native history.")
@@ -50,7 +61,14 @@ def plan_pattern(
                 or seed.target is None
             ):
                 raise _unqualified_pattern()
-        if len(feature_indices) > 1 and geometry.kind != "rectangular":
+        if geometry.operation_refs is not None:
+            if any(len(span) != 1 for span in spans) or any(
+                context.step(index).tool is not None
+                or context.step(index).target is None
+                for index in feature_indices
+            ):
+                raise _unqualified_pattern()
+        elif len(feature_indices) > 1 and geometry.kind != "rectangular":
             raise planning_error("Composed cut patterns require a rectangular pattern.")
     params: dict[str, object] = {
         "alignment": native_alignment(geometry.alignment[0]),

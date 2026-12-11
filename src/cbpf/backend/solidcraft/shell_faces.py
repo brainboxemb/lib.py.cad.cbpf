@@ -106,8 +106,13 @@ def _shell_source(owner: ShapeIR) -> ShellIR | None:
         # The current native face observation must still prove a unique match.
         if isinstance(geometry, BodyRotateIR) or (
             isinstance(geometry, BodyPatternIR)
-            and geometry.operation_ref is not None
-            and not is_immediate_additive_pattern(geometry)
+            and (
+                geometry.operation_refs is not None
+                or (
+                    geometry.operation_ref is not None
+                    and not is_immediate_additive_pattern(geometry)
+                )
+            )
         ):
             return None
         if lineage.relation not in (

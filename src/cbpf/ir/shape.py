@@ -897,7 +897,7 @@ class BodyRotateIR(SourceOperationIR):
 
 @dataclass(frozen=True)
 class BodyPatternIR(SourceOperationIR):
-    """Repeat one body or one exact applied operation in its history."""
+    """Repeat one body or exact applied operations in its history."""
 
     source: ShapeIR
     kind: Literal["linear", "rectangular", "circular", "path"]
@@ -912,13 +912,16 @@ class BodyPatternIR(SourceOperationIR):
     path: SketchIR | None = None
     source_step: int | None = None
     operation_ref: int | None = None
+    operation_refs: tuple[int, ...] | None = None
 
     @property
     def has_feature_source(self) -> bool:
         """Distinguish a feature selector from a whole-body pattern."""
         return any(
             value is not None
-            for value in (self.feature, self.source_step, self.operation_ref)
+            for value in (
+                self.feature, self.source_step, self.operation_ref, self.operation_refs
+            )
         )
 
     def lineage(self) -> Lineage:
@@ -989,10 +992,40 @@ class BodyPatternIR(SourceOperationIR):
                 "INVALID_SHAPE_PATTERN", "Unexpected path.", "model_definition"
             )
         if self.has_feature_source:
-            self.feature_source()
+            self.feature_sources()
+        if self.operation_refs is not None:
+            object.__setattr__(
+                self, "operation_refs", tuple(sorted(self.operation_refs, reverse=True))
+            )
+
+    def feature_sources(self) -> tuple[ShapeIR, ...]:
+        """Resolve exact applied operations in timeline order."""
+        refs = self.operation_refs
+        if refs is None:
+            return (self.feature_source(),) if self.has_feature_source else ()
+        if (
+            any(v is not None for v in (self.feature, self.source_step, self.operation_ref))
+            or not isinstance(refs, tuple)
+            or len(refs) < 2
+            or any(type(v) is not int or v < 0 for v in refs)
+            or len(set(refs)) != len(refs)
+        ):
+            raise ForgeError(
+                "INVALID_FEATURE",
+                "Expected distinct applied operation selectors.",
+                "model_definition",
+            )
+        return tuple(
+            at_history_offset(self.source, ref, eligible=is_pattern_source)
+            for ref in sorted(refs, reverse=True)
+        )
 
     def feature_source(self) -> ShapeIR:
         """Resolve one exact operation from a legacy selector or spine offset."""
+        if self.operation_refs is not None:
+            raise ForgeError(
+                "INVALID_FEATURE", "Expected one applied source.", "model_definition"
+            )
         if self.operation_ref is not None:
             if self.feature is not None or self.source_step is not None:
                 raise ForgeError(
@@ -1040,6 +1073,8 @@ class BodyPatternIR(SourceOperationIR):
             result["source_step"] = self.source_step
         if self.operation_ref is not None:
             result["operation_ref"] = self.operation_ref
+        if self.operation_refs is not None:
+            result["operation_refs"] = list(self.operation_refs)
         if self.path is not None:
             result["path"] = self.path.to_dict()
         return result
