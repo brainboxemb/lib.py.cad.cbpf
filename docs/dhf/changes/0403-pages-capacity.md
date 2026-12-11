@@ -568,3 +568,39 @@ modules and Pages module succeeded. Apply the exact formatting delta.
 Temporarily select the complete read-only corpus on this issue PR;
 restore the ordinary concurrency group and explicit maintenance-only
 selection before acceptance. Keep the candidate and deployment separate.
+
+
+### Reference comparison and read-only packed storage experiment
+
+Reference PR #120 at 6d8e34a3 measured a compatible packed Hextra
+candidate of 820,644,276 bytes from 3,180,604,311 original bytes in
+run 48796982335. Its separate 494,775,097-byte variant changes direct
+raw-data URLs. The later exact-head run 48798697945 fails local-anchor
+checks, so no successful deployment or final acceptance is established.
+
+CBPF's pinned published tree contains 7,780 distinct historical HTML
+blobs (1,838,182,965 bytes). A nine-pair sample from S83/S113/S137
+reconstructs all 18 original pages byte-for-byte; six pairs share main
+content excluding lane navigation, giving 2,161,242 gross duplicate
+bytes in 7,560,111 sampled bytes. This motivates exact fragment storage
+rather than browser-side Markdown reinterpretation.
+
+The next bounded experiment compares the identical original and compact
+Git path inventory. Split only an unambiguous main/step-navigation pair,
+or retain the complete page. Store SHA-256 identified fragments in
+deterministic gzip members and bounded 256 KiB packs (a larger member
+gets its own pack). Record ordered fragment references, verify every
+pack digest, selected range, fragment digest and reconstructed page
+length and digest. Measure the actual pack, index and route manifest
+files and the standalone per-page gzip alternative. This is a storage
+measurement, not a generated website: it excludes route entries,
+browser loader and compatibility costs. Do not remove any route or
+change production presentation, source or evidence.
+
+Preserve the full proof 48804764602 on its running concurrency group;
+temporarily isolate the bounded storage sample. Primary qualification
+48804764625 at 9613f4ac succeeded. History browser job 150052680080
+failed before assertions during external dependency installation
+(HTTP 403); retain the original browser test and repeat it. Before
+acceptance restore ordinary concurrency and explicit maintenance-only
+corpus selection. Any browser delivery architecture needs design review.

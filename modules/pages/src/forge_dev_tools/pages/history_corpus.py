@@ -18,6 +18,7 @@ from forge_dev_tools.pages.history_projection import (
     project_accepted_step,
 )
 from forge_dev_tools.pages.history_render import _render_steps
+from forge_dev_tools.pages.history_storage import measure_storage
 from forge_dev_tools.pages.history_update import resolve_accepted
 from forge_dev_tools.pages.history_verify import (
     _compare_legacy_routes,
@@ -39,6 +40,7 @@ def verify_corpus(
     output: Path,
     *,
     selection: set[str] | None = None,
+    pack_proof: bool = False,
 ) -> None:
     """Render every eligible record, retain failures, and measure one complete tree."""
     if output.exists():
@@ -167,6 +169,8 @@ def verify_corpus(
     after, after_count, after_lanes = _measure_tree(
         history_capacity._candidate_inventory(repo, candidate, known)
     )
+    if pack_proof:
+        _measure_packed_history(repo, published, candidate, results, output)
     replaced = sum("retained" not in result for result in results.values())
     (output / "candidate.json").write_text(
         json.dumps(
@@ -211,6 +215,51 @@ def verify_corpus(
         f"tree {candidate}; no publication performed.",
         flush=True,
     )
+
+
+def _measure_packed_history(
+    repo: Path,
+    published: str,
+    candidate: str,
+    results: dict[str, dict],
+    output: Path,
+) -> None:
+    """Compare exact original and compact paths in a separate storage experiment."""
+    reader = GitSource(repo)
+    prefixes = {
+        ("dev/" if lane == "dev" else "") + f"history/{step}/"
+        for lane, step in (key.split("/") for key in results)
+    }
+    paths = sorted(
+        path
+        for path in reader.files(published)
+        if path.endswith("index.html")
+        and any(path.startswith(prefix) for prefix in prefixes)
+    )
+    candidate_paths = set(reader.files(candidate))
+    if not set(paths) <= candidate_paths:
+        raise ValueError("Storage comparison lost a selected History route")
+    reports = {}
+    with TemporaryDirectory(prefix="history-storage-proof-") as directory:
+        for name, revision in (("original", published), ("compact", candidate)):
+            reports[name] = measure_storage(
+                ((path, reader.read_bytes(revision, path)) for path in paths),
+                Path(directory) / name,
+            )
+    (output / "storage.json").write_text(
+        json.dumps(
+            {
+                "published_sha": published,
+                "candidate_tree": candidate,
+                "reports": reports,
+                "publication_authorized": False,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    print("History storage proof (not a website): " + json.dumps(reports), flush=True)
 
 
 def _checkpoint(output: Path, published: str, results: dict[str, dict]) -> None:
@@ -398,6 +447,7 @@ def main() -> None:
     parser.add_argument("--repository", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--selection", default="all")
+    parser.add_argument("--pack-proof", action="store_true")
     args = parser.parse_args()
     selection = None if args.selection == "all" else set(args.selection.split(","))
     if selection is not None and any(
@@ -410,6 +460,7 @@ def main() -> None:
         args.repository,
         args.output.resolve(),
         selection=selection,
+        pack_proof=args.pack_proof,
     )
 
 
