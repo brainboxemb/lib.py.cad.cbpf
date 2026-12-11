@@ -145,3 +145,42 @@ stadium cuts and 51 disjoint cylindrical bores with conical entry
 bevels. Inspect all bore and slot-cap stations and surface areas.
 The pattern follows the existing sketch suppression index convention;
 the eight slots use the existing sketch pattern and mirrors.
+
+## Worktop-size geometry checkpoint
+
+Focused qualification 48806173550 passed on 1bfda1f, 1,436 unit,
+475 source integration and 29 selected SolidCraft cases. The full-size
+worktop case passed, including all 51 bevels, 16 slot caps, eight slots,
+outside bounds, independent volume and four saved dimension edits.
+The additional worktop case took 40.86 s; total focused qualification
+was 142.6 s. Retain the byte-identical consumer-like witness in Extended
+alongside the existing pinned worktop regression, rather than adding a
+second full worktop to the primary library gate. The small independent
+rim, grouped pattern, omission, and saved-edit tests remain primary.
+The Extended relocation requires its own accepted-revision run.
+
+## Other existing pattern modes
+
+Production Forge main bd9f4a4749c72be115eec78637ebf75667770cb1
+(cadlib/src/scpf/frontend/patterns.py) accepts a Shape or a list/tuple
+of applied Shapes for rectangular and circular features. Its first
+rectangular direction is also its linear mode. It has no matching
+path group or public instance-omission argument in that module.
+CBPF retains its own established count pairs, plane, start/center/end
+alignment and exact receiver identity. No compatibility migration
+or production change is required.
+
+For existing feature pattern methods, qualify dependent groups in
+linear and path modes and immediate modifiers in linear, circular
+and path modes. Keep the existing additive restrictions, exact
+single-command-per-application requirement and whole-body boundary.
+For the modifier-only witness, allow the existing named rim selector
+to follow a feature pattern on the same receiver, but only where the
+original generated face identity remains exact and survives. Reject
+whole-body patterns and stale topology; never substitute a copy's
+edge. This changes supported combinations, not public signatures.
+
+Other-mode instance omission needs a separate review of index meaning
+for circular wraparound and path orientation. Keep it rectangular-only
+in this candidate; do not silently reinterpret indices as SolidCraft
+slot numbers.
