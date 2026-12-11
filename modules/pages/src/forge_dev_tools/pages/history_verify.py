@@ -935,16 +935,16 @@ def _compare_compact_history(full: Path, compact: Path) -> None:
     compact_routes = {path.relative_to(compact) for path in compact.rglob("index.html")}
     if full_routes != compact_routes:
         raise ValueError("Compact history changed the rendered page inventory")
-    for route in ("index.html", "api/index.html"):
+    for route in (Path("index.html"), Path("api/index.html")):
         original = (full / route).read_text(encoding="utf-8")
-        reduced = (compact / route).read_text(encoding="utf-8")
+        reduced_html = (compact / route).read_text(encoding="utf-8")
         headings = r'data-hextra-search-id="([^"]+)"'
-        if set(re.findall(headings, original)) != set(re.findall(headings, reduced)):
+        if set(re.findall(headings, original)) != set(re.findall(headings, reduced_html)):
             raise ValueError(f"Compact history changed heading fragments: {route}")
-        if len(reduced.encode()) >= len(original.encode()):
+        if len(reduced_html.encode()) >= len(original.encode()):
             raise ValueError(f"Compact history did not reduce {route}")
         print(
-            f"{route}: {len(original.encode()):,} -> {len(reduced.encode()):,} bytes",
+            f"{route}: {len(original.encode()):,} -> {len(reduced_html.encode()):,} bytes",
             flush=True,
         )
     pages = {route: _read_page(compact / route) for route in compact_routes}
