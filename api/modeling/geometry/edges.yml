@@ -11,6 +11,8 @@ description: |
 
   **Adjacent geometry.** Use between, at_start and at_end for shared boundaries or directed segment endpoints. The examples below distinguish original profile segments, named operations, shell surfaces and joined bodies.
 
+  **Named holes.** Name an applied through hole with feature and select its top rim using from_operation and Faces.TOP. The original rim can also be selected after a feature pattern if its exact geometry survives. Copies of the rim are not selected implicitly.
+
   **Combining selections.** Use + to combine supported selectors for one operation. An edge selected more than once is used only once. Fixed coordinate-point lists cannot be combined this way.
 
   A selection must resolve to the intended surviving geometry. Missing names, removed geometry and ambiguous boundaries are rejected. The supported cases are shown below; the selectors do not identify arbitrary edges of all possible resulting shapes.
@@ -67,6 +69,14 @@ usage:
       from cbpf import Box, Edges, Faces, FRONT, RIGHT
       body = Box(60, 40, 24).chamfer(4, edges=FRONT + RIGHT, name="outer_corner")
       model = body.chamfer(0.5, edges=Edges.from_operation("outer_corner", faces=(Faces.TOP,)))
+
+  - description: Select only the top rim of a named through hole, not the outer plate edges or other holes.
+    code: |
+      from cbpf import Box, Edges, Faces, Hole, feature
+      plate = Box(80, 60, 10)
+      with feature("Bore"):
+          plate = plate + Hole(d=8).on(plate.top)
+      model = plate.chamfer(0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,)))
 
   - description: Select the shared edge between a named chamfer and the surviving side face of a profile segment. Both names must identify adjacent geometry on the same body; stale or ambiguous names are rejected.
     code: |

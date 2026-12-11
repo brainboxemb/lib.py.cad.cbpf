@@ -170,3 +170,97 @@ def test_modifier_source_rejects_foreign_component(kind):
                 applied.linear_pattern(foreign, count=2, spacing=20)
             assert caught.value.code == "CROSS_COMPONENT_REFERENCE"
             assert tuple(roots.values()) == (applied,)
+
+
+@pytest.mark.parametrize("kind", ["linear", "rectangular", "circular", "path"])
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.verifies("VER-SOLPAT-GROUP-IDENTITY", id="TEST-SOLPAT-GROUP-IDENTITY")
+def test_grouped_sources_keep_exact_timeline_order(kind, reverse):
+    """Given: A hole and its two dependent chamfers.
+    When: Select the three sources in either order using each public mode.
+    Then: Store the same exact timeline-ordered operation references.
+    """
+    base = Box(80, 60, 10)
+    hole = Hole(d=6).on(base.top, x=-20, y=-15)
+    cut = base + hole
+    top = cut.chamfer(0.5, edges=[(-17, -15, 5)])
+    bottom = top.chamfer(0.5, edges=[(-17, -15, -5)])
+    sources = (bottom, top, hole) if reverse else [hole, top, bottom]
+    if kind == "linear":
+        result = bottom.linear_pattern(sources, count=2, spacing=20)
+    elif kind == "rectangular":
+        result = bottom.rectangular_pattern(sources, count=(2, 2), spacing=20)
+    elif kind == "circular":
+        result = bottom.circular_pattern(sources, count=3)
+    else:
+        with Sketch("Path") as path:
+            Polygon2D([(0, 0), (100, 0), (100, 60), (0, 60)])
+        result = bottom.path_pattern(sources, path=path, count=2, spacing=20)
+
+    pattern = result.to_ir().geometry
+    assert isinstance(pattern, BodyPatternIR)
+    assert pattern.operation_refs == (2, 1, 0)
+    assert tuple(map(id, pattern.feature_sources())) == tuple(
+        id(item.to_ir()) for item in (cut, top, bottom)
+    )
+    assert pattern.to_dict()["operation_refs"] == [2, 1, 0]
+    assert "operation_ref" not in pattern.to_dict()
+    assert "source_step" not in pattern.to_dict()
+
+
+@pytest.mark.parametrize("case", ["empty", "duplicate", "alias", "unapplied"])
+@pytest.mark.verifies("VER-SOLPAT-GROUP-INVALID", id="TEST-SOLPAT-GROUP-INVALID")
+def test_invalid_group_rejected_before_registration(case):
+    """Given: One applied cut and an exact modifier result.
+    When: Select an empty, repeated or unrelated source sequence.
+    Then: Reject the group without registering a new root.
+    """
+    with collect_roots() as roots:
+        base = Box(80, 60, 10)
+        hole = Hole(d=6).on(base.top, x=-20, y=-15)
+        cut = base + hole
+        top = cut.chamfer(0.5, edges=[(-17, -15, 5)])
+        other = Hole(d=6).at(-20, -15, 5)
+        sources = {
+            "empty": [],
+            "duplicate": [hole, hole],
+            "alias": [hole, cut],
+            "unapplied": [top, other],
+        }[case]
+        before = tuple(roots.values())
+        with pytest.raises(ForgeError) as caught:
+            top.rectangular_pattern(sources, count=(2, 2), spacing=20)
+        assert caught.value.code == "INVALID_FEATURE"
+        assert tuple(roots.values()) == before
+
+
+def test_single_item_sequence_preserves_existing_wire_format():
+    """Given: One applied hole.
+    When: Select it directly and in a one-item sequence.
+    Then: Preserve the existing single-source wire format exactly.
+    """
+    base = Box(60, 40, 8)
+    hole = Hole(d=6).on(base.top)
+    cut = base + hole
+    direct = cut.linear_pattern(hole, count=2, spacing=12).to_ir()
+    sequence = cut.linear_pattern([hole], count=2, spacing=12).to_ir()
+    assert sequence.to_dict() == direct.to_dict()
+
+
+def test_group_rejects_foreign_source_before_registration():
+    """Given: A local applied hole and an operand from a different component.
+    When: Request a group containing both operands.
+    Then: Reject cross-component ownership without registering a new root.
+    """
+    with collect_roots():
+        with collect_component():
+            foreign = Hole(d=5).at(0, 0, 4)
+        with collect_component() as roots:
+            base = Box(60, 40, 8)
+            local = Hole(d=5).on(base.top)
+            cut = base + local
+            before = tuple(roots.values())
+            with pytest.raises(ForgeError) as caught:
+                cut.rectangular_pattern([local, foreign], count=(2, 2), spacing=12)
+            assert caught.value.code == "CROSS_COMPONENT_REFERENCE"
+            assert tuple(roots.values()) == before

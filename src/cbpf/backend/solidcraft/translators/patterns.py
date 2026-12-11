@@ -2,11 +2,15 @@
 
 import math
 
-from cbpf.backend.solidcraft.commands import CylinderCommand
-from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
-from cbpf.backend.solidcraft.pattern_alignment import native_alignment
-from cbpf.backend.solidcraft.pattern_sources import is_immediate_additive_pattern
+from cbpf.backend.solidcraft.pattern_alignment import (
+    native_alignment,
+    native_grid_skips,
+)
+from cbpf.backend.solidcraft.pattern_sources import (
+    is_eligible_additive_source,
+    is_immediate_feature_pattern,
+)
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.plan import (
     PlanContext,
@@ -14,7 +18,7 @@ from cbpf.backend.solidcraft.translators.plan import (
     planning_error,
 )
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.shape import BodyPatternIR, ShapeIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -26,19 +30,35 @@ def plan_pattern(
 ) -> int:
     """Emit one native pattern with its exact qualified feature-source span."""
     if geometry.operation_ref is not None:
-        _validate_additive_pattern(geometry)
+        _validate_operation_pattern(geometry)
+    if geometry.operation_refs is not None:
+        for selected in geometry.feature_sources():
+            applied = selected.geometry
+            if (
+                isinstance(applied, BooleanIR)
+                and applied.operation == "join"
+                and not is_eligible_additive_source(geometry, selected)
+            ):
+                raise _unqualified_pattern()
     if parent != (0, 0, 0) or shape.position != (0, 0, 0):
         raise planning_error("Pattern requires an unshifted owner-local source.")
     source = context.realize(geometry.source, parent)
     feature_indices: tuple[int, ...] = ()
     if geometry.has_feature_source:
-        feature_indices = context.feature_indices(geometry.feature_source())
+        spans = tuple(
+            context.feature_indices(node) for node in geometry.feature_sources()
+        )
+        feature_indices = tuple(sorted(index for span in spans for index in span))
         ancestors: set[int] = set()
         ancestor: int | None = source
         while ancestor is not None:
             ancestors.add(ancestor)
             ancestor = context.step(ancestor).target
-        if not feature_indices or not set(feature_indices) <= ancestors:
+        if (
+            any(not span for span in spans)
+            or len(set(feature_indices)) != len(feature_indices)
+            or not set(feature_indices) <= ancestors
+        ):
             if geometry.feature is not None:
                 raise planning_error("Missing named feature in source history.")
             raise planning_error("Missing exact applied operation in native history.")
@@ -50,11 +70,16 @@ def plan_pattern(
                 feature_indices[0] != source
                 or seed.tool is not None
                 or seed.target is None
-                or not isinstance(seed.command, (CylinderCommand, ExtrudeCommand))
-                or seed.command.operation != "join"
             ):
                 raise _unqualified_pattern()
-        if len(feature_indices) > 1 and geometry.kind != "rectangular":
+        if geometry.operation_refs is not None:
+            if any(len(span) != 1 for span in spans) or any(
+                context.step(index).tool is not None
+                or context.step(index).target is None
+                for index in feature_indices
+            ):
+                raise _unqualified_pattern()
+        elif len(feature_indices) > 1 and geometry.kind != "rectangular":
             raise planning_error("Composed cut patterns require a rectangular pattern.")
     params: dict[str, object] = {
         "alignment": native_alignment(geometry.alignment[0]),
@@ -90,6 +115,17 @@ def plan_pattern(
                 alignment2=native_alignment(geometry.alignment[1]),
                 reversed2=geometry.reversed[1],
             )
+    if geometry.suppress:
+        grid_shape = (
+            int(scalar_value(geometry.counts[0])),
+            int(scalar_value(geometry.counts[1]))
+            if geometry.kind == "rectangular"
+            else 1,
+        )
+        alignment, reversed_axes = geometry.suppression_axes()
+        params["skip"] = native_grid_skips(
+            grid_shape, alignment, reversed_axes, geometry.suppression_grid()
+        )
     count = math.prod(int(scalar_value(v)) for v in geometry.counts)
     return context.emit(
         PlannedCommand(
@@ -108,7 +144,7 @@ def _unqualified_pattern() -> ForgeError:
     )
 
 
-def _validate_additive_pattern(pattern: BodyPatternIR) -> None:
-    """Bound new selectors to immediate native rectangular additive features."""
-    if not is_immediate_additive_pattern(pattern):
+def _validate_operation_pattern(pattern: BodyPatternIR) -> None:
+    """Require the supported immediate applied feature."""
+    if not is_immediate_feature_pattern(pattern):
         raise _unqualified_pattern()

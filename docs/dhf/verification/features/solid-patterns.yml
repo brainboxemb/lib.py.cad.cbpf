@@ -146,9 +146,9 @@ verifications:
   - id: VER-SOLPAT-MODIFIER-SCOPE
     verifies: [SPEC-SOLPAT-SOURCE]
     owner: unit.backend
-    method: "Plan an exact applied fillet or chamfer selected in neutral rectangular pattern intent."
+    method: "Plan an earlier exact applied fillet or chamfer after an intervening body move."
     criteria:
-      - "The selected result identity is exact; unsupported SolidCraft realization raises BACKEND_UNSUPPORTED_OPERATION in backend translation."
+      - "The selected result identity is exact; unsupported earlier-operation realization raises BACKEND_UNSUPPORTED_OPERATION in backend translation."
   - id: VER-SOLPAT-ADDITIVE-SCOPE
     verifies: [BKS-SC-SOLPAT-ADDITIVE]
     owner: unit.backend
@@ -175,3 +175,115 @@ verifications:
       - One SolidCraft pattern uses the named count expression and the exact body or cut source.
       - Independent bounds, centers, closed volumes and original identity agree for 1 to 2 to 1.
       - The SolidCraft pattern feature keeps its name after saved edits and reopen.
+  - id: VER-SOLPAT-MODIFIER-PLAN
+    verifies: [SPEC-SOLPAT-SOURCE, BKS-SC-SOLPAT-FEATURE]
+    owner: unit.backend
+    method: Plan a rectangular pattern of an exact applied fillet or chamfer after a cut grid.
+    criteria:
+      - The single selected feature is the immediate modifier command, not the preceding cut, its pattern or the whole body.
+  - id: VER-SOLPAT-MODIFIER-EDIT
+    verifies: [SPEC-SOLPAT-MODIFIER, BKS-SC-SOLPAT-MODIFIER, SPEC-SOLPAT-EDIT]
+    owner: integration.backend.solidcraft
+    method: Repeat a top rim chamfer or fillet on four existing circular holes and edit the saved thickness, diameter, pitches and modifier size.
+    criteria:
+      - One closed plate retains the four exact bore stations, independent analytic volume, four modified top rims, sharp lower rims and unchanged outside bounds.
+      - One hole, one modifier and two feature patterns are observed; the second pattern selects only the modifier, not the hole or body.
+      - All saved edits, restoration and reopen agree with the independent geometry.
+  - id: VER-SOLPAT-GROUP-IDENTITY
+    verifies: [SPEC-SOLPAT-GROUP]
+    owner: unit.frontend
+    method: Select an applied hole and two modifiers in both orders with all four pattern methods.
+    criteria:
+      - Exact receiver snapshots and canonical timeline offsets agree regardless of source order; singular selectors are not fabricated.
+  - id: VER-SOLPAT-GROUP-INVALID
+    verifies: [SPEC-SOLPAT-GROUP]
+    owner: unit.frontend
+    method: Select empty, duplicate, aliased or unapplied group sources.
+    criteria:
+      - Invalid source identity raises a model-definition error before a new root is registered.
+  - id: VER-SOLPAT-GROUP-RECTANGULAR
+    verifies: [SPEC-SOLPAT-GROUP, BKS-SC-SOLPAT-GROUP, SPEC-SOLPAT-EDIT]
+    owner: integration.backend.solidcraft
+    method: Repeat a hole with its top chamfer or fillet; edit saved pitches, diameter, thickness and modifier size.
+    criteria:
+      - One rectangular pattern uses the two observed feature names in timeline order, not a body source.
+      - Four exact bores have modified top rims, sharp lower rims, independent analytic volume and unchanged outside bounds through saved edits.
+  - id: VER-SOLPAT-GROUP-CIRCULAR
+    verifies: [SPEC-SOLPAT-GROUP, BKS-SC-SOLPAT-GROUP, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Port the SolidCraft disc-with-two-chamfers witness to public CBPF, selecting three operations in both orders and editing count and dimensions.
+    criteria:
+      - One native circular pattern repeats the hole and both chamfers in timeline order on one closed disc.
+      - Analytic volume, exact bore centers and wall areas, two cones at each station and outside bounds agree through saved edits.
+  - id: VER-SOLPAT-OMISSION-INVALID
+    verifies: [SPEC-SOLPAT-OMISSION]
+    owner: unit.frontend
+    method: Try to omit the original in every mode, including reversed and mixed grid axes and signed circular angles.
+    criteria:
+      - Every seed omission raises INVALID_SHAPE_PATTERN in model definition. Duplicates, invalid indices and body omission remain explicit failures.
+  - id: VER-SOLPAT-OMISSION-EDIT
+    verifies: [SPEC-SOLPAT-OMISSION, BKS-SC-SOLPAT-OMISSION, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Omit two complete instances of a rectangular hole or hole-plus-chamfer pattern in start, mixed and centered/reversed grids; save, reopen, shrink both counts, edit both pitches and restore.
+    criteria:
+      - Initial native skip slots match independently derived physical positions, including reversed and even-centered axes.
+      - One closed plate has the exact surviving bore and optional bevel stations, independent volume and unchanged outside bounds after every edit and reopen.
+      - An inactive exclusion is restored at its original logical offset when the count increases, without moving or modifying other instances.
+  - id: VER-SOLPAT-ALTERNATIVE-CUT
+    verifies: [SPEC-SOLPAT-SOURCE, BKS-SC-SOLPAT-FEATURE, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Repeat a countersunk hole or positioned subtractive revolve in a rectangular grid and edit saved placement, pitches and radius.
+    criteria:
+      - One closed receiver has four exact bore centers, independent volume, cylindrical wall areas and unchanged bounds.
+      - Countersink cones occur only at the four expected stations, with independently derived apex heights and adjustable recess size.
+      - One target-bound native seed and one feature pattern are used, not separate bodies or combines.
+  - id: VER-SOLPAT-RIM-EDIT
+    verifies: [SPEC-SOLPAT-RIM, BKS-SC-SOLPAT-RIM, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Select a named hole's top rim in the presence of an unrelated hole, then repeat the hole and bevel and edit saved parameters.
+    criteria:
+      - Exactly one seed rim is selected; four beveled bores and one unchanged unrelated bore have exact positions, radii, surface areas and independent volume.
+      - Saved placement, diameter, thickness, pitch and bevel edits preserve the selected rim geometry and outside bounds.
+  - id: VER-SOLPAT-WORKTOP
+    verifies: [SPEC-SOLPAT-RIM, SPEC-SOLPAT-GROUP, SPEC-SOLPAT-OMISSION, SPEC-SOLPAT-EDIT]
+    owner: integration.extended
+    method: Construct a worktop-size plate with 51 beveled dog holes, eight slots and four corner chamfers; save, reopen and edit dimensions.
+    criteria:
+      - One closed receiver has exact independent volume, bounds, 51 cylindrical bores with top bevels, 51 corresponding conical faces and 16 unchanged semicircular slot caps.
+      - One Hole and one rim modifier are repeated together; the twelve reserved diagonal grid positions are omitted, and the slot and corner features remain separate.
+      - Saved thickness, bore diameter, bevel and pitch edits preserve these measurements.
+  - id: VER-SOLPAT-MODES-EDIT
+    verifies: [SPEC-SOLPAT-SOURCE, SPEC-SOLPAT-MODIFIER, SPEC-SOLPAT-GROUP, SPEC-SOLPAT-RIM, BKS-SC-SOLPAT-MODIFIER, BKS-SC-SOLPAT-GROUP, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Repeat a hole and its bevel or round, together or as a separate modifier pattern, along a line, around an axis and along a turning path. Select the original rim by its named hole and edit saved parameters.
+    criteria:
+      - One closed receiver has exact bore locations and independently calculated modified volume, sharp lower rims and enlarged upper rims for every station.
+      - Feature group and modifier-only patterns retain exactly their intended source identities, including after count or pitch edits.
+      - No fixed point picks, repeated Python cuts or body copies are used.
+  - id: VER-SOLPAT-GROUP-SCOPE
+    verifies: [BKS-SC-SOLPAT-GROUP, BKS-SC-SOLPAT-ADDITIVE]
+    owner: unit.backend
+    method: Plan grouped sources containing a direct join or a multi-command cut.
+    criteria:
+      - An unsupported box join, non-rectangular cylinder join, earlier cylinder join or multi-command cut raises BACKEND_UNSUPPORTED_OPERATION during backend translation.
+      - An immediate rectangular cylinder join and earlier direct cut bind two distinct target-bound commands in timeline order. This criterion verifies command planning, not measured geometry.
+  - id: VER-SOLPAT-ROW-OMISSION-EDIT
+    verifies: [SPEC-SOLPAT-OMISSION, BKS-SC-SOLPAT-OMISSION, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Repeat a single hole or hole with entry chamfer using centered reversed linear, negative full circular, reversed partial circular and closed turning path patterns. Omit two positions and save, reopen, reduce and restore count, and edit pitch or angle.
+    criteria:
+      - One closed plate has the exact surviving bore centers, independent volume and unchanged outside bounds.
+      - Each group retains the complete bore and chamfer or omits both; single-hole patterns retain sharp rims.
+      - SolidCraft receives the expected copy numbers and retains excluded steps across saved edits and reopen.
+  - id: VER-SOLPAT-OMISSION-PLAN
+    verifies: [BKS-SC-SOLPAT-OMISSION]
+    owner: unit.backend
+    method: Translate neutral feature patterns with fixed initial omission indices in all four modes.
+    criteria:
+      - The expected original-inclusive copy numbers agree for alignment, reversal, signed angular ordering and path travel order. The original is never excluded.
+  - id: VER-SOLPAT-SHEET-OMISSION
+    verifies: [SPEC-SOLPAT-OMISSION]
+    owner: unit.backend
+    method: Plan an ordinary rectangular sheet cut pattern with and without an omitted position.
+    criteria:
+      - The existing sheet cut pattern generates a plan on the same sheet; the omission is rejected before CAD execution.

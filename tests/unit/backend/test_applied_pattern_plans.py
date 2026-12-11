@@ -3,14 +3,25 @@
 import pytest
 
 from cbpf.backend.solidcraft.commands.combine import CombineCommand
+from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
-from cbpf.ir.shape import BodyPatternIR, BooleanIR, Face, ShapeIR
-from cbpf.ir.sketch import Rectangle2DIR, SketchIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, Face, ShapeIR
+from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
+from cbpf.ir.sketch import (
+    Circle2DIR,
+    ContourIR,
+    ContourVertexIR,
+    LineSegmentIR,
+    Rectangle2DIR,
+    SketchIR,
+)
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Faces
+from cbpf.shared.geometry import Edges, Faces, Plane
 
 
 def test_named_and_direct_pattern_select_same_exact_native_command():
@@ -111,3 +122,209 @@ def test_additive_pattern_binds_one_native_join(kind):
     command = plan[2].command
     assert isinstance(command, PatternCommand)
     assert command.feature_sources == (1,)
+
+
+@pytest.mark.parametrize("kind", ["fillet", "chamfer"])
+@pytest.mark.verifies("VER-SOLPAT-MODIFIER-PLAN", id="TEST-SOLPAT-MODIFIER-PLAN")
+def test_modifier_pattern_binds_exact_feature(kind):
+    """Given: A neutral modifier after a cut pattern on one receiver.
+    When: Plan the rectangular repetition of the exact modifier result.
+    Then: Bind the modifier, not the preceding cut or its pattern.
+    """
+    base = ShapeIR(BoxIR(80, 60, 8))
+    tool = ShapeIR(CylinderIR(6, 20), position=(-20, -15, 0))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    grid = ShapeIR(
+        BodyPatternIR(
+            cut,
+            "rectangular",
+            (2, 2),
+            (40, 30),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            source_step=0,
+        )
+    )
+    applied = ShapeIR(
+        EdgeModifierIR(grid, 0.5, Edges("points", points=((-17, -15, 4),)), kind=kind)
+    )
+    patterned = ShapeIR(
+        BodyPatternIR(
+            applied,
+            "rectangular",
+            (2, 2),
+            (40, 30),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            operation_ref=0,
+        )
+    )
+    plan = ShapeTranslator().translate_shape(patterned)
+    assert len(plan) == 5
+    assert isinstance(plan[3].command, EdgeModifierCommand)
+    assert plan[3].target == 2 and plan[3].tool is None
+    assert plan[3].pattern_source
+    command = plan[4].command
+    assert isinstance(command, PatternCommand)
+    assert plan[4].target == 3
+    assert command.feature_sources == (3,)
+
+
+@pytest.mark.verifies("VER-SOLPAT-GROUP-SCOPE", id="TEST-SOLPAT-GROUP-ADDITIVE-PLAN")
+def test_group_binds_supported_immediate_join():
+    """Given: A direct cut followed by an immediate cylinder join.
+    When: Plan a rectangular pattern selecting both exact operations.
+    Then: Bind the two target-bound commands in their original order.
+    """
+    base = ShapeIR(BoxIR(80, 60, 8))
+    cutter = ShapeIR(CylinderIR(2, 20), position=(-20, -15, 0))
+    cut = ShapeIR(BooleanIR(base, cutter, "cut"))
+    tool = ShapeIR(CylinderIR(3, 5), position=(-10, -15, 5))
+    joined = ShapeIR(BooleanIR(cut, tool, "join"))
+    patterned = ShapeIR(
+        BodyPatternIR(
+            joined,
+            "rectangular",
+            (2, 2),
+            (30, 30),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            operation_refs=(0, 1),
+        )
+    )
+    plan = ShapeTranslator().translate_shape(patterned)
+    assert len(plan) == 4
+    for index, operation in ((1, "cut"), (2, "join")):
+        step = plan[index]
+        assert step.target == index - 1
+        assert step.tool is None
+        assert step.pattern_source
+        assert (
+            step.command.bind("Plate", None).to_dict()["params"]["operation"]
+            == operation
+        )
+    command = plan[-1].command
+    assert isinstance(command, PatternCommand)
+    assert plan[-1].target == 2
+    assert command.feature_sources == (1, 2)
+
+
+@pytest.mark.parametrize(
+    "kind,count,alignment,reverse,angle,indices,slots",
+    [
+        ("linear", 5, "center", False, 360, (0,), [5]),
+        ("linear", 4, "center", True, 360, (0,), [4]),
+        ("linear", 4, "end", True, 360, (1, 3), [2, 4]),
+        ("circular", 4, "start", False, 360, (2,), [3]),
+        ("circular", 4, "start", False, -360, (0,), [4]),
+        ("circular", 5, "center", False, 120, (1,), [3]),
+        ("circular", 5, "center", True, 120, (0, 1), [2, 4]),
+        ("circular", 4, "center", True, -120, (0, 3), [3, 4]),
+        ("path", 4, "start", False, 360, (2,), [3]),
+        ("rectangular", 4, "center", True, 360, ((0, 0), (1, 2)), [4, 12]),
+    ],
+)
+@pytest.mark.verifies("VER-SOLPAT-OMISSION-PLAN", id="TEST-SOLPAT-OMISSION-PLAN")
+def test_pattern_omission_command_numbers(
+    kind, count, alignment, reverse, angle, indices, slots
+):
+    """Given: Initial omission indices with independently known copy numbers.
+    When: Translate a neutral feature pattern to its SolidCraft command.
+    Then: Preserve symbolic quantities and exclude only the requested copies.
+    """
+    base = ShapeIR(BoxIR(100, 100, 8))
+    tool = ShapeIR(CylinderIR(2, 20), position=(0, 0, 0))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    quantity = ParameterIR("copies_count", LiteralIR(count), "")
+    extent = ParameterIR("extent_deg", LiteralIR(angle), "deg")
+    args = {
+        "alignment": (alignment,),
+        "reversed": (reverse,),
+        "source_step": 0,
+        "suppress": indices,
+    }
+    counts = (quantity,)
+    spacing = () if kind == "circular" else (20,)
+    if kind == "circular":
+        args["angle"] = extent
+    elif kind == "path":
+        points = ((0, 0), (20, 0), (20, 30), (0, 30))
+        args["path"] = SketchIR(
+            "Guide",
+            Plane.XY,
+            (
+                ContourIR(
+                    tuple(ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)),
+                    tuple(LineSegmentIR(f"s{i}") for i in range(4)),
+                ),
+            ),
+        )
+    elif kind == "rectangular":
+        counts = (quantity, 3)
+        spacing = (20, 10)
+        args.update(
+            alignment=(alignment, "end"),
+            reversed=(reverse, False),
+            direction2=(0, 1, 0),
+        )
+    pattern = BodyPatternIR(cut, kind, counts, spacing, (1, 0, 0), **args)
+    plan = ShapeTranslator().translate_shape(ShapeIR(pattern))
+    command = plan[-1].command
+    assert isinstance(command, PatternCommand)
+    assert command.feature_sources == (1,)
+    assert command.params["skip"] == slots
+    assert 1 not in slots
+    key = "count" if kind in ("circular", "path") else "count1"
+    assert command.params[key] == "copies_count"
+    if kind == "circular":
+        assert command.params["angle"] == "extent_deg"
+
+
+@pytest.mark.verifies("VER-SOLPAT-SHEET-OMISSION", id="TEST-SOLPAT-SHEET-OMISSION")
+def test_sheet_feature_pattern_rejects_omission_before_execution():
+    """Given: A flat sheet and a supported applied sketch extrusion cut.
+    When: Plan the same rectangular cut pattern with and without omission.
+    Then: Preserve the supported sheet pattern and reject sheet omission.
+    """
+    blank = ShapeIR(
+        SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 120),)),
+            SheetRuleIR("Rule", 2, 2),
+        )
+    )
+    sketch = SketchIR(
+        "Opening",
+        Plane.XY,
+        (Circle2DIR(4, (-15, -40)), Circle2DIR(4, (-15, -30))),
+        offset=2,
+    )
+    cut = ShapeIR(BooleanIR(blank, ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
+    for indices in ((), ((0, 1),)):
+        pattern = ShapeIR(
+            BodyPatternIR(
+                cut,
+                "rectangular",
+                (1, 3),
+                (10, 30),
+                (1, 0, 0),
+                direction2=(0, 1, 0),
+                alignment=("start", "start"),
+                reversed=(False, False),
+                source_step=0,
+                suppress=indices,
+            )
+        )
+        if indices:
+            with pytest.raises(ForgeError, match="one standalone sheet root"):
+                ShapeTranslator().translate_shape(pattern)
+        else:
+            plan = ShapeTranslator().translate_shape(pattern)
+            assert isinstance(plan[-1].command, PatternCommand)
+            assert plan[-1].sheet_receiver
+            assert "skip" not in plan[-1].command.params
