@@ -512,3 +512,36 @@ as a stale baseline, never as publication permission. Progress and the
 final complete-tree measurement are separate artifacts within the
 report. The initial focused gate reported only formatting differences
 in the corpus module; apply those exact corrections.
+
+
+### Measured ten-record sample and migration compatibility
+
+At `00e1c7ca`, History run 48799395463 passed 101 tests and the
+real projections. The accepted S113 compact projection is 5,965,017
+bytes (59 routes and all full-render fragments/new local detail links
+verified), legacy DEV S40 2,216,580 bytes, Stable S40 100,597 bytes.
+The new bounded corpus sample composed 10/10 lane records (seven
+reprojections and three retained-page compactions). Complete candidate
+size 2,066,722,841 bytes from 2,110,242,005; report artifact 16528273691,
+candidate tree `57a6ff3a4ec475fee31f2e28e6481031df4a71aa`. This is a
+43,519,164-byte measured candidate reduction, not publication and not
+a full-corpus result. The stale Stable S1 row was retained exactly;
+legacy DEV S1 was not accepted by the strict manifest check. Its
+original HTML was compacted without changing qualification.
+
+S137 DEV has exactly one fewer published path than S137 Stable:
+model-authoring/index.html. The otherwise compatible compact projection
+introduced that route. Preserve the actual lane-specific published
+coverage: omit only a newly generated authoring guide when the exact
+old tree has no authoring route, and remove only its generated overview
+link before Hugo rendering. Never remove an existing historical route,
+nor change the cached accepted projection. The original source and
+evidence remain accessible at their pinned revisions.
+
+Batch-prefetch the selected immutable source text needed by the
+historical projection (model.py examples, controlled documents, active
+step marker). Do not fetch unrelated step directories, model binaries
+or all historic source blobs. Reuse the existing evidence transport.
+This reduces avoidable per-file lazy network fetches in the corpus
+proof without changing source selection, content or qualification.
+Apply the remaining Ruff formatting difference.
