@@ -9,7 +9,8 @@ and tests. Accepted S137 snapshot a85f37be remains immutable.
 Pin the released Docker v0.3.14 SolidCraft role, version 0.61.0.
 Keep the existing host path policy, five qualification layers, public API,
 neutral IR and numerical expectations. Diagnose actual compatibility
-failures before changing backend code. No new modeling feature is approved.
+failures before changing backend code. Keep the existing public signatures; qualify backend improvements made
+possible by 0.61 within this step.
 
 ## Production comparison
 
@@ -20,8 +21,9 @@ behavior. No new parity or compatibility claim before qualification.
 
 ## Limits and deferred work
 
-Straight-slot coordinate-expression simplification, curved-slot issue #791
-and new Drawing capabilities are separate follow-up investigations.
+Straight-slot coordinate-expression lowering, curved-slot width issue #791,
+parameter-driven polygon placement and drawing compatibility are within
+S138. New unrelated drawing operations remain out of scope.
 Do not modify the working catalog clamp's positive four-arc ring profile.
 No backward saved-file compatibility with earlier SolidCraft is claimed.
 Geometric-reference and edge-modifier proposals follow the runtime step.
@@ -36,4 +38,6 @@ projection verification. Centralize the runtime identity in ci.yml, resolve comp
 roles from that configuration, and reject incorrect observed digests
 before CAD execution or evidence acceptance. Final qualification and
 archive acceptance remain separate gates. See Change 0401 for exact runs
-and comparison limits.
+and comparison limits. Ready 48762973919 is an intermediate checkpoint
+(2,964 cases and 26 composition rows); backend work continues in draft.
+Independent test-track integrations need not wait for S138.

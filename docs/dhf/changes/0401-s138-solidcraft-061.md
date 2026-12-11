@@ -119,3 +119,39 @@ the central digest is configured. Add negative witnesses at batch execution
 and verification collection; check successful preparation after an invalid
 digest is corrected, both cold and cached. This retains historical schema 1
 inputs without permitting two active runtime authorities.
+
+## Approved backend work — 2026-12-11 10:33 UTC
+
+The maintainer clarified that backend adaptations and improvements enabled
+by SolidCraft 0.61 belong to S138 itself. This supersedes the earlier
+deferral and acceptance recommendation. Ready 48762973919 passed all
+2,964 cases and 26 composition rows; it is an intermediate checkpoint.
+Keep this PR in draft for implementation and focused feedback. Independent
+test-track changes may integrate; synchronize against actual DEV before
+final qualification. No exclusive acceptance window is requested yet.
+
+1. Reproduce #791 using neutral CurvedSlot2DIR with derived radius,
+   literal width 2 mm, sweep 270 degrees and positive extrusion 12 mm.
+   After saving and reopening, edit interference 0.4 to 0.3 mm. Check
+   centerline radius 5.8 to 5.85 mm, both cap centers, inner and outer
+   radii, cap radii, fixed orientation, fully constrained sketch, parameter
+   inventory and analytically calculated volume. Preserve existing tests.
+   If reproduced, pass an explicit width dimension for numeric widths
+   before locating the profile; verify the result rather than assuming it.
+   This is a correction to existing behavior, not a new constructor.
+2. Evaluate direct expression-coordinate lowering for straight slots.
+   Prove the three length conventions, literal and parameter width, mixed
+   points, saved edits and signed placements. Remove auxiliary commands
+   only when equivalent measured results are established. General diagonal
+   endpoint support is limited to the cases actually verified; do not
+   silently freeze other coordinate dependencies.
+3. Evaluate expression-valued polygon centers and existing parameter
+   lowering, including saved edits. Circle center/diameter already support
+   expressions. Review drawing link and source assignment behavior before
+   deleting any commands; additional drawing operations are not assumed
+   necessary. Keep the public signatures and neutral IR independent of
+   SolidCraft. Document supported behavior and remaining limits.
+4. Review the exact candidate diff and retained existing assertions, restore
+   inherited draft selection before acceptance, run complete current-base
+   Ready qualification and then coordinate the short owner integration and
+   archive window. Do not edit the qualified catalog clamp or production SCPF.
