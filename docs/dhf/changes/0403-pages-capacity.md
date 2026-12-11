@@ -85,3 +85,38 @@ Independent History qualification at initial draft `c2b0b24b` passed
 (run 48780171440). The separate primary gate rejected Ruff formatting in
 three test files; the reported formatting has been applied without
 changing assertions. Current final-head qualification remains open.
+
+## Legacy identity and real render proof
+
+The published index contains 31 Stable explicit records with a matching
+DEV legacy row (S83–S115, excluding parked S91 and distinct S107).
+The five sampled pairs S90/S100/S110/S113/S115 have the same qualified
+source revision and exactly equal per-step evidence Git tree IDs,
+despite different enclosing evidence commits. Record comparison must
+therefore use the immutable selected evidence subtree, not just the
+aggregate build commit. The original source/evidence references must
+remain traceable. By contrast, 80 early Stable rows explicitly say
+unavailable while DEV says passed, and S107 has different test totals.
+These cannot be consolidated or relabeled.
+
+The 22 explicit matches account for 197,753,890 DEV bytes outside API
+roots and milestone overviews. The 31 additional candidates account for
+223,447,698 DEV bytes outside those same pages. These are non-overlapping
+upper bounds for possible duplicate-detail reduction, not a measured
+candidate size. All 31 still require individual proof.
+
+Extend the existing read-only real archive rendering qualification to
+compare the full and compact projections from identical accepted inputs.
+Compare record equality, all output HTML paths, root/overview fragment
+inventory, exact retained source/evidence links and measured byte sizes.
+Require an actual reduction on the selected real archive, without
+changing the existing independent publication workflow or pushing refs.
+This is the migration pilot; it is not permission to replace existing
+historical HTML or to alter legacy tree-bound records.
+
+At `c60d4cf1`, the independent Pages module passed 355 tests (17
+skipped) and History passed 73 tests including real accepted S113.
+Primary qualification rejected formatting, corrected in `73efaa82`;
+the subsequent run rejected a changed DEV base, not a code assertion.
+DEV advanced to `3f6aeae2` via S138's independent documentation closeout
+only. No S138 files have been modified by this issue.
