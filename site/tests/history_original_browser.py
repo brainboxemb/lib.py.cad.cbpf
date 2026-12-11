@@ -61,13 +61,15 @@ def _snapshot(page):
 
 def _deep_reload(page, origin, route, fragment):
     url = origin + route + fragment
+    print(f"Deep reload {url}", flush=True)
     page.goto("about:blank")
     _open(page, url)
     page.wait_for_function(
         """fragment => {
             const node = document.getElementById(decodeURIComponent(fragment.slice(1)));
             if (!node || location.hash !== fragment) return false;
-            const rect = node.getBoundingClientRect();
+            const heading = node.closest('h1,h2,h3,h4,h5,h6') || node;
+            const rect = heading.getBoundingClientRect();
             return rect.bottom > 0 && rect.top < innerHeight;
         }""",
         arg=fragment,
@@ -132,6 +134,11 @@ def main(sample: Path, output: Path) -> None:
                         "gzip_errors": list(errors),
                     }
                 )
+                (output / "comparison.json").write_text(
+                    json.dumps({"published_sha": report["published_sha"], "results": results}, indent=2)
+                    + "\n"
+                )
+                print(f"Compared {path} at {width}px", flush=True)
                 if path.endswith("step0137/api/components/index.html"):
                     assert baseline["toc"]
                     fragment = baseline["toc"][0]

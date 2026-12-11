@@ -12,7 +12,7 @@ from forge_dev_tools.pages import history_capacity
 from forge_dev_tools.pages.evidence_fetch import prefetch_blobs
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs
 from forge_dev_tools.pages.git_source import GitSource
-from forge_dev_tools.pages.history_preview import write_gzip_entry
+from forge_dev_tools.pages.history_preview import write_gzip_entry, write_loader
 
 _TARGET = "refs/heads/gh-pages"
 _STORE = "_history_storage"
@@ -74,16 +74,19 @@ def prepare_sample(
         target.write_bytes(reader.read_bytes(published, path))
     compressed = output / "gzip"
     shutil.copytree(original, compressed)
-    store = compressed / _STORE
-    store.mkdir()
-    shutil.copyfile(loader, store / "loader.js")
     for route in _ROUTES:
+        prefix = "dev/" if route.startswith("dev/") else ""
+        store_route = prefix + "history/" + _STORE
+        store = compressed / store_route
+        store.mkdir(exist_ok=True)
+        loader_name = write_loader(store, loader)
         (compressed / route).write_bytes(
             write_gzip_entry(
                 (original / route).read_bytes(),
                 store,
                 route,
-                store_route=_STORE,
+                store_route=store_route,
+                loader_name=loader_name,
                 repository=repository,
                 published=published,
             )

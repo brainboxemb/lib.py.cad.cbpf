@@ -722,3 +722,30 @@ new errors. This is representative browser qualification, not proof
 of every route's interactive behavior or production hosting. The
 branch-local sample trigger must be removed or replaced by reviewed
 maintenance selection before acceptance.
+
+
+### History-owned storage and original fragment test
+
+The first original-reader comparison reached S137 on the unmodified
+original page. Its first Hextra fragment resolves to a zero-height
+absolutely positioned span inside the H2, so the viewport check must
+inspect the containing heading while still requiring the original
+fragment and address. Preserve partial per-route evidence and retry;
+do not change historical markup or the original anchor assertion.
+
+The root-level storage experiment is not a safe rollout design:
+publish._owned_entries assigns that root directory to MAIN current
+publication, and current-only replacement may discard it. Existing
+History ownership already preserves history and steps for each lane.
+The measured original HTML blobs are all distinct across MAIN/DEV,
+so use separate History-owned object stores for the next read-only
+candidate, under history/_history_storage in each lane. Fingerprint
+the loader by its exact bytes to make future asset additions
+immutable. Use the existing History tree composition helpers; do not
+change production publish/append functions. Qualify current-only
+replacement of each lane and append composition with real Git trees,
+preserving old routes and object identities. The fixture proves
+ownership, not the complete production append generation or its
+immutable fallback design for newly generated pages. Re-measure the
+complete candidate once on this issue branch; restore explicit
+maintenance selection before acceptance.

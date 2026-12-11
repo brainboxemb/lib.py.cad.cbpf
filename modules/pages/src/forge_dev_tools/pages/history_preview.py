@@ -40,7 +40,7 @@ def prepare_gzip_preview(
     shutil.copytree(source, target)
     store = target / _STORE
     store.mkdir()
-    shutil.copyfile(loader, store / "loader.js")
+    loader_name = write_loader(store, loader)
     old_bytes = entry_bytes = 0
     for page in pages:
         relative = page.relative_to(source).as_posix()
@@ -50,6 +50,7 @@ def prepare_gzip_preview(
             store,
             "dev/" + relative,
             store_route="dev/" + _STORE,
+            loader_name=loader_name,
             repository=repository,
             published=published,
         )
@@ -60,7 +61,7 @@ def prepare_gzip_preview(
     candidate_size = _size(target)
     objects = list(store.glob("*.bin"))
     object_bytes = sum(path.stat().st_size for path in objects)
-    loader_bytes = (store / "loader.js").stat().st_size
+    loader_bytes = (store / loader_name).stat().st_size
     if (
         candidate_size
         != original_size - old_bytes + entry_bytes + object_bytes + loader_bytes
@@ -79,12 +80,24 @@ def prepare_gzip_preview(
     }
 
 
+def write_loader(store: Path, loader: Path) -> str:
+    """Write a content-fingerprinted loader for immutable History assets."""
+    raw = loader.read_bytes()
+    name = "loader-" + hashlib.sha256(raw).hexdigest() + ".js"
+    target = store / name
+    if target.exists() and target.read_bytes() != raw:
+        raise ValueError("History loader digest collision")
+    target.write_bytes(raw)
+    return name
+
+
 def write_gzip_entry(
     raw: bytes,
     store: Path,
     route: str,
     *,
     store_route: str,
+    loader_name: str,
     repository: str,
     published: str,
 ) -> bytes:
@@ -97,7 +110,7 @@ def write_gzip_entry(
         raise ValueError("Preview object does not reconstruct the original page")
     parent = posixpath.dirname(route)
     asset = posixpath.relpath(f"{store_route}/{obj.name}", parent)
-    script = posixpath.relpath(f"{store_route}/loader.js", parent)
+    script = posixpath.relpath(f"{store_route}/{loader_name}", parent)
     fallback = f"https://github.com/{repository}/blob/{published}/" + quote(
         route, safe="/"
     )

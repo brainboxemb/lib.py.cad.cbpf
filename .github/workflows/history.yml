@@ -290,8 +290,8 @@ jobs:
           if-no-files-found: warn
 
   verify-history-gzip-candidate:
-    # Full-site gzip experiments are explicit read-only maintenance.
-    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && inputs.step == 'storage-all'
+    # One issue-local full proof for the History-owned representation; restore explicit selection.
+    if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && inputs.step == 'storage-all')
     permissions:
       contents: read
     runs-on: ubuntu-latest

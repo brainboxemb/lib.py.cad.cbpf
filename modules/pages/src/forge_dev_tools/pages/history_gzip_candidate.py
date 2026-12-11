@@ -4,7 +4,6 @@ import argparse
 import hashlib
 import json
 import re
-import shutil
 import subprocess
 from collections import defaultdict
 from pathlib import Path
@@ -14,7 +13,7 @@ from forge_dev_tools.pages import history_capacity, history_publish, publish
 from forge_dev_tools.pages.evidence_fetch import prefetch_blobs
 from forge_dev_tools.pages.git_snapshot import fetch_tips, remote_refs, stage
 from forge_dev_tools.pages.git_source import GitSource
-from forge_dev_tools.pages.history_preview import write_gzip_entry
+from forge_dev_tools.pages.history_preview import write_gzip_entry, write_loader
 from forge_dev_tools.pages.hosting import _measure_tree
 
 _TARGET = "refs/heads/gh-pages"
@@ -95,7 +94,10 @@ def compose_gzip_candidate(
     if baseline is None:
         raise ValueError("Published tree unavailable")
     old = history_capacity._blob_entries(repo, baseline)
-    if any(path.startswith(_STORE + "/") for path in old):
+    if any(
+        path.startswith((f"history/{_STORE}/", f"dev/history/{_STORE}/"))
+        for path in old
+    ):
         raise ValueError("Existing shared store requires separate review")
     indexes = {
         lane: history_publish.read_history_records(repo, published, lane)
@@ -115,14 +117,17 @@ def compose_gzip_candidate(
     expected: dict[str, tuple[str, str]] = {}
     details: dict[str, dict] = {}
     preserved: set[str] = set()
+    object_count = object_bytes = loader_bytes = 0
     with TemporaryDirectory(prefix="history-gzip-candidate-") as directory:
         work = Path(directory)
-        shared = work / "shared"
-        store = shared / _STORE
-        store.mkdir(parents=True)
-        shutil.copyfile(loader, store / "loader.js")
         for lane, records in indexes.items():
-            staged = work / lane
+            staged = work / lane / "entries"
+            storage = work / lane / "storage"
+            store = storage / _STORE
+            store.mkdir(parents=True)
+            loader_name = write_loader(store, loader)
+            prefix = "dev/" if lane == "dev" else ""
+            store_route = prefix + "history/" + _STORE
             receipts = []
             for step, record in sorted(records.items()):
                 paths = sorted(groups[lane, step])
@@ -140,7 +145,8 @@ def compose_gzip_candidate(
                             raw,
                             store,
                             path,
-                            store_route=_STORE,
+                            store_route=store_route,
+                            loader_name=loader_name,
                             repository=repository,
                             published=published,
                         )
@@ -172,20 +178,17 @@ def compose_gzip_candidate(
                 repo, candidate, published, lane, delta, receipts
             )
             print(f"{lane}: {len(receipts)} records reconstructed", flush=True)
-        for object_path in sorted(store.iterdir()):
-            expected[f"{_STORE}/{object_path.name}"] = (
-                "100644",
-                _blob_sha(object_path.read_bytes()),
-            )
-        object_files = list(store.glob("*.bin"))
-        object_bytes = sum(path.stat().st_size for path in object_files)
-        loader_bytes = (store / "loader.js").stat().st_size
-        delta = stage(repo, shared, None, "validation-only shared gzip objects")
-        root = publish._tree_entries(repo, candidate)
-        root[b"_history_storage"] = publish._tree_entries(repo, delta)[
-            b"_history_storage"
-        ]
-        candidate = publish._write_tree(repo, root)
+            for object_path in sorted(store.iterdir()):
+                expected[f"{store_route}/{object_path.name}"] = (
+                    "100644",
+                    _blob_sha(object_path.read_bytes()),
+                )
+            object_files = list(store.glob("*.bin"))
+            object_count += len(object_files)
+            object_bytes += sum(path.stat().st_size for path in object_files)
+            loader_bytes += (store / loader_name).stat().st_size
+            delta = stage(repo, storage, None, "validation-only lane History objects")
+            candidate = _attach_storage(repo, candidate, lane, delta)
     after = history_capacity._blob_entries(repo, candidate)
     if any(after.get(path) != identity for path, identity in expected.items()):
         raise ValueError("Staged gzip object or route identity differs")
@@ -220,11 +223,30 @@ def compose_gzip_candidate(
         "pages": sum(item["routes"] for item in details.values()),
         "original_step_bytes": sum(item["old_bytes"] for item in details.values()),
         "entry_step_bytes": sum(item["new_bytes"] for item in details.values()),
-        "objects": len(object_files),
+        "objects": object_count,
+        "storage_ownership": "per-lane History",
         "object_bytes": object_bytes,
         "loader_bytes": loader_bytes,
         "details": details,
     }
+
+
+def _attach_storage(repo: Path, parent: str, lane: str, delta: str) -> str:
+    """Place immutable assets inside the existing History-owned tree."""
+    previous = publish._tree_entries(repo, parent)
+    current, history = publish._split_history(repo, parent, previous, lane)
+    entries = publish._tree_entries(repo, history_publish._tree_id(history[b"history"]))
+    name = _STORE.encode()
+    if name in entries:
+        raise ValueError("Existing History object store requires separate review")
+    entries[name] = publish._tree_entries(repo, delta)[name]
+    history[b"history"] = history_publish._tree_entry(
+        b"history", publish._write_tree(repo, entries)
+    )
+    lane_tree = publish._write_tree(repo, {**current, **history})
+    return publish._write_tree(
+        repo, publish._replace_lane_entries(repo, previous, lane_tree, lane)
+    )
 
 
 def _blob_sha(raw: bytes) -> str:
