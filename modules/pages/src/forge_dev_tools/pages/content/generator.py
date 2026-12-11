@@ -402,7 +402,7 @@ class SiteGenerator:
         *,
         candidate: bool = False,
         section: str = "steps",
-        compact_history_index: bool = False,
+        compact_history: bool = False,
     ) -> str:
         step_folder = folder / section / step
         lines: list[str] = ["[History overview](../)", ""] if not section else []
@@ -439,7 +439,12 @@ class SiteGenerator:
             lines.extend([f"[Design log]({self._link(source, design_log)})", ""])
         lines.extend(
             self._model_results(
-                step, source, files, build if manifest else None, evidence
+                step,
+                source,
+                files,
+                build if manifest else None,
+                evidence,
+                compact_history=compact_history,
             )
         )
         counts = [0, 0, 0]
@@ -463,7 +468,7 @@ class SiteGenerator:
                     step_folder,
                     data,
                     compact_reference=candidate,
-                    compact_history_index=compact_history_index,
+                    compact_history_index=compact_history,
                 )
                 if walkthroughs:
                     lines.append("- [Modeling Guide](modeling-guide/)")
@@ -513,20 +518,27 @@ class SiteGenerator:
                         f"{report.skipped} | {report.seconds:.3f} |"
                     )
                 for path, report in reports:
+                    lines.extend(["", f"### {Path(path).stem} cases", ""])
+                    cases = report.cases
+                    if compact_history:
+                        lines.extend(
+                            [
+                                f"[Complete case results]({self._link(build, path)}) "
+                                "in the retained JUnit report.",
+                                "",
+                            ]
+                        )
+                        cases = tuple(case for case in cases if case.status != "passed")
+                    if not cases and compact_history:
+                        continue
                     lines.extend(
-                        [
-                            "",
-                            f"### {Path(path).stem} cases",
-                            "",
-                            "| Test | Status | Seconds |",
-                            "| --- | --- | ---: |",
-                        ]
+                        ["| Test | Status | Seconds |", "| --- | --- | ---: |"]
                     )
-                    for case in report.cases:
+                    for case in cases:
                         lines.append(
                             f"| {table_cell(case.name)} | {case.status} | {table_cell(case.seconds)} |"
                         )
-                    for case in report.cases:
+                    for case in cases:
                         if case.detail:
                             lines.extend(
                                 [
@@ -540,11 +552,24 @@ class SiteGenerator:
                 lines.append("No JUnit reports available.")
             value = tests.coverage
             lines.extend(["", f"Line coverage: **{value}**", "", "## Raw evidence", ""])
-            for path in sorted(evidence):
-                if path.startswith(f"{step}/"):
-                    lines.append(
-                        f"- [{path.removeprefix(step + '/')} ]({self._link(build, path)})"
+            if compact_history:
+                count = sum(path.startswith(f"{step}/") for path in evidence)
+                root = self._repo.removesuffix("/blob")
+                target = f"{root}/tree/{build}/{quote(step, safe='')}"
+                lines.append(
+                    f"[Browse all {count:,} retained evidence files]({target})."
+                )
+                manifest_path = f"{step}/manifest.json"
+                if manifest_path in evidence:
+                    lines.extend(
+                        ["", f"[Qualification manifest]({self._link(build, manifest_path)})"]
                     )
+            else:
+                for path in sorted(evidence):
+                    if path.startswith(f"{step}/"):
+                        lines.append(
+                            f"- [{path.removeprefix(step + '/')} ]({self._link(build, path)})"
+                        )
         elif step == "step0000":
             lines.append("Tooling documentation; no standalone CAD qualification.")
         else:
@@ -581,6 +606,8 @@ class SiteGenerator:
         files: set[str],
         build: str | None,
         evidence: set[str],
+        *,
+        compact_history: bool = False,
     ) -> list[str]:
         results = read_model_results(self._source, step, source, files, build, evidence)
         if not results:
@@ -641,7 +668,9 @@ class SiteGenerator:
                         )
             if links:
                 lines.extend([" · ".join(links), ""])
-            if result.code is not None:
+            if result.code is not None and not (
+                compact_history and source and result.source_path is not None
+            ):
                 lines.extend([code_block(result.code, "python"), ""])
             log_paths = [
                 (artifact, path)
