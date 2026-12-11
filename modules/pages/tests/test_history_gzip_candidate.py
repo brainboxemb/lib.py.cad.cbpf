@@ -28,13 +28,16 @@ def test_full_gzip_candidate_preserves_record_and_unrelated_paths(tmp_path):
         (site / prefix / "index.html").write_text("current " + prefix)
     (site / "test").mkdir()
     (site / "test/index.html").write_text("unchanged")
+    (site / ".nojekyll").write_bytes(b"")
     first = stage(repo, site, None, "initial")
     for prefix in ("", "dev/"):
         record = {
             "step": "step0040",
             "row": "Scope | unavailable | — | — | —",
             "legacy": True,
-            "history_tree": _git(repo, "rev-parse", f"{first}:{prefix}history/step0040"),
+            "history_tree": _git(
+                repo, "rev-parse", f"{first}:{prefix}history/step0040"
+            ),
             "redirect_tree": _git(repo, "rev-parse", f"{first}:{prefix}steps/step0040"),
         }
         (site / prefix / "history/.forge-history-records.json").write_text(
@@ -48,6 +51,7 @@ def test_full_gzip_candidate_preserves_record_and_unrelated_paths(tmp_path):
     )
     reader = GitSource(repo)
     for route in (
+        ".nojekyll",
         "index.html",
         "dev/index.html",
         "test/index.html",
@@ -71,3 +75,4 @@ def test_full_gzip_candidate_preserves_record_and_unrelated_paths(tmp_path):
     assert report["pages"] == 2
     assert report["records"] == 2
     assert report["objects"] == 1
+    assert _git(repo, "for-each-ref") == ""

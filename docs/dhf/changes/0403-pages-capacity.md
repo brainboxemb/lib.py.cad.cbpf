@@ -675,3 +675,19 @@ The read-only candidate needs its own full browser coverage, future
 append/current publication ownership design, JS-disabled access
 review, and actual hosting verification before any production
 activation. Keep the existing compact full-corpus run independent.
+
+
+The initial complete gzip candidate job 150065716962 in run
+48808621518 is preserved on its existing temporary concurrency group.
+The first fixture was missing the published site's existing
+.nojekyll marker; the shared composer correctly refused the extra
+path introduced by the existing publication helper. Add that
+marker to the fixture and assert it is unchanged, and verify no
+local ref is created. Extend the existing workflow trust test to
+cover the new read-only job explicitly rather than treating it as
+a trusted write job. Restore the ordinary History PR concurrency
+group now that the two full proofs are running on isolated groups;
+future full gzip measurements require explicit validate/storage-all.
+The remaining branch-specific compact sample selection still needs
+cleanup before acceptance. No test assertion or production gate is
+relaxed.

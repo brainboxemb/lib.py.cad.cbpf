@@ -12,6 +12,7 @@ on:
       - "modules/pages/tests/test_history_*.py"
       - "site/history/**"
       - "site/tests/history_browser.py"
+      - "site/tests/history_storage_loader.js"
       - "site/shared/**"
       - ".github/workflows/history*.yml"
       - ".github/workflows/archive.yml"
@@ -28,7 +29,7 @@ on:
         options: [append, bootstrap, validate]
         default: append
       step:
-        description: Archived snapshot step for append, or shared-all for complete read-only validation
+        description: Archived snapshot step for append, or shared-all, capacity-all, storage-all for read-only validation
         type: string
         required: false
 
@@ -36,8 +37,7 @@ permissions:
   contents: read
 
 concurrency:
-  # Preserve the running full renderer proof while this issue measures storage.
-  group: ${{ github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint' && format('history-storage-qualification-{0}', github.ref) || github.event_name == 'pull_request' && format('history-qualification-{0}', github.ref) || inputs.mode == 'validate' && format('history-manual-validation-{0}', github.ref) || format('history-{0}', inputs.lane) }}
+  group: ${{ github.event_name == 'pull_request' && format('history-qualification-{0}', github.ref) || inputs.mode == 'validate' && format('history-manual-validation-{0}', github.ref) || format('history-{0}', inputs.lane) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -272,8 +272,8 @@ jobs:
           if-no-files-found: warn
 
   verify-history-gzip-candidate:
-    # Explicit read-only full-site proof; temporary issue-local selection.
-    if: (github.event_name == 'pull_request' && github.head_ref == 'issue/936-pages-footprint') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && inputs.step == 'storage-all')
+    # Full-site gzip experiments are explicit read-only maintenance.
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'validate' && inputs.step == 'storage-all'
     permissions:
       contents: read
     runs-on: ubuntu-latest
