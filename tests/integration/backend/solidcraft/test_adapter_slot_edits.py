@@ -65,9 +65,7 @@ def test_direct_slot_points_after_reopen(
     Then: Both cap centers, radius, body volume and curve identities follow
           the authored convention; only a wholly fixed point needs a fix.
     """
-    output, command = native_case(
-        f"direct_slot_{kind}_{symbolic_width}_{placement}"
-    )
+    output, command = native_case(f"direct_slot_{kind}_{symbolic_width}_{placement}")
     x = (
         ParameterIR("start_x_mm", LiteralIR(-12), "mm")
         if placement in ("both", "first")
