@@ -690,7 +690,7 @@ def test_accepted_root_history_and_current_plan(tmp_path: Path) -> None:
         assert "old plan" not in page
 
 
-def test_history_content_is_independent_of_current_search_source(
+def test_current_content_uses_only_passed_qualification(
     tmp_path: Path, monkeypatch
 ) -> None:
     head, build = "a" * 40, "b" * 40
@@ -729,7 +729,7 @@ def test_history_content_is_independent_of_current_search_source(
     current = tmp_path / "current"
     archive = tmp_path / "archive"
     generator.generate(current, archive)
-    for lane, folder in (("main", current), ("dev", current / "dev")):
+    for folder in (current, current / "dev"):
         landing = (folder / "_index.md").read_text()
         assert f"/blob/{build}/step0005/manifest.json" in landing
         assert "history/step0005/" not in landing
@@ -745,19 +745,8 @@ def test_history_content_is_independent_of_current_search_source(
         assert "Failed candidate reference." not in "\n".join(
             path.read_text() for path in folder.glob("reference/*.md")
         )
-        overview = (archive / lane / "_index.md").read_text()
-        assert overview.index("step0006") < overview.index("step0005")
-        assert "failed" in overview and "passed" in overview
-        assert "Qualified scope" in overview and "Failed scope" in overview
-        archived = (archive / lane / "step0005/_index.md").read_text()
-        assert "sidebar:\n  exclude: true\n" in archived
-        assert "old_case" in archived
-        assert (
-            "Failed candidate reference."
-            in (archive / lane / "step0006/reference/index.md").read_text()
-        )
     assert (current / "pr/_index.md").is_file()
-    assert not (archive / "pr").exists()
+    assert not archive.exists()
 
     # A documentation branch can stage one lane independently. Composing
     # these projections reproduces the existing combined presentation input.
@@ -781,20 +770,7 @@ def test_history_content_is_independent_of_current_search_source(
         }
 
     assert files(split) == files(current)
-    assert files(split_history) == files(archive)
-
-
-def test_history_lists_parked_step_without_creating_snapshot(tmp_path: Path) -> None:
-    generator = SiteGenerator(GitSource(tmp_path), "owner/repo")
-    generator._history_lane(
-        "dev", tmp_path, ["step0090", "step0092"], None, None, set(), set()
-    )
-    overview = (tmp_path / "_index.md").read_text()
-    assert overview.index("step0092") < overview.index("step0091")
-    assert overview.index("step0091") < overview.index("step0090")
-    assert "| step0091 | — | Parked (not accepted) |" in overview
-    assert "[step0091]" not in overview
-    assert not (tmp_path / "step0091").exists()
+    assert not split_history.exists()
 
 
 def test_dhf_project_guides_link_controlled_sources_without_publishing_notes(
@@ -847,32 +823,20 @@ def test_dhf_project_guides_link_controlled_sources_without_publishing_notes(
         )
 
 
-def test_current_only_preview_omits_history_without_changing_full_default(
+def test_current_generation_never_emits_website_history(
     tmp_path: Path, monkeypatch
 ) -> None:
     reader = GitSource(tmp_path)
     monkeypatch.setattr(reader, "revision", lambda ref: None)
     generator = SiteGenerator(reader, "owner/repo")
-    calls = []
-
-    def history_lane(*args):
-        calls.append(args[0])
-
-    monkeypatch.setattr(generator, "_history_lane", history_lane)
-    generator.generate(tmp_path / "draft", include_history=False)
-    assert not calls
-    assert not (tmp_path / "history-content").exists()
-    for path in ("_index.md", "dev/_index.md"):
-        assert (
-            "Historical snapshots remain available in GitHub."
-            in (tmp_path / "draft" / path).read_text()
-        )
-    generator.generate(tmp_path / "ready")
-    assert calls == ["main", "dev"]
-    assert (
-        "Historical snapshots remain available in GitHub"
-        not in (tmp_path / "ready/_index.md").read_text()
-    )
+    for mode in (False, True):
+        output = tmp_path / str(mode)
+        generator.generate(output, include_history=mode)
+        assert not (tmp_path / "history-content").exists()
+        for path in ("_index.md", "dev/_index.md"):
+            landing = (output / path).read_text()
+            assert "Historical snapshots remain available in GitHub." in landing
+            assert "(history/" not in landing
 
 
 def test_current_modeling_evidence_links_do_not_use_historical_paths(

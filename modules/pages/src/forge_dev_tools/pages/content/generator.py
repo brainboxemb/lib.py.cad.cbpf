@@ -5,7 +5,6 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
-from forge_dev_tools.archive import PARKED_STEPS
 from forge_dev_tools.pages.content.api_pages import reader_routes, write_modeling_pages
 from forge_dev_tools.pages.content.markdown import code_block, table_cell, write_page
 from forge_dev_tools.pages.content.site_data import (
@@ -42,10 +41,9 @@ class SiteGenerator:
         history: Path | None = None,
         *,
         data_root: Path | None = None,
-        include_history: bool = True,
+        include_history: bool = False,
     ) -> None:
-        """Generate current content and, by default, independent history roots."""
-        history = history if history is not None else output.parent / "history-content"
+        """Generate current Stable, Development and TEST content."""
         if data_root is not None:
             write_modeling_data(data_root, "candidate", {})
             write_developer_data(data_root, "candidate", {})
@@ -62,12 +60,12 @@ class SiteGenerator:
         self,
         lane: str,
         output: Path,
-        history: Path,
+        history: Path | None = None,
         *,
         data_root: Path | None = None,
         test_build: str | None = None,
         independent: bool = False,
-        include_history: bool = True,
+        include_history: bool = False,
     ) -> None:
         """Stage one lane; independent output never reads another source lane."""
         if lane == "test":
@@ -85,10 +83,8 @@ class SiteGenerator:
         self._lane(
             lane,
             folder,
-            history / lane,
             data_root=data_root,
             independent=independent,
-            include_history=include_history,
         )
 
     def _pr_lane(self, folder: Path, *, build: str | None = None) -> None:
@@ -192,15 +188,13 @@ class SiteGenerator:
         self,
         lane: str,
         folder: Path,
-        history: Path,
         *,
         data_root: Path | None = None,
         independent: bool = False,
-        include_history: bool = True,
     ) -> None:
         inputs = self._inputs.lane(lane)
         head, build = inputs.head, inputs.build
-        source_files, evidence = inputs.source_files, inputs.evidence
+        evidence = inputs.evidence
         steps, latest = inputs.steps, inputs.latest
         current_root, manifest = inputs.current_root, inputs.manifest
         lines: list[str] = []
@@ -310,12 +304,7 @@ class SiteGenerator:
                     ["**No passed qualification is available for this lane.**", ""]
                 )
 
-        if include_history:
-            self._history_lane(
-                lane, history, steps, head, build, source_files, evidence
-            )
-        else:
-            information.extend(["Historical snapshots remain available in GitHub.", ""])
+        information.extend(["Historical snapshots remain available in GitHub.", ""])
         # Navigation is the reader's first task; publication facts follow it.
         route_end = "{{< /forge-routes >}}"
         position = lines.index(route_end) + 2 if route_end in lines else len(lines)
@@ -361,40 +350,6 @@ class SiteGenerator:
             "Stable" if lane == "main" else "Development",
             "\n".join(lines),
         )
-
-    def _history_lane(
-        self,
-        lane: str,
-        folder: Path,
-        steps: list[str],
-        head: str | None,
-        build: str | None,
-        source_files: set[str],
-        evidence: set[str],
-    ) -> None:
-        """Render the independent history overview and exact step pages."""
-        lines = [
-            "[Return to current documentation](../)",
-            "",
-            f"Lane: **{'Stable' if lane == 'main' else 'Development'}**",
-            "",
-            f"Evidence revision: `{build or 'Unavailable'}`",
-            "",
-            "| Step | Scope | Qualification | Passed | Failed/errors | Skipped |",
-            "| --- | --- | --- | ---: | ---: | ---: |",
-        ]
-        parked = {step for step in PARKED_STEPS if steps and step <= steps[-1]}
-        for step in sorted(set(steps) | parked, reverse=True):
-            if step not in steps:
-                lines.append(f"| {step} | — | Parked (not accepted) | — | — | — |")
-                continue
-            result = self._step(
-                step, head, build, source_files, evidence, folder, section=""
-            )
-            lines.append(f"| [{step}]({step}/) | {result} |")
-        if not steps:
-            lines.extend(["", "No development steps have been published."])
-        write_page(folder / "_index.md", "Development history", "\n".join(lines))
 
     def _step(
         self,
