@@ -27,12 +27,15 @@ def project_accepted_step(
     source: str,
     evidence: str,
     output: Path,
+    *,
+    compact: bool = True,
 ) -> dict[str, str]:
     """Generate only the newly archived milestone from exact local Git objects.
 
     The caller obtains the single accepted tag and immutable source/evidence
     commits from the trusted archive event. This projection has no write
-    authority over publication refs.
+    authority over publication refs. The full presentation is retained for
+    read-only comparison against the compact output.
     """
     if output.exists() or output.is_symlink():
         raise ValueError("History step destination must not exist")
@@ -55,7 +58,7 @@ def project_accepted_step(
             artifacts,
             staged / "content",
             section="",
-            compact_history=True,
+            compact_history=compact,
         )
         record = {
             "step": step,
