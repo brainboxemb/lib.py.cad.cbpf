@@ -260,3 +260,10 @@ verifications:
       - One closed receiver has exact bore locations and independently calculated modified volume, sharp lower rims and enlarged upper rims for every station.
       - Feature group and modifier-only patterns retain exactly their intended source identities, including after count or pitch edits.
       - No fixed point picks, repeated Python cuts or body copies are used.
+  - id: VER-SOLPAT-GROUP-SCOPE
+    verifies: [BKS-SC-SOLPAT-GROUP, BKS-SC-SOLPAT-ADDITIVE]
+    owner: unit.backend
+    method: Plan grouped sources containing a direct join or a multi-command cut.
+    criteria:
+      - An unsupported box join, non-rectangular cylinder join, earlier cylinder join or multi-command cut raises BACKEND_UNSUPPORTED_OPERATION during backend translation.
+      - An immediate rectangular cylinder join and earlier direct cut bind two distinct target-bound commands in timeline order. This criterion verifies command planning, not measured geometry.

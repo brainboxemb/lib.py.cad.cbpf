@@ -78,6 +78,7 @@ def test_modifier_source_is_identified_but_not_realized(kind):
     assert caught.value.phase == "backend_translation"
 
 
+@pytest.mark.verifies("VER-SOLPAT-GROUP-SCOPE", id="TEST-SOLPAT-GROUP-ADDITIVE-SCOPE")
 @pytest.mark.parametrize("kind", ["box", "linear-cylinder", "earlier-cylinder"])
 def test_group_cannot_bypass_additive_scope(kind):
     """Given: A group containing a join outside the supported additive scope.
@@ -113,6 +114,35 @@ def test_group_cannot_bypass_additive_scope(kind):
             reversed=(False, False),
             operation_refs=refs,
         )
+    with pytest.raises(ForgeError) as caught:
+        ShapeTranslator().translate_shape(ShapeIR(pattern))
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert caught.value.phase == "backend_translation"
+
+
+@pytest.mark.verifies("VER-SOLPAT-GROUP-SCOPE", id="TEST-SOLPAT-GROUP-COMPOSED-SCOPE")
+def test_group_rejects_multi_command_cut():
+    """Given: A composed cut followed by a separate modifier.
+    When: Plan both applied operations as one rectangular group.
+    Then: Reject the multi-command cut instead of expanding the group.
+    """
+    base = ShapeIR(BoxIR(60, 40, 8))
+    first = ShapeIR(CylinderIR(2, 20), position=(-15, 0, 0))
+    second = ShapeIR(CylinderIR(3, 5), position=(-15, 0, 3))
+    tool = ShapeIR(BooleanIR(first, second, "join"))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    receiver = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.VERTICAL))
+    pattern = BodyPatternIR(
+        receiver,
+        "rectangular",
+        (2, 2),
+        (15, 10),
+        (1, 0, 0),
+        direction2=(0, 1, 0),
+        alignment=("start", "start"),
+        reversed=(False, False),
+        operation_refs=(1, 0),
+    )
     with pytest.raises(ForgeError) as caught:
         ShapeTranslator().translate_shape(ShapeIR(pattern))
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"

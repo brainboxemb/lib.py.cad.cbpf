@@ -1,7 +1,7 @@
 id: features.shape-path-pattern
 name: path_pattern
 form: method
-summary: Repeat a body or applied cut along a closed sketch path.
+summary: Repeat a body or applied feature along a closed sketch path.
 description: |
   **Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source.
 
@@ -11,7 +11,7 @@ description: |
 
   **Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges, or supply a sequence of distinct applied sources to repeat selected operations together in their original order. Each group source must create one feature on the same body.
 
-  **Limitations.** Open paths and other orientation modes are not supported. Arbitrary histories, composed multi-operation groups, instance suppression and Boss patterns are not qualified.
+  **Limitations.** Open paths and other orientation modes are not supported. Arbitrary histories, composed multi-operation groups, instance suppression, additive joins and Boss patterns are not qualified.
 usage:
   - description: Repeat a body along a closed path.
     code: |

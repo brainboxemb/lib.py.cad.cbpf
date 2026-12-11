@@ -162,3 +162,41 @@ def test_modifier_pattern_binds_exact_feature(kind):
     assert isinstance(command, PatternCommand)
     assert plan[4].target == 3
     assert command.feature_sources == (3,)
+
+
+@pytest.mark.verifies("VER-SOLPAT-GROUP-SCOPE", id="TEST-SOLPAT-GROUP-ADDITIVE-PLAN")
+def test_group_binds_supported_immediate_join():
+    """Given: A direct cut followed by an immediate cylinder join.
+    When: Plan a rectangular pattern selecting both exact operations.
+    Then: Bind the two target-bound commands in their original order.
+    """
+    base = ShapeIR(BoxIR(80, 60, 8))
+    cutter = ShapeIR(CylinderIR(2, 20), position=(-20, -15, 0))
+    cut = ShapeIR(BooleanIR(base, cutter, "cut"))
+    tool = ShapeIR(CylinderIR(3, 5), position=(-10, -15, 5))
+    joined = ShapeIR(BooleanIR(cut, tool, "join"))
+    patterned = ShapeIR(
+        BodyPatternIR(
+            joined,
+            "rectangular",
+            (2, 2),
+            (30, 30),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            operation_refs=(0, 1),
+        )
+    )
+    plan = ShapeTranslator().translate_shape(patterned)
+    assert len(plan) == 4
+    for index, operation in ((1, "cut"), (2, "join")):
+        step = plan[index]
+        assert step.target == index - 1
+        assert step.tool is None
+        assert step.pattern_source
+        assert step.command.bind("Plate", None).to_dict()["params"]["operation"] == operation
+    command = plan[-1].command
+    assert isinstance(command, PatternCommand)
+    assert plan[-1].target == 2
+    assert command.feature_sources == (1, 2)

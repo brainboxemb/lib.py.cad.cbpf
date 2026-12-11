@@ -9,9 +9,9 @@ description: |
 
   **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
 
-  **Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges. Supply a sequence of distinct applied sources to repeat selected operations together in their original timeline order. The group must realize one target-bound SolidCraft feature per application.
+  **Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges. Supply a sequence of distinct applied sources to repeat selected operations together in their original timeline order. Each selected operation must produce one feature on the same body.
 
-  **Limitations.** Arbitrary histories, copied bodies, composed multi-command groups, per-instance suppression and Boss patterns are not qualified.
+  **Limitations.** Arbitrary histories, copied bodies, composed multi-command groups, per-instance suppression, additive joins and Boss patterns are not qualified.
 usage:
   - description: Pattern a body.
     code: |
