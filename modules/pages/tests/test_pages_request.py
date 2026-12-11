@@ -1,4 +1,4 @@
-"""Exercise the trusted history request dispatcher with a fake gh binary."""
+"""Exercise the trusted maintenance and Pages dispatcher with a fake gh binary."""
 
 import json
 import os
@@ -20,7 +20,7 @@ def _job() -> dict:
     return _jobs()["dispatch"]
 
 
-def test_history_request_retains_owner_only_non_pr_gate():
+def test_pages_request_retains_owner_only_non_pr_gate():
     job = _job()
     parser = _jobs()["parse-dispatch"]
     assert " ".join(parser["if"].split()) == (
@@ -29,7 +29,7 @@ def test_history_request_retains_owner_only_non_pr_gate():
         "github.event.comment.user.login == github.repository_owner && "
         "(startsWith(github.event.comment.body, '/build ') || "
         "startsWith(github.event.comment.body, '/maintenance ') || "
-        "startsWith(github.event.comment.body, '/history '))"
+        "startsWith(github.event.comment.body, '/pages '))"
     )
     assert job["permissions"] == {"actions": "write"}
     assert " ".join(job["if"].split()) == (
@@ -135,33 +135,33 @@ def dispatch(tmp_path):
 
 
 @pytest.mark.parametrize("lane", ["main", "dev"])
-@pytest.mark.parametrize("mode", ["bootstrap", "append", "current"])
-def test_history_commands_dispatch_exact_trusted_workflow(dispatch, lane, mode):
-    request = f"/history {mode} {lane}"
-    workflow = "pages.yml" if mode == "current" else "history.yml"
-    expected = [
-        "workflow",
-        "run",
-        workflow,
-        "--repo",
-        "example/repository",
-        "--ref",
-        "main",
-    ]
-    if mode != "current":
-        expected.extend(["-f", f"mode={mode}"])
-    expected.extend(["-f", f"lane={lane}"])
-    if mode == "append":
-        request += " step0115"
-        expected.extend(["-f", "step=step0115"])
-    result, calls = dispatch(request)
+def test_pages_commands_dispatch_exact_trusted_workflow(dispatch, lane):
+    result, calls = dispatch(f"/pages {lane}")
     assert result.returncode == 0, result.stderr
-    assert calls == [expected]
+    assert calls == [
+        [
+            "workflow",
+            "run",
+            "pages.yml",
+            "--repo",
+            "example/repository",
+            "--ref",
+            "main",
+            "-f",
+            f"lane={lane}",
+        ]
+    ]
 
 
 @pytest.mark.parametrize(
     "request_text",
     [
+        "/history bootstrap main",
+        "/history append dev step0115",
+        "/history current main",
+        "/pages test",
+        "/pages dev extra",
+        "/pages dev; gh workflow run evil.yml",
         "/history bootstrap test",
         "/history bootstrap main step0115",
         "/history append dev",
@@ -177,7 +177,7 @@ def test_history_commands_dispatch_exact_trusted_workflow(dispatch, lane, mode):
         "/history bootstrap main ",
     ],
 )
-def test_invalid_history_commands_dispatch_nothing(dispatch, request_text):
+def test_invalid_or_retired_commands_dispatch_nothing(dispatch, request_text):
     result, calls = dispatch(request_text)
     assert result.returncode == 2
     assert calls == []
@@ -233,11 +233,11 @@ def test_existing_request_routes_are_preserved(
     ]
 
 
-def test_history_commands_do_not_require_repository_configuration():
+def test_retired_history_workflow_is_absent():
+    assert not (WORKFLOW.parent / "history.yml").exists()
     for name in (
         "merge-policy.yml",
         "pages.yml",
-        "history.yml",
         "ci.yml",
     ):
         content = (WORKFLOW.parent / name).read_text()

@@ -14,13 +14,8 @@ SHA = "a" * 40
 class DispatchGrammarTests(unittest.TestCase):
     def test_exact_allowed_commands(self) -> None:
         cases = {
-            "/history bootstrap main": ("history.yml", {"mode": "bootstrap", "lane": "main"}),
-            "/history bootstrap dev": ("history.yml", {"mode": "bootstrap", "lane": "dev"}),
-            "/history append dev step0133": (
-                "history.yml", {"mode": "append", "lane": "dev", "step": "step0133"}
-            ),
-            "/history current main": ("pages.yml", {"lane": "main"}),
-            "/history current dev": ("pages.yml", {"lane": "dev"}),
+            "/pages main": ("pages.yml", {"lane": "main"}),
+            "/pages dev": ("pages.yml", {"lane": "dev"}),
             "/maintenance contracts all": ("maintenance.yml", {"operation": "contracts"}),
             "/maintenance verify all": (
                 "maintenance.yml", {"operation": "verify", "step": "all"}
@@ -69,6 +64,10 @@ class DispatchGrammarTests(unittest.TestCase):
     def test_rejects_malformed_or_extended_commands(self) -> None:
         for body in (
             "/history append dev step133",
+            "/history append dev step0133",
+            "/history bootstrap main",
+            "/history current dev",
+            "/pages test",
             "/history bootstrap exp",
             "/history current dev\n",
             "/maintenance verify all ",
@@ -90,7 +89,7 @@ class DispatchGrammarTests(unittest.TestCase):
         event = {
             "action": "created",
             "issue": {"number": 7},
-            "comment": {"user": {"login": "owner"}, "body": "/history current dev"},
+            "comment": {"user": {"login": "owner"}, "body": "/pages dev"},
         }
         self.assertEqual(
             workflow.parse_dispatch_event(REPO, "owner", "issue_comment", event).inputs,

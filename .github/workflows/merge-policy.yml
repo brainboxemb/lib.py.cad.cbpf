@@ -104,7 +104,7 @@ jobs:
       github.event.comment.user.login == github.repository_owner &&
       (startsWith(github.event.comment.body, '/build ') ||
        startsWith(github.event.comment.body, '/maintenance ') ||
-       startsWith(github.event.comment.body, '/history '))
+       startsWith(github.event.comment.body, '/pages '))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -139,7 +139,7 @@ jobs:
       github.event.comment.user.login == github.repository_owner &&
       (startsWith(github.event.comment.body, '/build ') ||
        startsWith(github.event.comment.body, '/maintenance ') ||
-       startsWith(github.event.comment.body, '/history '))
+       startsWith(github.event.comment.body, '/pages '))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
