@@ -87,6 +87,7 @@ class SolidExecutor:
         self._context.plane_owner = native_owner
         execution: BodyExecution[str, str] = BodyExecution()
         sketches: list[int] = []
+        paths: dict[int, tuple[int, tuple[str, ...]]] = {}
         features: list[int] = []
         suppressed_features: list[int] = []
         self.topology.begin(plan)
@@ -230,11 +231,14 @@ class SolidExecutor:
             if step.pattern_path is not None:
                 if not isinstance(command, PatternCommand):
                     raise invalid_response("Expected path pattern command.")
-                path_id, boundaries, _, _ = self._sketches.create(step.pattern_path)
-                if len(boundaries) != 1:
-                    raise invalid_response("Expected one native path contour.")
-                sketches.append(path_id)
-                command = command.bind_path(path_id, boundaries[0])
+                key = id(step.pattern_path)
+                if key not in paths:
+                    path_id, boundaries, _, _ = self._sketches.create(step.pattern_path)
+                    if len(boundaries) != 1:
+                        raise invalid_response("Expected one native path contour.")
+                    paths[key] = (path_id, boundaries[0])
+                    sketches.append(path_id)
+                command = command.bind_path(*paths[key])
             bound_faces = None
             if (
                 isinstance(command, EdgeModifierCommand)

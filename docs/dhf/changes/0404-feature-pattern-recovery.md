@@ -184,3 +184,17 @@ Other-mode instance omission needs a separate review of index meaning
 for circular wraparound and path orientation. Keep it rectangular-only
 in this candidate; do not silently reinterpret indices as SolidCraft
 slot numbers.
+
+## Shared path sketch correction
+
+Focused run 48807567739 passed 1,437 unit and 475 source integration
+cases and the separate linear/circular chamfer witnesses. The second
+path pattern failed with a duplicate Path label: the same completed
+SketchIR was being created twice within one solid execution. The
+frontend already preserves its exact identity. Retain the observed
+path sketch and ordered curve identities by object identity within
+that execution only. Never merge equal but separately authored
+sketches or cross component owners. Verify one path creation and
+identical observed path references for both operations, including
+saved dimension edits. This is a path realization correction, not a
+new pattern interface.

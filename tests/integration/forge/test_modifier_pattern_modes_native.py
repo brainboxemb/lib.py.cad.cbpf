@@ -83,6 +83,14 @@ beveled = plate.{modifier}(
             assert len(first["features"]) == 1
             assert second["features"] == ["Rim"]
             assert first["features"] != second["features"]
+        if kind == "path":
+            path_sketches = [
+                c["params"] for c in commands
+                if c["command"] == "sketch.create" and c["params"]["name"] == "Path"
+            ]
+            assert len(path_sketches) == 1
+            assert all(p["path_sketch"] == patterns[0]["path_sketch"] for p in patterns)
+            assert all(p["path"] == patterns[0]["path"] for p in patterns)
         _verify_modes(forge, backend, native_query, kind, modifier, values)
         forge.save(design)
     with forge_session(output, command, "reopen-session.json") as (forge, backend):
