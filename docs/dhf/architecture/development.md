@@ -222,13 +222,13 @@ software qualification and accepted evidence publication.
 
 - **Owner merge:** the trusted MAIN merge policy does not dispatch CI for a
   Markdown-only merge. To publish current documentation, the owner can use
-  `/history current dev` (or `main`) on an issue. This runs Pages, not CAD.
+  `/pages dev` (or `main`) on an issue. This runs Pages, not CAD.
 - **CI push route:** when CI receives a permanent-lane push containing only
   Markdown changes, DEV refreshes the developer reading surface and requests
   Pages; MAIN requests Pages directly.
 - **Software changes:** publish current evidence only after successful
-  permanent qualification or validated reuse. Stable history publication
-  is separate, for a newly promoted milestone.
+  permanent qualification or validated reuse. The accepted archive is
+  independent of the current documentation website.
 
 The diagram follows the owner-merge route. Explicit maintenance and archive
 recovery are not shown. A Pages refresh can publish current controlled text
@@ -241,7 +241,6 @@ identity and stale flag before treating a record as current.
 | [merge-policy.yml](../../../.github/workflows/merge-policy.yml) | Owner commands, exact qualification validation, integration and temporary branch retirement | Reviewed source refs and explicit workflow requests |
 | [extended-models.yml](../../../.github/workflows/extended-models.yml) | Separately selected expensive regression tests | Extended evidence, not primary acceptance |
 | [pages.yml](../../../.github/workflows/pages.yml) | Render qualified current documentation and isolated PR previews | Documentation/site refs; no CAD execution |
-| [history.yml](../../../.github/workflows/history.yml) | Append one archived milestone to the published history | History pages only |
 | [maintenance.yml](../../../.github/workflows/maintenance.yml) | Explicit historical verification, requalification or publication; developer diagnostics | Only the requested maintenance scope |
 | [branch-cleanup.yml](../../../.github/workflows/branch-cleanup.yml) | Owner requests conservative cleanup or explicit exact-SHA retirement of individually reviewed superseded branches | Same shared released tool; preserves active and permanent refs; unique work is never retired automatically |
 | [pr-claim-change.yml](../../../.github/workflows/pr-claim-change.yml) | Control the shared PR preview slot | Preview claim administration |
@@ -296,12 +295,11 @@ and execution so they can be exercised independently of GitHub Actions.
 | Qualification execution | [runner.py](../../../modules/build/src/forge_dev_tools/runner.py) coordinates the run; [qualification_plan.py](../../../modules/build/src/forge_dev_tools/qualification_plan.py) defines check dependencies; [checks.py](../../../modules/build/src/forge_dev_tools/checks.py) executes checks and captures outcomes. |
 | Environments and SolidCraft execution | [qualification_environment.py](../../../modules/build/src/forge_dev_tools/qualification_environment.py), [runtime.py](../../../modules/build/src/forge_dev_tools/runtime.py), [model_collections.py](../../../modules/build/src/forge_dev_tools/model_collections.py) and [native_parallel.py](../../../modules/build/src/forge_dev_tools/native_parallel.py) prepare the required environments, collect and run independent CAD cases. |
 | `qualify-and-publish` | The same qualification action, plus [publish_evidence.py](../../../modules/build/src/forge_dev_tools/publish_evidence.py) for permanent evidence. Invalid adoption candidates fall back to fresh qualification. |
-| `archive-accepted` | [archive_workflow.py](../../../modules/archive/src/forge_dev_tools/archive_workflow.py) verifies source and evidence identities, appends the accepted snapshot and requests history publication. |
+| `archive-accepted` | [archive_workflow.py](../../../modules/archive/src/forge_dev_tools/archive_workflow.py) verifies source and evidence identities, appends the accepted snapshot. |
 | `publish-agent`, `request-dev-pages` | [publish_agent.py](../../../modules/verification/src/forge_dev_tools/publish_agent.py) refreshes the generated reading records; [CI workflow helpers](../../../modules/ci/src/forge_dev_ci/workflow.py) request Pages independently. |
 | `extended-models.yml` | [extended_workflow.py](../../../modules/build/src/forge_dev_tools/extended_workflow.py) and the existing runner handle Extended evidence separately from primary acceptance. |
 | `merge-policy.yml` | [merge.py](../../../modules/merge-policy/src/forge_dev_merge_policy/merge.py) verifies owner, branch roles, exact checks and integration; trusted MAIN owns the actual merge route. |
 | `pages.yml` | [lane_workflow.py](../../../modules/pages/src/forge_dev_tools/pages/lane_workflow.py) and [test_lane.py](../../../modules/pages/src/forge_dev_tools/pages/test_lane.py) coordinate source/evidence selection, read-only rendering and trusted publication. |
-| `history.yml` | [history_update.py](../../../modules/pages/src/forge_dev_tools/pages/history_update.py) prepares and appends the requested accepted milestone separately. |
 | `maintenance.yml` | [maintenance_workflow.py](../../../modules/archive/src/forge_dev_tools/maintenance_workflow.py) handles explicit historical maintenance; the build module owns developer diagnostics. |
 
 The separation is intentional:
@@ -326,7 +324,7 @@ flowchart TD
     Q["Permanent qualification or validated adoption"] --> E["Publish evidence to build lane"]
     E --> X["Request Extended independently"]
     E -->|DEV| A{"New accepted milestone?"}
-    A -->|Yes| H["Archive verified source and request history append"]
+    A -->|Yes| H["Archive verified source and evidence"]
     A -->|No| R["Keep existing archive"]
     H --> B["Refresh DEV agent records"]
     R --> B

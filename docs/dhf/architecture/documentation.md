@@ -160,7 +160,8 @@ or start a CAD session.
 ## Website presentation ownership
 
 Use the [shared Hugo/Hextra convention](https://github.com/brainboxemb/meta.cad.solidcraft/blob/main/docs/hugo-pages-styling.md).
-The current and history Hugo roots remain separate.
+Only the current Stable, Development and TEST documentation is published.
+Historical snapshots and qualification evidence remain in GitHub.
 The current content adapter and reusable layouts render structured
 data and authored Markdown. Hextra and CSS own navigation and styling;
 Python selects inputs, validates provenance, stages data and audits

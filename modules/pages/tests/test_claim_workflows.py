@@ -293,42 +293,8 @@ def test_pages_source_tools_preserve_explicit_dependency_boundaries() -> None:
         assert roots == ["modules/common/src:modules/pages/src"]
 
 
-def test_history_is_independently_dispatched_from_new_acceptance():
-    history = _workflow("history.yml")
-    assert set(history["on"]) == {"pull_request", "workflow_dispatch"}
-    assert history["on"]["workflow_dispatch"]["inputs"]["mode"]["options"] == [
-        "append",
-        "bootstrap",
-        "validate",
-    ]
-    assert history["permissions"] == {"contents": "read"}
-    concurrency = history["concurrency"]
-    assert concurrency["cancel-in-progress"] == (
-        "${{ github.event_name == 'pull_request' }}"
-    )
-    assert "history-qualification-{0}" in concurrency["group"]
-    assert "history-manual-validation-{0}" in concurrency["group"]
-    assert "format('history-{0}', inputs.lane)" in concurrency["group"]
-    jobs = history["jobs"]
-    assert jobs["prepare"]["permissions"] == {"contents": "read"}
-    assert jobs["prepare"]["steps"][0]["with"]["persist-credentials"] == "false"
-    assert jobs["publish"]["needs"] == "prepare"
-    for name in ("prepare", "publish", "bootstrap"):
-        job = jobs[name]
-        mode = "bootstrap" if name == "bootstrap" else "append"
-        assert job["if"] == (
-            "github.event_name == 'workflow_dispatch' && "
-            f"github.ref_name == 'main' && inputs.mode == '{mode}'"
-        )
-        assert job["steps"][0]["with"]["ref"] == "${{ github.sha }}"
-    validation = jobs["verify-history"]
-    assert validation["if"] == (
-        "github.event_name == 'pull_request' || "
-        "(github.event_name == 'workflow_dispatch' && inputs.mode == 'validate')"
-    )
-    assert validation["permissions"] == {"contents": "read"}
-    assert validation["steps"][0]["with"]["persist-credentials"] == "false"
-    assert "needs" not in validation
+def test_archive_is_independent_of_website_history():
+    assert not (WORKFLOWS / "history.yml").exists()
     assert not (WORKFLOWS / "history-validation.yml").exists()
     assert not (WORKFLOWS / "archive.yml").exists()
     workflow = _workflow("ci.yml")
@@ -376,18 +342,10 @@ def test_history_is_independently_dispatched_from_new_acceptance():
         "MODE": "${{ inputs.mode }}",
     }
     assert append["run"].endswith("archive_workflow.py archive accepted-source")
-    dispatch = archive["steps"][-1]
-    assert dispatch["if"] == "steps.archive.outputs.new_step != ''"
-    assert dispatch["env"]["STEP"] == "${{ steps.archive.outputs.new_step }}"
-    assert dispatch["run"].endswith("workflow.py history dev")
-    stable = next(
-        step
-        for step in ci["qualify-and-publish"]["steps"]
-        if "stable history" in step.get("name", "")
-    )
-    assert stable["if"] == (
-        "github.ref_name == 'main' && steps.publish.outputs.accept_step == 'true' "
-        "&& steps.publish.outputs.evidence_sha != ''"
+    assert not any(
+        "workflow.py history" in step.get("run", "")
+        for job in ci.values()
+        for step in job["steps"]
     )
     publish = next(
         step
@@ -395,8 +353,6 @@ def test_history_is_independently_dispatched_from_new_acceptance():
         if step.get("id") == "publish"
     )
     assert publish["run"] == "python -m forge_dev_tools.publish_evidence --integrated"
-    assert stable["env"]["STEP"] == "${{ steps.publish.outputs.step }}"
-    assert stable["run"].endswith("workflow.py history main")
     assert "history" not in str(ci["request-dev-pages"]["needs"])
 
 

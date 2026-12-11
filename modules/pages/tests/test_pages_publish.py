@@ -384,9 +384,7 @@ def _history_output(site: Path, step: str = "step0113") -> None:
 
 
 @pytest.mark.parametrize("lane", ["main", "dev"])
-def test_current_publication_retires_only_its_history(
-    tmp_path, lane_repository, lane
-):
+def test_current_publication_retires_only_its_history(tmp_path, lane_repository, lane):
     origin, repo, refs = lane_repository
     baseline = tmp_path / "baseline"
     baseline.mkdir()
@@ -400,7 +398,7 @@ def test_current_publication_retires_only_its_history(
     (baseline / "history/.forge-history-records.json").write_text("{}")
     (baseline / "dev/history/.forge-history-records.json").write_text("{}")
     parent = publisher.stage(repo, baseline, None, "old published site")
-    _git(repo, "push", "origin", f"{parent}:gh-pages")
+    _git(repo, "push", "origin", f"{parent}:refs/heads/gh-pages")
     prefix = "dev/" if lane == "dev" else ""
     other_prefix = "" if lane == "dev" else "dev/"
     retained = {
@@ -434,9 +432,7 @@ def test_current_publication_needs_no_history_bootstrap(
 ):
     origin, repo, refs = lane_repository
     current = _lane_output(tmp_path, "current")
-    assert publish_lane(
-        repo, current, lane, _lane_refs(refs, lane), current_only=True
-    )
+    assert publish_lane(repo, current, lane, _lane_refs(refs, lane), current_only=True)
     prefix = "dev/" if lane == "dev" else ""
     assert _git(origin, "show", f"gh-pages:{prefix}index.html") == "current"
 
