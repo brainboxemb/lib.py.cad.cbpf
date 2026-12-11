@@ -9,7 +9,9 @@ from forge_dev_tools.pages.inputs.documents import (
 )
 
 
-def test_project_plan_uses_identity_without_reading_working_notes(tmp_path, monkeypatch):
+def test_project_plan_uses_identity_without_reading_working_notes(
+    tmp_path, monkeypatch
+):
     reader = GitSource(tmp_path)
     monkeypatch.setattr(reader, "revision", lambda ref: "dev-source")
     monkeypatch.setattr(reader, "files", lambda revision: ["docs/notes/plan.md"])

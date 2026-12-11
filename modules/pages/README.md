@@ -43,8 +43,8 @@ The input package has the following responsibilities:
 - `documents.py`: resolve controlled current/historical source documents and milestone headings.
 
 `content/generator.py` consumes those inputs. The API/specification
-writers, Markdown helpers and site data are separate content components. The example catalog derives
-its inventory from existing example definitions and its grouping from
+writers, Markdown helpers and site data are separate content components.
+The example catalog derives its inventory from existing example definitions and its grouping from
 operation metadata or an authored category. It has no model-name list.
 
 ## Execution boundaries

@@ -58,9 +58,7 @@ def history_scope(
         design_log = controlled_source("design-log.md", prefix, files)
         for path in (prefix + "README.md", design_log):
             if path and path in files:
-                heading = re.search(
-                    pattern, reader.read(source, path), re.I | re.M
-                )
+                heading = re.search(pattern, reader.read(source, path), re.I | re.M)
                 if heading:
                     return heading.group(1).strip()
     return "—"

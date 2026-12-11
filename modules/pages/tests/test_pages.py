@@ -242,7 +242,9 @@ def test_candidate_model_source_matches_tested_merge(
     assert scope == "Model scope"
     if not historical:
         with pytest.raises(ValueError, match="Mixed current and historical"):
-            history_scope(generator._source, step, merge, {*models, "design-log.md"}, "")
+            history_scope(
+                generator._source, step, merge, {*models, "design-log.md"}, ""
+            )
     generator._step(
         step, "c" * 40, build, set(), set(artifacts), tmp_path, candidate=True
     )
