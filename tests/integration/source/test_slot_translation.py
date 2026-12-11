@@ -86,17 +86,18 @@ def test_symbolic_straight_slot_keeps_endpoint_and_width_dependencies():
     model = ModelIR((profile.extrude(5).to_ir(),))
     assert {p.name for p in model.parameters} == {"end_mm", "y_mm", "width_mm"}
     command = StraightSlotTranslator().translate(profile.to_ir())
-    assert command.to_dict()["params"] == {
-        "command": "sketch.slot.overall",
-        "params": {
-            "p0": [0, "y_mm"],
-            "p1": ["end_mm", "y_mm"],
-            "width": "width_mm",
-            "connect": False,
-        },
-        "dimensions": {},
-        "locate": False,
-    }
+    request = command.to_dict()["params"]
+    assert request["command"] == "sketch.slot.center_to_center"
+    assert request["params"]["p0"] == list(command.p0)
+    assert request["params"]["p1"] == list(command.p1)
+    assert request["params"]["width"] == "width_mm"
+    for point in (command.p0, command.p1):
+        assert all(isinstance(value, str) for value in point)
+        assert "end_mm" in point[0] and "width_mm" in point[0]
+        assert "y_mm" in point[1]
+    assert request["params"]["connect"] is False
+    assert request["dimensions"] == {}
+    assert request["locate"] is False
     assert command.finishing_constraints({}) == ()
 
 

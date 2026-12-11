@@ -35,13 +35,14 @@ class StraightSlotTranslator(EntityTranslator[StraightSlot2DIR]):
         if not _has_parameters(entity.width):
             dimensions["width"] = width
         if _has_parameters(*a) and _has_parameters(*b):
-            return SketchStraightSlotCommand(
-                entity.construction,
-                (native_scalar(a[0]), native_scalar(a[1])),
-                (native_scalar(b[0]), native_scalar(b[1])),
-                width,
-                dimensions,
-            )
+            if entity.construction == "overall":
+                start, end = _overall_centers(a, b, width)
+                kind = "center_to_center"
+            else:
+                start = (native_scalar(a[0]), native_scalar(a[1]))
+                end = (native_scalar(b[0]), native_scalar(b[1]))
+                kind = entity.construction
+            return SketchStraightSlotCommand(kind, start, end, width, dimensions)
         p0 = (scalar_value(a[0]), scalar_value(a[1]))
         p1 = (scalar_value(b[0]), scalar_value(b[1]))
         multiplier = 2 if entity.construction == "center_point" else 1
@@ -159,6 +160,25 @@ class CurvedSlotTranslator(EntityTranslator[CurvedSlot2DIR]):
             dimensions,
             seed_sweep,
         )
+
+
+def _overall_centers(
+    a: tuple[float | ScalarIR, float | ScalarIR],
+    b: tuple[float | ScalarIR, float | ScalarIR],
+    width: float | str,
+) -> tuple[tuple[str, str], tuple[str, str]]:
+    """Drive cap centers inward from the two authored overall endpoints."""
+    ax, ay = (_length_expression(native_scalar(v)) for v in a)
+    bx, by = (_length_expression(native_scalar(v)) for v in b)
+    dx, dy = f"(({bx} - {ax}) / 1 mm)", f"(({by} - {ay}) / 1 mm)"
+    length = f"sqrt({dx} * {dx} + {dy} * {dy})"
+    half = f"({_length_expression(width)} / 2)"
+    x, y = f"({half} * {dx} / {length})", f"({half} * {dy} / {length})"
+    return (f"({ax} + {x})", f"({ay} + {y})"), (f"({bx} - {x})", f"({by} - {y})")
+
+
+def _length_expression(value: float | str) -> str:
+    return value if isinstance(value, str) else f"{value:g} mm"
 
 
 def _has_parameters(*values: float | ScalarIR) -> bool:
