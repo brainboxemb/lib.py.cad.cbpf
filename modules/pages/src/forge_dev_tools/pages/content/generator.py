@@ -402,6 +402,7 @@ class SiteGenerator:
         *,
         candidate: bool = False,
         section: str = "steps",
+        compact_history_index: bool = False,
     ) -> str:
         step_folder = folder / section / step
         lines: list[str] = ["[History overview](../)", ""] if not section else []
@@ -459,7 +460,10 @@ class SiteGenerator:
             )
             if data is not None:
                 walkthroughs = write_modeling_pages(
-                    step_folder, data, compact_reference=candidate
+                    step_folder,
+                    data,
+                    compact_reference=candidate,
+                    compact_history_index=compact_history_index,
                 )
                 if walkthroughs:
                     lines.append("- [Modeling Guide](modeling-guide/)")
