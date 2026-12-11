@@ -545,3 +545,26 @@ or all historic source blobs. Reuse the existing evidence transport.
 This reduces avoidable per-file lazy network fetches in the corpus
 proof without changing source selection, content or qualification.
 Apply the remaining Ruff formatting difference.
+
+
+### Full corpus baseline and current renderer proof
+
+Read-only History run [48796742653](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48796742653)
+completed successfully at 14:30 UTC on 2026-12-11. The earlier renderer
+replaced 268 of 275 records, reducing the complete candidate from
+2,110,242,005 to 1,131,115,542 bytes (979,126,463 bytes saved). The
+candidate tree is `b5c2e48e12d451c98459fe598a0cbb3b1618a7b6`, with
+17,267 paths; report artifact 16531112137. It exceeds the 900 MB target
+by 231,115,542 bytes and the 1 GB limit by 131,115,542 bytes. No
+publication occurred. Seven records were retained: MAIN/DEV S1,
+MAIN/DEV S134 and S135, and DEV S137. The newer renderer includes
+retained-HTML compaction and authoring-route coverage fixes, so repeat
+all 275 records using the current source rather than extrapolating
+from the ten-record sample.
+
+The primary run 48801108690 rejected only the reported Ruff formatting
+in history_verify.py after lint passed; the seven other infrastructure
+modules and Pages module succeeded. Apply the exact formatting delta.
+Temporarily select the complete read-only corpus on this issue PR;
+restore the ordinary concurrency group and explicit maintenance-only
+selection before acceptance. Keep the candidate and deployment separate.

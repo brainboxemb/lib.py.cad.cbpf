@@ -939,7 +939,9 @@ def _compare_compact_history(full: Path, compact: Path) -> None:
         original = (full / route).read_text(encoding="utf-8")
         reduced_html = (compact / route).read_text(encoding="utf-8")
         headings = r'data-hextra-search-id="([^"]+)"'
-        if set(re.findall(headings, original)) != set(re.findall(headings, reduced_html)):
+        if set(re.findall(headings, original)) != set(
+            re.findall(headings, reduced_html)
+        ):
             raise ValueError(f"Compact history changed heading fragments: {route}")
         if len(reduced_html.encode()) >= len(original.encode()):
             raise ValueError(f"Compact history did not reduce {route}")
