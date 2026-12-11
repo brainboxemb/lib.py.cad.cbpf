@@ -109,7 +109,8 @@ def test_history_inputs_use_declared_alias_and_exact_source(tmp_path, monkeypatc
     assert first.code == "root source"
     assert first.verification == report
     assert (
-        first.artifacts["stub/execution.json"] == prefix + "stub_root_alias/execution.json"
+        first.artifacts["stub/execution.json"]
+        == prefix + "stub_root_alias/execution.json"
     )
     assert results[-1].source_path is None
     assert results[-1].code is None

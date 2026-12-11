@@ -652,7 +652,9 @@ class SiteGenerator:
 
             links = []
             if source and result.source_path is not None:
-                links.append(f"[Model source]({self._link(source, result.source_path)})")
+                links.append(
+                    f"[Model source]({self._link(source, result.source_path)})"
+                )
             if build:
                 for artifact, label in (
                     ("model.sc", "Native model"),
