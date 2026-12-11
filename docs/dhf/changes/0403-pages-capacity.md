@@ -250,3 +250,22 @@ conservative comparison (10,357,781 gross DEV bytes). The Pages workflow
 also passed. The primary focused gate rejected two formatting differences;
 apply its exact diff without changing the assertions. No savings have been
 realized on the published tree.
+
+## Full cross-lane inventory proof
+
+Extend the read-only detail comparison to the full inventory of candidate
+pairs, without changing any published pages. Select explicit identical
+records and legacy DEV records whose displayed qualification row matches
+an explicit Stable record. For the latter, recover the original pinned
+source and manifest identities from the published DEV overview and prove
+the exact selected evidence subtree against the Stable evidence commit.
+Fetch the required metadata and HTML in bounded batches. Do not equate
+qualification totals or normalize distinct pinned evidence URLs. Keep
+investigation closures distinct from qualified software, including
+closures with no detail pages. Preserve the existing conservative
+content, fragment and navigation comparison. Report the exact published
+revision, eligible and rejected steps, route counts, byte totals and
+per-route reasons as a read-only JSON artifact. Initially run this full
+proof in the independent History qualification for this change; restore
+the ordinary single-step regression after obtaining the measurement.
+No publication, redirect generation or new write permissions.
