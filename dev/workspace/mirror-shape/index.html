@@ -17,9 +17,8 @@ from cbpf import Box, Cylinder, Plane model = (Box(60, 40, 10) - Cylinder(d=8, h
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_mirror&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box (2) true 23497.34517542563 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;57967e17-31e8-4149-bddc-87ee381d4b23&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed (adopted)
-Source revision: 612ac14e481b4fea2ddf6f3fd6daf0b54813b540
-Original execution: 2da0cb3a85969d5bd86903315ea0f644e63b974d · Adoption evidence.
+Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;d4e23dfd-1c18-432a-96c9-fb2ff863d531&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
+Source revision: 3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a
 Related record Overview API Reference mirror Reflect a body across a plane.
 shape.mirror(plane)
 Reflect one solid across a standard Plane or a ConstructionPlane. The reflection plane is defined in the body&#39;s owning component coordinate system. For example, Plane.YZ reflects the X coordinate while leaving Y and Z unchanged. The reflected solid replaces the source in the final model. The source remains in the SolidCraft feature history. To retain both solids, copy the source before reflecting it. The operation reflects body geometry, not the placement of a component or occurrence. Parameters plane · Plane | ConstructionPlane Reflection plane in the owning coordinate system. Full API Reference
@@ -4989,7 +4988,7 @@ model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;57967e17-31e8-4149-bddc-87ee381d4b23&#34;,
+  &#34;execution_id&#34;: &#34;d4e23dfd-1c18-432a-96c9-fb2ff863d531&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -5034,9 +5033,9 @@ model = (Box(60, 40, 10) - Cylinder(d=8, h=20).move(x=15, y=8)).mirror(Plane.YZ)
     Execution evidenceGeometry verificationIRNative session trace
   
   Qualification context
-  step0137 · passed (adopted)
-  Source revision: 612ac14e481b4fea2ddf6f3fd6daf0b54813b540
-  Original execution: 2da0cb3a85969d5bd86903315ea0f644e63b974d · Adoption evidence.
+  step0137 · passed
+  Source revision: 3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a
+  
   
 
 
@@ -6184,9 +6183,8 @@ from cbpf import Box, Cylinder, Plane model = (Box(60, 40, 10) - Cylinder(d=8, h
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_mirror&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box (2) true 23497.34517542563 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;57967e17-31e8-4149-bddc-87ee381d4b23&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed (adopted)
-Source revision: 612ac14e481b4fea2ddf6f3fd6daf0b54813b540
-Original execution: 2da0cb3a85969d5bd86903315ea0f644e63b974d · Adoption evidence.
+Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;d4e23dfd-1c18-432a-96c9-fb2ff863d531&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
+Source revision: 3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a
 Related record Overview API Reference mirror Reflect a body across a plane.
 shape.mirror(plane)
 Reflect one solid across a standard Plane or a ConstructionPlane. The reflection plane is defined in the body&#39;s owning component coordinate system. For example, Plane.YZ reflects the X coordinate while leaving Y and Z unchanged. The reflected solid replaces the source in the final model. The source remains in the SolidCraft feature history. To retain both solids, copy the source before reflecting it. The operation reflects body geometry, not the placement of a component or occurrence. Parameters plane · Plane | ConstructionPlane Reflection plane in the owning coordinate system. Full API Reference
@@ -6204,7 +6202,7 @@ Realizes: SPEC-BMIRROR-HISTORY SPEC-BMIRROR-PLANE SPEC-BMIRROR-PLANE Reflect one
 Full specification
 SPEC-BMIRROR-HISTORY The original shape remains in native feature history but not as an extra final material body. Subsequent supported transformations act on the reflected result.
 Full specification">
-	<meta itemprop="wordCount" content="1239">
+	<meta itemprop="wordCount" content="1232">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Mirror an asymmetric body">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -6215,9 +6213,8 @@ from cbpf import Box, Cylinder, Plane model = (Box(60, 40, 10) - Cylinder(d=8, h
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_mirror&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box (2) true 23497.34517542563 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;57967e17-31e8-4149-bddc-87ee381d4b23&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed (adopted)
-Source revision: 612ac14e481b4fea2ddf6f3fd6daf0b54813b540
-Original execution: 2da0cb3a85969d5bd86903315ea0f644e63b974d · Adoption evidence.
+Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;d4e23dfd-1c18-432a-96c9-fb2ff863d531&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 23497.345175425635 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (2)&#34;, &#34;volume_mm3&#34;: 23497.34517542563 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0137 · passed
+Source revision: 3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a
 Related record Overview API Reference mirror Reflect a body across a plane.
 shape.mirror(plane)
 Reflect one solid across a standard Plane or a ConstructionPlane. The reflection plane is defined in the body&#39;s owning component coordinate system. For example, Plane.YZ reflects the X coordinate while leaving Y and Z unchanged. The reflected solid replaces the source in the final model. The source remains in the SolidCraft feature history. To retain both solids, copy the source before reflecting it. The operation reflects body geometry, not the placement of a component or occurrence. Parameters plane · Plane | ConstructionPlane Reflection plane in the owning coordinate system. Full API Reference
@@ -11170,7 +11167,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cf0feee4101f1f0b23836119c31e8ebeedeb1de7/current/step0137/examples/mirror_shape/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cf0feee4101f1f0b23836119c31e8ebeedeb1de7/current/step0137/examples/mirror_shape/preview.png" alt="Native preview of Mirror an asymmetric body" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/mirror_shape/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/mirror_shape/preview.png" alt="Native preview of Mirror an asymmetric body" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11617,7 +11614,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/examples/mirror_shape/model.py"><code>examples/mirror_shape/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a/examples/mirror_shape/model.py"><code>examples/mirror_shape/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Plane</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="p">(</span><span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-</span> <span class="n">Cylinder</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">8</span><span class="p">))</span><span class="o">.</span><span class="n">mirror</span><span class="p">(</span><span class="n">Plane</span><span class="o">.</span><span class="n">YZ</span><span class="p">)</span>
@@ -11730,7 +11727,7 @@ Full specification">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "57967e17-31e8-4149-bddc-87ee381d4b23",
+  "execution_id": "d4e23dfd-1c18-432a-96c9-fb2ff863d531",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -11772,12 +11769,12 @@ Full specification">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0feee4101f1f0b23836119c31e8ebeedeb1de7/current/step0137/examples/mirror_shape/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0feee4101f1f0b23836119c31e8ebeedeb1de7/current/step0137/examples/mirror_shape/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0feee4101f1f0b23836119c31e8ebeedeb1de7/current/step0137/examples/mirror_shape/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0feee4101f1f0b23836119c31e8ebeedeb1de7/current/step0137/examples/mirror_shape/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/mirror_shape/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/mirror_shape/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/mirror_shape/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/mirror_shape/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0137 · passed (adopted)</p>
-  <p>Source revision: <code>612ac14e481b4fea2ddf6f3fd6daf0b54813b540</code></p>
-  <p>Original execution: <code>2da0cb3a85969d5bd86903315ea0f644e63b974d</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0feee4101f1f0b23836119c31e8ebeedeb1de7/current/step0137/adoption.json">Adoption evidence</a>.</p>
+  <p>step0137 · passed</p>
+  <p>Source revision: <code>3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a</code></p>
+  
   
 </section>
 </div>
@@ -12358,10 +12355,10 @@ The operation reflects body geometry, not the placement of a component or occurr
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-BMIRROR-NATIVE-EXAMPLES</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/612ac14e481b4fea2ddf6f3fd6daf0b54813b540/tests/native_legacy/test_solidcraft.py#L459">Test source</a></p>
-                <code>tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_shape-mirror_shape/model.py-23497.345175425635-minimum9-maximum9-4]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0feee4101f1f0b23836119c31e8ebeedeb1de7/current/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-BMIRROR-NATIVE-EXAMPLES</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3811ea78f3ce4d5fb21f59bcc9d675c5cbf8846a/tests/native_legacy/test_solidcraft.py#L459">Test source</a></p>
+                <code>tests/native_legacy/test_solidcraft.py::test_real_solidcraft_mirror[mirror_shape-mirror_shape/model.py-23497.345175425635-minimum9-maximum9-4]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0feee4101f1f0b23836119c31e8ebeedeb1de7/current/step0137/examples/mirror_shape/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ffe39e42eaec723b4824a64c5975cc657f87e3d/current/step0137/examples/mirror_shape/session.json">Wire trace</a>
 
 
               
@@ -13023,7 +13020,7 @@ The operation reflects body geometry, not the placement of a component or occurr
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.54f662f642853392ff9a59666a53ee1cb48d5a41dccc14fe11198b3bde964c4d.js" integrity="sha256-VPZi9kKFM5L/mllmalPuHLSNWkHczBT&#43;ERmLO96WTE0="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.b3af56fae48caa256ed196d25279f59dbd86ba5d968b37e42e8ff3165fe2e49a.js" integrity="sha256-s69W&#43;uSMqiVu0ZbSUnn1nb2Gul2WizfkLo/zFl/i5Jo="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
