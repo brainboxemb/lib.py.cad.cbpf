@@ -22,6 +22,18 @@ acceptance in the initial scope. No change to merge authorization or
 required primary success. Main remains the trusted policy owner; review
 and normal promotion are required before activation.
 
+## Permanent qualification after promotion
+
+The owner may request `/build main qualification` or `/build dev qualification`
+from a non-PR issue. Both use the existing read-only parser and actions-only
+workflow dispatch. After a software DEV-to-MAIN promotion, the merge policy
+explicitly requests qualification for MAIN and the synchronized DEV revision.
+The GitHub Actions token used to fast-forward DEV does not trigger a push
+workflow. Each lane retains its own source-bound evidence and publication.
+A moved DEV ref is rejected rather than dispatched as the old promotion.
+Markdown-only merges still skip software qualification; ordinary DEV squash
+merges retain their existing optional adoption path.
+
 ## Branch retirement
 
 The maintainer can request the existing shared branch cleanup by commenting

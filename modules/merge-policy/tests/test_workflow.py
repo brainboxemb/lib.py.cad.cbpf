@@ -41,6 +41,11 @@ class DispatchGrammarTests(unittest.TestCase):
                 self.assertEqual((command.workflow, command.ref), (name, "main"))
                 self.assertEqual(command.inputs, inputs)
 
+    def test_explicit_development_qualification(self) -> None:
+        command = workflow.parse_owner_request("/build dev qualification")
+        self.assertEqual((command.workflow, command.ref), ("ci.yml", "dev"))
+        self.assertEqual(command.inputs, {"mode": "qualification"})
+
     def test_archive_recovery_is_exact_and_development_only(self) -> None:
         evidence = "b" * 40
         command = workflow.parse_owner_request(f"/build dev archive {SHA} {evidence}")
@@ -57,7 +62,9 @@ class DispatchGrammarTests(unittest.TestCase):
             "/history current dev\n",
             "/maintenance verify all ",
             "/maintenance contracts step0001",
-            "/build dev qualification",
+            "/build exp qualification",
+            "/build dev qualification extra",
+            "/build dev qualification; echo injected",
             f"/build main archive {SHA} {SHA}",
             f"/build dev archive {SHA} main",
             f"/build dev archive {SHA} {SHA}; echo injected",
@@ -97,7 +104,7 @@ class QualificationWorkflowTests(unittest.TestCase):
         with patch.object(workflow, "request", return_value=pr), patch.object(
             workflow, "require_ref"
         ) as fresh:
-            self.assertEqual(workflow.merged_revision(REPO, 7), ("dev", SHA))
+            self.assertEqual(workflow.merged_revision(REPO, 7), ("dev", SHA, False))
             fresh.assert_called_once_with(REPO, "dev", SHA)
             pr["base"]["ref"] = "exp"
             self.assertIsNone(workflow.merged_revision(REPO, 7))
@@ -106,15 +113,36 @@ class QualificationWorkflowTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 workflow.merged_revision(REPO, 7)
 
+    def test_promotion_identifies_synchronized_development_lane(self) -> None:
+        pr = {
+            "merged": True,
+            "base": {"ref": "main"},
+            "head": {"ref": "dev"},
+            "merge_commit_sha": SHA,
+        }
+        with patch.object(workflow, "request", return_value=pr), patch.object(
+            workflow, "require_ref"
+        ) as fresh:
+            self.assertEqual(workflow.merged_revision(REPO, 7), ("main", SHA, True))
+            fresh.assert_called_once_with(REPO, "main", SHA)
+            pr["head"]["ref"] = "issue/933-repair"
+            self.assertEqual(workflow.merged_revision(REPO, 7), ("main", SHA, False))
+
     def test_markdown_only_merge_does_not_dispatch(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory)
             with patch.object(
-                workflow.subprocess, "check_output", side_effect=[SHA + "\n", b"docs/a.md\0"]
+                workflow.subprocess, "check_output",
+                side_effect=[SHA + "\n", b"docs/a.md\0"] * 2
             ), patch.object(workflow, "require_ref") as fresh, patch.object(
                 workflow.subprocess, "run"
             ) as dispatch:
                 workflow.dispatch_qualification(REPO, source, "dev", SHA, "99")
+                fresh.assert_not_called()
+                dispatch.assert_not_called()
+                workflow.dispatch_qualification(
+                    REPO, source, "main", SHA, "", synchronized_dev=True
+                )
                 fresh.assert_not_called()
                 dispatch.assert_not_called()
 
@@ -152,6 +180,40 @@ class QualificationWorkflowTests(unittest.TestCase):
                         expected.append(call(base, check=True))
                     self.assertEqual(dispatch.call_args_list, expected)
 
+    def test_promotion_dispatches_both_exact_lanes_without_adoption(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(
+                workflow.subprocess, "check_output", side_effect=[SHA, b"ci.yml\0"]
+            ), patch.object(workflow, "require_ref") as fresh, patch.object(
+                workflow.subprocess, "run"
+            ) as dispatch:
+                workflow.dispatch_qualification(
+                    REPO, Path(directory), "main", SHA, "99", synchronized_dev=True
+                )
+                self.assertEqual(
+                    fresh.call_args_list, [call(REPO, "main", SHA), call(REPO, "dev", SHA)]
+                )
+                self.assertEqual(
+                    dispatch.call_args_list,
+                    [call(["gh", "workflow", "run", "ci.yml", "--repo", REPO,
+                           "--ref", lane, "-f", "mode=qualification"], check=True)
+                     for lane in ("main", "dev")],
+                )
+
+    def test_moved_development_lane_is_not_dispatched(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(
+                workflow.subprocess, "check_output", side_effect=[SHA, b"ci.yml\0"]
+            ), patch.object(
+                workflow, "require_ref", side_effect=[None, ValueError("DEV moved")]
+            ), patch.object(workflow.subprocess, "run") as dispatch:
+                with self.assertRaisesRegex(ValueError, "DEV moved"):
+                    workflow.dispatch_qualification(
+                        REPO, Path(directory), "main", SHA, "", synchronized_dev=True
+                    )
+                dispatch.assert_called_once()
+                self.assertIn("main", dispatch.call_args.args[0])
+
     def test_invalid_or_unsupported_adoption_falls_back_to_fresh(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             with patch.object(
@@ -179,6 +241,7 @@ class TrustedWorkflowBoundaryTests(unittest.TestCase):
         self.assertIn("path: workflow-source", qualification)
         self.assertIn("path: accepted-source", qualification)
         self.assertIn("ACCEPTED_SOURCE: accepted-source", qualification)
+        self.assertIn("SYNCHRONIZED_DEV: ${{ steps.merged.outputs.synchronized_dev }}", qualification)
         self.assertEqual(
             qualification.count("PYTHONPATH: workflow-source/modules/merge-policy/src"), 2
         )
