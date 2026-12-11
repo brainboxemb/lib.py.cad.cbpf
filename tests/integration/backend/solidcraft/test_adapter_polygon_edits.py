@@ -16,7 +16,13 @@ from cbpf.ir.sketch import RegularPolygon2DIR
 def test_polygon_center_after_reopen(
     convention, symbolic_size, native_case, native_session, native_query
 ):
-    """Measure a hexagon before and after independent position and size edits."""
+    """Measure a hexagon before and after independent position and size edits.
+
+    Given: A hexagon centered at (-8, 12) with size 13 mm and depth 5 mm.
+    When: Reopen, move its center to (5, -3), and edit a named size to 16 mm.
+    Then: The vertices, support circles, body volume and bounds agree with
+          the authored dimensions, retaining curve and parameter identities.
+    """
     output, command = native_case(f"polygon_center_{convention}_{symbolic_size}")
     x = ParameterIR("center_x_mm", LiteralIR(-8), "mm")
     y = ParameterIR("center_y_mm", LiteralIR(12), "mm")
