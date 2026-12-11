@@ -1,25 +1,25 @@
 verifications:
   - id: VER-PROFSEL-POINT-WIRE
     verifies: [BKS-SC-PROFSEL-POINT]
-    owner: unit.legacy
+    owner: integration.source
     method: "Translate an exact point in the outer region of nested rectangle and circle."
     criteria:
       - "The native profile field is exactly the authored point."
   - id: VER-PROFSEL-INVALID-POINTS
     verifies: [SPEC-PROFSEL-VALIDATION]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Request empty, duplicate, nonfinite or boolean point coordinates."
     criteria:
       - "All four invalid inputs raise ForgeError."
   - id: VER-PROFSEL-GRID-INTENT
     verifies: [SPEC-PROFSEL-GRID]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Resolve subset and complement of a three-position grid."
     criteria:
       - "The selected index tuples are exactly the requested first index and its two-index complement."
   - id: VER-PROFSEL-FOREIGN-GRID
     verifies: [SPEC-PROFSEL-VALIDATION]
-    owner: unit.legacy
+    owner: unit.frontend
     method: "Extrude a second sketch with a selection owned by the first."
     criteria:
       - "ForgeError is raised."
