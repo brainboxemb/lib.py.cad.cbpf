@@ -194,3 +194,27 @@ Focused run [48768527522](https://github.com/brainboxemb/lib.py.cad.cbpf/actions
 ### Parameter-driven regular polygon position
 
 SolidCraft 0.61 allows expression-valued centers. The existing regular polygon translator rejects all such values even though the neutral profile already supports position expressions. Lower the center through the existing scalar translation, keep the current across-flats/corners size conversion and construction identity checks. Test both size conventions with a fixed or editable size: a hexagon centered at (-8, 12) moves to (5, -3) after reopening; where applicable change the size from 13 to 16 mm. Check the actual six vertices, support circles, body volume and bounds, stable curve identities and declared parameter inventory. Do not equate this with a fully constrained orientation; the existing creator leaves orientation free. Keep all existing tests. No signature or IR change.
+
+### Polygon orientation and fixed size correction
+
+Focused run 48769359233, artifact 16514796898: both fixed-size hexagon
+cases passed; the first parameter-size case failed after the size edit
+13 to 16 mm. The actual support circles have the correct center (5,-3)
+and radii 8 and 9.237604307 mm, but the boundary vertices rotate by about
+2.29e-8 rad (the left vertex Y is -2.999999788 rather than -3). The
+sketch retains one rotational degree of freedom. With a fixed size the
+sketch retains two degrees of freedom: size and orientation. The existing
+public polygon description specifies a flat along positive Y and an
+editable size; do not relax the independent coordinate tolerance.
+
+For parameter-driven polygon centers, dimension a fixed apothem explicitly
+using the existing dimensioned draw command; a parameter-driven diameter
+is already dimensioned by the creator. Constrain the last returned boundary
+line horizontally, matching the documented positive-Y flat and SolidCraft's
+ordered corner generation. Share the existing horizontal/vertical command
+with slots rather than introduce another serializer. Retain the existing
+fixed-center path and its tests for this focused compatibility change.
+Check zero remaining sketch freedom, all original geometry assertions and
+stable identities. Verify mixed constant/parameter center coordinates and
+multiple even side counts before removing the API's previous placement
+limitation. No new public signature or numerical tolerance changes.
