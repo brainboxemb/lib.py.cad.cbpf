@@ -199,3 +199,74 @@ contract. Select one supported operation family for P2b after review,
 then extend the same owner-local binding and response checks end to
 end, with a measured witness. Avoid changing every planner, command or
 Shape method at once.
+
+
+## 8. P3 preparation on S152 — preserve different dependency kinds
+
+Under the revised plan (#959), this is now P3. Historical headings
+and case IDs are retained. The source reviewed is S152 accepted
+`f59f9e06b117bb0621979529fc21b404261b9b04`; no P3 implementation
+or milestone number is approved by this note.
+
+The current `BodyExecution` in
+`src/cbpf/backend/core/execution.py` already owns ordered result tuples,
+live membership, feature identities and final-root validation. It
+rejects stale/ambiguous scalar operands. The current SolidCraft
+`SolidExecutor` obtains target and tool using `execution.operand`,
+then binds the command and validates its transition in
+`src/cbpf/backend/solidcraft/results.py`. The latter currently takes
+scalar target/tool and an expected-new-body count, allows multiple new
+bodies only for independent extrusion, and imposes separate exact
+one-receiver rules on holes, modifiers, sheet history and feature
+operations. These are current behavior, not merely inferred from
+the public Shape class.
+
+S152 adds a distinct nonconsuming dependency:
+`PlannedCommand.projection_sources` binds exact earlier extrusion
+steps to their observed sketch/curve identities. It must not be
+treated as a body-set target or as material consumption. Preserve
+separately the material target/tool, attachment support, applied
+feature spans, sketch projection sources, and presentation owner.
+Do not place every dependency into an untyped collection merely
+because some future operations may accept several bodies.
+
+The current planner explicitly rejects independent lettering as a
+nonterminal result or annotated result, and rejects whole-body pattern
+results as scalar target/tool dependencies. Do not remove these guards
+in a source-only checkpoint. One possible first delivery is to define
+the existing single-body versus terminal set result expectation in
+the current plan and transition owner, and prove that the declared
+expectation agrees with the existing command and observed cardinality.
+No public group operation or member selector is required for that
+first internal contract. Retain the current public error behavior.
+
+### Narrow implementation review sequence (proposed)
+
+1. Document existing cardinality for direct solid, independent text,
+   body pattern, applied feature pattern, copy and remove. Distinguish
+   an operation with zero surviving bodies from an absent dependency.
+   Verify the exact normal and malformed existing responses at the
+   cheapest layer, including a one-copy pattern result that is still
+   semantically a body set.
+2. Keep the existing ledger and owner scope. If an explicit set
+   resolution is needed, require all expected members still live and
+   preserve exact identity/order; don't return only surviving members.
+   Keep the scalar consumer's exact-one rule unchanged, including
+   the existing planner's semantic terminal-result restrictions.
+3. Review a single group operation end to end before exposing any new
+   public member selection. A stable authored identity must survive
+   count edits, not merely pick a current response tuple position.
+   Select an exact upstream measured witness and independent oracle.
+4. Only then consider multi-target cut with explicit participants
+   and consumed/changed/created partition. Reject a response affecting
+   a nonparticipant and validate the full owner inventory before
+   committing any transition. Do not silently relax the exact single
+   receiver rules for holes, modifiers or sheet operations.
+
+The new S153 two-root witness is useful regression coverage for P3
+but does not create a body set: two explicitly authored independent
+roots retain separate identities and parameters. The S152 earlier
+sketch dependency also remains a single exact authored root. Neither
+case authorizes grouping, a new class hierarchy or cross-owner
+selection. Exact step scope and new public behavior remain subject
+to the existing change-first review.
