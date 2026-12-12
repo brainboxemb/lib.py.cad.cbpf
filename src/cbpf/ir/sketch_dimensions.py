@@ -157,7 +157,9 @@ class SketchGeometricConstraintIR:
         """Validate point and curve roles against the actual sketch owner."""
         if any(isinstance(ref, ProjectedCurveReferenceIR) for ref in self.operands):
             if self.kind != "point_on_curve" or len(self.operands) != 2:
-                raise _invalid("Projected curves require a point-on-curve relationship.")
+                raise _invalid(
+                    "Projected curves require a point-on-curve relationship."
+                )
             point, projected = self.operands
             if (
                 not isinstance(point, SketchReferenceIR)
@@ -165,7 +167,9 @@ class SketchGeometricConstraintIR:
                 or not isinstance(projected, ProjectedCurveReferenceIR)
                 or projected.index >= len(sketch.projections)
             ):
-                raise _invalid("Expected an original point and an existing projected curve.")
+                raise _invalid(
+                    "Expected an original point and an existing projected curve."
+                )
             resolve_sketch_reference(sketch, point)
             return
         roles = []

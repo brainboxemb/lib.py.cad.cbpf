@@ -256,7 +256,8 @@ class SketchExecutor:
         if observed_projections:
             if (
                 len(set(projected_curves)) != len(projected_curves)
-                or len({item.link for item in observed_projections}) != len(projected_curves)
+                or len({item.link for item in observed_projections})
+                != len(projected_curves)
                 or (curves | construction).intersection(projected_curves)
             ):
                 raise invalid_response("Reused projected link or curve identity.")

@@ -91,7 +91,9 @@ class SketchProjectionIR:
             or not isinstance(self.reference, SketchReferenceIR)
             or self.reference.kind != "curve"
         ):
-            raise _invalid("Projection requires one original standard-plane curve source.")
+            raise _invalid(
+                "Projection requires one original standard-plane curve source."
+            )
         self.curve_kind()
 
     @property
@@ -116,7 +118,9 @@ class SketchProjectionIR:
             and isinstance(entity.segments[self.reference.member], LineSegmentIR)
         ):
             return "line"
-        raise _invalid("Projection requires an original circle or straight contour member.")
+        raise _invalid(
+            "Projection requires an original circle or straight contour member."
+        )
 
     def to_dict(self) -> dict[str, object]:
         """Retain the source dependency and explicit construction membership."""

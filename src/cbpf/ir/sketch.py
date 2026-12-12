@@ -218,7 +218,9 @@ class SketchIR:
             isinstance(item, SketchProjectionIR) for item in self.projections
         ):
             raise ForgeError(
-                "INVALID_SKETCH_REFERENCE", "Expected typed projections.", "model_definition"
+                "INVALID_SKETCH_REFERENCE",
+                "Expected typed projections.",
+                "model_definition",
             )
         if self.projections:
             if (
@@ -240,7 +242,9 @@ class SketchIR:
             keys = {(id(item.source), item.reference) for item in self.projections}
             if len(keys) != len(self.projections):
                 raise ForgeError(
-                    "INVALID_SKETCH_REFERENCE", "Duplicate sketch projection.", "model_definition"
+                    "INVALID_SKETCH_REFERENCE",
+                    "Duplicate sketch projection.",
+                    "model_definition",
                 )
         if self.dimensions is not None:
             if not isinstance(self.dimensions, SketchDimensionsIR):

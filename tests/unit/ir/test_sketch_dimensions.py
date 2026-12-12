@@ -654,7 +654,9 @@ def test_linked_projection_intent_and_parameter_discovery():
             (),
             (SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "radius", 2),),
             (
-                SketchGeometricConstraintIR("horizontal", (point, SketchReferenceIR("origin"))),
+                SketchGeometricConstraintIR(
+                    "horizontal", (point, SketchReferenceIR("origin"))
+                ),
                 SketchGeometricConstraintIR("point_on_curve", (point, curve)),
             ),
         ),
@@ -663,12 +665,17 @@ def test_linked_projection_intent_and_parameter_discovery():
     model = ModelIR((source, ShapeIR(ExtrudeIR(target, -3))))
     assert projection.source is source and projection.sketch is original
     assert target.to_dict()["projections"] == [
-        {"source": source.to_dict(), "reference": {"kind": "curve", "entity": 0}, "construction": True}
+        {
+            "source": source.to_dict(),
+            "reference": {"kind": "curve", "entity": 0},
+            "construction": True,
+        }
     ]
     assert target.to_dict()["dimensions"]["constraints"][-1]["operands"] == [
-        point.to_dict(), {"kind": "projected_curve", "index": 0}
+        point.to_dict(),
+        {"kind": "projected_curve", "index": 0},
     ]
-    assert [(p.name, p.unit) for p in resolve_parameters(model)] == [
+    assert [(p.name, p.unit) for p in model.parameters] == [
         ("diameter_mm", "mm")
     ]
     assert "projections" not in original.to_dict()

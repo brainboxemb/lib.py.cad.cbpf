@@ -83,7 +83,8 @@ def verify_projections(
         command = projection.command
         if (
             link.get("kind") != "project"
-            or link.get("source") != {
+            or link.get("source")
+            != {
                 "type": "sketch_curve",
                 "sketch": command.sketch,
                 "curve": command.curve,
@@ -103,10 +104,9 @@ def verify_projections(
             raise _invalid("Projected curve is not fixed linked construction geometry.")
         roles = ("center",) if command.kind == "circle" else ("start", "end")
         members = [curve.get(role) for role in roles]
-        if (
-            not all(isinstance(member, str) for member in members)
-            or set(members) != set(projection.points)
-        ):
+        if not all(isinstance(member, str) for member in members) or set(
+            members
+        ) != set(projection.points):
             raise _invalid("Projected member point identities differ.")
         for identity in projection.points:
             point = _entry(inspected.get("points"), identity)

@@ -930,7 +930,9 @@ def _bind_projection_sources(
             or step.target is not None
             or step.tool is not None
         ):
-            raise _copy_error("Projection requires an unshifted independent extrusion root.")
+            raise _copy_error(
+                "Projection requires an unshifted independent extrusion root."
+            )
         sources = []
         for projection in sketch.projections:
             matches = [

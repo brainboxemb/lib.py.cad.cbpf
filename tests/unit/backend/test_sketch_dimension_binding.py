@@ -575,11 +575,20 @@ def _projection_model():
     source = ShapeIR(ExtrudeIR(SketchIR("Source", Plane.XY, (Circle2DIR(10),)), 2))
     projection = SketchProjectionIR(source, SketchReferenceIR("curve", 0))
     target = SketchIR(
-        "Target", Plane.XY, (Circle2DIR(4, (5, 0)),),
+        "Target",
+        Plane.XY,
+        (Circle2DIR(4, (5, 0)),),
         projections=(projection,),
         dimensions=SketchDimensionsIR(
-            (0,), (), (),
-            (SketchGeometricConstraintIR("point_on_curve", (SketchReferenceIR("center", 0), ProjectedCurveReferenceIR(0))),),
+            (0,),
+            (),
+            (),
+            (
+                SketchGeometricConstraintIR(
+                    "point_on_curve",
+                    (SketchReferenceIR("center", 0), ProjectedCurveReferenceIR(0)),
+                ),
+            ),
         ),
     )
     return source, ShapeIR(ExtrudeIR(target, -3)), target
@@ -621,9 +630,26 @@ def test_projection_command_and_inspection_are_exact():
     }
     reply = {"links": [{"link": "link", "curves": ["projected"], "points": ["p"]}]}
     observed = observe_projection(command, reply)
-    link = {"id": "link", "kind": "project", "source": {"type": "sketch_curve", "sketch": 17, "curve": "sourceCurve"}}
-    curve = {"id": "projected", "type": "circle", "center": "p", "link": "link", "construction": True, "fixed": True, "fully_constrained": True}
-    inspected = {"links": [link], "curves": [curve], "points": [{"id": "p", "link": "link", "fixed": True}], "profiles": [{"curves": ["own"], "holes": []}]}
+    link = {
+        "id": "link",
+        "kind": "project",
+        "source": {"type": "sketch_curve", "sketch": 17, "curve": "sourceCurve"},
+    }
+    curve = {
+        "id": "projected",
+        "type": "circle",
+        "center": "p",
+        "link": "link",
+        "construction": True,
+        "fixed": True,
+        "fully_constrained": True,
+    }
+    inspected = {
+        "links": [link],
+        "curves": [curve],
+        "points": [{"id": "p", "link": "link", "fixed": True}],
+        "profiles": [{"curves": ["own"], "holes": []}],
+    }
     verify_projections((observed,), inspected)
     for change in (
         {"links": [{**link, "lost": True}]},

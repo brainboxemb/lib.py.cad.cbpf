@@ -1620,43 +1620,73 @@ def test_associative_projection_edits(kind, native_case, native_session, native_
     radius = ParameterIR("target_mm", LiteralIR(2), "mm")
     if kind == "circle":
         original = SketchIR(
-            "Source", Plane.XY, (Circle2DIR(10),),
+            "Source",
+            Plane.XY,
+            (Circle2DIR(10),),
             dimensions=SketchDimensionsIR(
-                (0,), (SketchReferenceIR("center", 0),),
-                (SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "radius", size),),
+                (0,),
+                (SketchReferenceIR("center", 0),),
+                (
+                    SketchLengthDimensionIR(
+                        SketchReferenceIR("curve", 0), "radius", size
+                    ),
+                ),
             ),
         )
         reference = SketchReferenceIR("curve", 0)
     else:
         contour = ContourIR(
-            tuple(ContourVertexIR(point, name) for point, name in zip(
-                ((0, -10), (10, -10), (10, 10), (0, 10)), ("a", "b", "c", "d"), strict=True
-            )),
+            tuple(
+                ContourVertexIR(point, name)
+                for point, name in zip(
+                    ((0, -10), (10, -10), (10, 10), (0, 10)),
+                    ("a", "b", "c", "d"),
+                    strict=True,
+                )
+            ),
             tuple(LineSegmentIR(name) for name in ("bottom", "right", "top", "left")),
         )
         refs = tuple(SketchReferenceIR("curve", 0, i) for i in range(4))
         original = SketchIR(
-            "Source", Plane.XY, (contour,),
+            "Source",
+            Plane.XY,
+            (contour,),
             dimensions=SketchDimensionsIR(
-                (0,), (SketchReferenceIR("vertex", 0, 0),),
-                (SketchLengthDimensionIR(refs[0], "length", size), SketchLengthDimensionIR(refs[1], "length", 20)),
-                tuple(SketchGeometricConstraintIR(axis, (ref,)) for axis, ref in zip(
-                    ("horizontal", "vertical", "horizontal", "vertical"), refs, strict=True
-                )),
+                (0,),
+                (SketchReferenceIR("vertex", 0, 0),),
+                (
+                    SketchLengthDimensionIR(refs[0], "length", size),
+                    SketchLengthDimensionIR(refs[1], "length", 20),
+                ),
+                tuple(
+                    SketchGeometricConstraintIR(axis, (ref,))
+                    for axis, ref in zip(
+                        ("horizontal", "vertical", "horizontal", "vertical"),
+                        refs,
+                        strict=True,
+                    )
+                ),
             ),
         )
         reference = refs[1]
     source = ShapeIR(ExtrudeIR(original, 2), name="SourceBody")
     center = SketchReferenceIR("center", 0)
     target = SketchIR(
-        "Target", Plane.XY, (Circle2DIR(4, (9.5, 0.3)),),
+        "Target",
+        Plane.XY,
+        (Circle2DIR(4, (9.5, 0.3)),),
         projections=(SketchProjectionIR(source, reference),),
         dimensions=SketchDimensionsIR(
-            (0,), (),
+            (0,),
+            (),
             (SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "radius", radius),),
             (
-                SketchGeometricConstraintIR("horizontal", (center, SketchReferenceIR("origin"))),
-                SketchGeometricConstraintIR("point_on_curve", (center, ProjectedCurveReferenceIR(0))),
+                SketchGeometricConstraintIR(
+                    "horizontal", (center, SketchReferenceIR("origin"))
+                ),
+                SketchGeometricConstraintIR(
+                    "point_on_curve", (center, ProjectedCurveReferenceIR(0))
+                ),
             ),
         ),
     )
@@ -1670,7 +1700,11 @@ def test_associative_projection_edits(kind, native_case, native_session, native_
         (own,) = _solved(backend, native_query, target_id)
         (projected,) = [curve for curve in inspected["curves"] if curve["construction"]]
         (link,) = inspected["links"]
-        assert link["source"] == {"type": "sketch_curve", "sketch": source_id, "curve": source_curves[0 if kind == "circle" else 1]["id"]}
+        assert link["source"] == {
+            "type": "sketch_curve",
+            "sketch": source_id,
+            "curve": source_curves[0 if kind == "circle" else 1]["id"],
+        }
         assert not link.get("lost", False) and not link.get("frozen", False)
         assert projected["link"] == link["id"]
         assert projected["type"] == kind and projected["fixed"]
@@ -1691,7 +1725,9 @@ def test_associative_projection_edits(kind, native_case, native_session, native_
         assert set(bodies) == {"SourceBody", "TargetBody"}
         assert all(body.closed for body in bodies.values())
         assert bodies["SourceBody"].volume_mm3 == pytest.approx(source_volume)
-        assert bodies["TargetBody"].volume_mm3 == pytest.approx(3 * math.pi * target_radius**2)
+        assert bodies["TargetBody"].volume_mm3 == pytest.approx(
+            3 * math.pi * target_radius**2
+        )
         return link["id"], projected["id"], own["id"]
 
     with native_session(output, command) as backend:
@@ -1700,7 +1736,11 @@ def test_associative_projection_edits(kind, native_case, native_session, native_
         assert len(identities) == 2
         ids = check(backend, identities, 10, 2)
         for name, value in (("source_mm", 14), ("target_mm", 3)):
-            result = native_query(backend, "parameters.change", {"name": name, "expression": f"{value} mm"})
+            result = native_query(
+                backend,
+                "parameters.change",
+                {"name": name, "expression": f"{value} mm"},
+            )
             assert result["errors"] == []
         assert check(backend, identities, 14, 3) == ids
         backend.save(path)
