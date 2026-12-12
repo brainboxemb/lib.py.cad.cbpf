@@ -117,3 +117,29 @@ and 49023380884 stopped before CAD execution because the event base
 was stale after the documentation merge #993. Refreshed the PR base
 metadata to current DEV 8afc8ca1. No CI guard was bypassed; the
 saved-edit probe has not yet been measured.
+
+## Saved model support evidence — 2026-12-12
+
+The independent interior support experiment passed in focused run
+49023588207 and again in 49025245655 at 1d71abd1. With an explicit
++Z direction, an interior Boss of diameter 6, bore 2.5 and editable
+height follows the 60 x 40 x 20 mm shell floor when wall thickness
+changes 2 to 3 to 2 mm. Height changes 4 to 5 to 4 mm; each closed
+volume matches the shell-volume formula plus the annular Boss volume.
+Exact point classifications below/above the bore floor and Boss top
+confirm the expected support height after reopen and edits.
+
+All eleven focused CAD cases passed. The first run failed two
+verification-module cases due to the missing Given/When/Then test
+description. Corrected only the docstring. The repeat passed all
+93 verification-module tests. No geometry assertion was changed.
+
+Review proposal: permit the boundary of the explicitly authored floor
+when SolidCraft accepts the Boss, pass its upward normal explicitly,
+and replace the ray-based entry guard with a named trimmed-face
+classification. Reject an unrelated coplanar face, a point outside the
+trimmed floor, a non-upward support and ambiguous authored ownership.
+Do not change absolute Boss.at. This proposal is not implemented.
+Actual Desktop Boss reproduction and direct query parity remain open;
+interior saved edits do not prove that a wall edit at a boundary
+preserves the intended attachment.
