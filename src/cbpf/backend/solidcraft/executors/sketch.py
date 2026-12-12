@@ -36,7 +36,10 @@ from cbpf.backend.solidcraft.sketch_dimensions import (
     verify_coordinate_positions,
     verify_dimension,
 )
-from cbpf.backend.solidcraft.sketch_projection import observe_projection, verify_projections
+from cbpf.backend.solidcraft.sketch_projection import (
+    observe_projection,
+    verify_projections,
+)
 from cbpf.backend.solidcraft.text import observe_text, text_regions
 from cbpf.backend.solidcraft.translators import SketchTranslator
 from cbpf.backend.solidcraft.translators.datum import (

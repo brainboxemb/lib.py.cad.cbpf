@@ -26,13 +26,13 @@ from cbpf.ir.primitives2d.slot import CurvedSlot2DIR, StraightSlot2DIR
 from cbpf.ir.primitives2d.text import Text2DIR
 from cbpf.ir.scalar import scale_scalar
 from cbpf.ir.sketch_dimensions import SketchDimensionsIR
-from cbpf.ir.sketch_reference import SketchProjectionIR
 from cbpf.ir.sketch_pattern import (
     CircularPatternIR,
     RectangularPatternIR,
     SketchMirrorIR,
     SketchOperationIR,
 )
+from cbpf.ir.sketch_reference import SketchProjectionIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.frame import XYZ, Frame
 from cbpf.shared.geometry.plane import Plane, standard_frame
