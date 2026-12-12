@@ -536,10 +536,18 @@ def test_open_arc_observed_continuation():
         ),
     )
     sketch = SketchIR(
-        "OpenArc", Plane.XY, (), open_chain=chain,
+        "OpenArc",
+        Plane.XY,
+        (),
+        open_chain=chain,
         dimensions=SketchDimensionsIR(
-            (None,), (SketchReferenceIR("vertex", member=0),),
-            (SketchLengthDimensionIR(SketchReferenceIR("curve", member=1), "radius", 5),),
+            (None,),
+            (SketchReferenceIR("vertex", member=0),),
+            (
+                SketchLengthDimensionIR(
+                    SketchReferenceIR("curve", member=1), "radius", 5
+                ),
+            ),
         ),
     )
     _, first, arc, tail, _ = SketchTranslator().translate(sketch)

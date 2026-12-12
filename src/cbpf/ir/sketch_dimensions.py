@@ -362,8 +362,7 @@ def _seed(source: object) -> None:
         )
     elif isinstance(source, OpenChainIR):
         if not all(
-            isinstance(s, (LineSegmentIR, ArcThroughSegmentIR))
-            for s in source.segments
+            isinstance(s, (LineSegmentIR, ArcThroughSegmentIR)) for s in source.segments
         ):
             raise _invalid("Related open chains require line or three-point arc seeds.")
         values = (

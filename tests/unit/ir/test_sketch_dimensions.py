@@ -623,6 +623,6 @@ def test_open_arc_seed_boundaries():
         with pytest.raises(ForgeError, match=message):
             SketchIR("Rejected", Plane.XY, (), open_chain=chain, dimensions=relation)
     legacy = OpenChainIR(points, (LineSegmentIR("lead"), TangentArcSegmentIR("arc")))
-    assert SketchIR("Legacy", Plane.XY, (), open_chain=legacy).to_dict()[
-        "open_chain"
-    ]["segments"][1] == {"type": "arc_tangent", "name": "arc"}
+    assert SketchIR("Legacy", Plane.XY, (), open_chain=legacy).to_dict()["open_chain"][
+        "segments"
+    ][1] == {"type": "arc_tangent", "name": "arc"}

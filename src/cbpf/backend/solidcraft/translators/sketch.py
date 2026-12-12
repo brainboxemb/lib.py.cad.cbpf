@@ -194,7 +194,10 @@ def _translate_open_chain(chain: OpenChainIR) -> list[Command]:
                 SketchArcCommand(
                     (native_scalar(start[0]), native_scalar(start[1])),
                     (native_scalar(end[0]), native_scalar(end[1])),
-                    (native_scalar(segment.through[0]), native_scalar(segment.through[1])),
+                    (
+                        native_scalar(segment.through[0]),
+                        native_scalar(segment.through[1]),
+                    ),
                     segment.name,
                     continuation=bool(commands),
                 )

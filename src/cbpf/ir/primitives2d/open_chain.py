@@ -59,9 +59,7 @@ class OpenChainIR:
             if numeric_point(self.points[i]) == numeric_point(self.points[i + 1]):
                 raise invalid_contour("Zero-length open chain segment.")
             if isinstance(segment, ArcThroughSegmentIR):
-                validate_arc_points(
-                    self.points[i], self.points[i + 1], segment.through
-                )
+                validate_arc_points(self.points[i], self.points[i + 1], segment.through)
             if isinstance(segment, TangentArcSegmentIR) and (
                 i == 0
                 or not isinstance(self.segments[i - 1], LineSegmentIR)

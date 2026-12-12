@@ -1410,15 +1410,26 @@ def test_open_tangent_arc_edits(orientation, native_case, native_session, native
         (),
         open_chain=OpenChainIR(
             ((0, 0), (10, 0), (15, orientation * 5)),
-            (LineSegmentIR("lead"), ArcThroughSegmentIR("arc", (13.5, orientation * 1.5))),
+            (
+                LineSegmentIR("lead"),
+                ArcThroughSegmentIR("arc", (13.5, orientation * 1.5)),
+            ),
         ),
         dimensions=SketchDimensionsIR(
             (None,),
             (SketchReferenceIR("vertex", member=0),),
             (
-                SketchLengthDimensionIR(line, "length", ParameterIR("length_mm", LiteralIR(10), "mm")),
-                SketchLengthDimensionIR(arc, "radius", ParameterIR("radius_mm", LiteralIR(5), "mm")),
-                SketchAngleDimensionIR(arc, "sweep", ParameterIR("sweep_deg", LiteralIR(orientation * 90), "deg")),
+                SketchLengthDimensionIR(
+                    line, "length", ParameterIR("length_mm", LiteralIR(10), "mm")
+                ),
+                SketchLengthDimensionIR(
+                    arc, "radius", ParameterIR("radius_mm", LiteralIR(5), "mm")
+                ),
+                SketchAngleDimensionIR(
+                    arc,
+                    "sweep",
+                    ParameterIR("sweep_deg", LiteralIR(orientation * 90), "deg"),
+                ),
             ),
             (
                 SketchGeometricConstraintIR("horizontal", (line,)),
@@ -1441,11 +1452,14 @@ def test_open_tangent_arc_edits(orientation, native_case, native_session, native
         )
         assert line["start_at"] == pytest.approx((0, 0), abs=1e-6)
         assert line["end_at"] == pytest.approx(joint, abs=1e-6)
-        assert arc["center_at"] == pytest.approx((length, orientation * radius), abs=1e-6)
+        assert arc["center_at"] == pytest.approx(
+            (length, orientation * radius), abs=1e-6
+        )
         assert arc["radius"] == pytest.approx(radius)
         start, finish = (joint, end) if orientation > 0 else (end, joint)
         assert arc["start_at"] == pytest.approx(start, abs=1e-6)
         assert arc["end_at"] == pytest.approx(finish, abs=1e-6)
+        assert line["end"] == arc["start" if orientation > 0 else "end"]
         assert backend.measure() == ()
         return line["id"], arc["id"]
 
@@ -1457,7 +1471,12 @@ def test_open_tangent_arc_edits(orientation, native_case, native_session, native
             ("radius_mm", "7 mm"),
             ("sweep_deg", f"{orientation * 120} deg"),
         ):
-            assert native_query(backend, "parameters.change", {"name": name, "expression": value})["errors"] == []
+            assert (
+                native_query(
+                    backend, "parameters.change", {"name": name, "expression": value}
+                )["errors"]
+                == []
+            )
         assert check(backend, identity, 12, 7, 120) == identities
         backend.save(path)
     with native_session(output, command, "reopen-session.json") as backend:
