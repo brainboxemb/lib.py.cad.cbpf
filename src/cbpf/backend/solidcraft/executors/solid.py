@@ -47,6 +47,7 @@ from cbpf.backend.solidcraft.results import (
     verify_body_owner,
 )
 from cbpf.backend.solidcraft.shell_faces import shell_face_name
+from cbpf.backend.solidcraft.sketch_projection import bind_projection
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.ir.component import ComponentIR
 from cbpf.ir.configuration import SuppressionSwitchIR
@@ -92,6 +93,8 @@ class SolidExecutor:
         execution: BodyExecution[str, str] = BodyExecution()
         sketches: list[int] = []
         paths: dict[int, tuple[int, tuple[str, ...]]] = {}
+        demanded = {source for step in plan for source in step.projection_sources}
+        observed_sources: dict[int, tuple[int, tuple[tuple[str, ...], ...]]] = {}
         features: list[int] = []
         suppressed_features: list[int] = []
         self.topology.begin(plan)
@@ -202,7 +205,15 @@ class SolidExecutor:
                     else None,
                     datum=datum,
                     allow_independent_text=step.extrusion.independent_text,
+                    projected_sources=tuple(
+                        bind_projection(projection, *observed_sources[source])
+                        for projection, source in zip(
+                            sketch.projections, step.projection_sources, strict=True
+                        )
+                    ),
                 )
+                if index in demanded:
+                    observed_sources[index] = (sketch_id, curves)
                 if step.extrusion.independent_text:
                     if not selected:
                         raise invalid_response("Missing text material regions.")

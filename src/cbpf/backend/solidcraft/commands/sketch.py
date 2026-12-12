@@ -649,6 +649,27 @@ class SketchPointCoordinateCommand(Command):
 
 
 @dataclass(frozen=True)
+class SketchProjectCommand(Command):
+    """Project one exact earlier sketch curve as linked construction geometry."""
+
+    sketch: int
+    curve: str
+    kind: str
+
+    def to_dict(self) -> dict[str, object]:
+        """Do not rely on the session's link or construction preferences."""
+        return {
+            "command": "sketch.project",
+            "params": {
+                "refs": [{"sketch": self.sketch, "curve": self.curve}],
+                "projection_link": True,
+                "construction": True,
+                "strict_occurrence_references": True,
+            },
+        }
+
+
+@dataclass(frozen=True)
 class SketchFinishCommand(Command):
     """Finish the active sketch without making a solid."""
 

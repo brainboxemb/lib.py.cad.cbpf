@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import pytest
 
+from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.primitives2d.circle import Circle2DIR
@@ -23,7 +24,11 @@ from cbpf.ir.sketch_dimensions import (
     SketchGeometricConstraintIR,
     SketchLengthDimensionIR,
 )
-from cbpf.ir.sketch_reference import SketchReferenceIR
+from cbpf.ir.sketch_reference import (
+    ProjectedCurveReferenceIR,
+    SketchProjectionIR,
+    SketchReferenceIR,
+)
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
 
@@ -626,3 +631,113 @@ def test_open_arc_seed_boundaries():
     assert SketchIR("Legacy", Plane.XY, (), open_chain=legacy).to_dict()["open_chain"][
         "segments"
     ][1] == {"type": "arc_tangent", "name": "arc"}
+
+
+@pytest.mark.verifies("VER-SKPROJ-INTENT", id="TEST-SKPROJ-INTENT")
+def test_linked_projection_intent_and_parameter_discovery():
+    """Given: A direct source extrusion and a target with its own circle.
+    When: Author a projected curve relationship and serialize the model.
+    Then: Preserve the source and separate target-local projection address.
+    """
+    diameter = ParameterIR("diameter_mm", LiteralIR(10), "mm")
+    original = SketchIR("Source", Plane.XY, (Circle2DIR(diameter),))
+    source = ShapeIR(ExtrudeIR(original, 2))
+    projection = SketchProjectionIR(source, SketchReferenceIR("curve", 0))
+    point = SketchReferenceIR("center", 0)
+    curve = ProjectedCurveReferenceIR(0)
+    target = SketchIR(
+        "Target",
+        Plane.XY,
+        (Circle2DIR(4, (5, 0)),),
+        dimensions=SketchDimensionsIR(
+            (0,),
+            (),
+            (SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "radius", 2),),
+            (
+                SketchGeometricConstraintIR(
+                    "horizontal", (point, SketchReferenceIR("origin"))
+                ),
+                SketchGeometricConstraintIR("point_on_curve", (point, curve)),
+            ),
+        ),
+        projections=(projection,),
+    )
+    model = ModelIR((source, ShapeIR(ExtrudeIR(target, -3))))
+    assert projection.source is source and projection.sketch is original
+    assert target.to_dict()["projections"] == [
+        {
+            "source": source.to_dict(),
+            "reference": {"kind": "curve", "entity": 0},
+            "construction": True,
+        }
+    ]
+    assert target.to_dict()["dimensions"]["constraints"][-1]["operands"] == [
+        point.to_dict(),
+        {"kind": "projected_curve", "index": 0},
+    ]
+    assert [(p.name, p.unit) for p in model.parameters] == [("diameter_mm", "mm")]
+    assert "projections" not in original.to_dict()
+
+
+@pytest.mark.verifies("VER-SKPROJ-INTENT", id="TEST-SKPROJ-INVALID")
+def test_projection_scope_and_reference_roles():
+    """Given: An original circle and a linked construction curve.
+    When: Use invalid source, plane, slot or operand combinations.
+    Then: Reject them without implicit source selection.
+    """
+    original = SketchIR("Source", Plane.XY, (Circle2DIR(10),))
+    source = ShapeIR(ExtrudeIR(original, 2))
+    projection = SketchProjectionIR(source, SketchReferenceIR("curve", 0))
+    target = SketchIR("Target", Plane.XY, (Circle2DIR(4),), projections=(projection,))
+    with pytest.raises(ForgeError):
+        SketchProjectionIR(source, SketchReferenceIR("center", 0))
+    with pytest.raises(ForgeError):
+        SketchProjectionIR(source, SketchReferenceIR("curve", 1))
+    with pytest.raises(ForgeError):
+        ProjectedCurveReferenceIR(-1)
+    with pytest.raises(ForgeError):
+        replace(target, plane=Plane.XZ)
+    with pytest.raises(ForgeError):
+        replace(target, projections=(projection, projection))
+    point = SketchReferenceIR("center", 0)
+    for kind, operands in (
+        ("point_on_curve", (point, ProjectedCurveReferenceIR(1))),
+        ("point_on_curve", (ProjectedCurveReferenceIR(0), point)),
+        ("coincident", (point, ProjectedCurveReferenceIR(0))),
+    ):
+        constraint = SketchGeometricConstraintIR(kind, operands)
+        with pytest.raises(ForgeError):
+            constraint.validate(target)
+
+
+@pytest.mark.verifies("VER-SKPROJ-INTENT", id="TEST-SKPROJ-SCOPE")
+def test_projection_rejects_transformed_source_and_dimension_roles():
+    """Given: An authored source and a projected reference.
+    When: Transform the source or use projected geometry as driving geometry.
+    Then: Refuse those combinations at the neutral contract.
+    """
+    original = SketchIR("Source", Plane.XY, (Circle2DIR(10),))
+    source = ShapeIR(ExtrudeIR(original, 2))
+    reference = SketchReferenceIR("curve", 0)
+    for invalid in (
+        replace(source, position=(1, 0, 0)),
+        ShapeIR(ExtrudeIR(replace(original, offset=1), 2)),
+        ShapeIR(ExtrudeIR(original.entities[0], 2)),
+        ShapeIR(ExtrudeIR(SketchIR("Arc", Plane.XY, (_contour(),)), 2)),
+    ):
+        with pytest.raises(ForgeError):
+            SketchProjectionIR(invalid, reference)
+    with pytest.raises(ForgeError):
+        SketchLengthDimensionIR(ProjectedCurveReferenceIR(0), "radius", 2)
+    with pytest.raises(ForgeError):
+        SketchIR(
+            "Target",
+            Plane.XY,
+            (Circle2DIR(4),),
+            projections=(SketchProjectionIR(source, reference),),
+            dimensions=SketchDimensionsIR(
+                (0,),
+                (ProjectedCurveReferenceIR(0),),
+                (SketchLengthDimensionIR(reference, "radius", 2),),
+            ),
+        )

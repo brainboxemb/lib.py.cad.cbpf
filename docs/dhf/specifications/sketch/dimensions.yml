@@ -84,3 +84,18 @@ specifications:
     statement: >-
       A related open contour can supply exact tangent line/arc geometry
       to the existing sheet contour flange, including a major roll.
+
+  - id: SPEC-SKPROJ-INTENT
+    statement: >-
+      Retain explicit linked construction projection of an original curve of
+      an earlier independent extrusion and a separate target-local reference.
+      Reject unsupported sources and operand roles.
+  - id: SPEC-SKPROJ-BIND
+    statement: >-
+      Resolve exact earlier root and observed curve identities, verify live
+      link and fixed construction membership, and refuse material membership.
+  - id: SPEC-SKPROJ-EDIT
+    statement: >-
+      Linked original line and circle projections preserve their exact
+      source relationship, target constraint and independent body volumes
+      after parameter edits and reopen.
