@@ -253,3 +253,16 @@ relation kinds and S150 verifies a connected profile. The existing
 coordinate-driven constructors and standalone extrusion API remain
 unchanged until an explicit relation-preserving composition contract is
 accepted.
+
+The pinned DimensionResult schema provides an explicit response contract:
+`param` (non-null for a driving dimension), `expression`, measured value,
+`unit` (`mm` or `deg`), and `sketch.solved`/`dof`; `driven` is absent for
+a driving dimension and true for a measurement. `redundant` indicates
+a demotion. Validate the actual parameter identity, expression, expected
+unit, finite measurement and solved state, then independently inspect
+geometry. Do not require a top-level `constraint` ID on every 2D result:
+the schema documents this optional field specifically for 3D dimensions;
+observed `created` identities and inspection are the appropriate evidence
+where needed. Omit `if_redundant: driven`, which explicitly permits the
+unwanted fallback. Reject unknown neutral kinds rather than relying on the
+engine's documented default-to-auto behavior for unknown type strings.
