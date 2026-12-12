@@ -1,4 +1,6 @@
 schema: 1
 branch: issue/947-s148-driving-dimensions
 steps: [step0148]
-layers: [static, unit, docs, integration]
+layers: [static, unit, docs, integration, backend]
+library_tests:
+  - integration/backend/solidcraft/test_adapter_sketch_dimensions.py
