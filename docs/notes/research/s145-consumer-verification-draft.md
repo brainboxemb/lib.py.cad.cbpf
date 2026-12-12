@@ -251,3 +251,54 @@ profile or its expectations.
 5. Hand off the pin and relevant evidence to the catalog owner for the
    actual MFT standalone and assembly acceptance and Flex regression.
    Catalog adoption remains independent of library acceptance.
+
+### Preserve existing consumer checks
+
+The candidate standalone test at the pinned catalog revision performs
+the existing cumulative edits below, then saves and reopens the edited
+model. Independent arithmetic gives the following expectations; these
+are design review values, not CAD observations.
+
+| State (cumulative) | Expected volume (mm³) |
+| --- | ---: |
+| Nominal | 7423358.788835 |
+| width_mm = 815 | 7523258.788835 |
+| depth_mm = 565 | 7669958.788835 |
+| thickness_mm = 19 | 8096203.347891 |
+| hole_diameter_mm = 19.5 | 8109796.626604 |
+| corner_chamfer_mm = 21 | 8108238.626604 |
+| hole_pitch_mm = 75 | 8108238.626604 |
+| hole_chamfer_mm = 0.7 | 8109474.583651 |
+
+The pitch edit changes opening positions, not removed volume. This is
+why exact station assertions cannot be replaced by volume checks.
+The nominal gap between consecutive diagonal slot mouths is
+28.9604614807 mm; at pitch 75 and c=1 it is 26.1320343560 mm.
+Enumerating the 46 grid stations against all eight slot centerline
+segments gives a minimum nominal dog-hole-to-slot mouth clearance of
+29.7401153702 mm and a minimum of 29.2830085890 mm in the cumulative
+edit sequence. These independent geometric checks rule out overlap
+in the planned examples; the actual runtime still must verify geometry.
+
+The current candidate command expectations include one
+`solid.pattern.rectangular` (dog holes) and three `sketch.mirror`
+commands. The requested authoring change should give two
+`solid.pattern.rectangular` commands (dog holes and slots),
+two `solid.mirror` commands with feature groups, and no
+`sketch.mirror` commands in this worktop. Retain one
+`solid.extrude`, one `solid.revolve`, two `solid.chamfer`,
+one `solid.box` and the seven exposed parameters. This is a proposed
+command contract, not a measured improvement. Update only those
+history expectations in the catalog when the owner adopts the new
+construction, not the geometry contract.
+
+The standalone checks also perform an independent pitch edit and the
+immutable historical worktop boundary comparison. The assembly checks
+cover eleven placements and their envelopes, guide length 800→820→800,
+worktop thickness 18→20→18, installed dog placement and fit, complete
+interference checks after each edit, linked rails, exploded view and
+the original seven-body reference comparison. Retain all of these
+when adopting the new source. Assembly worktop position is initially
+the root frame; this does not prove arbitrary turned-owner feature
+mirroring. Keep the upstream C07 rotated-owner scenario distinct
+unless a dedicated library witness proves it.
