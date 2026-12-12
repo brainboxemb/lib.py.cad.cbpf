@@ -244,10 +244,7 @@ def verify_arc_constraints(
             a = _observed_index(inspected, "curves", command.a)
             b = _observed_index(inspected, "curves", command.b)
             actual = observed.get("a"), observed.get("b")
-            if (
-                any(type(index) is not int for index in actual)
-                or set(actual) != {a, b}
-            ):
+            if any(type(index) is not int for index in actual) or set(actual) != {a, b}:
                 raise _invalid("Observed tangent operands differ from authored pair.")
         elif command.kind == "point_on_curve":
             if command.a == "origin":
@@ -321,9 +318,7 @@ def _observed_index(inspected: dict[str, Any], group: str, identity: str) -> int
     return matches[0]
 
 
-def _observed_member(
-    alias: str, inspected: dict[str, Any]
-) -> tuple[str, object]:
+def _observed_member(alias: str, inspected: dict[str, Any]) -> tuple[str, object]:
     curve_id, _, member = alias.rpartition(".")
     if member not in ("start", "end", "center") or not curve_id:
         raise _invalid("Missing observed coordinate point inventory.")
