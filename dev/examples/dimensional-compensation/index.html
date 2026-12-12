@@ -15,8 +15,8 @@ Model source examples/dimensional_compensation/model.py
 from cbpf import Box, Compensation, grow, shrink nominal_mm = 10 SLIDE = Compensation(relative=0.005, minimum=0.15, maximum=0.2) PRINT = Compensation(fixed=0.1) Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit nominal_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.005 }, &#34;type&#34;: &#34;binary&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.15 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 }, &#34;type&#34;: &#34;binary&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 403.76000000000005 Min: [-5.15,-4.9,-2]
-Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;375dfdba-a5e7-45c0-addf-213aa9150ef3&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0144 · passed
-Source revision: c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/dimensional-compensation/" itemprop="url" />
+Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;425f8428-156f-4279-89c1-58cc1a027b57&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0145 · passed
+Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/dimensional-compensation/" itemprop="url" />
 
 <meta property="og:title" content="Editable compensated dimensions">
 <meta
@@ -716,7 +716,7 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
       &#34;nominal_mm&#34;: 10
     }
   ],
-  &#34;execution_id&#34;: &#34;375dfdba-a5e7-45c0-addf-213aa9150ef3&#34;,
+  &#34;execution_id&#34;: &#34;425f8428-156f-4279-89c1-58cc1a027b57&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -726,8 +726,8 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0144 · passed
-  Source revision: c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab
+  step0145 · passed
+  Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda
   
   
 
@@ -750,8 +750,8 @@ Model source examples/dimensional_compensation/model.py
 from cbpf import Box, Compensation, grow, shrink nominal_mm = 10 SLIDE = Compensation(relative=0.005, minimum=0.15, maximum=0.2) PRINT = Compensation(fixed=0.1) Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit nominal_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.005 }, &#34;type&#34;: &#34;binary&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.15 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 }, &#34;type&#34;: &#34;binary&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 403.76000000000005 Min: [-5.15,-4.9,-2]
-Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;375dfdba-a5e7-45c0-addf-213aa9150ef3&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0144 · passed
-Source revision: c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab">
+Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;425f8428-156f-4279-89c1-58cc1a027b57&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0145 · passed
+Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda">
 	<meta itemprop="wordCount" content="1137">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Editable compensated dimensions">
@@ -761,8 +761,8 @@ Model source examples/dimensional_compensation/model.py
 from cbpf import Box, Compensation, grow, shrink nominal_mm = 10 SLIDE = Compensation(relative=0.005, minimum=0.15, maximum=0.2) PRINT = Compensation(fixed=0.1) Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit nominal_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.005 }, &#34;type&#34;: &#34;binary&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.15 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 }, &#34;type&#34;: &#34;binary&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 403.76000000000005 Min: [-5.15,-4.9,-2]
-Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;375dfdba-a5e7-45c0-addf-213aa9150ef3&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0144 · passed
-Source revision: c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab">
+Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;425f8428-156f-4279-89c1-58cc1a027b57&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0145 · passed
+Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
@@ -1321,7 +1321,7 @@ Source revision: c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/dimensional_compensation/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/dimensional_compensation/preview.png" alt="Native preview of Editable compensated dimensions" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/dimensional_compensation/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/dimensional_compensation/preview.png" alt="Native preview of Editable compensated dimensions" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1773,7 +1773,7 @@ Source revision: c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab/examples/dimensional_compensation/model.py"><code>examples/dimensional_compensation/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dc60c1e377a6232a618447763d9b7c47a75e6cda/examples/dimensional_compensation/model.py"><code>examples/dimensional_compensation/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Compensation</span><span class="p">,</span> <span class="n">grow</span><span class="p">,</span> <span class="n">shrink</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">nominal_mm</span> <span class="o">=</span> <span class="mi">10</span>
@@ -2005,18 +2005,18 @@ Source revision: c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab">
       "nominal_mm": 10
     }
   ],
-  "execution_id": "375dfdba-a5e7-45c0-addf-213aa9150ef3",
+  "execution_id": "425f8428-156f-4279-89c1-58cc1a027b57",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/dimensional_compensation/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/dimensional_compensation/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/dimensional_compensation/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/dimensional_compensation/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/dimensional_compensation/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/dimensional_compensation/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/dimensional_compensation/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/dimensional_compensation/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/dimensional_compensation/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/dimensional_compensation/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/dimensional_compensation/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/dimensional_compensation/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0144 · passed</p>
-  <p>Source revision: <code>c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab</code></p>
+  <p>step0145 · passed</p>
+  <p>Source revision: <code>dc60c1e377a6232a618447763d9b7c47a75e6cda</code></p>
   
   
 </section>
@@ -2141,6 +2141,8 @@ The result retains parameter dependencies. This function calculates a dimension;
                 <p><a href="#example-bks-sc-compensation" data-forge-record-link>BKS-SC-COMPENSATION</a> — Lower existing arithmetic and min/max expressions through the existing native scalar translator. Verify native geometry across clamp thresholds and saved document edits without Python replay or replacement geometry.
 </p>
                 
+              
+            
               
             
               
@@ -2516,6 +2518,8 @@ The result retains parameter dependencies. This function calculates a dimension;
               
                 
               
+                
+              
             
               
                 
@@ -2680,10 +2684,10 @@ The result retains parameter dependencies. This function calculates a dimension;
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-COMPENSATION-SC-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab/tests/integration/forge/test_compensation_native.py#L13">Test source</a></p>
-                <code>tests/integration/forge/test_compensation_native.py::test_compensation_native_saved_edits</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/native-workers/worker-4/tests/backend.xml">Report</a>
+                <p><code>TEST-COMPENSATION-SC-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dc60c1e377a6232a618447763d9b7c47a75e6cda/tests/integration/forge/test_compensation_native.py#L13">Test source</a></p>
+                <code>tests/integration/forge/test_compensation_native.py::test_compensation_native_saved_edits</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/dimensional_compensation/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/dimensional_compensation/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/dimensional_compensation/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/dimensional_compensation/session.json">Wire trace</a>
 
 
               
@@ -2734,6 +2738,8 @@ The result retains parameter dependencies. This function calculates a dimension;
 </p>
           <p>Realizes: <a href="#example-spec-compensation-dependencies" data-forge-record-link>SPEC-COMPENSATION-DEPENDENCIES</a> </p>
         </details>
+      
+    
       
     
       
@@ -3112,6 +3118,8 @@ The result retains parameter dependencies. This function calculates a dimension;
       
         
       
+        
+      
     
       
         
@@ -3388,7 +3396,7 @@ The result retains parameter dependencies. This function calculates a dimension;
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.1f6a1f15716454c4c87992a71347efdf693d639ab85ffee1e6e5ddf6a934777b.js" integrity="sha256-H2ofFXFkVMTIeZKnE0fv32k9Y5q4X/7h5uXd9qk0d3s="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.31bed211c7b262b4aa3231e83efbdf9c0ae2131b86a97db03a06bf3157e8bf10.js" integrity="sha256-Mb7SEceyYrSqMjHoPvvfnAriExuGqX2wOga/MVfovxA="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

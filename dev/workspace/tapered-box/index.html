@@ -17,8 +17,8 @@ from cbpf import Anchor, TaperedBox model = TaperedBox(60, 40, 10, from_z=5, ins
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox upper&#34;, &#34;plane&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;datum&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;taper_deg&#34;: -45, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) DraftBox true 21666.666666666664 Min: [-30,-20,0]
-Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;55660aed-f062-4f7e-9ac1-f6318adb00d7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0144 · passed
-Source revision: c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab
+Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;4e81b4ad-a985-480f-a651-4c18836e4eeb&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0145 · passed
+Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda
 Related record Overview API Reference TaperedBox Create a rectangular solid with a straight base and inward-sloping upper sides.
 TaperedBox(length, width, height, *, from_z, inset, anchor=Anchor.CENTER, name=None)
 Create a rectangular solid with a constant cross-section at the bottom and four inward-sloping sides above a specified height. **Dimensions.** Length and width describe the lower section along X and Y. Height is the total dimension along Z. The transition from_z is measured upward from the bottom, regardless of the selected anchor. It must lie strictly between zero and height. Inset is the inward offset of each side at the top. It must be positive and less than half the smaller of length and width. The top dimensions are length − 2 × inset and width − 2 × inset. For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain the full cross-section, and the top measures 50 × 30 mm. **Origin.** Anchor selects a point on the outer bounding box as the local origin. The two sections form one solid.
@@ -5114,7 +5114,7 @@ model = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name=&#3
       &#34;volume_mm3&#34;: 21666.666666666664
     }
   ],
-  &#34;execution_id&#34;: &#34;55660aed-f062-4f7e-9ac1-f6318adb00d7&#34;,
+  &#34;execution_id&#34;: &#34;4e81b4ad-a985-480f-a651-4c18836e4eeb&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5124,8 +5124,8 @@ model = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name=&#3
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0144 · passed
-  Source revision: c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab
+  step0145 · passed
+  Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda
   
   
 
@@ -5237,6 +5237,8 @@ For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain t
               
                 BKS-SC-TAPERED-BOX — Construct a straight rectangular lower extrusion and a native tapered extrusion joined to the exact receiver via its authored top datum. Preserve symbolic angle and height; no loft or independent tool.
                 
+              
+            
               
             
               
@@ -5569,6 +5571,8 @@ For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain t
                 
               
             
+              
+                
               
                 
               
@@ -5965,6 +5969,8 @@ For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain t
     
       
     
+      
+    
     
       
         
@@ -6199,6 +6205,8 @@ For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain t
       
         
       
+        
+      
     
       
         
@@ -6381,8 +6389,8 @@ from cbpf import Anchor, TaperedBox model = TaperedBox(60, 40, 10, from_z=5, ins
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox upper&#34;, &#34;plane&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;datum&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;taper_deg&#34;: -45, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) DraftBox true 21666.666666666664 Min: [-30,-20,0]
-Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;55660aed-f062-4f7e-9ac1-f6318adb00d7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0144 · passed
-Source revision: c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab
+Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;4e81b4ad-a985-480f-a651-4c18836e4eeb&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0145 · passed
+Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda
 Related record Overview API Reference TaperedBox Create a rectangular solid with a straight base and inward-sloping upper sides.
 TaperedBox(length, width, height, *, from_z, inset, anchor=Anchor.CENTER, name=None)
 Create a rectangular solid with a constant cross-section at the bottom and four inward-sloping sides above a specified height. **Dimensions.** Length and width describe the lower section along X and Y. Height is the total dimension along Z. The transition from_z is measured upward from the bottom, regardless of the selected anchor. It must lie strictly between zero and height. Inset is the inward offset of each side at the top. It must be positive and less than half the smaller of length and width. The top dimensions are length − 2 × inset and width − 2 × inset. For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain the full cross-section, and the top measures 50 × 30 mm. **Origin.** Anchor selects a point on the outer bounding box as the local origin. The two sections form one solid.
@@ -6412,8 +6420,8 @@ from cbpf import Anchor, TaperedBox model = TaperedBox(60, 40, 10, from_z=5, ins
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox upper&#34;, &#34;plane&#34;: { &#34;name&#34;: &#34;top&#34;, &#34;owner&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;DraftBox base&#34;, &#34;origin&#34;: [ 0, 0, 0 ], &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;datum&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;taper_deg&#34;: -45, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;name&#34;: &#34;DraftBox&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) DraftBox true 21666.666666666664 Min: [-30,-20,0]
-Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;55660aed-f062-4f7e-9ac1-f6318adb00d7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0144 · passed
-Source revision: c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab
+Max: [30,20,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 10 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;DraftBox&#34;, &#34;volume_mm3&#34;: 21666.666666666664 } ], &#34;execution_id&#34;: &#34;4e81b4ad-a985-480f-a651-4c18836e4eeb&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0145 · passed
+Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda
 Related record Overview API Reference TaperedBox Create a rectangular solid with a straight base and inward-sloping upper sides.
 TaperedBox(length, width, height, *, from_z, inset, anchor=Anchor.CENTER, name=None)
 Create a rectangular solid with a constant cross-section at the bottom and four inward-sloping sides above a specified height. **Dimensions.** Length and width describe the lower section along X and Y. Height is the total dimension along Z. The transition from_z is measured upward from the bottom, regardless of the selected anchor. It must lie strictly between zero and height. Inset is the inward offset of each side at the top. It must be positive and less than half the smaller of length and width. The top dimensions are length − 2 × inset and width − 2 × inset. For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain the full cross-section, and the top measures 50 × 30 mm. **Origin.** Anchor selects a point on the outer bounding box as the local origin. The two sections form one solid.
@@ -11423,7 +11431,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/tapered_box/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/tapered_box/preview.png" alt="Native preview of Rectangular solid with tapered top" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/tapered_box/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/tapered_box/preview.png" alt="Native preview of Rectangular solid with tapered top" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11872,7 +11880,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab/examples/tapered_box/model.py"><code>examples/tapered_box/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dc60c1e377a6232a618447763d9b7c47a75e6cda/examples/tapered_box/model.py"><code>examples/tapered_box/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">TaperedBox</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">TaperedBox</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">from_z</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">inset</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;DraftBox&#34;</span><span class="p">)</span>
@@ -12052,18 +12060,18 @@ Full specification">
       "volume_mm3": 21666.666666666664
     }
   ],
-  "execution_id": "55660aed-f062-4f7e-9ac1-f6318adb00d7",
+  "execution_id": "4e81b4ad-a985-480f-a651-4c18836e4eeb",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/tapered_box/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/tapered_box/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/tapered_box/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/tapered_box/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/tapered_box/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/tapered_box/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/tapered_box/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/tapered_box/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/tapered_box/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/tapered_box/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0144 · passed</p>
-  <p>Source revision: <code>c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab</code></p>
+  <p>step0145 · passed</p>
+  <p>Source revision: <code>dc60c1e377a6232a618447763d9b7c47a75e6cda</code></p>
   
   
 </section>
@@ -12175,6 +12183,8 @@ For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain t
               
                 <p><a href="#example-bks-sc-tapered-box" data-forge-record-link>BKS-SC-TAPERED-BOX</a> — Construct a straight rectangular lower extrusion and a native tapered extrusion joined to the exact receiver via its authored top datum. Preserve symbolic angle and height; no loft or independent tool.</p>
                 
+              
+            
               
             
               
@@ -12536,6 +12546,8 @@ For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain t
               
                 
               
+                
+              
             
               
                 
@@ -12700,10 +12712,10 @@ For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain t
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-TAPERED-BOX-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab/tests/integration/forge/test_tapered_extrude_native.py#L158">Test source</a></p>
-                <code>tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-TAPERED-BOX-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dc60c1e377a6232a618447763d9b7c47a75e6cda/tests/integration/forge/test_tapered_extrude_native.py#L158">Test source</a></p>
+                <code>tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f105d1bcab2a7e7b1c0dc6ed007601c6c81819e1/step0144/examples/tapered_box/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/tapered_box/session.json">Wire trace</a>
 
 
               
@@ -12769,6 +12781,8 @@ For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain t
           <p>Construct a straight rectangular lower extrusion and a native tapered extrusion joined to the exact receiver via its authored top datum. Preserve symbolic angle and height; no loft or independent tool.</p>
           <p>Realizes: <a href="#example-spec-tapered-box" data-forge-record-link>SPEC-TAPERED-BOX</a> <a href="#example-spec-extrude-taper" data-forge-record-link>SPEC-EXTRUDE-TAPER</a> </p>
         </details>
+      
+    
       
     
       
@@ -13137,6 +13151,8 @@ For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain t
       
         
       
+        
+      
     
       
         
@@ -13417,7 +13433,7 @@ For a 60 × 40 × 10 mm solid with from_z=5 and inset=5, the lower 5 mm retain t
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.1f6a1f15716454c4c87992a71347efdf693d639ab85ffee1e6e5ddf6a934777b.js" integrity="sha256-H2ofFXFkVMTIeZKnE0fv32k9Y5q4X/7h5uXd9qk0d3s="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.31bed211c7b262b4aa3231e83efbdf9c0ae2131b86a97db03a06bf3157e8bf10.js" integrity="sha256-Mb7SEceyYrSqMjHoPvvfnAriExuGqX2wOga/MVfovxA="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
