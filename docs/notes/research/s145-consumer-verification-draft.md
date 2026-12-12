@@ -361,3 +361,29 @@ a second body volume. The existing component placement and parameter
 tests demonstrate the required fixture usage; no new transport or
 test framework is required. This is a proposed test design, not an
 implemented or qualified S146 test.
+
+## Latest catalog decision — rechecked 2026-12-12
+
+Catalog issue [#433](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/433)
+has a later maintainer comment at 09:28:10 UTC: defer the additional
+1 mm dog-hole and slot chamfers and feature mirroring to a later change.
+PR #435 is not a release blocker for the accepted catalog promotion #436.
+This supersedes the earlier MAIN suspension language. At the rechecked
+catalog DEV `3acb37173c5cca0e516cf672051679f444198c14`, the actual
+SimpleMFT source still has 0.5 mm dog-hole lead-ins and sharp slots.
+The 1 mm shared lead-in and 7423358.788834767 mm³ oracle are the
+deferred target, not the current accepted catalog state.
+
+The compact library S146 case in #956 passed focused run 48983698075.
+It verifies the requested chain on a smaller linked component with
+four revolved bores and eight slots, including diagonal parameter
+spacing, feature identities, measured geometry and edited reopen.
+No CBPF product change was required. Full Ready qualification
+48983854264 is independent and still required.
+
+Do not force a catalog source or runtime-pin migration or hold a
+catalog promotion on the earlier #433 wording. On future maintainer
+authorization, reconcile #435 to the live catalog DEV, preserve the
+approved existing release and use the accepted library source pin and
+existing catalog acceptance checks. Until then leave the catalog code
+and its current 0.5 mm/unchamfered-slot geometry unchanged.
