@@ -270,3 +270,13 @@ sketch dependency also remains a single exact authored root. Neither
 case authorizes grouping, a new class hierarchy or cross-owner
 selection. Exact step scope and new public behavior remain subject
 to the existing change-first review.
+
+## 9. Pinned production authoring comparison
+
+SCPF source `bd9f4a4749c72be115eec78637ebf75667770cb1`:
+
+- [Shape operators and patterns](https://github.com/brainboxemb/lib.py.cad.scpf/blob/bd9f4a4749c72be115eec78637ebf75667770cb1/cadlib/src/scpf/frontend/shape.py): join/cut construct BooleanShape with a scalar receiver and a validated CSG operand. Rectangular and circular patterns require an already-applied feature argument. Circular count explicitly includes the original. These are not public selectors over arbitrary body sets.
+- [Pattern source validation](https://github.com/brainboxemb/lib.py.cad.scpf/blob/bd9f4a4749c72be115eec78637ebf75667770cb1/cadlib/src/scpf/frontend/patterns.py#L188-L202): one Shape or a nonempty sequence of Shapes is accepted only when every source is contained in the receiver history. The sequence denotes features, not distinct material participants.
+- [Occurrence copying](https://github.com/brainboxemb/lib.py.cad.scpf/blob/bd9f4a4749c72be115eec78637ebf75667770cb1/cadlib/src/scpf/frontend/model_components.py#L236-L258): copy retains the same reusable definition, inherits placement unless explicitly replaced, clears attachment state, and allocates a new occurrence identity. Assembly addition combines instances; it does not join material.
+
+Consequently production parity does not require interpreting a feature list as a multi-target cut, treating a body set as a component, or changing the existing CBPF linked copy contract to an independent clone. Those capabilities have separate upstream engine evidence and require separate reviewed CBPF semantics. This is a source comparison, not a qualification of new operations.
