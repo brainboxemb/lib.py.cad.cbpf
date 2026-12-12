@@ -2,7 +2,7 @@
 
 Pinned CBPF source `e13ef0d45088fe1edb238e3d8f03b99a656af1f3`, issue #947. Inventory exact quoted registry-ID references in all 92 Python files under `src/cbpf/backend/solidcraft/`. Each command is recorded once per file with its first source line. A reference can occur in a command serializer, executor, parser, comment or stub; it is not evidence that the command executed or that the public contract covers its full parameter space. A missing literal is not a gap: command families may be constructed dynamically, and a high-level operation may lower to a different engine command. Dynamic serializer/prefix leads are listed separately for manual review. The evidence matrix remains authoritative for observed behavior.
 
-Checkpoint: files 1–42 of 92; 42 read; 0 failures.
+Checkpoint: files 1–56 of 92; 56 read; 0 failures.
 
 | CBPF source file | Registry command ID:first line | Dynamic construction leads (lines) | State |
 | --- | --- | --- | --- |
@@ -48,3 +48,17 @@ Checkpoint: files 1–42 of 92; 42 read; 0 failures.
 | [executors/parameters.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/executors/parameters.py) | — | — | Read |
 | [executors/sheet_metal.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/executors/sheet_metal.py) | `sheet.rules`:55, `sheet.flat_pattern`:106 | — | Read |
 | [executors/sketch.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/executors/sketch.py) | `sketch.inspect`:235, `sketch.mirror`:444 | — | Read |
+| [executors/solid.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/executors/solid.py) | `timeline.inspect`:318, `timeline.suppress`:425, `model.faces`:448, `view.pick`:465, `expr.evaluate`:493, `component.list`:556 | — | Read |
+| [executors/topology.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/executors/topology.py) | `model.faces`:123, `model.edges`:150, `sketch.inspect`:421 | — | Read |
+| [faces.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/faces.py) | — | — | Read |
+| [hole_entry.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/hole_entry.py) | — | — | Read |
+| [joints.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/joints.py) | — | — | Read |
+| [named_edges.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/named_edges.py) | — | — | Read |
+| [pattern_alignment.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/pattern_alignment.py) | — | — | Read |
+| [pattern_sources.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/pattern_sources.py) | — | — | Read |
+| [presentation.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/presentation.py) | `material.assign`:67, `appearance.assign`:75, `explode.create`:110, `explode.show`:144, `material.create`:157, `material.list`:164, `material.inspect`:178 | 25 | Read |
+| [results.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/results.py) | — | — | Read |
+| [session.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/session.py) | `file.new`:27, `doc.open`:27 | — | Read |
+| [shell_faces.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/shell_faces.py) | — | — | Read |
+| [sketch_grid.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/sketch_grid.py) | — | — | Read |
+| [stub_connector.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/stub_connector.py) | — | — | Read |
