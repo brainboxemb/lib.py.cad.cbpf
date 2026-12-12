@@ -97,3 +97,16 @@ modifier translation may recognize the receiver-preserving feature mirror
 command, and transform translation may issue a shared diagnostic for
 unsupported applied mirror scope. No frontend or IR backend dependency
 is introduced; the architecture checks remain active.
+
+## Focused evidence
+
+Run 48967791061 on `6b207dab` passed static/documentation contracts,
+1,517 unit cases (34 new), 475 source integration and six selected
+SolidCraft cases. Both new direct hole + modifier mirrors passed,
+including exact two-bore volume, topology, save/reopen and restored
+parameter edits. All six controlled mirror responses passed. Earlier
+runs stopped at import ordering, formatting, tuple typing, explicit
+layer dependencies and the missing IR concept mapping; corrections
+preserved the geometric and response assertions. The public example and
+its expected IR are now linked to a separate full-chain CAD witness.
+Full Ready and permanent evidence still pending.

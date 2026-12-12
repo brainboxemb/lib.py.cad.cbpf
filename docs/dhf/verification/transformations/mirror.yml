@@ -107,3 +107,9 @@ verifications:
     method: Execute and reopen a mirrored through hole with chamfer or fillet; edit the saved dimensions.
     criteria:
       - One closed plate has the two exact bore stations, independent volume and bounds, modified upper rings and sharp lower rings. One seed hole and one mirror use the observed feature identities. No body removal. Saved edits and restoration agree.
+  - id: VER-FMIRROR-PUBLIC-EXAMPLE
+    verifies: [SPEC-FMIRROR-SOURCE, SPEC-FMIRROR-IR, BKS-SC-FMIRROR-EFFECT]
+    owner: integration.forge
+    method: Load the documented cutter mirror example through Forge and execute it.
+    criteria:
+      - Expected IR, one closed plate, two exact cylindrical bores, independent volume and bounds agree; one feature-mode mirror and no body removal. Retain IR, execution, measurement and preview evidence.
