@@ -302,7 +302,7 @@ class SketchExecutor:
             ):
                 raise invalid_response("Related sketch must be fully constrained.")
             if sketch.dimensions is not None:
-                verify_arc_constraint_types(constraint_ids, inspected)
+                verify_arc_constraints(arc_constraints, inspected)
                 verify_coordinate_positions(
                     sketch.dimensions.dimensions, dimensions, inspected
                 )
