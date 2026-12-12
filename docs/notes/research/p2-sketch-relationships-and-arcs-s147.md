@@ -346,3 +346,49 @@ either outcome.
 For Equal, use the two-operand command form: the pinned schema explicitly
 ignores `if_redundant` for the list form. Retain the pair-only initial
 scope and require one new constraint rather than an arbitrary list.
+
+
+## 8. S150 implementation boundary after S149 candidate review
+
+Preparation only; do not start dependent software before S149 permanent
+qualification and archive. S149 candidate `d0adbbb2` uses one shared
+relation record with anchors, geometric constraints and typed dimensions.
+The executor applies these in that order. A positive point-coordinate
+dimension can reuse that owner and exact curve-member endpoint binding;
+it does not need a separate sketch executor.
+
+For the initial crown witness the radial coordinate is an explicitly
+positive local-X dimension measured from origin to the outer-wall/arc
+vertex. It is not the arc's radius and must remain independent of it.
+The other four scalar dimensions are the stem radius (bottom line
+length), wall height, total height (closing axis length) and crown radius.
+The vertical center alignment is a geometric constraint, with no scalar
+value. Origin coincidence locates the bottom-axis vertex; the other
+vertices remain numeric seeds. The existing standard XZ plane and
+principal Z revolution must be used without a consumer-specific helper.
+
+The verification should distinguish the intended convex branch from
+other valid circle solutions. At nominal parameters require the center
+below the apex, right endpoint below apex and above shoulder, positive
+stem/head radii and an outward convex minor arc. Check arc geometry
+and exact directed closing-axis endpoints, as well as solid volume.
+For an independent numeric oracle use the stable form
+`sag = b*b / (R + sqrt(R*R - b*b))` in the verification only. This avoids
+subtractive cancellation when the crown is shallow. The original model
+construction must not compute the arc's center or endpoint from that
+formula.
+
+A generic point dimension needs its own typed target/role validation:
+origin and one original point reference in the initial slice, local
+horizontal or vertical component, length unit metadata, and a distinct
+duplicate key per point and axis. Reject curve operands and generated
+vertices. Treat sign/zero semantics as an explicit qualification
+boundary rather than asserting that the magnitude response proves a
+signed coordinate. Independent geometry must agree with the requested
+position after the edit. Do not silently normalize a signed expression
+or reuse the driving-size positive-domain check for broader coordinates.
+
+Before public syntax or further generalization, review the actual
+parameter-expression and dimension-response behavior. A positive
+coordinate alone does not establish support for arbitrary signed values,
+crossing zero, relative dimensions, rotated planes or projection.
