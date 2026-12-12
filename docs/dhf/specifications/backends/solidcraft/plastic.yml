@@ -10,6 +10,7 @@ specifications:
   - id: BKS-SC-PLASTIC-FLOOR
     realizes: [SPEC-PLASTIC-INNER-FLOOR]
     statement: >
-      Resolve exact shell-floor lineage and point membership before issuing
-      the native Boss request. Fail for missing or invalid lineage and
-      do not weaken ambiguity detection for an unqualified standalone face.
+      Resolve exact shell-floor lineage and planar interior point membership before
+      issuing plastic.boss. Use observed incident planes and exact ray identity;
+      reject missing, ambiguous or incomplete observations, including viewport
+      replies and warnings. Keep standalone face ambiguity detection.
