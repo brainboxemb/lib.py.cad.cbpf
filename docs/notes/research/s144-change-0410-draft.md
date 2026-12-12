@@ -1,0 +1,76 @@
+# Change 0410 draft — S144 multi-command feature groups
+
+Status: preparation only. Activate only after S143 permanent primary and
+archive are verified. No S144 implementation or active tests in this
+research branch.
+
+## Existing and desired behavior
+
+A selected unnamed union of placed cylinder/cone cutters already lowers
+to an ordered series of applied cuts for the existing rectangular
+pattern case. Grouped patterns and feature mirrors currently reject
+logical sources that realize more than one command. Additive joins are
+also restricted to the immediate supported rectangular cases.
+
+Extend the existing exact feature-span contract rather than introduce
+another selector, registry or per-consumer implementation.
+
+```python
+from cbpf import Box, Cylinder, Plane
+
+plate = Box(120, 100, 10)
+a = Cylinder(d=6, h=20).move(x=15, y=15)
+b = Cylinder(d=4, h=20).move(x=25, y=15)
+tool = a + b
+cut = plate - tool
+finished = cut.chamfer(0.5, edges=[(18, 15, 5)])
+model = finished.mirror(Plane.YZ, source=[tool, finished])
+```
+
+Desired one closed plate; bores at (±15,15) with radius 3 and
+(±25,15) with radius 2. Only the radius-3 upper rims have 0.5 mm
+chamfers. Independent removed volume =
+`2*pi*(3**2+2**2)*10 + 2*pi*0.5**2*(3+0.5/3)` mm³.
+The fixed pick isolates composition; general slot-rim references are
+separate consumer acceptance.
+
+## IR and backend contract
+
+The neutral selection retains two logical operations (cut, chamfer) and
+`operation_refs: [1, 0]`; the cut's existing recorded span contains two
+ordered feature-producing commands. Mirror or pattern binds the complete
+three-command span in receiver timeline order, with distinct observed
+feature identities. Do not expose a generated command span to the public
+API, manufacture a temporary tool body or silently drop a member.
+
+For direct additive joins followed by cuts and edge modifiers, determine
+the engine-supported dependent groups using pinned 0.61.0 upstream
+tests and one representative independent measured witness. Preserve
+existing rectangular immediate additive behavior. Broader unsupported
+geometry, cross-owner, separate body, and overlapping/ambiguous spans
+remain explicit errors. No blanket promise for all SolidCraft operations.
+
+## Bounded verification
+
+1. Direct unit/plan: two logical sources -> three observed command indices;
+   reverse selector order, aliases and foreign history, exact identity and
+   no duplicate command membership. Existing single-command groups remain.
+2. Controlled response: three distinct deliberately non-guessed feature
+   names, no body recreation; invalid/missing span member fails before
+   sending the repeat.
+3. Measured CAD: composite cutter and modifier with feature mirror and
+   supported patterns, plus one dependent join/cut/modifier group. Compare
+   analytic volumes, exact positions and upper/lower rim topology, save,
+   reopen and parameter edits. Preserve the existing standalone composed
+   rectangular pattern and immediate join tests.
+4. Unsupported families continue to fail explicitly. Keep the existing
+   geometry tolerances and CI gates. No new framework.
+5. Own Change, PR, DEV acceptance and immutable snapshot; S145 consumer
+   validation is separate. If the additive contract needs broader changes,
+   finish the independently useful multi-command subset first and allocate
+   a separate step, rather than holding all of S144.
+
+Production comparison: pinned SCPF stable bd9f4a4749c72be115eec78637ebf75667770cb1
+has public feature pattern selection; the proposed logical multi-command
+span selection is a CBPF extension, not a production parity claim.
+Existing signatures and wire formats remain unchanged. No model migration.
