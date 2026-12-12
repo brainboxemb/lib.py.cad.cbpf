@@ -11,16 +11,21 @@ from cbpf.shared.geometry import Plane
 
 @pytest.mark.parametrize(
     "slope,neutral_x,pull_sign,use_names",
-    [(0, 0, 1, True), (0, 5, -1, False), (0.5, 0, 1, False),
-     (0.5, 5, -1, True)],
+    [
+        (0, 0, 1, True),
+        (0, 5, -1, False),
+        (0.5, 0, 1, False),
+        (0.5, 5, -1, True),
+    ],
 )
 def test_selected_face_draft(
     slope, neutral_x, pull_sign, use_names, native_case, native_session, native_query
 ):
-    """Compare both flanks, untouched faces, volume and saved parameter edits."""
-    output, command = native_case(
-        f"selected_draft_{slope}_{neutral_x}_{pull_sign}"
-    )
+    """Given: A rectangular or trapezoidal prism with two selected flanks.
+    When: Draft around a standard or offset plane, edit and reopen.
+    Then: Both flanks, untouched faces and volume match independent geometry.
+    """
+    output, command = native_case(f"selected_draft_{slope}_{neutral_x}_{pull_sign}")
     path = output / "model.sc"
     points = ((-6, 0), (6, 0), (6 + 6 * slope, 6), (-6 - 6 * slope, 6))
     sketch = SketchIR(
@@ -45,8 +50,12 @@ def test_selected_face_draft(
         assert body.maximum[0] == pytest.approx(20, abs=1e-5)
         assert body.minimum[2] == pytest.approx(0, abs=1e-5)
         assert body.maximum[2] == pytest.approx(6, abs=1e-5)
-        samples = [(x, z, sign) for x in (1, 10, 19) for z in (1, 5)
-                   for sign in (-1, 1)]
+        samples = [
+            (x, z, sign)
+            for x in (1, 10, 19)
+            for z in (1, 5)
+            for sign in (-1, 1)
+        ]
         rays = [
             {"origin": [x, sign * 30, z], "dir": [0, -sign, 0]}
             for x, z, sign in samples
@@ -77,7 +86,8 @@ def test_selected_face_draft(
         faces = native_query(backend, "model.faces", {"body": "Slide"})["faces"]
         if use_names:
             sides = [
-                face for face in faces
+                face
+                for face in faces
                 if face["plane_normal"] and abs(face["plane_normal"][1]) > 0.8
             ]
             assert len(sides) == 2
@@ -94,9 +104,11 @@ def test_selected_face_draft(
             "body": "Slide",
             "faces": picks,
             "angle": "draft_deg",
-            "neutral": "YZ" if neutral_x == 0 else {
-                "origin": [neutral_x, 0, 0], "normal": [1, 0, 0]
-            },
+            "neutral": (
+                "YZ"
+                if neutral_x == 0
+                else {"origin": [neutral_x, 0, 0], "normal": [1, 0, 0]}
+            ),
         }
         if pull_sign < 0:
             params["pull"] = [-1, 0, 0]
