@@ -192,3 +192,46 @@ S152 design now identifies exact earlier sketch-source dependency,
 separate projection-slot references, observed link/point/curve
 membership, and measured construction-only consumption. See the
 [S152 design review](p2-sketch-composition-association-s147.md#s152-implementation-review--exact-source-and-execution-dependency).
+
+
+## 9. K01/K02 — S150–S152 acceptance and remaining authoring gap
+
+The S140 rows and earlier observations above are historical. The
+following exact accepted steps supersede their pending implementation
+status, without changing the historical baseline.
+
+| Step | Evidence | Bounded behavior |
+| --- | --- | --- |
+| S150 | Permanent 49002012452; snapshot/step0150 at 007ce7f4 | Positive local driving coordinates, connected tangency and point-on-curve; analytic revolved crown and independent edits. |
+| S151 | Permanent 49008713788; Extended 49009421672; snapshot/step0151 at 42fa64ea | Common open/closed three-point arc definition, exact open continuation, actual sheet contour major roll. |
+| S152 | Ready 49011180764; permanent 49012192913; Extended 49012801320; snapshot/step0152 at cba7af697 | Exact earlier independent extrusion source, original line/circle projection as linked construction geometry, receiving circle constraint or construction-only use. |
+
+S152 accepted source `f59f9e06b117bb0621979529fc21b404261b9b04`
+and snapshot `cba7af6978203d9fead77ed37e0854b2676244a9`
+have identical tree `fd3074f0dde639acab396853bcbc0d80ce9cc5ee`.
+Published step0152 evidence at `3c91eebfeadeec4f195f6433a3f1590c805f7c5a`
+identifies that exact source and all five layers passed.
+
+| K02 subset | CBPF evidence | Limit |
+| --- | --- | --- |
+| Separate projected reference intent | SPEC-SKPROJ-INTENT / VER-SKPROJ-INTENT | Original circle or straight contour member; no generated source or arbitrary frame. |
+| Exact source binding and live link inspection | SPEC-SKPROJ-BIND / VER-SKPROJ-BIND | Earlier independently retained root, same unshifted standard plane; no occurrence projection. |
+| Related target center on linked original curve | TEST-SKPROJ-EDIT (circle and line cases) | One receiving authored circle, one projected source in each measured case; no material projection. |
+| Construction-only association | TEST-SKPROJ-CONSTRUCTION | Projected circle follows source diameter; independent material remains unchanged. |
+| Integrated multiple links and independent extrusion/revolution | S153 candidate #979 | Test implementation in progress; no result asserted. |
+
+Distinguish three states: neutral contract present, measured SolidCraft
+behavior established for the exact bounded case, and public Python
+authoring available. K01/K02 internal subsets have the first two states
+but not the third. There is still no public general driving dimension,
+constraint or projection API. #957 remains relevant to model authors;
+the S150 crown witness is not a consumer migration. Related sketch
+pattern/mirror, arbitrary transformed frames, generated and cross-owner
+projections remain outside the established scope.
+
+The [separate public authoring review](p2-sketch-composition-association-s147.md#public-authoring-review--separate-decision-after-internal-verification)
+compares the pinned SCPF segment/horizontal/vertical/length calls,
+owner-local member identity and explicit related seed intent. It is
+a proposal, not an accepted public signature. Keep the approved P2
+verification order and resolve the public contract by normal review
+rather than calling every internal case available to model designers.
