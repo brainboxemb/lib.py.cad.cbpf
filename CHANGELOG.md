@@ -14,6 +14,19 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [Step 0149] - 2026-12-12
+
+### Internal implementation
+
+- **Added:** Typed horizontal, vertical, coincident, parallel, perpendicular
+  and equal sketch relationships on explicit solver seed geometry. The
+  solver accepts line and point alignment, independent circle sizes,
+  closed profiles and geometric-only sketches. Exact curve identities
+  and saved parameter edits are verified. Point coincidence that merges
+  underlying free points is explicitly refused until qualified. Existing
+  coordinate-driven models and public signatures are unchanged; no
+  catalog migration is needed.
+
 ## [Step 0148] - 2026-12-12
 
 ### Internal implementation
