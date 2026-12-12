@@ -5,9 +5,9 @@ type: "docs"
 
 ## Syntax {#modeling-cheatsheet}
 
-Step: **step0139**
+Step: **step0140**
 
-Source revision: `eaea743cd1e55a095b2f8c6c9b2493060ac79316`
+Source revision: `e13ef0d45088fe1edb238e3d8f03b99a656af1f3`
 
 Qualification: **passed**
 
@@ -30,7 +30,7 @@ Qualification: **passed**
 | [SlotCenterPoint2D](../api/primitives2d/#primitives2d-slot-center-point) | Constructor | `SlotCenterPoint2D(center, end, width)` | Create a straight slot from its midpoint and one end center. |
 | [SlotCenterToCenter2D](../api/primitives2d/#primitives2d-slot-center-to-center) | Constructor | `SlotCenterToCenter2D(p0, p1, width)` | Create a straight slot between two semicircle centers. |
 | [SlotOverall2D](../api/primitives2d/#primitives2d-slot-overall) | Constructor | `SlotOverall2D(p0, p1, width)` | Create a straight slot between its outermost endpoints. |
-| [Text2D](../api/primitives2d/#primitives2d-text) | Constructor | `Text2D(text, *, height=6, font='DejaVu Sans Bold')` | Create editable lettering in a sketch attached to a face. |
+| [Text2D](../api/primitives2d/#primitives2d-text) | Constructor | `Text2D(text, *, height=6, font='DejaVu Sans Bold')` | Create editable lettering in a sketch. |
 
 ## Path elements
 

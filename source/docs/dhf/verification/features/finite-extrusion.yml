@@ -88,3 +88,24 @@ verifications:
     method: "Join a rectangular loft to a box and cut on the current top; save, reopen, edit loft height and restore."
     criteria:
       - "One closed body, independent bounds and volume, and current cap sketch frame follow every edit."
+  - id: VER-EXTRUDE-TEXT
+    verifies: [SPEC-EXTRUDE-TEXT, BKS-SC-EXTRUDE-TEXT]
+    owner: integration.forge
+    method: "Extrude single and multiple glyphs, enclosed letters, a disconnected dot and spaced letters on standard planes; save, reopen, edit dimensions and reopen the edited result."
+    criteria:
+      - "One editable sketch and extrusion feature; exact independent body and counter counts, closed solids and signed axial extent."
+      - "Volumes match the material areas times depth; enclosed openings remain empty under a ray along the normal. Height, baseline and thickness edits scale and position the geometry correctly."
+      - "Save/reopen preserves the measured bodies and editable text source."
+  - id: VER-EXTRUDE-TEXT-EXAMPLE
+    verifies: [SPEC-EXTRUDE-TEXT, BKS-SC-EXTRUDE-TEXT]
+    owner: integration.forge
+    method: "Load and execute the documented independent HELLO lettering model."
+    criteria:
+      - "The neutral model matches the example definition; five separate closed 3 mm thick solids, open O and one editable sketch and extrusion are retained."
+      - "Measured geometry, saved SolidCraft model and preview are available as example evidence."
+  - id: VER-EXTRUDE-TEXT-OWNERS
+    verifies: [SPEC-EXTRUDE-TEXT, BKS-SC-EXTRUDE-TEXT]
+    owner: integration.forge
+    method: "Extrude compact and spaced lettering in two independent components."
+    criteria:
+      - "Each component owns two distinct closed bodies with equal total material volume; the space increases the measured inter-letter gap."

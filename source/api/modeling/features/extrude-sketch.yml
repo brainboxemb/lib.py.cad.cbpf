@@ -73,6 +73,13 @@ description: |
   standalone extrusion into multiple bodies, named or copied tools
   with multiple regions, or cuts that split the target body.
 
+  **Independent lettering.** A sketch containing one Text2D entity on a
+  standard plane can be extruded into separate closed bodies, one for each
+  disconnected material region. Letter openings remain empty. Use a finite
+  one-sided distance and position the text with its sketch coordinates.
+  The result cannot be given one body name or used as a single-body operand.
+  Existing face-attached raised and engraved lettering remains supported.
+
   **Taper.** A nonzero or symbolic taper_deg is supported for one finite,
   one-sided rectangle or circle. Positive angles expand the extrusion;
   negative angles contract it. Zero produces a straight extrusion.
@@ -155,7 +162,7 @@ parameters:
     unit: deg
     description: Signed draft angle away from the start plane, strictly between -90 and 90.
 returns: Shape
-return_description: A solid Shape or a cutting tool to subtract from the support body.
+return_description: A Shape representing a solid, independent text solids or a cutting tool.
 examples:
   - name: Face-attached through cut
     file: examples/face_through/model.py
