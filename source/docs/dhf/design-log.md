@@ -1,21 +1,21 @@
-# Step0145 — Named cut-generated rims (Draft)
+# Step0146 — Combined applied worktop operations (Draft)
 
-[Change 0411](changes/0411-named-cut-generated-rims.md), issues #752 and #946.
-S144 accepted at c42ce8f2; permanent primary run 48974374287 and
-identical-tree snapshot 081deef8 verified before implementation.
+[Change 0412](changes/0412-s146-combined-worktop.md), #946 and #947.
+S145 permanent primary, Extended and exact-tree archive verified.
 
 ## Design
 
-Existing neutral CUT lineage admits the name of an unsuppressed named
-cut. The existing SolidCraft operation reference planner also recognizes
-direct target-bound extrusion cuts. Reuse the existing generated-face
-observations and adjacent-cap edge selection. No new public selector,
-IR format, provenance registry or coordinate fallback.
+Verify the existing public chain in a bottom-anchored component:
+stock chamfer, positioned revolved cut and pattern, named diagonal
+slot cut, rim chamfer and recursive applied repetitions. Compare
+against production Forge `bd9f4a4749c72be115eec78637ebf75667770cb1`:
+retain its positioned revolve, pattern and component concepts, with
+already accepted CBPF feature-mirror and named-rim extensions.
+No new API, IR format or production change is proposed.
 
 ## Verification
 
-Thirteen unit and controlled topology cases plus two measured geometry
-witnesses are prepared. One named slot and an unrelated bore, then the
-complete eight-slot repeated composition, with independent volumes and
-saved edits. Full execution evidence pending. Actual catalog integration
-is a separate proposed S146 checkpoint.
+One additional primary public-chain integration case with independent
+volume, topology, observed feature identities, linked rotated occurrence,
+saved edits and reopen. Preserve the existing historical regressions.
+Catalog acceptance remains separate. Execution evidence pending.
