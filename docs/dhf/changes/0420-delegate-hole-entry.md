@@ -46,4 +46,33 @@ symbolic coordinates when direction is omitted.
    with Remote #253. Headless success alone is not Desktop acceptance.
    Do not promote MAIN or close #963 on that evidence alone.
 
-Status: implementation authorized, execution evidence pending.
+## Integrated source and measured evidence
+
+PR #987 merged to DEV at ddf39ffbc533d4d5cf8a1aff35ed95e0ce7fe17b.
+Ready run 49020624420 passed all current-head checks: 1711 unit,
+479 source integration, 539 tooling and 691 SolidCraft primary cases.
+The initial Ready run 49020438977 failed a Ruff formatting assertion;
+the backend was blocked and the dependent evidence check failed.
+The assertion and the geometric criteria were preserved; formatting
+was corrected and the complete run repeated.
+
+Permanent DEV run 49021276968 passed, publishing build/dev
+27e251994c2ab88c866a263e421ccf3727216d92 and the exact current/step0153
+manifest. Extended run 49021836797 passed. S153's accepted snapshot
+remains unchanged. The matched API reference has blob
+352d95913cb41acef8b43107c234c175661c0a2e.
+
+The independent Bracket witness in the old and new permanent build
+traces has identical bounds, nominal volume (22385.30976972615 mm³)
+and all four saved-edit volumes. Its initial session has 29 requests
+before the change and 25 after: two fewer model.faces requests and
+two fewer view.pick requests; solid.hole remains two. This includes
+session startup, measurement, save and preview. It measures command
+count, not a controlled elapsed-time benchmark. Executor source is
+52 lines shorter.
+
+Status: integrated and verified on headless SolidCraft 0.61.0. Actual
+Desktop acceptance of the unchanged catalog Bracket is separate
+Remote PR #283 (candidate pin matches this source; no product pin
+change). Boss.on retains its support check and is tracked in #989.
+Research PR #992 is diagnostic only. No new milestone or MAIN promotion.

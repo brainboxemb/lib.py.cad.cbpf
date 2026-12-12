@@ -34,9 +34,12 @@ and API of the step in which they appear.
   ```
 
   This example removes half of a through-hole at the plate edge.
-  The direct-command behavior has been measured in headless SolidCraft
-  0.61.0. Verification of this CBPF change and the unchanged catalog
-  Bracket in Desktop is pending.
+  CBPF models with simple holes at edges, corners and curved surfaces,
+  or enlarging an existing bore, have been measured in headless
+  SolidCraft 0.61.0. Invalid off-surface positions are still refused.
+  The unchanged catalog Bracket still needs a real Desktop test on
+  Windows and Linux. A recess or threaded hole at a boundary also
+  depends on whether SolidCraft can build that particular geometry.
 
 ### Known limitations
 
