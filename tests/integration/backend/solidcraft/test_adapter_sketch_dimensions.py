@@ -16,6 +16,7 @@ from cbpf.ir.primitives2d.contour import (
 from cbpf.ir.primitives2d.open_chain import OpenChainIR
 from cbpf.ir.revolve import AxisLineIR, RevolveIR
 from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.sheet_metal import SheetContourFlangeIR, SheetRuleIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_dimensions import (
     SketchAngleDimensionIR,
@@ -1393,3 +1394,211 @@ def test_point_on_moving_arc(native_case, native_session, native_query):
     with native_session(output, command, "reopen-session.json") as backend:
         native_query(backend, "doc.open", {"path": str(path)})
         assert check(backend, identity, 14, 3) == ids
+
+
+@pytest.mark.verifies("VER-SKPATH-EDIT", id="TEST-SKPATH-OPEN-EDIT")
+@pytest.mark.parametrize("orientation", [1, -1])
+def test_open_tangent_arc_edits(orientation, native_case, native_session, native_query):
+    """Given: An open line and arc with a fixed start and exact tangent joint.
+    When: Edit independent length, radius and signed sweep and reopen.
+    Then: Preserve the analytic endpoints, center, curve identity and open topology.
+    """
+    output, command = native_case(f"related_open_arc_{orientation}")
+    line, arc = (SketchReferenceIR("curve", member=i) for i in range(2))
+    sketch = SketchIR(
+        "OpenArc",
+        Plane.XY,
+        (),
+        open_chain=OpenChainIR(
+            ((0, 0), (10, 0), (15, orientation * 5)),
+            (
+                LineSegmentIR("lead"),
+                ArcThroughSegmentIR("arc", (13.5, orientation * 1.5)),
+            ),
+        ),
+        dimensions=SketchDimensionsIR(
+            (None,),
+            (SketchReferenceIR("vertex", member=0),),
+            (
+                SketchLengthDimensionIR(
+                    line, "length", ParameterIR("length_mm", LiteralIR(10), "mm")
+                ),
+                SketchLengthDimensionIR(
+                    arc, "radius", ParameterIR("radius_mm", LiteralIR(5), "mm")
+                ),
+                SketchAngleDimensionIR(
+                    arc,
+                    "sweep",
+                    ParameterIR("sweep_deg", LiteralIR(orientation * 90), "deg"),
+                ),
+            ),
+            (
+                SketchGeometricConstraintIR("horizontal", (line,)),
+                SketchGeometricConstraintIR("tangent", (line, arc)),
+            ),
+        ),
+    )
+    path = output / "model.sc"
+
+    def check(backend, identity, length, radius, sweep):
+        curves = _solved(backend, native_query, identity)
+        assert len(curves) == 2
+        (line,) = [curve for curve in curves if curve["type"] == "line"]
+        (arc,) = [curve for curve in curves if curve["type"] == "arc"]
+        joint = (length, 0)
+        theta = math.radians(sweep)
+        end = (
+            length + radius * math.sin(theta),
+            orientation * radius * (1 - math.cos(theta)),
+        )
+        assert line["start_at"] == pytest.approx((0, 0), abs=1e-6)
+        assert line["end_at"] == pytest.approx(joint, abs=1e-6)
+        assert arc["center_at"] == pytest.approx(
+            (length, orientation * radius), abs=1e-6
+        )
+        assert arc["radius"] == pytest.approx(radius)
+        start, finish = (joint, end) if orientation > 0 else (end, joint)
+        assert arc["start_at"] == pytest.approx(start, abs=1e-6)
+        assert arc["end_at"] == pytest.approx(finish, abs=1e-6)
+        assert line["end"] == arc["start" if orientation > 0 else "end"]
+        assert backend.measure() == ()
+        return line["id"], arc["id"]
+
+    with native_session(output, command) as backend:
+        (identity,) = backend.execute(ModelIR((sketch,))).created_sketches
+        identities = check(backend, identity, 10, 5, 90)
+        for name, value in (
+            ("length_mm", "12 mm"),
+            ("radius_mm", "7 mm"),
+            ("sweep_deg", f"{orientation * 120} deg"),
+        ):
+            assert (
+                native_query(
+                    backend, "parameters.change", {"name": name, "expression": value}
+                )["errors"]
+                == []
+            )
+        assert check(backend, identity, 12, 7, 120) == identities
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identity, 12, 7, 120) == identities
+
+
+@pytest.mark.verifies("VER-SKPATH-SHEET", id="TEST-SKPATH-MAJOR-ROLL")
+def test_related_major_roll_contour(native_case, native_session, native_query):
+    """Given: A related open path with two tangent arcs and two straight legs.
+    When: Form a sheet, edit the major sweep and radius, save and reopen.
+    Then: The exact arc joints, roll table and developed volume agree.
+    """
+    output, command = native_case("related_major_roll")
+    lead, bend, leg, curl = (SketchReferenceIR("curve", member=i) for i in range(4))
+    sweep = ParameterIR("curl_deg", LiteralIR(-262), "deg")
+    radius = ParameterIR("curl_mm", LiteralIR(1.7), "mm")
+    chain = OpenChainIR(
+        (
+            (43, -2),
+            (56.85, -2),
+            (58.35, -3.5),
+            (58.35, -16.3),
+            (56.4134, -14.6165),
+        ),
+        (
+            LineSegmentIR("lead"),
+            ArcThroughSegmentIR("bend", (57.91, -2.44)),
+            LineSegmentIR("leg"),
+            ArcThroughSegmentIR("curl", (55.54, -17.58)),
+        ),
+    )
+    sketch = SketchIR(
+        "RelatedContour",
+        Plane.XZ,
+        (),
+        open_chain=chain,
+        dimensions=SketchDimensionsIR(
+            (None,),
+            (SketchReferenceIR("vertex", member=0),),
+            (
+                SketchLengthDimensionIR(lead, "length", 13.85),
+                SketchLengthDimensionIR(bend, "radius", 1.5),
+                SketchAngleDimensionIR(bend, "sweep", -90),
+                SketchLengthDimensionIR(leg, "length", 12.8),
+                SketchLengthDimensionIR(curl, "radius", radius),
+                SketchAngleDimensionIR(curl, "sweep", sweep),
+            ),
+            (
+                SketchGeometricConstraintIR("horizontal", (lead,)),
+                SketchGeometricConstraintIR("tangent", (lead, bend)),
+                SketchGeometricConstraintIR("tangent", (bend, leg)),
+                SketchGeometricConstraintIR("tangent", (leg, curl)),
+            ),
+        ),
+    )
+    sheet = ShapeIR(
+        SheetContourFlangeIR(sketch, SheetRuleIR("Roll Rule", 0.7, 0.8, 0.42), 8.4),
+        name="Roll",
+    )
+    path = output / "model.sc"
+
+    def check(backend, identity, name, r, degrees):
+        first, arc, second, last = _solved(backend, native_query, identity)
+        assert [c["type"] for c in (first, arc, second, last)] == [
+            "line",
+            "arc",
+            "line",
+            "arc",
+        ]
+        assert first["start_at"] == pytest.approx((43, -2), abs=1e-6)
+        assert first["end_at"] == pytest.approx((56.85, -2), abs=1e-6)
+        assert arc["center_at"] == pytest.approx((56.85, -3.5), abs=1e-6)
+        assert arc["radius"] == pytest.approx(1.5)
+        assert second["start_at"] == pytest.approx((58.35, -3.5), abs=1e-6)
+        assert second["end_at"] == pytest.approx((58.35, -16.3), abs=1e-6)
+        assert last["center_at"] == pytest.approx((58.35 - r, -16.3), abs=1e-6)
+        theta = math.radians(degrees)
+        end = (58.35 - r + r * math.cos(theta), -16.3 - r * math.sin(theta))
+        assert last["start_at"] == pytest.approx(end, abs=1e-6)
+        assert last["radius"] == pytest.approx(r)
+        assert first["end"] == arc["end"]
+        assert arc["start"] == second["start"]
+        assert second["end"] == last["end"]
+        length = 13.85 + 12.8 + 1.15 * math.pi / 2 + (r - 0.35) * theta
+        (body,) = backend.measure()
+        assert body.name == name and body.closed
+        assert body.volume_mm3 == pytest.approx(length * 8.4 * 0.7, abs=0.01)
+        flat = native_query(
+            backend, "sheet.flat_pattern", {"body": name, "summary": True}
+        )
+        assert flat["flat_size_mm"] == pytest.approx((length, 8.4, 0.7))
+        assert flat["rolls"] == 2
+        for roll, (angle, inside) in zip(
+            flat["roll_table"], ((90, 0.8), (degrees, r - 0.7)), strict=True
+        ):
+            assert roll["angle_deg"] == pytest.approx(angle)
+            assert roll["radius"] == pytest.approx(inside)
+        return tuple(c["id"] for c in (first, arc, second, last))
+
+    with native_session(output, command) as backend:
+        executed = backend.execute(ModelIR((sheet,)))
+        (identity,) = executed.created_sketches
+        (name,) = executed.created_bodies
+        ids = check(backend, identity, name, 1.7, 262)
+        commands = [c.to_dict() for c in backend.last_commands]
+        (flange,) = [c["params"] for c in commands if c["command"] == "sheet.flange"]
+        assert flange["curves"] == list(ids)
+        assert not any(c["command"] == "solid.extrude" for c in commands)
+        for parameter, expression, r, degrees in (
+            ("curl_deg", "-240 deg", 1.7, 240),
+            ("curl_mm", "1.9 mm", 1.9, 240),
+        ):
+            result = native_query(
+                backend,
+                "parameters.change",
+                {"name": parameter, "expression": expression},
+            )
+            assert result["errors"] == []
+            assert check(backend, identity, name, r, degrees) == ids
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identity, name, 1.9, 240) == ids

@@ -198,6 +198,20 @@ class SketchIR:
                         "model_definition",
                     )
 
+        if (
+            self.open_chain is not None
+            and self.dimensions is None
+            and any(
+                isinstance(segment, ArcThroughSegmentIR)
+                for segment in self.open_chain.segments
+            )
+        ):
+            raise ForgeError(
+                "INVALID_SKETCH_DIMENSION",
+                "Open three-point arcs require explicit related seeds.",
+                "model_definition",
+            )
+
         if self.dimensions is not None:
             if not isinstance(self.dimensions, SketchDimensionsIR):
                 raise ForgeError(

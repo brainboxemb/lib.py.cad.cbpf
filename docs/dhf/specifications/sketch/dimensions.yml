@@ -67,3 +67,20 @@ specifications:
     statement: >-
       Connected arc geometry retains its shared joint, tangent direction
       and independent driving sizes after supported edits and reopen.
+  - id: SPEC-SKPATH-INTENT
+    statement: >-
+      Related open paths share exact three-point arc segments and validity
+      checks with closed contours, preserving original shared vertex and
+      terminal identity. Legacy fixed-endpoint tangent intent is unchanged.
+  - id: SPEC-SKPATH-BIND
+    statement: >-
+      Reuse the related seed command route and observed endpoint ordering
+      for an open mixed path, without an implicit closing edge.
+  - id: SPEC-SKPATH-EDIT
+    statement: >-
+      Open related line/arc geometry preserves measured tangent joints,
+      driving dimensions and exact curve identity after saved edits and reopen.
+  - id: SPEC-SKPATH-SHEET
+    statement: >-
+      A related open contour can supply exact tangent line/arc geometry
+      to the existing sheet contour flange, including a major roll.

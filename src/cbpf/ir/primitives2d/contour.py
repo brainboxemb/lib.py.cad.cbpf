@@ -7,6 +7,7 @@ from cbpf.ir.primitives2d.profile import (
     ProfileIR,
     invalid_contour,
     numeric_point,
+    validate_arc_points,
     validate_label,
     validate_position,
 )
@@ -126,18 +127,11 @@ class ContourIR(ProfileIR):
                     "Corner radius currently requires two straight segments."
                 )
             if isinstance(segment, ArcThroughSegmentIR):
-                end = numeric_point(self.vertices[(i + 1) % len(self.vertices)].point)
-                start = numeric_point(vertex.point)
-                through = numeric_point(segment.through)
-                if through in (start, end):
-                    raise invalid_contour(
-                        "Arc through point must differ from its endpoints."
-                    )
-                x, y = start
-                ex, ey = end
-                tx, ty = through
-                if (ex - x) * (ty - y) == (ey - y) * (tx - x):
-                    raise invalid_contour("Arc points must not be collinear.")
+                validate_arc_points(
+                    vertex.point,
+                    self.vertices[(i + 1) % len(self.vertices)].point,
+                    segment.through,
+                )
         all_names = self.segment_names()
         if len(set(all_names)) != len(all_names):
             raise invalid_contour("Generated fillet name collides with a segment.")
