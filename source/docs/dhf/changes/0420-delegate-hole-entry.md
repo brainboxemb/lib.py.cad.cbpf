@@ -46,4 +46,59 @@ symbolic coordinates when direction is omitted.
    with Remote #253. Headless success alone is not Desktop acceptance.
    Do not promote MAIN or close #963 on that evidence alone.
 
-Status: implementation authorized, execution evidence pending.
+## Integrated source and measured evidence
+
+PR #987 merged to DEV at ddf39ffbc533d4d5cf8a1aff35ed95e0ce7fe17b.
+Ready run 49020624420 passed all current-head checks: 1711 unit,
+479 source integration, 539 tooling and 691 SolidCraft primary cases.
+The initial Ready run 49020438977 failed a Ruff formatting assertion;
+the backend was blocked and the dependent evidence check failed.
+The assertion and the geometric criteria were preserved; formatting
+was corrected and the complete run repeated.
+
+Permanent DEV run 49021276968 passed, publishing build/dev
+27e251994c2ab88c866a263e421ccf3727216d92 and the exact current/step0153
+manifest. Extended run 49021836797 passed. S153's accepted snapshot
+remains unchanged. The matched API reference has blob
+352d95913cb41acef8b43107c234c175661c0a2e.
+
+The independent Bracket witness in the old and new permanent build
+traces has identical bounds, nominal volume (22385.30976972615 mm³)
+and all four saved-edit volumes. Its initial session has 29 requests
+before the change and 25 after: two fewer model.faces requests and
+two fewer view.pick requests; solid.hole remains two. This includes
+session startup, measurement, save and preview. It measures command
+count, not a controlled elapsed-time benchmark. Executor source is
+52 lines shorter.
+
+## Desktop acceptance — 2026-12-12
+
+Remote draft #283 at 94c951e3d8d816091a77b5824528a0e676df3050
+used the exact CBPF source above, its byte-identical API reference
+and SolidCraft 0.61.0. All four Standard and Secure engine jobs
+passed in run 49023048535. Standard artifacts:
+Linux 16637827299, Windows 16637349820.
+
+The unchanged catalog Bracket (blob add45b8c4f874012148e0a9455dcd1916db3d7fd)
+produces one closed body on both desktops. Independent measurement,
+two exact cylindrical axes, void/material point classification, save
+and reopen, width and diameter edits and preservation of previous
+models/source passed. Nominal volume 22385.30976972615 mm³;
+width 70 mm gives 26216.72569626205 mm³; subsequent diameter 10 mm
+gives 25877.43368967435 mm³. Windows CLI execution 4.031 s;
+earlier Linux run 49022405010 measured 1.404 s. These are individual
+observations, not a controlled performance comparison.
+
+The initial Remote Linux CAD check passed but the Standard job
+failed an outdated S139 reference assertion. Updating the expected
+step to S153 (without changing other assertions) and rerunning all
+four jobs resolved that failure. The first Windows jobs were
+cancelled by the new candidate. The original failing ray diagnostic
+remains preserved in Remote #256; the new Bracket diagnostic still
+returns a window frame. No frame reinterpretation is used.
+
+Status: CBPF implementation and both Desktop compatibility checks
+complete. Remote's production dependency update is a separate
+owner-reviewed integration, not performed here. Boss.on retains its
+support check (#989); research #992 remains diagnostic only.
+No new milestone or MAIN promotion.
