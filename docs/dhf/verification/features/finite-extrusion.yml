@@ -96,3 +96,10 @@ verifications:
       - "One editable sketch and extrusion feature; exact independent body and counter counts, closed solids and signed axial extent."
       - "Volumes match the material areas times depth; enclosed openings remain empty under a ray along the normal. Height, baseline and thickness edits scale and position the geometry correctly."
       - "Save/reopen preserves the measured bodies and editable text source."
+  - id: VER-EXTRUDE-TEXT-EXAMPLE
+    verifies: [SPEC-EXTRUDE-TEXT, BKS-SC-EXTRUDE-TEXT]
+    owner: integration.forge
+    method: "Load and execute the documented independent HELLO lettering model."
+    criteria:
+      - "The neutral model matches the example definition; five separate closed 3 mm thick solids, open O and one editable sketch and extrusion are retained."
+      - "Measured geometry, saved SolidCraft model and preview are available as example evidence."

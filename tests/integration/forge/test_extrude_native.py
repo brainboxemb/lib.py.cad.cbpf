@@ -290,6 +290,8 @@ def _check_lettering(
     height,
     x,
     depth,
+    *,
+    baseline_y=-3,
 ):
     bodies = forge.measure()
     assert len(bodies) == count
@@ -304,7 +306,7 @@ def _check_lettering(
     assert link["source"]["text"] == text
     assert link["source"]["font"] == "DejaVu Sans Bold"
     assert link["source"]["height"] == pytest.approx(height)
-    assert link["source"]["at"] == pytest.approx((x, -3))
+    assert link["source"]["at"] == pytest.approx((x, baseline_y))
     profiles = sketch["profiles"]
     holes = {frozenset(hole) for profile in profiles for hole in profile["holes"]}
     regions = [
@@ -337,3 +339,46 @@ def _check_lettering(
         hits = query(backend, "view.pick", {"rays": rays, "clouds": False})["hits"]
         assert hits == [None] * counters
     return bodies
+
+
+@pytest.mark.verifies("VER-EXTRUDE-TEXT-EXAMPLE", id="TEST-EXTRUDE-TEXT-EXAMPLE")
+def test_documented_independent_text(native_case, native_query):
+    """Given: The documented HELLO model with literal height and depth.
+    When: Load and execute the published example.
+    Then: Five closed 3 mm thick letter solids retain the editable sketch.
+    """
+    output, command = native_case("text2d_independent")
+    forge = Forge()
+    folder = STEP / "examples" / "text2d_independent"
+    ir = forge.load_file_model(folder / "model.py")
+    assert ir.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        result = forge.execute(ir)
+        assert len(result.created_sketches) == len(result.created_features) == 1
+        bodies = _check_lettering(
+            forge,
+            backend,
+            native_query,
+            result.created_sketches[0],
+            "HELLO",
+            Plane.XY,
+            1,
+            5,
+            1,
+            20,
+            0,
+            3,
+            baseline_y=0,
+        )
+        assert set(result.created_bodies) == {body.name for body in bodies}
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+    _write(output / "ir.json", ir.to_dict())
+    _write(output / "execution.json", {**asdict(result), "status": "passed"})
+    _write(output / "session.json", backend.trace)
+    _write(
+        output / "verification.json",
+        {"result": "passed", "bodies": [asdict(body) for body in bodies]},
+    )

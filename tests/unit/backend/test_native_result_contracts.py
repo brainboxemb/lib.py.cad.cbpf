@@ -357,7 +357,10 @@ def test_exact_dependent_mirror_remove_observation():
 
 @pytest.mark.parametrize("count", [1, 2, 3])
 def test_independent_text_body_count(count):
-    """Require the observed material region count without relaxing other commands."""
+    """Given: Two new body identities returned by an independent extrusion.
+    When: Validate against one, two or three selected text material regions.
+    Then: Only the exact count passes; changing an existing body is rejected.
+    """
     response = {
         "created_bodies": ["I", "O"],
         "changed_bodies": [],

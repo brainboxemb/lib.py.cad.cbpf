@@ -223,7 +223,7 @@ class Sketch:
         profiles: list[tuple[float, float]] | SketchProfileSelection | None = None,
         taper_deg: Scalar = 0,
     ) -> Shape:
-        """Extrude this completed planar source into a solid.
+        """Extrude a completed sketch into solid geometry.
 
         Args:
             distance: Signed length or independent signed extent bounds in mm.
@@ -237,7 +237,8 @@ class Sketch:
                 rectangle or circle without pattern or region selection.
 
         Returns:
-            An extrusion Shape, or a deferred through-all tool for subtraction.
+            An extrusion Shape, including separate independent text solids,
+            or a deferred through-all tool for subtraction.
         """
         require_owned(self)
         if through_all and name is not None:
