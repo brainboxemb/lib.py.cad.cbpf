@@ -675,9 +675,7 @@ def test_linked_projection_intent_and_parameter_discovery():
         point.to_dict(),
         {"kind": "projected_curve", "index": 0},
     ]
-    assert [(p.name, p.unit) for p in model.parameters] == [
-        ("diameter_mm", "mm")
-    ]
+    assert [(p.name, p.unit) for p in model.parameters] == [("diameter_mm", "mm")]
     assert "projections" not in original.to_dict()
 
 
