@@ -207,7 +207,11 @@ def test_direct_boss_geometry(
 def test_direct_floor_boss_saved_edits(
     native_case, forge_session, native_session, native_query
 ):
-    """Research: preserve the named floor normal through saved parameter edits."""
+    """Given: A shell floor and a direct Boss with its explicit upward normal.
+    When: Save, reopen, edit wall thickness and Boss height, and restore both.
+    Then: The closed receiver matches independent volume and material checks.
+          Record the support behavior without changing the Boss contract.
+    """
     output, command = native_case("direct_floor_boss_saved_edits")
     source = """
 from cbpf import BOTTOM, Box, Faces
