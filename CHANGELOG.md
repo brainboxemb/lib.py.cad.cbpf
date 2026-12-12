@@ -14,6 +14,66 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+### Public API and behavior
+
+- **Changed:** `Hole.at(x, y, z)` with omitted `direction` delegates
+  drilling direction and entry validity to SolidCraft in both Desktop and
+  headless execution. The same applies to CounterboreHole, CountersinkHole
+  and ThreadedHole. Existing valid model source, explicit directions and
+  face-relative `on(...)` placement are unchanged. Supported edge, corner
+  and curved-surface entries no longer require a unique planar interior.
+  A partial bore is possible at a material boundary. Use an explicit
+  direction to select a drilling axis. SolidCraft refusals are reported.
+  No model-source migration is required.
+
+  ```python
+  from cbpf import Box, Hole
+
+  plate = Box(60, 40, 10)
+  model = plate + Hole(d=6).at(30, 0, 5)
+  ```
+
+  This example removes half of a through-hole at the plate edge.
+  CBPF models with simple holes at edges, corners and curved surfaces,
+  or enlarging an existing bore, have been measured in headless
+  SolidCraft 0.61.0. Invalid off-surface positions are still refused.
+  The unchanged catalog Bracket runs on Windows and Linux Desktop,
+  including saved parameter edits. A recess or threaded hole at a boundary also
+  depends on whether SolidCraft can build that particular geometry.
+
+### Known limitations
+
+- **Known limitation:** Point-selected shell-floor `Boss.on(...)`
+  still requires exact face membership. SolidCraft Desktop 0.61.0 and
+  0.62.0 return viewport observations for the exact ray request, which
+  cannot establish that membership. The resulting Boss failure has not
+  yet been reproduced on Desktop; the query mismatch is confirmed.
+
+## [Step 0154] - 2026-12-12
+
+### Internal implementation
+
+- **Changed:** Distinguish single material results, terminal whole-body
+  patterns and independent lettering, variable Boolean results, and
+  removal in the command plan. A body pattern with count one remains
+  terminal, just like a larger body pattern. Independent lettering also
+  remains terminal. Existing scalar operands, applied feature patterns,
+  modeling syntax and behavior are unchanged. Combining a whole-body
+  pattern as an ordinary Boolean operand is not yet supported.
+  No model-source migration is required.
+
+## [Step 0153] - 2026-12-12
+
+### Verification only
+
+- **Verified:** Two original linked construction members can jointly constrain
+  an independent receiving circle, retaining exact identities and separate
+  material volumes through independent saved edits and reopen. Independent
+  extrusion and revolution roots also retain their geometry and identities
+  through radius edits, restoration and reopen. Existing modeling code and
+  public signatures are unchanged; general related-sketch authoring remains
+  unavailable through the public API.
+
 ## [Step 0152] - 2026-12-12
 
 ### Internal implementation
@@ -114,6 +174,27 @@ and API of the step in which they appear.
   Arbitrary detached Boolean cuts are not included. Existing signatures
   and serialized IR remain unchanged; no migration is required.
 
+  ```python
+  from cbpf import Box, Edges, Faces, Hole, Plane, Sketch, SlotCenterToCenter2D, feature
+
+  board = Box(200, 120, 10)
+  board = board + Hole(d=5).on(board.top)
+  with Sketch("Clamp slot", plane=board.face(Faces.TOP)) as slot:
+      SlotCenterToCenter2D((20, 15), (40, 15), 8)
+  tool = slot.extrude(through_all=True)
+  with feature("Slot"):
+      cut = board - tool
+  finished = cut.chamfer(
+      0.5, edges=Edges.from_operation("Slot", faces=(Faces.TOP,))
+  )
+  pair = finished.linear_pattern([tool, finished], count=2, spacing=35)
+  upper = pair.mirror(Plane.YZ, source=[tool, finished, pair])
+  model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
+  ```
+
+  This creates eight slots with chamfered upper rims while leaving the
+  central hole and lower slot rims unchanged.
+
 ## [Step 0144] - 2026-12-12
 
 ### Public API and behavior
@@ -124,6 +205,21 @@ and API of the step in which they appear.
   modifiers. Complete cylinder join/cut groups are supported targets for
   rectangular patterns and feature mirrors. No signature or IR format
   change; accepted on DEV.
+
+  ```python
+  from cbpf import Box, Cylinder, Plane
+
+  plate = Box(120, 100, 10)
+  a = Cylinder(d=6, h=20).move(x=15, y=15)
+  b = Cylinder(d=4, h=20).move(x=25, y=15)
+  tool = a + b
+  cut = plate - tool
+  finished = cut.chamfer(0.5, edges=[(18, 15, 5)])
+  model = finished.mirror(Plane.YZ, source=[tool, finished])
+  ```
+
+  The mirror repeats both bores and the chamfer of the larger bore.
+  Arbitrary detached sketch-cut groups are not included.
 
 ## [Step 0143] - 2026-12-12
 

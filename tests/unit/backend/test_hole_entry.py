@@ -9,8 +9,8 @@ from cbpf.shared.diagnostics import ForgeError
 @pytest.mark.verifies("VER-DRILL-ENTRY-INTERIOR", id="TEST-DRILL-ENTRY-INTERIOR")
 def test_native_entry_requires_observed_face_interior():
     """Given: A unique observed planar face and its actual interior ray hit.
-    When: Validate the hit, then mark it as an edge.
-    Then: The valid hit passes; the edge fails as ambiguous.
+    When: Validate the hit, then supply boundary or incomplete observations.
+    Then: Exact interior passes; boundaries and incomplete replies fail.
     """
     point = (10, 4, 5)
     face = {
@@ -23,10 +23,23 @@ def test_native_entry_requires_observed_face_interior():
     hit = {"body": "Plate", "face": 2, "point": list(point)}
     picks = {"frame": "rays", "hits": [hit]}
     assert len(entry_rays(point, topology)) == 1
-    validate_entry("Plate", point, picks, topology)
-    hit["edge"] = 0
-    with pytest.raises(ForgeError, match="ambiguous"):
-        validate_entry("Plate", point, picks, topology)
+    assert validate_entry("Plate", point, picks, topology) == 2
+    for boundary in ({"edge": 0}, {"edge": {"index": 0}}, {"vertex": {"index": 1}}):
+        boundary_picks = {"frame": "rays", "hits": [{**hit, **boundary}]}
+        with pytest.raises(ForgeError, match="ambiguous"):
+            validate_entry("Plate", point, boundary_picks, topology)
+
+    # Desktop world-ray replies can look like an interior hit while omitting
+    # exact edge/vertex identities. Neither viewport frame is sufficient.
+    for frame in ("window", "model"):
+        with pytest.raises(ForgeError) as caught:
+            validate_entry("Plate", point, {**picks, "frame": frame}, topology)
+        assert caught.value.code == "BACKEND_INVALID_RESPONSE"
+    with pytest.raises(ForgeError) as caught:
+        validate_entry(
+            "Plate", point, {**picks, "warnings": ["body Plate: ray failed"]}, topology
+        )
+    assert caught.value.code == "BACKEND_INVALID_RESPONSE"
 
 
 @pytest.mark.verifies("VER-DRILL-ENTRY-MISSING", id="TEST-DRILL-ENTRY-MISSING")

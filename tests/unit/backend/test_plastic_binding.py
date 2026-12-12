@@ -20,7 +20,8 @@ from cbpf.shared.geometry import Faces
 def test_plastic_point_selects_exact_coplanar_descendant():
     """Given: Two exact floor descendants and an unrelated coplanar face.
     When: Bind a point using an actual ray face identity.
-    Then: Retain the selected descendant without weakening plain Face ambiguity.
+    Then: Retain the selected descendant without weakening plain Face ambiguity
+    or accepting a viewport observation.
     """
     owner = ShapeIR(ShellIR(ShapeIR(BoxIR(80, 50, 30)), 2, (Faces.TOP,)))
     face = Face(owner, Faces.INNER_BOTTOM)
@@ -42,6 +43,9 @@ def test_plastic_point_selects_exact_coplanar_descendant():
         "hits": [{"body": "Tray", "point": [10, 5, -13], "face": 2}],
     }
     assert validate_entry("Tray", (10, 5, -13), picked, topology) == 2
+    with pytest.raises(ForgeError) as caught:
+        validate_entry("Tray", (10, 5, -13), {**picked, "frame": "window"}, topology)
+    assert caught.value.code == "BACKEND_INVALID_RESPONSE"
 
 
 @pytest.mark.parametrize(

@@ -1,9 +1,19 @@
 """Immutable native command plans and exact dependency metadata."""
 
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Literal, Protocol
 
-from cbpf.backend.solidcraft.commands import Command
+from cbpf.backend.solidcraft.commands import (
+    BoxCommand,
+    CombineCommand,
+    Command,
+    CylinderCommand,
+    SphereCommand,
+)
+from cbpf.backend.solidcraft.commands.cone import ConeCommand
+from cbpf.backend.solidcraft.commands.mirror import RemoveCommand
+from cbpf.backend.solidcraft.commands.pattern import PatternCommand
+from cbpf.backend.solidcraft.commands.torus import TorusCommand
 from cbpf.backend.solidcraft.named_edges import NamedPick
 from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
 from cbpf.backend.solidcraft.translators.loft import LoftPlan
@@ -71,6 +81,34 @@ class PlannedCommand:
     initially_suppressed: bool = False
     sheet_continuation_sketch: SketchIR | None = None
     projection_sources: tuple[int, ...] = ()
+
+    @property
+    def result_role(
+        self,
+    ) -> Literal["single", "terminal_text", "terminal_pattern", "variable", "none"]:
+        """Describe the planned material result, not an observed body count."""
+        if self.extrusion is not None and self.extrusion.independent_text:
+            return "terminal_text"
+        command = self.command
+        if isinstance(command, PatternCommand) and not command.feature_sources:
+            return "terminal_pattern"
+        if isinstance(command, RemoveCommand):
+            return "none"
+        if isinstance(command, CombineCommand) or (
+            isinstance(
+                command,
+                (
+                    BoxCommand,
+                    CylinderCommand,
+                    ConeCommand,
+                    SphereCommand,
+                    TorusCommand,
+                ),
+            )
+            and command.operation != "new"
+        ):
+            return "variable"
+        return "single"
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
