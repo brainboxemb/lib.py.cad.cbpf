@@ -254,3 +254,125 @@ def _observe(backend, query, cut, n, spacing, size):
         row["matches_expected"] = False
     return row
 
+
+
+def test_attached_annular_applied_alternative(
+    native_case, native_query, forge_session
+):
+    """Given: A shell-floor annular join in the requested mounting-post layout.
+    When: Repeat the exact feature, edit count, pitch, height and wall, reopen.
+    Then: The receiver remains closed and all measured posts follow the floor.
+    """
+    output, command = native_case("pattern_applied_attached_annulus")
+    design = output / "model.sc"
+    source = """
+from cbpf import Anchor, Box, Circle2D, Edges, Faces, Sketch
+
+height_mm = 4
+pitch_x_mm = 58
+pitch_y_mm = 49
+count_x_count = 2
+wall_mm = 2
+
+plate = Box(95, 66, 24, anchor=Anchor.BOTTOM, name="Tray")
+plate = plate.fillet(5, edges=Edges.VERTICAL)
+plate = plate.shell(wall_mm, open=Faces.TOP)
+with Sketch("Seed", plane=plate.face(Faces.INNER_BOTTOM)) as sketch:
+    Circle2D(d=6).move(-39, -24.5)
+    Circle2D(d=2.5).move(-39, -24.5)
+post = sketch.extrude(height_mm)
+plate = plate + post
+plate = plate.rectangular_pattern(
+    post, count=(count_x_count, 2), spacing=(pitch_x_mm, pitch_y_mm)
+)
+"""
+    observations = []
+
+    def verify(forge, backend, count, pitch, height, wall):
+        (body,) = forge.measure()
+        assert body.name == "Tray" and body.closed
+        assert body.minimum == pytest.approx((-47.5, -33, 0))
+        assert body.maximum == pytest.approx((47.5, 33, 24))
+        outer = 95 * 66 - (4 - math.pi) * 25
+        inner = (95 - 2 * wall) * (66 - 2 * wall) - (4 - math.pi) * (5 - wall) ** 2
+        expected = 24 * outer - (24 - wall) * inner
+        expected += count * 2 * math.pi * (9 - 1.25**2) * height
+        assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
+        points = [
+            (-39 + i * pitch + offset, -24.5 + j * 49)
+            for i in range(count)
+            for j in range(2)
+            for offset in (0, 2, 4)
+        ]
+        hits = native_query(
+            backend,
+            "view.pick",
+            {
+                "bodies": [body.name],
+                "clouds": False,
+                "rays": [
+                    {"origin": [x, y, 34], "dir": [0, 0, -1]}
+                    for x, y in points
+                ],
+            },
+        )["hits"]
+        assert len(hits) == len(points)
+        assert [hit["point"][2] for hit in hits] == pytest.approx(
+            [wall, wall + height, wall] * (count * 2)
+        )
+        observations.append(
+            {
+                "count_x": count,
+                "pitch_x_mm": pitch,
+                "height_mm": height,
+                "wall_mm": wall,
+                "expected_mm3": expected,
+                "measured_mm3": body.volume_mm3,
+                "hits": hits,
+            }
+        )
+
+    with forge_session(output, command, "initial-session.json") as (forge, backend):
+        model = forge.load_model(source, filename="attached_annular_probe.py")
+        assert len(model.objects) == 1
+        result = forge.execute(model)
+        assert result.created_bodies == ("Tray",)
+        commands = [item.to_dict() for item in backend.last_commands]
+        (seed,) = [item for item in commands if item["command"] == "solid.extrude"]
+        assert seed["params"]["operation"] == "join"
+        assert seed["params"]["targets"] == ["Tray"]
+        (repeat,) = [
+            item for item in commands if item["command"] == "solid.pattern.rectangular"
+        ]
+        assert len(repeat["params"]["features"]) == 1
+        assert "bodies" not in repeat["params"]
+        assert not any(item["command"] == "solid.combine" for item in commands)
+        verify(forge, backend, 2, 58, 4, 2)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+        native_query(backend, "doc.open", {"path": str(design.resolve())})
+        verify(fresh, backend, 2, 58, 4, 2)
+        for name, value, expected in (
+            ("pitch_x_mm", 29, (2, 29, 4, 2)),
+            ("count_x_count", 3, (3, 29, 4, 2)),
+            ("height_mm", 5, (3, 29, 5, 2)),
+            ("wall_mm", 3, (3, 29, 5, 3)),
+            ("pitch_x_mm", 27, (3, 27, 5, 3)),
+            ("count_x_count", 1, (1, 27, 5, 3)),
+            ("count_x_count", 3, (3, 27, 5, 3)),
+            ("count_x_count", 2, (2, 27, 5, 3)),
+            ("pitch_x_mm", 58, (2, 58, 5, 3)),
+            ("wall_mm", 2, (2, 58, 5, 2)),
+            ("height_mm", 4, (2, 58, 4, 2)),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == [], (name, edit)
+            verify(fresh, backend, *expected)
+            if name == "count_x_count":
+                saved = output / f"count-{len(observations)}.sc"
+                fresh.save(saved)
+                native_query(backend, "doc.open", {"path": str(saved.resolve())})
+                verify(fresh, backend, *expected)
+    (output / "attached-annulus.json").write_text(json.dumps(observations, indent=2))
