@@ -26,6 +26,7 @@ from cbpf.ir.primitives2d.slot import CurvedSlot2DIR, StraightSlot2DIR
 from cbpf.ir.primitives2d.text import Text2DIR
 from cbpf.ir.scalar import scale_scalar
 from cbpf.ir.sketch_dimensions import SketchDimensionsIR
+from cbpf.ir.sketch_reference import SketchProjectionIR
 from cbpf.ir.sketch_pattern import (
     CircularPatternIR,
     RectangularPatternIR,
@@ -90,6 +91,7 @@ class SketchIR:
     rotation: XYZ | None = None
     open_chain: OpenChainIR | None = None
     dimensions: SketchDimensionsIR | None = None
+    projections: tuple[SketchProjectionIR, ...] = ()
 
     def __post_init__(self) -> None:
         """Validate sketch metadata and immutable entity collection."""
@@ -212,6 +214,34 @@ class SketchIR:
                 "model_definition",
             )
 
+        if not isinstance(self.projections, tuple) or not all(
+            isinstance(item, SketchProjectionIR) for item in self.projections
+        ):
+            raise ForgeError(
+                "INVALID_SKETCH_REFERENCE", "Expected typed projections.", "model_definition"
+            )
+        if self.projections:
+            if (
+                not isinstance(self.plane, Plane)
+                or self.offset != 0
+                or self.origin is not None
+                or self.rotation is not None
+                or self.patterns
+                or self.open_chain is not None
+                or len(self.entities) != 1
+                or not isinstance(self.entities[0], Circle2DIR)
+                or any(item.sketch.plane is not self.plane for item in self.projections)
+            ):
+                raise ForgeError(
+                    "INVALID_SKETCH_REFERENCE",
+                    "Projection requires one receiving circle on the same standard plane.",
+                    "model_definition",
+                )
+            keys = {(id(item.source), item.reference) for item in self.projections}
+            if len(keys) != len(self.projections):
+                raise ForgeError(
+                    "INVALID_SKETCH_REFERENCE", "Duplicate sketch projection.", "model_definition"
+                )
         if self.dimensions is not None:
             if not isinstance(self.dimensions, SketchDimensionsIR):
                 raise ForgeError(
@@ -293,4 +323,6 @@ class SketchIR:
             result["patterns"] = [pattern.to_dict() for pattern in self.patterns]
         if self.dimensions is not None:
             result["dimensions"] = self.dimensions.to_dict()
+        if self.projections:
+            result["projections"] = [item.to_dict() for item in self.projections]
         return result

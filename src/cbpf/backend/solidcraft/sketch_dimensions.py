@@ -24,7 +24,11 @@ from cbpf.ir.sketch_dimensions import (
     SketchCoordinateDimensionIR,
     SketchDimensionIR,
 )
-from cbpf.ir.sketch_reference import SketchReferenceIR, resolve_sketch_reference
+from cbpf.ir.sketch_reference import (
+    ProjectedCurveReferenceIR,
+    SketchReferenceIR,
+    resolve_sketch_reference,
+)
 from cbpf.shared.diagnostics import ForgeError
 
 BoundDimensionCommand = SketchDimensionCommand | SketchPointCoordinateCommand
@@ -122,6 +126,7 @@ def bind_constraints(
     sketch: SketchIR,
     boundaries: list[list[str]],
     reversed_arcs: set[str] | None = None,
+    projected: tuple[str, ...] = (),
 ) -> tuple[SketchAlignmentCommand | SketchPairConstraintCommand, ...]:
     """Bind geometric operands after the observed boundary inventory is validated."""
     if sketch.dimensions is None:
@@ -129,7 +134,9 @@ def bind_constraints(
     commands: list[SketchAlignmentCommand | SketchPairConstraintCommand] = []
     for constraint in sketch.dimensions.constraints:
         refs = tuple(
-            _bind(sketch, ref, boundaries, reversed_arcs or set())
+            projected[ref.index]
+            if isinstance(ref, ProjectedCurveReferenceIR)
+            else _bind(sketch, ref, boundaries, reversed_arcs or set())
             for ref in constraint.operands
         )
         if len(set(refs)) != len(refs):

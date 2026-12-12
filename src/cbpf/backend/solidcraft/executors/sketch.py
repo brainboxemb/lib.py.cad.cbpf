@@ -13,6 +13,7 @@ from cbpf.backend.solidcraft.commands.sketch import (
     SketchFinishCommand,
     SketchFixPointsCommand,
     SketchPairConstraintCommand,
+    SketchProjectCommand,
     SketchTextCommand,
 )
 from cbpf.backend.solidcraft.commands.sketch_pattern import (
@@ -35,6 +36,7 @@ from cbpf.backend.solidcraft.sketch_dimensions import (
     verify_coordinate_positions,
     verify_dimension,
 )
+from cbpf.backend.solidcraft.sketch_projection import observe_projection, verify_projections
 from cbpf.backend.solidcraft.text import observe_text, text_regions
 from cbpf.backend.solidcraft.translators import SketchTranslator
 from cbpf.backend.solidcraft.translators.datum import (
@@ -67,9 +69,12 @@ class SketchExecutor:
         datum: CardinalDatumPlan | None = None,
         require_single_profile: bool = False,
         allow_independent_text: bool = False,
+        projected_sources: tuple[SketchProjectCommand, ...] = (),
     ) -> tuple[int, tuple[tuple[str, ...], ...], float, tuple[tuple[str, ...], ...]]:
         """Realize and validate the native sketch and selected profile identities."""
         session = self._context.session
+        if len(projected_sources) != len(sketch.projections):
+            raise invalid_response("Missing exact bound projection sources.")
         if (
             datum is None
             and isinstance(sketch.plane, Reference)
@@ -240,6 +245,20 @@ class SketchExecutor:
                     len(boundaries) - 1,
                     bindings,
                 )
+        observed_projections = tuple(
+            observe_projection(command, self._context.execute(command))
+            for command in projected_sources
+        )
+        projected_curves = tuple(item.curve for item in observed_projections)
+        if observed_projections:
+            if (
+                len(set(projected_curves)) != len(projected_curves)
+                or len({item.link for item in observed_projections}) != len(projected_curves)
+                or (curves | construction).intersection(projected_curves)
+            ):
+                raise invalid_response("Reused projected link or curve identity.")
+            construction.update(projected_curves)
+            verify_curves = True
         if sketch.dimensions is not None:
             anchors, dimensions = bind_dimensions(sketch, boundaries, reversed_arcs)
             if anchors.points:
@@ -248,7 +267,9 @@ class SketchExecutor:
                     raise invalid_response("Authored sketch anchors did not solve.")
             constraint_ids: set[str] = set()
             arc_constraints: dict[str, SketchPairConstraintCommand] = {}
-            bound_constraints = bind_constraints(sketch, boundaries, reversed_arcs)
+            bound_constraints = bind_constraints(
+                sketch, boundaries, reversed_arcs, projected_curves
+            )
             for authored, bound_constraint in zip(
                 sketch.dimensions.constraints, bound_constraints, strict=True
             ):
@@ -306,6 +327,7 @@ class SketchExecutor:
                 verify_coordinate_positions(
                     sketch.dimensions.dimensions, dimensions, inspected
                 )
+            verify_projections(observed_projections, inspected)
             if datum is not None:
                 datum.validate_frame(inspected.get("plane"))
             if verify_curves:

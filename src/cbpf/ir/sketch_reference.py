@@ -6,12 +6,14 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal
 
 from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, ContourIR
+from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, ContourIR, LineSegmentIR
 from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.plane import Plane
 
 if TYPE_CHECKING:
+    from cbpf.ir.shape import ShapeIR
     from cbpf.ir.sketch import SketchEntityIR, SketchIR
 
 ReferenceKind = Literal["curve", "vertex", "center", "origin", "axis_x", "axis_y"]
@@ -51,6 +53,94 @@ class SketchReferenceIR:
         if self.member is not None:
             result["member"] = self.member
         return result
+
+
+@dataclass(frozen=True)
+class SketchProjectionIR:
+    """One exact original curve of an independently retained source extrusion."""
+
+    source: ShapeIR
+    reference: SketchReferenceIR
+
+    def __post_init__(self) -> None:
+        """Refuse source geometry outside the initial one-curve projection scope."""
+        from cbpf.ir.extrude import ExtrudeIR
+        from cbpf.ir.shape import ShapeIR
+        from cbpf.ir.sketch import SketchIR
+
+        if (
+            not isinstance(self.source, ShapeIR)
+            or not isinstance(self.source.geometry, ExtrudeIR)
+            or self.source.position != (0, 0, 0)
+            or self.source.geometry.profiles is not None
+            or self.source.geometry.through_all
+            or self.source.geometry.taper_deg != 0
+            or not isinstance(self.source.geometry.source, SketchIR)
+        ):
+            raise _invalid("Projection requires a direct unshifted sketch extrusion.")
+        sketch = self.sketch
+        if (
+            not isinstance(sketch.plane, Plane)
+            or sketch.offset != 0
+            or sketch.origin is not None
+            or sketch.rotation is not None
+            or sketch.patterns
+            or sketch.projections
+            or sketch.open_chain is not None
+            or len(sketch.entities) != 1
+            or not isinstance(self.reference, SketchReferenceIR)
+            or self.reference.kind != "curve"
+        ):
+            raise _invalid("Projection requires one original standard-plane curve source.")
+        self.curve_kind()
+
+    @property
+    def sketch(self) -> SketchIR:
+        """Return the exact source extrusion's authored sketch."""
+        from cbpf.ir.extrude import ExtrudeIR
+        from cbpf.ir.sketch import SketchIR
+
+        assert isinstance(self.source.geometry, ExtrudeIR)
+        assert isinstance(self.source.geometry.source, SketchIR)
+        return self.source.geometry.source
+
+    def curve_kind(self) -> Literal["line", "circle"]:
+        """Identify the supported original curve family without a geometry guess."""
+        entity = resolve_sketch_reference(self.sketch, self.reference)
+        if isinstance(entity, Circle2DIR):
+            return "circle"
+        if (
+            isinstance(entity, ContourIR)
+            and self.reference.member is not None
+            and not any(vertex.radius is not None for vertex in entity.vertices)
+            and isinstance(entity.segments[self.reference.member], LineSegmentIR)
+        ):
+            return "line"
+        raise _invalid("Projection requires an original circle or straight contour member.")
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the source dependency and explicit construction membership."""
+        return {
+            "source": self.source.to_dict(),
+            "reference": self.reference.to_dict(),
+            "construction": True,
+        }
+
+
+@dataclass(frozen=True)
+class ProjectedCurveReferenceIR:
+    """A target-local projected curve slot, distinct from an original entity."""
+
+    index: int
+
+    def __post_init__(self) -> None:
+        """Require a nonnegative projection slot."""
+        if type(self.index) is not int or self.index < 0:
+            raise _invalid("Expected a nonnegative projection index.")
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize a projected address independently of original entities."""
+        return {"kind": "projected_curve", "index": self.index}
 
 
 def sketch_reference(

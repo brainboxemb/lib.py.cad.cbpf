@@ -224,6 +224,7 @@ class ShapeTranslator:
                     raise _copy_error(
                         "Body pattern results are terminal; multi-body operations are deferred."
                     )
+        _bind_projection_sources(commands, roots, model.objects, owner)
         _validate_sheet_plan(commands, roots)
         for switch in switches:
             if id(switch.feature) not in copies.seen:
@@ -890,6 +891,65 @@ def _validate_sheet_plan(commands: list[PlannedCommand], roots: list[int]) -> No
         commands[index] = replace(step, sheet_receiver=True)
     if not live.issubset(roots):
         raise _copy_error("Each independent sheet must remain an exact final body.")
+
+
+def _bind_projection_sources(
+    commands: list[PlannedCommand],
+    roots: list[int],
+    objects: tuple[object, ...],
+    owner: ComponentIR | None,
+) -> None:
+    """Resolve exact earlier direct roots without a consuming material dependency."""
+    for index, step in enumerate(commands):
+        unsupported = [
+            step.revolution.sketch if step.revolution is not None else None,
+            step.sheet.sketch if step.sheet is not None else None,
+            step.pattern_path,
+            step.sheet_continuation_sketch,
+            *(step.loft.sections if step.loft is not None else ()),
+        ]
+        if any(sketch is not None and sketch.projections for sketch in unsupported):
+            raise _copy_error("Projection requires a direct receiving extrusion root.")
+        if step.extrusion is None or not step.extrusion.sketch.projections:
+            continue
+        sketch = step.extrusion.sketch
+        receiving = [
+            obj
+            for obj, root in zip(objects, roots, strict=True)
+            if root == index
+            and isinstance(obj, ShapeIR)
+            and isinstance(obj.geometry, ExtrudeIR)
+            and obj.geometry.source is sketch
+            and obj.position == (0, 0, 0)
+            and obj.geometry.profiles is None
+            and obj.geometry.taper_deg == 0
+        ]
+        if (
+            owner is not None
+            or len(receiving) != 1
+            or step.target is not None
+            or step.tool is not None
+        ):
+            raise _copy_error("Projection requires an unshifted independent extrusion root.")
+        sources = []
+        for projection in sketch.projections:
+            matches = [
+                root
+                for obj, root in zip(objects, roots, strict=True)
+                if obj is projection.source
+            ]
+            if len(matches) != 1 or matches[0] >= index:
+                raise _copy_error("Projection requires an exact earlier source root.")
+            source = commands[matches[0]]
+            if (
+                source.extrusion is None
+                or source.extrusion.sketch is not projection.sketch
+                or source.target is not None
+                or source.tool is not None
+            ):
+                raise _copy_error("Projection source is not an exact direct extrusion.")
+            sources.append(matches[0])
+        commands[index] = replace(step, projection_sources=tuple(sources))
 
 
 def _contains_sheet(value: object, seen: set[int]) -> bool:

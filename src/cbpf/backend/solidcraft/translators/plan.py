@@ -70,6 +70,7 @@ class PlannedCommand:
     sheet_receiver: bool = False
     initially_suppressed: bool = False
     sheet_continuation_sketch: SketchIR | None = None
+    projection_sources: tuple[int, ...] = ()
 
     def bind(self, results: list[str]) -> Command:
         """Resolve dependency indices against preceding observed body results.
