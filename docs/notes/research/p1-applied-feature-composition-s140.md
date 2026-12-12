@@ -284,3 +284,38 @@ recorded execution. The initial same-body witness must report only Plate
 changed, no new/removed bodies, and a distinct mirror feature ID.
 
 This is the S142 preparation, not a second active implementation.
+
+## 10. S143 recursive examples: independent expected membership
+
+Keep the same 120 × 100 × 10 plate and seed at (20, 15). Use a
+two-count X pattern of pitch 20, yielding A=(20,15), B=(40,15).
+All examples are independent continuations of that seed/pair, except
+the final row. These exact station sets are independent geometric
+expectations for later measured tests, not results from an IR planner.
+
+| Continuation | Expected additional stations | Final bore count |
+| --- | --- | ---: |
+| `pair.mirror(Plane.YZ, source=pair)` | (-40,15) only | 3 |
+| `pair.mirror(Plane.YZ, source=[hole, beveled, pair])` | (-20,15), (-40,15) | 4 |
+| `pair.linear_pattern(pair, count=2, spacing=20, direction=Axis.Y)` | (40,35) only | 3 |
+| `pair.rectangular_pattern(pair, count=(1,2), spacing=20)` | (40,35) only | 3 |
+| `pair.circular_pattern(pair, count=2)` | (-40,-15) only | 3 |
+| `pair.path_pattern(pair, path=guide, count=2, spacing=20)` on closed guide beginning +Y | (40,35) only | 3 |
+| `first.mirror(Plane.XZ, source=first)` after direct YZ mirror of the seed | (-20,-15) only; existing (20,15),(-20,15) retained | 3 |
+| `first.linear_pattern(first, count=2, spacing=20, direction=Axis.Y)` after direct YZ mirror of seed | (-20,35) only | 3 |
+| Full pair + YZ mirror of explicit seed/pair + XZ mirror of explicit complete group | Four lower stations matching the four upper stations | 8 |
+
+Every station receives the seed cut and chamfer together, not a chamfer
+on an unrelated edge. The omitted counterpart of each copies-only case
+must remain material. Verify closed body count, analytic volume, and
+upper/lower rim topology. In the IR the source is the exact prior
+repeat node; in the wire command it is the observed repeat feature name.
+Do not enumerate and replay every generated copy in Python.
+
+Edit pitch and chamfer size after saving and reopen; the geometry follows
+the original parameter expressions. Test a pattern with a suppressed
+non-original instance and a restored count: nested use must not resurrect
+an omitted member. Do not silently duplicate the original for a count-one
+repeat with zero generated members; define and test the explicit
+diagnostic or no-copy semantics from actual engine behavior before
+accepting that case. No P2 body-group changes are implied.
