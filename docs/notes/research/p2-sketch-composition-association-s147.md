@@ -85,3 +85,64 @@ Measure actual solved geometry, constraint/dimension identities and
 saved edits. Source seed values and green command-plan assertions alone
 are not geometric acceptance. No catalog source, model migration or
 promotion is a requirement of these library steps.
+
+
+## S151 follow-up — stable source ownership and relation-preserving consumption
+
+Reviewed S149 candidate ac426a10. The frontend currently freezes its
+entity tuple in Sketch.__exit__; the existing SketchIR then owns the
+neutral relation record. Shape2D.to_ir returns just the entity at its
+authored index, and Shape2D.extrude passes that detached value to
+ExtrudeIR. Sketch.extrude and Sketch.revolve instead pass the entire
+completed SketchIR. A related source cannot be detached with the old
+method without losing its constraints. Do not repair this by silently
+extruding every entity in the parent sketch.
+
+Contour2D.vertices/segments currently build read-only collections of
+references holding the immutable ContourIR instance, index and name.
+Move/mirror replaces that immutable instance in the active owner's
+entity slot. S147's sketch_reference deliberately requires exact object
+identity in the completed sketch. A previously captured name reference
+to the old instance must not be reinterpreted as a geometrically equal
+foreign object. For the future sketch relation handle, bind owner and
+original entity index while active, preserve original member index and
+kind, and resolve the current entity on freeze. Reuse S147's existing
+reference validation; do not make a global object registry. The existing
+theoretical-vertex and boundary-selection API is a different contract,
+particularly for filleted contours, and should not be silently changed.
+
+The initial compatible public authoring form must make solver seed
+intent explicit rather than convert all ordinary parameterized profile
+coordinates into free geometry. Preserve old signatures and examples.
+Public spellings require their normal change-first review.
+
+### Verification candidates
+
+| Case | Expected independent behavior |
+| --- | --- |
+| O01 | Capture a curve address from one active owned contour; freeze and resolve that exact member. |
+| O02 | Two identical contours with identical segment names: owner and entity slot distinguish them. |
+| O03 | A reference from another Sketch with equal geometry is refused. |
+| O04 | Numeric seed move before freeze retains the member slot; stored point anchors have explicit transformed position semantics. |
+| O05 | Mirror before freeze retains member identities and explicit branch/orientation rules. Do not silently reinterpret signed dimensions. |
+| O06 | Independent contour copy gets a new slot; existing relations remain on the original unless explicit duplication semantics are approved. |
+| O07 | A generated fillet vertex cannot be used as an original solver endpoint. |
+| O08 | A failed sketch context never publishes a completed relation graph. |
+| O09 | Existing detached coordinate-driven Shape2D extrusion remains unchanged. |
+| O10 | Related detached profile extrusion is refused until exact relation-preserving selection is qualified. |
+| O11 | Whole related Sketch extrusion retains the exact dimensions and geometry after parameter edits. |
+| O12 | Whole related Sketch revolve retains the exact support and axis; compare independent volume. |
+| O13 | A related sketch with multiple original regions does not implicitly include unrelated regions in one-profile extrusion. |
+| O14 | Related sketch pattern/mirror preserves original-inclusive pattern vs copy-only mirror membership, if explicitly supported in S151; otherwise reject. |
+| O15 | Open-chain related sketch remains an open chain; no implicit closing profile or change to sheet-metal blank eligibility. |
+
+O04/O05/O06/O14 need explicit compatibility decisions before implementation.
+A simple local move changes seed positions, but a coordinate dimension
+relative to origin has a different meaning from a translated anchor.
+Mirroring preserves unsigned lengths and radii but can reverse signed
+orientation or sweep. Decide how these authored relations transform,
+or refuse the unsupported combination; never just reflect the numeric
+seed while leaving the intended geometry ambiguous.
+
+No new public feature or dependent S151 code is introduced by this
+review. S150 permanent acceptance remains the prerequisite.
