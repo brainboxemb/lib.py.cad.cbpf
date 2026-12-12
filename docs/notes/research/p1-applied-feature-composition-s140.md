@@ -1,4 +1,4 @@
-# Change 0407 — General Applied Feature Composition (proposed S141)
+# P1 — General Applied Feature Composition: target design
 
 | Item | Definition |
 | --- | --- |
@@ -6,13 +6,13 @@
 | Baseline | CBPF S140, `e13ef0d45088fe1edb238e3d8f03b99a656af1f3` |
 | CAD system | SolidCraft 0.61.0, `4779e45a4dc7e81bded1b43a708281fc55cd3988` |
 | Requirements | #947 (P1), #946; related #939 and #752 |
-| Status | Proposed for maintainer review; no product changes or step allocation yet |
+| Status | Target design; deliver as separately reviewed and tested steps |
 
 ## 1. Existing situation
 
 S139 supports applied cut/join and immediate edge-modifier patterns, including groups of distinct single-feature sources. The frontend and IR already identify exact operations through Operand, Lineage and receiver history. However, the pattern resolver excludes earlier pattern results; whole-body mirror uses a separate selection and execution path. A group also rejects a logical operation that realizes several commands. A designer cannot generally repeat a completed operation group and then repeat its generated features again.
 
-These are shared composition limitations, not a reason to create a separate implementation for each catalog model. See [the existing OO analysis and C04–C09](../../notes/research/solidcraft-composition-coverage-s140.md). The user-facing problem is especially visible in Simple MFT (#946): author one slot, chamfer its upper rim, pattern the finished slot and mirror the pairs on the same board.
+These are shared composition limitations, not a reason to create a separate implementation for each catalog model. See [the existing OO analysis and C04–C09](solidcraft-composition-coverage-s140.md). The user-facing problem is especially visible in Simple MFT (#946): author one slot, chamfer its upper rim, pattern the finished slot and mirror the pairs on the same board.
 
 ## 2. Desired situation
 
@@ -47,7 +47,7 @@ model = upper.mirror(
 )
 ```
 
-This is intended S141 syntax, not executable S140 behavior. The proposed result is one plate with eight through holes at x = -40, -20, 20, 40 mm and y = -15, 15 mm. Every hole has a 1 mm upper chamfer. The original hole and chamfer are authored once. No independent cutters or duplicate plate bodies are generated.
+This is the P1 target syntax, not executable S140 behavior. The proposed result is one plate with eight through holes at x = -40, -20, 20, 40 mm and y = -15, 15 mm. Every hole has a 1 mm upper chamfer. The original hole and chamfer are authored once. No independent cutters or duplicate plate bodies are generated.
 
 ### Selection and composition rules
 
@@ -97,7 +97,7 @@ For the hole example the independent removed volume is eight times the sum of a 
 `8 * pi * (4**2 * 10 + (4**2 + 4*5 + 5**2)/3 - 4**2)` mm³.
 Use existing source and CAD checks, then the required current-head and permanent acceptance process. Do not loosen existing tolerances or negative assertions.
 
-This proposal covers P1 only. Before implementation, agree the public mirror syntax, supported source families and proposed S141 allocation with the maintainer. Update the official plan and active step only after approval. No new research matrix is required.
+This proposal covers P1 only. Before implementation, agree the public mirror syntax, supported source families and P1 allocation with the maintainer. Update the official plan and active step only after approval. No new research matrix is required.
 
 
 ## 6. Proposed neutral IR contract
@@ -152,7 +152,7 @@ the length of the feature-name list.
 
 ## 7. Test-first examples
 
-The draft executable [unit-test module](../../../tests/unit/frontend/test_applied_feature_composition.py)
+The draft executable [unit-test module](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dd58bfcf0072f457de1950cbc428306158b15d95/tests/unit/frontend/test_applied_feature_composition.py)
 contains 20 pytest cases (including parameterized cases) against the proposed
 public API and neutral IR. It is intentionally a test-first draft, not
 evidence of an implemented S141 contract. Do not integrate the module as
@@ -198,3 +198,25 @@ geometry, topology, saved edits and reopen there, without running a CAD
 session for each frontend unit case.
 
 No new test execution or recorded stub trace exists at this design stage.
+
+## 8. Delivery in bounded steps — maintainer direction 2026-12-12
+
+P1 is not one large milestone. Keep the existing DEV acceptance and snapshot
+cycle for each step. The final target example belongs to the recursive step,
+not the first step. Do not put future-step failing tests into the active test
+suite. The 20-case draft remains available as executable Python at the pinned
+link in section 7; each step adopts only its own contract cases.
+
+| Proposed step | Bounded deliverable | Independent exit criterion |
+| --- | --- | --- |
+| S141 | Shared applied-operation selection and neutral IR reference contract | Existing pattern API, IR serialization, eligibility and body boundaries unchanged; exact round-trip of normalized references and negative unit cases pass. No new public feature yet. |
+| S142 | Direct feature mirror of a cut or supported cut/modifier group | Same body; selected originals retained; named and exact source groups; ordinary body mirror unchanged. Focused stub/command and CAD witnesses. |
+| S143 | Recursive applied pattern and mirror composition | Explicit copies-only versus seed-plus-copies; all four pattern modes where valid; eight-hole example, parameter edits and reopen. |
+| S144 | Multi-command feature spans and supported additive groups | Ordered composed cutter and dependent join/cut/modifier groups; exact owner and response; no fallback geometry. |
+| S145 | Existing integrated consumer-verification scope | Simple MFT slot rim and feature group, Flex Bench Dog and existing regressions, with independent measured acceptance; catalog integration separate. |
+
+S141 is deliberately a small internal checkpoint; S142 is the first new
+public feature. Reassess the exact scope of S144 after S143 evidence; retain
+P2–P5 as subsequent work packages without reserved milestone numbers. Each
+accepted step must leave DEV usable, pass its normal complete checks and be
+archived before the next dependent step begins. No multi-day all-or-nothing PR.
