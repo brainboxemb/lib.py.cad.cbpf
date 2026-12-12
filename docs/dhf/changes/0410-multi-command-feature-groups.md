@@ -159,3 +159,26 @@ pattern and feature mirror. Other direct additive families and arbitrary
 partial groups retain their earlier limits. The pinned upstream engine
 patterns_tests.rs:3320,3344,3507 provide related join/cut evidence. No
 new public selector or IR format is needed.
+
+## Focused evidence
+
+Run 48973693933 on 6da57576 passed 1,566 unit cases, 475 source
+integration and all 27 selected CAD cases (seven new). All twelve
+plan cases and four controlled reply cases passed. Measured cases
+cover all four explicit grouped pattern modes and feature mirror,
+and the complete cylinder join/cut/chamfer group in rectangular
+pattern and feature mirror. Saved dimensional edits and reopen passed
+with independent volumes, bore positions, cylinder areas and chamfer
+locations; composite cutters also retain sharp lower rims.
+
+First run rejected the unmapped test module; register it in the existing
+primary inventory. The next stopped at formatting. Run 48973419951
+passed all unit and source tests and three composite modes before its
+path witness failed: SolidCraft starts at the projection of the source
+onto the guide, not its first vertex (pinned upstream patterns_tests.rs
+1755 onward). The original guide crossed the nearest vertical segment.
+The corrected guide places both original source centers on a long
+forward segment; independent expected stations remain +20 mm along X.
+No measured tolerance or group membership assertion changed. The new
+module uses the existing runtime, fixtures, and primary worker policy.
+Full Ready and permanent evidence remain outstanding.
