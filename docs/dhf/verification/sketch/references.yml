@@ -1,0 +1,31 @@
+verifications:
+  - id: VER-SKREF-IDENTITY
+    verifies: [SPEC-SKREF-IDENTITY]
+    owner: unit.ir
+    method: Resolve exact original members of independent equal contours, round curves and foreign or ambiguously reused sources.
+    criteria:
+      - Relative addresses identify their exact source and normalize original names without coordinate or backend identity.
+  - id: VER-SKREF-CONNECTIVITY
+    verifies: [SPEC-SKREF-CONNECTIVITY]
+    owner: unit.ir
+    method: Compare adjacent endpoint references of closed mixed contours and an open tangent chain.
+    criteria:
+      - Connected endpoints share one index; closed wrap, open terminal and arc center remain distinct.
+  - id: VER-SKREF-DATUM
+    verifies: [SPEC-SKREF-DATUM]
+    owner: unit.ir
+    method: Reference the origin and local axes of a positioned sketch.
+    criteria:
+      - The address contains no entity, member or world coordinates.
+  - id: VER-SKREF-INVALID
+    verifies: [SPEC-SKREF-INVALID]
+    owner: unit.ir
+    method: Construct malformed references and resolve invalid members, types and rounded corners.
+    criteria:
+      - INVALID_SKETCH_REFERENCE is returned; generated names and missing members are not substituted.
+  - id: VER-SKREF-COMPAT
+    verifies: [SPEC-SKREF-COMPAT]
+    owner: unit.ir
+    method: Compare existing sketch serialization before and after reference resolution.
+    criteria:
+      - Existing sketch wire data remains exactly unchanged.
