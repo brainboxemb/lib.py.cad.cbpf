@@ -124,3 +124,45 @@ No runtime infrastructure or source changes. The matrix belongs in existing plan
 - [SolidCraft command registry](solidcraft-command-registry-s140.md), [test-file inventory](solidcraft-command-test-inventory-s140.md), [command/test index](solidcraft-command-test-index-s140.md), and [CBPF source references](solidcraft-backend-command-references-s140.md): source extraction and provenance.
 
 The command comparison contains 377 modeling-candidate IDs, 209 document/integration IDs, 61 inspection/verification IDs, 218 specialist/scope-review IDs, and 269 host/interactive IDs. These are family-level triage proposals. Classify individual behaviors before accepting or excluding them; do not assume one public CBPF operation per command. The primary OO obligations are common operation selection and composition, owner and frame consistency, result cardinality, topology identity, and parameter replay.
+
+
+## 7. K01 follow-up — S147–S150 qualified subsets (2026-12-12)
+
+The S140 baseline rows above are historical discovery, not current
+capability status. The approved #959 plan inserted sketch relations
+before cardinality/ownership. These are verified bounded internal
+subsets; they do not imply public API parity. S147–S149 have permanent
+primary evidence and exact accepted snapshots. S150 passed full Ready
+[49001423837](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49001423837)
+and merged via #971 at `4a75cb71c01d2b096219bd10681bd0fe6fa2713d`;
+permanent primary [49002012452](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49002012452)
+is separate and remains in progress at this review.
+
+| Subset | CBPF measured or direct IR witness | Evidence and remaining boundary |
+| --- | --- | --- |
+| K01a Original curve, vertex, center and datum references | TEST-SKREF-IDENTITY, -CLOSED, -OPEN, -ROUND, -FOREIGN | S147 permanent 48987547239; exact original member only, no projected/generated reference. |
+| K01b Line length and heading, circular radius/diameter | TEST-SKDIM-LINE-EDIT, -CIRCLE-EDIT | S148 permanent 48993678186; bounded seed types and standard planes. |
+| K01c Signed arc sweep and radius | TEST-SKDIM-ARC-EDIT | S148 same-direction saved edits, both CW/CCW and minor/major arcs; arbitrary sign-crossing edit not qualified. |
+| K01d Horizontal/vertical, parallel/perpendicular | TEST-SKREL-LINES, -POINT-ALIGNMENT, -RECTANGLE, -ARC-CENTER | S149 permanent 48997829465; straight-line pair and explicit point alignment only. |
+| K01e Equal lines and circular size | TEST-SKREL-EQUAL-LINES, -ROUND | S149 measured line and circle families; no ellipse/spline or list-form parity. |
+| K01f Explicit point coincidence and geometry-only solve | TEST-SKREL-COINCIDENT-CENTERS, -GEOMETRIC-ONLY, -POINT-MERGE-REFUSED, -CONFLICT | S149 exact protected-point/origin relations; free-point merges and incompatible values refused. |
+| K01g Positive origin-relative X/Y dimensions | TEST-SKCOORD-LINE, -CROWN, -CROWN-IMPOSSIBLE | S150 Ready 49001423837; positive only, exact solved point identity and local side; restore/reopen/fresh construction verified. |
+| K01h Connected line/arc and arc/arc tangency | TEST-SKARC-LINE-TANGENT, -ARC-TANGENT, -TANGENT-OPERANDS | S150 Ready; one exact authored shared joint, observed constraint pair and independent geometry; disconnected tangent curves out of scope. |
+| K01i Point on line/arc/circle | TEST-SKARC-POINT-ON-LINE, -POINT-ON-ARC, -POINT-ON-CIRCLE, -POINT-CURVE | S150 Ready; exact distinct point/curve relation, not point coincidence or multi-constraint circle coincidence. |
+| K01j Open related arcs and major sheet roll | S151 proposed witnesses A01–A10 and major return-curl case | Not implemented at this review. |
+| K01k Public relation handles and transformations | Proposed owner-local authoring review in S151 design | Not approved spelling; preserve existing coordinate-driven modeling. |
+| K01l Driven/measured dimensions, symmetry, midpoint, collinearity, ellipse axes, arbitrary signed coordinate and other solver families | Upstream sketch constraint and dimensioned tests | Separate scope/design review; no implied support from the above subsets. |
+
+Upstream witnesses at the pinned 0.61.0 source include
+[signed arc and typed radius/sweep tests](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_dimensioned_tests.rs#L75-L106),
+[redundant dimension and tangent tests](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_constraints_tests.rs#L125-L214),
+[point-on-curve naming](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_constraints_tests.rs#L2648-L2660)
+and [negative distance side semantics](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_constraints_tests.rs#L2789-L2842).
+Do not equate SolidCraft's richer interactive authoring or list-form
+constraints with this bounded CBPF internal contract. The 27 selected
+S150 CAD cases and 678 complete Ready CAD cases are case counts, not
+an upstream feature-coverage percentage.
+
+Detailed design and remaining obligations:
+[p2-sketch-relationships-and-arcs-s147.md](p2-sketch-relationships-and-arcs-s147.md)
+and [p2-sketch-composition-association-s147.md](p2-sketch-composition-association-s147.md).
