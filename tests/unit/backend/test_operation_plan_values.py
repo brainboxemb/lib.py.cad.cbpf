@@ -56,7 +56,11 @@ def test_named_mirror_plan_preserves_exact_source_and_survivor():
     ]
     assert actual == expected
     assert [step.result_role for step in actual] == [
-        "single", "single", "single", "none", "single"
+        "single",
+        "single",
+        "single",
+        "none",
+        "single",
     ]
 
 
@@ -105,7 +109,9 @@ def test_planned_text_result_does_not_predict_glyph_count(letters):
     translator = shape.ShapeTranslator()
     normal = ShapeIR(ExtrudeIR(SketchIR("Circle", Plane.XY, (Circle2DIR(6),)), 4))
     text = ShapeIR(
-        ExtrudeIR(SketchIR("Letters", Plane.XY, (Text2DIR(letters, 6, "DejaVu Sans"),)), 4)
+        ExtrudeIR(
+            SketchIR("Letters", Plane.XY, (Text2DIR(letters, 6, "DejaVu Sans"),)), 4
+        )
     )
     assert translator.translate_shape(normal)[-1].result_role == "single"
     assert translator.translate_shape(text)[-1].result_role == "terminal_text"
