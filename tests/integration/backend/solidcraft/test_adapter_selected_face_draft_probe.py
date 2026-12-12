@@ -319,11 +319,10 @@ def test_draft_follows_source_and_neutral_edits(
         assert body.maximum[0] == pytest.approx(10 + length / 2)
         assert body.minimum[2] == pytest.approx(-3)
         assert body.maximum[2] == pytest.approx(3)
-        samples = [
-            (10 + length * frac, sign)
-            for frac in (-0.4, 0, 0.4)
-            for sign in (-1, 1)
-        ]
+        stations = [10 + length * frac for frac in (-0.4, 0, 0.4)]
+        if 10 - length / 2 < offset < 10 + length / 2:
+            stations.append(offset)
+        samples = [(x, sign) for x in stations for sign in (-1, 1)]
         hits = native_query(
             backend,
             "view.pick",
