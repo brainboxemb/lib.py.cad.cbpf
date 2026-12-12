@@ -5,7 +5,18 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current status — S151 accepted (2026-12-12)
+## Current status — S152 accepted (2026-12-12)
+
+S152 (#977, Change 0418) is accepted on DEV at `f59f9e06`.
+Permanent primary 49012192913 published `3c91eebf`; immutable
+`snapshot/step0152` at `cba7af697` matches the accepted source tree.
+Extended 49012801320 is independent; not asserted complete.
+Exact earlier-root original circle/line construction projection, target
+point-on-curve, saved edits and independent material are verified. No
+public authoring syntax. S153 integrated verification is next.
+[Review](../dhf/history/reviews/step0152-associative-sketch-references.md).
+
+S151 accepted (2026-12-12).
 
 S151 (#974, Change 0417) is accepted on DEV at `e6a5caf5`.
 Permanent primary 49008713788 published `c850f013`; immutable
@@ -13,7 +24,7 @@ Permanent primary 49008713788 published `c850f013`; immutable
 Extended 49009421672 independently requested; not asserted complete.
 Shared open/closed three-point arc intent, both sweep directions,
 exact open continuation and a 262-degree sheet contour roll are verified
-through saved edits and reopen. Public syntax unchanged. S152 is next.
+through saved edits and reopen. Public syntax unchanged.
 
 S150 accepted (2026-12-12).
 
@@ -113,7 +124,7 @@ independent; no catalog migration is an acceptance gate for these steps.
 | Package | Scope | State |
 | --- | --- | --- |
 | P1 | Applied Operation Composition | Bounded S141–S146 scope accepted; retain recorded limits. |
-| P2 | Sketch Dimensions and Geometric Constraints | First priority; S147–S151 accepted, S152–S153 planned below. |
+| P2 | Sketch Dimensions and Geometric Constraints | First priority; S147–S152 accepted, S153 planned below. |
 | P3 | Result Cardinality and Ownership | Design available in research PR #948 (formerly P2). |
 | P4 | Pattern Distance and Extrusion Extent | Design available in #948 (formerly P3). |
 | P5 | Feature and Reference Coverage | Partial design in #948 (formerly P4); coordinate sketch references with P2. |
@@ -130,10 +141,10 @@ Do not rename immutable history or duplicate research merely to renumber it.
 | S149 | Geometric Constraints | Accepted #964; bounded horizontal, vertical, coincident, parallel, perpendicular and equal relationships with exact solver evidence. Free-point merging is refused. [Change 0415](../dhf/changes/0415-sketch-geometric-constraints.md). |
 | S150 | Arc Construction | Accepted #971; positive driving coordinates, connected tangency and point-on-curve with exact observed references, revolved crown and independent edit witnesses. [Change 0416](../dhf/changes/0416-sketch-arc-construction.md). |
 | S151 | Path2D and Sketch Composition | Accepted #974; shared three-point arc semantics, exact open continuation and a measured major sheet roll. [Change 0417](../dhf/changes/0417-sketch-path-composition.md). |
-| S152 | Associative Sketch References | Construction geometry and supported projected references, exact ownership and saved association; coordinate existing plane/face contracts. |
+| S152 | Associative Sketch References | Accepted #977; exact original circle/line linked construction projection from earlier independent extrusion roots, separate receiving circle and saved edits. [Change 0418](../dhf/changes/0418-associative-sketch-references.md). |
 | S153 | Integrated Sketch Verification | Independent closed profiles, extrude/revolve and supported transform/repetition combinations; parameter edits and reopen. Star Knob geometry is one representative library witness, not a catalog migration task. |
 
-S151 is accepted; S152 is the next checkpoint. The step sequence and general objective
+S152 is accepted; S153 is the next checkpoint. The step sequence and general objective
 are approved; later public API spellings, compatibility decisions and exact
 acceptance contracts still require the normal change-first review. No dependent
 implementation before the preceding step's permanent primary and archive.
