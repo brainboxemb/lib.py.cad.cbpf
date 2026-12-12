@@ -329,3 +329,44 @@ Only after this detached geometry is proven, review the actual Raspberry
 Pi annular post and shell-floor attachment case in #483; attachment adds
 exact support provenance and body ownership obligations. This note does
 not assign a new milestone or approve an implementation.
+
+## 11. Result expectation review before the first internal checkpoint
+
+Reviewed accepted S153 source `80adec91ac5a3a208325c1bb227b651b0360535b`
+(merged; permanent evidence not yet confirmed at this observation).
+Current response rules are more specific than a single scalar/set flag:
+
+| Operation | Requested expectation today | Observed result rule today |
+| --- | --- | --- |
+| Independent primitive, ordinary new extrusion | One | Exactly one created body; no changed/removed body. |
+| Independent text extrusion | Number of selected regions | Exactly that many created bodies; no changed/removed body; terminal even if one glyph region. |
+| Whole-body pattern | Original-inclusive evaluated count | Retain target among all expected identities; terminal semantic result even when count=1. |
+| Applied feature pattern | One receiver | One target retained; feature source count is not body count. |
+| Copy / body mirror | One new body | Source retained independently, one new observed identity. |
+| Move / rotate / alignment | One existing body | Identity preserved; operation-specific response rules. |
+| Rename | One renamed identity | Exact old/new names, no duplicate live/completed name. |
+| Remove after mirror | No result for removal step | Exact removed target, qualified dependent mirror may change. |
+| Hole, modifier, sheet continuation, direct applied extrude/revolve/loft | One receiver | Operation-specific exact target preservation and feature checks. |
+| Generic Combine | Scalar target and scalar consumed tool | Shared response layer can describe retained target plus created bodies, or a removed target; explicit join-required checks narrow some cases. Do not equate this allowance with a qualified split/group feature. |
+
+`BodyExecution.operand` checks observed tuple cardinality and liveness,
+not the authored result's semantic kind. The planner already separately
+rejects terminal text/body patterns. Therefore merely adding an enum
+based on len(result) would lose essential intent. The first proposed
+checkpoint should compare planned expectation to the current effect
+rules while preserving existing special cases and legacy diagnostics.
+Do not narrow generic Boolean transition acceptance accidentally
+or broaden eligibility merely because an observed set has one member.
+
+The current response body list is document-wide, while the execution
+ledger is owner-local. The current validator accepts unrelated bodies
+from other owners when checking the local operation; final(roots)
+checks the owner-local surviving inventory. Any future multi-tool
+transition must preserve this distinction: verify every participant
+before the call and reject unrelated changed/removed bodies, without
+claiming that every document body belongs to the current owner.
+
+For A1–A10 above use existing pure response and ledger tests as the
+first test owner. Add only missing semantic-kind and complete-set
+binding witnesses; do not introduce a second result inventory or
+rewrite the command protocol as part of the initial internal step.
