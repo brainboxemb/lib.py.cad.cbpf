@@ -1,0 +1,95 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "extrude",
+        "source": {
+          "type": "sketch",
+          "name": "Letters",
+          "plane": "XY",
+          "entities": [
+            {
+              "type": "text2d",
+              "text": "O",
+              "height": {
+                "type": "parameter",
+                "name": "letter_height_mm",
+                "unit": "mm",
+                "expression": {
+                  "type": "literal",
+                  "value": 6.0
+                }
+              },
+              "font": "DejaVu Sans Bold",
+              "position": [
+                {
+                  "type": "parameter",
+                  "name": "letter_x_mm",
+                  "unit": "mm",
+                  "expression": {
+                    "type": "literal",
+                    "value": -10.0
+                  }
+                },
+                -3
+              ]
+            }
+          ]
+        },
+        "distance": {
+          "type": "binary",
+          "operator": "*",
+          "left": {
+            "type": "literal",
+            "value": -1.0
+          },
+          "right": {
+            "type": "parameter",
+            "name": "letter_depth_mm",
+            "unit": "mm",
+            "expression": {
+              "type": "literal",
+              "value": 3.0
+            }
+          }
+        },
+        "direction": null
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "letter_height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 6.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "letter_x_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": -10.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "letter_depth_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 3.0
+      }
+    }
+  ]
+}
