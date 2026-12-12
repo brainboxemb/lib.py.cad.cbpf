@@ -1,6 +1,6 @@
-# S145 preparation — Integrated consumer verification
+# S146 preparation — Integrated consumer verification
 
-Status: design-only follow-up after S144. Refs #946, #752 and catalog
+Status: design-only follow-up after S145; do not activate S146 until S145 permanent qualification and archive are verified. Refs #946, #752 and catalog
 brainboxemb/2026-011-04.cad.cbpf.catalog#433. Do not mix catalog changes
 with the preceding library acceptance or stable promotion.
 
@@ -121,3 +121,133 @@ topology cases exercise exact four wall/top adjacencies, stale generated
 face identity and ambiguous cardinal top face. The existing selectors
 and topology observer already cover those invariants; no parallel
 implementation is needed.
+
+## Reconciled consumer inputs — 2026-12-12
+
+Read the actual catalog DEV at `8ccd5e65a478e1b960788f13c243e9c333ec775e`
+and existing opening-lead-in candidate #435 at
+`1da892ee6876ce1833f90722698fe696b2d9addd`. The latter retains
+the old sketch-level repetitions and attempts a single chamfer on the
+combined cut. It is not the requested applied-operation group.
+The catalog candidate is not currently mergeable; its owner must reconcile
+with the current catalog DEV before acceptance. No catalog source is
+changed by this library research.
+
+### Simple MFT — exact intended construction
+
+Preserve the accepted stock construction and dog-hole revolve/pattern.
+Only the slot construction changes: sketch one diagonal slot, cut it,
+chamfer its named upper rim and repeat the complete applied operation
+group. The following is proposed consumer code, not executed evidence:
+
+```python
+pitch_mm = self.hole_pitch_mm
+along_axis = self.SLOT_CENTER_DISTANCE_MM / sqrt(2)
+slot_spacing_mm = 2 * sqrt(2) * pitch_mm - self.SLOT_CENTER_DISTANCE_MM
+
+with Sketch("Clamp slot", plane=board.face(Faces.TOP)) as slot:
+    SlotCenterToCenter2D(
+        (0, 0), (along_axis, along_axis), self.SLOT_WIDTH_MM
+    ).move(x=pitch_mm, y=pitch_mm)
+
+tool = slot.extrude(through_all=True)
+with feature("Clamp slot"):
+    cut = board - tool
+
+finished = cut.chamfer(
+    self.hole_chamfer_mm,
+    edges=Edges.from_operation("Clamp slot", faces=(Faces.TOP,)),
+    name="Clamp slot rim",
+)
+pair = finished.linear_pattern(
+    [tool, finished], count=2, spacing=slot_spacing_mm,
+    direction=Vector(1, 1, 0),
+)
+upper = pair.mirror(Plane.YZ, source=[tool, finished, pair])
+return upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
+```
+
+At the nominal pitch of 76 mm the linear spacing is
+134.96046148071045 mm along the diagonal. The positive quadrant end
+coordinates along both X and Y are 76, 132.5685424949238,
+171.4314575050762 and 228 mm. The independent catalog
+`slot_sections(pitch)` oracle already derives these locations without
+using the model's pattern commands. Mirror signs give all sixteen end
+centers. Preserve the independent dog-hole stations and the existing
+reference STEP bytes.
+
+The earlier volume 7424484.788001691 mm³ assumes that the existing
+0.5 mm dog-hole lead-in remains. This is not the target of catalog #433,
+which requires the same 1 mm lead-in on both types of opening.
+With W=805, D=555, t=18, stock corner chamfer k=20, dog-hole radius
+r=10, slot radius R=12, center distance L=80, shared lead-in c=1:
+
+```text
+V = [W*D - 2*k² - 46*pi*r² - 8*(2*R*L + pi*R²)]*t
+    - 46*pi*c²*(r + c/3)
+    - 8*c²*(L + pi*(R + c/3))
+```
+
+The nominal expected result is 7423358.788834767 mm³, consistent
+with catalog #435. Round-hole lead-in removal is 1493.3037080063484 mm³;
+slot lead-in removal is 949.9704751541929 mm³. These are analytical
+expectations, not measured results. Keep the existing 0.05 mm³
+volume tolerance and all existing face/edge, edited-state and assembly
+assertions. Check 46 full cones, 16 half-cones and 16 sloping planes,
+the 62 cylindrical wall stations and the exact bottom profile. Retain
+the independent reference comparison. Do not copy the catalog verifier
+into the library or replace it with a total-volume-only test.
+
+For command-history comparison, the slot portion should issue one
+seed extrusion cut, one chamfer, one rectangular/linear feature-pattern
+command and two feature mirrors, in dependency order. This excludes
+the existing stock corner chamfer and dog-hole revolve/pattern.
+Capture actual command groups, not whole-model totals attributed to
+the slot. Measure identical runtime, model variants, verification scope
+and saved-edit sequence when comparing previous and proposed authoring.
+
+The diagonal direction and symbolic spacing, existing revolved cut
+pattern history, component ownership and bottom stock anchor distinguish
+this consumer from the S145 axis-aligned witness. Verify those
+combinations explicitly before generalizing S145 evidence to the MFT.
+
+### Flex Bench Dog — regression, not a forced migration
+
+The current active path is
+`models/components/flex_bench_dog/cbpf/flex_bench_dog.py`.
+The actual source uses a single closed rounded cross profile with four
+sketch fillets, not four coordinate-picked solid fillets. The sketch is
+on an offset XY plane and the cut stops at the 4 mm root; the S145
+face-attached rim contract does not automatically cover that geometry.
+The top, bottom and collar bevels already use face-based selectors.
+Do not reintroduce a solid fillet solely to exercise a new API.
+
+Use the current independent geometry and existing configuration/edit
+tests as regression evidence: Free volume 11711.40681062187 mm³,
+Installed 11654.439532946024 mm³, bounds [-11,-11,-20] to
+[11,11,20], 0.0001 mm dimensional and 0.05 mm³ volume tolerances.
+Retain all five size edits with restore, combined height edits,
+configuration toggle and edited reopens, logo and root surface checks.
+Keep the existing independent STEP pin
+`0b334add2ff25a4fab778487885b8f5c8bbaecf1`.
+Four `sketch.fillet` operations and three `solid.chamfer` operations
+are part of the current command contract. Do not change the physical
+profile or its expectations.
+
+### Ordered checkpoint
+
+1. Confirm S145 full Ready run, owner-policy integration, permanent
+   primary evidence and exact snapshot. No dependent implementation
+   before this boundary.
+2. Pin accepted CBPF source and the actual consumer inputs; reconcile
+   the proposed scope with the live plan and current catalog owner.
+3. Exercise the diagonal applied cut/modifier/pattern/mirror composition
+   in a component with preceding applied features, with independent
+   geometric oracles and saved dimension edits. Use the existing test
+   layers and CI; no new runner.
+4. Qualify the bounded library checkpoint at its exact revision.
+   Separate any newly discovered public behavior from the approved
+   composition scope.
+5. Hand off the pin and relevant evidence to the catalog owner for the
+   actual MFT standalone and assembly acceptance and Flex regression.
+   Catalog adoption remains independent of library acceptance.
