@@ -1022,3 +1022,17 @@ relationships, not an unqualified axis-constraint operation.
 
 This specifies acceptance boundaries for review rather than authorizing
 new methods or a numbered implementation step.
+
+## S153 executed outcome (2026-12-12)
+
+Both combined witnesses A and B passed on #979; accepted DEV is
+`80adec91`, permanent primary 49014171986 published `82c11357`,
+and snapshot/step0153 `3ddd986a` has the exact tested source tree.
+Extended 49014847517 passed independently. The 686 SolidCraft primary
+cases include the new TEST-SKPROJ-MULTIPLE-LINKS and
+TEST-SKCOORD-INDEPENDENT-ROOTS. Published traces confirm two exact original
+line projections, one source extrusion, one target extrusion, and the
+separate disk extrusion/crown revolution in the second witness. Existing
+product source and public signatures remain unchanged. The public design
+above is still a proposal; #957 remains open. Do not equate internal P2
+completion with public authoring support.
