@@ -4,13 +4,21 @@ import pytest
 
 from cbpf.backend.solidcraft.commands.combine import CombineCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from cbpf.backend.solidcraft.commands.mirror import FeatureMirrorCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, Face, ShapeIR
+from cbpf.ir.shape import (
+    BodyPatternIR,
+    BooleanIR,
+    EdgeModifierIR,
+    Face,
+    FeatureMirrorIR,
+    ShapeIR,
+)
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
 from cbpf.ir.sketch import (
     Circle2DIR,
@@ -328,3 +336,92 @@ def test_sheet_feature_pattern_rejects_omission_before_execution():
             assert isinstance(plan[-1].command, PatternCommand)
             assert plan[-1].sheet_receiver
             assert "skip" not in plan[-1].command.params
+
+
+@pytest.mark.parametrize("prior", ["pattern", "mirror"])
+@pytest.mark.parametrize("later", ["pattern", "mirror"])
+@pytest.mark.verifies("VER-SOLPAT-RECURSIVE-PLAN", id="TEST-SOLPAT-RECURSIVE-PLAN")
+def test_recursive_repeat_plan_binds_prior_command(prior, later):
+    """Given: A direct cut followed by a same-body repeat.
+    When: Repeat the generated features with another operation.
+    Then: Bind only the prior repeat command on the exact receiver.
+    """
+    base = ShapeIR(BoxIR(80, 60, 8))
+    tool = ShapeIR(CylinderIR(6, 20), position=(-20, -15, 0))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    previous = ShapeIR(
+        BodyPatternIR(cut, "linear", (2,), (10,), (1, 0, 0), source_step=0)
+        if prior == "pattern"
+        else FeatureMirrorIR(cut, Plane.YZ, (0,))
+    )
+    root = ShapeIR(
+        BodyPatternIR(previous, "linear", (2,), (30,), (0, 1, 0), operation_ref=0)
+        if later == "pattern"
+        else FeatureMirrorIR(previous, Plane.XZ, (0,))
+    )
+    plan = ShapeTranslator().translate_shape(root)
+    assert len(plan) == 4
+    assert plan[1].pattern_source
+    assert plan[2].pattern_source
+    assert isinstance(plan[2].command, (PatternCommand, FeatureMirrorCommand))
+    assert isinstance(plan[3].command, (PatternCommand, FeatureMirrorCommand))
+    assert plan[2].command.feature_sources == (1,)
+    assert plan[3].command.feature_sources == (2,)
+    assert plan[3].target == 2
+    assert all(step.tool is None for step in plan)
+
+
+def test_recursive_full_group_plan_retains_explicit_seed_and_repeats():
+    """Given: A cut, chamfer, pattern and feature mirror.
+    When: Mirror the complete group.
+    Then: Bind the four exact preceding feature-producing commands.
+    """
+    base = ShapeIR(BoxIR(80, 60, 8))
+    cut = ShapeIR(
+        BooleanIR(base, ShapeIR(CylinderIR(6, 20), position=(-20, -15, 0)), "cut")
+    )
+    bevel = ShapeIR(
+        EdgeModifierIR(
+            cut, 0.5, Edges("points", points=((-17, -15, 4),)), kind="chamfer"
+        )
+    )
+    pair = ShapeIR(
+        BodyPatternIR(bevel, "linear", (2,), (10,), (1, 0, 0), operation_refs=(1, 0))
+    )
+    upper = ShapeIR(FeatureMirrorIR(pair, Plane.YZ, (2, 1, 0)))
+    root = ShapeIR(FeatureMirrorIR(upper, Plane.XZ, (3, 2, 1, 0)))
+    plan = ShapeTranslator().translate_shape(root)
+    assert len(plan) == 6
+    assert all(step.pattern_source for step in plan[1:5])
+    assert plan[3].command.feature_sources == (1, 2)
+    assert plan[4].command.feature_sources == (1, 2, 3)
+    assert plan[5].command.feature_sources == (1, 2, 3, 4)
+    assert tuple(step.target for step in plan[1:]) == (0, 1, 2, 3, 4)
+
+
+@pytest.mark.parametrize(
+    "count,omit,expected", [(1, (), True), (2, (1,), True), (2, (), False)]
+)
+def test_empty_repeat_mirror_effect_is_derived_from_exact_selection(
+    count, omit, expected
+):
+    """Given: A pattern with authored count and omission, then a feature mirror.
+    When: Select copies only or also select the original cut.
+    Then: Expect an unchanged receiver only when every selected source is empty.
+    """
+    base = ShapeIR(BoxIR(80, 60, 8))
+    tool = ShapeIR(CylinderIR(6, 20), position=(-20, -15, 0))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    prior = ShapeIR(
+        BodyPatternIR(
+            cut, "linear", (count,), (10,), (1, 0, 0), source_step=0, suppress=omit
+        )
+    )
+    copies = ShapeIR(FeatureMirrorIR(prior, Plane.YZ, (0,)))
+    all_members = ShapeIR(FeatureMirrorIR(prior, Plane.YZ, (1, 0)))
+    command = ShapeTranslator().translate_shape(copies)[-1].command
+    complete = ShapeTranslator().translate_shape(all_members)[-1].command
+    assert isinstance(command, FeatureMirrorCommand)
+    assert isinstance(complete, FeatureMirrorCommand)
+    assert command.empty_source is expected
+    assert not complete.empty_source

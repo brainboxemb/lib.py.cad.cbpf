@@ -90,15 +90,15 @@ def test_feature_mirror_ir_stops_at_independent_body_boundary():
     assert caught.value.code == "INVALID_FEATURE"
 
 
-def test_feature_mirror_ir_defers_recursive_pattern_source():
+def test_feature_mirror_ir_selects_recursive_pattern_source():
     """Given: An existing applied pattern.
     When: Select that pattern as a feature mirror source.
-    Then: Reject the future S143 scope explicitly in S142.
+    Then: Retain the prior pattern itself, not its original cut.
     """
     cut, _ = _receiver()
     pattern = ShapeIR(
         BodyPatternIR(cut, "linear", (2,), (20,), (1, 0, 0), source_step=0)
     )
-    with pytest.raises(ForgeError) as caught:
-        FeatureMirrorIR(pattern, Plane.YZ, (0,))
-    assert caught.value.code == "INVALID_FEATURE"
+    reflected = FeatureMirrorIR(pattern, Plane.YZ, (0,))
+    assert reflected.feature_sources()[0] is pattern
+    assert reflected.to_dict()["operation_refs"] == [0]

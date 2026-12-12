@@ -45,6 +45,7 @@ class FeatureMirrorCommand(Command):
     feature_sources: tuple[int, ...]
     body: str | None = None
     features: tuple[str, ...] = ()
+    empty_source: bool = False
 
     def bind(self, target: str | None, tool: str | None) -> "FeatureMirrorCommand":
         """Bind the exact live receiver for response validation."""

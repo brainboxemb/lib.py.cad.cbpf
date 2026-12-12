@@ -16,12 +16,34 @@ and API of the step in which they appear.
 
 ### Public API and behavior
 
+- **Changed:** Applied results of `Shape.linear_pattern()`,
+  `rectangular_pattern()`, `circular_pattern()`, `path_pattern()` and
+  `mirror()` can be selected as an exact source of a subsequent feature
+  repeat. A selected repeat refers only to the generated members. Include
+  the original cut and modifier explicitly to repeat them too. Independent
+  body repetitions remain excluded; existing models require no migration.
+  This behavior is under verification.
+
+  ```python
+  from cbpf import Box, Hole, Plane
+
+  plate = Box(120, 100, 10)
+  hole = Hole(d=8).on(plate.top, x=20, y=15)
+  cut = plate + hole
+  pair = cut.linear_pattern(hole, count=2, spacing=20)
+  model = pair.mirror(Plane.YZ, source=[hole, pair])
+  ```
+
+## [Step 0142] - 2026-12-12
+
+### Public API and behavior
+
 - **Added:** `Shape.mirror(plane, source=...)` or `mirror(plane, feature=...)`
   selects direct applied cuts and associated chamfers or fillets for reflection
   on the same body, retaining the original operations. The existing
   `mirror(plane)` still reflects and replaces the whole body. Recursive
   repeat sources and multi-command or additive groups are not included.
-  Existing models require no migration. This behavior is under verification.
+  Existing models require no migration. This behavior is accepted on DEV.
 
   ```python
   from cbpf import Box, Hole, Plane

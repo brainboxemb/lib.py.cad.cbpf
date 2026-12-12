@@ -10,7 +10,11 @@ from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
-from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
+from cbpf.backend.solidcraft.commands.mirror import (
+    FeatureMirrorCommand,
+    MirrorCommand,
+    RemoveCommand,
+)
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
@@ -451,6 +455,16 @@ class ShapeTranslator:
                         isinstance(geometry, BooleanIR)
                         and getattr(step.command, "operation", None)
                         == geometry.operation
+                    )
+                    or (
+                        isinstance(geometry, BodyPatternIR)
+                        and geometry.has_feature_source
+                        and isinstance(step.command, PatternCommand)
+                        and bool(step.command.feature_sources)
+                    )
+                    or (
+                        isinstance(geometry, FeatureMirrorIR)
+                        and isinstance(step.command, FeatureMirrorCommand)
                     )
                 ):
                     raise ForgeError(
