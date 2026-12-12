@@ -73,3 +73,43 @@ No numbered milestone change is authorized by this document.
 | P5 — remaining domains | Scope review of surface, frame, weld, assembly motion, drawings, material/inspection; classify each engine behavior. | Explicit implementation or scope disposition and exact evidence for every approved modeling scenario. Interactive app facilities do not automatically belong in CBPF. |
 
 Review first with maintainer. Record change-first design and acceptance for each approved work package. The actual consumer remains independent integration verification, not the sole evidence or a reason to implement only a one-off combination.
+
+## 5. P1 implementation delta — S141–S145, 2026-12-12
+
+Keep the S140 rows above as the original pinned comparison. The
+following delta is based on accepted S144 source
+`c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab`, its permanent
+qualification [48974374287](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48974374287),
+and actual test assertions. S141–S144 permanent primary and archive
+jobs have been checked. The detailed 20-example reconciliation is in
+[p1-applied-feature-composition-s140.md](p1-applied-feature-composition-s140.md).
+
+| Scenario | Current bounded support | Remaining gap or limit |
+| --- | --- | --- |
+| C04 | Earlier pattern as exact applied source. Source cases cover all four repeat modes, and measured nested bore cases cover all four modes. | Not a promise for every upstream feature family. |
+| C05 | Explicit original plus generated features; measured seed+pattern mirror and complete eight-bore group. | Selection is explicit; no implicit inclusion of the seed. |
+| C06 | S144 supports a cylinder join followed by cut and rim modifier, grouped rectangular repeat or feature mirror. | The exact upstream dependent extrusion join/cut family is not automatically equivalent. |
+| C07 | Mirror of mirror and pattern of mirror on the same ordinary solid; exact measured stations. | The upstream moved/turned component owner case has not been demonstrated by those tests. Separate owner-local witness required. |
+| C08 | Bounded additive cylinder join/cut/modifier group, measured rectangular and mirror cases. | Circular additive group from the upstream example remains outside this verified subset. Do not equate circular composed-cut support with circular additive support. |
+| C09 | A logical two-cutter span with modifier expands to three exact ordered feature identities. Five measured modes: linear, rectangular, circular, path and mirror. | Evidence for the supported cutter families, not arbitrary multi-command logical operations. |
+
+S145 adds the existing operation-edge selector for a named direct
+face-attached sketch cut. Full Ready
+[48980898008](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48980898008)
+passed on candidate `3670a40eaf77e3e804d9cf3d1e04703c698f305f`.
+All four measured cases (one/eight slots × chamfer/fillet) and
+source/controlled topology cases passed. PR #954 merged at
+`dc60c1e377a6232a618447763d9b7c47a75e6cda`; the accepted source
+tree matches the tested merge tree
+`0fd67a56f1a45899d5766419337b1f4c3dc29370`. Permanent
+qualification and archive are still separate acceptance obligations.
+Other generated cut families and implicit repeated-copy selection are
+not added by S145.
+
+This resolves the initial shared-selection, recursive repetition and
+logical-span gaps for the explicitly qualified families. It does not
+resolve P2 result cardinality/ownership or P3 extent options. The
+consumer-specific combination of a diagonal symbolic slot pattern,
+earlier revolved bore pattern, a stock corner modifier and component
+ownership remains the proposed S146 check; see
+[s145-consumer-verification-draft.md](s145-consumer-verification-draft.md).
