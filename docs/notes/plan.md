@@ -5,15 +5,21 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current status — S147 accepted (2026-12-12)
+## Current status — S148 accepted (2026-12-12)
+
+S148 (#962, Change 0414) is accepted on DEV at `4d7e994e`.
+Permanent primary 48993678186 published `ba21e72f`; immutable
+`snapshot/step0148` at `c175260f` matches the accepted source tree.
+Extended 48994348171 passed. Typed driving sizes, line angles and signed
+arc sweeps are verified on the bounded internal seed route. No new public
+syntax or catalog changes. S149 geometric constraints are next.
 
 S147 (#960, Change 0413) is accepted on DEV at `4fbaef3e`.
 Permanent primary 48987547239 published `3d5ff11e`; immutable
 `snapshot/step0147` at `5f94f6a5` has the identical tested and accepted
 source tree. Thirty new reference cases passed; existing public API,
 serialized sketches and CAD commands are unchanged. Extended 48988217324
-is independently requested. S148 driving dimensions is the next step;
-review its public and IR contract before implementation.
+passed. S148 followed this bounded internal checkpoint.
 
 S146 (#956, Change 0412) is accepted on DEV at `a83d22e7`.
 Permanent primary 48984438736 published `fa0ea88a`; immutable
@@ -80,7 +86,7 @@ independent; no catalog migration is an acceptance gate for these steps.
 | Package | Scope | State |
 | --- | --- | --- |
 | P1 | Applied Operation Composition | Bounded S141–S146 scope accepted; retain recorded limits. |
-| P2 | Sketch Dimensions and Geometric Constraints | First priority; S147 accepted, S148–S153 planned below. |
+| P2 | Sketch Dimensions and Geometric Constraints | First priority; S147–S148 accepted, S149–S153 planned below. |
 | P3 | Result Cardinality and Ownership | Design available in research PR #948 (formerly P2). |
 | P4 | Pattern Distance and Extrusion Extent | Design available in #948 (formerly P3). |
 | P5 | Feature and Reference Coverage | Partial design in #948 (formerly P4); coordinate sketch references with P2. |
@@ -93,14 +99,14 @@ Do not rename immutable history or duplicate research merely to renumber it.
 | Step | Scope | Acceptance boundary |
 | --- | --- | --- |
 | S147 | Sketch Entity and Reference Contract | Accepted #960; shared internal owner-local reference semantics for authored curves, vertices, centers and sketch datums; exact identity, validation and compatibility. [Change 0413](../dhf/changes/0413-sketch-entity-reference-contract.md). |
-| S148 | Sketch Driving Dimensions | Typed driving radius, diameter, length, angle and sweep; review existing production line dimensions and upstream typed dimension tests. Separate authored values from initial geometry. |
+| S148 | Sketch Driving Dimensions | Accepted #962; typed driving radius, diameter, length, angle and signed sweep; explicit numeric seeds and exact observed binding. [Change 0414](../dhf/changes/0414-sketch-driving-dimensions.md). |
 | S149 | Geometric Constraints | Bounded common horizontal, vertical, coincident, parallel, perpendicular and equal relations; typed references and exact solver behavior. |
 | S150 | Arc Construction | Radius, center, sweep, tangent and endpoint relationships using the common dimension/constraint contract. No separate consumer-specific geometry formula. |
 | S151 | Path2D and Sketch Composition | Shared semantics for closed paths, sketch entities and open chains where applicable; retain explicit coordinate compatibility. |
 | S152 | Associative Sketch References | Construction geometry and supported projected references, exact ownership and saved association; coordinate existing plane/face contracts. |
 | S153 | Integrated Sketch Verification | Independent closed profiles, extrude/revolve and supported transform/repetition combinations; parameter edits and reopen. Star Knob geometry is one representative library witness, not a catalog migration task. |
 
-S147 is accepted; S148 is the next checkpoint. The step sequence and general objective
+S148 is accepted; S149 is the next checkpoint. The step sequence and general objective
 are approved; later public API spellings, compatibility decisions and exact
 acceptance contracts still require the normal change-first review. No dependent
 implementation before the preceding step's permanent primary and archive.
