@@ -5,6 +5,8 @@ import math
 import pytest
 
 from cbpf.ir import BoxIR, ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
 from cbpf.shared.geometry import Plane
 
@@ -283,3 +285,122 @@ def test_drafted_tool_repeat(
             backend.save(path)
             native_query(backend, "doc.open", {"path": str(path)})
             verify(backend, angle, count, mirrored=cut)
+
+
+@pytest.mark.parametrize("use_names", [False, True])
+def test_draft_follows_source_and_neutral_edits(
+    use_names, native_case, native_session, native_query
+):
+    """Given: A variable-size prism and an unrelated independent body.
+    When: Draft two flanks using a variable neutral offset and edit the prism.
+    Then: The selected faces follow the source, preserving the other body.
+    """
+    output, command = native_case(f"draft_source_edits_{use_names}")
+    path = output / "model.sc"
+    width = ParameterIR("width_mm", LiteralIR(12), "mm")
+    length = ParameterIR("length_mm", LiteralIR(20), "mm")
+    model = ModelIR((
+        ShapeIR(BoxIR(length, width, 6), position=(10, 0, 0), name="Slide"),
+        ShapeIR(BoxIR(5, 5, 5), position=(10, 30, 0), name="Other"),
+    ))
+
+    def verify(backend, w, length, offset, angle):
+        measured = {body.name: body for body in backend.measure()}
+        assert set(measured) == {"Slide", "Other"}
+        body, other = measured["Slide"], measured["Other"]
+        assert body.closed and other.closed
+        assert other.volume_mm3 == pytest.approx(125, abs=1e-5)
+        assert other.minimum == pytest.approx((7.5, 27.5, -2.5))
+        assert other.maximum == pytest.approx((12.5, 32.5, 2.5))
+        factor = math.tan(math.radians(angle))
+        expected = 6 * length * (w - 2 * (10 - offset) * factor)
+        assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
+        assert body.minimum[0] == pytest.approx(10 - length / 2)
+        assert body.maximum[0] == pytest.approx(10 + length / 2)
+        assert body.minimum[2] == pytest.approx(-3)
+        assert body.maximum[2] == pytest.approx(3)
+        samples = [
+            (10 + length * frac, sign)
+            for frac in (-0.4, 0, 0.4)
+            for sign in (-1, 1)
+        ]
+        hits = native_query(
+            backend,
+            "view.pick",
+            {
+                "bodies": ["Slide"],
+                "clouds": False,
+                "rays": [
+                    {"origin": [x, sign * 20, 0], "dir": [0, -sign, 0]}
+                    for x, sign in samples
+                ],
+            },
+        )["hits"]
+        assert len(hits) == len(samples)
+        for hit, (x, sign) in zip(hits, samples, strict=True):
+            assert hit["point"] == pytest.approx(
+                [x, sign * (w / 2 - (x - offset) * factor), 0],
+                abs=1e-5,
+            )
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        for name, expression, unit in (
+            ("draft_deg", "5 deg", "deg"),
+            ("neutral_mm", "2 mm", "mm"),
+        ):
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": name, "expression": expression, "unit": unit},
+            )
+        faces = native_query(backend, "model.faces", {"body": "Slide"})["faces"]
+        selected = [
+            face
+            for face in faces
+            if face["plane_normal"] and abs(face["plane_normal"][1]) > 0.9
+        ]
+        assert len(selected) == 2
+        assert all(face["exact"] and face["name"] for face in selected)
+        picks = (
+            [face["name"] for face in selected]
+            if use_names
+            else [[10, -6, 0], [10, 6, 0]]
+        )
+        result = native_query(
+            backend,
+            "solid.draft",
+            {
+                "body": "Slide",
+                "faces": picks,
+                "angle": "draft_deg",
+                "neutral": {"origin": ["neutral_mm", 0, 0], "normal": [1, 0, 0]},
+            },
+        )
+        assert result["changed_bodies"] == ["Slide"]
+        assert not result["created_bodies"] and not result["removed_bodies"]
+        verify(backend, 12, 20, 2, 5)
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        verify(backend, 12, 20, 2, 5)
+        for name, expression, w, length, offset, angle in (
+            ("width_mm", "8 mm", 8, 20, 2, 5),
+            ("length_mm", "12 mm", 8, 12, 2, 5),
+            ("neutral_mm", "6 mm", 8, 12, 6, 5),
+            ("draft_deg", "-5 deg", 8, 12, 6, -5),
+            ("width_mm", "12 mm", 12, 12, 6, -5),
+            ("length_mm", "20 mm", 12, 20, 6, -5),
+            ("neutral_mm", "2 mm", 12, 20, 2, -5),
+            ("draft_deg", "5 deg", 12, 20, 2, 5),
+        ):
+            result = native_query(
+                backend,
+                "parameters.change",
+                {"name": name, "expression": expression},
+            )
+            assert result["errors"] == []
+            verify(backend, w, length, offset, angle)
+            backend.save(path)
+            native_query(backend, "doc.open", {"path": str(path)})
+            verify(backend, w, length, offset, angle)
