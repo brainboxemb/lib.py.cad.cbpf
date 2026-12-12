@@ -14,6 +14,17 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [Step 0148] - 2026-12-12
+
+### Internal implementation
+
+- **Added:** Typed driving length, radius, diameter, line angle and signed
+  arc sweep on explicitly declared solver seed geometry. The related sketch
+  uses exact curve and point references, explicit anchors and driving
+  expressions. Parameter changes and reopened line, circle and arc/chord
+  geometry are verified in SolidCraft. Public modeling signatures and
+  existing coordinate-driven sketches are unchanged; no migration is needed.
+
 ## [Step 0147] - 2026-12-12
 
 ### Internal implementation
