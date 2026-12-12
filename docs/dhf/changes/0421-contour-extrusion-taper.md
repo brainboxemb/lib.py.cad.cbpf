@@ -22,3 +22,22 @@ Keep the public signature and neutral representation unchanged. Extend the admit
 
 ## Non-scope and rollback
 No arbitrary contour scaling, arc draft, arbitrary pattern expansion, kernel implementation or production Forge changes. Catalog TEST remains untouched. Revert the draft branch if the direct operation fails. 
+
+## Research checkpoint 1
+CI 49021804158, revision 9f7d98320b45ce70880863d0b1c95a5dd501cbe9:
+1713 unit tests and all five selected SolidCraft tests passed, including the
+trapezoid, cap area, volume, independent angle/depth edits and reopen. The
+first CI request was rejected because unit files are not valid library_tests
+selectors; the corrected request ran the entire unit layer and one CAD module.
+Production SCPF at 8045c309e95d353f0cd58267d608576d4ee322ce uses an actual
+solid.extrude taper command for its rectangular Shape.taper contract;
+no straight-contour or applied draft pattern evidence was identified there.
+
+## Research checkpoint 2
+Evaluate a direct detached drafted contour cut and join as one exact applied
+feature when selected for a pattern. Admit the immediate linear join only for
+this bounded operand; preserve the existing rectangular and other additive
+restrictions. Test each operation on a separate plate, three/two/three count,
+pitch and angle edits after reopen, closed body, independent volumes, cap area,
+station spacing, and exact single applied feature rather than a body copy or
+combine. This remains a research candidate pending CAD evidence.
