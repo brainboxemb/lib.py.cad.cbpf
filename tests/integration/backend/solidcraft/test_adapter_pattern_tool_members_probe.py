@@ -198,6 +198,24 @@ def test_applied_pattern_alternative(cut, native_case, native_session, native_qu
                 row = _observe(backend, native_query, cut, n, spacing, size)
                 assert row["matches_expected"], row
                 observations.append(row)
+        # At pitch 30 the third station is x=70, entirely outside the plate.
+        # This is a diagnostic of rebuild behavior, not a support assertion.
+        outside = native_query(
+            backend, "parameters.change", {"name": "pitch_mm", "expression": 30}
+        )
+        outside_row = {
+            "requested_centers_x": [10, 40, 70],
+            "parameter_reply": outside,
+            "bodies": [asdict(body) for body in backend.measure()],
+            "timeline": native_query(backend, "document.inspect", {}),
+        }
+        (output / "outside-station.json").write_text(json.dumps(outside_row, indent=2))
+        restored = native_query(
+            backend, "parameters.change", {"name": "pitch_mm", "expression": 10}
+        )
+        row = _observe(backend, native_query, cut, 3, 10, height)
+        assert restored["errors"] == [] and row["matches_expected"], row
+        observations.append(row)
     (output / "applied-pattern.json").write_text(json.dumps(observations, indent=2))
 
 
