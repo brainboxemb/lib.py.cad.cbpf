@@ -842,11 +842,13 @@ def test_driving_point_coordinates(native_case, native_session, native_query):
         assert check(backend, identity, 14, 6) == ids
 
 
-def _crown_model(radius_value=130):
-    a = ParameterIR("stem_mm", LiteralIR(14), "mm")
-    b = ParameterIR("head_mm", LiteralIR(22), "mm")
-    height = ParameterIR("height_mm", LiteralIR(35), "mm")
-    wall = ParameterIR("wall_mm", LiteralIR(16), "mm")
+def _crown_model(
+    stem_value=14, head_value=22, height_value=35, wall_value=16, radius_value=130
+):
+    a = ParameterIR("stem_mm", LiteralIR(stem_value), "mm")
+    b = ParameterIR("head_mm", LiteralIR(head_value), "mm")
+    height = ParameterIR("height_mm", LiteralIR(height_value), "mm")
+    wall = ParameterIR("wall_mm", LiteralIR(wall_value), "mm")
     radius = ParameterIR("crown_mm", LiteralIR(radius_value), "mm")
     refs = tuple(SketchReferenceIR("curve", 0, i) for i in range(6))
     vertices = tuple(
@@ -942,23 +944,47 @@ def test_related_crown_revolve(native_case, native_session, native_query):
     output, command = native_case("related_crown")
     path = output / "model.sc"
     names = ("stem_mm", "head_mm", "height_mm", "wall_mm", "crown_mm")
-    sizes = [14, 22, 35, 16, 130]
+    nominal = (14, 22, 35, 16, 130)
+    edited = (12, 24, 36, 17, 100)
+    sizes = list(nominal)
+
+    def edit(backend, index, value):
+        result = native_query(
+            backend,
+            "parameters.change",
+            {"name": names[index], "expression": f"{value} mm"},
+        )
+        assert result["errors"] == []
+        sizes[index] = value
+
     with native_session(output, command) as backend:
         (identity,) = backend.execute(_crown_model()).created_sketches
-        ids = _crown(backend, native_query, identity, *sizes)
-        for index, value in ((4, 100), (1, 24), (2, 36), (3, 17), (0, 12)):
-            result = native_query(
-                backend,
-                "parameters.change",
-                {"name": names[index], "expression": f"{value} mm"},
-            )
-            assert result["errors"] == []
-            sizes[index] = value
+        ids = _crown(backend, native_query, identity, *nominal)
+        # Each dimension must be independently editable from nominal.
+        for index in (4, 1, 2, 3, 0):
+            edit(backend, index, edited[index])
             assert _crown(backend, native_query, identity, *sizes) == ids
+            edit(backend, index, nominal[index])
+            assert _crown(backend, native_query, identity, *nominal) == ids
+        for index in (4, 1, 2, 3, 0):
+            edit(backend, index, edited[index])
+        assert _crown(backend, native_query, identity, *edited) == ids
         backend.save(path)
+    restored = output / "restored.sc"
     with native_session(output, command, "reopen-session.json") as backend:
         native_query(backend, "doc.open", {"path": str(path)})
-        assert _crown(backend, native_query, identity, *sizes) == ids
+        assert _crown(backend, native_query, identity, *edited) == ids
+        for index in (0, 3, 2, 1, 4):
+            edit(backend, index, nominal[index])
+        assert _crown(backend, native_query, identity, *nominal) == ids
+        backend.save(restored)
+    with native_session(output, command, "restored-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(restored)})
+        assert _crown(backend, native_query, identity, *nominal) == ids
+    # Fresh construction must not depend on the previously solved history.
+    with native_session(output, command, "fresh-session.json") as backend:
+        (fresh,) = backend.execute(_crown_model(*edited)).created_sketches
+        _crown(backend, native_query, fresh, *edited)
 
 
 @pytest.mark.verifies("VER-SKCOORD-EDIT", id="TEST-SKCOORD-CROWN-IMPOSSIBLE")

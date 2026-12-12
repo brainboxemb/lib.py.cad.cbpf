@@ -468,3 +468,90 @@ def test_arc_relationship_invalid_operands(kind, operands):
                 (0, 1), (), (), (SketchGeometricConstraintIR(kind, operands),)
             ),
         )
+
+
+@pytest.mark.verifies("VER-SKCOORD-INTENT", id="TEST-SKCOORD-UNIT-CONFLICT")
+def test_coordinate_parameter_cannot_also_drive_angle():
+    """Given: A single untyped parameter used for position and line heading.
+    When: Resolve the complete sketch's unit roles.
+    Then: Reject incompatible length and angle usage before execution.
+    """
+    value = ParameterIR("quantity", LiteralIR(10))
+    sketch = SketchIR(
+        "CoordinateAngle",
+        Plane.XY,
+        (),
+        open_chain=OpenChainIR(((0, 0), (12, 8)), (LineSegmentIR("line"),)),
+        dimensions=SketchDimensionsIR(
+            (None,),
+            (SketchReferenceIR("vertex", member=0),),
+            (
+                SketchCoordinateDimensionIR(
+                    SketchReferenceIR("vertex", member=1), "x", value
+                ),
+                SketchAngleDimensionIR(
+                    SketchReferenceIR("curve", member=0), "angle", value
+                ),
+            ),
+        ),
+    )
+    with pytest.raises(ForgeError, match="requires"):
+        resolve_parameters(sketch)
+
+
+@pytest.mark.parametrize("member", [3, 7])
+@pytest.mark.verifies("VER-SKCOORD-INVALID", id="TEST-SKCOORD-FOREIGN-VERTEX")
+def test_coordinate_requires_existing_vertex(member):
+    """Given: An index outside the original line chain.
+    When: Validate a driving coordinate on that index.
+    Then: Refuse the unresolved vertex rather than select another point.
+    """
+    with pytest.raises(ForgeError, match="Unknown sketch vertex"):
+        SketchIR(
+            "Coordinate",
+            Plane.XY,
+            (),
+            open_chain=OpenChainIR(((0, 0), (11, 7)), (LineSegmentIR("line"),)),
+            dimensions=SketchDimensionsIR(
+                (None,),
+                (SketchReferenceIR("vertex", member=0),),
+                (
+                    SketchCoordinateDimensionIR(
+                        SketchReferenceIR("vertex", member=member), "x", 12
+                    ),
+                ),
+            ),
+        )
+
+
+@pytest.mark.parametrize("pair", [(0, 1), (0, 2)])
+@pytest.mark.verifies("VER-SKARC-INVALID", id="TEST-SKARC-NONADJACENT")
+def test_tangent_requires_adjacent_arc_and_curve(pair):
+    """Given: A closed contour with two consecutive lines and a nonadjacent arc.
+    When: Request line-line or disconnected line-arc tangency.
+    Then: Reject an unsupported pair even within the same owner.
+    """
+    contour = ContourIR(
+        (
+            ContourVertexIR((0, 0), "a"),
+            ContourVertexIR((10, 0), "b"),
+            ContourVertexIR((10, 10), "c"),
+            ContourVertexIR((0, 10), "d"),
+        ),
+        (
+            LineSegmentIR("bottom"),
+            LineSegmentIR("right"),
+            ArcThroughSegmentIR("arc", (5, 12)),
+            LineSegmentIR("left"),
+        ),
+    )
+    refs = tuple(SketchReferenceIR("curve", 0, index) for index in pair)
+    with pytest.raises(ForgeError, match="Incompatible"):
+        SketchIR(
+            "Tangent",
+            Plane.XY,
+            (contour,),
+            dimensions=SketchDimensionsIR(
+                (0,), (), (), (SketchGeometricConstraintIR("tangent", refs),)
+            ),
+        )
