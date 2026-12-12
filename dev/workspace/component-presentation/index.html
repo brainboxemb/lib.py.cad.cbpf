@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Component material and appearance – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/component_presentation/model.py
 from cbpf import Box, Component, Material, Parameter PETG = Material(&#34;PETG prototype&#34;, density_g_cm3=1.27, color=&#34;#30343B&#34;) WOOD = Material(&#34;Wood prototype&#34;, density_g_cm3=0.7, color=&#34;#B08040&#34;) ALUMINUM = Material(&#34;Aluminum prototype&#34;, density_g_cm3=2.7, color=&#34;#AABBCC&#34;) height_mm = Parameter(&#34;height_mm&#34;, 5) with Component(&#34;Assembly&#34;) as model: with Component(&#34;Bracket&#34;) as bracket: Box(10, 10, height_mm, name=&#34;Default&#34;) Box(10, 10, 6, name=&#34;Metal&#34;).move(x=20).with_material( &#34;Aluminum prototype&#34;, density_g_cm3=2.7, color=&#34;#AABBCC&#34; ) with Component(&#34;Child&#34;, material=WOOD): Box(10, 10, 8, name=&#34;Wood&#34;).move(x=30) Box(10, 10, 7, name=&#34;Colored&#34;).move(x=40).with_appearance(&#34;#FF8000&#34;) bracket.with_material(PETG).with_appearance(&#34;#202020&#34;) bracket.copy(name=&#34;Linked&#34;).at(x=100) with Component(&#34;Independent&#34;, material=ALUMINUM): Box(10, 10, 9, name=&#34;IndependentBody&#34;).move(x=200) model.with_material(Material(&#34;Unused&#34;, density_g_cm3=1.0)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit height_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 1, &#34;name&#34;: &#34;Unused&#34; }, &#34;name&#34;: &#34;Assembly&#34;, &#34;objects&#34;: [ { &#34;appearance&#34;: &#34;#202020&#34;, &#34;material&#34;: { &#34;color&#34;: &#34;#30343B&#34;, &#34;density_g_cm3&#34;: 1.27, &#34;name&#34;: &#34;PETG prototype&#34; }, &#34;name&#34;: &#34;Bracket&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;name&#34;: &#34;Default&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, { &#34;geometry&#34;: { &#34;height&#34;: 6, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;material&#34;: { &#34;color&#34;: &#34;#AABBCC&#34;, &#34;density_g_cm3&#34;: 2.7, &#34;name&#34;: &#34;Aluminum prototype&#34; }, &#34;name&#34;: &#34;Metal&#34;, &#34;position&#34;: [ 20, 0, 0 ] }, { &#34;material&#34;: { &#34;color&#34;: &#34;#B08040&#34;, &#34;density_g_cm3&#34;: 0.7, &#34;name&#34;: &#34;Wood prototype&#34; }, &#34;name&#34;: &#34;Child&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;name&#34;: &#34;Wood&#34;, &#34;position&#34;: [ 30, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;appearance&#34;: &#34;#FF8000&#34;, &#34;geometry&#34;: { &#34;height&#34;: 7, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;name&#34;: &#34;Colored&#34;, &#34;position&#34;: [ 40, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Linked&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 100, 0, 0 ] }, { &#34;material&#34;: { &#34;color&#34;: &#34;#AABBCC&#34;, &#34;density_g_cm3&#34;: 2.7, &#34;name&#34;: &#34;Aluminum prototype&#34; }, &#34;name&#34;: &#34;Independent&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 9, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;name&#34;: &#34;IndependentBody&#34;, &#34;position&#34;: [ 200, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
@@ -23,8 +23,8 @@ Max: [105,5,2.5] Metal (Assembly:1/Bracket:2) true 600 Min: [115,-5,-3]
 Max: [125,5,3] Colored (Assembly:1/Bracket:2) true 700 Min: [135,-5,-3.5]
 Max: [145,5,3.5] Wood (Assembly:1/Bracket:2/Child:1) true 800 Min: [125,-5,-4]
 Max: [135,5,4] Wood true 800 Min: [25,-5,-4]
-Max: [35,5,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 2.5 ], &#34;minimum&#34;: [ -5, -5, -2.5 ], &#34;name&#34;: &#34;Default&#34;, &#34;volume_mm3&#34;: 500 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 5, 3 ], &#34;minimum&#34;: [ 15, -5, -3 ], &#34;name&#34;: &#34;Metal&#34;, &#34;volume_mm3&#34;: 600 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 45, 5, 3.5 ], &#34;minimum&#34;: [ 35, -5, -3.5 ], &#34;name&#34;: &#34;Colored&#34;, &#34;volume_mm3&#34;: 700 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 205, 5, 4.5 ], &#34;minimum&#34;: [ 195, -5, -4.5 ], &#34;name&#34;: &#34;IndependentBody&#34;, &#34;volume_mm3&#34;: 900 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 5, 2.5 ], &#34;minimum&#34;: [ 95, -5, -2.5 ], &#34;name&#34;: &#34;Default (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 500 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 125, 5, 3 ], &#34;minimum&#34;: [ 115, -5, -3 ], &#34;name&#34;: &#34;Metal (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 600 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 145, 5, 3.5 ], &#34;minimum&#34;: [ 135, -5, -3.5 ], &#34;name&#34;: &#34;Colored (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 700 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 135, 5, 4 ], &#34;minimum&#34;: [ 125, -5, -4 ], &#34;name&#34;: &#34;Wood (Assembly:1/Bracket:2/Child:1)&#34;, &#34;volume_mm3&#34;: 800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 5, 4 ], &#34;minimum&#34;: [ 25, -5, -4 ], &#34;name&#34;: &#34;Wood&#34;, &#34;volume_mm3&#34;: 800 } ], &#34;execution_id&#34;: &#34;9daf9e42-f249-4579-b3a6-ac9d3367aa6b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0139 · passed
-Source revision: eaea743cd1e55a095b2f8c6c9b2493060ac79316
+Max: [35,5,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 2.5 ], &#34;minimum&#34;: [ -5, -5, -2.5 ], &#34;name&#34;: &#34;Default&#34;, &#34;volume_mm3&#34;: 500 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 5, 3 ], &#34;minimum&#34;: [ 15, -5, -3 ], &#34;name&#34;: &#34;Metal&#34;, &#34;volume_mm3&#34;: 600 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 45, 5, 3.5 ], &#34;minimum&#34;: [ 35, -5, -3.5 ], &#34;name&#34;: &#34;Colored&#34;, &#34;volume_mm3&#34;: 700 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 205, 5, 4.5 ], &#34;minimum&#34;: [ 195, -5, -4.5 ], &#34;name&#34;: &#34;IndependentBody&#34;, &#34;volume_mm3&#34;: 900 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 5, 2.5 ], &#34;minimum&#34;: [ 95, -5, -2.5 ], &#34;name&#34;: &#34;Default (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 500 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 125, 5, 3 ], &#34;minimum&#34;: [ 115, -5, -3 ], &#34;name&#34;: &#34;Metal (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 600 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 145, 5, 3.5 ], &#34;minimum&#34;: [ 135, -5, -3.5 ], &#34;name&#34;: &#34;Colored (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 700 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 135, 5, 4 ], &#34;minimum&#34;: [ 125, -5, -4 ], &#34;name&#34;: &#34;Wood (Assembly:1/Bracket:2/Child:1)&#34;, &#34;volume_mm3&#34;: 800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 5, 4 ], &#34;minimum&#34;: [ 25, -5, -4 ], &#34;name&#34;: &#34;Wood&#34;, &#34;volume_mm3&#34;: 800 } ], &#34;execution_id&#34;: &#34;4b80c2ac-a0a8-427d-b198-a85c74dad91f&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0140 · passed
+Source revision: e13ef0d45088fe1edb238e3d8f03b99a656af1f3
 Related record Overview API Reference Material Define a reusable physical material with density and optional color.
 Material(name, *, density_g_cm3, color=None)
 Create an immutable material value to assign to bodies or component definitions. The name must contain 1 to 128 characters after trimming spaces. Choose a design-specific name rather than the name of a built-in CAD material. **Density.** Specify a finite positive value in grams per cubic centimeter, at most 1000. Density determines mass from material volume. For example, 2.7 g/cm³ represents 2700 kg/m³. **Color.** An optional opaque RGB value such as &#34;#A0A0A0&#34; defines the default display color independently of density. A material value does not create geometry or an editable model parameter. Parameters name · str Design-specific material name. density_g_cm3 · float Positive density in g/cm³; maximum 1000. color · str | None Optional opaque RGB default. Full API Reference
@@ -402,6 +402,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Torus
             
           
@@ -752,6 +754,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+              Independent extruded letters
+            
+          
+            
           
             
           
@@ -999,6 +1005,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Reusable angled sketch support
+            
+          
             
           
             
@@ -1455,6 +1463,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
         
       
         
@@ -1727,6 +1737,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               round through hole
+            
+          
             
           
             
@@ -2137,6 +2149,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
         
       
         
@@ -2467,6 +2481,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
         
       
         
@@ -2673,6 +2689,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Ordered occurrence placement
+            
+          
             
           
             
@@ -3147,6 +3165,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
         
       
         
@@ -3475,6 +3495,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
         
       
         
@@ -3675,6 +3697,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Optional cut
+            
+          
             
           
             
@@ -4123,6 +4147,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
         
       
         
@@ -4419,6 +4445,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Technical plate drawing
+            
+          
             
           
             
@@ -5383,7 +5411,7 @@ model.with_material(Material(&#34;Unused&#34;, density_g_cm3=1.0))
       &#34;volume_mm3&#34;: 800
     }
   ],
-  &#34;execution_id&#34;: &#34;9daf9e42-f249-4579-b3a6-ac9d3367aa6b&#34;,
+  &#34;execution_id&#34;: &#34;4b80c2ac-a0a8-427d-b198-a85c74dad91f&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5393,8 +5421,8 @@ model.with_material(Material(&#34;Unused&#34;, density_g_cm3=1.0))
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0139 · passed
-  Source revision: eaea743cd1e55a095b2f8c6c9b2493060ac79316
+  step0140 · passed
+  Source revision: e13ef0d45088fe1edb238e3d8f03b99a656af1f3
   
   
 
@@ -5491,6 +5519,8 @@ This changes the completed component and returns it without rebuilding geometry.
             Four definitions and exact linked identity; exactly three named material creations; nine closed bodies have independently expected placement, bounds, volume, density, mass and RGB before and after the edit.
             Linked specifications and requirements
             
+            
+              
             
               
             
@@ -5729,6 +5759,8 @@ This changes the completed component and returns it without rebuilding geometry.
                 
               
             
+              
+                
               
                 
               
@@ -6162,6 +6194,8 @@ This changes the completed component and returns it without rebuilding geometry.
       
     
       
+    
+      
         
           BKS-SC-PRES-ROOTS
           Resolve effective presentation independently for each direct final root. Do not repaint nested definitions or guess multi-result identities; linked occurrences share the definition.
@@ -6326,6 +6360,8 @@ This changes the completed component and returns it without rebuilding geometry.
         
       
     
+      
+        
       
         
       
@@ -6696,7 +6732,7 @@ This changes the completed component and returns it without rebuilding geometry.
 
 	<meta itemprop="name" content="Component material and appearance">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/component_presentation/model.py
 from cbpf import Box, Component, Material, Parameter PETG = Material(&#34;PETG prototype&#34;, density_g_cm3=1.27, color=&#34;#30343B&#34;) WOOD = Material(&#34;Wood prototype&#34;, density_g_cm3=0.7, color=&#34;#B08040&#34;) ALUMINUM = Material(&#34;Aluminum prototype&#34;, density_g_cm3=2.7, color=&#34;#AABBCC&#34;) height_mm = Parameter(&#34;height_mm&#34;, 5) with Component(&#34;Assembly&#34;) as model: with Component(&#34;Bracket&#34;) as bracket: Box(10, 10, height_mm, name=&#34;Default&#34;) Box(10, 10, 6, name=&#34;Metal&#34;).move(x=20).with_material( &#34;Aluminum prototype&#34;, density_g_cm3=2.7, color=&#34;#AABBCC&#34; ) with Component(&#34;Child&#34;, material=WOOD): Box(10, 10, 8, name=&#34;Wood&#34;).move(x=30) Box(10, 10, 7, name=&#34;Colored&#34;).move(x=40).with_appearance(&#34;#FF8000&#34;) bracket.with_material(PETG).with_appearance(&#34;#202020&#34;) bracket.copy(name=&#34;Linked&#34;).at(x=100) with Component(&#34;Independent&#34;, material=ALUMINUM): Box(10, 10, 9, name=&#34;IndependentBody&#34;).move(x=200) model.with_material(Material(&#34;Unused&#34;, density_g_cm3=1.0)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit height_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 1, &#34;name&#34;: &#34;Unused&#34; }, &#34;name&#34;: &#34;Assembly&#34;, &#34;objects&#34;: [ { &#34;appearance&#34;: &#34;#202020&#34;, &#34;material&#34;: { &#34;color&#34;: &#34;#30343B&#34;, &#34;density_g_cm3&#34;: 1.27, &#34;name&#34;: &#34;PETG prototype&#34; }, &#34;name&#34;: &#34;Bracket&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;name&#34;: &#34;Default&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, { &#34;geometry&#34;: { &#34;height&#34;: 6, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;material&#34;: { &#34;color&#34;: &#34;#AABBCC&#34;, &#34;density_g_cm3&#34;: 2.7, &#34;name&#34;: &#34;Aluminum prototype&#34; }, &#34;name&#34;: &#34;Metal&#34;, &#34;position&#34;: [ 20, 0, 0 ] }, { &#34;material&#34;: { &#34;color&#34;: &#34;#B08040&#34;, &#34;density_g_cm3&#34;: 0.7, &#34;name&#34;: &#34;Wood prototype&#34; }, &#34;name&#34;: &#34;Child&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;name&#34;: &#34;Wood&#34;, &#34;position&#34;: [ 30, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;appearance&#34;: &#34;#FF8000&#34;, &#34;geometry&#34;: { &#34;height&#34;: 7, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;name&#34;: &#34;Colored&#34;, &#34;position&#34;: [ 40, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Linked&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 100, 0, 0 ] }, { &#34;material&#34;: { &#34;color&#34;: &#34;#AABBCC&#34;, &#34;density_g_cm3&#34;: 2.7, &#34;name&#34;: &#34;Aluminum prototype&#34; }, &#34;name&#34;: &#34;Independent&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 9, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;name&#34;: &#34;IndependentBody&#34;, &#34;position&#34;: [ 200, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
@@ -6709,8 +6745,8 @@ Max: [105,5,2.5] Metal (Assembly:1/Bracket:2) true 600 Min: [115,-5,-3]
 Max: [125,5,3] Colored (Assembly:1/Bracket:2) true 700 Min: [135,-5,-3.5]
 Max: [145,5,3.5] Wood (Assembly:1/Bracket:2/Child:1) true 800 Min: [125,-5,-4]
 Max: [135,5,4] Wood true 800 Min: [25,-5,-4]
-Max: [35,5,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 2.5 ], &#34;minimum&#34;: [ -5, -5, -2.5 ], &#34;name&#34;: &#34;Default&#34;, &#34;volume_mm3&#34;: 500 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 5, 3 ], &#34;minimum&#34;: [ 15, -5, -3 ], &#34;name&#34;: &#34;Metal&#34;, &#34;volume_mm3&#34;: 600 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 45, 5, 3.5 ], &#34;minimum&#34;: [ 35, -5, -3.5 ], &#34;name&#34;: &#34;Colored&#34;, &#34;volume_mm3&#34;: 700 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 205, 5, 4.5 ], &#34;minimum&#34;: [ 195, -5, -4.5 ], &#34;name&#34;: &#34;IndependentBody&#34;, &#34;volume_mm3&#34;: 900 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 5, 2.5 ], &#34;minimum&#34;: [ 95, -5, -2.5 ], &#34;name&#34;: &#34;Default (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 500 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 125, 5, 3 ], &#34;minimum&#34;: [ 115, -5, -3 ], &#34;name&#34;: &#34;Metal (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 600 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 145, 5, 3.5 ], &#34;minimum&#34;: [ 135, -5, -3.5 ], &#34;name&#34;: &#34;Colored (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 700 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 135, 5, 4 ], &#34;minimum&#34;: [ 125, -5, -4 ], &#34;name&#34;: &#34;Wood (Assembly:1/Bracket:2/Child:1)&#34;, &#34;volume_mm3&#34;: 800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 5, 4 ], &#34;minimum&#34;: [ 25, -5, -4 ], &#34;name&#34;: &#34;Wood&#34;, &#34;volume_mm3&#34;: 800 } ], &#34;execution_id&#34;: &#34;9daf9e42-f249-4579-b3a6-ac9d3367aa6b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0139 · passed
-Source revision: eaea743cd1e55a095b2f8c6c9b2493060ac79316
+Max: [35,5,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 2.5 ], &#34;minimum&#34;: [ -5, -5, -2.5 ], &#34;name&#34;: &#34;Default&#34;, &#34;volume_mm3&#34;: 500 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 5, 3 ], &#34;minimum&#34;: [ 15, -5, -3 ], &#34;name&#34;: &#34;Metal&#34;, &#34;volume_mm3&#34;: 600 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 45, 5, 3.5 ], &#34;minimum&#34;: [ 35, -5, -3.5 ], &#34;name&#34;: &#34;Colored&#34;, &#34;volume_mm3&#34;: 700 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 205, 5, 4.5 ], &#34;minimum&#34;: [ 195, -5, -4.5 ], &#34;name&#34;: &#34;IndependentBody&#34;, &#34;volume_mm3&#34;: 900 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 5, 2.5 ], &#34;minimum&#34;: [ 95, -5, -2.5 ], &#34;name&#34;: &#34;Default (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 500 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 125, 5, 3 ], &#34;minimum&#34;: [ 115, -5, -3 ], &#34;name&#34;: &#34;Metal (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 600 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 145, 5, 3.5 ], &#34;minimum&#34;: [ 135, -5, -3.5 ], &#34;name&#34;: &#34;Colored (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 700 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 135, 5, 4 ], &#34;minimum&#34;: [ 125, -5, -4 ], &#34;name&#34;: &#34;Wood (Assembly:1/Bracket:2/Child:1)&#34;, &#34;volume_mm3&#34;: 800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 5, 4 ], &#34;minimum&#34;: [ 25, -5, -4 ], &#34;name&#34;: &#34;Wood&#34;, &#34;volume_mm3&#34;: 800 } ], &#34;execution_id&#34;: &#34;4b80c2ac-a0a8-427d-b198-a85c74dad91f&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0140 · passed
+Source revision: e13ef0d45088fe1edb238e3d8f03b99a656af1f3
 Related record Overview API Reference Material Define a reusable physical material with density and optional color.
 Material(name, *, density_g_cm3, color=None)
 Create an immutable material value to assign to bodies or component definitions. The name must contain 1 to 128 characters after trimming spaces. Choose a design-specific name rather than the name of a built-in CAD material. **Density.** Specify a finite positive value in grams per cubic centimeter, at most 1000. Density determines mass from material volume. For example, 2.7 g/cm³ represents 2700 kg/m³. **Color.** An optional opaque RGB value such as &#34;#A0A0A0&#34; defines the default display color independently of density. A material value does not create geometry or an editable model parameter. Parameters name · str Design-specific material name. density_g_cm3 · float Positive density in g/cm³; maximum 1000. color · str | None Optional opaque RGB default. Full API Reference
@@ -6750,11 +6786,11 @@ SPEC-PRES-OWNERSHIP Nested definitions remain independent; linked occurrences sh
 Full specification
 SPEC-PRES-SCOPE Reject component defaults on unsupported multi-result body roots instead of guessing a target identity.
 Full specification">
-	<meta itemprop="wordCount" content="2113">
+	<meta itemprop="wordCount" content="2116">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Component material and appearance">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/component_presentation/model.py
 from cbpf import Box, Component, Material, Parameter PETG = Material(&#34;PETG prototype&#34;, density_g_cm3=1.27, color=&#34;#30343B&#34;) WOOD = Material(&#34;Wood prototype&#34;, density_g_cm3=0.7, color=&#34;#B08040&#34;) ALUMINUM = Material(&#34;Aluminum prototype&#34;, density_g_cm3=2.7, color=&#34;#AABBCC&#34;) height_mm = Parameter(&#34;height_mm&#34;, 5) with Component(&#34;Assembly&#34;) as model: with Component(&#34;Bracket&#34;) as bracket: Box(10, 10, height_mm, name=&#34;Default&#34;) Box(10, 10, 6, name=&#34;Metal&#34;).move(x=20).with_material( &#34;Aluminum prototype&#34;, density_g_cm3=2.7, color=&#34;#AABBCC&#34; ) with Component(&#34;Child&#34;, material=WOOD): Box(10, 10, 8, name=&#34;Wood&#34;).move(x=30) Box(10, 10, 7, name=&#34;Colored&#34;).move(x=40).with_appearance(&#34;#FF8000&#34;) bracket.with_material(PETG).with_appearance(&#34;#202020&#34;) bracket.copy(name=&#34;Linked&#34;).at(x=100) with Component(&#34;Independent&#34;, material=ALUMINUM): Box(10, 10, 9, name=&#34;IndependentBody&#34;).move(x=200) model.with_material(Material(&#34;Unused&#34;, density_g_cm3=1.0)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit height_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 1, &#34;name&#34;: &#34;Unused&#34; }, &#34;name&#34;: &#34;Assembly&#34;, &#34;objects&#34;: [ { &#34;appearance&#34;: &#34;#202020&#34;, &#34;material&#34;: { &#34;color&#34;: &#34;#30343B&#34;, &#34;density_g_cm3&#34;: 1.27, &#34;name&#34;: &#34;PETG prototype&#34; }, &#34;name&#34;: &#34;Bracket&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;name&#34;: &#34;Default&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, { &#34;geometry&#34;: { &#34;height&#34;: 6, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;material&#34;: { &#34;color&#34;: &#34;#AABBCC&#34;, &#34;density_g_cm3&#34;: 2.7, &#34;name&#34;: &#34;Aluminum prototype&#34; }, &#34;name&#34;: &#34;Metal&#34;, &#34;position&#34;: [ 20, 0, 0 ] }, { &#34;material&#34;: { &#34;color&#34;: &#34;#B08040&#34;, &#34;density_g_cm3&#34;: 0.7, &#34;name&#34;: &#34;Wood prototype&#34; }, &#34;name&#34;: &#34;Child&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;name&#34;: &#34;Wood&#34;, &#34;position&#34;: [ 30, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;appearance&#34;: &#34;#FF8000&#34;, &#34;geometry&#34;: { &#34;height&#34;: 7, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;name&#34;: &#34;Colored&#34;, &#34;position&#34;: [ 40, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Linked&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 100, 0, 0 ] }, { &#34;material&#34;: { &#34;color&#34;: &#34;#AABBCC&#34;, &#34;density_g_cm3&#34;: 2.7, &#34;name&#34;: &#34;Aluminum prototype&#34; }, &#34;name&#34;: &#34;Independent&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 9, &#34;length&#34;: 10, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;name&#34;: &#34;IndependentBody&#34;, &#34;position&#34;: [ 200, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
@@ -6767,8 +6803,8 @@ Max: [105,5,2.5] Metal (Assembly:1/Bracket:2) true 600 Min: [115,-5,-3]
 Max: [125,5,3] Colored (Assembly:1/Bracket:2) true 700 Min: [135,-5,-3.5]
 Max: [145,5,3.5] Wood (Assembly:1/Bracket:2/Child:1) true 800 Min: [125,-5,-4]
 Max: [135,5,4] Wood true 800 Min: [25,-5,-4]
-Max: [35,5,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 2.5 ], &#34;minimum&#34;: [ -5, -5, -2.5 ], &#34;name&#34;: &#34;Default&#34;, &#34;volume_mm3&#34;: 500 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 5, 3 ], &#34;minimum&#34;: [ 15, -5, -3 ], &#34;name&#34;: &#34;Metal&#34;, &#34;volume_mm3&#34;: 600 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 45, 5, 3.5 ], &#34;minimum&#34;: [ 35, -5, -3.5 ], &#34;name&#34;: &#34;Colored&#34;, &#34;volume_mm3&#34;: 700 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 205, 5, 4.5 ], &#34;minimum&#34;: [ 195, -5, -4.5 ], &#34;name&#34;: &#34;IndependentBody&#34;, &#34;volume_mm3&#34;: 900 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 5, 2.5 ], &#34;minimum&#34;: [ 95, -5, -2.5 ], &#34;name&#34;: &#34;Default (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 500 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 125, 5, 3 ], &#34;minimum&#34;: [ 115, -5, -3 ], &#34;name&#34;: &#34;Metal (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 600 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 145, 5, 3.5 ], &#34;minimum&#34;: [ 135, -5, -3.5 ], &#34;name&#34;: &#34;Colored (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 700 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 135, 5, 4 ], &#34;minimum&#34;: [ 125, -5, -4 ], &#34;name&#34;: &#34;Wood (Assembly:1/Bracket:2/Child:1)&#34;, &#34;volume_mm3&#34;: 800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 5, 4 ], &#34;minimum&#34;: [ 25, -5, -4 ], &#34;name&#34;: &#34;Wood&#34;, &#34;volume_mm3&#34;: 800 } ], &#34;execution_id&#34;: &#34;9daf9e42-f249-4579-b3a6-ac9d3367aa6b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0139 · passed
-Source revision: eaea743cd1e55a095b2f8c6c9b2493060ac79316
+Max: [35,5,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 2.5 ], &#34;minimum&#34;: [ -5, -5, -2.5 ], &#34;name&#34;: &#34;Default&#34;, &#34;volume_mm3&#34;: 500 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 5, 3 ], &#34;minimum&#34;: [ 15, -5, -3 ], &#34;name&#34;: &#34;Metal&#34;, &#34;volume_mm3&#34;: 600 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 45, 5, 3.5 ], &#34;minimum&#34;: [ 35, -5, -3.5 ], &#34;name&#34;: &#34;Colored&#34;, &#34;volume_mm3&#34;: 700 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 205, 5, 4.5 ], &#34;minimum&#34;: [ 195, -5, -4.5 ], &#34;name&#34;: &#34;IndependentBody&#34;, &#34;volume_mm3&#34;: 900 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 105, 5, 2.5 ], &#34;minimum&#34;: [ 95, -5, -2.5 ], &#34;name&#34;: &#34;Default (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 500 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 125, 5, 3 ], &#34;minimum&#34;: [ 115, -5, -3 ], &#34;name&#34;: &#34;Metal (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 600 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 145, 5, 3.5 ], &#34;minimum&#34;: [ 135, -5, -3.5 ], &#34;name&#34;: &#34;Colored (Assembly:1/Bracket:2)&#34;, &#34;volume_mm3&#34;: 700 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 135, 5, 4 ], &#34;minimum&#34;: [ 125, -5, -4 ], &#34;name&#34;: &#34;Wood (Assembly:1/Bracket:2/Child:1)&#34;, &#34;volume_mm3&#34;: 800 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 35, 5, 4 ], &#34;minimum&#34;: [ 25, -5, -4 ], &#34;name&#34;: &#34;Wood&#34;, &#34;volume_mm3&#34;: 800 } ], &#34;execution_id&#34;: &#34;4b80c2ac-a0a8-427d-b198-a85c74dad91f&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0140 · passed
+Source revision: e13ef0d45088fe1edb238e3d8f03b99a656af1f3
 Related record Overview API Reference Material Define a reusable physical material with density and optional color.
 Material(name, *, density_g_cm3, color=None)
 Create an immutable material value to assign to bodies or component definitions. The name must contain 1 to 128 characters after trimming spaces. Choose a design-specific name rather than the name of a built-in CAD material. **Density.** Specify a finite positive value in grams per cubic centimeter, at most 1000. Density determines mass from material volume. For example, 2.7 g/cm³ represents 2700 kg/m³. **Color.** An optional opaque RGB value such as &#34;#A0A0A0&#34; defines the default display color independently of density. A material value does not create geometry or an editable model parameter. Parameters name · str Design-specific material name. density_g_cm3 · float Positive density in g/cm³; maximum 1000. color · str | None Optional opaque RGB default. Full API Reference
@@ -7689,6 +7725,8 @@ Full specification">
             
           
             
+          
+            
               <option value="torus">Torus</option>
             
           
@@ -8039,6 +8077,10 @@ Full specification">
             
           
             
+              <option value="text2d-independent">Independent extruded letters</option>
+            
+          
+            
           
             
           
@@ -8286,6 +8328,8 @@ Full specification">
           
             
               <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
             
           
             
@@ -8742,6 +8786,8 @@ Full specification">
           
             
           
+            
+          
         </optgroup>
       
         <optgroup label="Boolean operations">
@@ -9014,6 +9060,8 @@ Full specification">
           
             
               <option value="round-through-hole">round through hole</option>
+            
+          
             
           
             
@@ -9424,6 +9472,8 @@ Full specification">
           
             
           
+            
+          
         </optgroup>
       
         <optgroup label="Parameters and dependencies">
@@ -9754,6 +9804,8 @@ Full specification">
           
             
           
+            
+          
         </optgroup>
       
         <optgroup label="Components and assemblies">
@@ -9960,6 +10012,8 @@ Full specification">
           
             
               <option value="occurrence-placement">Ordered occurrence placement</option>
+            
+          
             
           
             
@@ -10434,6 +10488,8 @@ Full specification">
           
             
           
+            
+          
         </optgroup>
       
         <optgroup label="Associative relationships">
@@ -10762,6 +10818,8 @@ Full specification">
           
             
           
+            
+          
         </optgroup>
       
         <optgroup label="Configurations">
@@ -10962,6 +11020,8 @@ Full specification">
           
             
               <option value="optional-cut-set">Optional cut</option>
+            
+          
             
           
             
@@ -11410,6 +11470,8 @@ Full specification">
           
             
           
+            
+          
         </optgroup>
       
         <optgroup label="Drawings">
@@ -11724,6 +11786,8 @@ Full specification">
           
             
           
+            
+          
         </optgroup>
       
     </select>
@@ -11743,7 +11807,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/component_presentation/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/component_presentation/preview.png" alt="Native preview of Component material and appearance" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/component_presentation/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/component_presentation/preview.png" alt="Native preview of Component material and appearance" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -12195,7 +12259,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eaea743cd1e55a095b2f8c6c9b2493060ac79316/examples/component_presentation/model.py"><code>examples/component_presentation/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/examples/component_presentation/model.py"><code>examples/component_presentation/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Material</span><span class="p">,</span> <span class="n">Parameter</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">PETG</span> <span class="o">=</span> <span class="n">Material</span><span class="p">(</span><span class="s2">&#34;PETG prototype&#34;</span><span class="p">,</span> <span class="n">density_g_cm3</span><span class="o">=</span><span class="mf">1.27</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&#34;#30343B&#34;</span><span class="p">)</span>
@@ -12670,18 +12734,18 @@ Full specification">
       "volume_mm3": 800
     }
   ],
-  "execution_id": "9daf9e42-f249-4579-b3a6-ac9d3367aa6b",
+  "execution_id": "4b80c2ac-a0a8-427d-b198-a85c74dad91f",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/component_presentation/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/component_presentation/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/component_presentation/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/component_presentation/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/component_presentation/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/component_presentation/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/component_presentation/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/component_presentation/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/component_presentation/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/component_presentation/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/component_presentation/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/component_presentation/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0139 · passed</p>
-  <p>Source revision: <code>eaea743cd1e55a095b2f8c6c9b2493060ac79316</code></p>
+  <p>step0140 · passed</p>
+  <p>Source revision: <code>e13ef0d45088fe1edb238e3d8f03b99a656af1f3</code></p>
   
   
 </section>
@@ -12778,6 +12842,8 @@ This changes the completed component and returns it without rebuilding geometry.
             <ul><li>Four definitions and exact linked identity; exactly three named material creations; nine closed bodies have independently expected placement, bounds, volume, density, mass and RGB before and after the edit.</li></ul>
             <h3>Linked specifications and requirements</h3>
             
+            
+              
             
               
             
@@ -13016,6 +13082,8 @@ This changes the completed component and returns it without rebuilding geometry.
                 
               
             
+              
+                
               
                 
               
@@ -13351,10 +13419,10 @@ This changes the completed component and returns it without rebuilding geometry.
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-PRES-COMPONENT-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/eaea743cd1e55a095b2f8c6c9b2493060ac79316/tests/integration/forge/test_component_presentation_native.py#L14">Test source</a></p>
-                <code>tests/integration/forge/test_component_presentation_native.py::test_component_presentation</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-PRES-COMPONENT-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/tests/integration/forge/test_component_presentation_native.py#L14">Test source</a></p>
+                <code>tests/integration/forge/test_component_presentation_native.py::test_component_presentation</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/component_presentation/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4afa35405f21a6d1eb559d95b01d2777f22c3574/current/step0139/examples/component_presentation/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/component_presentation/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/component_presentation/session.json">Wire trace</a>
 
 
               
@@ -13367,6 +13435,8 @@ This changes the completed component and returns it without rebuilding geometry.
   
   
     <h2>Linked specifications</h2>
+    
+      
     
       
     
@@ -13613,6 +13683,8 @@ This changes the completed component and returns it without rebuilding geometry.
         
       
     
+      
+        
       
         
       
@@ -14088,7 +14160,7 @@ This changes the completed component and returns it without rebuilding geometry.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.a02d923b348e12f68f29f80c3e3a79be6c5459e3dec4eb095c7ecfaea3ced348.js" integrity="sha256-oC2SOzSOEvaPKfgMPjp5vmxUWePexOsJXH7PrqPO00g="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.984db11b7e0ed8abbfae52e07811060bbd0d086f41d9a0e81752202c8e735b21.js" integrity="sha256-mE2xG34O2Ku/rlLgeBEGC70NCG9B2aDoF1IgLI5zWyE="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
