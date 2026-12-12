@@ -118,27 +118,6 @@ def bind_dimensions(
     )
 
 
-def _bind_dimension(
-    sketch: SketchIR,
-    dimension: SketchDimensionIR,
-    boundaries: list[list[str]],
-    reversed_arcs: set[str],
-) -> BoundDimensionCommand:
-    target = _bind(sketch, dimension.target, boundaries, reversed_arcs)
-    if isinstance(dimension, SketchCoordinateDimensionIR):
-        return SketchPointCoordinateCommand(
-            target, dimension.axis, native_scalar(dimension.value, "mm")
-        )
-    return SketchDimensionCommand(
-        target,
-        dimension.kind,
-        native_scalar(
-            dimension.value,
-            "deg" if isinstance(dimension, SketchAngleDimensionIR) else "mm",
-        ),
-    )
-
-
 def bind_constraints(
     sketch: SketchIR,
     boundaries: list[list[str]],
@@ -259,6 +238,27 @@ def verify_coordinate_positions(
             point[axis], scalar_value(dimension.value), rel_tol=0, abs_tol=1e-6
         ):
             raise _invalid("Solved point coordinate differs from authored value.")
+
+
+def _bind_dimension(
+    sketch: SketchIR,
+    dimension: SketchDimensionIR,
+    boundaries: list[list[str]],
+    reversed_arcs: set[str],
+) -> BoundDimensionCommand:
+    target = _bind(sketch, dimension.target, boundaries, reversed_arcs)
+    if isinstance(dimension, SketchCoordinateDimensionIR):
+        return SketchPointCoordinateCommand(
+            target, dimension.axis, native_scalar(dimension.value, "mm")
+        )
+    return SketchDimensionCommand(
+        target,
+        dimension.kind,
+        native_scalar(
+            dimension.value,
+            "deg" if isinstance(dimension, SketchAngleDimensionIR) else "mm",
+        ),
+    )
 
 
 def _observed_point(alias: str, inspected: dict[str, Any]) -> tuple[float, float]:
