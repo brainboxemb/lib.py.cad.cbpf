@@ -146,3 +146,51 @@ seed while leaving the intended geometry ambiguous.
 
 No new public feature or dependent S151 code is introduced by this
 review. S150 permanent acceptance remains the prerequisite.
+
+
+## S152 follow-up — projected geometry and construction membership
+
+S149 source b50af995 still deliberately sends project_edges=False when
+creating a face-attached sketch. This preserves current face support
+without importing additional material boundaries. The exact support
+face (observed body, point and index) is already bound separately.
+Do not globally toggle project_edges or treat every projected curve
+as an authored profile member.
+
+At pinned SolidCraft 0.61.0 the explicit
+[sketch.project command](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_project.rs#L48-L49)
+takes model or sketch references, projection_link and construction.
+The
+[construction marking implementation](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_project.rs#L1134-L1143)
+documents an important limitation: linked geometry marked as
+construction can return as normal geometry when a link is rebuilt
+because its shape changed. Do not assert preserved construction-only
+membership across topology-changing edits from a creation test.
+
+### Bounded projection acceptance
+
+| Case | Expected independent evidence |
+| --- | --- |
+| R01 | Existing exact face attachment remains unchanged and does not import profile edges implicitly. |
+| R02 | Explicit projected rectangle boundary: four linked curves, fixed geometry, one 1200 mm² profile. |
+| R03 | Edit source width 40→50 at depth30; retained link and boundary area 1200→1500 mm², no stale copied coordinates. |
+| R04 | Independent circle R3 with driving center offset from the projected edge; inspect exact linked curve reference and measured 8 mm offset. |
+| R05 | Save edited source and target; reopen and independently edit again; exact source association and profile membership survive. |
+| R06 | Explicit construction projection stays out of material profiles on ordinary parameter edits. |
+| R07 | If source topology rebuilds the link, verify construction membership explicitly; refuse or scope out unsupported topology changes. |
+| R08 | Missing or ambiguous source member produces an explicit failure, not a nearest-edge substitution. |
+| R09 | Component occurrence path distinguishes identical source geometry in different placements. |
+| R10 | Foreign or future source and association cycles refused at the appropriate owner/feature boundary. |
+
+Use the existing face, source feature and occurrence contracts to identify
+the source, then bind actual returned link/curve identities. A source
+point used by the engine's projection command is a transport selection
+only after exact source resolution; it is not the public identity.
+The existing sketch executor's observed curve inventory must distinguish
+projected members, original authored members and construction members.
+The S147 original-member reference contract does not automatically grant
+references to generated projected entities. Add an explicit associated
+source address only in the approved S152 scope.
+
+No dependent software, public syntax, topology repair or alternate
+projection framework is authorized by this preparation.
