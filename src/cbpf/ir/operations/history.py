@@ -110,11 +110,25 @@ def is_material_application(node: ShapeIR) -> bool:
     return lineage is not None and lineage.relation in (Relation.JOIN, Relation.CUT)
 
 
+def is_applied_repeat(node: ShapeIR) -> bool:
+    """Distinguish same-receiver repetition from independent body results."""
+    lineage = lineage_of(node)
+    return (
+        lineage is not None
+        and lineage.continuity is Continuity.SAME
+        and lineage.relation in (Relation.PATTERN, Relation.MIRROR)
+    )
+
+
 def is_pattern_source(node: ShapeIR) -> bool:
-    """Identify eligible neutral pattern sources, not CAD capability."""
+    """Identify eligible neutral applied sources, not CAD capability."""
     from cbpf.ir.shape import EdgeModifierIR
 
-    return is_material_application(node) or isinstance(node.geometry, EdgeModifierIR)
+    return (
+        is_material_application(node)
+        or isinstance(node.geometry, EdgeModifierIR)
+        or is_applied_repeat(node)
+    )
 
 
 def resolve_applied(

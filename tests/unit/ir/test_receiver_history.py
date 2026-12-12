@@ -182,10 +182,10 @@ def test_placement_retains_two_dependencies_but_stops_receiver_history(kind):
     assert operation_matches(placed, child) == ()
 
 
-def test_feature_pattern_keeps_continuity_without_becoming_seed():
+def test_feature_pattern_keeps_continuity_and_exact_repeat_identity():
     """Given: A selected cut repeated by a legacy feature pattern.
     When: Inspect the lineage of the resulting receiver.
-    Then: Locate the original cut but not the pattern itself as a new seed.
+    Then: Keep the material-only policy and admit the repeat for composition.
     """
     base = ShapeIR(BoxIR(20, 20, 4))
     tool = ShapeIR(BoxIR(2, 2, 8))
@@ -200,7 +200,10 @@ def test_feature_pattern_keeps_continuity_without_becoming_seed():
     assert at_history_offset(pattern, 1) is cut
     (matched_pattern,) = operation_matches(pattern, pattern)
     assert matched_pattern is pattern
-    assert not is_pattern_source(pattern)
+    assert is_pattern_source(pattern)
+    assert resolve_applied(pattern, pattern, eligible=is_pattern_source) is pattern
+    assert history_offset(pattern, pattern, eligible=is_pattern_source) == 0
+    assert at_history_offset(pattern, 0, eligible=is_pattern_source) is pattern
     with pytest.raises(ForgeError):
         resolve_applied(pattern, pattern)
     for offset in (0, -1, True, 2):

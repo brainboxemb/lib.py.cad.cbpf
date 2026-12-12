@@ -199,18 +199,21 @@ def validate_transition(
         feature = feature_identity(response, "Missing native sheet feature identity.")
     if isinstance(command, FeatureMirrorCommand):
         assert observed is not None
+        changed = () if command.empty_source else (target,)
         if (
             target is None
             or command.body != target
             or target not in live
             or tool is not None
             or identities != (target,)
-            or observed.changed != (target,)
+            or observed.changed != changed
             or observed.created
             or observed.removed
             or set(observed.bodies) != live | completed
         ):
-            raise _invalid("Feature mirror must change only its exact receiver.")
+            raise _invalid(
+                "Feature mirror must preserve its exact receiver and expected effect."
+            )
         feature = feature_identity(response, "Missing mirror feature identity.")
     if isinstance(command, PatternCommand):
         if (
@@ -371,6 +374,8 @@ def validate_sheet_rule(command: SheetRuleCommand, response: dict[str, Any]) -> 
 
 def has_direct_pattern_feature_result(command: Command) -> bool:
     """Identify applied features with a schema-backed feature/name reply."""
+    if isinstance(command, (PatternCommand, FeatureMirrorCommand)):
+        return bool(command.feature_sources)
     return isinstance(
         command, (CylinderCommand, ConeCommand, ExtrudeCommand, RevolveCommand)
     ) and command.operation in ("cut", "join")
