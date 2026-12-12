@@ -27,6 +27,7 @@ CBPF compatibility acceptance is complete; Remote dependency promotion
 belongs to the separate Remote workstream. #989 / draft #992 tracks
 the unresolved Boss support query; measured classification is not a
 replacement for strict boundary rejection without review.
+
 ## Active modeling priority — P3
 
 Maintainer direction 2026-12-12: resume the general modeling program at
