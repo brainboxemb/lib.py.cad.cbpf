@@ -56,3 +56,22 @@ verifications:
       - Exactly four native Boss requests target the one named tray with the expected initial floor points.
       - Independent outer bounds and analytic material volume agree.
       - Eight rays measure each blind bore floor and annular top at the expected heights through wall and height edits and restoration.
+  - id: VER-DRILL-ENTRY-INTERIOR
+    verifies: [BKS-SC-PLASTIC-FLOOR]
+    owner: unit.backend
+    method: "Supply an exact planar-face interior hit, then boundary identities, viewport frames and a ray-casting warning."
+    criteria:
+      - "One candidate ray; the exact interior hit validates and edge or vertex hits fail as ambiguous."
+      - "Viewport frames and warnings fail with BACKEND_INVALID_RESPONSE even when the hit otherwise appears to identify the interior."
+  - id: VER-DRILL-ENTRY-MISSING
+    verifies: [BKS-SC-PLASTIC-FLOOR]
+    owner: unit.backend
+    method: "Supply a planar candidate but no ray intersection."
+    criteria:
+      - "Reject with HOLE_ENTRY_NOT_FOUND (existing shared entry-query diagnostic)."
+  - id: VER-DRILL-ENTRY-RAYS
+    verifies: [BKS-SC-PLASTIC-FLOOR]
+    owner: unit.backend
+    method: "Compare a point on one observed plane and another on two planes."
+    criteria:
+      - "The exact single ray and two-candidate count agree."
