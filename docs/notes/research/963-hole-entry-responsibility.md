@@ -101,3 +101,54 @@ Next compare same-version Desktop raw commands and review whether the
 strict policy remains desirable. If retained, find the smallest exact
 kernel-backed query that can distinguish the required boundary kinds
 on each supported transport. Treat Boss independently.
+
+## Decision options after the measured comparison
+
+**A — delegate drilling to SolidCraft in both execution modes.** Prefer
+this for a kernel-less library if the strict planar-interior rule is not
+a required modeling promise. Preserve target identity, original symbolic
+positions, feature type, dimensions, direction and depth fields. Do not
+compute or fix a direction in CBPF. A valid existing model needs no source
+migration. Explicit direction remains available for an intended drilling
+axis, and Hole.on remains the explicit face-relative operation. Document
+that SolidCraft resolves an omitted direction, including the cases it can
+resolve at boundaries and curved faces. Existing rejection tests for edge
+and corner are normative today; change those expectations only under an
+explicitly approved contract change, with replacement measured assertions
+for the half/quarter bores and retained off-surface refusal. Do not claim
+that this has fixed the actual Desktop Bracket before its execution test.
+
+**B — retain the strict entry contract.** Keep an exact check only for
+this additional requirement. Desktop and headless may use different
+query implementations if both provide the required face-interior
+evidence. The existing viewport answer cannot provide it. The exact
+inspect.classify_points command supplies inside/outside/on and one
+face/normal, but not edge or vertex identity; choosing the face parameter
+does not by itself establish an interior. No sufficient equivalent
+Desktop query has yet been established. Do not reconstruct trimmed
+topology in Python or accept absent boundary identities as an interior.
+
+Do not choose A on Desktop and B on headless as an implicit fallback:
+the same model would acquire different semantics. If an execution-mode
+distinction is needed, keep it in the existing SolidCraft session/adapter
+boundary. The connector type is not proof of host geometry capabilities:
+EmbeddedConnector can call a host in either environment, and an MCP
+connection may also target either. Use explicit host information for a
+specific needed capability; do not infer it from OS, executable name or
+an arbitrary command failure. Do not introduce a second backend, IR or
+public mode argument for this issue.
+
+Boss remains a separate decision. Its authored shell-floor support must
+still be resolved to a real descendant and height; direct plastic.boss
+accepts a position/body, not the CBPF support lineage. Do not remove the
+point-to-floor check as a side effect of Hole delegation. An exact
+classification query may help with named support membership, but must
+be tested against an unrelated coplanar face, floor boundary and multiple
+descendants before replacing the current check.
+
+Recommendation from the first matrix: A is simpler and consistent with
+SCPF's responsibility split, subject to maintainer review of the public
+behavior extension and real Desktop evidence. If B is required, prefer
+upstream exact-ray dispatch parity or an existing equivalent exact query
+rather than a Desktop-only modeling policy. No product implementation is
+approved by this note.
