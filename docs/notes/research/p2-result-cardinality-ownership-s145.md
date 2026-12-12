@@ -1,0 +1,138 @@
+# P2 — Result cardinality and ownership: concrete design review
+
+Issue #947, design preparation only. Baseline CBPF DEV
+`db63667b8b087677d0a3cd012f59c7aefead1942` (accepted S145 plus
+documentation closeout); SolidCraft 0.61.0 at
+`4779e45a4dc7e81bded1b43a708281fc55cd3988`.
+No P2 API or numbered implementation step is approved by this note.
+
+## 1. Existing behavior and underlying limitation
+
+The public Shape facade wraps a ShapeIR regardless of result cardinality.
+A body pattern and independent Text2D extrusion can each create several
+bodies, yet return the same Python type as a one-body Box. The public
+operations are therefore syntactically present even when their result
+cannot participate in the next operation. The restriction is currently
+enforced at translation time.
+
+The [ShapeTranslator.plan_model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/db63667b8b087677d0a3cd012f59c7aefead1942/src/cbpf/backend/solidcraft/translators/shape.py#L130-L265)
+returns one final command index per authored root, and prohibits using a
+whole-body pattern or independent lettering as a dependency. The
+[PlannedCommand.bind](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/db63667b8b087677d0a3cd012f59c7aefead1942/src/cbpf/backend/solidcraft/translators/plan.py#L39-L85)
+contract binds a scalar target and scalar tool from a list of observed
+body names. The response boundary already has a tuple of identities,
+and validates pattern cardinality, but does not support a general
+multiple-target applied operation. Independent lettering is a special
+multiple-new-body exception; an applied extrusion must preserve its
+exact receiver. Extending only Shape's methods or subclass hierarchy
+would leave the execution restriction in place.
+
+Component and Occurrence represent linked definition versus physical
+placement; their copy methods intentionally create a linked occurrence.
+A body copy shares source history but can receive subsequent independent
+operations on a distinct body. It is not a linked occurrence or an
+independent component history clone.
+
+## 2. Result type × downstream capability
+
+The following is a review of supported subsets, not a claim that every
+instance of a type permits every method. V = verified subset;
+P = partial; R = explicit restriction; U = unverified design review;
+N = different semantic operation, not a meaningful direct call.
+
+| Result | Transform / copy | Boolean or applied feature | Pattern / mirror | Presentation | Owner and references |
+| --- | --- | --- | --- | --- | --- |
+| Ordinary single solid | V | V, supported tool/receiver families | V, body or applied feature scope | V, final body | V, exact same-owner datum |
+| Applied cut/join/modifier | V as resulting solid | V, bounded continuation | V, exact applied identity/group | V, final body | V, receiver history only |
+| Applied pattern or feature mirror | V as resulting solid | V in bounded families | V, selected generated members only | P, review combination | V same receiver, turned-owner variants reviewed separately |
+| Independent whole-body pattern result | R downstream dependency | R | R | U, group-wide material semantics not established | R no explicit member selector |
+| Independent lettering result | R move/copy | R as operand | R | R explicit name/material/appearance | P multiple bodies in one exact owner |
+| Several independently authored bodies | V individually | V individually | V individually | V individually | P explicit authored name; no generic group operand |
+| Sheet-metal body | P sheet scope rules | P physical cut/forming | P limited applied repeats | P | P formed/flat constraints |
+| Component definition + first placement | V placement / linked copy | N material Boolean | R occurrence pattern API; mirror body is distinct | V definition presentation | V exact local named datum and child path |
+| Linked occurrence | V independent pose / linked copy | N material Boolean | R occurrence pattern API | V shared definition; independent variants via factory | V exact occurrence path |
+| Independent cloned component history | R no public clone | N | N | U | R no authored clone contract |
+
+A multi-body terminal result is not automatically a component. An
+occurrence set is not automatically a set of independent editable body
+histories. Keep these distinctions in the public and neutral contracts.
+
+## 3. Upstream and current test mapping
+
+| Scenario | Upstream verified behavior | Existing CBPF evidence and gap |
+| --- | --- | --- |
+| C11 occurrence pattern | [component_pattern_follows_its_count_parameter](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L1236-L1287): components argument, count 2→4→2→4, existing copy ID retained, positions 0/30/60/90, reopen and count 3. | TEST-OCCURRENCE-INSTANCE-NATIVE and TEST-OCCURRENCE-INSTANCE-EDITABLE prove linked geometry and independent placement, not an occurrence pattern or changing membership. |
+| C18 participant set and consumed bodies | [separated_profile_cut_preserves_participants_and_removes_only_consumed_bodies](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/features_more_tests.rs#L436-L470): A consumed, B=210, C=250 explicit / 210 automatic; reopen and undo/redo. | TEST-EXTRUDE-DETACHED-NATIVE proves two regions on a single 40×30 plate; exact target list, volume 1200*h−48*d and saved edits. Does not prove multiple participants or consumption. |
+| C25 cross-owner body copy | [a_body_copy_keeps_its_placed_position_in_another_component](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/solid_move_copy_tests.rs#L43-L83): six owner/rotation cases, independent copy history owner, original unchanged, world bounds and volume 6000, reopen. | test_body_copy_native.py proves independent same-owner copy and subsequent separate cut; test_body_copy.py::test_cross_group_copy_is_not_rebuilt rejects before commands, and ::test_copy_within_component_is_one_native_source proves exact same-owner plan. |
+| C26 independent component clone | [generated_feature_parameter_dependencies_are_independent](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/component_clone_tests.rs#L254-L278): source/clone parameter identities differ; volumes 16→36 and 16→64 independently. | Component.copy and Occurrence.copy intentionally remain linked; factory instance and variant tests are not independent history clone tests. |
+| Terminal solid pattern | Upstream body pattern and count tests support observed copy inventory and edits (C10). | SPEC-SOLPAT-BODY explicitly terminal. TEST-SOLPAT-TERMINAL-BODY asserts move of result fails. Preserve this negative test until a reviewed contract changes it. |
+| Terminal lettering | S140 introduced multi-region extrusion as separate solid bodies, not a new general result group. | TEST-EXTRUDE-TEXT, TEST-EXTRUDE-TEXT-OWNERS prove independent volumes and disjoint owner inventories; test_text2d.py::test_standalone_text_rejects_single_body_operations covers move, cut, name, material refusal. |
+
+## 4. Proposed neutral contract review
+
+Do not start by inventing a BodyGroup class or replacing ShapeIR.
+First define observable result semantics and the smallest necessary
+representation, preserving all existing serialized forms.
+
+| ID | Proposed obligation |
+| --- | --- |
+| IR-P2-01 | A result has an authored operation identity, owning definition, semantic result kind (one body, body set, occurrence set) and explicit membership contract. Feature membership from P1 is independent of body membership. |
+| IR-P2-02 | Distinguish exact single-member selection from whole-set operations. A single-body consumer rejects ambiguous/missing members; never pick the first observed body by position in a response. |
+| IR-P2-03 | Body-set membership may be fixed, parameter-driven, or dependent on topology. State which cases are supported before exposing a stable member reference. Runtime names are observations, not neutral identifiers. |
+| IR-P2-04 | Placement is not body identity. A linked occurrence references a shared definition and its own pose/path. Copying physical body geometry into another owner is a different operation with explicit source and destination frames. |
+| IR-P2-05 | A multi-participant applied operation declares exact targets, consumption/split policy and expected resulting owner set. It may preserve, remove or create members only as its contract permits. No implicit scene-wide cut. |
+| IR-P2-06 | The existing command plan/ledger must validate all observed result identities, owners, cardinalities and allowed transitions before committing them. Reuse the tuple of validated identities already present. No second registry and no fabricated names. |
+| IR-P2-07 | Saved edits distinguish surviving member identity, removed members and newly created members. Reopen must not silently retarget a reference after a count/topology change. Define refusal before authored mutation wherever decidable. |
+
+No new wire keys or Python syntax are selected here. The first proposed
+checkpoint is internal analysis of result and target semantics, with
+source-only tests. A user-facing extension requires an agreed change
+document and bounded acceptance. Existing single-body paths and
+serialized IR must remain compatible.
+
+## 5. Initial test-first scenario inventory
+
+Use existing pytest layers and controlled backend fixtures. These are
+independent expected results, not executed new tests.
+
+| Case | Example operation chain | Expected result / disposition |
+| --- | --- | --- |
+| 01 | Box → move → cut | Same body; one target; exact receiver preserved (existing). |
+| 02 | Box → copy → independent cuts | Two bodies, different downstream histories, one original realization (existing). |
+| 03 | Box → body pattern 3 | Three separate bodies, seed included, exact stations (existing). |
+| 04 | Body pattern → move | Current explicit refusal; candidate whole-set transform only after reviewed contract. |
+| 05 | Body pattern → select member → fillet | Proposed exact member identity; siblings unchanged; reject unavailable member. |
+| 06 | Body pattern count 3→5→3 | Surviving identities and exact positions; no stale reference substitution. |
+| 07 | Body pattern → copy/mirror | Distinguish entire set from one member, no implicit fusion. |
+| 08 | Text "IO" → extrude | Two closed bodies; I/O areas and counter preserved (existing). |
+| 09 | Text extrusion → move | Current refusal; assess whole-set translation without decomposing glyph history. |
+| 10 | Text extrusion → material | Current refusal; decide definition-wide/group/member presentation separately. |
+| 11 | Text edit "IO"→"III" | Explicit membership policy for removed/new glyphs; no index-based accidental retargeting. |
+| 12 | Two disjoint sketch regions → one plate cut | One exact receiver, two cavities, saved parameter edits (existing). |
+| 13 | Three targets, explicit cut participants A/B | A removed, B=210 mm³, C=250 mm³, exact body inventory. |
+| 14 | Same cut with all three explicitly selected | A removed, B/C=210 mm³, no extra bodies. |
+| 15 | Cut splits one body | Exact produced member set and names/ownership; new behavior requires review. |
+| 16 | Foreign target or ambiguous member | Refuse before execution where resolvable; no changed roots or unrelated bodies. |
+| 17 | Component copy + shared height edit | Two occurrences, one definition, independent poses, same geometry (existing). |
+| 18 | Occurrence pattern count 2→4→2→4, reopen to 3 | Preserve surviving occurrence ID and correct owner-local transforms (upstream witness). |
+| 19 | Body copy from rotated component into root or rotated owner | World geometry unchanged except requested 5 mm translation; source untouched, exact destination owner. |
+| 20 | Independent component history clone, edit original then clone | Distinct parameter identities and independent volumes; never change linked copy semantics. |
+
+These cases intentionally distinguish existing regression obligations
+from proposed behaviors. Use independent stub replies to check exact
+selected member/owner, request targets, cardinality transition and
+refusal. A stub is not evidence that SolidCraft generates the expected
+geometry. Actual CAD witnesses should be few and explicitly tied to
+each approved new behavior.
+
+## 6. Proposed delivery order
+
+- P2a: result/member and owner/target contract, no public extension.
+- P2b: explicitly chosen body-set operations and member selection.
+- P2c: multi-target cut, consumption/split contract and saved edits.
+- P2d: linked occurrence patterns and independent clone/cross-owner copy
+  only where approved. Keep clone distinct from existing copy.
+
+Do not reserve milestone numbers or start P2 implementation before the
+current P1 verification checkpoint. Exact consumer acceptance is still
+separate. Other engine features and all broad P3–P5 coverage remain open.
