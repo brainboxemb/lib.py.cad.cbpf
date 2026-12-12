@@ -19,8 +19,8 @@ Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Plate&#3
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Plate:2) true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Plate:3) true 24000 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;9f47233f-3ac5-4609-8d96-94c7278f3456&#34;, &#34;measured_body_count&#34;: 3, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (Plate:2)&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (Plate:3)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;occurrence_count&#34;: 3, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0140 · passed
-Source revision: e13ef0d45088fe1edb238e3d8f03b99a656af1f3
+Max: [30,20,5] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;421a01ee-424f-4656-9a58-45f2eda2835c&#34;, &#34;measured_body_count&#34;: 3, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (Plate:2)&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (Plate:3)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;occurrence_count&#34;: 3, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0141 · passed
+Source revision: 3d7975a7e50ab44f08b933ff93a07339d77d058c
 Related record Overview API Reference copy Create a linked occurrence of the same component definition.
 component.copy(*, name=None)
 Create a new occurrence that refers to the same component definition as the source. It starts at the source&#39;s current position and orientation; geometry is not rebuilt. Subsequent placement changes affect only the selected occurrence. Geometry edits to the shared definition affect its linked occurrences. An optional unique name identifies the occurrence in its owner without renaming the CAD component definition. Parameters name · str | None Optional unique occurrence label. Full API Reference
@@ -5015,7 +5015,7 @@ third = second.copy()
     Complete published geometry report
       {
   &#34;definition_body_count&#34;: 1,
-  &#34;execution_id&#34;: &#34;9f47233f-3ac5-4609-8d96-94c7278f3456&#34;,
+  &#34;execution_id&#34;: &#34;421a01ee-424f-4656-9a58-45f2eda2835c&#34;,
   &#34;measured_body_count&#34;: 3,
   &#34;observed&#34;: [
     {
@@ -5074,8 +5074,8 @@ third = second.copy()
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0140 · passed
-  Source revision: e13ef0d45088fe1edb238e3d8f03b99a656af1f3
+  step0141 · passed
+  Source revision: 3d7975a7e50ab44f08b933ff93a07339d77d058c
   
   
 
@@ -5166,8 +5166,8 @@ Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Plate&#3
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Plate:2) true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Plate:3) true 24000 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;9f47233f-3ac5-4609-8d96-94c7278f3456&#34;, &#34;measured_body_count&#34;: 3, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (Plate:2)&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (Plate:3)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;occurrence_count&#34;: 3, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0140 · passed
-Source revision: e13ef0d45088fe1edb238e3d8f03b99a656af1f3
+Max: [30,20,5] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;421a01ee-424f-4656-9a58-45f2eda2835c&#34;, &#34;measured_body_count&#34;: 3, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (Plate:2)&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (Plate:3)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;occurrence_count&#34;: 3, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0141 · passed
+Source revision: 3d7975a7e50ab44f08b933ff93a07339d77d058c
 Related record Overview API Reference copy Create a linked occurrence of the same component definition.
 component.copy(*, name=None)
 Create a new occurrence that refers to the same component definition as the source. It starts at the source&#39;s current position and orientation; geometry is not rebuilt. Subsequent placement changes affect only the selected occurrence. Geometry edits to the shared definition affect its linked occurrences. An optional unique name identifies the occurrence in its owner without renaming the CAD component definition. Parameters name · str | None Optional unique occurrence label. Full API Reference
@@ -5189,8 +5189,8 @@ Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Plate&#3
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Plate:2) true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Plate:3) true 24000 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;9f47233f-3ac5-4609-8d96-94c7278f3456&#34;, &#34;measured_body_count&#34;: 3, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (Plate:2)&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (Plate:3)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;occurrence_count&#34;: 3, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0140 · passed
-Source revision: e13ef0d45088fe1edb238e3d8f03b99a656af1f3
+Max: [30,20,5] Complete published geometry report { &#34;definition_body_count&#34;: 1, &#34;execution_id&#34;: &#34;421a01ee-424f-4656-9a58-45f2eda2835c&#34;, &#34;measured_body_count&#34;: 3, &#34;observed&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (Plate:2)&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box (Plate:3)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;occurrence_count&#34;: 3, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0141 · passed
+Source revision: 3d7975a7e50ab44f08b933ff93a07339d77d058c
 Related record Overview API Reference copy Create a linked occurrence of the same component definition.
 component.copy(*, name=None)
 Create a new occurrence that refers to the same component definition as the source. It starts at the source&#39;s current position and orientation; geometry is not rebuilt. Subsequent placement changes affect only the selected occurrence. Geometry edits to the shared definition affect its linked occurrences. An optional unique name identifies the occurrence in its owner without renaming the CAD component definition. Parameters name · str | None Optional unique occurrence label. Full API Reference
@@ -10162,7 +10162,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/linked_copy/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/linked_copy/preview.png" alt="Native preview of Linked component copy" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a2c0e1ef0855376ddeae8cf8fc4ef94d42961a97/step0141/examples/linked_copy/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a2c0e1ef0855376ddeae8cf8fc4ef94d42961a97/step0141/examples/linked_copy/preview.png" alt="Native preview of Linked component copy" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10617,7 +10617,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/examples/linked_copy/model.py"><code>examples/linked_copy/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/examples/linked_copy/model.py"><code>examples/linked_copy/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Plate&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">plate</span><span class="p">:</span>
@@ -10728,7 +10728,7 @@ No explicit example-to-verification evidence link in this projection.">
     <details class="forge-details"><summary>Complete published geometry report</summary>
       <pre>{
   "definition_body_count": 1,
-  "execution_id": "9f47233f-3ac5-4609-8d96-94c7278f3456",
+  "execution_id": "421a01ee-424f-4656-9a58-45f2eda2835c",
   "measured_body_count": 3,
   "observed": [
     {
@@ -10784,11 +10784,11 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/linked_copy/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/linked_copy/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/linked_copy/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/linked_copy/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/linked_copy/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b48b9856f5753ed99fdd5e68a05931ee011ec669/step0140/examples/linked_copy/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2c0e1ef0855376ddeae8cf8fc4ef94d42961a97/step0141/examples/linked_copy/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2c0e1ef0855376ddeae8cf8fc4ef94d42961a97/step0141/examples/linked_copy/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2c0e1ef0855376ddeae8cf8fc4ef94d42961a97/step0141/examples/linked_copy/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2c0e1ef0855376ddeae8cf8fc4ef94d42961a97/step0141/examples/linked_copy/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2c0e1ef0855376ddeae8cf8fc4ef94d42961a97/step0141/examples/linked_copy/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a2c0e1ef0855376ddeae8cf8fc4ef94d42961a97/step0141/examples/linked_copy/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0140 · passed</p>
-  <p>Source revision: <code>e13ef0d45088fe1edb238e3d8f03b99a656af1f3</code></p>
+  <p>step0141 · passed</p>
+  <p>Source revision: <code>3d7975a7e50ab44f08b933ff93a07339d77d058c</code></p>
   
   
 </section>
@@ -10975,7 +10975,7 @@ Subsequent placement changes affect only the selected occurrence. Geometry edits
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.984db11b7e0ed8abbfae52e07811060bbd0d086f41d9a0e81752202c8e735b21.js" integrity="sha256-mE2xG34O2Ku/rlLgeBEGC70NCG9B2aDoF1IgLI5zWyE="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.51506e5da000af4b0fb20c9d14da77421f020d885e73f9953853ff40d2579ed4.js" integrity="sha256-UVBuXaAAr0sPsgydFNp3Qh8CDYhec/mVOFP/QNJXntQ="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
