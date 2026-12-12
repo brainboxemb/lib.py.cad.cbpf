@@ -41,6 +41,22 @@ def validate_position(
         )
 
 
+def validate_arc_points(
+    start: tuple[float | ScalarIR, float | ScalarIR],
+    end: tuple[float | ScalarIR, float | ScalarIR],
+    through: tuple[float | ScalarIR, float | ScalarIR],
+) -> None:
+    """Check the three defining points of an authored circular arc."""
+    a, b, t = numeric_point(start), numeric_point(end), numeric_point(through)
+    if t in (a, b):
+        raise invalid_contour("Arc through point must differ from its endpoints.")
+    x, y = a
+    ex, ey = b
+    tx, ty = t
+    if (ex - x) * (ty - y) == (ey - y) * (tx - x):
+        raise invalid_contour("Arc points must not be collinear.")
+
+
 def validate_label(name: str) -> None:
     """Require a nonempty semantic label."""
     if not isinstance(name, str) or not name.strip():

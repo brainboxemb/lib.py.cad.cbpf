@@ -3,10 +3,11 @@
 from dataclasses import dataclass
 
 from cbpf.ir.dimensions import dimension_dict
-from cbpf.ir.primitives2d.contour import LineSegmentIR
+from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, LineSegmentIR
 from cbpf.ir.primitives2d.profile import (
     invalid_contour,
     numeric_point,
+    validate_arc_points,
     validate_label,
     validate_position,
 )
@@ -33,7 +34,7 @@ class OpenChainIR:
     """Connected open path with one more point than segment."""
 
     points: tuple[tuple[float | ScalarIR, float | ScalarIR], ...]
-    segments: tuple[LineSegmentIR | TangentArcSegmentIR, ...]
+    segments: tuple[LineSegmentIR | ArcThroughSegmentIR | TangentArcSegmentIR, ...]
 
     def __post_init__(self) -> None:
         """Validate open connectivity and the supported arc domain."""
@@ -43,7 +44,7 @@ class OpenChainIR:
             or not self.segments
             or len(self.points) != len(self.segments) + 1
             or not all(
-                isinstance(s, (LineSegmentIR, TangentArcSegmentIR))
+                isinstance(s, (LineSegmentIR, ArcThroughSegmentIR, TangentArcSegmentIR))
                 for s in self.segments
             )
         ):
@@ -57,6 +58,10 @@ class OpenChainIR:
         for i, segment in enumerate(self.segments):
             if numeric_point(self.points[i]) == numeric_point(self.points[i + 1]):
                 raise invalid_contour("Zero-length open chain segment.")
+            if isinstance(segment, ArcThroughSegmentIR):
+                validate_arc_points(
+                    self.points[i], self.points[i + 1], segment.through
+                )
             if isinstance(segment, TangentArcSegmentIR) and (
                 i == 0
                 or not isinstance(self.segments[i - 1], LineSegmentIR)
