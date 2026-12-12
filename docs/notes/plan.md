@@ -11,8 +11,8 @@ S146 (#956, Change 0412) is accepted on DEV at `a83d22e7`.
 Permanent primary 48984438736 published `fa0ea88a`; immutable
 `snapshot/step0146` at `dddcf95a` matches the accepted source tree.
 The compact combined operation witness passed without changes to the
-modeling implementation. Actual catalog migration is deferred by the
-catalog maintainer; broader P2–P5 design remains unallocated.
+modeling implementation. Extended 48984946575 passed. Consumer model
+migration is independent and is not part of this development plan.
 
 S145 (#954, Change 0411) is accepted on DEV at `dc60c1e3`.
 Permanent primary 48981548192 published `b177d7ed`; immutable
@@ -58,8 +58,45 @@ accepted steps. Split the former S141 scope into shared selection, direct
 feature mirror, recursive composition and multi-command groups. Preserve
 integrated consumer verification after them. S146 is the accepted compact
 verification checkpoint; the actual catalog consumer remains independent.
-P2–P5 are not yet allocated; design proposals are in research PR #948.
 Each step retains the normal checks, DEV integration and snapshot cycle.
+
+## Current modeling program — maintainer approved 2026-12-12
+
+The maintainer approved placing Sketch Dimensions and Geometric Constraints
+before result cardinality and ownership. Consumer issue #957 exposed a missing
+generic authoring capability. Use the existing capability matrix (#947, #948),
+not a Star Knob-specific solution. CBPF owns its API, neutral IR, backend and
+independent verification. Catalog source, acceptance and promotion remain
+independent; no catalog migration is an acceptance gate for these steps.
+
+| Package | Scope | State |
+| --- | --- | --- |
+| P1 | Applied Operation Composition | Bounded S141–S146 scope accepted; retain recorded limits. |
+| P2 | Sketch Dimensions and Geometric Constraints | First priority; S147–S153 planned below. |
+| P3 | Result Cardinality and Ownership | Design available in research PR #948 (formerly P2). |
+| P4 | Pattern Distance and Extrusion Extent | Design available in #948 (formerly P3). |
+| P5 | Feature and Reference Coverage | Partial design in #948 (formerly P4); coordinate sketch references with P2. |
+| P6 | Remaining Modeling Domains | Review scope (formerly P5). |
+
+The earlier research filenames and historical identifiers retain their original
+package numbers. Their mapping above is authoritative for future execution.
+Do not rename immutable history or duplicate research merely to renumber it.
+
+| Step | Scope | Acceptance boundary |
+| --- | --- | --- |
+| S147 | Sketch Entity and Reference Contract | Shared internal owner-local reference semantics for authored curves, vertices, centers and sketch datums; exact identity, validation and compatibility. [Change 0413](../dhf/changes/0413-sketch-entity-reference-contract.md). |
+| S148 | Sketch Driving Dimensions | Typed driving radius, diameter, length, angle and sweep; review existing production line dimensions and upstream typed dimension tests. Separate authored values from initial geometry. |
+| S149 | Geometric Constraints | Bounded common horizontal, vertical, coincident, parallel, perpendicular and equal relations; typed references and exact solver behavior. |
+| S150 | Arc Construction | Radius, center, sweep, tangent and endpoint relationships using the common dimension/constraint contract. No separate consumer-specific geometry formula. |
+| S151 | Path2D and Sketch Composition | Shared semantics for closed paths, sketch entities and open chains where applicable; retain explicit coordinate compatibility. |
+| S152 | Associative Sketch References | Construction geometry and supported projected references, exact ownership and saved association; coordinate existing plane/face contracts. |
+| S153 | Integrated Sketch Verification | Independent closed profiles, extrude/revolve and supported transform/repetition combinations; parameter edits and reopen. Star Knob geometry is one representative library witness, not a catalog migration task. |
+
+S147 is the next internal checkpoint. The step sequence and general objective
+are approved; later public API spellings, compatibility decisions and exact
+acceptance contracts still require the normal change-first review. No dependent
+implementation before the preceding step's permanent primary and archive.
+Prepare later designs during qualification without stacking implementations.
 
 ## Previous API documentation priority (2026-12-09)
 
