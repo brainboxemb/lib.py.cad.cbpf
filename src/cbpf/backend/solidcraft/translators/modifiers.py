@@ -4,6 +4,7 @@ from collections.abc import Callable
 
 from cbpf.backend.solidcraft.commands import CombineCommand, MoveCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.mirror import FeatureMirrorCommand
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
@@ -202,7 +203,16 @@ def _operation_source(context: PlanContext, source: int, name: str) -> int:
         step = context.step(source)
         command = step.command
         if (isinstance(command, EdgeModifierCommand) and command.name == name) or (
-            isinstance(command, HoleCommand)
+            (
+                isinstance(command, HoleCommand)
+                or (
+                    isinstance(command, ExtrudeCommand)
+                    and command.operation == "cut"
+                    and step.extrusion is not None
+                    and step.target is not None
+                    and step.tool is None
+                )
+            )
             and step.named_feature == name
             and not step.feature_suppressed
         ):

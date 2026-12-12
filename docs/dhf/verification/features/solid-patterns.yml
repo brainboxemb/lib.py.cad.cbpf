@@ -353,3 +353,27 @@ verifications:
     method: Execute a logical two-cut span and modifier through controlled transport replies.
     criteria:
       - All three distinct observed names bind in original command order; malformed second cut identity or name or missing modifier name fails before the repeat. This is simulated evidence.
+  - id: VER-CUT-RIM-PLAN
+    verifies: [SPEC-CUT-RIM, BKS-SC-CUT-RIM]
+    owner: integration.source
+    method: Plan a named slot cut rim with an unrelated earlier or later hole and either edge modifier.
+    criteria:
+      - Preserve the typed operation selector and bind only the exact named target-bound cut command index.
+  - id: VER-CUT-RIM-INVALID
+    verifies: [SPEC-CUT-RIM]
+    owner: unit.frontend
+    method: Request a missing, suppressed, duplicate or copied receiver name.
+    criteria:
+      - Reject the unavailable name before registering a modifier.
+  - id: VER-CUT-RIM-TOPOLOGY
+    verifies: [SPEC-CUT-RIM, BKS-SC-CUT-RIM]
+    owner: unit.backend
+    method: Observe four generated slot walls and upper/lower, unrelated and outer adjacencies with controlled faces and edges.
+    criteria:
+      - Select exactly four upper indices; stale or inexact generated faces and ambiguous cap fail closed.
+  - id: VER-CUT-RIM-GEOMETRY
+    verifies: [SPEC-CUT-RIM, BKS-SC-CUT-RIM, SPEC-SOLPAT-RECURSIVE, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Execute the named slot cut with chamfer or fillet alone or as eight finished slots via linear pattern and two feature mirrors; save, reopen and edit dimensions.
+    criteria:
+      - Exact four seed edge indices, independently calculated volume, bounds, cap stations, cylindrical areas, expanded upper arcs, independent chamfer or fillet surface areas and sharp lower rims agree. One unrelated through bore stays sharp. No fixed coordinate picks, duplicate tools or extra bodies.

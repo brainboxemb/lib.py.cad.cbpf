@@ -16,12 +16,21 @@ and API of the step in which they appear.
 
 ### Public API and behavior
 
+- **Changed:** `Edges.from_operation()` can select the upper rim of a
+  named direct face-attached sketch cut on the same body, using
+  `Faces.TOP`. The existing selector and IR format remain unchanged.
+  The slot rim and subsequent repeated feature group are under verification.
+
+## [Step 0144] - 2026-12-12
+
+### Public API and behavior
+
 - **Changed:** Applied feature groups may select a supported composed
   cylinder/cone cutter as one logical operation. Patterns and feature
   mirrors retain its complete ordered cut span together with selected
   modifiers. Complete cylinder join/cut groups are supported targets for
   rectangular patterns and feature mirrors. No signature or IR format
-  change; under verification.
+  change; accepted on DEV.
 
 ## [Step 0143] - 2026-12-12
 
