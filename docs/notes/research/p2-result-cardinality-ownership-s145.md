@@ -136,3 +136,66 @@ each approved new behavior.
 Do not reserve milestone numbers or start P2 implementation before the
 current P1 verification checkpoint. Exact consumer acceptance is still
 separate. Other engine features and all broad P3–P5 coverage remain open.
+
+## 7. Exact internal reuse and first checkpoint boundary
+
+The owner-local [BodyExecution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/db63667b8b087677d0a3cd012f59c7aefead1942/src/cbpf/backend/core/execution.py)
+already stores ordered tuples of opaque body handles per operation.
+Its record method validates duplicate, live and consumed membership
+before mutation; final(roots) requires the planned roots to account
+for every surviving body. The deliberately scalar operand(index)
+rejects a multiple-body result. This is the right existing owner of
+observed membership, not a reason to create a parallel result ledger.
+
+The SolidCraft solid executor uses operand(step.target) and
+operand(step.tool), then validate_transition and record. The existing
+neutral ShapeIR and PlannedCommand use distinct concepts: authored
+geometry/operation identity, plan index, and observed body handle.
+They must stay distinct. In particular, P1 operation_refs resolve
+receiver-history operations; they must not be overloaded with result
+member indices.
+
+The current [ledger unit tests](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/db63667b8b087677d0a3cd012f59c7aefead1942/tests/unit/backend/test_shared_backend_execution.py)
+already prove:
+- opaque identities and independent owner-local ledgers;
+- original plus copy split into two results, final membership exact,
+  scalar operand refusal;
+- stale/duplicate/missing transitions refused without mutation.
+
+The [response tests](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/db63667b8b087677d0a3cd012f59c7aefead1942/tests/unit/backend/test_native_result_contracts.py)
+already distinguish pattern cardinality by body versus feature source,
+validate exact owner fallback, and check independent text body counts.
+Do not add these same cases again merely to increase the test count.
+
+A proposed P2a source-only checkpoint could make the requested
+operand cardinality explicit at the existing translation/execution
+boundary, while preserving all current public outcomes. Its test-first
+matrix is:
+
+| Case | Exact input | Required observation |
+| --- | --- | --- |
+| A1 | No target/tool dependency | No selected body; not an empty authored group. |
+| A2 | One result (opaque A), live | Scalar binding A, same command as current. |
+| A3 | One result (A), consumed by unrelated operation | Stale scalar refused, no mutation. |
+| A4 | Result tuple (A,B), scalar request | Existing exact-one diagnostic unchanged. |
+| A5 | Result tuple (A,B), explicitly requested complete set | Proposed ordered tuple (A,B), only if both live. No new public caller in P2a. |
+| A6 | Result tuple (A,B), B consumed | Full set refused; never silently return A. |
+| A7 | Two equal-volume bodies A/B | Preserve handle identity, never choose by shape equality or response position alone. |
+| A8 | Group request crossing owner boundary | Reject unless an explicitly reviewed cross-owner operation is the consumer. |
+| A9 | A consumed, B retained, C created | Exact observed set and root inventory; unrelated bodies remain. |
+| A10 | Malformed response, duplicate created handle or unknown consumed handle | No ledger mutation; retained feature binding unchanged. |
+
+A5–A9 are proposed semantics, not an already existing public ability.
+A genuine new API for selecting a particular member still requires
+stable authored membership (e.g. original/copy relationship with
+documented count edit behavior); an integer offset into an arbitrary
+returned tuple is not such a guarantee. A bare integer index would
+be especially unsafe for text whose glyph regions change. Retain the
+negative whole-body pattern and independent text tests until a reviewed
+step changes their scope.
+
+No architecture restructure is necessary merely to prepare this
+contract. Select one supported operation family for P2b after review,
+then extend the same owner-local binding and response checks end to
+end, with a measured witness. Avoid changing every planner, command or
+Shape method at once.
