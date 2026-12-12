@@ -392,3 +392,100 @@ Before public syntax or further generalization, review the actual
 parameter-expression and dimension-response behavior. A positive
 coordinate alone does not establish support for arbitrary signed values,
 crossing zero, relative dimensions, rotated planes or projection.
+
+
+## 9. S150 implementation plan against qualified S149 geometry
+
+S149 candidate d0adbbb2 passed Ready run 48996516615. Additional
+negative and geometry-only acceptance tests are being evaluated before
+permanent integration. This is design preparation only.
+
+### Production SCPF comparison
+
+Read the renamed repository `brainboxemb/lib.py.cad.scpf` at
+`127bfc01a03abe3e3590b6366e44162e8a2c846e`, not the former repository
+name. The production
+[coordinate IR](https://github.com/brainboxemb/lib.py.cad.scpf/blob/127bfc01a03abe3e3590b6366e44162e8a2c846e/cadlib/src/scpf/ir/sketch.py#L130-L150)
+defines an indexed point, x/y axis and finite signed scalar. Its
+[SolidCraft translation](https://github.com/brainboxemb/lib.py.cad.scpf/blob/127bfc01a03abe3e3590b6366e44162e8a2c846e/cadlib/src/scpf/backends/solidcraft/sketch.py#L379-L397)
+requires every coordinate and rejects mixing coordinate dimensions
+with geometric constraints or length dimensions. It returns the authored
+point positions. The mixed solver-controlled contract needed for the
+crown is therefore an extension, not demonstrated production parity.
+
+The pinned SolidCraft implementation constructs DistanceX/DistanceY
+from two point references and their absolute coordinate difference
+([sketch.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch.rs#L5526-L5537)).
+Both report LinearDimension. Use exact point coordinates and the
+dimension's expression/parameter/solve evidence to distinguish the
+requested sign from the reported magnitude. Do not infer this from
+the unit or kind.
+
+### Neutral IR and backend boundary
+
+Proposed internal record SketchCoordinateDimensionIR with target
+SketchReferenceIR, axis x/y and a scalar value in mm. It belongs to
+the existing SketchDimensionsIR.dimensions tuple. The origin is
+implicit for this initial coordinate form; do not introduce a second
+point graph or runtime registry. Its serialized kind is coordinate
+with explicit axis; existing size/angle wire records stay unchanged.
+Use a duplicate key comprising target, coordinate kind and axis.
+For initial implementation, qualify a strictly positive coordinate
+with an independently verified positive side; explicitly reject
+unqualified sign/zero cases rather than accidentally accepting
+a magnitude in place of a signed coordinate. A later signed scope
+must demonstrate crossing-zero semantics or retain a clearly
+documented limitation. No public spelling is approved here.
+
+Keep the existing single-curve dimension command unchanged for
+size and angle operations. Introduce a typed point-coordinate command
+with entities [origin, observed point alias], explicit horizontal
+or vertical kind, value and scale_sketch false. Validate the response
+through shared evidence where equivalent, but require actual solved
+point coordinates before claiming position acceptance. The initial
+seed side does not authorize an arbitrary signed edit. Reuse the
+existing arc endpoint mapping; never select a vertex by proximity.
+
+### Acceptance test inventory
+
+| ID | Layer | Required result |
+| --- | --- | --- |
+| P01 | IR | Positive X coordinate preserves target, axis and expression. |
+| P02 | IR | Positive Y coordinate preserves target, axis and expression. |
+| P03 | IR | Same point may have independent X and Y coordinates. |
+| P04 | IR | Duplicate coordinate for same point and axis refused. |
+| P05 | IR | Curve, axis or origin target refused for the initial vertex form. |
+| P06 | IR | Boolean, nonfinite and unqualified signed/zero scalar refused. |
+| P07 | IR | Foreign source or generated member rejected by exact reference validation. |
+| P08 | IR | Parameter discovery retains length role; incompatible angular reuse refused. |
+| P09 | IR | Existing curve-dimension-only payload remains unchanged. |
+| P10 | Controlled binding | X/Y produce distinct explicit requests using observed endpoint alias. |
+| P11 | Controlled binding | Reversed arc endpoint maps to correct point, not canonical arc start. |
+| P12 | Controlled reply | Missing parameter, wrong kind/unit, driven or redundant result refused. |
+| P13 | Controlled reply | Wrong magnitude or lost expression refused. |
+| P14 | Controlled observation | Positive measured magnitude with negative point coordinate refused. |
+| P15 | SolidCraft | Skewed open chain constrained to positive endpoint X and Y, independently edit both and reopen. |
+| P16 | SolidCraft | Connected arc: center alignment, driving radius and independent rim X; verify endpoint and convex branch. |
+| P17 | SolidCraft | Full XZ stepped crown revolved around principal Z; compare all stations and volume. |
+| P18 | SolidCraft | Edit R, b, H, w and a independently; compare combined edits, restore, reopen and fresh build. |
+| P19 | SolidCraft | Impossible crown geometry produces failure, not accepted substituted geometry. |
+| P20 | Compatibility | Legacy circle, signed sweep, geometric-only and rectangle witnesses remain green. |
+
+P15 must not use a fixed endpoint for a coordinate being driven.
+For example: anchor (0,0), first line horizontal with length 5,
+second line endpoint at (12,8), explicit X and Y. The independent
+second line length is sqrt(7²+8²). Editing X to 14 and Y to 6 gives
+sqrt(9²+6²), with the first line unchanged. This witness isolates
+coordinate solving from arc and revolve complexity.
+
+For P17, CBPF's standard XZ frame is local X along world X, local
+Y along world Z, and normal along negative world Y. The neutral
+RevolveIR already accepts an internal coplanar principal axis line:
+origin (0,0,0), direction (0,0,1). No new frontend AxisLine use or
+new revolve implementation is needed. Verify one closed body,
+positive height and volume from the independent cap formula.
+
+Tangent and point-on-curve remain separate arc-relationship work
+within the S150 plan. A crown solved with radius and alignment
+does not qualify tangent. Review and test connected tangent operands
+explicitly without silently widening S149 pair semantics.
