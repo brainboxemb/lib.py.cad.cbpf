@@ -136,6 +136,27 @@ and API of the step in which they appear.
   Arbitrary detached Boolean cuts are not included. Existing signatures
   and serialized IR remain unchanged; no migration is required.
 
+  ```python
+  from cbpf import Box, Edges, Faces, Hole, Plane, Sketch, SlotCenterToCenter2D, feature
+
+  board = Box(200, 120, 10)
+  board = board + Hole(d=5).on(board.top)
+  with Sketch("Clamp slot", plane=board.face(Faces.TOP)) as slot:
+      SlotCenterToCenter2D((20, 15), (40, 15), 8)
+  tool = slot.extrude(through_all=True)
+  with feature("Slot"):
+      cut = board - tool
+  finished = cut.chamfer(
+      0.5, edges=Edges.from_operation("Slot", faces=(Faces.TOP,))
+  )
+  pair = finished.linear_pattern([tool, finished], count=2, spacing=35)
+  upper = pair.mirror(Plane.YZ, source=[tool, finished, pair])
+  model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
+  ```
+
+  This creates eight slots with chamfered upper rims while leaving the
+  central hole and lower slot rims unchanged.
+
 ## [Step 0144] - 2026-12-12
 
 ### Public API and behavior
@@ -146,6 +167,21 @@ and API of the step in which they appear.
   modifiers. Complete cylinder join/cut groups are supported targets for
   rectangular patterns and feature mirrors. No signature or IR format
   change; accepted on DEV.
+
+  ```python
+  from cbpf import Box, Cylinder, Plane
+
+  plate = Box(120, 100, 10)
+  a = Cylinder(d=6, h=20).move(x=15, y=15)
+  b = Cylinder(d=4, h=20).move(x=25, y=15)
+  tool = a + b
+  cut = plate - tool
+  finished = cut.chamfer(0.5, edges=[(18, 15, 5)])
+  model = finished.mirror(Plane.YZ, source=[tool, finished])
+  ```
+
+  The mirror repeats both bores and the chamfer of the larger bore.
+  Arbitrary detached sketch-cut groups are not included.
 
 ## [Step 0143] - 2026-12-12
 
