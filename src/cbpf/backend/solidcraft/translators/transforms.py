@@ -110,7 +110,9 @@ def plan_transform(
                 FeatureMirrorCommand(
                     geometry.plane,
                     indices,
-                    empty_source=all(is_empty_applied_repeat(node) for node in selected),
+                    empty_source=all(
+                        is_empty_applied_repeat(node) for node in selected
+                    ),
                 ),
                 source,
                 expected_name=shape.name,

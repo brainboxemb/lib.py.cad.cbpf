@@ -399,8 +399,12 @@ def test_recursive_full_group_plan_retains_explicit_seed_and_repeats():
     assert tuple(step.target for step in plan[1:]) == (0, 1, 2, 3, 4)
 
 
-@pytest.mark.parametrize("count,omit,expected", [(1, (), True), (2, (1,), True), (2, (), False)])
-def test_empty_repeat_mirror_effect_is_derived_from_exact_selection(count, omit, expected):
+@pytest.mark.parametrize(
+    "count,omit,expected", [(1, (), True), (2, (1,), True), (2, (), False)]
+)
+def test_empty_repeat_mirror_effect_is_derived_from_exact_selection(
+    count, omit, expected
+):
     """Given: A pattern with authored count and omission, then a feature mirror.
     When: Select copies only or also select the original cut.
     Then: Expect an unchanged receiver only when every selected source is empty.

@@ -211,7 +211,9 @@ def validate_transition(
             or observed.removed
             or set(observed.bodies) != live | completed
         ):
-            raise _invalid("Feature mirror must preserve its exact receiver and expected effect.")
+            raise _invalid(
+                "Feature mirror must preserve its exact receiver and expected effect."
+            )
         feature = feature_identity(response, "Missing mirror feature identity.")
     if isinstance(command, PatternCommand):
         if (
