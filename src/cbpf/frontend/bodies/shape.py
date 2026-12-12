@@ -287,6 +287,7 @@ class Shape:
                     "Pass an applied source, or a named feature, not both.",
                     "model_definition",
                 )
+            targets: tuple[ShapeIR, ...]
             if feature is not None:
                 target = feature._configuration_target()
                 require_owned(self, target)
