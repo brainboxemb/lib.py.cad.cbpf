@@ -71,7 +71,9 @@ def test_circle_driving_size_and_solid_edit(
 
 @pytest.mark.verifies("VER-SKDIM-EDIT", id="TEST-SKDIM-LINE-EDIT")
 @pytest.mark.parametrize("start", [(2, 3), (0, 0)])
-def test_line_length_and_heading_edits(start, native_case, native_session, native_query):
+def test_line_length_and_heading_edits(
+    start, native_case, native_session, native_query
+):
     """Given: A fixed start and two independent dimensions on a single open line.
     When: Edit length and heading through quadrants and reopen.
     Then: The end follows independent trigonometry, with the same line identity.
@@ -129,7 +131,9 @@ def test_line_length_and_heading_edits(start, native_case, native_session, nativ
 
 @pytest.mark.verifies("VER-SKDIM-EDIT", id="TEST-SKDIM-ARC-EDIT")
 @pytest.mark.parametrize("orientation", [1, -1])
-def test_related_arc_chord_edits(orientation, native_case, native_session, native_query):
+def test_related_arc_chord_edits(
+    orientation, native_case, native_session, native_query
+):
     """Given: A closed two-curve circular segment, fixed start and chord heading.
     When: Edit its driving radius and sweep, including a major arc, and reopen.
     Then: The closed volume agrees with the circular segment formula and
@@ -145,9 +149,7 @@ def test_related_arc_chord_edits(orientation, native_case, native_session, nativ
             ContourVertexIR((0, orientation * 10), "b"),
         ),
         (
-            ArcThroughSegmentIR(
-                "arc", (math.sqrt(50), orientation * math.sqrt(50))
-            ),
+            ArcThroughSegmentIR("arc", (math.sqrt(50), orientation * math.sqrt(50))),
             LineSegmentIR("chord"),
         ),
     )
@@ -189,9 +191,7 @@ def test_related_arc_chord_edits(orientation, native_case, native_session, nativ
             },
         )
         assert result["errors"] == []
-        assert (
-            _arc(backend, native_query, identity, 14, orientation * 210) == curves
-        )
+        assert _arc(backend, native_query, identity, 14, orientation * 210) == curves
         backend.save(path)
     with native_session(output, command, "reopen-session.json") as backend:
         native_query(backend, "doc.open", {"path": str(path)})
