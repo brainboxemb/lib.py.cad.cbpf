@@ -1,0 +1,2027 @@
+{
+  "schema": 1,
+  "mode": "batch",
+  "runtimes": {
+    "solidcraft": {
+      "image": "ghcr.io/brainboxemb/cad-solidcraft:v0.3.14",
+      "image_id": "sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947",
+      "repo_digests": [
+        "ghcr.io/brainboxemb/cad-solidcraft@sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947"
+      ],
+      "cli_version": "solidcraft-cli 0.61.0"
+    }
+  },
+  "solidcraft_allowed_paths": [
+    "/usr/share/fonts"
+  ],
+  "solidcraft_path_policy": "host",
+  "batch_container_starts": 1,
+  "container_start_seconds": {
+    "solidcraft": 0.21973858399999813
+  },
+  "observed_cli_launches": 249,
+  "completed_cli_launches_by_role": {
+    "solidcraft": 249,
+    "mitcad": 0
+  },
+  "completed_cli_seconds": 521.834111495,
+  "isolated_session_container_starts": 0,
+  "sessions": [
+    {
+      "record": "examples/_persistent_native_build/native-sessions/launch.R3r2MY",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099398453197375,
+      "finished_ns": 1797099587421356718,
+      "duration_seconds": 188.968159343
+    },
+    {
+      "record": "examples/_persistent_native_verify/native-sessions/launch.9ofBbR",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099398767962185,
+      "finished_ns": 1797099587402634435,
+      "duration_seconds": 188.63467225
+    },
+    {
+      "record": "examples/circular_chamfer_False/native-sessions/launch.1lFPXR",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099474202637905,
+      "finished_ns": 1797099474869632702,
+      "duration_seconds": 0.666994797
+    },
+    {
+      "record": "examples/circular_chamfer_False/native-sessions/launch.n5sZy0",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099474974388159,
+      "finished_ns": 1797099476760793008,
+      "duration_seconds": 1.786404849
+    },
+    {
+      "record": "examples/circular_chamfer_True/native-sessions/launch.9D2Guu",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099491653239896,
+      "finished_ns": 1797099492322767912,
+      "duration_seconds": 0.669528016
+    },
+    {
+      "record": "examples/circular_chamfer_True/native-sessions/launch.gE8Zrg",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099492425239104,
+      "finished_ns": 1797099494280654639,
+      "duration_seconds": 1.855415535
+    },
+    {
+      "record": "examples/circular_fillet_False/native-sessions/launch.Dga29q",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099483638111089,
+      "finished_ns": 1797099485772749728,
+      "duration_seconds": 2.134638639
+    },
+    {
+      "record": "examples/circular_fillet_False/native-sessions/launch.mDjLGj",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099482701079617,
+      "finished_ns": 1797099483518280710,
+      "duration_seconds": 0.817201093
+    },
+    {
+      "record": "examples/circular_fillet_True/native-sessions/launch.Nw67P0",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099500888551670,
+      "finished_ns": 1797099502876770942,
+      "duration_seconds": 1.988219272
+    },
+    {
+      "record": "examples/circular_fillet_True/native-sessions/launch.SnzOl0",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099500017666698,
+      "finished_ns": 1797099500777409246,
+      "duration_seconds": 0.759742548
+    },
+    {
+      "record": "examples/component_configuration/native-sessions/launch.Zjrlsr",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099428489688051,
+      "finished_ns": 1797099428828125204,
+      "duration_seconds": 0.338437153
+    },
+    {
+      "record": "examples/component_configuration/native-sessions/launch.jUhsK1",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099427975324022,
+      "finished_ns": 1797099428281094296,
+      "duration_seconds": 0.305770274
+    },
+    {
+      "record": "examples/composite_top_offset/native-sessions/launch.UYg6SX",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099425025395264,
+      "finished_ns": 1797099425120140429,
+      "duration_seconds": 0.094745165
+    },
+    {
+      "record": "examples/composite_top_offset/native-sessions/launch.cR3NQ6",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099424374176825,
+      "finished_ns": 1797099424856338977,
+      "duration_seconds": 0.482162152
+    },
+    {
+      "record": "examples/composite_top_stepped_box/native-sessions/launch.7pCn7P",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099423759743631,
+      "finished_ns": 1797099423926120818,
+      "duration_seconds": 0.166377187
+    },
+    {
+      "record": "examples/composite_top_tie/native-sessions/launch.22eCU5",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099424087298898,
+      "finished_ns": 1797099424218024626,
+      "duration_seconds": 0.130725728
+    },
+    {
+      "record": "examples/configuration_optional_components/native-sessions/launch.8DBgrN",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099436321519750,
+      "finished_ns": 1797099437335669017,
+      "duration_seconds": 1.014149267
+    },
+    {
+      "record": "examples/configuration_optional_components/native-sessions/launch.t0ZTny",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099435845430845,
+      "finished_ns": 1797099436208704905,
+      "duration_seconds": 0.36327406
+    },
+    {
+      "record": "examples/configuration_position/native-sessions/launch.CFwSHS",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099434250613605,
+      "finished_ns": 1797099435719566154,
+      "duration_seconds": 1.468952549
+    },
+    {
+      "record": "examples/configuration_position/native-sessions/launch.oDO5aW",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099433826498724,
+      "finished_ns": 1797099434132613773,
+      "duration_seconds": 0.306115049
+    },
+    {
+      "record": "examples/configured_body/native-sessions/launch.78LZsN",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099431622989973,
+      "finished_ns": 1797099432194288421,
+      "duration_seconds": 0.571298448
+    },
+    {
+      "record": "examples/configured_body/native-sessions/launch.xgIIOM",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099431223114503,
+      "finished_ns": 1797099431466855207,
+      "duration_seconds": 0.243740704
+    },
+    {
+      "record": "examples/configured_component/native-sessions/launch.7UAnDv",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099430739281345,
+      "finished_ns": 1797099431038098472,
+      "duration_seconds": 0.298817127
+    },
+    {
+      "record": "examples/configured_component/native-sessions/launch.PP4Rbj",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099430334333904,
+      "finished_ns": 1797099430586639750,
+      "duration_seconds": 0.252305846
+    },
+    {
+      "record": "examples/consumer_bolted_flange/native-sessions/launch.EUcWlN",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099418115139091,
+      "finished_ns": 1797099423613379286,
+      "duration_seconds": 5.498240195
+    },
+    {
+      "record": "examples/consumer_bolted_flange/native-sessions/launch.znsa6r",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099416539215400,
+      "finished_ns": 1797099417964049573,
+      "duration_seconds": 1.424834173
+    },
+    {
+      "record": "examples/detached_multi_profile_cut/native-sessions/launch.Bxgnoa",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099437455420588,
+      "finished_ns": 1797099437779285525,
+      "duration_seconds": 0.323864937
+    },
+    {
+      "record": "examples/detached_multi_profile_cut/native-sessions/launch.RxQezi",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099437900639394,
+      "finished_ns": 1797099438094885359,
+      "duration_seconds": 0.194245965
+    },
+    {
+      "record": "examples/dimensioned_constant_cm/native-sessions/launch.Tk7FzP",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099573114415169,
+      "finished_ns": 1797099573173936449,
+      "duration_seconds": 0.05952128
+    },
+    {
+      "record": "examples/dimensioned_constants/native-sessions/launch.6jvmve",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099572588034461,
+      "finished_ns": 1797099572701243492,
+      "duration_seconds": 0.113209031
+    },
+    {
+      "record": "examples/dimensioned_constants/native-sessions/launch.ewhDQa",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099572336287635,
+      "finished_ns": 1797099572496116071,
+      "duration_seconds": 0.159828436
+    },
+    {
+      "record": "examples/embedded_consumer_plate/native-sessions/launch.SWyQyD",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099573824476722,
+      "finished_ns": 1797099574465004029,
+      "duration_seconds": 0.640527307
+    },
+    {
+      "record": "examples/embedded_consumer_plate/native-sessions/launch.pMRF3t",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099573261373142,
+      "finished_ns": 1797099573759723570,
+      "duration_seconds": 0.498350428
+    },
+    {
+      "record": "examples/fixed_grid_profile_identities/native-sessions/launch.4DWSV9",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099542457566415,
+      "finished_ns": 1797099542728242883,
+      "duration_seconds": 0.270676468
+    },
+    {
+      "record": "examples/fixed_grid_profile_identities/native-sessions/launch.CpVIcT",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099542046441279,
+      "finished_ns": 1797099542335272160,
+      "duration_seconds": 0.288830881
+    },
+    {
+      "record": "examples/fresh_editable_instances/native-sessions/launch.M9ePXp",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099414255531748,
+      "finished_ns": 1797099414481361688,
+      "duration_seconds": 0.22582994
+    },
+    {
+      "record": "examples/fresh_editable_instances/native-sessions/launch.XSn9Ky",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099414599098663,
+      "finished_ns": 1797099415166259476,
+      "duration_seconds": 0.567160813
+    },
+    {
+      "record": "examples/fresh_mirrored_instances/native-sessions/launch.9XwrIz",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099413964559198,
+      "finished_ns": 1797099414082511716,
+      "duration_seconds": 0.117952518
+    },
+    {
+      "record": "examples/fresh_mirrored_instances/native-sessions/launch.x9wTdt",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099413509403230,
+      "finished_ns": 1797099413795551478,
+      "duration_seconds": 0.286148248
+    },
+    {
+      "record": "examples/hole_composition/native-sessions/launch.DMsVDm",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099458261674016,
+      "finished_ns": 1797099458755113154,
+      "duration_seconds": 0.493439138
+    },
+    {
+      "record": "examples/hole_composition_seats/native-sessions/launch.55qBmR",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099441619441792,
+      "finished_ns": 1797099458129524388,
+      "duration_seconds": 16.510082596
+    },
+    {
+      "record": "examples/hole_composition_seats/native-sessions/launch.H3RICl",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099438220257027,
+      "finished_ns": 1797099441502423090,
+      "duration_seconds": 3.282166063
+    },
+    {
+      "record": "examples/hole_counterbore/native-sessions/launch.cq6Z8S",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099462783119413,
+      "finished_ns": 1797099463249409506,
+      "duration_seconds": 0.466290093
+    },
+    {
+      "record": "examples/hole_countersink/native-sessions/launch.VGATXa",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099463351377526,
+      "finished_ns": 1797099463919515116,
+      "duration_seconds": 0.56813759
+    },
+    {
+      "record": "examples/hole_face/native-sessions/launch.EYYZNA",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099464658101346,
+      "finished_ns": 1797099465140243919,
+      "duration_seconds": 0.482142573
+    },
+    {
+      "record": "examples/hole_face_parameter/native-sessions/launch.Vx22No",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099465257129140,
+      "finished_ns": 1797099465419608997,
+      "duration_seconds": 0.162479857
+    },
+    {
+      "record": "examples/hole_simple/native-sessions/launch.dHDDKM",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099462226315786,
+      "finished_ns": 1797099462694814575,
+      "duration_seconds": 0.468498789
+    },
+    {
+      "record": "examples/hole_threaded/native-sessions/launch.BzcZUH",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099464033558045,
+      "finished_ns": 1797099464514040433,
+      "duration_seconds": 0.480482388
+    },
+    {
+      "record": "examples/hub75_closed_guide_False/native-sessions/launch.94jjrD",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099564641913747,
+      "finished_ns": 1797099564668208906,
+      "duration_seconds": 0.026295159
+    },
+    {
+      "record": "examples/hub75_closed_guide_False/native-sessions/launch.psSXHH",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099564477795179,
+      "finished_ns": 1797099564565416039,
+      "duration_seconds": 0.08762086
+    },
+    {
+      "record": "examples/hub75_closed_guide_True/native-sessions/launch.i4OP58",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099564833040005,
+      "finished_ns": 1797099565021320484,
+      "duration_seconds": 0.188280479
+    },
+    {
+      "record": "examples/hub75_closed_guide_True/native-sessions/launch.v8em0I",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099565110222352,
+      "finished_ns": 1797099565169255279,
+      "duration_seconds": 0.059032927
+    },
+    {
+      "record": "examples/hub75_closed_guide_join_False/native-sessions/launch.2TSxnK",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099565998521004,
+      "finished_ns": 1797099566848493107,
+      "duration_seconds": 0.849972103
+    },
+    {
+      "record": "examples/hub75_closed_guide_join_False/native-sessions/launch.dIDF4P",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099565261638259,
+      "finished_ns": 1797099565906182652,
+      "duration_seconds": 0.644544393
+    },
+    {
+      "record": "examples/hub75_closed_guide_join_True/native-sessions/launch.3pl99O",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099566942952208,
+      "finished_ns": 1797099567711709587,
+      "duration_seconds": 0.768757379
+    },
+    {
+      "record": "examples/hub75_closed_guide_join_True/native-sessions/launch.YQH4jy",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099567794403632,
+      "finished_ns": 1797099568690118117,
+      "duration_seconds": 0.895714485
+    },
+    {
+      "record": "examples/imported_component_root_False/native-sessions/launch.lTSUVy",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099467713203857,
+      "finished_ns": 1797099467828243193,
+      "duration_seconds": 0.115039336
+    },
+    {
+      "record": "examples/imported_component_root_False/native-sessions/launch.opOMal",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099467345350311,
+      "finished_ns": 1797099467600205826,
+      "duration_seconds": 0.254855515
+    },
+    {
+      "record": "examples/imported_component_root_True/native-sessions/launch.KPsyC5",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099468294662989,
+      "finished_ns": 1797099468448909275,
+      "duration_seconds": 0.154246286
+    },
+    {
+      "record": "examples/imported_component_root_True/native-sessions/launch.N7Migq",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099467917287865,
+      "finished_ns": 1797099468184100085,
+      "duration_seconds": 0.26681222
+    },
+    {
+      "record": "examples/imported_component_root_qualified/native-sessions/launch.2ohO9w",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099468983059824,
+      "finished_ns": 1797099469114640044,
+      "duration_seconds": 0.13158022
+    },
+    {
+      "record": "examples/imported_component_root_qualified/native-sessions/launch.42B3m9",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099468567069322,
+      "finished_ns": 1797099468858130006,
+      "duration_seconds": 0.291060684
+    },
+    {
+      "record": "examples/imported_constants/native-sessions/launch.Wnz7Gt",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099467125900158,
+      "finished_ns": 1797099467253284819,
+      "duration_seconds": 0.127384661
+    },
+    {
+      "record": "examples/imported_constants/native-sessions/launch.uDFFYq",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099466862295649,
+      "finished_ns": 1797099467005730452,
+      "duration_seconds": 0.143434803
+    },
+    {
+      "record": "examples/imported_function_root_False/native-sessions/launch.1dCku6",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099469262202333,
+      "finished_ns": 1797099469509274815,
+      "duration_seconds": 0.247072482
+    },
+    {
+      "record": "examples/imported_function_root_False/native-sessions/launch.ZJY1te",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099469632310038,
+      "finished_ns": 1797099469703139660,
+      "duration_seconds": 0.070829622
+    },
+    {
+      "record": "examples/imported_function_root_True/native-sessions/launch.UU0PKM",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099470135061282,
+      "finished_ns": 1797099470194365479,
+      "duration_seconds": 0.059304197
+    },
+    {
+      "record": "examples/imported_function_root_True/native-sessions/launch.mmQPLa",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099469796189999,
+      "finished_ns": 1797099470005358288,
+      "duration_seconds": 0.209168289
+    },
+    {
+      "record": "examples/inferred_hole_0_(0, 0, -5)/native-sessions/launch.wkqS9e",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099459072715944,
+      "finished_ns": 1797099459175272120,
+      "duration_seconds": 0.102556176
+    },
+    {
+      "record": "examples/inferred_hole_0_(0, 0, 5)/native-sessions/launch.nSvMm2",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099458857008788,
+      "finished_ns": 1797099458983011560,
+      "duration_seconds": 0.126002772
+    },
+    {
+      "record": "examples/inferred_hole_90_(-5, 0, 0)/native-sessions/launch.VjcGMS",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099459532925110,
+      "finished_ns": 1797099459633234072,
+      "duration_seconds": 0.100308962
+    },
+    {
+      "record": "examples/inferred_hole_90_(5, 0, 0)/native-sessions/launch.LmTPAf",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099459277212308,
+      "finished_ns": 1797099459393243884,
+      "duration_seconds": 0.116031576
+    },
+    {
+      "record": "examples/inferred_hole_invalid_(0, 0, 20)/native-sessions/launch.n0ODhC",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099459760913409,
+      "finished_ns": 1797099459802437700,
+      "duration_seconds": 0.041524291
+    },
+    {
+      "record": "examples/inferred_hole_invalid_(30, 0, 5)/native-sessions/launch.hJgLoc",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099459896596659,
+      "finished_ns": 1797099459940963711,
+      "duration_seconds": 0.044367052
+    },
+    {
+      "record": "examples/inferred_hole_invalid_(30, 20, 5)/native-sessions/launch.illBDP",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099460035175950,
+      "finished_ns": 1797099460079688120,
+      "duration_seconds": 0.04451217
+    },
+    {
+      "record": "examples/linear_chamfer_False/native-sessions/launch.au1pEI",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099471706485313,
+      "finished_ns": 1797099472443077463,
+      "duration_seconds": 0.73659215
+    },
+    {
+      "record": "examples/linear_chamfer_False/native-sessions/launch.ho8Xd7",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099472547973793,
+      "finished_ns": 1797099474110600680,
+      "duration_seconds": 1.562626887
+    },
+    {
+      "record": "examples/linear_chamfer_True/native-sessions/launch.aKHaAJ",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099489046202646,
+      "finished_ns": 1797099489735845872,
+      "duration_seconds": 0.689643226
+    },
+    {
+      "record": "examples/linear_chamfer_True/native-sessions/launch.ocUsOn",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099489855206410,
+      "finished_ns": 1797099491504203540,
+      "duration_seconds": 1.64899713
+    },
+    {
+      "record": "examples/linear_fillet_False/native-sessions/launch.dmOfBH",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099480543190475,
+      "finished_ns": 1797099482584240128,
+      "duration_seconds": 2.041049653
+    },
+    {
+      "record": "examples/linear_fillet_False/native-sessions/launch.ws1NTk",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099479578059617,
+      "finished_ns": 1797099480413245548,
+      "duration_seconds": 0.835185931
+    },
+    {
+      "record": "examples/linear_fillet_True/native-sessions/launch.S1PQSt",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099497978266964,
+      "finished_ns": 1797099499914110248,
+      "duration_seconds": 1.935843284
+    },
+    {
+      "record": "examples/linear_fillet_True/native-sessions/launch.wEqnAY",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099497117274077,
+      "finished_ns": 1797099497881226485,
+      "duration_seconds": 0.763952408
+    },
+    {
+      "record": "examples/loft_frustum/native-sessions/launch.OofYIR",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099470298348424,
+      "finished_ns": 1797099470726904646,
+      "duration_seconds": 0.428556222
+    },
+    {
+      "record": "examples/loft_saved_edits/native-sessions/launch.PitdSl",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099470854885253,
+      "finished_ns": 1797099471166271071,
+      "duration_seconds": 0.311385818
+    },
+    {
+      "record": "examples/loft_saved_edits/native-sessions/launch.hxlywe",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099471268838524,
+      "finished_ns": 1797099471580843088,
+      "duration_seconds": 0.312004564
+    },
+    {
+      "record": "examples/native_hole_4/native-sessions/launch.I16LuA",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099461528886448,
+      "finished_ns": 1797099461899280308,
+      "duration_seconds": 0.37039386
+    },
+    {
+      "record": "examples/native_hole_4/native-sessions/launch.PNj6hc",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099462000204986,
+      "finished_ns": 1797099462100001308,
+      "duration_seconds": 0.099796322
+    },
+    {
+      "record": "examples/native_hole_None/native-sessions/launch.pH9Znr",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099460844693215,
+      "finished_ns": 1797099461229685874,
+      "duration_seconds": 0.384992659
+    },
+    {
+      "record": "examples/native_hole_None/native-sessions/launch.vk1mx0",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099461322648567,
+      "finished_ns": 1797099461428434921,
+      "duration_seconds": 0.105786354
+    },
+    {
+      "record": "examples/native_hole_pattern_absolute/native-sessions/launch.K55JRx",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099465545807598,
+      "finished_ns": 1797099465970983471,
+      "duration_seconds": 0.425175873
+    },
+    {
+      "record": "examples/native_hole_pattern_face/native-sessions/launch.EnK3mQ",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099466089475507,
+      "finished_ns": 1797099466515125886,
+      "duration_seconds": 0.425650379
+    },
+    {
+      "record": "examples/native_hole_rotated/native-sessions/launch.aNnJ8p",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099466614938502,
+      "finished_ns": 1797099466739555674,
+      "duration_seconds": 0.124617172
+    },
+    {
+      "record": "examples/native_inferred_symbolic_entry/native-sessions/launch.rgyo1s",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099460185620039,
+      "finished_ns": 1797099460496098764,
+      "duration_seconds": 0.310478725
+    },
+    {
+      "record": "examples/native_inferred_symbolic_entry/native-sessions/launch.ztpJj4",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099460591757000,
+      "finished_ns": 1797099460729194152,
+      "duration_seconds": 0.137437152
+    },
+    {
+      "record": "examples/omission_full_circle_False/native-sessions/launch.GKEHPU",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099508469977915,
+      "finished_ns": 1797099509312820894,
+      "duration_seconds": 0.842842979
+    },
+    {
+      "record": "examples/omission_full_circle_False/native-sessions/launch.KgPH3L",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099507875246514,
+      "finished_ns": 1797099508340227511,
+      "duration_seconds": 0.464980997
+    },
+    {
+      "record": "examples/omission_full_circle_False/native-sessions/launch.Vx4sR1",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099509432624299,
+      "finished_ns": 1797099509573589537,
+      "duration_seconds": 0.140965238
+    },
+    {
+      "record": "examples/omission_full_circle_True/native-sessions/launch.6pbWnz",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099519550658334,
+      "finished_ns": 1797099519684859916,
+      "duration_seconds": 0.134201582
+    },
+    {
+      "record": "examples/omission_full_circle_True/native-sessions/launch.HWuLcv",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099517770367031,
+      "finished_ns": 1797099519427059051,
+      "duration_seconds": 1.65669202
+    },
+    {
+      "record": "examples/omission_full_circle_True/native-sessions/launch.eJMPww",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099516943217714,
+      "finished_ns": 1797099517633349228,
+      "duration_seconds": 0.690131514
+    },
+    {
+      "record": "examples/omission_partial_circle_False/native-sessions/launch.Bhj3up",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099510353403257,
+      "finished_ns": 1797099511462076842,
+      "duration_seconds": 1.108673585
+    },
+    {
+      "record": "examples/omission_partial_circle_False/native-sessions/launch.GuicTW",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099509693067067,
+      "finished_ns": 1797099510240137489,
+      "duration_seconds": 0.547070422
+    },
+    {
+      "record": "examples/omission_partial_circle_False/native-sessions/launch.nrCfKi",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099511560891090,
+      "finished_ns": 1797099511666398136,
+      "duration_seconds": 0.105507046
+    },
+    {
+      "record": "examples/omission_partial_circle_True/native-sessions/launch.AB5wYw",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099520729506576,
+      "finished_ns": 1797099522734082675,
+      "duration_seconds": 2.004576099
+    },
+    {
+      "record": "examples/omission_partial_circle_True/native-sessions/launch.rJjZlF",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099522840111957,
+      "finished_ns": 1797099522942679967,
+      "duration_seconds": 0.10256801
+    },
+    {
+      "record": "examples/omission_partial_circle_True/native-sessions/launch.zkUIbI",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099519807842931,
+      "finished_ns": 1797099520623479452,
+      "duration_seconds": 0.815636521
+    },
+    {
+      "record": "examples/omission_path_False/native-sessions/launch.6GTgbd",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099511777305838,
+      "finished_ns": 1797099512229235796,
+      "duration_seconds": 0.451929958
+    },
+    {
+      "record": "examples/omission_path_False/native-sessions/launch.DhYuLu",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099512349704455,
+      "finished_ns": 1797099513442209455,
+      "duration_seconds": 1.092505
+    },
+    {
+      "record": "examples/omission_path_False/native-sessions/launch.dixHhX",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099513601188720,
+      "finished_ns": 1797099513698511213,
+      "duration_seconds": 0.097322493
+    },
+    {
+      "record": "examples/omission_path_True/native-sessions/launch.NKuRbw",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099526077638156,
+      "finished_ns": 1797099526231820228,
+      "duration_seconds": 0.154182072
+    },
+    {
+      "record": "examples/omission_path_True/native-sessions/launch.PuxTgX",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099523042316853,
+      "finished_ns": 1797099523735680489,
+      "duration_seconds": 0.693363636
+    },
+    {
+      "record": "examples/omission_path_True/native-sessions/launch.Xg2kWb",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099523860302231,
+      "finished_ns": 1797099525921463786,
+      "duration_seconds": 2.061161555
+    },
+    {
+      "record": "examples/omission_row_False/native-sessions/launch.DGmZP1",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099506044938044,
+      "finished_ns": 1797099506500685402,
+      "duration_seconds": 0.455747358
+    },
+    {
+      "record": "examples/omission_row_False/native-sessions/launch.GwzC99",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099507666963644,
+      "finished_ns": 1797099507758828890,
+      "duration_seconds": 0.091865246
+    },
+    {
+      "record": "examples/omission_row_False/native-sessions/launch.eou2tZ",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099506617241088,
+      "finished_ns": 1797099507549216450,
+      "duration_seconds": 0.931975362
+    },
+    {
+      "record": "examples/omission_row_True/native-sessions/launch.UJsnpe",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099514643950633,
+      "finished_ns": 1797099516570184973,
+      "duration_seconds": 1.92623434
+    },
+    {
+      "record": "examples/omission_row_True/native-sessions/launch.n0evSv",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099513830866443,
+      "finished_ns": 1797099514536538265,
+      "duration_seconds": 0.705671822
+    },
+    {
+      "record": "examples/omission_row_True/native-sessions/launch.tcWnDo",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099516683389156,
+      "finished_ns": 1797099516819750663,
+      "duration_seconds": 0.136361507
+    },
+    {
+      "record": "examples/optional_cut_set/native-sessions/launch.Jwjru0",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099432903016779,
+      "finished_ns": 1797099432987320620,
+      "duration_seconds": 0.084303841
+    },
+    {
+      "record": "examples/optional_cut_set/native-sessions/launch.h8m73l",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099432346202965,
+      "finished_ns": 1797099432737185837,
+      "duration_seconds": 0.390982872
+    },
+    {
+      "record": "examples/optional_hole_set/native-sessions/launch.Dllup3",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099433554616214,
+      "finished_ns": 1797099433699938868,
+      "duration_seconds": 0.145322654
+    },
+    {
+      "record": "examples/optional_hole_set/native-sessions/launch.UQHLLC",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099433135356282,
+      "finished_ns": 1797099433460903492,
+      "duration_seconds": 0.32554721
+    },
+    {
+      "record": "examples/owner_local_body_names_copy/native-sessions/launch.6Tr4FJ",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099527021669927,
+      "finished_ns": 1797099527321862264,
+      "duration_seconds": 0.300192337
+    },
+    {
+      "record": "examples/owner_local_body_names_copy/native-sessions/launch.Fcl4Co",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099527445073144,
+      "finished_ns": 1797099527619196608,
+      "duration_seconds": 0.174123464
+    },
+    {
+      "record": "examples/owner_local_body_names_extrude/native-sessions/launch.DbmHtm",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099526342433718,
+      "finished_ns": 1797099526639318492,
+      "duration_seconds": 0.296884774
+    },
+    {
+      "record": "examples/owner_local_body_names_extrude/native-sessions/launch.xnuaC6",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099526754988565,
+      "finished_ns": 1797099526908632151,
+      "duration_seconds": 0.153643586
+    },
+    {
+      "record": "examples/owner_local_body_names_mirror/native-sessions/launch.eoc7BM",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099528232316858,
+      "finished_ns": 1797099528416972383,
+      "duration_seconds": 0.184655525
+    },
+    {
+      "record": "examples/owner_local_body_names_mirror/native-sessions/launch.xyaq7V",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099527768643144,
+      "finished_ns": 1797099528144108891,
+      "duration_seconds": 0.375465747
+    },
+    {
+      "record": "examples/owner_local_body_names_rename/native-sessions/launch.QJB7Ek",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099528520910567,
+      "finished_ns": 1797099528822237356,
+      "duration_seconds": 0.301326789
+    },
+    {
+      "record": "examples/owner_local_body_names_rename/native-sessions/launch.SQTGig",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099528982979376,
+      "finished_ns": 1797099529166727695,
+      "duration_seconds": 0.183748319
+    },
+    {
+      "record": "examples/parameter_math/native-sessions/launch.KaVZ18",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099412666078541,
+      "finished_ns": 1797099413147438579,
+      "duration_seconds": 0.481360038
+    },
+    {
+      "record": "examples/parameter_math_round_ties/native-sessions/launch.LI85DG",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099413326137261,
+      "finished_ns": 1797099413374763746,
+      "duration_seconds": 0.048626485
+    },
+    {
+      "record": "examples/parameter_publication_csg/native-sessions/launch.8NQyCN",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099574570639712,
+      "finished_ns": 1797099575917344705,
+      "duration_seconds": 1.346704993
+    },
+    {
+      "record": "examples/parameter_publication_csg/native-sessions/launch.bG1fxA",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099575994394294,
+      "finished_ns": 1797099577031208572,
+      "duration_seconds": 1.036814278
+    },
+    {
+      "record": "examples/parameter_radius_fixed_vertex_probe/native-sessions/launch.Iv0Hiy",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099412396704947,
+      "finished_ns": 1797099412500761587,
+      "duration_seconds": 0.10405664
+    },
+    {
+      "record": "examples/path_chamfer_False/native-sessions/launch.SkBtDU",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099477752341260,
+      "finished_ns": 1797099479479060437,
+      "duration_seconds": 1.726719177
+    },
+    {
+      "record": "examples/path_chamfer_False/native-sessions/launch.lbOFX4",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099476881389498,
+      "finished_ns": 1797099477650550864,
+      "duration_seconds": 0.769161366
+    },
+    {
+      "record": "examples/path_chamfer_True/native-sessions/launch.IwWMgx",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099494403138835,
+      "finished_ns": 1797099495115183492,
+      "duration_seconds": 0.712044657
+    },
+    {
+      "record": "examples/path_chamfer_True/native-sessions/launch.Uj3bWR",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099495207008307,
+      "finished_ns": 1797099496974309800,
+      "duration_seconds": 1.767301493
+    },
+    {
+      "record": "examples/path_cut_placement_telemetry/native-sessions/launch.9UDq1W",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099415328001781,
+      "finished_ns": 1797099416140373912,
+      "duration_seconds": 0.812372131
+    },
+    {
+      "record": "examples/path_cut_placement_telemetry/native-sessions/launch.mpJ2Hu",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099416285243677,
+      "finished_ns": 1797099416361878640,
+      "duration_seconds": 0.076634963
+    },
+    {
+      "record": "examples/path_fillet_False/native-sessions/launch.9iz9EN",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099485899346173,
+      "finished_ns": 1797099486709387090,
+      "duration_seconds": 0.810040917
+    },
+    {
+      "record": "examples/path_fillet_False/native-sessions/launch.OARohK",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099486826922817,
+      "finished_ns": 1797099488925208792,
+      "duration_seconds": 2.098285975
+    },
+    {
+      "record": "examples/path_fillet_True/native-sessions/launch.4bKXaa",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099503894083594,
+      "finished_ns": 1797099505931907088,
+      "duration_seconds": 2.037823494
+    },
+    {
+      "record": "examples/path_fillet_True/native-sessions/launch.JGXBnc",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099503005009555,
+      "finished_ns": 1797099503773775044,
+      "duration_seconds": 0.768765489
+    },
+    {
+      "record": "examples/plastic_boss/native-sessions/launch.i9FwWM",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099529287676285,
+      "finished_ns": 1797099529694287277,
+      "duration_seconds": 0.406610992
+    },
+    {
+      "record": "examples/plastic_boss_shell_face/native-sessions/launch.keqVOu",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099535940729923,
+      "finished_ns": 1797099537403100318,
+      "duration_seconds": 1.462370395
+    },
+    {
+      "record": "examples/plastic_boss_shell_support/native-sessions/launch.oItLfM",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099532119571768,
+      "finished_ns": 1797099533565101503,
+      "duration_seconds": 1.445529735
+    },
+    {
+      "record": "examples/plastic_lip/native-sessions/launch.2kaWrk",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099530123504897,
+      "finished_ns": 1797099530554257848,
+      "duration_seconds": 0.430752951
+    },
+    {
+      "record": "examples/plastic_rest/native-sessions/launch.qWRVi6",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099530989744204,
+      "finished_ns": 1797099531247792312,
+      "duration_seconds": 0.258048108
+    },
+    {
+      "record": "examples/plastic_snap_fit/native-sessions/launch.SoOYyi",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099531548836319,
+      "finished_ns": 1797099531803172179,
+      "duration_seconds": 0.25433586
+    },
+    {
+      "record": "examples/polygon/native-sessions/launch.DoeW1C",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099568795659088,
+      "finished_ns": 1797099568951173008,
+      "duration_seconds": 0.15551392
+    },
+    {
+      "record": "examples/polygon/native-sessions/launch.vGiw6v",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099569043507363,
+      "finished_ns": 1797099569071206706,
+      "duration_seconds": 0.027699343
+    },
+    {
+      "record": "examples/polygon_100/native-sessions/launch.Sbr3l8",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099572154130327,
+      "finished_ns": 1797099572223659481,
+      "duration_seconds": 0.069529154
+    },
+    {
+      "record": "examples/polygon_100/native-sessions/launch.suudrk",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099571518624613,
+      "finished_ns": 1797099572044644226,
+      "duration_seconds": 0.526019613
+    },
+    {
+      "record": "examples/polygon_20/native-sessions/launch.1iSjyd",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099571378976031,
+      "finished_ns": 1797099571424897156,
+      "duration_seconds": 0.045921125
+    },
+    {
+      "record": "examples/polygon_20/native-sessions/launch.KvGpYp",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099570923411773,
+      "finished_ns": 1797099571285866626,
+      "duration_seconds": 0.362454853
+    },
+    {
+      "record": "examples/polygon_4/native-sessions/launch.QFZgIp",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099570404999830,
+      "finished_ns": 1797099570737655488,
+      "duration_seconds": 0.332655658
+    },
+    {
+      "record": "examples/polygon_4/native-sessions/launch.b4H0lM",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099570814282476,
+      "finished_ns": 1797099570839443384,
+      "duration_seconds": 0.025160908
+    },
+    {
+      "record": "examples/polygon_center_4_x_corners_False/native-sessions/launch.8WJPsK",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099405401905143,
+      "finished_ns": 1797099405698422672,
+      "duration_seconds": 0.296517529
+    },
+    {
+      "record": "examples/polygon_center_4_x_corners_False/native-sessions/launch.uaUPxa",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099405038891532,
+      "finished_ns": 1797099405308107032,
+      "duration_seconds": 0.2692155
+    },
+    {
+      "record": "examples/polygon_center_4_x_corners_True/native-sessions/launch.06U8AP",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099410561336888,
+      "finished_ns": 1797099410865219136,
+      "duration_seconds": 0.303882248
+    },
+    {
+      "record": "examples/polygon_center_4_x_corners_True/native-sessions/launch.AYMhbk",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099410990337677,
+      "finished_ns": 1797099411253526015,
+      "duration_seconds": 0.263188338
+    },
+    {
+      "record": "examples/polygon_center_4_x_flats_False/native-sessions/launch.QQSJzn",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099402798738819,
+      "finished_ns": 1797099403048250099,
+      "duration_seconds": 0.24951128
+    },
+    {
+      "record": "examples/polygon_center_4_x_flats_False/native-sessions/launch.rdI5uo",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099402443028476,
+      "finished_ns": 1797099402695660790,
+      "duration_seconds": 0.252632314
+    },
+    {
+      "record": "examples/polygon_center_4_x_flats_True/native-sessions/launch.lDkyZC",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099408147456464,
+      "finished_ns": 1797099408483256106,
+      "duration_seconds": 0.335799642
+    },
+    {
+      "record": "examples/polygon_center_4_x_flats_True/native-sessions/launch.szd5YS",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099407754167847,
+      "finished_ns": 1797099408054921188,
+      "duration_seconds": 0.300753341
+    },
+    {
+      "record": "examples/polygon_center_6_both_corners_False/native-sessions/launch.ETOa4y",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099404143364353,
+      "finished_ns": 1797099404444158287,
+      "duration_seconds": 0.300793934
+    },
+    {
+      "record": "examples/polygon_center_6_both_corners_False/native-sessions/launch.JPsIK1",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099404552267873,
+      "finished_ns": 1797099404932441204,
+      "duration_seconds": 0.380173331
+    },
+    {
+      "record": "examples/polygon_center_6_both_corners_True/native-sessions/launch.7MBVMt",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099410066712653,
+      "finished_ns": 1797099410446986978,
+      "duration_seconds": 0.380274325
+    },
+    {
+      "record": "examples/polygon_center_6_both_corners_True/native-sessions/launch.N4xuGU",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099409610848279,
+      "finished_ns": 1797099409938108978,
+      "duration_seconds": 0.327260699
+    },
+    {
+      "record": "examples/polygon_center_6_both_flats_False/native-sessions/launch.PAH2t7",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099401660999674,
+      "finished_ns": 1797099401939090193,
+      "duration_seconds": 0.278090519
+    },
+    {
+      "record": "examples/polygon_center_6_both_flats_False/native-sessions/launch.j4YpBZ",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099402031267670,
+      "finished_ns": 1797099402338072573,
+      "duration_seconds": 0.306804903
+    },
+    {
+      "record": "examples/polygon_center_6_both_flats_True/native-sessions/launch.U19Yno",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099406783774926,
+      "finished_ns": 1797099407098028053,
+      "duration_seconds": 0.314253127
+    },
+    {
+      "record": "examples/polygon_center_6_both_flats_True/native-sessions/launch.lzY12c",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099407220474147,
+      "finished_ns": 1797099407575000147,
+      "duration_seconds": 0.354526
+    },
+    {
+      "record": "examples/polygon_center_8_y_corners_False/native-sessions/launch.BMJJvg",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099406311720128,
+      "finished_ns": 1797099406654057243,
+      "duration_seconds": 0.342337115
+    },
+    {
+      "record": "examples/polygon_center_8_y_corners_False/native-sessions/launch.W46Sxf",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099405820137708,
+      "finished_ns": 1797099406185860495,
+      "duration_seconds": 0.365722787
+    },
+    {
+      "record": "examples/polygon_center_8_y_corners_True/native-sessions/launch.YAuE1A",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099411936180008,
+      "finished_ns": 1797099412279422389,
+      "duration_seconds": 0.343242381
+    },
+    {
+      "record": "examples/polygon_center_8_y_corners_True/native-sessions/launch.rm2xer",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099411392093772,
+      "finished_ns": 1797099411784267873,
+      "duration_seconds": 0.392174101
+    },
+    {
+      "record": "examples/polygon_center_8_y_flats_False/native-sessions/launch.bLbyYN",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099403667073557,
+      "finished_ns": 1797099404000715247,
+      "duration_seconds": 0.33364169
+    },
+    {
+      "record": "examples/polygon_center_8_y_flats_False/native-sessions/launch.doZE9M",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099403196311453,
+      "finished_ns": 1797099403525025720,
+      "duration_seconds": 0.328714267
+    },
+    {
+      "record": "examples/polygon_center_8_y_flats_True/native-sessions/launch.47bG3F",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099408617563105,
+      "finished_ns": 1797099408976588129,
+      "duration_seconds": 0.359025024
+    },
+    {
+      "record": "examples/polygon_center_8_y_flats_True/native-sessions/launch.WWnvvl",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099409098321897,
+      "finished_ns": 1797099409481123896,
+      "duration_seconds": 0.382801999
+    },
+    {
+      "record": "examples/polygon_face/native-sessions/launch.2vDJZB",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099570259196044,
+      "finished_ns": 1797099570298084506,
+      "duration_seconds": 0.038888462
+    },
+    {
+      "record": "examples/polygon_face/native-sessions/launch.dnmB9l",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099569754994207,
+      "finished_ns": 1797099570150705682,
+      "duration_seconds": 0.395711475
+    },
+    {
+      "record": "examples/polygon_moved/native-sessions/launch.2Gpl3T",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099569593766624,
+      "finished_ns": 1797099569634309731,
+      "duration_seconds": 0.040543107
+    },
+    {
+      "record": "examples/polygon_moved/native-sessions/launch.WxtIrf",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099569170606167,
+      "finished_ns": 1797099569505618761,
+      "duration_seconds": 0.335012594
+    },
+    {
+      "record": "examples/positioned_revolve/native-sessions/launch.J8G6OI",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099544741138924,
+      "finished_ns": 1797099545188247693,
+      "duration_seconds": 0.447108769
+    },
+    {
+      "record": "examples/positioned_revolve_pattern_False/native-sessions/launch.7tRAWl",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099545717183761,
+      "finished_ns": 1797099546133537502,
+      "duration_seconds": 0.416353741
+    },
+    {
+      "record": "examples/positioned_revolve_pattern_False/native-sessions/launch.PQAwdA",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099545302209480,
+      "finished_ns": 1797099545628975251,
+      "duration_seconds": 0.326765771
+    },
+    {
+      "record": "examples/positioned_revolve_pattern_True/native-sessions/launch.RK4Pzt",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099546222423703,
+      "finished_ns": 1797099546530489293,
+      "duration_seconds": 0.30806559
+    },
+    {
+      "record": "examples/positioned_revolve_pattern_True/native-sessions/launch.bB2Gpb",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099546619719160,
+      "finished_ns": 1797099546955343275,
+      "duration_seconds": 0.335624115
+    },
+    {
+      "record": "examples/presentation/native-sessions/launch.Us6MND",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099541044595906,
+      "finished_ns": 1797099541428278433,
+      "duration_seconds": 0.383682527
+    },
+    {
+      "record": "examples/profile_grid_exclude/native-sessions/launch.at5WZD",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099580089035123,
+      "finished_ns": 1797099581718115934,
+      "duration_seconds": 1.629080811
+    },
+    {
+      "record": "examples/profile_grid_exclude/native-sessions/launch.z2SIii",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099578079341508,
+      "finished_ns": 1797099580000163616,
+      "duration_seconds": 1.920822108
+    },
+    {
+      "record": "examples/profile_grid_select/native-sessions/launch.AkUlga",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099577678074603,
+      "finished_ns": 1797099577976386644,
+      "duration_seconds": 0.298312041
+    },
+    {
+      "record": "examples/profile_grid_select/native-sessions/launch.Ehszi8",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099577115916277,
+      "finished_ns": 1797099577569712695,
+      "duration_seconds": 0.453796418
+    },
+    {
+      "record": "examples/profile_points_both/native-sessions/launch.4842yw",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099583377765151,
+      "finished_ns": 1797099583683006222,
+      "duration_seconds": 0.305241071
+    },
+    {
+      "record": "examples/profile_points_both/native-sessions/launch.SLj1fK",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099583767014080,
+      "finished_ns": 1797099583984970466,
+      "duration_seconds": 0.217956386
+    },
+    {
+      "record": "examples/profile_points_inside/native-sessions/launch.J869Xm",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099582652174733,
+      "finished_ns": 1797099583009322484,
+      "duration_seconds": 0.357147751
+    },
+    {
+      "record": "examples/profile_points_inside/native-sessions/launch.Qiife4",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099583092786180,
+      "finished_ns": 1797099583287306671,
+      "duration_seconds": 0.194520491
+    },
+    {
+      "record": "examples/profile_points_outside/native-sessions/launch.I8xNBG",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099582329660245,
+      "finished_ns": 1797099582569056341,
+      "duration_seconds": 0.239396096
+    },
+    {
+      "record": "examples/profile_points_outside/native-sessions/launch.mxBtWm",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099581802368385,
+      "finished_ns": 1797099582249336962,
+      "duration_seconds": 0.446968577
+    },
+    {
+      "record": "examples/public_configuration/native-sessions/launch.Srbhk2",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099425670245385,
+      "finished_ns": 1797099426155046643,
+      "duration_seconds": 0.484801258
+    },
+    {
+      "record": "examples/public_configuration/native-sessions/launch.ifaKMf",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099426316245468,
+      "finished_ns": 1797099426816076877,
+      "duration_seconds": 0.499831409
+    },
+    {
+      "record": "examples/public_initial_suppression/native-sessions/launch.7ENf14",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099427002859842,
+      "finished_ns": 1797099427361130208,
+      "duration_seconds": 0.358270366
+    },
+    {
+      "record": "examples/public_initial_suppression/native-sessions/launch.Z0iEPp",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099427502133289,
+      "finished_ns": 1797099427848383255,
+      "duration_seconds": 0.346249966
+    },
+    {
+      "record": "examples/public_installed_clamp/native-sessions/launch.GpGDe2",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099428979249430,
+      "finished_ns": 1797099429519139469,
+      "duration_seconds": 0.539890039
+    },
+    {
+      "record": "examples/public_installed_clamp/native-sessions/launch.vJvSj7",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099429645467279,
+      "finished_ns": 1797099430192966381,
+      "duration_seconds": 0.547499102
+    },
+    {
+      "record": "examples/public_presentation_False/native-sessions/launch.3auAaU",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099539482026240,
+      "finished_ns": 1797099539725260177,
+      "duration_seconds": 0.243233937
+    },
+    {
+      "record": "examples/public_presentation_True/native-sessions/launch.m5hW80",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099539854933365,
+      "finished_ns": 1797099540146504029,
+      "duration_seconds": 0.291570664
+    },
+    {
+      "record": "examples/public_presentation_conflict/native-sessions/launch.j1Vg6u",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099540917317347,
+      "finished_ns": 1797099540943039823,
+      "duration_seconds": 0.025722476
+    },
+    {
+      "record": "examples/public_presentation_copy/native-sessions/launch.Tjn5St",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099540596173792,
+      "finished_ns": 1797099540793063865,
+      "duration_seconds": 0.196890073
+    },
+    {
+      "record": "examples/public_presentation_copy/native-sessions/launch.xI2Ez3",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099540267907802,
+      "finished_ns": 1797099540474022609,
+      "duration_seconds": 0.206114807
+    },
+    {
+      "record": "examples/public_presentation_linked/native-sessions/launch.07ppYl",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099541571793067,
+      "finished_ns": 1797099541968902285,
+      "duration_seconds": 0.397109218
+    },
+    {
+      "record": "examples/relative_stepped_box/native-sessions/launch.DU3VMd",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099425263603639,
+      "finished_ns": 1797099425509347677,
+      "duration_seconds": 0.245744038
+    },
+    {
+      "record": "examples/revolve_cylinder/native-sessions/launch.6VQ9D1",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099542823630117,
+      "finished_ns": 1797099543194419976,
+      "duration_seconds": 0.370789859
+    },
+    {
+      "record": "examples/revolve_partial_False/native-sessions/launch.vps7zK",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099543292562040,
+      "finished_ns": 1797099543524593504,
+      "duration_seconds": 0.232031464
+    },
+    {
+      "record": "examples/revolve_partial_False/native-sessions/launch.yZ9B9F",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099543623112131,
+      "finished_ns": 1797099543908577196,
+      "duration_seconds": 0.285465065
+    },
+    {
+      "record": "examples/revolve_partial_True/native-sessions/launch.be7KMu",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099544016675370,
+      "finished_ns": 1797099544234302544,
+      "duration_seconds": 0.217627174
+    },
+    {
+      "record": "examples/revolve_partial_True/native-sessions/launch.gpC5lV",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099544331295667,
+      "finished_ns": 1797099544636008293,
+      "duration_seconds": 0.304712626
+    },
+    {
+      "record": "examples/round_size_circle_r/native-sessions/launch.TvgEZE",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099547302658009,
+      "finished_ns": 1797099547539448102,
+      "duration_seconds": 0.236790093
+    },
+    {
+      "record": "examples/round_size_circle_r/native-sessions/launch.W03xTb",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099547040804539,
+      "finished_ns": 1797099547228464583,
+      "duration_seconds": 0.187660044
+    },
+    {
+      "record": "examples/round_size_cone_r/native-sessions/launch.KuWQuw",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099549377090500,
+      "finished_ns": 1797099549618140298,
+      "duration_seconds": 0.241049798
+    },
+    {
+      "record": "examples/round_size_cone_r/native-sessions/launch.jwi2HJ",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099549115987517,
+      "finished_ns": 1797099549296886378,
+      "duration_seconds": 0.180898861
+    },
+    {
+      "record": "examples/round_size_cone_top_r/native-sessions/launch.6vSplK",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099550030859541,
+      "finished_ns": 1797099550321113099,
+      "duration_seconds": 0.290253558
+    },
+    {
+      "record": "examples/round_size_cone_top_r/native-sessions/launch.J9BoQD",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099549702624614,
+      "finished_ns": 1797099549955008608,
+      "duration_seconds": 0.252383994
+    },
+    {
+      "record": "examples/round_size_cylinder_r/native-sessions/launch.b2TrH7",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099547889408383,
+      "finished_ns": 1797099548181711094,
+      "duration_seconds": 0.292302711
+    },
+    {
+      "record": "examples/round_size_cylinder_r/native-sessions/launch.n0CnwF",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099547615106897,
+      "finished_ns": 1797099547797034383,
+      "duration_seconds": 0.181927486
+    },
+    {
+      "record": "examples/round_size_sphere_d/native-sessions/launch.SQwi3z",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099548265333287,
+      "finished_ns": 1797099548578297420,
+      "duration_seconds": 0.312964133
+    },
+    {
+      "record": "examples/round_size_sphere_d/native-sessions/launch.qOf0Ql",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099548670574232,
+      "finished_ns": 1797099549024215834,
+      "duration_seconds": 0.353641602
+    },
+    {
+      "record": "examples/shell_combined/native-sessions/launch.w51jHS",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099557831201156,
+      "finished_ns": 1797099559287709565,
+      "duration_seconds": 1.456508409
+    },
+    {
+      "record": "examples/shell_face_references/native-sessions/launch.ciq85q",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099553794531946,
+      "finished_ns": 1797099554921051867,
+      "duration_seconds": 1.126519921
+    },
+    {
+      "record": "examples/shell_outer_rim/native-sessions/launch.PNwbA4",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099550450323030,
+      "finished_ns": 1797099551259400754,
+      "duration_seconds": 0.809077724
+    },
+    {
+      "record": "examples/tapered_box/native-sessions/launch.4vcrSu",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099563377128034,
+      "finished_ns": 1797099563763248861,
+      "duration_seconds": 0.386120827
+    },
+    {
+      "record": "examples/tapered_box_saved_edits/native-sessions/launch.l2Colz",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099563141839063,
+      "finished_ns": 1797099563285353833,
+      "duration_seconds": 0.14351477
+    },
+    {
+      "record": "examples/tapered_box_saved_edits/native-sessions/launch.ocA83I",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099562712105761,
+      "finished_ns": 1797099563057513912,
+      "duration_seconds": 0.345408151
+    },
+    {
+      "record": "examples/tapered_circle_negative/native-sessions/launch.AarkyL",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099563842087809,
+      "finished_ns": 1797099564072351443,
+      "duration_seconds": 0.230263634
+    },
+    {
+      "record": "examples/tapered_circle_negative/native-sessions/launch.GAAwcb",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099564148256224,
+      "finished_ns": 1797099564399377699,
+      "duration_seconds": 0.251121475
+    },
+    {
+      "record": "examples/tapered_rectangle/native-sessions/launch.GwNlGM",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099562132605017,
+      "finished_ns": 1797099562372360862,
+      "duration_seconds": 0.239755845
+    },
+    {
+      "record": "examples/tapered_rectangle/native-sessions/launch.pVt3js",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099562460544662,
+      "finished_ns": 1797099562558175869,
+      "duration_seconds": 0.097631207
+    },
+    {
+      "record": "examples/text2d/native-sessions/launch.i47IWP",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099586898511502,
+      "finished_ns": 1797099587371367379,
+      "duration_seconds": 0.472855877
+    },
+    {
+      "record": "examples/text2d_cut/native-sessions/launch.2saVTa",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099585574255590,
+      "finished_ns": 1797099586093529870,
+      "duration_seconds": 0.51927428
+    },
+    {
+      "record": "examples/text2d_cut/native-sessions/launch.hniisk",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099586160451857,
+      "finished_ns": 1797099586821017029,
+      "duration_seconds": 0.660565172
+    },
+    {
+      "record": "examples/text2d_parameterized/native-sessions/launch.aC764S",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099584790171261,
+      "finished_ns": 1797099585493579677,
+      "duration_seconds": 0.703408416
+    },
+    {
+      "record": "examples/text2d_parameterized/native-sessions/launch.io8bnl",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099584072369780,
+      "finished_ns": 1797099584685318195,
+      "duration_seconds": 0.612948415
+    },
+    {
+      "record": "examples/unnamed_derived_pattern_count/native-sessions/launch.KtUQJC",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099572779755801,
+      "finished_ns": 1797099572888420549,
+      "duration_seconds": 0.108664748
+    },
+    {
+      "record": "examples/unnamed_derived_pattern_count/native-sessions/launch.ncPgcx",
+      "executable": "solidcraft-cli",
+      "exit_status": 0,
+      "started_ns": 1797099572981001821,
+      "finished_ns": 1797099573030774512,
+      "duration_seconds": 0.049772691
+    }
+  ],
+  "incomplete_sessions": [],
+  "cleanup_errors": [],
+  "preparation_errors": {},
+  "duration_seconds": 189.47157557900002
+}
