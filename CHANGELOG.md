@@ -14,6 +14,18 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [Step 0147] - 2026-12-12
+
+### Internal implementation
+
+- **Added:** A shared internal sketch reference contract identifies original
+  curves, connected vertices, arc and round-curve centers, and local sketch
+  datums by exact authored ownership. Closed and open contours preserve
+  shared endpoint identity. Foreign, ambiguous, generated or unsupported
+  members are rejected. This prepares driving dimensions and geometric
+  constraints; public modeling signatures, existing serialized sketches
+  and CAD commands remain unchanged. No model migration is required.
+
 ## [Step 0146] - 2026-12-12
 
 ### Verification only

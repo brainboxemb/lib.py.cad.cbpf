@@ -1,7 +1,7 @@
 # Change 0413 — Sketch entity and reference contract (S147)
 
-Status: approved internal preparation in the maintainer's 2026-12-12
-S147–S153 modeling sequence. Refs #947, #957, #138, #780.
+Status: accepted on DEV in the maintainer's 2026-12-12 S147–S153
+modeling sequence. [Final review](../history/reviews/step0147-sketch-entity-references.md). Refs #947, #957, #138, #780.
 Baseline DEV `a0f51d34dcae831960ced3666fe6c39255910781`; accepted S146 source
 `a83d22e711fe6c396de14fe66989fc1622db099e`, permanent and Extended
 qualification and exact archive verified.
