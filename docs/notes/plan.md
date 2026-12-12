@@ -5,16 +5,26 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current status — S150 accepted (2026-12-12)
+## Current status — S151 accepted (2026-12-12)
+
+S151 (#974, Change 0417) is accepted on DEV at `e6a5caf5`.
+Permanent primary 49008713788 published `c850f013`; immutable
+`snapshot/step0151` at `42fa64ea` matches the accepted source tree.
+Extended 49009421672 independently requested; not asserted complete.
+Shared open/closed three-point arc intent, both sweep directions,
+exact open continuation and a 262-degree sheet contour roll are verified
+through saved edits and reopen. Public syntax unchanged. S152 is next.
+
+S150 accepted (2026-12-12).
 
 S150 (#971, Change 0416) is accepted on DEV at `4a75cb71`.
 Permanent primary 49002012452 published `83fce301`; immutable
 `snapshot/step0150` at `007ce7f4` matches the accepted source tree.
-Extended 49002668904 independently requested; not asserted complete.
+Extended 49002668904 passed.
 Positive driving coordinates, connected tangency, point-on-curve,
 and a measured revolved crown with independent parameter edits,
 restore/reopen and fresh construction are verified. No public syntax
-change. S151 is next.
+change.
 
 S149 (#964, Change 0415) is accepted on DEV at `b50af995`.
 Permanent primary 48997829465 published `b70b25f0`; immutable
@@ -103,7 +113,7 @@ independent; no catalog migration is an acceptance gate for these steps.
 | Package | Scope | State |
 | --- | --- | --- |
 | P1 | Applied Operation Composition | Bounded S141–S146 scope accepted; retain recorded limits. |
-| P2 | Sketch Dimensions and Geometric Constraints | First priority; S147–S149 accepted, S150–S153 planned below. |
+| P2 | Sketch Dimensions and Geometric Constraints | First priority; S147–S151 accepted, S152–S153 planned below. |
 | P3 | Result Cardinality and Ownership | Design available in research PR #948 (formerly P2). |
 | P4 | Pattern Distance and Extrusion Extent | Design available in #948 (formerly P3). |
 | P5 | Feature and Reference Coverage | Partial design in #948 (formerly P4); coordinate sketch references with P2. |
@@ -119,11 +129,11 @@ Do not rename immutable history or duplicate research merely to renumber it.
 | S148 | Sketch Driving Dimensions | Accepted #962; typed driving radius, diameter, length, angle and signed sweep; explicit numeric seeds and exact observed binding. [Change 0414](../dhf/changes/0414-sketch-driving-dimensions.md). |
 | S149 | Geometric Constraints | Accepted #964; bounded horizontal, vertical, coincident, parallel, perpendicular and equal relationships with exact solver evidence. Free-point merging is refused. [Change 0415](../dhf/changes/0415-sketch-geometric-constraints.md). |
 | S150 | Arc Construction | Accepted #971; positive driving coordinates, connected tangency and point-on-curve with exact observed references, revolved crown and independent edit witnesses. [Change 0416](../dhf/changes/0416-sketch-arc-construction.md). |
-| S151 | Path2D and Sketch Composition | Shared semantics for closed paths, sketch entities and open chains where applicable; retain explicit coordinate compatibility. |
+| S151 | Path2D and Sketch Composition | Accepted #974; shared three-point arc semantics, exact open continuation and a measured major sheet roll. [Change 0417](../dhf/changes/0417-sketch-path-composition.md). |
 | S152 | Associative Sketch References | Construction geometry and supported projected references, exact ownership and saved association; coordinate existing plane/face contracts. |
 | S153 | Integrated Sketch Verification | Independent closed profiles, extrude/revolve and supported transform/repetition combinations; parameter edits and reopen. Star Knob geometry is one representative library witness, not a catalog migration task. |
 
-S150 is accepted; S151 is the next checkpoint. The step sequence and general objective
+S151 is accepted; S152 is the next checkpoint. The step sequence and general objective
 are approved; later public API spellings, compatibility decisions and exact
 acceptance contracts still require the normal change-first review. No dependent
 implementation before the preceding step's permanent primary and archive.
