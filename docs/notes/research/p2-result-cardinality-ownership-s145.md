@@ -665,3 +665,40 @@ case. Add an executable API/CHANGELOG example and explain scope.
 Treat arbitrary multi-targets, text body sets, member selection and
 occurrence ownership as separate P3 steps. No implementation authorized
 by this design note.
+
+### Implementation review of the next checkpoint
+
+The existing planner already has the required command emission and feature
+identity binding. In `plan_boolean`, a right-hand independent pattern
+currently enters `_apply`, realizes separate bodies, then reaches the
+terminal operand rejection. A bounded alternative belongs before that
+realization: validate the exact original right-hand intent, apply its
+seed to the already realized left receiver, and emit the existing pattern
+command referencing that observed seed feature. Reuse the parameter
+mapping in `plan_pattern` rather than implementing a second pitch/count
+translator. Only the small shared emission needs extracting if required.
+Do not construct a fictitious authored Boolean or change IR object identity.
+The internal seed needs the existing `pattern_source` observation; the
+ordinary Boolean as a whole is not thereby eligible as a new explicit
+feature selector, named feature or suppression switch. Such requests need
+their own review because one authored operation has two command indices.
+
+`_CopyPlan.seen` is a visited-node set, not evidence that a seed has
+one authored consumer. `is_copy_dependency` only detects an explicit
+copy. Review actual authored root and dependency edges before bypassing
+independent tool realization. Keep that check in the existing planner,
+not the execution ledger. Include independently listed roots, repeat
+use of the same pattern or seed in another operation, references,
+annotations and placement dependencies. Do not prohibit unrelated
+ordinary reuse of immutable operands. A conservative first slice can
+reject an unproven sharing case without building a general ownership
+framework. Start with the measured start-aligned rectangular layout;
+other alignment, reversal and pattern modes require equivalent evidence
+before extending support.
+
+One review risk is the temporary seed command's identity: the existing
+executor obtains its actual returned feature identity/name. Do not
+predict generated names or reconstruct associations from body volumes.
+Preserve the same owner-local command and result validation used by
+explicit applied repeats. Compare source-only command plans with that
+existing form before adding CAD tests of the new ordinary expression.
