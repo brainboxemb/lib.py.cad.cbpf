@@ -14,8 +14,10 @@ from cbpf.ir.operations.history import (
     lineage_of,
     material_dependencies,
     operation_matches,
+    operation_offsets,
     receiver_history,
     resolve_applied,
+    resolve_operation_refs,
 )
 from cbpf.ir.primitives3d import BoxIR
 from cbpf.ir.primitives3d.hole import HoleIR
@@ -423,3 +425,85 @@ def test_invalid_group_selectors(selectors):
     with pytest.raises(ForgeError) as caught:
         BodyPatternIR(modifier, "circular", (3,), (), (0, 0, 1), **selectors)
     assert caught.value.code == "INVALID_FEATURE"
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_shared_operation_refs_round_trip(reverse):
+    """Given: A cut, chamfer, and intervening non-feature translation.
+    When: Encode the two selected operations in either order and decode them.
+    Then: Preserve the exact oldest-first snapshots and their spine offsets.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    cutter = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, cutter, "cut"))
+    bevel = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    moved = ShapeIR(BodyMoveIR(bevel, (1, 0, 0)))
+    selected = (bevel, cut) if reverse else (cut, bevel)
+
+    refs = operation_offsets(moved, selected, eligible=is_pattern_source)
+    assert refs == (2, 1)
+    first, second = resolve_operation_refs(moved, refs, eligible=is_pattern_source)
+    assert first is cut
+    assert second is bevel
+    assert resolve_operation_refs(moved, (1, 2), eligible=is_pattern_source)[0] is cut
+    assert operation_offsets(moved, (bevel,), eligible=is_pattern_source) == (1,)
+    assert resolve_operation_refs(moved, (1,), eligible=is_pattern_source)[0] is bevel
+
+
+@pytest.mark.parametrize("refs", [(), (0, 0), (True,), (-1,), (2,), (0.0,)])
+def test_shared_operation_refs_reject_invalid_offsets(refs):
+    """Given: A receiver with one applied cut and its chamfer.
+    When: Decode malformed, duplicate or out-of-range references.
+    Then: Raise the neutral model-definition diagnostic.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    cut = ShapeIR(BooleanIR(base, ShapeIR(BoxIR(2, 2, 8)), "cut"))
+    bevel = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    with pytest.raises(ForgeError) as caught:
+        resolve_operation_refs(bevel, refs, eligible=is_pattern_source)
+    assert caught.value.code == "INVALID_FEATURE"
+    assert caught.value.phase == "model_definition"
+
+
+@pytest.mark.parametrize("case", ["empty", "duplicate", "equal", "boundary", "policy"])
+def test_shared_operation_offsets_reject_invalid_identity(case):
+    """Given: Exact receiver operations, an equal object and a body copy.
+    When: Encode an invalid selection or use an ineligible operation policy.
+    Then: Reject it without substituting equal geometry or crossing history.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    equal = ShapeIR(BooleanIR(base, tool, "cut"))
+    bevel = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    receiver = ShapeIR(BodyCopyIR(bevel)) if case == "boundary" else bevel
+    targets = {
+        "empty": (),
+        "duplicate": (cut, cut),
+        "equal": (equal,),
+        "boundary": (cut,),
+        "policy": (bevel,),
+    }[case]
+    assert equal == cut and equal is not cut
+    with pytest.raises(ForgeError) as caught:
+        if case == "policy":
+            operation_offsets(receiver, targets)
+        else:
+            operation_offsets(receiver, targets, eligible=is_pattern_source)
+    assert caught.value.code == "INVALID_FEATURE"
+
+
+def test_shared_operation_refs_respect_policy_and_body_boundary():
+    """Given: A cut, a chamfer, and a copied receiver.
+    When: Decode the modifier with cut-only policy or an offset past the copy.
+    Then: Reject both, while the applied-feature policy admits the modifier.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    cut = ShapeIR(BooleanIR(base, ShapeIR(BoxIR(2, 2, 8)), "cut"))
+    bevel = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    copied = ShapeIR(BodyCopyIR(bevel))
+    with pytest.raises(ForgeError):
+        resolve_operation_refs(bevel, (0,))
+    with pytest.raises(ForgeError):
+        resolve_operation_refs(copied, (1,), eligible=is_pattern_source)
+    assert resolve_operation_refs(bevel, (0,), eligible=is_pattern_source)[0] is bevel

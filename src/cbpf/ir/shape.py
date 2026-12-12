@@ -37,6 +37,7 @@ from cbpf.ir.operations.history import (
     is_pattern_source,
     legacy_pattern_history,
     lineage_of,
+    resolve_operation_refs,
 )
 from cbpf.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
@@ -1031,18 +1032,13 @@ class BodyPatternIR(SourceOperationIR):
             )
             or not isinstance(refs, tuple)
             or len(refs) < 2
-            or any(type(v) is not int or v < 0 for v in refs)
-            or len(set(refs)) != len(refs)
         ):
             raise ForgeError(
                 "INVALID_FEATURE",
                 "Expected distinct applied operation selectors.",
                 "model_definition",
             )
-        return tuple(
-            at_history_offset(self.source, ref, eligible=is_pattern_source)
-            for ref in sorted(refs, reverse=True)
-        )
+        return resolve_operation_refs(self.source, refs, eligible=is_pattern_source)
 
     def feature_source(self) -> ShapeIR:
         """Resolve one exact operation from a legacy selector or spine offset."""

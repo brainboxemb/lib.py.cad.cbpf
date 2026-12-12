@@ -14,6 +14,17 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+### Internal implementation
+
+- **Changed:** Applied feature selection in the four existing `Shape` pattern
+  methods uses a common receiver-history reference contract. Public arguments,
+  selected operation order, serialized IR, geometry support and error behavior
+  remain unchanged. No model migration is needed. This is preparation for
+  feature mirroring; feature mirroring and recursive feature repetition are
+  not part of this step.
+
+## [Step 0140] - 2026-12-12
+
 ### Public API and behavior
 
 - **Changed:** `Text2D()` in a standard-plane `Sketch` can be extruded
@@ -31,7 +42,7 @@ and API of the step in which they appear.
   model = text.extrude(3)
   ```
 
-  This behavior is under verification in the development candidate.
+  This behavior is available in the accepted development step.
 
 ## [Step 0139] - 2026-12-11
 
