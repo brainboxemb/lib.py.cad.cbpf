@@ -2,7 +2,7 @@
 
 Pinned CBPF source `e13ef0d45088fe1edb238e3d8f03b99a656af1f3`, issue #947. Inventory exact quoted registry-ID references in all 92 Python files under `src/cbpf/backend/solidcraft/`. Each command is recorded once per file with its first source line. A reference can occur in a command serializer, executor, parser, comment or stub; it is not evidence that the command executed or that the public contract covers its full parameter space. A missing literal is not a gap: command families may be constructed dynamically, and a high-level operation may lower to a different engine command. Dynamic serializer/prefix leads are listed separately for manual review. The evidence matrix remains authoritative for observed behavior.
 
-Checkpoint: files 1–70 of 92; 70 read; 0 failures.
+Checkpoint: files 1–84 of 92; 84 read; 0 failures.
 
 | CBPF source file | Registry command ID:first line | Dynamic construction leads (lines) | State |
 | --- | --- | --- | --- |
@@ -76,3 +76,17 @@ Checkpoint: files 1–70 of 92; 70 read; 0 failures.
 | [translators/plastic.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/plastic.py) | — | — | Read |
 | [translators/primitives2d/__init__.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives2d/__init__.py) | — | — | Read |
 | [translators/primitives2d/circle.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives2d/circle.py) | — | — | Read |
+| [translators/primitives2d/contour.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives2d/contour.py) | — | — | Read |
+| [translators/primitives2d/ellipse.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives2d/ellipse.py) | — | — | Read |
+| [translators/primitives2d/primitive.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives2d/primitive.py) | — | — | Read |
+| [translators/primitives2d/rectangle.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives2d/rectangle.py) | — | — | Read |
+| [translators/primitives2d/regular_polygon.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives2d/regular_polygon.py) | — | — | Read |
+| [translators/primitives2d/rounded_rectangle.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives2d/rounded_rectangle.py) | — | — | Read |
+| [translators/primitives2d/slot.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives2d/slot.py) | — | — | Read |
+| [translators/primitives2d/text.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives2d/text.py) | — | — | Read |
+| [translators/primitives3d/__init__.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives3d/__init__.py) | — | — | Read |
+| [translators/primitives3d/box.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives3d/box.py) | — | — | Read |
+| [translators/primitives3d/cone.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives3d/cone.py) | — | — | Read |
+| [translators/primitives3d/cylinder.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives3d/cylinder.py) | — | — | Read |
+| [translators/primitives3d/primitive.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives3d/primitive.py) | — | — | Read |
+| [translators/primitives3d/sphere.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives3d/sphere.py) | — | — | Read |
