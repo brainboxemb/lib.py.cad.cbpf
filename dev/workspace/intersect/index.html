@@ -17,8 +17,8 @@ from cbpf import Box a = Box(60, 40, 10) b = Box(20, 10, 20) model = a &amp; b M
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;intersect&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 20, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 2000 Min: [-10,-5,-5]
-Max: [10,5,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;e8b976b3-bc2a-484a-8e6f-c00a52c8036e&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 5 ], &#34;minimum&#34;: [ -10, -5, -5 ], &#34;volume_mm3&#34;: 2000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 5 ], &#34;minimum&#34;: [ -10, -5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 2000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0153 · passed
-Source revision: 80adec91ac5a3a208325c1bb227b651b0360535b
+Max: [10,5,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;979df513-5b6c-4163-ae42-36ec745763f6&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 5 ], &#34;minimum&#34;: [ -10, -5, -5 ], &#34;volume_mm3&#34;: 2000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 5 ], &#34;minimum&#34;: [ -10, -5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 2000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0153 · passed
+Source revision: 9b49b9713563a002d48ca6191a43db79a4ddf3f5
 Related record Overview API Reference Intersect Keep only the overlapping material of two solids.
 a &amp; b
 Use &amp; to retain the volume common to both solid operands. Neither original operand changes. Parentheses control the order when an intersection is combined with joins or cuts. **Limitations.** SolidCraft supports intersections producing one closed solid. An empty successful result and arbitrary intersections producing several solids have not been established. The verified disjoint intersection reports an error. Parameters a · Shape Left solid shape. b · Shape Right solid shape. Full API Reference
@@ -5031,7 +5031,7 @@ model = a &amp; b
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;e8b976b3-bc2a-484a-8e6f-c00a52c8036e&#34;,
+  &#34;execution_id&#34;: &#34;979df513-5b6c-4163-ae42-36ec745763f6&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -5077,7 +5077,7 @@ model = a &amp; b
   
   Qualification context
   step0153 · passed
-  Source revision: 80adec91ac5a3a208325c1bb227b651b0360535b
+  Source revision: 9b49b9713563a002d48ca6191a43db79a4ddf3f5
   
   
 
@@ -5148,8 +5148,8 @@ from cbpf import Box a = Box(60, 40, 10) b = Box(20, 10, 20) model = a &amp; b M
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;intersect&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 20, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 2000 Min: [-10,-5,-5]
-Max: [10,5,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;e8b976b3-bc2a-484a-8e6f-c00a52c8036e&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 5 ], &#34;minimum&#34;: [ -10, -5, -5 ], &#34;volume_mm3&#34;: 2000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 5 ], &#34;minimum&#34;: [ -10, -5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 2000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0153 · passed
-Source revision: 80adec91ac5a3a208325c1bb227b651b0360535b
+Max: [10,5,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;979df513-5b6c-4163-ae42-36ec745763f6&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 5 ], &#34;minimum&#34;: [ -10, -5, -5 ], &#34;volume_mm3&#34;: 2000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 5 ], &#34;minimum&#34;: [ -10, -5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 2000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0153 · passed
+Source revision: 9b49b9713563a002d48ca6191a43db79a4ddf3f5
 Related record Overview API Reference Intersect Keep only the overlapping material of two solids.
 a &amp; b
 Use &amp; to retain the volume common to both solid operands. Neither original operand changes. Parentheses control the order when an intersection is combined with joins or cuts. **Limitations.** SolidCraft supports intersections producing one closed solid. An empty successful result and arbitrary intersections producing several solids have not been established. The verified disjoint intersection reports an error. Parameters a · Shape Left solid shape. b · Shape Right solid shape. Full API Reference
@@ -5166,8 +5166,8 @@ from cbpf import Box a = Box(60, 40, 10) b = Box(20, 10, 20) model = a &amp; b M
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;intersect&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 20, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 2000 Min: [-10,-5,-5]
-Max: [10,5,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;e8b976b3-bc2a-484a-8e6f-c00a52c8036e&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 5 ], &#34;minimum&#34;: [ -10, -5, -5 ], &#34;volume_mm3&#34;: 2000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 5 ], &#34;minimum&#34;: [ -10, -5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 2000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0153 · passed
-Source revision: 80adec91ac5a3a208325c1bb227b651b0360535b
+Max: [10,5,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;979df513-5b6c-4163-ae42-36ec745763f6&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 5 ], &#34;minimum&#34;: [ -10, -5, -5 ], &#34;volume_mm3&#34;: 2000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 5 ], &#34;minimum&#34;: [ -10, -5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 2000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0153 · passed
+Source revision: 9b49b9713563a002d48ca6191a43db79a4ddf3f5
 Related record Overview API Reference Intersect Keep only the overlapping material of two solids.
 a &amp; b
 Use &amp; to retain the volume common to both solid operands. Neither original operand changes. Parentheses control the order when an intersection is combined with joins or cuts. **Limitations.** SolidCraft supports intersections producing one closed solid. An empty successful result and arbitrary intersections producing several solids have not been established. The verified disjoint intersection reports an error. Parameters a · Shape Left solid shape. b · Shape Right solid shape. Full API Reference
@@ -10164,7 +10164,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1814322f35db626d029564e1a31f648a97e5bdea/step0153/examples/intersect/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1814322f35db626d029564e1a31f648a97e5bdea/step0153/examples/intersect/preview.png" alt="Native preview of intersect" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/intersect/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/intersect/preview.png" alt="Native preview of intersect" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10619,7 +10619,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/80adec91ac5a3a208325c1bb227b651b0360535b/examples/intersect/model.py"><code>examples/intersect/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9b49b9713563a002d48ca6191a43db79a4ddf3f5/examples/intersect/model.py"><code>examples/intersect/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
@@ -10723,7 +10723,7 @@ No explicit example-to-verification evidence link in this projection.">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "e8b976b3-bc2a-484a-8e6f-c00a52c8036e",
+  "execution_id": "979df513-5b6c-4163-ae42-36ec745763f6",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -10765,11 +10765,11 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1814322f35db626d029564e1a31f648a97e5bdea/step0153/examples/intersect/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1814322f35db626d029564e1a31f648a97e5bdea/step0153/examples/intersect/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1814322f35db626d029564e1a31f648a97e5bdea/step0153/examples/intersect/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1814322f35db626d029564e1a31f648a97e5bdea/step0153/examples/intersect/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/intersect/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/intersect/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/intersect/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/intersect/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0153 · passed</p>
-  <p>Source revision: <code>80adec91ac5a3a208325c1bb227b651b0360535b</code></p>
+  <p>Source revision: <code>9b49b9713563a002d48ca6191a43db79a4ddf3f5</code></p>
   
   
 </section>
@@ -10938,7 +10938,7 @@ No explicit example-to-verification evidence link in this projection.">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.0d3c00bb13bc4235616253d1917e5ad4fe7ceb0ce1704de02ddb8d28f78987a1.js" integrity="sha256-DTwAuxO8QjVhYlPRkX5a1P586wzhcE3gLduNKPeJh6E="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.e6c4106de3e8730d12a2c2c42c2d3f6c2c07bdf57871707fbd2b9929722f19c4.js" integrity="sha256-5sQQbePocw0SosLELC0/bCwHvfV4cXB/vSuZKXIvGcQ="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
