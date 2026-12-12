@@ -391,7 +391,10 @@ class SolidExecutor:
                 for body in identities:
                     self._verify_native_body_owner(native_owner, body)
             self.topology.verify_join(index, target)
-            if transition.feature is not None:
+            if transition.feature is not None and (
+                not isinstance(command, (PatternCommand, FeatureMirrorCommand))
+                or transition.feature not in operation_features
+            ):
                 operation_features.append(transition.feature)
             execution.record(
                 identities,

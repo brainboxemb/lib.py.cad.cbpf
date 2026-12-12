@@ -1,9 +1,34 @@
 """Eligibility policy for exact applied feature patterns."""
 
+import math
+
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.primitives3d import CylinderIR
-from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, Face, ShapeIR
+from cbpf.ir.scalar import scalar_value
+from cbpf.ir.shape import (
+    BodyPatternIR,
+    BooleanIR,
+    EdgeModifierIR,
+    Face,
+    FeatureMirrorIR,
+    ShapeIR,
+)
 from cbpf.ir.sketch import SketchIR
+
+
+def is_empty_applied_repeat(node: ShapeIR) -> bool:
+    """Determine initially empty generated membership from authored quantities."""
+    geometry = node.geometry
+    if isinstance(geometry, BodyPatternIR) and geometry.has_feature_source:
+        count = math.prod(int(scalar_value(value)) for value in geometry.counts)
+        return count == 1 + len(geometry.suppress) or all(
+            is_empty_applied_repeat(source) for source in geometry.feature_sources()
+        )
+    if isinstance(geometry, FeatureMirrorIR):
+        return all(
+            is_empty_applied_repeat(source) for source in geometry.feature_sources()
+        )
+    return False
 
 
 def is_immediate_feature_pattern(pattern: BodyPatternIR) -> bool:
