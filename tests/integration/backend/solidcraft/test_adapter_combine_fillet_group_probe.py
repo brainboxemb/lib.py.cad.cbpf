@@ -104,7 +104,7 @@ def test_cut_fillet_circular_group(detached, native_case, native_session, native
         assert observe(backend, 1, 6, 0.5)["matches_expected"]
         native_query(
             backend, "parameters.add",
-            {"name": "count_count", "expression": "4"},
+            {"name": "count_count", "expression": "4", "unit": ""},
         )
         try:
             reply = native_query(
