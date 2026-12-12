@@ -375,4 +375,8 @@ plate = plate.rectangular_pattern(
                 fresh.save(saved)
                 native_query(backend, "doc.open", {"path": str(saved.resolve())})
                 verify(fresh, backend, *expected)
+        restored = output / "attached-restored.sc"
+        fresh.save(restored)
+        native_query(backend, "doc.open", {"path": str(restored.resolve())})
+        verify(fresh, backend, 2, 58, 4, 2)
     (output / "attached-annulus.json").write_text(json.dumps(observations, indent=2))
