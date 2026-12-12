@@ -4,11 +4,16 @@ from dataclasses import replace
 
 import pytest
 
-from cbpf.backend.solidcraft.sketch_dimensions import bind_dimensions, verify_dimension
+from cbpf.backend.solidcraft.sketch_dimensions import (
+    bind_dimensions,
+    bind_seed_topology,
+    verify_dimension,
+)
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import (
+    ArcThroughSegmentIR,
     ContourIR,
     ContourVertexIR,
     LineSegmentIR,
@@ -164,7 +169,51 @@ def test_seed_inference_is_disabled_only_when_explicitly_requested():
     )
     previous = SketchTranslator().translate(old)[1].to_dict()
     related = SketchTranslator().translate(sketch)[1].to_dict()
-    assert related == {**previous, "params": {**previous["params"], "infer": False}}
+    assert related == {
+        **previous,
+        "params": {**previous["params"], "infer": False, "connect": False},
+    }
     anchors, commands = bind_dimensions(sketch, [["alpha", "beta", "gamma"]])
     assert anchors.points == ("alpha.start",)
     assert commands[0].curve == "alpha"
+
+
+@pytest.mark.verifies("VER-SKDIM-BIND", id="TEST-SKDIM-SEED-TOPOLOGY")
+def test_arc_seed_joins_only_observed_authored_endpoints():
+    """Given: A closed two-curve seed whose arc center is at the origin.
+    When: Bind its drawing runs to the returned curve identities.
+    Then: Disable proximity joins and explicitly share the two vertices.
+    """
+    path = ContourIR(
+        (ContourVertexIR((10, 0), "a"), ContourVertexIR((0, 10), "b")),
+        (ArcThroughSegmentIR("arc", (7, 7)), LineSegmentIR("chord")),
+    )
+    sketch = SketchIR(
+        "Arc",
+        Plane.XY,
+        (path,),
+        dimensions=SketchDimensionsIR(
+            (0,),
+            (SketchReferenceIR("vertex", 0, 0),),
+            (SketchLengthDimensionIR(SketchReferenceIR("curve", 0, 0), "radius", 10),),
+        ),
+    )
+    _, arc, line, _ = SketchTranslator().translate(sketch)
+    assert bind_seed_topology(sketch, arc, [[]]).to_dict() == {
+        "command": "sketch.arc.three_point",
+        "params": {
+            "start": [10, 0],
+            "end": [0, 10],
+            "through": [7, 7],
+            "connect": False,
+        },
+    }
+    assert bind_seed_topology(sketch, line, [["opaque_arc"]]).to_dict() == {
+        "command": "sketch.line",
+        "params": {
+            "points": ["opaque_arc.end", "opaque_arc.start"],
+            "closed": False,
+            "connect": False,
+            "infer": False,
+        },
+    }

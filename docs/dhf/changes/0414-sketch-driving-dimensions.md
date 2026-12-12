@@ -142,6 +142,19 @@ The existing side-datum calculation cannot use an initial circle diameter as
 a solved extent; explicitly refuse it for a related sketch. Public handles,
 seed opt-in syntax and general geometric constraints remain for review.
 
+## Seed topology correction
+
+Focused run 48990809838 passed 1653 unit tests, 479 source integration
+cases and three measured circle/line cases. The arc/chord case failed:
+a seed center on the origin was implicitly made coincident, making radius
+redundant. SolidCraft's documented `connect` default joins newly drawn
+points by coordinate proximity, including to the origin. Related seeds
+therefore disable automatic point connection as well as line inference.
+Adjacent contour runs and closing vertices use observed endpoint references
+from the authored boundary order instead. Independent seeds are not joined
+merely because their coordinates agree. Preserve the existing coordinate-
+driven draw commands and all measured arc assertions.
+
 ## Deferred
 
 General point-coordinate and point-to-point dimensions, ellipse axes,

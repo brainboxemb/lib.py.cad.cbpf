@@ -1,11 +1,15 @@
 """Bind internal sketch relationships to observed SolidCraft identities."""
 
 import math
+from dataclasses import replace
 from typing import Any
 
 from cbpf.backend.solidcraft.commands.sketch import (
+    SketchArcCommand,
     SketchDimensionCommand,
+    SketchEntityCommand,
     SketchFixPointsCommand,
+    SketchPolylineCommand,
 )
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.ir.primitives2d.contour import ContourIR
@@ -15,6 +19,32 @@ from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_dimensions import SketchAngleDimensionIR, SketchDimensionIR
 from cbpf.ir.sketch_reference import SketchReferenceIR, resolve_sketch_reference
 from cbpf.shared.diagnostics import ForgeError
+
+
+def bind_seed_topology(
+    sketch: SketchIR, command: SketchEntityCommand, boundaries: list[list[str]]
+) -> SketchEntityCommand:
+    """Connect only authored adjacent vertices, not nearby seed coordinates."""
+    if not isinstance(command, (SketchArcCommand, SketchPolylineCommand)):
+        return command
+    boundary = boundaries[-1]
+    source = (
+        sketch.open_chain
+        if sketch.open_chain is not None
+        else sketch.entities[len(boundaries) - 1]
+    )
+    if not isinstance(source, (ContourIR, OpenChainIR)):
+        raise _invalid("Expected an authored seed boundary.")
+    if bool(boundary) != command.continues_boundary:
+        raise _invalid("Invalid seed boundary continuation.")
+    start_ref = f"{boundary[-1]}.end" if boundary else None
+    closing = (
+        isinstance(source, ContourIR)
+        and bool(boundary)
+        and len(boundary) + command.curve_count == len(source.segments)
+    )
+    end_ref = f"{boundary[0]}.start" if closing else None
+    return replace(command, start_ref=start_ref, end_ref=end_ref)
 
 
 def bind_dimensions(

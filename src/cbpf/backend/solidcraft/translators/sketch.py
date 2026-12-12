@@ -5,6 +5,8 @@ from typing import Any
 
 from cbpf.backend.solidcraft.commands import Command
 from cbpf.backend.solidcraft.commands.sketch import (
+    SketchArcCommand,
+    SketchCircleCommand,
     SketchCreateCommand,
     SketchFinishCommand,
     SketchPolylineCommand,
@@ -163,8 +165,10 @@ class SketchTranslator:
                 commands.append(entity_commands)
         if sketch.dimensions is not None:
             commands = [
-                replace(command, infer=False)
+                replace(command, infer=False, connect=False)
                 if isinstance(command, SketchPolylineCommand)
+                else replace(command, connect=False)
+                if isinstance(command, (SketchArcCommand, SketchCircleCommand))
                 else command
                 for command in commands
             ]

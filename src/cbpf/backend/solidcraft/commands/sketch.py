@@ -130,13 +130,17 @@ class SketchCircleCommand(SketchEntityCommand):
     curve_count = 1
     center: tuple[float | str, float | str]
     diameter: float | str
+    connect: bool | None = None
 
     def to_dict(self) -> dict[str, object]:
         """Return native circle geometry."""
-        return {
-            "command": "sketch.circle.center",
-            "params": {"center": list(self.center), "diameter": self.diameter},
+        params: dict[str, object] = {
+            "center": list(self.center),
+            "diameter": self.diameter,
         }
+        if self.connect is not None:
+            params["connect"] = self.connect
+        return {"command": "sketch.circle.center", "params": params}
 
 
 @dataclass(frozen=True)
@@ -384,6 +388,8 @@ class SketchPolylineCommand(SketchEntityCommand):
     preserve_vertices: bool = False
     connect: bool | None = None
     infer: bool | None = None
+    start_ref: str | None = None
+    end_ref: str | None = None
 
     @property
     def curve_count(self) -> int:
@@ -415,10 +421,12 @@ class SketchPolylineCommand(SketchEntityCommand):
 
     def to_dict(self) -> dict[str, object]:
         """Return a single native polyline request."""
-        params: dict[str, object] = {
-            "points": [list(p) for p in self.points],
-            "closed": self.closed,
-        }
+        points: list[object] = [list(p) for p in self.points]
+        if self.start_ref is not None:
+            points[0] = self.start_ref
+        if self.end_ref is not None:
+            points[-1] = self.end_ref
+        params: dict[str, object] = {"points": points, "closed": self.closed}
         if self.connect is not None:
             params["connect"] = self.connect
         if self.infer is not None:
@@ -474,6 +482,9 @@ class SketchArcCommand(SketchEntityCommand):
     through: tuple[float | str, float | str]
     name: str
     continuation: bool = False
+    connect: bool = True
+    start_ref: str | None = None
+    end_ref: str | None = None
 
     @property
     def semantic_names(self) -> tuple[str, ...]:
@@ -490,10 +501,10 @@ class SketchArcCommand(SketchEntityCommand):
         return {
             "command": "sketch.arc.three_point",
             "params": {
-                "start": list(self.start),
-                "end": list(self.end),
+                "start": self.start_ref or list(self.start),
+                "end": self.end_ref or list(self.end),
                 "through": list(self.through),
-                "connect": True,
+                "connect": self.connect,
             },
         }
 

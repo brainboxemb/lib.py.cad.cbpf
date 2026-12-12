@@ -23,7 +23,11 @@ from cbpf.backend.solidcraft.executors.context import (
     native_payload,
 )
 from cbpf.backend.solidcraft.faces import NativeFace
-from cbpf.backend.solidcraft.sketch_dimensions import bind_dimensions, verify_dimension
+from cbpf.backend.solidcraft.sketch_dimensions import (
+    bind_dimensions,
+    bind_seed_topology,
+    verify_dimension,
+)
 from cbpf.backend.solidcraft.text import observe_text, text_regions
 from cbpf.backend.solidcraft.translators import SketchTranslator
 from cbpf.backend.solidcraft.translators.datum import (
@@ -116,6 +120,8 @@ class SketchExecutor:
                 verify_curves = True
             try:
                 command = command.bind_curves(bindings)
+                if sketch.dimensions is not None:
+                    command = bind_seed_topology(sketch, command, boundaries)
             except KeyError as error:
                 raise invalid_response("Missing observed sketch curve.") from error
             self._context.record(command)
