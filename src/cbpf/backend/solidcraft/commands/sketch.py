@@ -383,6 +383,7 @@ class SketchPolylineCommand(SketchEntityCommand):
     continuation: bool = False
     preserve_vertices: bool = False
     connect: bool | None = None
+    infer: bool | None = None
 
     @property
     def curve_count(self) -> int:
@@ -420,6 +421,8 @@ class SketchPolylineCommand(SketchEntityCommand):
         }
         if self.connect is not None:
             params["connect"] = self.connect
+        if self.infer is not None:
+            params["infer"] = self.infer
         return {"command": "sketch.line", "params": params}
 
 
@@ -565,6 +568,27 @@ class SketchLengthCommand(Command):
                 "entities": [self.curve],
                 "type": "length",
                 "value": self.length,
+                "scale_sketch": False,
+            },
+        }
+
+
+@dataclass(frozen=True)
+class SketchDimensionCommand(Command):
+    """Apply one explicit driving dimension to an observed curve."""
+
+    curve: str
+    kind: str
+    value: float | str
+
+    def to_dict(self) -> dict[str, object]:
+        """Do not scale the sketch or demote a redundant driving dimension."""
+        return {
+            "command": "sketch.dimension",
+            "params": {
+                "entities": [self.curve],
+                "type": self.kind,
+                "value": self.value,
                 "scale_sketch": False,
             },
         }

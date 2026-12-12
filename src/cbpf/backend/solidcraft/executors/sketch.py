@@ -23,6 +23,7 @@ from cbpf.backend.solidcraft.executors.context import (
     native_payload,
 )
 from cbpf.backend.solidcraft.faces import NativeFace
+from cbpf.backend.solidcraft.sketch_dimensions import bind_dimensions, verify_dimension
 from cbpf.backend.solidcraft.text import observe_text, text_regions
 from cbpf.backend.solidcraft.translators import SketchTranslator
 from cbpf.backend.solidcraft.translators.datum import (
@@ -214,6 +215,23 @@ class SketchExecutor:
                     len(boundaries) - 1,
                     bindings,
                 )
+        if sketch.dimensions is not None:
+            anchors, dimensions = bind_dimensions(sketch, boundaries)
+            anchored = self._context.execute(anchors)
+            if anchored.get("sketch", {}).get("solved") is not True:
+                raise invalid_response("Authored sketch anchors did not solve.")
+            dimension_names: set[str] = set()
+            for dimension, bound_dimension in zip(
+                sketch.dimensions.dimensions, dimensions, strict=True
+            ):
+                name = verify_dimension(
+                    dimension, bound_dimension, self._context.execute(bound_dimension)
+                )
+                if name in dimension_names:
+                    raise invalid_response("Reused driving dimension identity.")
+                dimension_names.add(name)
+            constrained_curves.update(curves)
+            verify_curves = True
         self._context.record(finish)
         finished = native_payload(session.call("execute", finish.to_dict()))
         profiles = finished.get("profiles")
@@ -235,6 +253,12 @@ class SketchExecutor:
                     {"command": "sketch.inspect", "params": {"sketch": identity}},
                 )
             )
+            if sketch.dimensions is not None and (
+                inspected.get("dof") != 0
+                or inspected.get("fully_constrained") is not True
+                or inspected.get("failing") != []
+            ):
+                raise invalid_response("Related sketch must be fully constrained.")
             if datum is not None:
                 datum.validate_frame(inspected.get("plane"))
             if verify_curves:

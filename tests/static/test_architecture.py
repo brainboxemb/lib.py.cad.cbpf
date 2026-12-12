@@ -1638,6 +1638,7 @@ def test_layer_dependencies() -> None:
             "typing",
         },
         "backend/solidcraft/executors/sketch.py": {
+            "cbpf.backend.solidcraft.sketch_dimensions",
             "cbpf.ir.construction_plane",
             "__future__",
             "cbpf.backend.solidcraft.commands.hole",
@@ -1765,6 +1766,19 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/commands/command.py": {"abc", "dataclasses", "__future__"},
+        "backend/solidcraft/sketch_dimensions.py": {
+            "math",
+            "typing",
+            "cbpf.backend.solidcraft.commands.sketch",
+            "cbpf.backend.solidcraft.translators.parameters",
+            "cbpf.ir.primitives2d.contour",
+            "cbpf.ir.primitives2d.open_chain",
+            "cbpf.ir.scalar",
+            "cbpf.ir.sketch",
+            "cbpf.ir.sketch_dimensions",
+            "cbpf.ir.sketch_reference",
+            "cbpf.shared.diagnostics",
+        },
         "backend/solidcraft/commands/sketch.py": {
             "cbpf.ir.construction_plane",
             "__future__",
@@ -1969,6 +1983,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.translators.sheet_metal",
         },
         "backend/solidcraft/translators/sketch.py": {
+            "dataclasses",
             "cbpf.ir.construction_plane",
             "cbpf.backend.solidcraft.translators.parameters",
             "cbpf.ir.scalar",

@@ -133,6 +133,7 @@ class SketchDimensionsIR:
         for dimension in self.dimensions:
             source = resolve_sketch_reference(sketch, dimension.target)
             member = dimension.target.member
+            curve: object
             if isinstance(source, (ContourIR, OpenChainIR)) and member is not None:
                 curve = source.segments[member]
             else:
@@ -175,6 +176,7 @@ def _number(value: ScalarValue) -> float:
 
 
 def _seed(source: object) -> None:
+    values: tuple[ScalarValue, ...]
     if isinstance(source, Circle2DIR):
         values = (*source.position, source.diameter)
     elif isinstance(source, ContourIR):
