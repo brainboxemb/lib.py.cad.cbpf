@@ -161,3 +161,12 @@ driving intent, static length/angle unit roles, exact observed curve
 binding and solve validation, and adds twenty proposed test-first cases.
 The public spelling and final relation contract still need review.
 No dependent implementation before S147 permanent/archive.
+
+The [S149–S150 geometric relation and arc design](p2-sketch-relationships-and-arcs-s147.md)
+adds twenty proposed relationship scenarios, typed operand rules, upstream
+command witnesses, and a 13-degree-of-freedom closed crown example with
+independent nominal and edited analytic volume expectations. These are
+design evidence, not executed CBPF solver tests. S147 full Ready
+48986966494 passed (1605 unit, 479 source integration, 539 tooling,
+651 CAD); #960 merged at `4fbaef3e`. Permanent qualification remains
+separate.
