@@ -139,9 +139,7 @@ def test_existing_bore_entry(case, native_case, forge_session):
         forge.execute(ModelIR((model.to_ir(),)))
         (body,) = forge.measure()
         assert body.name == "Plate" and body.closed
-        assert body.volume_mm3 == pytest.approx(
-            24000 - 10 * area, rel=0, abs=1e-5
-        )
+        assert body.volume_mm3 == pytest.approx(24000 - 10 * area, rel=0, abs=1e-5)
 
 
 @pytest.mark.verifies("VER-DRILL-ABSOLUTE-EDIT", id="TEST-DRILL-ABSOLUTE-EDIT")
