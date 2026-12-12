@@ -611,8 +611,8 @@ A completed component cannot be retroactively compensated. Select a new
 factory variant instead. Examples demonstrate the API, not a joiner
 library or a measured physical calibration.
 
-The complete examples [pin/socket](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/examples/compensated_pin_socket/model.py)
-and [dovetail](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/examples/compensated_dovetail/model.py) illustrate ordinary
+The complete examples [pin/socket](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/examples/compensated_pin_socket/model.py)
+and [dovetail](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/examples/compensated_dovetail/model.py) illustrate ordinary
 model-authored geometry. The first budgets a 0.15 mm functional radial gap
 plus 0.05 mm external and 0.10 mm internal process corrections. The
 second converts the desired normal flank gap to the horizontal correction

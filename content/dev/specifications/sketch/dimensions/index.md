@@ -7,7 +7,7 @@ excludeSearch: true
 
 Define planar geometry on a sketch plane or body reference.
 
-Snapshot **step0148** · passed
+Snapshot **step0150** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -23,9 +23,9 @@ with Sketch(plane=plate.face(Faces.TOP)) as sketch:
 model = plate - sketch.extrude(through_all=True)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/face_through/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/face_through/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/face_through/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/face_through/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/face_through/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/face_through/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/examples/face_through/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/examples/face_through/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/examples/face_through/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/examples/face_through/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/examples/face_through/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/examples/face_through/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/face_through/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/examples/face_through/preview.png)
 
 ## Expected behavior
 
@@ -36,6 +36,17 @@ model = plate - sketch.extrude(through_all=True)
 | {{< forge-anchor "spec-skdim-seeds" "Seeds" >}} | Require explicit numeric seed sources and point anchors, refusing silent conversion of existing symbolic geometry or malformed sources. |
 | {{< forge-anchor "spec-skdim-bind" "Bind" >}} | Bind driving dimension and anchor commands to exact observed curve identities; reject missing, duplicated, driven or unsolved evidence. |
 | {{< forge-anchor "spec-skdim-edit" "Edit" >}} | Related sketches retain measured driving sizes and angles after parameter edits and reopen, with independent geometry and solved degrees of freedom verified before use. |
+| {{< forge-anchor "spec-skrel-intent" "Intent" >}} | Retain explicit geometric relationships between compatible owner-local point or curve references without changing dimension-only serialization. |
+| {{< forge-anchor "spec-skrel-invalid" "Invalid" >}} | Refuse incompatible operand roles, duplicate relationships and ambiguous references before execution. |
+| {{< forge-anchor "spec-skrel-bind" "Bind" >}} | Bind geometric constraints to observed references and require new, nonredundant solved constraint evidence. Unqualified point merge replies are refused. |
+| {{< forge-anchor "spec-skrel-edit" "Edit" >}} | Related sketches preserve independent measured geometry, exact curve identity and zero remaining freedom after parameter edits and reopen. |
+| {{< forge-anchor "spec-skcoord-intent" "Intent" >}} | Retain explicit positive local X or Y point coordinate dimensions with authored scalar expressions and length units. |
+| {{< forge-anchor "spec-skcoord-invalid" "Invalid" >}} | Refuse unsupported point references, duplicate coordinate axes and values outside the initial finite positive domain. |
+| {{< forge-anchor "spec-skcoord-bind" "Bind" >}} | Bind exact observed vertex references and verify actual solved local coordinates and point identity, not only reported distance magnitude. |
+| {{< forge-anchor "spec-skcoord-edit" "Edit" >}} | Related line and connected arc sketches retain independent driving coordinates and sizes after supported positive edits and reopen. |
+| {{< forge-anchor "spec-skarc-invalid" "Invalid" >}} | Refuse unsupported tangent pairs and incompatible point-on-curve operands. |
+| {{< forge-anchor "spec-skarc-bind" "Bind" >}} | Retain explicit connected tangent or point-on-curve intent and exact observed constraint evidence. |
+| {{< forge-anchor "spec-skarc-edit" "Edit" >}} | Connected arc geometry retains its shared joint, tangent direction and independent driving sizes after supported edits and reopen. |
 
 {{< forge-details "API definition — signatures, parameters and examples" >}}
 
@@ -43,9 +54,9 @@ model = plate - sketch.extrude(through_all=True)
 
 ## API definition
 
-Snapshot: **step0148**
+Snapshot: **step0150**
 
-Qualified source: `4d7e994ee098ea086ba3751521c17af0a9647dcb`
+Qualified source: `4a75cb71c01d2b096219bd10681bd0fe6fa2713d`
 
 Qualification: **passed**
 
@@ -143,24 +154,24 @@ model = sketch.extrude(4, name="Prism")
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/sketch_plate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/sketch_plate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/sketch_plate/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/stub_sketch_plate/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/api-examples/sketch.sketch/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/api-examples/sketch.sketch/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/api-examples/sketch.sketch/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/examples/sketch_plate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/examples/sketch_plate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/examples/sketch_plate/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/examples/stub_sketch_plate/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/api-examples/sketch.sketch/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/api-examples/sketch.sketch/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/api-examples/sketch.sketch/3.json)
 
 
 {{< /forge-details >}}
 
 ## Verification evidence
 
-**5 verification obligations** · 5 functional specifications · 0 backend specifications
+**16 verification obligations** · 16 functional specifications · 0 backend specifications
 
-Snapshot: **step0148** · Qualification: **passed**
+Snapshot: **step0150** · Qualification: **passed**
 
-Qualified source: `4d7e994ee098ea086ba3751521c17af0a9647dcb`
+Qualified source: `4a75cb71c01d2b096219bd10681bd0fe6fa2713d`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -182,32 +193,32 @@ Verifies: [`SPEC-SKDIM-INTENT`](#spec-skdim-intent)
 
 Owner: unit.ir
 
-Test: **[TEST-SKDIM-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/ir/test_sketch_dimensions.py#L37)**
+Test: **[TEST-SKDIM-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L39)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_dimensions.py::test_typed_dimensions_keep_expression_and_units | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_typed_dimensions_keep_expression_and_units | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
 
-Test: **[TEST-SKDIM-SIGNED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/ir/test_sketch_dimensions.py#L109)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/unit/ir/test_sketch_dimensions.py::test_signed_sweep&#91;-270&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_signed_sweep&#91;-90&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_signed_sweep&#91;270&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_signed_sweep&#91;90&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-
-Test: **[TEST-SKDIM-UNIT-CONFLICT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/ir/test_sketch_dimensions.py#L188)**
+Test: **[TEST-SKDIM-SIGNED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L111)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_dimensions.py::test_shared_length_angle_parameter_refused | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_signed_sweep&#91;-270&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_signed_sweep&#91;-90&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_signed_sweep&#91;270&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_signed_sweep&#91;90&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
 
-Test: **[TEST-SKDIM-OPEN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/ir/test_sketch_dimensions.py#L213)**
+Test: **[TEST-SKDIM-UNIT-CONFLICT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L190)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_dimensions.py::test_open_line_dimensions | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_shared_length_angle_parameter_refused | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+Test: **[TEST-SKDIM-OPEN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L215)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/ir/test_sketch_dimensions.py::test_open_line_dimensions | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -225,41 +236,41 @@ Verifies: [`SPEC-SKDIM-INVALID`](#spec-skdim-invalid)
 
 Owner: unit.ir
 
-Test: **[TEST-SKDIM-SIZE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/ir/test_sketch_dimensions.py#L87)**
+Test: **[TEST-SKDIM-SIZE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L89)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_dimensions.py::test_invalid_size&#91;diameter-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_invalid_size&#91;length-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_invalid_size&#91;length-nan&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_invalid_size&#91;radius--1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_invalid_size&#91;radius-inf&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_invalid_size&#91;diameter-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_invalid_size&#91;length-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_invalid_size&#91;length-nan&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_invalid_size&#91;radius--1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_invalid_size&#91;radius-inf&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
 
-Test: **[TEST-SKDIM-SWEEP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/ir/test_sketch_dimensions.py#L98)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep&#91;-360&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep&#91;360&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep&#91;361&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep&#91;inf&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-
-Test: **[TEST-SKDIM-OPERANDS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/ir/test_sketch_dimensions.py#L128)**
+Test: **[TEST-SKDIM-SWEEP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L100)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_dimensions.py::test_curve_kind_mismatch&#91;dimension0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_curve_kind_mismatch&#91;dimension1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_curve_kind_mismatch&#91;dimension2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_curve_kind_mismatch&#91;dimension3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep&#91;-360&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep&#91;360&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep&#91;361&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep&#91;inf&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
 
-Test: **[TEST-SKDIM-DUPLICATE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/ir/test_sketch_dimensions.py#L145)**
+Test: **[TEST-SKDIM-OPERANDS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L130)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_dimensions.py::test_radius_diameter_conflict | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_curve_kind_mismatch&#91;dimension0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_curve_kind_mismatch&#91;dimension1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_curve_kind_mismatch&#91;dimension2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_curve_kind_mismatch&#91;dimension3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+Test: **[TEST-SKDIM-DUPLICATE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L147)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/ir/test_sketch_dimensions.py::test_radius_diameter_conflict | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -277,20 +288,20 @@ Verifies: [`SPEC-SKDIM-SEEDS`](#spec-skdim-seeds)
 
 Owner: unit.ir
 
-Test: **[TEST-SKDIM-SEEDS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/ir/test_sketch_dimensions.py#L168)**
+Test: **[TEST-SKDIM-SEEDS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L170)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_dimensions.py::test_symbolic_seed_is_not_discarded | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_symbolic_seed_is_not_discarded | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
 
-Test: **[TEST-SKDIM-EXPLICIT-SEEDS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/ir/test_sketch_dimensions.py#L240)**
+Test: **[TEST-SKDIM-EXPLICIT-SEEDS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L242)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_dimensions.py::test_explicit_seed_selection&#91;seeds0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_explicit_seed_selection&#91;seeds1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_explicit_seed_selection&#91;seeds2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/ir/test_sketch_dimensions.py::test_explicit_seed_selection&#91;seeds3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_explicit_seed_selection&#91;seeds0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_explicit_seed_selection&#91;seeds1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_explicit_seed_selection&#91;seeds2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_explicit_seed_selection&#91;seeds3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -308,57 +319,57 @@ Verifies: [`SPEC-SKDIM-BIND`](#spec-skdim-bind)
 
 Owner: unit.backend
 
-Test: **[TEST-SKDIM-BIND](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/backend/test_sketch_dimension_binding.py#L56)**
+Test: **[TEST-SKDIM-BIND](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/backend/test_sketch_dimension_binding.py#L64)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_observed_curve_binding | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_observed_curve_binding | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
 
-Test: **[TEST-SKDIM-BIND-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/backend/test_sketch_dimension_binding.py#L99)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves&#91;boundaries0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves&#91;boundaries1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves&#91;boundaries2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves&#91;boundaries3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves&#91;boundaries4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-
-Test: **[TEST-SKDIM-BIND-RESPONSE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/backend/test_sketch_dimension_binding.py#L127)**
+Test: **[TEST-SKDIM-BIND-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/backend/test_sketch_dimension_binding.py#L107)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change11&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change12&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change9&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves&#91;boundaries0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves&#91;boundaries1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves&#91;boundaries2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves&#91;boundaries3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves&#91;boundaries4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
 
-Test: **[TEST-SKDIM-DRAW-MODE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/backend/test_sketch_dimension_binding.py#L149)**
+Test: **[TEST-SKDIM-BIND-RESPONSE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/backend/test_sketch_dimension_binding.py#L135)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_seed_inference_is_disabled_only_when_explicitly_requested | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change10&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change11&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change12&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply&#91;change9&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
 
-Test: **[TEST-SKDIM-SEED-TOPOLOGY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/backend/test_sketch_dimension_binding.py#L183)**
+Test: **[TEST-SKDIM-DRAW-MODE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/backend/test_sketch_dimension_binding.py#L157)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_arc_seed_joins_only_observed_authored_endpoints | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_seed_inference_is_disabled_only_when_explicitly_requested | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
 
-Test: **[TEST-SKDIM-ARC-ORDER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/unit/backend/test_sketch_dimension_binding.py#L224)**
+Test: **[TEST-SKDIM-SEED-TOPOLOGY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/backend/test_sketch_dimension_binding.py#L191)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_sketch_dimension_binding.py::test_observed_reversed_arc_roles | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_arc_seed_joins_only_observed_authored_endpoints | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+Test: **[TEST-SKDIM-ARC-ORDER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/backend/test_sketch_dimension_binding.py#L232)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_observed_reversed_arc_roles | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -376,28 +387,449 @@ Verifies: [`SPEC-SKDIM-EDIT`](#spec-skdim-edit)
 
 Owner: integration.backend
 
-Test: **[TEST-SKDIM-CIRCLE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L31)**
+Test: **[TEST-SKDIM-CIRCLE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L35)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit&#91;center0-diameter&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit&#91;center0-radius&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit&#91;center1-diameter&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit&#91;center1-radius&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit&#91;center0-diameter&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit&#91;center0-radius&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit&#91;center1-diameter&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit&#91;center1-radius&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
 
-Test: **[TEST-SKDIM-LINE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L74)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_line_length_and_heading_edits&#91;start0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_line_length_and_heading_edits&#91;start1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/native-workers/worker-3/tests/backend.xml) |
-
-Test: **[TEST-SKDIM-ARC-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L134)**
+Test: **[TEST-SKDIM-LINE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L78)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_arc_chord_edits&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_arc_chord_edits&#91;1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_line_length_and_heading_edits&#91;start0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_line_length_and_heading_edits&#91;start1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKDIM-ARC-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L138)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_arc_chord_edits&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_arc_chord_edits&#91;1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-skrel-intent" "Intent" "IR unit" "ok" "1 passed" >}}
+
+Compare neutral wire data for explicit geometric relationships.
+
+**Acceptance criteria**
+
+- Ordered authored references and the origin are preserved.
+
+Verification ID: `VER-SKREL-INTENT`
+
+Verifies: [`SPEC-SKREL-INTENT`](#spec-skrel-intent)
+
+Owner: unit.ir
+
+Test: **[TEST-SKREL-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L261)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/ir/test_sketch_dimensions.py::test_geometric_constraints_keep_owner_local_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-skrel-invalid" "Invalid" "IR unit" "ok" "6 passed" >}}
+
+Construct incompatible operands and duplicate relationships.
+
+**Acceptance criteria**
+
+- Invalid geometric relationships are refused before solver execution.
+
+Verification ID: `VER-SKREL-INVALID`
+
+Verifies: [`SPEC-SKREL-INVALID`](#spec-skrel-invalid)
+
+Owner: unit.ir
+
+Test: **[TEST-SKREL-OPERANDS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L313)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/ir/test_sketch_dimensions.py::test_geometric_operand_mismatch&#91;coincident-operands2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_geometric_operand_mismatch&#91;equal-operands3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_geometric_operand_mismatch&#91;horizontal-operands0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_geometric_operand_mismatch&#91;parallel-operands1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_geometric_operand_mismatch&#91;vertical-operands4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+Test: **[TEST-SKREL-DUPLICATE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L330)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/ir/test_sketch_dimensions.py::test_reversed_geometric_pair_refused | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-skrel-bind" "Bind" "Backend unit" "ok" "10 passed" >}}
+
+Bind controlled opaque identities and validate constraint responses.
+
+**Acceptance criteria**
+
+- Exact observed identities and new solved constraint evidence are required.
+
+Verification ID: `VER-SKREL-BIND`
+
+Verifies: [`SPEC-SKREL-BIND`](#spec-skrel-bind)
+
+Owner: unit.backend
+
+Test: **[TEST-SKREL-BIND](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/backend/test_sketch_dimension_binding.py#L280)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_binding_uses_observed_references | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+Test: **[TEST-SKREL-REPLY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/backend/test_sketch_dimension_binding.py#L332)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint&#91;change0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint&#91;change1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint&#91;change2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint&#91;change3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint&#91;change4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint&#91;change5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint&#91;change6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint&#91;change7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint&#91;change8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-skrel-edit" "Edit" "integration.backend" "ok" "11 passed" >}}
+
+Measure geometric relationships before and after parameter changes and reopen.
+
+**Acceptance criteria**
+
+- Independent coordinates, sizes, curve identities and solved degrees of freedom agree.
+
+Verification ID: `VER-SKREL-EDIT`
+
+Verifies: [`SPEC-SKREL-EDIT`](#spec-skrel-edit)
+
+Owner: integration.backend
+
+Test: **[TEST-SKREL-LINES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L265)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_line_relations | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKREL-ROUND](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L331)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_equal_circles | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKREL-POINT-ALIGNMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L377)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_point_alignment&#91;horizontal&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_point_alignment&#91;vertical&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKREL-EQUAL-LINES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L440)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_equal_lines | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKREL-ARC-CENTER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L493)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_arc_center_alignment | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKREL-RECTANGLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L557)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_rectangle_extrusion | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKREL-COINCIDENT-CENTERS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L630)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_coincident_centers | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKREL-GEOMETRIC-ONLY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L679)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_only_chain | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKREL-CONFLICT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L727)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_equal_conflicting_radii_refused | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKREL-POINT-MERGE-REFUSED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L754)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_unqualified_point_merge_refused | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-skcoord-intent" "Intent" "IR unit" "ok" "2 passed" >}}
+
+Compare coordinate wire data and parameter unit discovery.
+
+**Acceptance criteria**
+
+- Exact original vertex, axis and expression are retained.
+
+Verification ID: `VER-SKCOORD-INTENT`
+
+Verifies: [`SPEC-SKCOORD-INTENT`](#spec-skcoord-intent)
+
+Owner: unit.ir
+
+Test: **[TEST-SKCOORD-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L354)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/ir/test_sketch_dimensions.py::test_independent_point_coordinates | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+Test: **[TEST-SKCOORD-UNIT-CONFLICT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L474)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/ir/test_sketch_dimensions.py::test_coordinate_parameter_cannot_also_drive_angle | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-skcoord-invalid" "Invalid" "IR unit" "ok" "12 passed" >}}
+
+Construct invalid coordinate values, operands and duplicate axes.
+
+**Acceptance criteria**
+
+- Unsupported coordinate intent is refused before execution.
+
+Verification ID: `VER-SKCOORD-INVALID`
+
+Verifies: [`SPEC-SKCOORD-INVALID`](#spec-skcoord-invalid)
+
+Owner: unit.ir
+
+Test: **[TEST-SKCOORD-VALUE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L398)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/ir/test_sketch_dimensions.py::test_unqualified_coordinate_values&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_unqualified_coordinate_values&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_unqualified_coordinate_values&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_unqualified_coordinate_values&#91;inf&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_unqualified_coordinate_values&#91;nan&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+Test: **[TEST-SKCOORD-TARGET](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L409)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/ir/test_sketch_dimensions.py::test_coordinate_requires_vertex&#91;axis_x&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_coordinate_requires_vertex&#91;axis_y&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_coordinate_requires_vertex&#91;curve&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_coordinate_requires_vertex&#91;origin&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+Test: **[TEST-SKCOORD-DUPLICATE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L419)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/ir/test_sketch_dimensions.py::test_duplicate_coordinate_axis | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+Test: **[TEST-SKCOORD-FOREIGN-VERTEX](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L504)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/ir/test_sketch_dimensions.py::test_coordinate_requires_existing_vertex&#91;3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_coordinate_requires_existing_vertex&#91;7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-skcoord-bind" "Bind" "Backend unit" "ok" "7 passed" >}}
+
+Bind opaque curve members and validate local point observations.
+
+**Acceptance criteria**
+
+- Missing, ambiguous, malformed or wrong-side point evidence is refused.
+
+Verification ID: `VER-SKCOORD-BIND`
+
+Verifies: [`SPEC-SKCOORD-BIND`](#spec-skcoord-bind)
+
+Owner: unit.backend
+
+Test: **[TEST-SKCOORD-BIND](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/backend/test_sketch_dimension_binding.py#L362)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_coordinate_command_binding | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+Test: **[TEST-SKCOORD-SIDE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/backend/test_sketch_dimension_binding.py#L402)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_wrong_or_missing_coordinate_observation&#91;other-p9-at2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_wrong_or_missing_coordinate_observation&#91;p9-p9-at0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_wrong_or_missing_coordinate_observation&#91;p9-p9-at1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_wrong_or_missing_coordinate_observation&#91;p9-p9-at3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_wrong_or_missing_coordinate_observation&#91;p9-p9-at4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+Test: **[TEST-SKCOORD-REVERSED-ARC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/backend/test_sketch_dimension_binding.py#L423)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_coordinate_binding_uses_authored_arc_endpoint_order | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-skcoord-edit" "Edit" "integration.backend" "ok" "3 passed" >}}
+
+Measure line coordinates and the closed revolved crown after edits and reopen.
+
+**Acceptance criteria**
+
+- Independent coordinates, dimensions, curve identities and solid volume agree.
+
+Verification ID: `VER-SKCOORD-EDIT`
+
+Verifies: [`SPEC-SKCOORD-EDIT`](#spec-skcoord-edit)
+
+Owner: integration.backend
+
+Test: **[TEST-SKCOORD-LINE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L787)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_driving_point_coordinates | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKCOORD-CROWN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L939)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_crown_revolve | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKCOORD-CROWN-IMPOSSIBLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L991)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_impossible_crown_is_refused | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-skarc-invalid" "Invalid" "IR unit" "ok" "5 passed" >}}
+
+Construct unsupported arc relationship operands.
+
+**Acceptance criteria**
+
+- Invalid operand roles and disconnected tangent pairs are refused.
+
+Verification ID: `VER-SKARC-INVALID`
+
+Verifies: [`SPEC-SKARC-INVALID`](#spec-skarc-invalid)
+
+Owner: unit.ir
+
+Test: **[TEST-SKARC-OPERANDS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L457)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/ir/test_sketch_dimensions.py::test_arc_relationship_invalid_operands&#91;point_on_curve-operands1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_arc_relationship_invalid_operands&#91;point_on_curve-operands2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_arc_relationship_invalid_operands&#91;tangent-operands0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+Test: **[TEST-SKARC-NONADJACENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/ir/test_sketch_dimensions.py#L529)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/ir/test_sketch_dimensions.py::test_tangent_requires_adjacent_arc_and_curve&#91;pair0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+| tests/unit/ir/test_sketch_dimensions.py::test_tangent_requires_adjacent_arc_and_curve&#91;pair1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-skarc-bind" "Bind" "Backend unit" "ok" "2 passed" >}}
+
+Bind arc relationships and compare inspected constraint kind and operand identities.
+
+**Acceptance criteria**
+
+- Point coincidence cannot substitute for point-on-curve.
+- The stored point and curve indices resolve to the exact bound identities.
+
+Verification ID: `VER-SKARC-BIND`
+
+Verifies: [`SPEC-SKARC-BIND`](#spec-skarc-bind)
+
+Owner: unit.backend
+
+Test: **[TEST-SKARC-POINT-CURVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/backend/test_sketch_dimension_binding.py#L447)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_point_on_curve_preserves_typed_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+Test: **[TEST-SKARC-TANGENT-OPERANDS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/unit/backend/test_sketch_dimension_binding.py#L493)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_sketch_dimension_binding.py::test_tangent_requires_observed_curve_pair | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-skarc-edit" "Edit" "integration.backend" "ok" "5 passed" >}}
+
+Measure connected tangent arcs and point-on-curve geometry after edits.
+
+**Acceptance criteria**
+
+- Shared points, tangent direction, independent dimensions and identities agree.
+
+Verification ID: `VER-SKARC-EDIT`
+
+Verifies: [`SPEC-SKARC-EDIT`](#spec-skarc-edit)
+
+Owner: integration.backend
+
+Test: **[TEST-SKARC-LINE-TANGENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1003)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_connected_line_arc_tangents | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKARC-ARC-TANGENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1092)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_connected_opposite_curvature_arcs | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKARC-POINT-ON-CIRCLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1188)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_point_on_circle_preserves_separate_centers | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKARC-POINT-ON-LINE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1246)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_point_on_moving_line | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-SKARC-POINT-ON-ARC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4a75cb71c01d2b096219bd10681bd0fe6fa2713d/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1325)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_point_on_moving_arc | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fec76666f3166d79c8086c4e8108e1d867f8f52f/step0150/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -410,6 +842,17 @@ Test: **[TEST-SKDIM-ARC-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blo
 | [`SPEC-SKDIM-SEEDS`](#spec-skdim-seeds) | Seeds | — |
 | [`SPEC-SKDIM-BIND`](#spec-skdim-bind) | Bind | — |
 | [`SPEC-SKDIM-EDIT`](#spec-skdim-edit) | Edit | — |
+| [`SPEC-SKREL-INTENT`](#spec-skrel-intent) | Intent | — |
+| [`SPEC-SKREL-INVALID`](#spec-skrel-invalid) | Invalid | — |
+| [`SPEC-SKREL-BIND`](#spec-skrel-bind) | Bind | — |
+| [`SPEC-SKREL-EDIT`](#spec-skrel-edit) | Edit | — |
+| [`SPEC-SKCOORD-INTENT`](#spec-skcoord-intent) | Intent | — |
+| [`SPEC-SKCOORD-INVALID`](#spec-skcoord-invalid) | Invalid | — |
+| [`SPEC-SKCOORD-BIND`](#spec-skcoord-bind) | Bind | — |
+| [`SPEC-SKCOORD-EDIT`](#spec-skcoord-edit) | Edit | — |
+| [`SPEC-SKARC-INVALID`](#spec-skarc-invalid) | Invalid | — |
+| [`SPEC-SKARC-BIND`](#spec-skarc-bind) | Bind | — |
+| [`SPEC-SKARC-EDIT`](#spec-skarc-edit) | Edit | — |
 
 {{< /forge-details >}}
 
