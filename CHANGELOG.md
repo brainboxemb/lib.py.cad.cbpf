@@ -14,6 +14,16 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+### Known limitations
+
+- **Known limitation:** Absolute `Hole.at(...)` placement may fail during
+  model execution through SolidCraft Desktop 0.61.0 or 0.62.0, including
+  CBPF Remote on Windows and Linux. The geometry query returns viewport
+  observations instead of exact world-ray observations. Execution can stop
+  before the holes are made and leave a partial model. Headless execution
+  does not have this response mismatch. No model-source migration is
+  prescribed; the compatibility fix is pending.
+
 ## [Step 0153] - 2026-12-12
 
 ### Verification only
