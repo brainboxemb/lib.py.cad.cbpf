@@ -64,7 +64,11 @@ class ExtrudeIR:
         if isinstance(taper, ScalarIR) or angle != 0:
             profile = self.source
             if isinstance(profile, SketchIR):
-                if profile.patterns or len(profile.entities) != 1:
+                if (
+                    profile.dimensions is not None
+                    or profile.patterns
+                    or len(profile.entities) != 1
+                ):
                     raise _invalid_taper()
                 profile = profile.entities[0]
             if (
@@ -156,7 +160,8 @@ class ExtrudeIR:
         profile: object
         if isinstance(source, SketchIR):
             if (
-                source.patterns
+                source.dimensions is not None
+                or source.patterns
                 or self.profiles is not None
                 or len(source.entities) != 1
             ):

@@ -25,6 +25,7 @@ from cbpf.ir.primitives2d.rounded_rectangle import RoundedRectangle2DIR
 from cbpf.ir.primitives2d.slot import CurvedSlot2DIR, StraightSlot2DIR
 from cbpf.ir.primitives2d.text import Text2DIR
 from cbpf.ir.scalar import scale_scalar
+from cbpf.ir.sketch_dimensions import SketchDimensionsIR
 from cbpf.ir.sketch_pattern import (
     CircularPatternIR,
     RectangularPatternIR,
@@ -88,6 +89,7 @@ class SketchIR:
     origin: ScalarXYZ | None = None
     rotation: XYZ | None = None
     open_chain: OpenChainIR | None = None
+    dimensions: SketchDimensionsIR | None = None
 
     def __post_init__(self) -> None:
         """Validate sketch metadata and immutable entity collection."""
@@ -196,6 +198,15 @@ class SketchIR:
                         "model_definition",
                     )
 
+        if self.dimensions is not None:
+            if not isinstance(self.dimensions, SketchDimensionsIR):
+                raise ForgeError(
+                    "INVALID_SKETCH_DIMENSION",
+                    "Expected typed dimensions.",
+                    "model_definition",
+                )
+            self.dimensions.validate(self)
+
     def standard_basis(self) -> Frame:
         """Return the authored standard-plane basis in owner coordinates."""
         if isinstance(self.plane, ConstructionPlaneIR):
@@ -266,4 +277,6 @@ class SketchIR:
             result["rotation"] = list(self.rotation)
         if self.patterns:
             result["patterns"] = [pattern.to_dict() for pattern in self.patterns]
+        if self.dimensions is not None:
+            result["dimensions"] = self.dimensions.to_dict()
         return result
