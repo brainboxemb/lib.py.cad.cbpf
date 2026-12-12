@@ -1,8 +1,8 @@
 # Change 0411 — Named cut-generated rims (S145)
 
-Status: test-first candidate. Baseline DEV S144
+Status: implementation candidate. Baseline DEV S144
 `c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab`.
-Implementation only after S144 permanent primary and snapshot verification.
+Implementation started only after S144 permanent primary 48974374287 and exact-tree snapshot 081deef8 were verified.
 Refs #752, #946 and #947.
 
 ## Objective

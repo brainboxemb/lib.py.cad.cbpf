@@ -5,7 +5,11 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current status — S143 accepted (2026-12-12)
+## Current status — S144 accepted (2026-12-12)
+
+S144 (#953, Change 0410) is accepted on DEV at `c42ce8f2`.
+Permanent primary 48974374287 and identical-tree `snapshot/step0144`
+at `081deef8` passed. S145 is the active candidate.
 
 S143 (#952, Change 0409) is accepted on DEV at `e954c092`.
 Permanent primary 48971424922, Extended 48971943231 and identical-tree
@@ -40,7 +44,7 @@ remain separate.
 Maintainer direction 2026-12-12 (#947): deliver P1 in small independently
 accepted steps. Split the former S141 scope into shared selection, direct
 feature mirror, recursive composition and multi-command groups. Preserve
-integrated consumer verification after them. Only S144 is active in this
+integrated consumer verification after them. Only S145 is active in this
 candidate; later numbers are provisional, with P2–P5 not yet allocated.
 Each step retains the normal checks, DEV integration and snapshot cycle.
 
@@ -142,8 +146,9 @@ Writing and acceptance rules: [API writing standard](../dhf/architecture/documen
 | S141 | Shared applied-operation selection (#947) | Accepted #949 at `3d7975a7`; permanent 48966125455 and snapshot verified. No public API or backend behavior change. |
 | S142 | Direct applied feature mirror (#946) | Accepted #950 at `c3069116`; permanent primary 48968965141 and snapshot verified. Same receiver, original preserved. |
 | S143 | Recursive applied pattern and mirror composition | Accepted #952 at `e954c092`; permanent, Extended and snapshot verified. |
-| S144 | Multi-command feature spans and additive groups | Change 0410; active candidate. Ordered composed cutter spans and bounded dependent cylinder join/cut/modifier groups. |
-| S145 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |
+| S144 | Multi-command feature spans and additive groups | Accepted #953 at `c42ce8f2`; permanent primary 48974374287 and snapshot verified. |
+| S145 | Named cut-generated rims | Change 0411; active candidate. Reuse existing named-operation reference for direct sketch-extrusion cuts; one-slot and eight-slot witnesses. |
+| S146 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |
