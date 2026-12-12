@@ -1,6 +1,6 @@
 # Change 0412 — Combined applied worktop operations (S146)
 
-Status: verification candidate. Approved modeling objective #946 and
+Status: accepted verification step on DEV at `a83d22e7`. Approved modeling objective #946 and
 bounded P1 delivery #947. Baseline DEV `db63667b8b087677d0a3cd012f59c7aefead1942`;
 S145 permanent primary 48981548192, Extended 48982139634 and immutable
 snapshot 3c593b78 verified. No public API or architecture change is
@@ -71,3 +71,15 @@ No standalone cutter copies or coordinate-picked edges.
    promotion are separate. No runtime improvement is assumed.
 
 Research and consumer oracle: PR #948, preparation at `5f7c1c17`.
+
+## Accepted evidence
+
+Focused 48983698075, full Ready 48983854264 and permanent primary
+48984438736 passed. The archive `snapshot/step0146` has the exact
+accepted source tree. No production implementation changes were needed.
+See [final review](../history/reviews/step0146-combined-worktop.md).
+
+The catalog maintainer's later comment on #433 (09:28:10 UTC) defers
+actual 1 mm lead-in adoption and feature mirrors. The accepted library
+witness is available for future consumer integration; no catalog source,
+consumer requirement or release decision is changed by S146.
