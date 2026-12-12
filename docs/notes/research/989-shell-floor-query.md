@@ -72,3 +72,16 @@ This still needs a measured real Boss creation/saved-edit matrix and
 Desktop parity. If strict interior remains required, no one-call
 replacement has yet been established. Do not implement a per-face
 search over all topology merely to mimic the previous check.
+
+## Additional experiment: delegate Boss geometry, not floor identity
+
+The face-relative IR already permits only the upward direction or an
+omitted direction. At a wall junction the default point query may
+identify a wall instead of the floor; direct plastic.boss can infer
+a different normal. Before recommending a replacement, compare the
+actual direct Boss geometry at floor interior, vent rim and wall
+junction with direction omitted versus explicit +Z. Use the same tray
+and independently known geometry. The query proves membership in
+the authored floor; the kernel decides whether the feature can build.
+Record geometry/refusal and saved wall/height edits without converting
+these diagnostics into new acceptance criteria.
