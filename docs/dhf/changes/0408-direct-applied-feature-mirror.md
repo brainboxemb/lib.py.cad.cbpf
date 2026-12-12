@@ -91,3 +91,9 @@ These source contracts guide tests; real geometry must still be measured.
 No new test framework, registry or consumer-specific implementation.
 Do not start S143 implementation before S142 acceptance. The remaining
 P1 work stays on its separately defined milestones.
+
+The static dependency inventory admits exactly two same-layer/shared imports:
+modifier translation may recognize the receiver-preserving feature mirror
+command, and transform translation may issue a shared diagnostic for
+unsupported applied mirror scope. No frontend or IR backend dependency
+is introduced; the architecture checks remain active.
