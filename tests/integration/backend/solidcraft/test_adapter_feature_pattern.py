@@ -9,8 +9,8 @@ from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d.hole import Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyPatternIR, EdgeModifierIR
-from cbpf.shared.geometry import Anchor, Edges
+from cbpf.ir.shape import BodyPatternIR, EdgeModifierIR, FeatureMirrorIR
+from cbpf.shared.geometry import Anchor, Edges, Plane
 
 
 @pytest.mark.parametrize("modifier", ["chamfer", "fillet"])
@@ -41,6 +41,92 @@ def test_adapter_grouped_pattern_saved_edits(
     _exercise_modifier_pattern(
         modifier, True, native_case, native_session, native_query
     )
+
+
+@pytest.mark.parametrize("modifier", ["chamfer", "fillet"])
+@pytest.mark.verifies("VER-FMIRROR-GEOMETRY", id="TEST-FMIRROR-GEOMETRY")
+def test_adapter_direct_feature_mirror(
+    modifier, native_case, native_session, native_query
+):
+    """Given: A through hole with an upper rim modification.
+    When: Mirror both operations in the owner YZ plane and edit the saved model.
+    Then: Retain one plate, two exact modified upper rims and sharp lower rims.
+    """
+    output, command = native_case(f"adapter_{modifier}_feature_mirror")
+    values = {
+        "thickness_mm": 8,
+        "diameter_mm": 6,
+        "modifier_mm": 0.5,
+        "pitch_x_mm": 40,
+        "pitch_y_mm": 30,
+    }
+    parameters = {
+        name: ParameterIR(name, LiteralIR(values[name]), "mm")
+        for name in ("thickness_mm", "diameter_mm", "modifier_mm")
+    }
+    thickness = parameters["thickness_mm"]
+    diameter = parameters["diameter_mm"]
+    base = ShapeIR(BoxIR(80, 60, thickness), anchor=Anchor.BOTTOM, name="Plate")
+    bore = ShapeIR(
+        HoleIR(base, diameter, Depth.THROUGH_ALL, (-20, -15, thickness), (0, 0, -1))
+    )
+    seed = ShapeIR(
+        EdgeModifierIR(
+            bore,
+            parameters["modifier_mm"],
+            Edges("points", points=((-17, -15, 8),)),
+            kind=modifier,
+        ),
+        operation_name="BoreModifier",
+    )
+    model = ModelIR((ShapeIR(FeatureMirrorIR(seed, Plane.YZ, (1, 0))),))
+    design = output / "model.sc"
+    stations = {(-20, -15), (20, -15)}
+    with native_session(output, command, role="build") as backend:
+        executed = backend.execute(model)
+        assert executed.created_bodies == ("Plate",)
+        commands = [c.to_dict() for c in backend.last_commands]
+        (mirror,) = [c for c in commands if c["command"] == "solid.mirror"]
+        (edge,) = [c for c in commands if c["command"] == f"solid.{modifier}"]
+        assert mirror["params"] == {
+            "features": [
+                _observed_feature(backend, native_query, "solid.hole"),
+                edge["params"]["name"],
+            ],
+            "plane": "YZ",
+        }
+        assert not any(c["command"] == "solid.remove" for c in commands)
+        assert sum(c["command"] == "solid.hole" for c in commands) == 1
+        _verify(
+            backend, native_query, values, modifier, holes=2, modified=2,
+            stations=stations,
+        )
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify(
+            backend, native_query, values, modifier, holes=2, modified=2,
+            stations=stations,
+        )
+        for name, value in (
+            ("diameter_mm", 7),
+            ("thickness_mm", 10),
+            ("modifier_mm", 0.7),
+            ("modifier_mm", 0.5),
+            ("thickness_mm", 8),
+            ("diameter_mm", 6),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == [], (name, value, edit)
+            values[name] = value
+            _verify(
+                backend, native_query, values, modifier, holes=2, modified=2,
+                stations=stations,
+            )
 
 
 def _exercise_modifier_pattern(
@@ -159,7 +245,7 @@ def _observed_feature(backend, query, command):
     return query(backend, "timeline.inspect", {"feature": identity})["name"]
 
 
-def _verify(backend, query, values, modifier, *, holes=4, modified=4):
+def _verify(backend, query, values, modifier, *, holes=4, modified=4, stations=None):
     thickness = values["thickness_mm"]
     radius = values["diameter_mm"] / 2
     distance = values["modifier_mm"]
@@ -188,11 +274,12 @@ def _verify(backend, query, values, modifier, *, holes=4, modified=4):
         for f in faces
         if f.get("cylinder") and f["cylinder"]["radius"] == pytest.approx(radius)
     }
-    stations = (
-        {(-20, -15)}
-        if holes == 1
-        else {(-20 + i * px, -15 + j * py) for i in range(2) for j in range(2)}
-    )
+    if stations is None:
+        stations = (
+            {(-20, -15)}
+            if holes == 1
+            else {(-20 + i * px, -15 + j * py) for i in range(2) for j in range(2)}
+        )
     assert len(bores) == holes and set(bores.values()) == stations
     modified_stations = (
         stations if holes == modified else ({(-20, -15)} if modified == 1 else set())
