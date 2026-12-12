@@ -544,3 +544,105 @@ and independent roll table, not a substituted extrusion.
 No public constructor or generalized transform behavior is part of
 this internal scope. The next step's change record must pin the actual
 accepted S150 source and archive before code.
+
+
+## S152 implementation review — exact source and execution dependency
+
+Reviewed S151 candidate `4475fff2afc1df5cfa0e7166f10b3c19215e341f`
+and pinned SolidCraft 0.61.0. This is design preparation, not a new
+public contract or dependent software change.
+
+### Existing seams and explicit gaps
+
+| Existing CBPF owner | Reuse or limit |
+| --- | --- |
+| SketchIR and SketchReferenceIR | Own original entities and their local addresses. A projected entity must have a distinct typed address, not a fabricated authored entity slot. |
+| SketchDimensionsIR.validate | Currently requires unpatterned standard plane at origin, with all authored sources numeric. Do not silently relax the standard-plane or seed scope to accommodate attached-face projection. |
+| SketchExecutor.create | Owns create, exact returned curve/point binding, constraints, finish and inspected evidence. Extend this route, not a separate projection executor. |
+| SolidExecutor and PlannedCommand | Already schedule nonconsuming support dependencies and bind observed body results. Source sketch IDs and ordered boundaries are available at creation; only named topology demands are retained today. |
+| ModelIR and AssemblyExecutor | A standalone SketchIR is executable only as the single model root. A list of standalone sketches does not yet have a general scheduling contract; avoid adding one just to demonstrate projection. |
+| TopologyExecutor | Exact face lookup and demanded named-source observations already exist; do not make a second nearest-edge selector. |
+| ExecutionContext | Scoped to one execution and component definition. No process-global sketch or link cache. |
+
+A small first source can be an original circle of an earlier extruded
+sketch, addressed by the exact authored shape/feature and original
+member. The dependency is nonconsuming: the later sketch must not
+recreate the source or acquire ownership of its material body. Retain
+the observed earlier sketch ID and ordered original boundary on the
+existing plan result, only when demanded. If a candidate first uses
+the existing attached face as the dependency, the same source
+provenance and support must be retained. Do not add a standalone
+multi-sketch scheduler or general cross-occurrence reference graph
+in this initial slice. Both designs require review of the exact
+neutral representation before code.
+
+### Transport and inspection contract
+
+The pinned [command contract](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_project.rs#L24-L49)
+accepts exact source sketch/curve or sketch/point references and
+occurrence paths; use strict_occurrence_references=true. A command
+should project one qualified source at a time, with projection_link
+true and construction explicitly set, not the current session default.
+The [reply implementation](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_project.rs#L1167-L1223)
+can report already_projected and skip duplicates. Require the exact new
+link and expected geometry inventory. Missing links, multiple unexpected
+curves, repeated IDs, already projected sources or unexpected projected
+points cannot silently become successful new authoring evidence.
+Point inventory may include the generated endpoints/center of a curve;
+do not confuse these with an independently requested point projection.
+
+The upstream [chronology tests](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_project_tests.rs#L324-L395)
+distinguish missing, self and later source errors and check that failed
+requests do not mutate the source. The upstream [circle source witness](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_project_tests.rs#L545-L589)
+projects an earlier observed circle by its actual sketch and curve IDs
+onto a parallel plane. These establish command semantics, not CBPF
+execution evidence. Target inspection must verify link identity/source,
+exact projected members, lost status and construction membership.
+Continue to inspect ordinary authored curves independently; projected
+members must not enter an original entity's boundary list.
+
+### Proposed initial positive and negative witnesses
+
+Use independent analytic shapes and measured CAD geometry; the following
+cases are proposals, not executed tests.
+
+1. Source: a related or coordinate-driven circle of radius R=5, center
+   (4,3), extruded depth 2. Source geometry remains a closed body of
+   volume 2πR². Project its exact original curve onto a parallel
+   target plane, with one explicitly authored independent material
+   circle of radius 2 away from the projected reference. If the
+   projection is construction-only, the target extrusion at depth 3
+   must remain 12π mm³, not include 3πR². Edit source R to 7, verify
+   both source and target volumes and the projected radius, and reopen.
+   The target may be a separate body; choose spacing/plane to avoid
+   overlapping material. This deliberately tests membership and link
+   retention before adding solver operands that consume the projection.
+2. Material projection, if qualified by a separate profile contract:
+   projected R=5 circle and an independent concentric hole of r=2 give
+   an annulus of area 21π and depth-3 volume 63π; after R=7, 45π and
+   135π. Exact profiles must be selected rather than extruding all
+   boundaries or treating a construction curve as a material boundary.
+3. Related point-on-projected-circle, only after the projected reference
+   operand is defined: target numeric seed circle center near (R+4,3),
+   independent radius r=2, horizontal alignment to source center or
+   a separately qualified datum. Expected center (9,3) then (11,3)
+   and independent radius 2. Measure same-side branch, link source,
+   target solver evidence and saved edits. Do not derive target
+   position from source parameter expressions in the authored model.
+4. Refuse an equal but foreign source, later or self reference, duplicate
+   projection, missing observed curve, wrong link source, lost link,
+   unexpected projection cardinality, and wrong construction membership.
+   Verify legacy face attachment still sends project_edges=false.
+5. Construction-only linked geometry can become normal after a rebuild
+   in pinned SolidCraft. The existing upstream note explicitly states
+   this limitation. Test ordinary same-topology parameter edits before
+   claiming those edits preserve membership; if the engine does not,
+   keep the dependent consumption unqualified rather than assuming
+   an initial construction flag guarantees future behavior.
+
+Use existing independent unit/controlled/backend layers. A new
+projection must not create implicit parameter dependencies by evaluating
+and copying source coordinates. No public spelling, arbitrary profile
+selection, multi-sketch root support or topology-changing projection
+repair is approved by this review. S151 permanent acceptance remains
+the prerequisite for S152 code.
