@@ -499,3 +499,111 @@ semantics and the saved-edit path for a strict ordinary join;
 keep cut no-op behavior separate. Do not add a CBPF kernel or
 relax existing applied-feature acceptance. Research evidence:
 [483-pattern-tool-members.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/issue/483-pattern-tool-members-research/docs/notes/research/483-pattern-tool-members.md).
+
+
+## 13. Proposed S154 review — Planned material result semantics
+
+**Proposed, not assigned or implemented.** Change category: internal
+implementation. Previous accepted S153 and Change 0420 remain current.
+Public API, serialized IR, protocol requests, observed response acceptance,
+existing error codes and consumer source are unchanged. No migration.
+This is the first bounded P3 checkpoint, not a public BodyGroup design.
+
+### Exact implementation boundary
+
+The current owner of planned material results is
+`translators/plan.py::PlannedCommand`. Its target and tool are exact
+prior command indices. The current observed owner is
+`backend/core/execution.py::BodyExecution`. Keep that ledger unchanged.
+
+Introduce one derived, nonserialized result role at the existing plan
+boundary (no new state or parallel mapping). Its initial uses are the
+existing terminal-result checks in `ShapeTranslator.plan_model`.
+Distinguish these cases before any runtime measurement:
+
+| Planned command and metadata | Result role |
+| --- | --- |
+| New independent primitive or ordinary extrusion | Single |
+| Independent text extrusion, even with one selected region | Terminal set |
+| Whole-body PatternCommand, even when count=1 | Terminal set |
+| Applied PatternCommand or FeatureMirrorCommand | Single receiver |
+| CopyBodyCommand or MirrorCommand | Single new body, source retained |
+| Rename, Move, Rotate, Align | Single body identity (rename changes name) |
+| RemoveCommand | No surviving result |
+| Hole, edge modifier, plastic, shell, sheet continuation | Single receiver |
+| Applied sketch extrusion, revolve or loft | Single receiver |
+| Generic Combine | Variable material result |
+| Direct primitive cut/join/intersect | Variable material result unless an existing stronger operation-specific check applies |
+
+The last two rows matter: current `results.py::validate_transition`
+does not guarantee one surviving body for every applied primitive or
+Combine. Keep its exact accepted response domain and legacy diagnostic.
+Do not declare these operations single just because their public
+Python result is Shape. A variable result may still be bound by the
+existing scalar operand check when exactly one observed identity is
+live. No new gate on the variable result domain is proposed.
+
+Avoid overdesign: a derived plan property does not need a new runtime
+class hierarchy, public enum, ledger, or copied cardinality counter.
+No schema or request changes. No change to execution's transition
+validation in this first checkpoint. Preserve separate checks for
+independent text annotations/root membership, presentation ownership,
+copy dependencies, projection sources, and the final surviving roots.
+Use the exact original terminal-text and terminal-pattern error strings
+in their existing order. Removal is not an absent operand.
+
+### Test and acceptance checkpoints
+
+1. Read the actual current command plan and response tests. Add a
+   small source-only table covering each role, including ordinary
+   new extrusion versus text, whole-body count one versus applied
+   count one, and variable primitive/Combine. Use real planned
+   commands rather than artificial string operation names.
+2. Refactor only the two existing terminal dependency decisions to
+   use the derived role. Preserve independent text's separate
+   root/presentation check. Demonstrate unchanged exact refusal for
+   count-one and count-three body patterns and single-region text;
+   preserve current valid continuation and one-root behavior.
+3. Run existing backend response and owner ledger tests unchanged,
+   including variable output, consumed identities, foreign owner,
+   empty roots and exact-copy/mirror behavior. Check exact command
+   plans and neutral serialization via existing tests. No redundant
+   runtime queries or new CAD regression solely to prove an enum.
+4. Full active-step Ready checks, followed by the normal permanent
+   primary and exact immutable snapshot if the numbered checkpoint
+   is approved and accepted. Changelog entry belongs in Internal
+   implementation; explain explicitly that no previously terminal
+   result becomes usable as a Boolean operand in this checkpoint.
+
+### Production comparison
+
+Pinned SCPF `bd9f4a4749c72be115eec78637ebf75667770cb1` uses scalar
+Shape Boolean operands and applied feature selections (section 9).
+No public parity behavior changes in this checkpoint; the internal
+CBPF plan role is not a new SCPF API. General body-set consumption,
+stable member selectors, multi-target operations, independent cloning
+and occurrence patterns remain separately reviewed extensions.
+
+### Subsequent consumer checkpoint (not part of S154)
+
+#483 now has five passing focused CAD cases (49026984261), including
+a shell-floor annular join, 4→6→2→6→4 mounting posts, wall and height
+edits, bores ending at the floor and final saved reopen. The existing
+applied operation route is feasible. A static Combine list is not
+associative on count growth. The disjoint join policy remains open;
+do not infer connectivity from a body name or from a closed flag.
+
+SolidCraft 0.61.0's `BodyFigures.kernel.shells` is a topology shell
+count, not a documented connected-solid count (an enclosed void
+can contribute another shell). Do not use shell count as a generic
+connectivity rule or parse every warning as a hard failure. The
+pinned `RectangularPatternParams.join` means join body-pattern
+copies where they touch each other, not consume an unrelated
+receiver. It does not solve #483's complete participant membership.
+No new geometry classifier is proposed.
+
+Do not implement #483 by silently replacing all body patterns with
+applied repeats. A later change must establish equivalent semantics
+for a single unshared eligible tool, exact owner/receiver, authored
+frame, no independent use and the actual kernel rebuild policy.
+Keep generic group consumption and member identity review separate.
