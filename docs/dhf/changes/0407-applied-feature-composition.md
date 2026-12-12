@@ -71,7 +71,7 @@ The common selection contract must not imply that every possible SolidCraft feat
 | Frontend Shape and Operand | Generalize the existing applied source resolver for both pattern and mirror; preserve legacy arguments and body behavior. |
 | Neutral Lineage and operation history | Keep identity resolution separate from operation eligibility. Admit applied repetition results for the approved cases; distinguish same-receiver feature mirror from whole-body reflection boundary. |
 | Neutral repeat intents | Store exact selected source references and preserve original/copy membership; keep frontend and IR independent of SolidCraft. |
-| SolidCraft translation and execution | Resolve each logical selection to its ordered observed feature span, including generated copies; reuse current execution ledger, not a second registry. Apply feature mirror and all four pattern modes using the appropriate engine commands. |
+| SolidCraft translation and execution | Resolve each logical selection to its ordered observed feature span; reuse current execution ledger, not a second registry. A prior pattern or feature mirror binds its own observed repeat-feature identity; do not flatten it into the original seed or synthesize names for individual copies. Apply feature mirror and all four pattern modes using the appropriate engine commands. |
 | Geometric references | Reuse the existing semantic operation-edge lookup; extend to the upper rim of the selected slot cut as required by #946/#752, without hard-coded global coordinates. |
 | Existing specifications and tests | Update solid-pattern and mirror contracts, examples, source checks and existing SolidCraft integration tests. |
 
@@ -98,3 +98,103 @@ For the hole example the independent removed volume is eight times the sum of a 
 Use existing source and CAD checks, then the required current-head and permanent acceptance process. Do not loosen existing tolerances or negative assertions.
 
 This proposal covers P1 only. Before implementation, agree the public mirror syntax, supported source families and proposed S141 allocation with the maintainer. Update the official plan and active step only after approval. No new research matrix is required.
+
+
+## 6. Proposed neutral IR contract
+
+The IR is the executable contract between the public modeling API and
+backend translation. It must identify the exact receiver and selected
+operations without a SolidCraft feature name, runtime ID or geometry
+snapshot. The following defines the serialized target behavior; the
+internal class arrangement remains an implementation decision.
+
+| ID | Requirement |
+| --- | --- |
+| IR-P1-01 | An applied feature mirror has type `feature_mirror`, the complete preceding receiver in `source`, a standard or serialized construction `plane`, and nonempty `operation_refs`. |
+| IR-P1-02 | References are zero-based offsets into the exact receiver spine, newest = 0, with no traversal across an independent body boundary. Normalize a feature mirror's references to descending order (oldest first), including the singleton case. A named public selector resolves to the same offset. |
+| IR-P1-03 | The operation exposes `feature_sources()`, returning the selected ShapeIR snapshots in timeline order by identity. Existing BodyPatternIR methods, singular/legacy selectors, serialized keys, parameters and count/suppression rules remain compatible. |
+| IR-P1-04 | Lineage of applied pattern and feature mirror has the preceding receiver and Continuity.SAME, with Relation.PATTERN or Relation.MIRROR respectively. Whole-body mirror retains `body_mirror`, its previous serialized representation and Continuity.BOUNDARY. |
+| IR-P1-05 | Selecting a prior applied pattern or mirror selects that logical repeat operation, not its original sources. Original membership is explicit. No generated SolidCraft names, expanded copies or evaluated parameter expressions are stored in neutral IR. |
+| IR-P1-06 | Reject empty, duplicate, ambiguous, unavailable, foreign-owner and out-of-history selections before registering an authored result. Validate malformed references even when constructed directly in neutral IR. Do not silently accept a whole-body repeat as a feature source. |
+
+For the example in section 2, the final feature mirror's geometry record
+has this shape (the recursive receiver value is abbreviated):
+
+```yaml
+type: feature_mirror
+source: <serialized ShapeIR of upper>
+plane: XZ
+operation_refs: [3, 2, 1, 0]
+```
+
+The offsets identify the original cut, chamfer, first pattern and first
+mirror in that order. Selecting only `upper` instead would encode
+`operation_refs: [0]`. For a nested pattern selecting only `pair`, keep
+the existing `body_pattern` record with `operation_ref: 0` and the
+original pattern arguments. Do not change existing IR formats to force
+all operation kinds into one record.
+
+The backend maps each selected logical operation to its observed feature
+identity or ordered command span. A prior repeat is represented by its
+own engine history feature, not by resending the source cut. For example,
+the upstream test at patterns_tests.rs:2766–2838 uses
+`solid.mirror` with `features: ["Pat"]` for copies only and
+`features: ["H", "Pat"]` when the original is also selected. Feature
+names below are illustrative observed names, not IR data:
+
+```json
+{"command":"solid.mirror","params":{"features":["Bore","Chamfer1","Pat"],"plane":"YZ"}}
+```
+
+A backend test must verify exact feature binding, owner continuity, command
+order and response validation. It must not infer the final hole count from
+the length of the feature-name list.
+
+## 7. Test-first examples
+
+The draft executable [unit-test module](../../../tests/unit/frontend/test_applied_feature_composition.py)
+contains 20 pytest cases (including parameterized cases) against the proposed
+public API and neutral IR. It is intentionally a test-first draft, not
+evidence of an implemented S141 contract. Do not integrate the module as
+passing tests until the proposal is approved, implemented and executed.
+
+| Cases | Example | Independent expectation |
+| --- | --- | --- |
+| 01–04 | Hole + chamfer, reversed selection, each of four pattern modes | Exact cut then chamfer; refs [1, 0], same receiver |
+| 05–08 | Pattern of pattern, each of four repeat modes | Earlier pattern alone; ref 0, no implicit seed |
+| 09 | Mirror hole + chamfer | Feature-mirror record, refs [1, 0] |
+| 10 | Mirror pattern only | Copies-only selection, refs [0] |
+| 11 | Mirror original + pattern | Exact original group and pattern, refs [2, 1, 0] |
+| 12 | Mirror of mirror | Prior mirror alone, refs [0] |
+| 13 | Pattern of mirror | Prior mirror alone, ref 0 |
+| 14 | Full eight-hole composition | Refs [3, 2, 1, 0]; exactly one authored root |
+| 15 | Named mirror source | Exact named cut only; refs [1] |
+| 16 | Existing whole-body mirror | Unchanged body_mirror record and boundary |
+| 17–19 | Empty, alias duplicate, unapplied source | INVALID_FEATURE and unchanged authored roots |
+| 20 | Foreign-component source | CROSS_COMPONENT_REFERENCE and unchanged authored roots |
+
+Use the existing test layers. The first 20 cases are a compact initial
+frontend contract, not the complete P1 acceptance suite. Add direct IR
+validation for malformed offsets, source boundaries and serialization;
+extend existing backend unit cases for ordered feature spans (including
+additive groups and multi-command cutters). Retain existing coverage for
+parameter expressions, suppression, ambiguous selection and compatibility;
+extend it to recursive operations.
+
+For a small number of full-chain source examples, reuse
+`SolidCraftBackend(connector=StubConnector(fixture))` as in
+[the existing fixed-sheet replay test](../../../tests/integration/source/test_fixed_sheet_stub.py).
+Load the public source with Forge, execute, assert `result.simulated`,
+exact requests, observed feature bindings and one final body identity.
+Capture an independent SolidCraft exchange fixture for the simple
+hole/pattern/mirror example first; do not generate expected responses from
+the adapter being tested. No new stub implementation or geometry engine.
+The stub validates protocol and coordination, not measured CAD geometry.
+
+Measure a small representative set in real SolidCraft: hole/chamfer
+repetition, dependent additive/cut group, recursive mirror in a placed
+component, and the composed cutter/slot consumer witness. Verify actual
+geometry, topology, saved edits and reopen there, without running a CAD
+session for each frontend unit case.
+
+No new test execution or recorded stub trace exists at this design stage.
