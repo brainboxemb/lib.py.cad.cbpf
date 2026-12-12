@@ -23,7 +23,4 @@ separate S144 work.
 
 ## Limits and verification
 
-The candidate adds exact identity, command plan, controlled reply and
-independent CAD cases for nested repeats. Initial empty-repeat behavior and
-saved count/omission transitions require real engine evidence. No new
-registry, framework or consumer-specific geometry. Execution evidence pending.
+Focused run 48970494068 passed 1,550 unit, 475 source integration and twenty CAD cases, including all fourteen new recursive geometry and empty-repeat witnesses. Count-one and fully omitted repeats retain their editable history without duplicating the seed; saved count growth and restoration are verified. No new registry, framework or consumer-specific geometry. Full Ready and permanent evidence pending.

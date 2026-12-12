@@ -317,3 +317,9 @@ verifications:
     method: Repeat a finished bore through nested pattern and mirror combinations, including an omitted member, and edit saved dimensions.
     criteria:
       - Exact independent bore stations, one closed receiver, bounds, volume and enlarged upper rims with sharp lower rims agree after execution, reopen and parameter edits. One seed hole remains; no extra tool or body removal is generated.
+  - id: VER-SOLPAT-RECURSIVE-EMPTY
+    verifies: [SPEC-SOLPAT-RECURSIVE, SPEC-SOLPAT-COUNT-ONE, SPEC-SOLPAT-OMISSION, BKS-SC-SOLPAT-RECURSIVE]
+    owner: integration.backend.solidcraft
+    method: Repeat a count-one pattern or a fully omitted generated set by mirror or pattern, save, reopen, grow count and restore.
+    criteria:
+      - Initially and after restoration only the seed bore exists. Growth generates exactly the non-omitted copies and their nested repetitions; one closed receiver, exact bore centers, independent volume and rim topology agree.

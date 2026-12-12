@@ -94,3 +94,5 @@ strict changed-receiver check. Keep the mirror history operation so saved
 count growth can generate members without reauthoring the seed. Four
 measured cases cover count one or fully omitted copies followed by mirror
 or pattern, saved growth and restoration. Execution evidence pending.
+
+Run 48970494068 on d5e0b060 passed 1,550 unit cases, 475 source integration and all twenty selected CAD cases. The four initially empty recursive pattern/mirror cases passed: count-one and all-copy omission, saved growth and restoration, exact independent bore stations and topology. The three new planning cases keep nonempty mirror validation strict. Controlled recursive feature replies also verify that selected earlier repeats are reported once in the created-feature inventory. No assertion tolerance was changed. Full Ready checks remain required.

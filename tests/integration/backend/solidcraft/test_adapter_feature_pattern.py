@@ -336,6 +336,9 @@ def test_adapter_recursive_feature_group(
 
 @pytest.mark.parametrize("suppressed", [False, True])
 @pytest.mark.parametrize("later", ["mirror", "pattern"])
+@pytest.mark.verifies(
+    "VER-SOLPAT-RECURSIVE-EMPTY", id="TEST-SOLPAT-RECURSIVE-EMPTY"
+)
 def test_adapter_empty_repeat_preserves_seed(
     suppressed, later, native_case, native_session, native_query
 ):
