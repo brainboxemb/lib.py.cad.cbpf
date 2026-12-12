@@ -52,6 +52,7 @@ def _assert_exact_seed_rim(backend, selected):
 
 
 @pytest.mark.parametrize("repeat", [False, True])
+@pytest.mark.verifies("VER-CUT-RIM-GEOMETRY", id="TEST-CUT-RIM-GEOMETRY")
 def test_named_cut_rim_saved_geometry(repeat, native_case, forge_session, native_query):
     """Given: A named slot extrusion cut and an unrelated central hole.
     When: Chamfer the exact upper rim and optionally repeat the full slot.

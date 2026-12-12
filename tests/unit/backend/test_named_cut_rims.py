@@ -2,7 +2,16 @@
 
 import pytest
 
-from cbpf import Box, Edges, Faces, ForgeError, Hole, Sketch, SlotCenterToCenter2D, feature
+from cbpf import (
+    Box,
+    Edges,
+    Faces,
+    ForgeError,
+    Hole,
+    Sketch,
+    SlotCenterToCenter2D,
+    feature,
+)
 from cbpf.backend.solidcraft.edges import generated_faces, select_operation_edges
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 
@@ -17,6 +26,7 @@ def _slot(board, name="Slot", *, suppressed=False, y=15):
 
 @pytest.mark.parametrize("modifier", ["chamfer", "fillet"])
 @pytest.mark.parametrize("later_hole", [False, True])
+@pytest.mark.verifies("VER-CUT-RIM-PLAN", id="TEST-CUT-RIM-PLAN")
 def test_named_cut_rim_binds_exact_operation(modifier, later_hole):
     """Given: A named face-attached slot cut and an unrelated bore.
     When: Select its top rim, including after a later cut.
@@ -42,6 +52,7 @@ def test_named_cut_rim_binds_exact_operation(modifier, later_hole):
 
 
 @pytest.mark.parametrize("case", ["missing", "suppressed", "duplicate", "copied"])
+@pytest.mark.verifies("VER-CUT-RIM-INVALID", id="TEST-CUT-RIM-INVALID")
 def test_cut_rim_rejects_unavailable_name(case):
     """Given: An unavailable or ambiguous named cut.
     When: Request the same semantic top-rim selector.
@@ -85,6 +96,7 @@ def _observed_topology():
 
 
 @pytest.mark.parametrize("fault", [None, "stale", "ambiguous", "inexact"])
+@pytest.mark.verifies("VER-CUT-RIM-TOPOLOGY", id="TEST-CUT-RIM-TOPOLOGY")
 def test_slot_topology_selects_four_exact_upper_edges(fault):
     """Given: Four generated slot walls, a bore and outer faces.
     When: Select only their top adjacency.
@@ -101,7 +113,9 @@ def test_slot_topology_selects_four_exact_upper_edges(fault):
         after[-1] = {**after[-1], "exact": False}
     selector = Edges.from_operation("Slot", faces=(Faces.TOP,))
     if fault is None:
-        assert select_operation_edges(selector, generated, edges, after) == (10, 11, 12, 13)
+        assert select_operation_edges(selector, generated, edges, after) == (
+            10, 11, 12, 13
+        )
     else:
         with pytest.raises(ForgeError):
             select_operation_edges(selector, generated, edges, after)
