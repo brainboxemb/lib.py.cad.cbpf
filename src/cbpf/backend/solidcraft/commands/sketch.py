@@ -364,6 +364,7 @@ class SketchAlignmentCommand(Command):
     mode: str
     line: str | None = None
     points: tuple[str, str] | None = None
+    refuse_redundant: bool = False
 
     def to_dict(self) -> dict[str, object]:
         """Return the native horizontal/vertical constraint."""
@@ -374,7 +375,25 @@ class SketchAlignmentCommand(Command):
             params["points"] = list(self.points)
         else:
             raise ValueError("Expected a line or two point identities.")
+        if self.refuse_redundant:
+            params["if_redundant"] = "refuse"
         return {"command": "sketch.constraint.horizontal_vertical", "params": params}
+
+
+@dataclass(frozen=True)
+class SketchPairConstraintCommand(Command):
+    """Apply one explicitly selected pair relationship."""
+
+    kind: str
+    a: str
+    b: str
+
+    def to_dict(self) -> dict[str, object]:
+        """Return the explicit SolidCraft relationship command."""
+        return {
+            "command": f"sketch.constraint.{self.kind}",
+            "params": {"a": self.a, "b": self.b, "if_redundant": "refuse"},
+        }
 
 
 @dataclass(frozen=True)
