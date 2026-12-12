@@ -69,6 +69,7 @@ def test_composite_cut_and_modifier_preserve_complete_span(kind, reverse):
             )
         direction = (0, 0, 1) if kind == "circular" else (1, 0, 0)
         intent = BodyPatternIR(bevel, kind, counts, spacing, direction, **args)
+    assert intent.to_dict()["operation_refs"] == [1, 0]
     plan = ShapeTranslator().translate_shape(ShapeIR(intent))
     assert len(plan) == 5
     assert tuple(step.target for step in plan[1:]) == (0, 1, 2, 3)

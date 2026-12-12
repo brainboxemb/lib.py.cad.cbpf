@@ -347,3 +347,9 @@ verifications:
     method: Repeat a cylinder join followed by a through cut and rim chamfer with rectangular pattern and feature mirror; save, reopen and edit dimensions.
     criteria:
       - One closed receiver has two raised annuli with exact bore stations, cylinder areas, conical rim locations, independent volume and bounds; all three observed feature names are bound in order.
+  - id: VER-SOLPAT-SPAN-RESPONSE
+    verifies: [BKS-SC-SOLPAT-SPAN]
+    owner: unit.backend
+    method: Execute a logical two-cut span and modifier through controlled transport replies.
+    criteria:
+      - All three distinct observed names bind in original command order; malformed second cut identity or name or missing modifier name fails before the repeat. This is simulated evidence.
