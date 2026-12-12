@@ -94,6 +94,7 @@ class SolidExecutor:
         for index, step in enumerate(plan):
             source_bindings: dict[str, str] = {}
             source_sketch: int | None = None
+            expected_new_bodies = 1
             target = execution.operand(step.target)
             tool = execution.operand(step.tool)
             live = execution.live
@@ -196,7 +197,12 @@ class SolidExecutor:
                     if self.topology.requires_named_source(index)
                     else None,
                     datum=datum,
+                    allow_independent_text=step.extrusion.independent_text,
                 )
+                if step.extrusion.independent_text:
+                    if not selected:
+                        raise invalid_response("Missing text material regions.")
+                    expected_new_bodies = len(selected)
                 source_sketch = sketch_id
                 if command.through_all and normal_sign < 0:
                     command = replace(command, direction="positive")
@@ -358,6 +364,7 @@ class SolidExecutor:
                 named_feature=step.named_feature is not None,
                 join_required=join_required,
                 sheet_history=step.sheet_receiver,
+                expected_new_bodies=expected_new_bodies,
             )
             identities = transition.identities
             if isinstance(command, RemoveCommand) and target is not None:
@@ -369,6 +376,13 @@ class SolidExecutor:
             if transition.owner_check is not None:
                 assert native_owner is not None
                 self._verify_native_body_owner(native_owner, transition.owner_check)
+            if (
+                native_owner is not None
+                and step.extrusion is not None
+                and step.extrusion.independent_text
+            ):
+                for body in identities:
+                    self._verify_native_body_owner(native_owner, body)
             self.topology.verify_join(index, target)
             if transition.feature is not None:
                 operation_features.append(transition.feature)

@@ -6,6 +6,7 @@ from cbpf.backend.solidcraft.translators.primitives2d.primitive import EntityTra
 from cbpf.ir.shape import Face
 from cbpf.ir.sketch import SketchIR, Text2DIR
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.plane import Plane
 
 
 class TextTranslator(EntityTranslator[Text2DIR]):
@@ -25,13 +26,20 @@ class TextTranslator(EntityTranslator[Text2DIR]):
 
 
 def require_text_sketch(
-    sketch: SketchIR, message: str, *, unsupported_extent: bool = False
+    sketch: SketchIR,
+    message: str,
+    *,
+    unsupported_extent: bool = False,
+    allow_independent: bool = False,
 ) -> None:
     """Reject unqualified text while preserving the calling operation's diagnostic."""
     if any(isinstance(entity, Text2DIR) for entity in sketch.entities) and (
         len(sketch.entities) != 1
         or sketch.patterns
-        or not isinstance(sketch.plane, Face)
+        or not (
+            isinstance(sketch.plane, Face)
+            or (allow_independent and isinstance(sketch.plane, Plane))
+        )
         or unsupported_extent
     ):
         raise ForgeError(

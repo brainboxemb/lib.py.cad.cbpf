@@ -1267,6 +1267,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.sketch",
             "cbpf.ir.shape",
             "cbpf.shared.diagnostics",
+            "cbpf.shared.geometry.plane",
         },
         "backend/solidcraft/text.py": {
             "math",

@@ -66,8 +66,17 @@ def validate_transition(
     named_feature: bool = False,
     join_required: bool = False,
     sheet_history: bool = False,
+    expected_new_bodies: int = 1,
 ) -> ValidatedTransition:
     """Validate native body/feature effects without queries or ledger mutation."""
+    if expected_new_bodies != 1 and (
+        expected_new_bodies < 1
+        or not isinstance(command, ExtrudeCommand)
+        or command.operation != "new"
+        or target is not None
+        or tool is not None
+    ):
+        raise _invalid("Multiple new bodies require an independent extrusion.")
     observed: BodyResponse | None = None
     identities: tuple[str, ...]
     if isinstance(command, RenameBodyCommand):
@@ -97,6 +106,7 @@ def validate_transition(
             live,
             isinstance(command, (AlignCommand, MoveCommand, RotateCommand)),
             dependent=dependent,
+            expected_new_bodies=expected_new_bodies,
         )
 
     feature: int | None = None
@@ -432,6 +442,7 @@ def _body_result(
     move: bool,
     *,
     dependent: str | None = None,
+    expected_new_bodies: int = 1,
 ) -> tuple[str, ...]:
     created, changed, removed, bodies = (
         response.created,
@@ -440,8 +451,10 @@ def _body_result(
         response.bodies,
     )
     if target is None:
-        if len(created) != 1 or changed or removed:
-            raise _invalid("Expected exactly one new body.")
+        if len(created) != expected_new_bodies or changed or removed:
+            if expected_new_bodies == 1:
+                raise _invalid("Expected exactly one new body.")
+            raise _invalid("New body count differs from selected text regions.")
         result = created
     else:
         allowed = {target} if tool is None else {target, tool}
