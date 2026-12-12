@@ -1,7 +1,7 @@
 # Change 0414 — Sketch driving dimensions (S148)
 
-Status: proposed contract for maintainer review; no implementation or
-new active milestone in this draft. Refs #947, #957, #138 and #780.
+Status: internal implementation checkpoint under the maintainer's 2026-12-12
+continuation instruction. No new public modeling API is approved by this step. Refs #947, #957, #138 and #780.
 Baseline S147 accepted source `4fbaef3e541c7fc758cfc278b2ea6c9d0c5ed2ed`,
 permanent primary 48987547239, Extended 48988217324 and exact snapshot
 `5f94f6a52167a715a8070691ccbcc8e0c4a5b528` passed. The S147
@@ -100,9 +100,9 @@ source comparison are in the [S148 design review](https://github.com/brainboxemb
 
 ## Ordered work and acceptance
 
-1. Review and approve the public/internal boundary, seed opt-in and
-   dimension contract before implementation. Confirm exact DEV base
-   and existing accepted evidence. Activate S148 only after approval.
+1. Confirm exact DEV base and S147 acceptance. Implement the internal
+   dimension contract under the approved continuation; retain the proposed
+   public spellings for separate review.
 2. Add independent cheap tests for supported curve kinds, typed unit
    roles, expressions, owner/member identity, size conflicts, signed
    angles/sweeps and invalid inputs. Existing wire compatibility and
@@ -125,6 +125,22 @@ source comparison are in the [S148 design review](https://github.com/brainboxemb
    arc construction using shared semantics; S151–S153 cover composition,
    association and integrated closed-solid verification. No dependent
    implementation before S148 permanent evidence and archive.
+
+## Internal checkpoint boundary
+
+The first integration uses an optional immutable SketchDimensionsIR on
+SketchIR. All sources in this initial related sketch are explicitly declared
+numeric seeds (one or more circles/unrounded contours, or a standalone line
+chain). Mixed coordinate-driven/seed sources, patterns, generated fillets,
+face-attached or other associative supports remain deferred. Fixed point
+anchors are explicit owner-local vertex/center references; no implicit fixed
+point or calculated driving coordinate. The solver must report zero remaining
+freedom before a finished related sketch can be consumed. A standalone line
+witness may be verified as a sketch without producing a solid. Use existing
+SketchTranslator and SketchExecutor, not a second model execution route.
+The existing side-datum calculation cannot use an initial circle diameter as
+a solved extent; explicitly refuse it for a related sketch. Public handles,
+seed opt-in syntax and general geometric constraints remain for review.
 
 ## Deferred
 
