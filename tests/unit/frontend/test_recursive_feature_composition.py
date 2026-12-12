@@ -56,7 +56,9 @@ def test_recursive_pattern_selects_exact_repeat(prior, mode):
 
 @pytest.mark.parametrize("prior", ["pattern", "mirror"])
 @pytest.mark.parametrize("include_seed", [False, True])
-@pytest.mark.verifies("VER-SOLPAT-RECURSIVE-MEMBERS", id="TEST-SOLPAT-RECURSIVE-MEMBERS")
+@pytest.mark.verifies(
+    "VER-SOLPAT-RECURSIVE-MEMBERS", id="TEST-SOLPAT-RECURSIVE-MEMBERS"
+)
 def test_recursive_mirror_membership_is_explicit(prior, include_seed):
     """Given: A direct hole/modifier repeat.
     When: Mirror copies alone or explicitly include the seed group.
@@ -75,9 +77,7 @@ def test_recursive_mirror_membership_is_explicit(prior, include_seed):
     assert tuple(map(id, geometry.feature_sources())) == tuple(
         id(item.to_ir()) for item in expected
     )
-    assert geometry.to_dict()["operation_refs"] == (
-        [2, 1, 0] if include_seed else [0]
-    )
+    assert geometry.to_dict()["operation_refs"] == ([2, 1, 0] if include_seed else [0])
 
 
 def test_eight_hole_example_keeps_one_root():

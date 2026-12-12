@@ -381,7 +381,9 @@ def test_recursive_full_group_plan_retains_explicit_seed_and_repeats():
         BooleanIR(base, ShapeIR(CylinderIR(6, 20), position=(-20, -15, 0)), "cut")
     )
     bevel = ShapeIR(
-        EdgeModifierIR(cut, 0.5, Edges("points", points=((-17, -15, 4),)), kind="chamfer")
+        EdgeModifierIR(
+            cut, 0.5, Edges("points", points=((-17, -15, 4),)), kind="chamfer"
+        )
     )
     pair = ShapeIR(
         BodyPatternIR(bevel, "linear", (2,), (10,), (1, 0, 0), operation_refs=(1, 0))

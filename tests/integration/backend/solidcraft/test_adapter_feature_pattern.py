@@ -147,11 +147,25 @@ def test_adapter_direct_feature_mirror(
 
 @pytest.mark.parametrize(
     "case",
-    ["mirror-copies", "mirror-seed", "linear", "rectangular", "circular", "path",
-     "mirror-mirror", "pattern-mirror", "complete", "suppressed"],
+    [
+        "mirror-copies",
+        "mirror-seed",
+        "linear",
+        "rectangular",
+        "circular",
+        "path",
+        "mirror-mirror",
+        "pattern-mirror",
+        "complete",
+        "suppressed",
+    ],
 )
-@pytest.mark.verifies("VER-SOLPAT-RECURSIVE-GEOMETRY", id="TEST-SOLPAT-RECURSIVE-GEOMETRY")
-def test_adapter_recursive_feature_group(case, native_case, native_session, native_query):
+@pytest.mark.verifies(
+    "VER-SOLPAT-RECURSIVE-GEOMETRY", id="TEST-SOLPAT-RECURSIVE-GEOMETRY"
+)
+def test_adapter_recursive_feature_group(
+    case, native_case, native_session, native_query
+):
     """Given: One hole with a chamfer, then an applied pattern or mirror.
     When: Repeat the generated members, or explicitly include the seed.
     Then: One plate has exactly the independently expected finished bores.
@@ -263,8 +277,10 @@ def test_adapter_recursive_feature_group(case, native_case, native_session, nati
         assert executed.created_bodies == ("Plate",)
         commands = [c.to_dict() for c in backend.last_commands]
         repeats = [
-            c for c in commands
-            if c["command"].startswith("solid.pattern.") or c["command"] == "solid.mirror"
+            c
+            for c in commands
+            if c["command"].startswith("solid.pattern.")
+            or c["command"] == "solid.mirror"
         ]
         assert len(repeats) == (3 if case == "complete" else 2)
         assert all("bodies" not in c["params"] for c in repeats)
@@ -274,26 +290,47 @@ def test_adapter_recursive_feature_group(case, native_case, native_session, nati
         assert sum(c["command"] == "solid.hole" for c in commands) == 1
         assert not any(c["command"] == "solid.remove" for c in commands)
         _verify(
-            backend, native_query, values, "chamfer",
-            holes=len(stations), modified=len(stations), stations=stations,
+            backend,
+            native_query,
+            values,
+            "chamfer",
+            holes=len(stations),
+            modified=len(stations),
+            stations=stations,
         )
         backend.save(design)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify(
-            backend, native_query, values, "chamfer",
-            holes=len(stations), modified=len(stations), stations=stations,
+            backend,
+            native_query,
+            values,
+            "chamfer",
+            holes=len(stations),
+            modified=len(stations),
+            stations=stations,
         )
-        for name, value in (("diameter_mm", 7), ("modifier_mm", 0.7),
-                            ("modifier_mm", 0.5), ("diameter_mm", 6)):
+        for name, value in (
+            ("diameter_mm", 7),
+            ("modifier_mm", 0.7),
+            ("modifier_mm", 0.5),
+            ("diameter_mm", 6),
+        ):
             edit = native_query(
                 backend, "parameters.change", {"name": name, "expression": value}
             )
             assert edit["errors"] == [], (name, value, edit)
             values[name] = value
             _verify(
-                backend, native_query, values, "chamfer",
-                holes=len(stations), modified=len(stations), stations=stations,
+                backend,
+                native_query,
+                values,
+                "chamfer",
+                holes=len(stations),
+                modified=len(stations),
+                stations=stations,
             )
 
 
