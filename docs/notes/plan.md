@@ -5,15 +5,25 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current status — S152 accepted (2026-12-12)
+## Current status — S153 accepted (2026-12-12)
+
+S153 (#979, Change 0419) is accepted on DEV at `80adec91`.
+Permanent primary 49014171986 published `82c11357`; immutable
+`snapshot/step0153` at `3ddd986a` matches the accepted source tree.
+Extended 49014847517 passed. Two original linked construction members
+control an independent receiving circle; independently edited extrusion
+and revolution roots retain geometry and identity through reopen.
+No product-source or public syntax change. [Review](../dhf/history/reviews/step0153-integrated-sketch-verification.md).
+
+S152 accepted (2026-12-12).
 
 S152 (#977, Change 0418) is accepted on DEV at `f59f9e06`.
 Permanent primary 49012192913 published `3c91eebf`; immutable
 `snapshot/step0152` at `cba7af697` matches the accepted source tree.
-Extended 49012801320 is independent; not asserted complete.
+Extended 49012801320 passed.
 Exact earlier-root original circle/line construction projection, target
 point-on-curve, saved edits and independent material are verified. No
-public authoring syntax. S153 integrated verification is next.
+public authoring syntax. S153 integrated verification followed.
 [Review](../dhf/history/reviews/step0152-associative-sketch-references.md).
 
 S151 accepted (2026-12-12).
@@ -124,8 +134,8 @@ independent; no catalog migration is an acceptance gate for these steps.
 | Package | Scope | State |
 | --- | --- | --- |
 | P1 | Applied Operation Composition | Bounded S141–S146 scope accepted; retain recorded limits. |
-| P2 | Sketch Dimensions and Geometric Constraints | First priority; S147–S152 accepted, S153 planned below. |
-| P3 | Result Cardinality and Ownership | Design available in research PR #948 (formerly P2). |
+| P2 | Sketch Dimensions and Geometric Constraints | Bounded internal S147–S153 accepted; public related sketch authoring remains for review. |
+| P3 | Result Cardinality and Ownership | Next program package; design available in research PR #948 (formerly P2); exact first checkpoint for review. |
 | P4 | Pattern Distance and Extrusion Extent | Design available in #948 (formerly P3). |
 | P5 | Feature and Reference Coverage | Partial design in #948 (formerly P4); coordinate sketch references with P2. |
 | P6 | Remaining Modeling Domains | Review scope (formerly P5). |
@@ -142,11 +152,12 @@ Do not rename immutable history or duplicate research merely to renumber it.
 | S150 | Arc Construction | Accepted #971; positive driving coordinates, connected tangency and point-on-curve with exact observed references, revolved crown and independent edit witnesses. [Change 0416](../dhf/changes/0416-sketch-arc-construction.md). |
 | S151 | Path2D and Sketch Composition | Accepted #974; shared three-point arc semantics, exact open continuation and a measured major sheet roll. [Change 0417](../dhf/changes/0417-sketch-path-composition.md). |
 | S152 | Associative Sketch References | Accepted #977; exact original circle/line linked construction projection from earlier independent extrusion roots, separate receiving circle and saved edits. [Change 0418](../dhf/changes/0418-associative-sketch-references.md). |
-| S153 | Integrated Sketch Verification | Independent closed profiles, extrude/revolve and supported transform/repetition combinations; parameter edits and reopen. Star Knob geometry is one representative library witness, not a catalog migration task. |
+| S153 | Integrated Sketch Verification | Accepted #979; exact two-member construction projection and independently edited extrusion/revolution roots, restoration and reopen. No additional public syntax or transformed/repeated related-sketch support. [Change 0419](../dhf/changes/0419-integrated-sketch-verification.md). |
 
-S152 is accepted; S153 is the next checkpoint. The step sequence and general objective
-are approved; later public API spellings, compatibility decisions and exact
-acceptance contracts still require the normal change-first review. No dependent
+The bounded internal P2 sequence S147–S153 is accepted. P3 is next in the
+approved program. Exact next-step scope, public API spellings, compatibility
+decisions and acceptance contracts still require the normal change-first review.
+Public related-sketch authoring remains open (#957). No dependent
 implementation before the preceding step's permanent primary and archive.
 Prepare later designs during qualification without stacking implementations.
 
