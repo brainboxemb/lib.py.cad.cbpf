@@ -1,15 +1,16 @@
 # SolidCraft capability and object composition matrix — S140 baseline
 
-Issue #947, 2026-12-12. First review, not a completed parity assessment or a change to the public API.
+Issue #947, 2026-12-12. Expanded source and composition review, not a completed parity assessment or a change to the public API.
 
 ## Purpose and evidence
 
 Use SolidCraft's tested behavior as a systematic input to the CBPF implementation plan, not only consumer defects or the existing CBPF API. The S124/S95 production parity inventories compare SCPF; this review compares SolidCraft directly. A SolidCraft test does not automatically require a CBPF equivalent (for example, desktop UI selection or undo). Scope exclusions must be explicit, not silently counted as coverage.
 
-- CBPF DEV source: [`e13ef0d45088fe1edb238e3d8f03b99a656af1f3`](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/e13ef0d45088fe1edb238e3d8f03b99a656af1f3) (S140 integrated; permanent verification was still running when this review began).
+- CBPF DEV source: [`e13ef0d45088fe1edb238e3d8f03b99a656af1f3`](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/e13ef0d45088fe1edb238e3d8f03b99a656af1f3) (S140 integrated, permanent verification and archive completed).
 - SolidCraft 0.61.0 source: [`4779e45a4dc7e81bded1b43a708281fc55cd3988`](https://github.com/tangency-labs/solidcraft/tree/4779e45a4dc7e81bded1b43a708281fc55cd3988); CBPF ci.yml pins Docker v0.3.14 and engine 0.61.0.
 - S140 exact candidate [primary run 48954499335](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48954499335) passed. This is not evidence that every combination below works.
-- Input inventory: 120 files named `*_tests.rs` under `crates/engine/src/cmd`, untruncated source tree. 17 files read and 2220 ordinary Rust `#[test]` function names extracted. Macro-generated, parameterized, inline and tests outside this directory are not counted. Test names were screened; not every assertion or command definition was read. The full command registry and other engine test locations still need inventory.
+- S140 permanent [primary run 48957414526](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48957414526) and [Extended run 48957767331](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48957767331) passed; snapshot `snapshot/step0140` has the same source tree as DEV.
+- Input inventory: all 120 files named `*_tests.rs` under `crates/engine/src/cmd` read; 5819 ordinary test declarations. The static registry inventory has 1134 distinct command IDs from 151 slices, including planned placeholders. 661 command IDs have direct literal references in scanned test bodies (19790 command/test pairs). All 92 CBPF SolidCraft backend Python files were read; 96 command IDs have literal source leads and 14 additional IDs have reviewed dynamic construction leads. These are discovery counts, not a runtime coverage percentage. Other engine test locations and indirect/macro cases remain outside this extraction.
 
 Status: **Partial** = a documented bounded CBPF operation exists but not the complete upstream behavior; **Gap** = a missing or explicitly unsupported public contract identified in the inspected source/API; **Unverified** = candidate relationship, exact coverage not yet established; **Scope review** = decide relevance. A later **Verified** status requires exact matching CBPF behavior and observed evidence, not just a matching name. No new CAD runs were executed for this review.
 
@@ -50,7 +51,7 @@ Status: **Partial** = a documented bounded CBPF operation exists but not the com
 | O01 | Move/copy in placed component | [a_body_copy_keeps_its_placed_position_in_another_component](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/solid_move_copy_tests.rs) | Body copy/move/rotate exist | Unverified | Map cross-owner placement, copy vs replace, explicit origin and transform matrix. |
 | O02 | Independent component copy / history | [generated_feature_parameter_dependencies_are_independent](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/component_clone_tests.rs) | Component copy API exists | Unverified | Independent parameters, feature identities and nested ownership. |
 | O03 | Linked occurrence placement | [instance_authoring_at_second_placement_keeps_definition_shared](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/occurrence_tests.rs) | Occurrence copy/attach/move/rotate APIs exist | Unverified | Definition vs occurrence ownership; transformed/nested frames and shared edits. |
-| O04 | Joint motion and limits | [revolute_hinge_turns_about_the_knuckle](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joints_tests.rs) | Static component/occurrence placement APIs; no equivalent joint-motion modeling contract identified | Scope review | Decide intended CBPF motion support vs SolidCraft application functionality. |
+| O04 | Joint motion and limits | [revolute_hinge_turns_about_the_knuckle](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joints_tests.rs) | Bounded persistent revolute joint attachment with fixed frames and limits; TEST-HINGE-NATIVE (two passed cases) | Partial | Compare other joint types, parameterized frames/chains and distinguish application simulation scope. |
 | S01 | Sheet base/folds/physical cut | [pockets_survive_forming_away_from_bends_and_refuse_bend_overlap_atomically](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sheet_tests.rs) | Sheet feature APIs present; bounded tests | Unverified | Per-operation physical semantics, formed/flat topology, edits and atomic refusal. |
 | K01 | Sketch constraints and dimensions | [redundant_dimensions_are_refused_driven_ones_measure](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_constraints_tests.rs) | Declarative sketch geometry; no general constraint API identified | Scope review | Separate necessary associative modeling constraints from interactive editor parity. |
 | K02 | Associative projection / face support | [sketch_on_face_projects_its_edges_and_follows_edits](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_project_tests.rs) | Face-attached sketches and named references exist | Unverified | Map projected geometry, generated topology, moved owners; #752. |
@@ -75,7 +76,7 @@ Read the public records `api/modeling/features/shape-{linear,rectangular,circula
 | Applied fillet / chamfer | B | B | B | B | G |
 | Applied same-body single-feature group | B | B | B | B | G |
 | Group with multi-command logical source | G | G | G | G | G |
-| Feature pattern result as feature source | ? | ? | ? | ? | G |
+| Feature pattern result as feature source | G | G | G | G | G |
 | Feature mirror result as feature source | G | G | G | G | G |
 | Independent multi-body text result | G | G | G | G | G |
 | Sheet fold feature | ? | ? | ? | ? | ? |
@@ -89,7 +90,7 @@ B = bounded documented support; G = missing/explicitly excluded contract; ? = in
 | --- | --- | --- |
 | Single body / modified body | Cut, join, intersect, modifier, select, repeat, transform, copy, material | Shape returns a common handle. Operation-specific eligibility still restricts composition. |
 | Applied operation | Exact identity, owning receiver, select generated topology, replay, repeat/mirror | Existing Operand protocol and applied history support some uses; mirror is separate body operation. |
-| Feature group / pattern result | Nested repeat, mirror, selection of original vs copies, count edits | Group selection is restricted; nested semantics not established. |
+| Feature group / pattern result | Nested repeat, mirror, selection of original vs copies, count edits | Group selection is restricted; prior pattern results are explicitly excluded by SPEC-SOLPAT-SOURCE. |
 | Multiple separate bodies | Select members, modify each or group, transform, material, boolean, pattern | Independent text returns a Shape but the public record prohibits treating it as a single-body operand or assigning body material/name. General collection behavior is not established. |
 | Sketch geometry / pattern | Select, mirror, repeat, extrude/revolve/loft | Distinguish initial source membership, generated copies, selected material regions and open paths. |
 | Sheet body / fold | Same-body continuation, fold group replay, flat output | Audit sheet-specific validity and generated edges, do not assume normal body semantics. |
@@ -109,136 +110,17 @@ Source: [Shape facade](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef
 
 Proposed sequence, not a numbered milestone change:
 
-1. Finish command and test inventory. Classify each upstream behavior as modeling target, application-only, deferred with reason, or unresolved. Map every relevant behavior to actual CBPF API and tests. Include commands with no test and CBPF features without an upstream equivalent.
+1. Use the completed scoped command/test inventory. Classify each upstream behavior as modeling target, application-only, deferred with reason, or unresolved. Map every relevant behavior to actual CBPF API and tests. Include commands with no test and CBPF features without an upstream equivalent.
 2. Complete composition and ownership matrices first, especially R03–R11 and result cardinality. Use #946/#939/#752 as existing issue owners. Extract common obligations: exact receiver and source, ordered realization, copy membership, frame, stable topology, parameter replay, atomic failure. Review the intended public semantics before coding.
 3. Establish independent minimal cases for each new behavior and representative combinations. Validate source/IR at cheap layers; execute SolidCraft only for geometric/engine evidence. Include saved parameter edits, reopen, exact geometry and invalid-case refusal. Consumer MFT remains a real integration case, not the only test.
 4. Rank remaining modeling gaps by common authoring need, dependency, user impact and engine feasibility. Group implementation by coherent capability rather than a PR per consumer variant. Do not claim completeness while unresolved or unreviewed cells remain. Revisit matrix with each pinned SolidCraft upgrade.
 
 No runtime infrastructure or source changes. The matrix belongs in existing planning/research documentation; public API/spec/verification records remain the contract authorities.
 
-## 6. Upstream command test-file inventory
+## 6. Detailed review records
 
-The following inventory is complete only for the stated file-name/path filter. The counts are extracted ordinary test function names, not executed tests or mapped behaviors.
+- [Command comparison matrix — all 1134 discovered IDs](solidcraft-command-comparison-s140.md): scope-family proposal, upstream test links, CBPF source leads and unresolved review.
+- [Behavior and OO composition review](solidcraft-composition-coverage-s140.md): 30 detailed scenarios mapped to 38 distinct CBPF TEST IDs, actual S140 execution evidence and proposed work packages.
+- [SolidCraft command registry](solidcraft-command-registry-s140.md), [test-file inventory](solidcraft-command-test-inventory-s140.md), [command/test index](solidcraft-command-test-index-s140.md), and [CBPF source references](solidcraft-backend-command-references-s140.md): source extraction and provenance.
 
-| File | Extracted test names | Review |
-| --- | ---: | --- |
-| [board_import_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/board_import_tests.rs) | — | Not reviewed |
-| [body_face_at_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/body_face_at_tests.rs) | — | Not reviewed |
-| [bom_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/bom_tests.rs) | — | Not reviewed |
-| [clearance_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/clearance_tests.rs) | — | Not reviewed |
-| [compare_picture_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/compare_picture_tests.rs) | — | Not reviewed |
-| [compare_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/compare_tests.rs) | — | Not reviewed |
-| [component_clone_assembly_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/component_clone_assembly_tests.rs) | — | Not reviewed |
-| [component_clone_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/component_clone_tests.rs) | 44 | Names extracted; partial behavioral review |
-| [component_drag_perf_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/component_drag_perf_tests.rs) | — | Not reviewed |
-| [component_link_materials_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/component_link_materials_tests.rs) | — | Not reviewed |
-| [component_link_reads_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/component_link_reads_tests.rs) | — | Not reviewed |
-| [component_link_tree_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/component_link_tree_tests.rs) | — | Not reviewed |
-| [component_properties_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/component_properties_tests.rs) | — | Not reviewed |
-| [component_relink_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/component_relink_tests.rs) | — | Not reviewed |
-| [component_transfer_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/component_transfer_tests.rs) | — | Not reviewed |
-| [contact_sweep_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/contact_sweep_tests.rs) | — | Not reviewed |
-| [drawing_balloon_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_balloon_tests.rs) | — | Not reviewed |
-| [drawing_break_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_break_tests.rs) | — | Not reviewed |
-| [drawing_centre_mark_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_centre_mark_tests.rs) | — | Not reviewed |
-| [drawing_check_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_check_tests.rs) | — | Not reviewed |
-| [drawing_dimension_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_dimension_tests.rs) | 131 | Names extracted; partial behavioral review |
-| [drawing_export_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_export_tests.rs) | — | Not reviewed |
-| [drawing_gdt_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_gdt_tests.rs) | — | Not reviewed |
-| [drawing_hardware_callout_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_hardware_callout_tests.rs) | — | Not reviewed |
-| [drawing_image_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_image_tests.rs) | — | Not reviewed |
-| [drawing_model_dimensions_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_model_dimensions_tests.rs) | — | Not reviewed |
-| [drawing_note_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_note_tests.rs) | — | Not reviewed |
-| [drawing_revision_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_revision_tests.rs) | — | Not reviewed |
-| [drawing_sheet_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_sheet_tests.rs) | — | Not reviewed |
-| [drawing_symbol_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_symbol_tests.rs) | — | Not reviewed |
-| [drawing_table_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_table_tests.rs) | — | Not reviewed |
-| [drawing_template_import_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_template_import_tests.rs) | — | Not reviewed |
-| [drawing_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_tests.rs) | — | Not reviewed |
-| [drawing_view_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/drawing_view_tests.rs) | 227 | Names extracted; partial behavioral review |
-| [edit_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/edit_tests.rs) | 146 | Names extracted; partial behavioral review |
-| [extrude_convention_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/extrude_convention_tests.rs) | 24 | Names extracted; partial behavioral review |
-| [face_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/face_tests.rs) | — | Not reviewed |
-| [features_more_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/features_more_tests.rs) | 242 | Names extracted; partial behavioral review |
-| [fillet_connected_rounds_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/fillet_connected_rounds_tests.rs) | 23 | Names extracted; partial behavioral review |
-| [frame_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/frame_tests.rs) | — | Not reviewed |
-| [interference_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/interference_tests.rs) | — | Not reviewed |
-| [join_pieces_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/join_pieces_tests.rs) | — | Not reviewed |
-| [joint_edge_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joint_edge_tests.rs) | — | Not reviewed |
-| [joint_frames_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joint_frames_tests.rs) | — | Not reviewed |
-| [joints_apply_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joints_apply_tests.rs) | — | Not reviewed |
-| [joints_as_built_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joints_as_built_tests.rs) | — | Not reviewed |
-| [joints_cam_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joints_cam_tests.rs) | — | Not reviewed |
-| [joints_coupling_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joints_coupling_tests.rs) | — | Not reviewed |
-| [joints_exprs_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joints_exprs_tests.rs) | — | Not reviewed |
-| [joints_face_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joints_face_tests.rs) | — | Not reviewed |
-| [joints_keep_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joints_keep_tests.rs) | — | Not reviewed |
-| [joints_point_x_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joints_point_x_tests.rs) | — | Not reviewed |
-| [joints_reach_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joints_reach_tests.rs) | — | Not reviewed |
-| [joints_relations_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joints_relations_tests.rs) | — | Not reviewed |
-| [joints_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joints_tests.rs) | 198 | Names extracted; partial behavioral review |
-| [joints_turn_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/joints_turn_tests.rs) | — | Not reviewed |
-| [libraries_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/libraries_tests.rs) | — | Not reviewed |
-| [markups_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/markups_tests.rs) | — | Not reviewed |
-| [mass_properties_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/mass_properties_tests.rs) | — | Not reviewed |
-| [mesh_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/mesh_tests.rs) | — | Not reviewed |
-| [mjcf_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/mjcf_tests.rs) | — | Not reviewed |
-| [mode_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/mode_tests.rs) | — | Not reviewed |
-| [motion_analysis_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/motion_analysis_tests.rs) | — | Not reviewed |
-| [motion_collide_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/motion_collide_tests.rs) | — | Not reviewed |
-| [motion_limits_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/motion_limits_tests.rs) | — | Not reviewed |
-| [motion_load_case_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/motion_load_case_tests.rs) | — | Not reviewed |
-| [motion_simulate_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/motion_simulate_tests.rs) | — | Not reviewed |
-| [motion_sweep_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/motion_sweep_tests.rs) | — | Not reviewed |
-| [motion_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/motion_tests.rs) | — | Not reviewed |
-| [move_in_sketch_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/move_in_sketch_tests.rs) | — | Not reviewed |
-| [occurrence_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/occurrence_tests.rs) | 133 | Names extracted; partial behavioral review |
-| [parameters_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/parameters_tests.rs) | 76 | Names extracted; partial behavioral review |
-| [parts_hole_scene_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/parts_hole_scene_tests.rs) | — | Not reviewed |
-| [patterns_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs) | 254 | Names extracted; partial behavioral review |
-| [pulleys_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/pulleys_tests.rs) | — | Not reviewed |
-| [render/job_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/render/job_tests.rs) | — | Not reviewed |
-| [render/library_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/render/library_tests.rs) | — | Not reviewed |
-| [render/settings_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/render/settings_tests.rs) | — | Not reviewed |
-| [render/studio_presets_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/render/studio_presets_tests.rs) | — | Not reviewed |
-| [robot_links_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/robot_links_tests.rs) | — | Not reviewed |
-| [scan_align_overlap_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/scan_align_overlap_tests.rs) | — | Not reviewed |
-| [script_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/script_tests.rs) | — | Not reviewed |
-| [shaft_spline_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/shaft_spline_tests.rs) | — | Not reviewed |
-| [sheet_convert_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sheet_convert_tests.rs) | — | Not reviewed |
-| [sheet_dxf_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sheet_dxf_tests.rs) | — | Not reviewed |
-| [sheet_recognize_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sheet_recognize_tests.rs) | — | Not reviewed |
-| [sheet_surface_bead_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sheet_surface_bead_tests.rs) | — | Not reviewed |
-| [sheet_surface_convert_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sheet_surface_convert_tests.rs) | — | Not reviewed |
-| [sheet_surface_cut_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sheet_surface_cut_tests.rs) | — | Not reviewed |
-| [sheet_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sheet_tests.rs) | 337 | Names extracted; partial behavioral review |
-| [sketch_3d_frame_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_3d_frame_tests.rs) | — | Not reviewed |
-| [sketch_canvas_outline_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_canvas_outline_tests.rs) | — | Not reviewed |
-| [sketch_clipboard_paste_perf_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_clipboard_paste_perf_tests.rs) | — | Not reviewed |
-| [sketch_constraints_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_constraints_tests.rs) | 143 | Names extracted; partial behavioral review |
-| [sketch_corner_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_corner_tests.rs) | — | Not reviewed |
-| [sketch_dimensioned_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_dimensioned_tests.rs) | — | Not reviewed |
-| [sketch_drag_live_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_drag_live_tests.rs) | — | Not reviewed |
-| [sketch_equation_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_equation_tests.rs) | — | Not reviewed |
-| [sketch_face_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_face_tests.rs) | — | Not reviewed |
-| [sketch_infinite_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_infinite_tests.rs) | — | Not reviewed |
-| [sketch_inspect_min_radius_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_inspect_min_radius_tests.rs) | — | Not reviewed |
-| [sketch_link_manage_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_link_manage_tests.rs) | — | Not reviewed |
-| [sketch_merge_lines_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_merge_lines_tests.rs) | — | Not reviewed |
-| [sketch_modify_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_modify_tests.rs) | — | Not reviewed |
-| [sketch_pattern_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_pattern_tests.rs) | 38 | Names extracted; partial behavioral review |
-| [sketch_project_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_project_tests.rs) | 155 | Names extracted; partial behavioral review |
-| [sketch_robust_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_robust_tests.rs) | — | Not reviewed |
-| [sketch_selection_lookup_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_selection_lookup_tests.rs) | — | Not reviewed |
-| [sketch_text_move_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_text_move_tests.rs) | 14 | Names extracted; partial behavioral review |
-| [sketch_trim_dry_run_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_trim_dry_run_tests.rs) | — | Not reviewed |
-| [sketch_ux_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_ux_tests.rs) | — | Not reviewed |
-| [solid_move_copy_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/solid_move_copy_tests.rs) | 35 | Names extracted; partial behavioral review |
-| [surface_analysis_thickness_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/surface_analysis_thickness_tests.rs) | — | Not reviewed |
-| [surface_boundary_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/surface_boundary_tests.rs) | — | Not reviewed |
-| [sweep_clearance_pose_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sweep_clearance_pose_tests.rs) | — | Not reviewed |
-| [urdf_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/urdf_tests.rs) | — | Not reviewed |
-| [view_dxf_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/view_dxf_tests.rs) | — | Not reviewed |
-| [weld_export_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/weld_export_tests.rs) | — | Not reviewed |
-| [weld_import_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/weld_import_tests.rs) | — | Not reviewed |
-| [where_used_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/where_used_tests.rs) | — | Not reviewed |
+The command comparison contains 377 modeling-candidate IDs, 209 document/integration IDs, 61 inspection/verification IDs, 218 specialist/scope-review IDs, and 269 host/interactive IDs. These are family-level triage proposals. Classify individual behaviors before accepting or excluding them; do not assume one public CBPF operation per command. The primary OO obligations are common operation selection and composition, owner and frame consistency, result cardinality, topology identity, and parameter replay.
