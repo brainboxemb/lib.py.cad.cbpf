@@ -499,3 +499,48 @@ guards rather than new special-case solid operations. A related
 open chain may be a sheet contour source through the existing
 exact owner/curve binding, but only measured qualifying evidence
 can establish that behavior.
+
+
+### Concrete internal S151 seams and existing guards
+
+The S150 accepted candidate already protects ExtrudeIR.profile_side_extent
+and nonzero taper against dimensions-bearing SketchIR sources. Do not
+add a duplicate seed-extrema guard or change those established limits.
+SheetPathFlangeIR is intentionally line-only; SheetFoldIR requires one
+straight line. Only SheetContourFlangeIR is the appropriate curved
+open-chain consumer here.
+
+Use a shared three-point validation function in the existing planar
+profile module for ContourIR and OpenChainIR. Preserve the existing
+diagnostics and collinearity behavior. Extend the OpenChainIR segment
+union with the existing ArcThroughSegmentIR and retain all existing
+TangentArcSegmentIR restrictions. Add through coordinates to the
+numeric related-seed validation, and keep the legacy tangent form
+outside that free-seed route. The existing sketch_reference endpoint
+and center logic already understands ArcThroughSegmentIR on both
+owners. Reuse it without another member mapping.
+
+The existing open-chain translator can lower an explicit three-point
+segment using SketchArcCommand with the consecutive authored points
+and continuation flag. Preserve the existing per-line and fixed-
+endpoint tangent commands for legacy open chains. A closed contour
+continues using its existing batched-line translator and closing
+semantics. Related drawing uses the same infer/connect suppression,
+exact boundary binding and observed clockwise endpoint order for
+either topology. No duplicate geometry executor or solver path.
+
+Add the cheapest unit checks to the existing sketch reference and
+dimension files, controlled transport cases to the existing binding
+file, and measured open arcs to the existing adapter sketch file.
+Explicitly qualify the newly admitted coordinate-driven numeric
+open three-point route as well as the solver-controlled route, or
+scope it out before release; do not infer saved parameter behavior
+from a nominal creation. Keep all existing legacy coordinate-driven
+chain and contour tests in the full qualification. The major-arc
+sheet witness should use neutral SheetContourFlangeIR, not a public
+builder or a catalog model. Verify the flange's exact curve inputs
+and independent roll table, not a substituted extrusion.
+
+No public constructor or generalized transform behavior is part of
+this internal scope. The next step's change record must pin the actual
+accepted S150 source and archive before code.
