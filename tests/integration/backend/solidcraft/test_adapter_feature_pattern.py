@@ -334,6 +334,94 @@ def test_adapter_recursive_feature_group(
             )
 
 
+@pytest.mark.parametrize("suppressed", [False, True])
+@pytest.mark.parametrize("later", ["mirror", "pattern"])
+def test_adapter_empty_repeat_preserves_seed(
+    suppressed, later, native_case, native_session, native_query
+):
+    """Given: A pattern with no generated members initially.
+    When: Repeat that pattern and grow its saved count, then restore it.
+    Then: The seed is never implicitly repeated; only generated members follow.
+    """
+    output, command = native_case(f"adapter_empty_repeat_{suppressed}_{later}")
+    count = 2 if suppressed else 1
+    quantity = ParameterIR("copies_count", LiteralIR(count), "")
+    values = {
+        "thickness_mm": 8,
+        "diameter_mm": 6,
+        "modifier_mm": 0.5,
+        "pitch_x_mm": 8,
+        "pitch_y_mm": 30,
+    }
+    base = ShapeIR(BoxIR(80, 60, 8), anchor=Anchor.BOTTOM, name="Plate")
+    bore = ShapeIR(HoleIR(base, 6, Depth.THROUGH_ALL, (-20, -15, 8), (0, 0, -1)))
+    seed = ShapeIR(
+        EdgeModifierIR(
+            bore, 0.5, Edges("points", points=((-17, -15, 8),)), kind="chamfer"
+        )
+    )
+    prior = ShapeIR(
+        BodyPatternIR(
+            seed,
+            "linear",
+            (quantity,),
+            (8,),
+            (1, 0, 0),
+            operation_refs=(1, 0),
+            suppress=(1,) if suppressed else (),
+        )
+    )
+    root = ShapeIR(
+        FeatureMirrorIR(prior, Plane.YZ, (0,))
+        if later == "mirror"
+        else BodyPatternIR(prior, "linear", (2,), (30,), (0, 1, 0), operation_ref=0)
+    )
+    model = ModelIR((root,))
+    initial = {(-20, -15)}
+    design = output / "model.sc"
+    with native_session(output, command, role="build") as backend:
+        executed = backend.execute(model)
+        assert executed.created_bodies == ("Plate",)
+        _verify(
+            backend,
+            native_query,
+            values,
+            "chamfer",
+            holes=1,
+            modified=1,
+            stations=initial,
+        )
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        for requested in (3, count):
+            edit = native_query(
+                backend,
+                "parameters.change",
+                {"name": "copies_count", "expression": requested},
+            )
+            assert edit["errors"] == [], (requested, edit)
+            stations = set(initial)
+            if requested == 3:
+                copies = {-4} if suppressed else {-12, -4}
+                stations.update((x, -15) for x in copies)
+                if later == "mirror":
+                    stations.update((-x, -15) for x in copies)
+                else:
+                    stations.update((x, 15) for x in copies)
+            _verify(
+                backend,
+                native_query,
+                values,
+                "chamfer",
+                holes=len(stations),
+                modified=len(stations),
+                stations=stations,
+            )
+
+
 def _exercise_modifier_pattern(
     modifier, combined, native_case, native_session, native_query
 ):
