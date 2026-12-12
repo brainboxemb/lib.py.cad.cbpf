@@ -9,17 +9,17 @@ description: |
 
   **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. Alignment and reversal can be set independently for the two axes.
 
-  **Supported additive features.** The immediate direct join of a cylinder or a sketch extrusion attached to an actual face can be repeated without creating temporary tool bodies. Other intervening operations are not covered by this support.
+  **Supported additive features.** The immediate direct join of a cylinder or a sketch extrusion attached to an actual face can be repeated without creating temporary tool bodies. A complete explicitly selected cylinder join followed by cut(s) and optional modifiers can also be repeated; unrelated intervening operations remain excluded.
 
   **Supported cutting features.** In addition to holes and direct cuts, an unnamed union of relatively moved Cylinder and Cone cutters can be applied as ordered cuts and repeated together, retaining parameter-dependent placement, dimensions, counts and pitches. Other compound tools have not been verified. A direct cut of multiple profiles in one sketch can be repeated on the original flat sheet before folding; use separate closed regions in that sketch for disjoint openings.
 
-  **Applied modifiers and groups.** An immediate fillet or chamfer result can be repeated on corresponding existing edges. Supply a sequence of distinct applied sources to repeat selected operations together in their original timeline order. Each selected operation must produce one feature on the same body. The additive restrictions above also apply to groups.
+  **Applied modifiers and groups.** An immediate fillet or chamfer result can be repeated on corresponding existing edges. Supply a sequence of distinct applied sources to repeat selected operations together in their original timeline order. Each selected operation must retain its complete supported feature span on the same body. An explicitly grouped unnamed union of placed cylinder or cone cutters retains every cut command. The additive restrictions above also apply to groups.
 
   **Omitting instances.** Use suppress with a list of zero-based (i, j) indices in the initial grid, increasing along the authored axes even when reversed. The original seed cannot be omitted. Exclusions retain their logical offsets from the original across saved count edits; an inactive excluded slot remains omitted when restored. The indices are not a dynamic complement of a changing grid.
 
   **Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
 
-  **Limitations.** Instance omission requires a feature pattern on an ordinary solid. Body and sheet omissions, arbitrary histories, copied bodies and composed multi-command groups are not qualified. Boss patterns are not supported; no substitute geometry is created.
+  **Limitations.** Instance omission requires a feature pattern on an ordinary solid. Body and sheet omissions, arbitrary histories, copied bodies and unsupported composite tool types are not qualified. Boss patterns are not supported; no substitute geometry is created.
 usage:
   - description: Repeat an applied hole directly without a feature context.
     code: |

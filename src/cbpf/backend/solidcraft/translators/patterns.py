@@ -8,6 +8,7 @@ from cbpf.backend.solidcraft.pattern_alignment import (
     native_grid_skips,
 )
 from cbpf.backend.solidcraft.pattern_sources import (
+    is_eligible_additive_group,
     is_eligible_additive_source,
     is_immediate_feature_pattern,
 )
@@ -34,12 +35,21 @@ def plan_pattern(
     if geometry.operation_ref is not None:
         _validate_operation_pattern(geometry)
     if geometry.operation_refs is not None:
-        for selected in geometry.feature_sources():
+        selected_sources = geometry.feature_sources()
+        for selected in selected_sources:
             applied = selected.geometry
             if (
                 isinstance(applied, BooleanIR)
                 and applied.operation == "join"
-                and not is_eligible_additive_source(geometry, selected)
+                and not (
+                    is_eligible_additive_source(geometry, selected)
+                    or (
+                        geometry.kind == "rectangular"
+                        and is_eligible_additive_group(
+                            geometry.source, selected, selected_sources
+                        )
+                    )
+                )
             ):
                 raise _unqualified_pattern()
     if parent != (0, 0, 0) or shape.position != (0, 0, 0):
@@ -47,7 +57,7 @@ def plan_pattern(
     source = context.realize(geometry.source, parent)
     feature_indices: tuple[int, ...] = ()
     if geometry.has_feature_source:
-        spans, feature_indices = resolve_feature_spans(
+        _, feature_indices = resolve_feature_spans(
             context,
             source,
             geometry.feature_sources(),
@@ -67,7 +77,7 @@ def plan_pattern(
             ):
                 raise _unqualified_pattern()
         if geometry.operation_refs is not None:
-            if any(len(span) != 1 for span in spans) or any(
+            if any(
                 context.step(index).tool is not None
                 or context.step(index).target is None
                 for index in feature_indices

@@ -3,7 +3,9 @@
 import math
 
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.operations.history import receiver_history
 from cbpf.ir.primitives3d import CylinderIR
+from cbpf.ir.primitives3d.hole import HoleIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import (
     BodyPatternIR,
@@ -65,4 +67,32 @@ def is_eligible_additive_source(pattern: BodyPatternIR, selected: ShapeIR) -> bo
         and tool.source.plane.owner is applied.left
     ):
         return True
+    return False
+
+
+def is_eligible_additive_group(
+    receiver: ShapeIR, selected: ShapeIR, sources: tuple[ShapeIR, ...]
+) -> bool:
+    """Admit a cylinder join followed by its explicitly selected cut group."""
+    geometry = selected.geometry
+    if (
+        not isinstance(geometry, BooleanIR)
+        or geometry.operation != "join"
+        or not isinstance(geometry.right.geometry, CylinderIR)
+    ):
+        return False
+    members = {id(node) for node in sources}
+    has_cut = False
+    for node in receiver_history(receiver):
+        if id(node) not in members:
+            return False
+        if node is selected:
+            return has_cut
+        applied = node.geometry
+        if isinstance(applied, HoleIR) or (
+            isinstance(applied, BooleanIR) and applied.operation == "cut"
+        ):
+            has_cut = True
+        elif not isinstance(applied, EdgeModifierIR):
+            return False
     return False
