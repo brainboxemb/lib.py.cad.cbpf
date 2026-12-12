@@ -21,11 +21,12 @@ and independent body boundaries.
 | Ready run 48965203919 | 1,483 unit, 475 source integration, 539 tooling, 622 SolidCraft cases passed; all five gates green |
 | DEV accepted source | 3d7975a7e50ab44f08b933ff93a07339d77d058c (owner-policy squash) |
 | Permanent run 48966125455 | Full primary passed, evidence published and archive job succeeded |
+| Extended run 48966708581 | Passed for accepted DEV revision |
 | Immutable snapshot | snapshot/step0141, af9f56bd286a4997775f085cc4df4a8cf34a59b1 |
 | Exact source/snapshot tree | 3f7954d8e7e3a64ff7ff4299408e4bb75d101589 |
 
-Extended and Pages results are separate; not asserted here. No stable
-promotion was requested.
+Pages publication is separate and not asserted here. No stable promotion
+was requested.
 
 ## Execution efficiency and follow-up
 
