@@ -66,3 +66,38 @@ The first matrix is characterization, not an acceptance gate for a
 changed contract. Existing rejection tests remain authoritative. The
 draft uses an explicit branch-local build request and must not be merged
 with diagnostic-only configuration or unreviewed expectations.
+
+## Headless observation — 0.61.0, 2026-12-12
+
+Focused CI [49019243810](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49019243810),
+head 16593d260cdfad6faeb084c6f62858205c205da2,
+artifact 16636295607, runtime image v0.3.14 pinned by ci.yml.
+All 13 research cases executed (4.18 s pytest; backend stage 4.7 s).
+Five positive checks passed; the other eight recorded behavior rather
+than asserting that it meets CBPF semantics.
+
+| Entry or operation | Direct SolidCraft result | Current CBPF contract |
+| --- | --- | --- |
+| Top, bottom, side face interiors | Correct analytic through-hole volumes | Same |
+| Target with touching neighbor | Only Plate changed; neighbor remains 24000 mm³ | Same |
+| Symbolic XYZ/diameter, save/reopen/edits | Correct edited volume and bore center (25,10) | Same |
+| Off surface, inside, 0.0001 mm above face | Refused; plate unchanged, no Hole feature | Same rejection, different error code |
+| Edge [0,20,10] | Accepted; 141.37166941154 mm³ removed, half of bore | Reject |
+| Corner [0,0,10] | Accepted; 70.68583470577 mm³ removed, quarter of bore | Reject |
+| Curved R10 cylinder side | Accepted; 559.05128701219 mm³ removed | Reject |
+| Existing d8 bore mouth, increase to d10 | Accepted; 282.74333882308 mm³ removed | Reject |
+| Existing d8 bore rim | Accepted; 164.20338858397 mm³ removed | Reject |
+
+All five newly accepted cases have no feature warning/error and retain a
+closed Plate. This is measured proof that direct delegation is not
+equivalent to the current inferred-direction contract. No duplicate
+check is necessary merely to reject the tested off-surface positions,
+preserve expressions or isolate the receiver. The strict edge/corner/
+planar-interior policy is a separate CBPF choice, not a SolidCraft
+failure. Removing the entire guard would change observable behavior
+and diagnostics. Do not silently make that change, even on Desktop only.
+
+Next compare same-version Desktop raw commands and review whether the
+strict policy remains desirable. If retained, find the smallest exact
+kernel-backed query that can distinguish the required boundary kinds
+on each supported transport. Treat Boss independently.
