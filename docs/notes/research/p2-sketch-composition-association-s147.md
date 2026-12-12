@@ -292,3 +292,45 @@ This is internal preparation only; it does not approve any new
 public Path2D constructor spelling, related profile extraction,
 pattern/transform support, or broader sheet-metal behavior. Start
 dependent code only after S150 permanent primary and archive.
+
+
+### Open major arcs and sheet contour consumption
+
+The approved S151 objective also relates to issue #138 (the Latch
+locking spring), where the open path includes a 262-degree return
+curl. Keep this as an independent library witness, not a catalog
+migration. A representative related open chain has numeric seeds near
+(43,-2), (56.85,-2), (58.35,-3.5), (58.35,-16.3),
+(56.41,-14.62), with through points (57.91,-2.44) and
+(55.54,-17.58). Its driving values are two straight lengths 13.85
+and 12.8, outer radii 1.5 and 1.7, signed sweeps -90 and -262,
+one initial horizontal constraint, and tangent relations at all
+three joints. Fix only the first vertex. The twelve planar freedoms
+are removed by 2 anchors, 1 orientation, 2 lengths, 4 arc dimensions
+and 3 tangent relations. The numeric seeds are not the verification
+oracle. Exact nominal endpoint (56.41340572836789,-14.61654428313933)
+and both centers must agree after solve; test a signed major sweep
+edit that stays on the clockwise branch and then restore/reopen.
+
+The current SheetExecutor already calls the shared SketchExecutor
+and binds the exact ordered returned open-chain curve IDs to the
+existing SheetFlangeCommand. No additional flange operation or
+extrusion fallback is needed. The pinned upstream
+[sheet contour tests](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sheet_tests.rs#L1076-L1110)
+verify a clockwise three-point arc as the outside surface by
+default, with inside radius equal to drawn radius minus thickness.
+They also distinguish rolls from sharp-corner bends. The
+[roll tests](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sheet_tests.rs#L1150-L1250)
+verify mid-thickness neutral development independent of the bend
+rule's K factor and refusal of nontangent arcs. Accordingly the
+representative 0.7-thick, 8.4-wide clockwise chain predicts two rolls,
+inside radii 0.8/1.0, no sharp bends, and neutral flat length
+34.629645340118 mm. The independent volume before any holes is
+203.622314599894 mm³. Verify material side, roll table, volume,
+curve membership and saved edits independently; do not infer the
+262-degree case is supported solely from the upstream 90-degree
+test. If the measured sheet witness exposes a separate engine limit,
+record it explicitly without relaxing the geometry criteria.
+
+This is a proposed generic open-path interaction case. No source
+changes to the catalog, public sheet API or production SCPF.
