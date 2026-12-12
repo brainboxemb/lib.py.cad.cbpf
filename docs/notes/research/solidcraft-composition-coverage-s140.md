@@ -125,3 +125,7 @@ The [pattern distance and extrusion extent review](p3-repeat-distance-extent-s14
 ## 8. P4 connected solid fillet review
 
 The [connected fillet coverage review](p4-connected-fillet-s145.md) distinguishes already measured direct edge groups, saved radius changes, named slot rims and repeated modifiers from the upstream three-round spherical corner and connected tangent-chain obligations. Existing tests select all twelve box edges and assert a closed body, but the explicit three-cylinder/one-sphere corner contract has not been mapped to an accepted CBPF test. A compact no-new-API witness is proposed with independent analytic volumes at radii 1, 2 and 3 mm. This is not a new implementation step or a report of a failing solid fillet.
+
+## 9. P4 sheet pockets and projection review
+
+The [sheet pocket and sketch projection review](p4-sheet-projection-s145.md) distinguishes already qualified physical sheet pockets, formed cuts, exact face attachments and shared construction planes from unverified rectangular pocket/flange and bend-crossing cases and the explicit projected-curve constraint authoring gap. It proposes independent volume, profile and association checks; no new API is authorized.
