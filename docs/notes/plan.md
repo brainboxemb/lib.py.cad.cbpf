@@ -11,11 +11,13 @@ Maintainer direction 2026-12-12: resolve the Remote/Desktop execution
 blocker before beginning P3 implementation. Existing catalog Bracket
 source must run unchanged on Linux and Windows Desktop and headless.
 SolidCraft 0.61.0 and 0.62.0 both reproduce the world-ray response mismatch.
-Coordinate the exact geometry-query contract with SolidCraft and Remote;
-retain topology, warnings, document targeting and the existing geometric
-acceptance criteria. Do not relabel viewport observations or relax Hole
-entry validation. Record the known limitation and the verified fix in
-CHANGELOG.md. No new modeling step number or runtime upgrade is assumed.
+Maintainer approved direct absolute Hole delegation to SolidCraft in both
+execution modes (Change 0420). Preserve target, expressions and feature
+checks; replace the former planar-interior-only policy with supported
+SolidCraft geometry. Keep exact shell-floor Boss checks and investigate
+that separate ray limitation. No response relabeling or mode-specific
+modeling semantics. Verify actual unchanged Bracket on Windows and Linux
+before closing #963. Update CHANGELOG. No runtime upgrade or new step.
 P3 remains the next modeling package after this priority is resolved.
 
 ## Current status — S153 accepted (2026-12-12)
