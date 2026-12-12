@@ -708,3 +708,36 @@ def test_projection_scope_and_reference_roles():
         constraint = SketchGeometricConstraintIR(kind, operands)
         with pytest.raises(ForgeError):
             constraint.validate(target)
+
+
+@pytest.mark.verifies("VER-SKPROJ-INTENT", id="TEST-SKPROJ-SCOPE")
+def test_projection_rejects_transformed_source_and_dimension_roles():
+    """Given: An authored source and a projected reference.
+    When: Transform the source or use projected geometry as driving geometry.
+    Then: Refuse those combinations at the neutral contract.
+    """
+    original = SketchIR("Source", Plane.XY, (Circle2DIR(10),))
+    source = ShapeIR(ExtrudeIR(original, 2))
+    reference = SketchReferenceIR("curve", 0)
+    for invalid in (
+        replace(source, position=(1, 0, 0)),
+        ShapeIR(ExtrudeIR(replace(original, offset=1), 2)),
+        ShapeIR(ExtrudeIR(original.entities[0], 2)),
+        ShapeIR(ExtrudeIR(SketchIR("Arc", Plane.XY, (_contour(),)), 2)),
+    ):
+        with pytest.raises(ForgeError):
+            SketchProjectionIR(invalid, reference)
+    with pytest.raises(ForgeError):
+        SketchLengthDimensionIR(ProjectedCurveReferenceIR(0), "radius", 2)
+    with pytest.raises(ForgeError):
+        SketchIR(
+            "Target",
+            Plane.XY,
+            (Circle2DIR(4),),
+            projections=(SketchProjectionIR(source, reference),),
+            dimensions=SketchDimensionsIR(
+                (0,),
+                (ProjectedCurveReferenceIR(0),),
+                (SketchLengthDimensionIR(reference, "radius", 2),),
+            ),
+        )

@@ -606,7 +606,12 @@ def test_projection_requires_exact_earlier_root():
     assert commands[0].projection_sources == ()
     assert commands[1].projection_sources == (0,)
     assert commands[1].target is None and commands[1].tool is None
-    for objects in ((target, source), (target,), (replace(source), target)):
+    for objects in (
+        (target, source),
+        (target,),
+        (replace(source), target),
+        (source, replace(target, position=(1, 0, 0))),
+    ):
         with pytest.raises(ForgeError):
             ShapeTranslator().plan_model(ModelIR(objects))
 
