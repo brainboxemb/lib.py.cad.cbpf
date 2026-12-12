@@ -4,9 +4,9 @@ title: "Geometry"
 
 ## Reference {#modeling-api}
 
-Step: **step0144** · Qualification: **passed**
+Step: **step0145** · Qualification: **passed**
 
-Source revision: `c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab`
+Source revision: `dc60c1e377a6232a618447763d9b7c47a75e6cda`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -256,7 +256,7 @@ Select edges for modeling operations such as fillet and chamfer. Use the constan
 
 **Adjacent geometry.** Use between, at_start and at_end for shared boundaries or directed segment endpoints. The examples below distinguish original profile segments, named operations, shell surfaces and joined bodies.
 
-**Named holes.** Name an applied through hole with feature and select its top rim using from_operation and Faces.TOP. The original rim can also be selected after a feature pattern if its exact geometry survives. Copies of the rim are not selected implicitly.
+**Named cuts.** Name an applied through hole or direct face-attached sketch cut with feature and select its top rim using from_operation and Faces.TOP. A slot cut selects its two straight and two semicircular upper edges, not the lower rim or unrelated openings. The original rim can also be selected after a feature pattern if its exact geometry survives. Copies of the rim are not selected implicitly.
 
 **Combining selections.** Use + to combine supported selectors for one operation. An edge selected more than once is used only once. Fixed coordinate-point lists cannot be combined this way.
 
