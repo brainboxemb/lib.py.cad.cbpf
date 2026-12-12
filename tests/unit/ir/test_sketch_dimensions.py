@@ -67,15 +67,22 @@ def test_typed_dimensions_keep_expression_and_units():
         },
     }
     assert [(p.name, p.unit) for p in resolve_parameters(sketch)] == [
-        ("radius", "mm"), ("turn", "deg")
+        ("radius", "mm"),
+        ("turn", "deg"),
     ]
     assert "dimensions" not in old.to_dict()
 
 
-@pytest.mark.parametrize("kind,value", [
-    ("length", 0), ("radius", -1), ("diameter", True),
-    ("radius", float("inf")), ("length", float("nan")),
-])
+@pytest.mark.parametrize(
+    "kind,value",
+    [
+        ("length", 0),
+        ("radius", -1),
+        ("diameter", True),
+        ("radius", float("inf")),
+        ("length", float("nan")),
+    ],
+)
 @pytest.mark.verifies("VER-SKDIM-INVALID", id="TEST-SKDIM-SIZE")
 def test_invalid_size(kind, value):
     """Given: A nonpositive, nonfinite or Boolean size.
@@ -108,12 +115,15 @@ def test_signed_sweep(value):
     assert dim.to_dict()["value"] == value
 
 
-@pytest.mark.parametrize("dimension", [
-    SketchLengthDimensionIR(SketchReferenceIR("curve", 0, 0), "length", 10),
-    SketchLengthDimensionIR(SketchReferenceIR("curve", 0, 1), "radius", 10),
-    SketchAngleDimensionIR(SketchReferenceIR("curve", 0, 1), "sweep", 90),
-    SketchAngleDimensionIR(SketchReferenceIR("curve", 0, 0), "angle", 90),
-])
+@pytest.mark.parametrize(
+    "dimension",
+    [
+        SketchLengthDimensionIR(SketchReferenceIR("curve", 0, 0), "length", 10),
+        SketchLengthDimensionIR(SketchReferenceIR("curve", 0, 1), "radius", 10),
+        SketchAngleDimensionIR(SketchReferenceIR("curve", 0, 1), "sweep", 90),
+        SketchAngleDimensionIR(SketchReferenceIR("curve", 0, 0), "angle", 90),
+    ],
+)
 @pytest.mark.verifies("VER-SKDIM-INVALID", id="TEST-SKDIM-OPERANDS")
 def test_curve_kind_mismatch(dimension):
     """Given: An arc/chord contour and an incompatible dimension.
@@ -121,9 +131,14 @@ def test_curve_kind_mismatch(dimension):
     Then: Reject the operand rather than infer an alternative dimension.
     """
     with pytest.raises(ForgeError, match="incompatible"):
-        SketchIR("Section", Plane.XY, (_contour(),), dimensions=SketchDimensionsIR(
-            (0,), (SketchReferenceIR("vertex", 0, 0),), (dimension,)
-        ))
+        SketchIR(
+            "Section",
+            Plane.XY,
+            (_contour(),),
+            dimensions=SketchDimensionsIR(
+                (0,), (SketchReferenceIR("vertex", 0, 0),), (dimension,)
+            ),
+        )
 
 
 @pytest.mark.verifies("VER-SKDIM-INVALID", id="TEST-SKDIM-DUPLICATE")
@@ -134,11 +149,19 @@ def test_radius_diameter_conflict():
     """
     ref = SketchReferenceIR("curve", 0)
     with pytest.raises(ForgeError, match="Duplicate"):
-        SketchIR("Circle", Plane.XY, (Circle2DIR(10),), dimensions=SketchDimensionsIR(
-            (0,), (SketchReferenceIR("center", 0),),
-            (SketchLengthDimensionIR(ref, "radius", 5),
-             SketchLengthDimensionIR(ref, "diameter", 10)),
-        ))
+        SketchIR(
+            "Circle",
+            Plane.XY,
+            (Circle2DIR(10),),
+            dimensions=SketchDimensionsIR(
+                (0,),
+                (SketchReferenceIR("center", 0),),
+                (
+                    SketchLengthDimensionIR(ref, "radius", 5),
+                    SketchLengthDimensionIR(ref, "diameter", 10),
+                ),
+            ),
+        )
 
 
 @pytest.mark.verifies("VER-SKDIM-SEEDS", id="TEST-SKDIM-SEEDS")
@@ -151,7 +174,8 @@ def test_symbolic_seed_is_not_discarded():
     circle = Circle2DIR(diameter)
     sketch = SketchIR("Legacy", Plane.XY, (circle,))
     relation = SketchDimensionsIR(
-        (0,), (SketchReferenceIR("center", 0),),
+        (0,),
+        (SketchReferenceIR("center", 0),),
         (SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "radius", 5),),
     )
     with pytest.raises(ForgeError, match="Symbolic geometry"):
@@ -168,11 +192,19 @@ def test_shared_length_angle_parameter_refused():
     """
     value = ParameterIR("quantity", LiteralIR(10))
     arc = SketchReferenceIR("curve", 0, 0)
-    sketch = SketchIR("Section", Plane.XY, (_contour(),), dimensions=SketchDimensionsIR(
-        (0,), (SketchReferenceIR("vertex", 0, 0),),
-        (SketchLengthDimensionIR(arc, "radius", value),
-         SketchAngleDimensionIR(arc, "sweep", value)),
-    ))
+    sketch = SketchIR(
+        "Section",
+        Plane.XY,
+        (_contour(),),
+        dimensions=SketchDimensionsIR(
+            (0,),
+            (SketchReferenceIR("vertex", 0, 0),),
+            (
+                SketchLengthDimensionIR(arc, "radius", value),
+                SketchAngleDimensionIR(arc, "sweep", value),
+            ),
+        ),
+    )
     with pytest.raises(ForgeError, match="requires"):
         resolve_parameters(sketch)
 
@@ -185,11 +217,20 @@ def test_open_line_dimensions():
     """
     chain = OpenChainIR(((2, 3), (12, 3)), (LineSegmentIR("line"),))
     target = SketchReferenceIR("curve", member=0)
-    sketch = SketchIR("Line", Plane.XY, (), open_chain=chain, dimensions=SketchDimensionsIR(
-        (None,), (SketchReferenceIR("vertex", member=0),),
-        (SketchLengthDimensionIR(target, "length", 20),
-         SketchAngleDimensionIR(target, "angle", 135)),
-    ))
+    sketch = SketchIR(
+        "Line",
+        Plane.XY,
+        (),
+        open_chain=chain,
+        dimensions=SketchDimensionsIR(
+            (None,),
+            (SketchReferenceIR("vertex", member=0),),
+            (
+                SketchLengthDimensionIR(target, "length", 20),
+                SketchAngleDimensionIR(target, "angle", 135),
+            ),
+        ),
+    )
     assert sketch.to_dict()["open_chain"] == chain.to_dict()
     assert sketch.to_dict()["dimensions"]["seed_sources"] == [None]
 
@@ -202,7 +243,13 @@ def test_explicit_seed_selection(seeds):
     Then: Reject implicit or malformed source selection.
     """
     with pytest.raises(ForgeError, match="numeric seed"):
-        SketchIR("Circle", Plane.XY, (Circle2DIR(10),), dimensions=SketchDimensionsIR(
-            seeds, (SketchReferenceIR("center", 0),),
-            (SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "radius", 5),),
-        ))
+        SketchIR(
+            "Circle",
+            Plane.XY,
+            (Circle2DIR(10),),
+            dimensions=SketchDimensionsIR(
+                seeds,
+                (SketchReferenceIR("center", 0),),
+                (SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "radius", 5),),
+            ),
+        )

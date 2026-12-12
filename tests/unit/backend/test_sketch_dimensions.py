@@ -30,12 +30,16 @@ def _circles():
     second = Circle2DIR(10, (30, 40))
     parameter = ParameterIR("radius", LiteralIR(7), "mm")
     return SketchIR(
-        "Circles", Plane.XY, (first, second),
+        "Circles",
+        Plane.XY,
+        (first, second),
         dimensions=SketchDimensionsIR(
             (0, 1),
             (SketchReferenceIR("center", 0), SketchReferenceIR("center", 1)),
             (
-                SketchLengthDimensionIR(SketchReferenceIR("curve", 1), "radius", parameter),
+                SketchLengthDimensionIR(
+                    SketchReferenceIR("curve", 1), "radius", parameter
+                ),
                 SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "diameter", 10),
             ),
         ),
@@ -56,20 +60,35 @@ def test_observed_curve_binding():
     assert [command.to_dict() for command in commands] == [
         {
             "command": "sketch.dimension",
-            "params": {"entities": ["opaqueB"], "type": "radius", "value": "radius",
-                       "scale_sketch": False},
+            "params": {
+                "entities": ["opaqueB"],
+                "type": "radius",
+                "value": "radius",
+                "scale_sketch": False,
+            },
         },
         {
             "command": "sketch.dimension",
-            "params": {"entities": ["opaqueA"], "type": "diameter", "value": 10,
-                       "scale_sketch": False},
+            "params": {
+                "entities": ["opaqueA"],
+                "type": "diameter",
+                "value": 10,
+                "scale_sketch": False,
+            },
         },
     ]
 
 
-@pytest.mark.parametrize("boundaries", [
-    [], [["a"]], [["a"], ["a"]], [[""], ["b"]], [["a", "x"], ["b"]],
-])
+@pytest.mark.parametrize(
+    "boundaries",
+    [
+        [],
+        [["a"]],
+        [["a"], ["a"]],
+        [[""], ["b"]],
+        [["a", "x"], ["b"]],
+    ],
+)
 @pytest.mark.verifies("VER-SKDIM-BIND", id="TEST-SKDIM-BIND-INVALID")
 def test_missing_or_reused_curves(boundaries):
     """Given: Missing, malformed or reused observed identities.
@@ -80,15 +99,24 @@ def test_missing_or_reused_curves(boundaries):
         bind_dimensions(_circles(), boundaries)
 
 
-@pytest.mark.parametrize("change", [
-    {"param": None}, {"param": ""},
-    {"expression": "7 mm"}, {"unit": "deg"}, {"type": "LinearDimension"},
-    {"measured": 5}, {"measured": True}, {"measured": float("nan")},
-    {"driven": True}, {"redundant": True},
-    {"sketch": {"solved": False, "dof": 0}},
-    {"sketch": {"solved": True, "dof": -1}},
-    {"sketch": {"solved": True, "dof": False}},
-])
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"param": None},
+        {"param": ""},
+        {"expression": "7 mm"},
+        {"unit": "deg"},
+        {"type": "LinearDimension"},
+        {"measured": 5},
+        {"measured": True},
+        {"measured": float("nan")},
+        {"driven": True},
+        {"redundant": True},
+        {"sketch": {"solved": False, "dof": 0}},
+        {"sketch": {"solved": True, "dof": -1}},
+        {"sketch": {"solved": True, "dof": False}},
+    ],
+)
 @pytest.mark.verifies("VER-SKDIM-BIND", id="TEST-SKDIM-BIND-RESPONSE")
 def test_bad_driving_reply(change):
     """Given: A requested parameter-driven radius and a contradictory engine reply.
@@ -99,8 +127,12 @@ def test_bad_driving_reply(change):
     _, commands = bind_dimensions(sketch, [["a"], ["b"]])
     dim = sketch.dimensions.dimensions[0]
     reply = {
-        "param": "d17", "expression": "radius", "type": "RadialDimension",
-        "measured": 7, "unit": "mm", "sketch": {"solved": True, "dof": 1},
+        "param": "d17",
+        "expression": "radius",
+        "type": "RadialDimension",
+        "measured": 7,
+        "unit": "mm",
+        "sketch": {"solved": True, "dof": 1},
     }
     assert verify_dimension(dim, commands[0], reply) == "d17"
     with pytest.raises(ForgeError):
@@ -114,20 +146,25 @@ def test_seed_inference_is_disabled_only_when_explicitly_requested():
     Then: Only the related seed suppresses inferred line constraints.
     """
     path = ContourIR(
-        (ContourVertexIR((2, 3), "a"), ContourVertexIR((12, 3), "b"),
-         ContourVertexIR((12, 13), "c")),
+        (
+            ContourVertexIR((2, 3), "a"),
+            ContourVertexIR((12, 3), "b"),
+            ContourVertexIR((12, 13), "c"),
+        ),
         (LineSegmentIR("floor"), LineSegmentIR("side"), LineSegmentIR("diagonal")),
     )
     old = SketchIR("Profile", Plane.XY, (path,))
-    sketch = replace(old, dimensions=SketchDimensionsIR(
-        (0,), (SketchReferenceIR("vertex", 0, 0),),
-        (SketchAngleDimensionIR(SketchReferenceIR("curve", 0, 0), "angle", 0),),
-    ))
+    sketch = replace(
+        old,
+        dimensions=SketchDimensionsIR(
+            (0,),
+            (SketchReferenceIR("vertex", 0, 0),),
+            (SketchAngleDimensionIR(SketchReferenceIR("curve", 0, 0), "angle", 0),),
+        ),
+    )
     previous = SketchTranslator().translate(old)[1].to_dict()
     related = SketchTranslator().translate(sketch)[1].to_dict()
-    assert related == {
-        **previous, "params": {**previous["params"], "infer": False}
-    }
+    assert related == {**previous, "params": {**previous["params"], "infer": False}}
     anchors, commands = bind_dimensions(sketch, [["alpha", "beta", "gamma"]])
     assert anchors.points == ("alpha.start",)
     assert commands[0].curve == "alpha"

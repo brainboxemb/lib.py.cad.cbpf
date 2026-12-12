@@ -201,7 +201,9 @@ class SketchIR:
         if self.dimensions is not None:
             if not isinstance(self.dimensions, SketchDimensionsIR):
                 raise ForgeError(
-                    "INVALID_SKETCH_DIMENSION", "Expected typed dimensions.", "model_definition"
+                    "INVALID_SKETCH_DIMENSION",
+                    "Expected typed dimensions.",
+                    "model_definition",
                 )
             self.dimensions.validate(self)
 

@@ -99,7 +99,9 @@ class SketchDimensionsIR:
         ):
             raise _invalid("Related sketch requires an unpatterned standard plane.")
         expected = (
-            (None,) if sketch.open_chain is not None else tuple(range(len(sketch.entities)))
+            (None,)
+            if sketch.open_chain is not None
+            else tuple(range(len(sketch.entities)))
         )
         if (
             not isinstance(self.seed_sources, tuple)
@@ -139,16 +141,27 @@ class SketchDimensionsIR:
             else:
                 curve = source
             if (
-                dimension.kind in ("length", "angle")
-                and not isinstance(curve, LineSegmentIR)
-            ) or (
-                dimension.kind in ("radius", "diameter")
-                and not isinstance(curve, (Circle2DIR, ArcThroughSegmentIR))
-            ) or (
-                dimension.kind == "sweep" and not isinstance(curve, ArcThroughSegmentIR)
+                (
+                    dimension.kind in ("length", "angle")
+                    and not isinstance(curve, LineSegmentIR)
+                )
+                or (
+                    dimension.kind in ("radius", "diameter")
+                    and not isinstance(curve, (Circle2DIR, ArcThroughSegmentIR))
+                )
+                or (
+                    dimension.kind == "sweep"
+                    and not isinstance(curve, ArcThroughSegmentIR)
+                )
             ):
-                raise _invalid("Dimension kind is incompatible with its authored curve.")
-            kind = "circular_size" if dimension.kind in ("radius", "diameter") else dimension.kind
+                raise _invalid(
+                    "Dimension kind is incompatible with its authored curve."
+                )
+            kind = (
+                "circular_size"
+                if dimension.kind in ("radius", "diameter")
+                else dimension.kind
+            )
             key = (dimension.target, kind)
             if key in seen:
                 raise _invalid("Duplicate or conflicting driving dimensions.")

@@ -29,7 +29,9 @@ def bind_dimensions(
         raise _invalid("Missing observed dimension source.")
     seen: set[str] = set()
     for source, boundary in zip(sources, boundaries, strict=True):
-        expected = len(source.segments) if isinstance(source, (ContourIR, OpenChainIR)) else 1
+        expected = (
+            len(source.segments) if isinstance(source, (ContourIR, OpenChainIR)) else 1
+        )
         if (
             len(boundary) != expected
             or not all(isinstance(item, str) and item for item in boundary)
@@ -58,7 +60,9 @@ def bind_dimensions(
 
 
 def verify_dimension(
-    dimension: SketchDimensionIR, command: SketchDimensionCommand, result: dict[str, Any]
+    dimension: SketchDimensionIR,
+    command: SketchDimensionCommand,
+    result: dict[str, Any],
 ) -> str:
     """Require a solved driving value, unit, kind and preserved expression."""
     unit = "deg" if isinstance(dimension, SketchAngleDimensionIR) else "mm"
