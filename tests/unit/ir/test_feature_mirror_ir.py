@@ -4,7 +4,13 @@ import pytest
 
 from cbpf.ir import BoxIR, ShapeIR
 from cbpf.ir.operations.history import Continuity, Relation, lineage_of
-from cbpf.ir.shape import BodyCopyIR, BodyPatternIR, BooleanIR, EdgeModifierIR, FeatureMirrorIR
+from cbpf.ir.shape import (
+    BodyCopyIR,
+    BodyPatternIR,
+    BooleanIR,
+    EdgeModifierIR,
+    FeatureMirrorIR,
+)
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges, Plane
 
@@ -20,6 +26,7 @@ def _receiver():
 
 
 @pytest.mark.parametrize("refs", [(0, 1), (1, 0)])
+@pytest.mark.verifies("VER-FMIRROR-IR", id="TEST-FMIRROR-IR")
 def test_feature_mirror_ir_normalizes_exact_operations(refs):
     """Given: A cut and chamfer on one receiver.
     When: Construct the IR using offsets in either order.
@@ -47,6 +54,7 @@ def test_feature_mirror_ir_normalizes_exact_operations(refs):
 
 
 @pytest.mark.parametrize("refs", [(), (0, 0), (True,), (-1,), (2,), (0.0,), [0]])
+@pytest.mark.verifies("VER-FMIRROR-IR-INVALID", id="TEST-FMIRROR-IR-INVALID")
 def test_feature_mirror_ir_rejects_malformed_refs(refs):
     """Given: Two applied receiver operations.
     When: Construct a mirror with malformed or unavailable offsets.

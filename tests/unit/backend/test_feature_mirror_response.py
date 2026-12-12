@@ -16,6 +16,7 @@ from cbpf.shared.geometry import Plane
 @pytest.mark.parametrize(
     "fault", [None, "created", "removed", "foreign", "unchanged", "feature-id"]
 )
+@pytest.mark.verifies("VER-FMIRROR-RESPONSE", id="TEST-FMIRROR-RESPONSE")
 def test_direct_cut_mirror_uses_observed_feature_identity(fault):
     """Given: A direct cylindrical cut and controlled SolidCraft replies.
     When: Mirror that cut across YZ through the existing scripted connector.

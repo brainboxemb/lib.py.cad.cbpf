@@ -19,6 +19,7 @@ def _seed(modifier="chamfer"):
 
 @pytest.mark.parametrize("modifier", ["chamfer", "fillet"])
 @pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.verifies("VER-FMIRROR-SOURCE", id="TEST-FMIRROR-SOURCE")
 def test_direct_mirror_preserves_exact_operation_group(modifier, reverse):
     """Given: A cut and dependent upper rim modification.
     When: Mirror both in either authored selection order.
@@ -49,6 +50,7 @@ def test_direct_mirror_preserves_exact_operation_group(modifier, reverse):
 
 
 @pytest.mark.parametrize("selector", ["operand", "result", "named"])
+@pytest.mark.verifies("VER-FMIRROR-NAMED", id="TEST-FMIRROR-NAMED")
 def test_direct_mirror_selects_one_exact_earlier_cut(selector):
     """Given: A named hole followed by an upper chamfer.
     When: Select only the earlier hole by any of three identities.
@@ -93,6 +95,7 @@ def test_feature_mirror_preserves_receiver_origin_and_name():
 
 
 @pytest.mark.parametrize("case", ["empty", "alias", "unapplied", "conflict"])
+@pytest.mark.verifies("VER-FMIRROR-INVALID", id="TEST-FMIRROR-INVALID")
 def test_invalid_mirror_selection_preserves_roots(case):
     """Given: A named cut and dependent chamfer.
     When: Select invalid or conflicting sources.
