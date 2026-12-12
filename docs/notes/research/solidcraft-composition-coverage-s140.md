@@ -176,3 +176,9 @@ identifies detached profile extraction and seed-driven datum extents as
 specific relation-loss risks in current source paths. It proposes owner
 identity, transform/repetition ordering, associative references and six
 integrated acceptance families without changing existing contracts.
+
+S147 permanent primary 48987547239, Extended 48988217324 and immutable
+`snapshot/step0147` at `5f94f6a5` passed. The snapshot tree equals the
+accepted and tested source tree. Closeout #961 is integrated. The formal
+[S148 Change 0414 design review](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/962)
+is proposed; public/internal scope and syntax review precede implementation.
