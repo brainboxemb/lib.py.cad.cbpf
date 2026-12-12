@@ -69,3 +69,21 @@ pitch, feature order and all owner boundaries; it is not permission to
 rewrite every Boolean pattern as a feature pattern. Test the direct
 applied alternative separately and compare against this witness. Keep
 the general body-set/participant contract distinct.
+
+## Applied-feature alternative — measured comparison
+
+Focused run 49026508003 at 75341c793890ad9365b11cbacfe02ed8b51d6d88:
+4 CAD tests passed, including both independent-tool diagnostics and both
+existing applied-feature alternatives. For join and cut, the latter
+retain one closed Plate with no extra body through count 3→4→2→1→3,
+pitch and height edits, saved reopen and restoration. Independent volume,
+axis positions and bounds all pass. Command evidence contains the exact
+applied cylinder feature and one feature pattern, no separate Combine.
+The diagnostic uses the existing operation reference for join and legacy
+cut source step for cut; no public behavior or selector was changed.
+Earlier attempts failed during selector validation, not CAD execution.
+
+This supports investigation of a narrowly equivalent lowering for one
+unshared tool and one receiver. It does not prove equivalence for a
+station that ceases to intersect the receiver, for an attached annular
+profile, or for shared tool sets or arbitrary multi-body ownership.
