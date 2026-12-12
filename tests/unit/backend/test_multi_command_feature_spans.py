@@ -1,0 +1,105 @@
+"""Test-first logical operation span contracts for Change 0410.
+
+These cases define S144 target behavior; they are not passing S143 tests.
+"""
+
+import pytest
+
+from cbpf.backend.solidcraft.commands.mirror import FeatureMirrorCommand
+from cbpf.backend.solidcraft.commands.pattern import PatternCommand
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir.primitives3d import BoxIR, CylinderIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, FeatureMirrorIR, ShapeIR
+from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
+from cbpf.shared.geometry import Edges, Plane
+
+
+@pytest.mark.parametrize("kind", ["linear", "rectangular", "circular", "path", "mirror"])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_composite_cut_and_modifier_preserve_complete_span(kind, reverse):
+    """Given: A logical two-cutter operation and one dependent modifier.
+    When: Repeat both logical sources in either order.
+    Then: Bind the three actual commands in timeline order on one receiver.
+    """
+    base = ShapeIR(BoxIR(120, 100, 10))
+    a = ShapeIR(CylinderIR(6, 20), position=(15, 15, 0))
+    b = ShapeIR(CylinderIR(4, 20), position=(25, 15, 0))
+    tool = ShapeIR(BooleanIR(a, b, "join"))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    bevel = ShapeIR(
+        EdgeModifierIR(
+            cut, 0.5, Edges("points", points=((18, 15, 5),)), kind="chamfer"
+        )
+    )
+    refs = (0, 1) if reverse else (1, 0)
+    if kind == "mirror":
+        intent = FeatureMirrorIR(bevel, Plane.YZ, refs)
+    else:
+        counts = (2,)
+        spacing = (20,)
+        args = {"operation_refs": refs}
+        if kind == "rectangular":
+            counts = (2, 2)
+            spacing = (20, 20)
+            args.update(
+                direction2=(0, 1, 0),
+                alignment=("start", "start"),
+                reversed=(False, False),
+            )
+        elif kind == "circular":
+            spacing = ()
+        elif kind == "path":
+            points = ((0, 0), (20, 0), (20, 20), (0, 20))
+            args["path"] = SketchIR(
+                "Guide",
+                Plane.XY,
+                (
+                    ContourIR(
+                        tuple(ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)),
+                        tuple(LineSegmentIR(f"s{i}") for i in range(4)),
+                    ),
+                ),
+            )
+        direction = (0, 0, 1) if kind == "circular" else (1, 0, 0)
+        intent = BodyPatternIR(bevel, kind, counts, spacing, direction, **args)
+    plan = ShapeTranslator().translate_shape(ShapeIR(intent))
+    assert len(plan) == 5
+    assert tuple(step.target for step in plan[1:]) == (0, 1, 2, 3)
+    assert all(step.tool is None for step in plan)
+    assert all(step.pattern_source for step in plan[1:4])
+    assert isinstance(plan[-1].command, (PatternCommand, FeatureMirrorCommand))
+    assert plan[-1].command.feature_sources == (1, 2, 3)
+
+
+@pytest.mark.parametrize("kind", ["rectangular", "mirror"])
+def test_dependent_additive_group_preserves_join_cut_modifier(kind):
+    """Given: A raised boss, through cut and rim chamfer on one receiver.
+    When: Repeat the entire dependent group.
+    Then: Bind the exact join, cut and modifier, without independent tool bodies.
+    """
+    base = ShapeIR(BoxIR(120, 100, 10))
+    boss = ShapeIR(CylinderIR(12, 6), position=(20, 15, 7))
+    raised = ShapeIR(BooleanIR(base, boss, "join"))
+    cutter = ShapeIR(CylinderIR(4, 30), position=(20, 15, 0))
+    drilled = ShapeIR(BooleanIR(raised, cutter, "cut"))
+    bevel = ShapeIR(
+        EdgeModifierIR(
+            drilled, 0.5, Edges("points", points=((22, 15, 10),)), kind="chamfer"
+        )
+    )
+    intent = (
+        FeatureMirrorIR(bevel, Plane.YZ, (2, 1, 0))
+        if kind == "mirror"
+        else BodyPatternIR(
+            bevel, "rectangular", (2, 1), (20, 20), (1, 0, 0),
+            direction2=(0, 1, 0), alignment=("start", "start"),
+            reversed=(False, False), operation_refs=(2, 1, 0),
+        )
+    )
+    plan = ShapeTranslator().translate_shape(ShapeIR(intent))
+    assert len(plan) == 5
+    assert tuple(step.target for step in plan[1:]) == (0, 1, 2, 3)
+    assert all(step.tool is None for step in plan)
+    assert plan[1].command.operation == "join"
+    assert plan[2].command.operation == "cut"
+    assert plan[-1].command.feature_sources == (1, 2, 3)
