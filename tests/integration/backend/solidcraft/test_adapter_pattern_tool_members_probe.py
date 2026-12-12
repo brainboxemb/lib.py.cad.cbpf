@@ -147,7 +147,7 @@ def test_applied_pattern_alternative(cut, native_case, native_session, native_qu
             applied, "rectangular", (count, 1), (pitch, 20),
             (1, 0, 0), direction2=(0, 1, 0),
             alignment=("start", "start"), reversed=(False, False),
-            source_step=0,
+            operation_ref=0,
         )
     )
     observations = []
