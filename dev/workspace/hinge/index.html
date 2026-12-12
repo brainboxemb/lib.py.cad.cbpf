@@ -18,8 +18,8 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;anchors&#34;: { &#34;hinge_axis&#34;: { &#34;origin&#34;: [ 0, 33, 4 ], &#34;x&#34;: [ 0, 0, -1 ], &#34;z&#34;: [ -1, 0, 0 ] } }, &#34;name&#34;: &#34;HingeLeaf&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 3, &#34;length&#34;: 40, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 30 }, &#34;position&#34;: [ 20, 15, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;anchor&#34;: &#34;left&#34;, &#34;geometry&#34;: { &#34;axis&#34;: &#34;X&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 40, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 33, 4 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;occurrence_name&#34;: &#34;LeafA&#34;, &#34;type&#34;: &#34;component&#34; }, { &#34;anchors&#34;: { &#34;hinge_axis&#34;: { &#34;origin&#34;: [ 0, 33, 4 ], &#34;x&#34;: [ 0, 0, -1 ], &#34;z&#34;: [ -1, 0, 0 ] } }, &#34;name&#34;: &#34;HingeLeaf&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 3, &#34;length&#34;: 40, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 30 }, &#34;position&#34;: [ 20, 15, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;anchor&#34;: &#34;left&#34;, &#34;geometry&#34;: { &#34;axis&#34;: &#34;X&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 40, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 33, 4 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;occurrence_name&#34;: &#34;LeafB&#34;, &#34;type&#34;: &#34;component&#34; }, { &#34;child&#34;: 1, &#34;child_anchor&#34;: &#34;hinge_axis&#34;, &#34;flip&#34;: false, &#34;kind&#34;: &#34;revolute&#34;, &#34;limits&#34;: [ 0, 180 ], &#34;name&#34;: &#34;Hinge&#34;, &#34;parent&#34;: 0, &#34;parent_anchor&#34;: &#34;hinge_axis&#34;, &#34;type&#34;: &#34;joint&#34;, &#34;value&#34;: 60 } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 5576.406766230663 Min: [0,0,0]
 Max: [40.00000000000001,37,8] Body1 true 5576.406766230663 Min: [-40.00000000000001,29.000000000000004,-26.578838324886473]
-Max: [0,48.633974596215566,8.000000000000004] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40.00000000000001, 37, 8 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 5576.406766230663 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 0, 48.633974596215566, 8.000000000000004 ], &#34;minimum&#34;: [ -40.00000000000001, 29.000000000000004, -26.578838324886473 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 5576.406766230663 } ], &#34;execution_id&#34;: &#34;98b03aca-1a0e-4bbe-85e5-e0bdfc979d53&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native session trace Reopened and restored model Saved-edit trace Qualification context step0145 · passed
-Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda
+Max: [0,48.633974596215566,8.000000000000004] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40.00000000000001, 37, 8 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 5576.406766230663 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 0, 48.633974596215566, 8.000000000000004 ], &#34;minimum&#34;: [ -40.00000000000001, 29.000000000000004, -26.578838324886473 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 5576.406766230663 } ], &#34;execution_id&#34;: &#34;11fe60f7-5a71-4c61-bd6c-0b3a1983e8ce&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native session trace Reopened and restored model Saved-edit trace Qualification context step0148 · passed
+Source revision: 4d7e994ee098ea086ba3751521c17af0a9647dcb
 Related record Overview API Reference attach Attach to a stationary sibling with a persistent revolute joint.
 component.attach(target, *, parent, child, kind, value=0, limits=None, flip=False, name=&#39;Revolute&#39;)
 Create a mechanical joint between two completed sibling occurrences. The target stays stationary during attachment and the receiving occurrence is the moving member. Specify kind=&#34;revolute&#34; explicitly; this is the only supported joint type. **Joint frames.** Supply fixed AnchorFrame values in the local coordinate systems of the two components, or names of frames provided by their anchors() methods. Parent identifies the stationary frame; child identifies the moving frame. **Angle and limits.** Value is the initial angle in degrees. Optional limits specify the minimum and maximum permitted angles. Flip reverses the mating orientation. The joint name must be unique within its owner. Unlike align and on, attach creates a persistent revolute joint in SolidCraft. Joint chains, copying attached assemblies, parameter-dependent frames, topology references and explicitly placed moving members are not supported. Parameters target · Component | Occurrence Stationary sibling occurrence. parent · str | AnchorFrame Target component-local frame. child · str | AnchorFrame Moving component-local frame. kind · str Joint type; use revolute. value · float Initial angle in degrees. limits · tuple[float, float] | None Optional minimum and maximum angles in degrees. flip · bool Reverse the mating orientation. name · str Unique joint name. Full API Reference
@@ -4565,6 +4565,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
   
     
   
+    
+  
+    
+  
   
     
     
@@ -5204,7 +5208,7 @@ model = leaf_a &#43; leaf_b
       &#34;volume_mm3&#34;: 5576.406766230663
     }
   ],
-  &#34;execution_id&#34;: &#34;98b03aca-1a0e-4bbe-85e5-e0bdfc979d53&#34;,
+  &#34;execution_id&#34;: &#34;11fe60f7-5a71-4c61-bd6c-0b3a1983e8ce&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5214,8 +5218,8 @@ model = leaf_a &#43; leaf_b
     Execution evidenceGeometry verificationIRNative session traceReopened and restored modelSaved-edit trace
   
   Qualification context
-  step0145 · passed
-  Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda
+  step0148 · passed
+  Source revision: 4d7e994ee098ea086ba3751521c17af0a9647dcb
   
   
 
@@ -5797,6 +5801,18 @@ Unlike align and on, attach creates a persistent revolute joint in SolidCraft. J
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -5804,6 +5820,18 @@ Unlike align and on, attach creates a persistent revolute joint in SolidCraft. J
                 
               
             
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
               
                 
               
@@ -6391,6 +6419,18 @@ Unlike align and on, attach creates a persistent revolute joint in SolidCraft. J
       
         
       
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -6398,6 +6438,18 @@ Unlike align and on, attach creates a persistent revolute joint in SolidCraft. J
         
       
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
       
         
       
@@ -6469,8 +6521,8 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;anchors&#34;: { &#34;hinge_axis&#34;: { &#34;origin&#34;: [ 0, 33, 4 ], &#34;x&#34;: [ 0, 0, -1 ], &#34;z&#34;: [ -1, 0, 0 ] } }, &#34;name&#34;: &#34;HingeLeaf&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 3, &#34;length&#34;: 40, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 30 }, &#34;position&#34;: [ 20, 15, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;anchor&#34;: &#34;left&#34;, &#34;geometry&#34;: { &#34;axis&#34;: &#34;X&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 40, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 33, 4 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;occurrence_name&#34;: &#34;LeafA&#34;, &#34;type&#34;: &#34;component&#34; }, { &#34;anchors&#34;: { &#34;hinge_axis&#34;: { &#34;origin&#34;: [ 0, 33, 4 ], &#34;x&#34;: [ 0, 0, -1 ], &#34;z&#34;: [ -1, 0, 0 ] } }, &#34;name&#34;: &#34;HingeLeaf&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 3, &#34;length&#34;: 40, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 30 }, &#34;position&#34;: [ 20, 15, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;anchor&#34;: &#34;left&#34;, &#34;geometry&#34;: { &#34;axis&#34;: &#34;X&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 40, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 33, 4 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;occurrence_name&#34;: &#34;LeafB&#34;, &#34;type&#34;: &#34;component&#34; }, { &#34;child&#34;: 1, &#34;child_anchor&#34;: &#34;hinge_axis&#34;, &#34;flip&#34;: false, &#34;kind&#34;: &#34;revolute&#34;, &#34;limits&#34;: [ 0, 180 ], &#34;name&#34;: &#34;Hinge&#34;, &#34;parent&#34;: 0, &#34;parent_anchor&#34;: &#34;hinge_axis&#34;, &#34;type&#34;: &#34;joint&#34;, &#34;value&#34;: 60 } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 5576.406766230663 Min: [0,0,0]
 Max: [40.00000000000001,37,8] Body1 true 5576.406766230663 Min: [-40.00000000000001,29.000000000000004,-26.578838324886473]
-Max: [0,48.633974596215566,8.000000000000004] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40.00000000000001, 37, 8 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 5576.406766230663 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 0, 48.633974596215566, 8.000000000000004 ], &#34;minimum&#34;: [ -40.00000000000001, 29.000000000000004, -26.578838324886473 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 5576.406766230663 } ], &#34;execution_id&#34;: &#34;98b03aca-1a0e-4bbe-85e5-e0bdfc979d53&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native session trace Reopened and restored model Saved-edit trace Qualification context step0145 · passed
-Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda
+Max: [0,48.633974596215566,8.000000000000004] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40.00000000000001, 37, 8 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 5576.406766230663 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 0, 48.633974596215566, 8.000000000000004 ], &#34;minimum&#34;: [ -40.00000000000001, 29.000000000000004, -26.578838324886473 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 5576.406766230663 } ], &#34;execution_id&#34;: &#34;11fe60f7-5a71-4c61-bd6c-0b3a1983e8ce&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native session trace Reopened and restored model Saved-edit trace Qualification context step0148 · passed
+Source revision: 4d7e994ee098ea086ba3751521c17af0a9647dcb
 Related record Overview API Reference attach Attach to a stationary sibling with a persistent revolute joint.
 component.attach(target, *, parent, child, kind, value=0, limits=None, flip=False, name=&#39;Revolute&#39;)
 Create a mechanical joint between two completed sibling occurrences. The target stays stationary during attachment and the receiving occurrence is the moving member. Specify kind=&#34;revolute&#34; explicitly; this is the only supported joint type. **Joint frames.** Supply fixed AnchorFrame values in the local coordinate systems of the two components, or names of frames provided by their anchors() methods. Parent identifies the stationary frame; child identifies the moving frame. **Angle and limits.** Value is the initial angle in degrees. Optional limits specify the minimum and maximum permitted angles. Flip reverses the mating orientation. The joint name must be unique within its owner. Unlike align and on, attach creates a persistent revolute joint in SolidCraft. Joint chains, copying attached assemblies, parameter-dependent frames, topology references and explicitly placed moving members are not supported. Parameters target · Component | Occurrence Stationary sibling occurrence. parent · str | AnchorFrame Target component-local frame. child · str | AnchorFrame Moving component-local frame. kind · str Joint type; use revolute. value · float Initial angle in degrees. limits · tuple[float, float] | None Optional minimum and maximum angles in degrees. flip · bool Reverse the mating orientation. name · str Unique joint name. Full API Reference
@@ -6497,8 +6549,8 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;anchors&#34;: { &#34;hinge_axis&#34;: { &#34;origin&#34;: [ 0, 33, 4 ], &#34;x&#34;: [ 0, 0, -1 ], &#34;z&#34;: [ -1, 0, 0 ] } }, &#34;name&#34;: &#34;HingeLeaf&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 3, &#34;length&#34;: 40, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 30 }, &#34;position&#34;: [ 20, 15, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;anchor&#34;: &#34;left&#34;, &#34;geometry&#34;: { &#34;axis&#34;: &#34;X&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 40, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 33, 4 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;occurrence_name&#34;: &#34;LeafA&#34;, &#34;type&#34;: &#34;component&#34; }, { &#34;anchors&#34;: { &#34;hinge_axis&#34;: { &#34;origin&#34;: [ 0, 33, 4 ], &#34;x&#34;: [ 0, 0, -1 ], &#34;z&#34;: [ -1, 0, 0 ] } }, &#34;name&#34;: &#34;HingeLeaf&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 3, &#34;length&#34;: 40, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 30 }, &#34;position&#34;: [ 20, 15, 0 ] }, &#34;operation&#34;: &#34;join&#34;, &#34;right&#34;: { &#34;anchor&#34;: &#34;left&#34;, &#34;geometry&#34;: { &#34;axis&#34;: &#34;X&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 40, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 0, 33, 4 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;occurrence_name&#34;: &#34;LeafB&#34;, &#34;type&#34;: &#34;component&#34; }, { &#34;child&#34;: 1, &#34;child_anchor&#34;: &#34;hinge_axis&#34;, &#34;flip&#34;: false, &#34;kind&#34;: &#34;revolute&#34;, &#34;limits&#34;: [ 0, 180 ], &#34;name&#34;: &#34;Hinge&#34;, &#34;parent&#34;: 0, &#34;parent_anchor&#34;: &#34;hinge_axis&#34;, &#34;type&#34;: &#34;joint&#34;, &#34;value&#34;: 60 } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 5576.406766230663 Min: [0,0,0]
 Max: [40.00000000000001,37,8] Body1 true 5576.406766230663 Min: [-40.00000000000001,29.000000000000004,-26.578838324886473]
-Max: [0,48.633974596215566,8.000000000000004] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40.00000000000001, 37, 8 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 5576.406766230663 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 0, 48.633974596215566, 8.000000000000004 ], &#34;minimum&#34;: [ -40.00000000000001, 29.000000000000004, -26.578838324886473 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 5576.406766230663 } ], &#34;execution_id&#34;: &#34;98b03aca-1a0e-4bbe-85e5-e0bdfc979d53&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native session trace Reopened and restored model Saved-edit trace Qualification context step0145 · passed
-Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda
+Max: [0,48.633974596215566,8.000000000000004] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40.00000000000001, 37, 8 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 5576.406766230663 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 0, 48.633974596215566, 8.000000000000004 ], &#34;minimum&#34;: [ -40.00000000000001, 29.000000000000004, -26.578838324886473 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 5576.406766230663 } ], &#34;execution_id&#34;: &#34;11fe60f7-5a71-4c61-bd6c-0b3a1983e8ce&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native session trace Reopened and restored model Saved-edit trace Qualification context step0148 · passed
+Source revision: 4d7e994ee098ea086ba3751521c17af0a9647dcb
 Related record Overview API Reference attach Attach to a stationary sibling with a persistent revolute joint.
 component.attach(target, *, parent, child, kind, value=0, limits=None, flip=False, name=&#39;Revolute&#39;)
 Create a mechanical joint between two completed sibling occurrences. The target stays stationary during attachment and the receiving occurrence is the moving member. Specify kind=&#34;revolute&#34; explicitly; this is the only supported joint type. **Joint frames.** Supply fixed AnchorFrame values in the local coordinate systems of the two components, or names of frames provided by their anchors() methods. Parent identifies the stationary frame; child identifies the moving frame. **Angle and limits.** Value is the initial angle in degrees. Optional limits specify the minimum and maximum permitted angles. Flip reverses the mating orientation. The joint name must be unique within its owner. Unlike align and on, attach creates a persistent revolute joint in SolidCraft. Joint chains, copying attached assemblies, parameter-dependent frames, topology references and explicitly placed moving members are not supported. Parameters target · Component | Occurrence Stationary sibling occurrence. parent · str | AnchorFrame Target component-local frame. child · str | AnchorFrame Moving component-local frame. kind · str Joint type; use revolute. value · float Initial angle in degrees. limits · tuple[float, float] | None Optional minimum and maximum angles in degrees. flip · bool Reverse the mating orientation. name · str Unique joint name. Full API Reference
@@ -11587,6 +11639,10 @@ Full specification">
   
     
   
+    
+  
+    
+  
   
     
     
@@ -11945,7 +12001,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dc60c1e377a6232a618447763d9b7c47a75e6cda/examples/hinge/model.py"><code>examples/hinge/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/examples/hinge/model.py"><code>examples/hinge/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">AnchorFrame</span><span class="p">,</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">component</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
@@ -12226,18 +12282,18 @@ Full specification">
       "volume_mm3": 5576.406766230663
     }
   ],
-  "execution_id": "98b03aca-1a0e-4bbe-85e5-e0bdfc979d53",
+  "execution_id": "11fe60f7-5a71-4c61-bd6c-0b3a1983e8ce",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/hinge/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/hinge/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/hinge/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/hinge/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/hinge/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/hinge/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/hinge/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/hinge/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/hinge/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/hinge/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/hinge/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/hinge/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0145 · passed</p>
-  <p>Source revision: <code>dc60c1e377a6232a618447763d9b7c47a75e6cda</code></p>
+  <p>step0148 · passed</p>
+  <p>Source revision: <code>4d7e994ee098ea086ba3751521c17af0a9647dcb</code></p>
   
   
 </section>
@@ -12819,6 +12875,18 @@ Unlike align and on, attach creates a persistent revolute joint in SolidCraft. J
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -12826,6 +12894,18 @@ Unlike align and on, attach creates a persistent revolute joint in SolidCraft. J
                 
               
             
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
               
                 
               
@@ -12874,10 +12954,10 @@ Unlike align and on, attach creates a persistent revolute joint in SolidCraft. J
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-HINGE-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dc60c1e377a6232a618447763d9b7c47a75e6cda/tests/integration/backend/solidcraft/test_adapter_hinge.py#L21">Test source</a></p>
-                <code>tests/integration/backend/solidcraft/test_adapter_hinge.py::test_native_hinge_motion[False]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/native-workers/worker-2/tests/backend.xml">Report</a>
+                <p><code>TEST-HINGE-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/tests/integration/backend/solidcraft/test_adapter_hinge.py#L21">Test source</a></p>
+                <code>tests/integration/backend/solidcraft/test_adapter_hinge.py::test_native_hinge_motion[False]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/hinge/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/hinge/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/hinge/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/hinge/session.json">Wire trace</a>
 
 
               
@@ -13413,6 +13493,18 @@ Unlike align and on, attach creates a persistent revolute joint in SolidCraft. J
       
         
       
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -13420,6 +13512,18 @@ Unlike align and on, attach creates a persistent revolute joint in SolidCraft. J
         
       
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
       
         
       
@@ -13588,7 +13692,7 @@ Unlike align and on, attach creates a persistent revolute joint in SolidCraft. J
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.31bed211c7b262b4aa3231e83efbdf9c0ae2131b86a97db03a06bf3157e8bf10.js" integrity="sha256-Mb7SEceyYrSqMjHoPvvfnAriExuGqX2wOga/MVfovxA="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.7f74dcb73e33a4ea1831aa072c612d044732635f6632eb7d1616081cd435fff8.js" integrity="sha256-f3Tctz4zpOoYMaoHLGEtBEcyY19mMut9FhYIHNQ1//g="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

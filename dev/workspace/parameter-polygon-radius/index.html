@@ -15,8 +15,8 @@ Model source examples/parameter_polygon_radius/model.py
 from cbpf import Polygon2D width_mm = 60 radius_mm = 5 profile = Polygon2D( [ (&#34;a&#34;, (0, 0)), (&#34;b&#34;, (width_mm, 0, radius_mm)), (&#34;c&#34;, (width_mm, 20)), (&#34;d&#34;, (0, 20)), ] ) profile.extrude(10) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 60 mm radius_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;source&#34;: { &#34;position&#34;: [ 0, 0 ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;a&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;b&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;c&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;d&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;contour&#34;, &#34;vertices&#34;: [ { &#34;name&#34;: &#34;a&#34;, &#34;point&#34;: [ 0, 0 ] }, { &#34;name&#34;: &#34;b&#34;, &#34;point&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, 0 ], &#34;radius&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, { &#34;name&#34;: &#34;c&#34;, &#34;point&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, 20 ] }, { &#34;name&#34;: &#34;d&#34;, &#34;point&#34;: [ 0, 20 ] } ] }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 11946.349540849362 Min: [0,0,0]
-Max: [60,20,10] Complete published geometry report { &#34;after_radius&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60.000000000002956, 20, 10 ], &#34;minimum&#34;: [ 0, -1.3020826479492221e-12, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11862.65482457536 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 20, 10 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11946.349540849362 } ], &#34;execution_id&#34;: &#34;059f6c95-45bf-4814-a5b1-6a5817571c80&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0145 · passed
-Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda
+Max: [60,20,10] Complete published geometry report { &#34;after_radius&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60.000000000002956, 20, 10 ], &#34;minimum&#34;: [ 0, -1.3020826479492221e-12, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11862.65482457536 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 20, 10 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11946.349540849362 } ], &#34;execution_id&#34;: &#34;b8682001-af4e-43b7-a9ea-432b95110a95&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0148 · passed
+Source revision: 4d7e994ee098ea086ba3751521c17af0a9647dcb
 Related record Overview API Reference Polygon2D Create a closed profile from an ordered list of vertices.
 Polygon2D(points)
 Create a closed profile by connecting the supplied vertices in order with straight lines. Coordinates are local to the sketch plane and measured in millimeters. The last vertex is connected to the first automatically. **Corner rounding.** Supply (x, y) for a sharp corner or (x, y, radius) for a tangent circular fillet at that corner. The XY coordinates describe the theoretical intersection of the straight sides before rounding. Each corner radius is an independent dimension. Coordinates and radii can be numbers or parameter expressions. **Names.** A row such as (&#34;bottom&#34;, (0, 0)) names both the theoretical vertex and its outgoing edge. Named and unnamed rows may be mixed. Unnamed vertices and edges receive generated names. These names can be used to select geometry in later modeling operations. Parameters points · Sequence[tuple[Scalar, Scalar] | tuple[Scalar, Scalar, Scalar] | tuple[str, tuple[Scalar, Scalar] | tuple[Scalar, Scalar, Scalar]]] Ordered XY or XY-radius points, optionally named. Full API Reference
@@ -4556,6 +4556,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
   
     
   
+    
+  
+    
+  
   
     
     
@@ -5133,7 +5137,7 @@ profile.extrude(10)
       &#34;volume_mm3&#34;: 11946.349540849362
     }
   ],
-  &#34;execution_id&#34;: &#34;059f6c95-45bf-4814-a5b1-6a5817571c80&#34;,
+  &#34;execution_id&#34;: &#34;b8682001-af4e-43b7-a9ea-432b95110a95&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5143,8 +5147,8 @@ profile.extrude(10)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0145 · passed
-  Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda
+  step0148 · passed
+  Source revision: 4d7e994ee098ea086ba3751521c17af0a9647dcb
   
   
 
@@ -5215,8 +5219,8 @@ Model source examples/parameter_polygon_radius/model.py
 from cbpf import Polygon2D width_mm = 60 radius_mm = 5 profile = Polygon2D( [ (&#34;a&#34;, (0, 0)), (&#34;b&#34;, (width_mm, 0, radius_mm)), (&#34;c&#34;, (width_mm, 20)), (&#34;d&#34;, (0, 20)), ] ) profile.extrude(10) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 60 mm radius_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;source&#34;: { &#34;position&#34;: [ 0, 0 ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;a&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;b&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;c&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;d&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;contour&#34;, &#34;vertices&#34;: [ { &#34;name&#34;: &#34;a&#34;, &#34;point&#34;: [ 0, 0 ] }, { &#34;name&#34;: &#34;b&#34;, &#34;point&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, 0 ], &#34;radius&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, { &#34;name&#34;: &#34;c&#34;, &#34;point&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, 20 ] }, { &#34;name&#34;: &#34;d&#34;, &#34;point&#34;: [ 0, 20 ] } ] }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 11946.349540849362 Min: [0,0,0]
-Max: [60,20,10] Complete published geometry report { &#34;after_radius&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60.000000000002956, 20, 10 ], &#34;minimum&#34;: [ 0, -1.3020826479492221e-12, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11862.65482457536 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 20, 10 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11946.349540849362 } ], &#34;execution_id&#34;: &#34;059f6c95-45bf-4814-a5b1-6a5817571c80&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0145 · passed
-Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda
+Max: [60,20,10] Complete published geometry report { &#34;after_radius&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60.000000000002956, 20, 10 ], &#34;minimum&#34;: [ 0, -1.3020826479492221e-12, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11862.65482457536 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 20, 10 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11946.349540849362 } ], &#34;execution_id&#34;: &#34;b8682001-af4e-43b7-a9ea-432b95110a95&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0148 · passed
+Source revision: 4d7e994ee098ea086ba3751521c17af0a9647dcb
 Related record Overview API Reference Polygon2D Create a closed profile from an ordered list of vertices.
 Polygon2D(points)
 Create a closed profile by connecting the supplied vertices in order with straight lines. Coordinates are local to the sketch plane and measured in millimeters. The last vertex is connected to the first automatically. **Corner rounding.** Supply (x, y) for a sharp corner or (x, y, radius) for a tangent circular fillet at that corner. The XY coordinates describe the theoretical intersection of the straight sides before rounding. Each corner radius is an independent dimension. Coordinates and radii can be numbers or parameter expressions. **Names.** A row such as (&#34;bottom&#34;, (0, 0)) names both the theoretical vertex and its outgoing edge. Named and unnamed rows may be mixed. Unnamed vertices and edges receive generated names. These names can be used to select geometry in later modeling operations. Parameters points · Sequence[tuple[Scalar, Scalar] | tuple[Scalar, Scalar, Scalar] | tuple[str, tuple[Scalar, Scalar] | tuple[Scalar, Scalar, Scalar]]] Ordered XY or XY-radius points, optionally named. Full API Reference
@@ -5231,8 +5235,8 @@ Model source examples/parameter_polygon_radius/model.py
 from cbpf import Polygon2D width_mm = 60 radius_mm = 5 profile = Polygon2D( [ (&#34;a&#34;, (0, 0)), (&#34;b&#34;, (width_mm, 0, radius_mm)), (&#34;c&#34;, (width_mm, 20)), (&#34;d&#34;, (0, 20)), ] ) profile.extrude(10) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 60 mm radius_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 10, &#34;source&#34;: { &#34;position&#34;: [ 0, 0 ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;a&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;b&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;c&#34;, &#34;type&#34;: &#34;line&#34; }, { &#34;name&#34;: &#34;d&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;contour&#34;, &#34;vertices&#34;: [ { &#34;name&#34;: &#34;a&#34;, &#34;point&#34;: [ 0, 0 ] }, { &#34;name&#34;: &#34;b&#34;, &#34;point&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, 0 ], &#34;radius&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, { &#34;name&#34;: &#34;c&#34;, &#34;point&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, 20 ] }, { &#34;name&#34;: &#34;d&#34;, &#34;point&#34;: [ 0, 20 ] } ] }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 11946.349540849362 Min: [0,0,0]
-Max: [60,20,10] Complete published geometry report { &#34;after_radius&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60.000000000002956, 20, 10 ], &#34;minimum&#34;: [ 0, -1.3020826479492221e-12, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11862.65482457536 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 20, 10 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11946.349540849362 } ], &#34;execution_id&#34;: &#34;059f6c95-45bf-4814-a5b1-6a5817571c80&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0145 · passed
-Source revision: dc60c1e377a6232a618447763d9b7c47a75e6cda
+Max: [60,20,10] Complete published geometry report { &#34;after_radius&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60.000000000002956, 20, 10 ], &#34;minimum&#34;: [ 0, -1.3020826479492221e-12, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11862.65482457536 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 20, 10 ], &#34;minimum&#34;: [ 0, 0, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 11946.349540849362 } ], &#34;execution_id&#34;: &#34;b8682001-af4e-43b7-a9ea-432b95110a95&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0148 · passed
+Source revision: 4d7e994ee098ea086ba3751521c17af0a9647dcb
 Related record Overview API Reference Polygon2D Create a closed profile from an ordered list of vertices.
 Polygon2D(points)
 Create a closed profile by connecting the supplied vertices in order with straight lines. Coordinates are local to the sketch plane and measured in millimeters. The last vertex is connected to the first automatically. **Corner rounding.** Supply (x, y) for a sharp corner or (x, y, radius) for a tangent circular fillet at that corner. The XY coordinates describe the theoretical intersection of the straight sides before rounding. Each corner radius is an independent dimension. Coordinates and radii can be numbers or parameter expressions. **Names.** A row such as (&#34;bottom&#34;, (0, 0)) names both the theoretical vertex and its outgoing edge. Named and unnamed rows may be mixed. Unnamed vertices and edges receive generated names. These names can be used to select geometry in later modeling operations. Parameters points · Sequence[tuple[Scalar, Scalar] | tuple[Scalar, Scalar, Scalar] | tuple[str, tuple[Scalar, Scalar] | tuple[Scalar, Scalar, Scalar]]] Ordered XY or XY-radius points, optionally named. Full API Reference
@@ -10229,7 +10233,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/parameter_polygon_radius/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/parameter_polygon_radius/preview.png" alt="Native preview of Editable polygon width and corner radius" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/parameter_polygon_radius/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/parameter_polygon_radius/preview.png" alt="Native preview of Editable polygon width and corner radius" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10293,6 +10297,10 @@ No explicit example-to-verification evidence link in this projection.">
           
         
       
+    
+  
+    
+  
     
   
     
@@ -10673,7 +10681,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dc60c1e377a6232a618447763d9b7c47a75e6cda/examples/parameter_polygon_radius/model.py"><code>examples/parameter_polygon_radius/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4d7e994ee098ea086ba3751521c17af0a9647dcb/examples/parameter_polygon_radius/model.py"><code>examples/parameter_polygon_radius/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Polygon2D</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">width_mm</span> <span class="o">=</span> <span class="mi">60</span>
@@ -10892,18 +10900,18 @@ No explicit example-to-verification evidence link in this projection.">
       "volume_mm3": 11946.349540849362
     }
   ],
-  "execution_id": "059f6c95-45bf-4814-a5b1-6a5817571c80",
+  "execution_id": "b8682001-af4e-43b7-a9ea-432b95110a95",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/parameter_polygon_radius/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/parameter_polygon_radius/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/parameter_polygon_radius/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/parameter_polygon_radius/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2a38709c810e80ccbe834c90c752a47f371d0d5d/step0145/examples/parameter_polygon_radius/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/parameter_polygon_radius/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/parameter_polygon_radius/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/parameter_polygon_radius/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/parameter_polygon_radius/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df4f24b7ab9b2cef7cf6678a080889649e40d293/step0148/examples/parameter_polygon_radius/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0145 · passed</p>
-  <p>Source revision: <code>dc60c1e377a6232a618447763d9b7c47a75e6cda</code></p>
+  <p>step0148 · passed</p>
+  <p>Source revision: <code>4d7e994ee098ea086ba3751521c17af0a9647dcb</code></p>
   
   
 </section>
@@ -11074,7 +11082,7 @@ No explicit example-to-verification evidence link in this projection.">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.31bed211c7b262b4aa3231e83efbdf9c0ae2131b86a97db03a06bf3157e8bf10.js" integrity="sha256-Mb7SEceyYrSqMjHoPvvfnAriExuGqX2wOga/MVfovxA="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.7f74dcb73e33a4ea1831aa072c612d044732635f6632eb7d1616081cd435fff8.js" integrity="sha256-f3Tctz4zpOoYMaoHLGEtBEcyY19mMut9FhYIHNQ1//g="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
