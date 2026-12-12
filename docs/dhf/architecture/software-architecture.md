@@ -290,6 +290,15 @@ face or edge identities and rejects unsupported, lost or ambiguous
 references. It does not infer a general topology guarantee from receiver
 history.
 
+Internal sketch relationship references use the existing SketchIR entity
+indices and original connected contour or open-chain members. Adjacent
+endpoints share an authored vertex; arc centers and sketch-local datums
+have distinct roles. Exact source identity is checked before encoding an
+owner-local reference. The existing named boundary selectors are separate:
+a generated corner fillet is not an authored segment, and its theoretical
+vertex is not a physical curve endpoint. No solver binding or public
+constraint authoring is added by this internal contract (Change 0413).
+
 Current operation-derived edge selection is bounded: the named modifier
 selector follows named edge modifications, while the named Boolean join
 selector follows a pure ordered join history with independently realized

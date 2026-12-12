@@ -1312,6 +1312,17 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
             "cbpf.shared.diagnostics",
         },
+        "ir/sketch_reference.py": {
+            "__future__",
+            "dataclasses",
+            "typing",
+            "cbpf.ir.primitives2d.circle",
+            "cbpf.ir.primitives2d.contour",
+            "cbpf.ir.primitives2d.ellipse",
+            "cbpf.ir.primitives2d.open_chain",
+            "cbpf.ir.sketch",
+            "cbpf.shared.diagnostics",
+        },
         "ir/sketch.py": {
             "cbpf.ir.construction_plane",
             "cbpf.ir.scalar",

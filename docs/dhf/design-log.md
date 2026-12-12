@@ -1,24 +1,24 @@
-# Step0146 — Combined applied worktop operations (Accepted)
+# Step0147 — Sketch entity and reference contract (Draft)
 
-[Change 0412](changes/0412-s146-combined-worktop.md), #946 and #947.
-S145 permanent primary, Extended and exact-tree archive verified.
+[Change 0413](changes/0413-sketch-entity-reference-contract.md), #947 and #957.
+S146 permanent primary, Extended and exact archive verified.
 
 ## Design
 
-Verify the existing public chain in a bottom-anchored component:
-stock chamfer, positioned revolved cut and pattern, named diagonal
-slot cut, rim chamfer and recursive applied repetitions. Compare
-against production Forge `bd9f4a4749c72be115eec78637ebf75667770cb1`:
-retain its positioned revolve, pattern and component concepts, with
-already accepted CBPF feature-mirror and named-rim extensions.
-No new API, IR format or production change is proposed.
+Resolve semantic references relative to the existing immutable SketchIR
+and its original authored geometry. Closed and open connected curves
+share existing endpoint indices; arc centers, whole round curves and
+local datums have explicit kinds. Reject foreign, ambiguous, generated
+or unsupported references. No second geometry graph or runtime registry.
+
+Production Forge `bd9f4a4749c72be115eec78637ebf75667770cb1` uses
+SketchPointIR, SketchLineIR and SketchRelationsIR with sketch-local
+indices. Preserve the principle while using CBPF's existing contour and
+open-chain members. Public line relation authoring and solver binding are
+not yet restored. No change to public API or existing serialized sketches.
 
 ## Verification
 
-One additional primary public-chain integration case with independent
-volume, topology, observed feature identities, linked rotated occurrence,
-saved edits and reopen. Preserve the existing historical regressions.
-Focused 48983698075 and Ready 48983854264 passed. DEV accepted at
-`a83d22e7`; permanent primary 48984438736 and exact snapshot `dddcf95a`
-verified. See [final review](history/reviews/step0146-combined-worktop.md).
-Actual catalog migration is deferred by its maintainer.
+Source-level identity, connectivity, datums, malformed addresses and
+existing wire compatibility. Existing CAD cases remain unchanged.
+Execution evidence pending.
