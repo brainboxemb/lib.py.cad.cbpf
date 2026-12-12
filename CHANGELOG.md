@@ -14,12 +14,16 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [Step 0145] - 2026-12-12
+
 ### Public API and behavior
 
-- **Changed:** `Edges.from_operation()` can select the upper rim of a
-  named direct face-attached sketch cut on the same body, using
-  `Faces.TOP`. The existing selector and IR format remain unchanged.
-  The slot rim and subsequent repeated feature group are under verification.
+- **Changed:** `Edges.from_operation(name, faces=(Faces.TOP,))` selects
+  the upper rim of a named direct face-attached sketch cut on the same
+  body. Both chamfer and fillet are qualified on one slot and an eight-slot
+  repeated feature group. Unrelated openings and lower rims are excluded.
+  Arbitrary detached Boolean cuts are not included. Existing signatures
+  and serialized IR remain unchanged; no migration is required.
 
 ## [Step 0144] - 2026-12-12
 
