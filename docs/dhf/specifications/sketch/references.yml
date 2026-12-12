@@ -1,0 +1,25 @@
+title: Sketch entity and reference contract
+api: [sketch.sketch]
+specifications:
+  - id: SPEC-SKREF-IDENTITY
+    statement: >-
+      Bind an exact authored sketch entity or open chain to a relative curve,
+      vertex or center address. Reject a foreign or ambiguously reused source.
+      Names resolve to original authored member indices, not generated boundary
+      names, coordinates or backend IDs.
+  - id: SPEC-SKREF-CONNECTIVITY
+    statement: >-
+      Adjacent connected endpoints resolve to one authored vertex. Closed
+      contours wrap; open chains do not. Arc centers are distinct from endpoints.
+  - id: SPEC-SKREF-DATUM
+    statement: >-
+      A sketch origin and its two local principal axes have no entity or
+      member index and are relative to the containing sketch.
+  - id: SPEC-SKREF-INVALID
+    statement: >-
+      Reject missing, malformed or incompatible addresses, generated fillet
+      members, rounded theoretical vertices and unsupported entity families.
+  - id: SPEC-SKREF-COMPAT
+    statement: >-
+      The internal reference contract changes no existing sketch serialization,
+      public modeling signature, geometry or backend command contract.
