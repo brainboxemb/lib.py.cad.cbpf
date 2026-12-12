@@ -445,13 +445,9 @@ def test_shared_operation_refs_round_trip(reverse):
     first, second = resolve_operation_refs(moved, refs, eligible=is_pattern_source)
     assert first is cut
     assert second is bevel
-    assert resolve_operation_refs(
-        moved, (1, 2), eligible=is_pattern_source
-    )[0] is cut
+    assert resolve_operation_refs(moved, (1, 2), eligible=is_pattern_source)[0] is cut
     assert operation_offsets(moved, (bevel,), eligible=is_pattern_source) == (1,)
-    assert resolve_operation_refs(
-        moved, (1,), eligible=is_pattern_source
-    )[0] is bevel
+    assert resolve_operation_refs(moved, (1,), eligible=is_pattern_source)[0] is bevel
 
 
 @pytest.mark.parametrize("refs", [(), (0, 0), (True,), (-1,), (2,), (0.0,)])
@@ -510,6 +506,4 @@ def test_shared_operation_refs_respect_policy_and_body_boundary():
         resolve_operation_refs(bevel, (0,))
     with pytest.raises(ForgeError):
         resolve_operation_refs(copied, (1,), eligible=is_pattern_source)
-    assert resolve_operation_refs(
-        bevel, (0,), eligible=is_pattern_source
-    )[0] is bevel
+    assert resolve_operation_refs(bevel, (0,), eligible=is_pattern_source)[0] is bevel
