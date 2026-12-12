@@ -7,6 +7,7 @@ import pytest
 from cbpf.backend.solidcraft.sketch_dimensions import (
     bind_dimensions,
     bind_seed_topology,
+    observe_arc_order,
     verify_dimension,
 )
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
@@ -217,3 +218,51 @@ def test_arc_seed_joins_only_observed_authored_endpoints():
             "infer": False,
         },
     }
+
+
+@pytest.mark.verifies("VER-SKDIM-BIND", id="TEST-SKDIM-ARC-ORDER")
+def test_observed_reversed_arc_roles():
+    """Given: A backend arc whose geometric order reverses the authored order.
+    When: Bind the arc and its closing chord.
+    Then: Use the observed reversed endpoint aliases for both joins and anchors.
+    """
+    path = ContourIR(
+        (ContourVertexIR((10, 0), "a"), ContourVertexIR((0, -10), "b")),
+        (ArcThroughSegmentIR("arc", (7, -7)), LineSegmentIR("chord")),
+    )
+    sketch = SketchIR(
+        "Arc",
+        Plane.XY,
+        (path,),
+        dimensions=SketchDimensionsIR(
+            (0,),
+            (SketchReferenceIR("vertex", 0, 0),),
+            (SketchLengthDimensionIR(SketchReferenceIR("curve", 0, 0), "radius", 10),),
+        ),
+    )
+    _, arc, line, _ = SketchTranslator().translate(sketch)
+    inspected = {
+        "curves": [
+            {
+                "id": "opaque_arc",
+                "type": "arc",
+                "start_at": [0, -10],
+                "end_at": [10, 0],
+            }
+        ]
+    }
+    assert observe_arc_order(arc, "opaque_arc", inspected)
+    refs = {"opaque_arc"}
+    bound = bind_seed_topology(sketch, line, [["opaque_arc"]], refs)
+    assert bound.to_dict()["params"]["points"] == [
+        "opaque_arc.start",
+        "opaque_arc.end",
+    ]
+    anchor, _ = bind_dimensions(sketch, [["opaque_arc", "opaque_line"]], refs)
+    assert anchor.points == ("opaque_arc.end",)
+    with pytest.raises(ForgeError, match="endpoint roles"):
+        observe_arc_order(
+            arc,
+            "opaque_arc",
+            {"curves": [{**inspected["curves"][0], "end_at": [1, 2]}]},
+        )

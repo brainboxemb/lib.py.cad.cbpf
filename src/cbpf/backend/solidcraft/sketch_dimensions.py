@@ -22,7 +22,10 @@ from cbpf.shared.diagnostics import ForgeError
 
 
 def bind_seed_topology(
-    sketch: SketchIR, command: SketchEntityCommand, boundaries: list[list[str]]
+    sketch: SketchIR,
+    command: SketchEntityCommand,
+    boundaries: list[list[str]],
+    reversed_arcs: set[str] | None = None,
 ) -> SketchEntityCommand:
     """Connect only authored adjacent vertices, not nearby seed coordinates."""
     if not isinstance(command, (SketchArcCommand, SketchPolylineCommand)):
@@ -37,18 +40,61 @@ def bind_seed_topology(
         raise _invalid("Expected an authored seed boundary.")
     if bool(boundary) != command.continues_boundary:
         raise _invalid("Invalid seed boundary continuation.")
-    start_ref = f"{boundary[-1]}.end" if boundary else None
+    reversed_arcs = reversed_arcs or set()
+    start_ref = _endpoint(boundary[-1], "end", reversed_arcs) if boundary else None
     closing = (
         isinstance(source, ContourIR)
         and bool(boundary)
         and len(boundary) + command.curve_count == len(source.segments)
     )
-    end_ref = f"{boundary[0]}.start" if closing else None
+    end_ref = _endpoint(boundary[0], "start", reversed_arcs) if closing else None
     return replace(command, start_ref=start_ref, end_ref=end_ref)
 
 
+def observe_arc_order(
+    command: SketchArcCommand, identity: str, inspected: dict[str, Any]
+) -> bool:
+    """Verify which native endpoint represents the authored arc start."""
+    curves = inspected.get("curves")
+    if not isinstance(curves, list):
+        raise _invalid("Missing observed seed arc.")
+    matches = [
+        c for c in curves if isinstance(c, dict) and c.get("id") == identity
+    ]
+    if len(matches) != 1 or matches[0].get("type") != "arc":
+        raise _invalid("Missing or ambiguous observed seed arc.")
+    start, end = matches[0].get("start_at"), matches[0].get("end_at")
+    forward = _same_point(start, command.start) and _same_point(end, command.end)
+    reverse = _same_point(start, command.end) and _same_point(end, command.start)
+    if forward == reverse:
+        raise _invalid("Observed arc endpoint roles differ from authored seed.")
+    return reverse
+
+
+def _same_point(actual: object, expected: tuple[float | str, float | str]) -> bool:
+    return (
+        isinstance(actual, (list, tuple))
+        and len(actual) == 2
+        and all(
+            isinstance(a, (int, float))
+            and not isinstance(a, bool)
+            and isinstance(b, (int, float))
+            and math.isclose(a, b, rel_tol=0, abs_tol=1e-6)
+            for a, b in zip(actual, expected, strict=True)
+        )
+    )
+
+
+def _endpoint(curve: str, role: str, reversed_arcs: set[str]) -> str:
+    if curve in reversed_arcs:
+        role = "end" if role == "start" else "start"
+    return f"{curve}.{role}"
+
+
 def bind_dimensions(
-    sketch: SketchIR, boundaries: list[list[str]]
+    sketch: SketchIR,
+    boundaries: list[list[str]],
+    reversed_arcs: set[str] | None = None,
 ) -> tuple[SketchFixPointsCommand, tuple[SketchDimensionCommand, ...]]:
     """Bind the existing boundary order, never guessed engine identifiers."""
     relations = sketch.dimensions
@@ -70,14 +116,17 @@ def bind_dimensions(
         ):
             raise _invalid("Invalid or reused observed dimension curves.")
         seen.update(boundary)
-    anchors = tuple(_bind(sketch, ref, boundaries) for ref in relations.anchors)
+    reversed_arcs = reversed_arcs or set()
+    anchors = tuple(
+        _bind(sketch, ref, boundaries, reversed_arcs) for ref in relations.anchors
+    )
     if len(set(anchors)) != len(anchors):
         raise _invalid("Duplicate observed point anchors.")
     return (
         SketchFixPointsCommand(anchors),
         tuple(
             SketchDimensionCommand(
-                _bind(sketch, dimension.target, boundaries),
+                _bind(sketch, dimension.target, boundaries, reversed_arcs),
                 dimension.kind,
                 native_scalar(
                     dimension.value,
@@ -133,15 +182,20 @@ def verify_dimension(
     return name
 
 
-def _bind(sketch: SketchIR, ref: SketchReferenceIR, boundaries: list[list[str]]) -> str:
+def _bind(
+    sketch: SketchIR,
+    ref: SketchReferenceIR,
+    boundaries: list[list[str]],
+    reversed_arcs: set[str],
+) -> str:
     source = resolve_sketch_reference(sketch, ref)
     boundary = boundaries[0 if ref.entity is None else ref.entity]
     member = ref.member
     if ref.kind == "vertex":
         assert member is not None
         if isinstance(source, OpenChainIR) and member == len(source.segments):
-            return f"{boundary[-1]}.end"
-        return f"{boundary[member]}.start"
+            return _endpoint(boundary[-1], "end", reversed_arcs)
+        return _endpoint(boundary[member], "start", reversed_arcs)
     curve = boundary[0 if member is None else member]
     if ref.kind == "center":
         return f"{curve}.center"

@@ -155,6 +155,14 @@ from the authored boundary order instead. Independent seeds are not joined
 merely because their coordinates agree. Preserve the existing coordinate-
 driven draw commands and all measured arc assertions.
 
+The expanded clockwise witness also exposed canonical native arc endpoint
+order differing from authored order (runs 48991800115 and 48992047220).
+Observe the actual seed arc before binding adjacent vertices or anchors;
+record reversed endpoint aliases only for an unambiguous exact match.
+Check the directed closing chord, both geometric arc endpoints, radius,
+signed sweep and volume independently. Do not rely on an assumed engine
+arc orientation or change the authored parameter sign.
+
 ## Deferred
 
 General point-coordinate and point-to-point dimensions, ellipse axes,

@@ -7,6 +7,7 @@ from dataclasses import replace
 
 from cbpf.backend.solidcraft.commands.hole import HoleCommand, HolePointCommand
 from cbpf.backend.solidcraft.commands.sketch import (
+    SketchArcCommand,
     SketchCreateCommand,
     SketchEntityCommand,
     SketchFinishCommand,
@@ -26,6 +27,7 @@ from cbpf.backend.solidcraft.faces import NativeFace
 from cbpf.backend.solidcraft.sketch_dimensions import (
     bind_dimensions,
     bind_seed_topology,
+    observe_arc_order,
     verify_dimension,
 )
 from cbpf.backend.solidcraft.text import observe_text, text_regions
@@ -95,6 +97,7 @@ class SketchExecutor:
         curves: set[str] = set()
         boundaries: list[list[str]] = []
         bindings: dict[str, str] = {}
+        reversed_arcs: set[str] = set()
         verify_curves = sketch.open_chain is not None
         patterns: list[tuple[str, ...]] = []
         construction: set[str] = set()
@@ -121,7 +124,9 @@ class SketchExecutor:
             try:
                 command = command.bind_curves(bindings)
                 if sketch.dimensions is not None:
-                    command = bind_seed_topology(sketch, command, boundaries)
+                    command = bind_seed_topology(
+                        sketch, command, boundaries, reversed_arcs
+                    )
             except KeyError as error:
                 raise invalid_response("Missing observed sketch curve.") from error
             self._context.record(command)
@@ -172,6 +177,15 @@ class SketchExecutor:
                 construction.update(added_construction)
                 verify_curves = verify_curves or bool(added_construction)
             curves.update(ids)
+            if sketch.dimensions is not None and isinstance(command, SketchArcCommand):
+                inspected = native_payload(
+                    session.call(
+                        "execute",
+                        {"command": "sketch.inspect", "params": {"sketch": identity}},
+                    )
+                )
+                if observe_arc_order(command, ids[0], inspected):
+                    reversed_arcs.add(ids[0])
             fixed = command.fixed_points(ids)
             if fixed:
                 constraint = SketchFixPointsCommand(fixed)
@@ -222,7 +236,7 @@ class SketchExecutor:
                     bindings,
                 )
         if sketch.dimensions is not None:
-            anchors, dimensions = bind_dimensions(sketch, boundaries)
+            anchors, dimensions = bind_dimensions(sketch, boundaries, reversed_arcs)
             anchored = self._context.execute(anchors)
             if anchored.get("sketch", {}).get("solved") is not True:
                 raise invalid_response("Authored sketch anchors did not solve.")
