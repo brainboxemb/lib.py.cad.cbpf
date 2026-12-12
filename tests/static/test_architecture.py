@@ -695,6 +695,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.frame",
         },
         "backend/solidcraft/pattern_sources.py": {
+            "cbpf.ir.operations.history",
+            "cbpf.ir.primitives3d.hole",
             "math",
             "cbpf.ir.scalar",
             "cbpf.ir.extrude",

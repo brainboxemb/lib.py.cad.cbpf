@@ -16,13 +16,24 @@ and API of the step in which they appear.
 
 ### Public API and behavior
 
+- **Changed:** Applied feature groups may select a supported composed
+  cylinder/cone cutter as one logical operation. Patterns and feature
+  mirrors retain its complete ordered cut span together with selected
+  modifiers. Complete cylinder join/cut groups are supported targets for
+  rectangular patterns and feature mirrors. No signature or IR format
+  change; under verification.
+
+## [Step 0143] - 2026-12-12
+
+### Public API and behavior
+
 - **Changed:** Applied results of `Shape.linear_pattern()`,
   `rectangular_pattern()`, `circular_pattern()`, `path_pattern()` and
   `mirror()` can be selected as an exact source of a subsequent feature
   repeat. A selected repeat refers only to the generated members. Include
   the original cut and modifier explicitly to repeat them too. Independent
   body repetitions remain excluded; existing models require no migration.
-  This behavior is under verification.
+  This behavior is accepted on DEV.
 
   ```python
   from cbpf import Box, Hole, Plane

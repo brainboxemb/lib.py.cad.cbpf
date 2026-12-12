@@ -1,26 +1,25 @@
-# Step0143 — Recursive applied feature composition (Draft)
+# Step0144 — Multi-command feature groups (Draft)
 
-[Change 0409](changes/0409-recursive-applied-feature-composition.md), issue #947.
-S142 accepted at c3069116; permanent primary run 48968965141 and identical
-source-tree snapshot 08123fb9 verified before product implementation.
+[Change 0410](changes/0410-multi-command-feature-groups.md), issue #947.
+S143 accepted at e954c092; permanent run 48971424922, Extended 48971943231
+and identical-tree snapshot 2d84cfaa verified before product implementation.
 
 ## Design
 
-An applied repeat is a same-receiver PATTERN or MIRROR lineage. Its exact
-result can be selected as one operation using the existing neutral reference
-helpers and planned feature spans. Independent body repetition remains a
-boundary. Preserve the existing IR wire formats and use the observed feature
-name of the earlier repeat, not its original sources or separate generated
-tools. Original sources are included only by explicit selection.
+Reuse the existing exact logical-source spans and ordered observed feature
+binding. A composed cut may contribute more than one target-bound command
+to an explicit group. Independent tool bodies, missing/duplicate indices
+and foreign receiver history remain excluded. Permit a complete selected
+cylinder join followed by cut(s) and modifiers for rectangular feature
+patterns and feature mirrors. Keep legacy immediate additive cases and
+reject partial dependent groups, unrelated transforms and unsupported
+tool types. No public API or IR serialization change.
 
-## Production comparison
+## Verification
 
-Pinned SCPF stable bd9f4a4749c72be115eec78637ebf75667770cb1 does not
-expose this recursive applied mirror/pattern contract. Existing public
-pattern and mirror signatures remain unchanged. No model migration or
-production Forge change. Direct additive and multi-command groups remain
-separate S144 work.
-
-## Limits and verification
-
-Focused run 48970494068 passed 1,550 unit, 475 source integration and twenty CAD cases, including all fourteen new recursive geometry and empty-repeat witnesses. Count-one and fully omitted repeats retain their editable history without duplicating the seed; saved count growth and restoration are verified. No new registry, framework or consumer-specific geometry. Full Ready and permanent evidence pending.
+Twelve test-first command-plan cases plus real geometry and controlled
+response tests. Existing SolidCraft 0.61.0 upstream patterns_tests.rs
+3320, 3344 and 3507 support the dependent join/cut direction; the CBPF
+tests must verify the exact selected geometry independently.
+Focused run 48973693933 passed 1,566 unit, 475 source integration and 27 selected CAD cases. All seven new measured cases and sixteen new unit cases passed. Full Ready and permanent evidence pending. Consumer slot-rim provenance
+and catalog adoption remain separate.
