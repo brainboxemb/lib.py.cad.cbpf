@@ -13,7 +13,11 @@ from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.loft import LoftCommand
-from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
+from cbpf.backend.solidcraft.commands.mirror import (
+    FeatureMirrorCommand,
+    MirrorCommand,
+    RemoveCommand,
+)
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
@@ -99,9 +103,9 @@ class SolidExecutor:
             tool = execution.operand(step.tool)
             live = execution.live
             command = step.command.bind(target, tool)
-            if isinstance(command, MirrorCommand) and isinstance(
-                command.plane, ConstructionPlaneIR
-            ):
+            if isinstance(
+                command, (MirrorCommand, FeatureMirrorCommand)
+            ) and isinstance(command.plane, ConstructionPlaneIR):
                 command = replace(
                     command, plane=self._context.plane_reference(command.plane)
                 )
@@ -230,7 +234,10 @@ class SolidExecutor:
                     section_ids.append(sketch_id)
                     sketches.append(sketch_id)
                 command = command.bind_sections((section_ids[0], section_ids[1]))
-            if isinstance(command, PatternCommand) and command.feature_sources:
+            if (
+                isinstance(command, (PatternCommand, FeatureMirrorCommand))
+                and command.feature_sources
+            ):
                 command = command.bind_features(
                     tuple(execution.feature(index) for index in command.feature_sources)
                 )

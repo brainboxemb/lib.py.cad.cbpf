@@ -1,4 +1,4 @@
-title: Body mirror
+title: Body and applied feature mirror
 api: [transformations.mirror]
 specifications:
   - id: SPEC-BMIRROR-PLANE
@@ -7,3 +7,9 @@ specifications:
     statement: The reflected shape replaces the authored root and remains in the same component. Preserve the immutable source intent; reject non-plane and cross-component requests.
   - id: SPEC-BMIRROR-HISTORY
     statement: The original shape remains in native feature history but not as an extra final material body. Subsequent supported transformations act on the reflected result.
+  - id: SPEC-FMIRROR-SOURCE
+    statement: With an explicit source or completed named-feature handle, reflect selected exact applied operations on the same receiver in timeline order. Retain the originals. Reject ambiguous, empty, duplicate, unavailable, foreign-owner or conflicting selections and independent body history.
+  - id: SPEC-FMIRROR-IR
+    statement: Encode a feature mirror as a typed plane and nonempty distinct receiver-history offsets on the complete preceding receiver, normalized oldest first. Preserve receiver origin, name, same-body continuity and symbolic dependencies. Existing body mirror and pattern formats remain unchanged.
+  - id: SPEC-FMIRROR-SCOPE
+    statement: Direct feature mirror supports single-command applied cuts and associated fillets or chamfers. Prior repeat sources, additive groups, multi-command sources and sheet-metal continuation remain outside this step.

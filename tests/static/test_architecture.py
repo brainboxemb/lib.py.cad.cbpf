@@ -1806,6 +1806,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/modifiers.py": {
+            "cbpf.backend.solidcraft.commands.mirror",
             "cbpf.backend.solidcraft.commands.pattern",
             "collections.abc",
             "cbpf.backend.solidcraft.commands",
@@ -1827,6 +1828,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "backend/solidcraft/translators/transforms.py": {
+            "cbpf.shared.diagnostics",
             "cbpf.backend.solidcraft.commands",
             "cbpf.backend.solidcraft.commands.mirror",
             "cbpf.backend.solidcraft.commands.naming",
