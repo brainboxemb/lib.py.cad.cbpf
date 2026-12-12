@@ -355,13 +355,13 @@ verifications:
       - All three distinct observed names bind in original command order; malformed second cut identity or name or missing modifier name fails before the repeat. This is simulated evidence.
   - id: VER-CUT-RIM-PLAN
     verifies: [SPEC-CUT-RIM, BKS-SC-CUT-RIM]
-    owner: unit.backend
+    owner: integration.source
     method: Plan a named slot cut rim with an unrelated earlier or later hole and either edge modifier.
     criteria:
       - Preserve the typed operation selector and bind only the exact named target-bound cut command index.
   - id: VER-CUT-RIM-INVALID
     verifies: [SPEC-CUT-RIM]
-    owner: unit.backend
+    owner: unit.frontend
     method: Request a missing, suppressed, duplicate or copied receiver name.
     criteria:
       - Reject the unavailable name before registering a modifier.
