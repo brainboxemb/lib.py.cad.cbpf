@@ -1,0 +1,603 @@
+{
+  "schema": 1,
+  "step": "step0140",
+  "source_sha": "e13ef0d45088fe1edb238e3d8f03b99a656af1f3",
+  "native_scope": "primary",
+  "nodes": [
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_exploded_view.py::test_native_exploded_views",
+      "id": "TEST-EXPLODED-SC-NATIVE",
+      "verifies": [
+        "VER-EXPLODED-SC-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_exploded_view.py::test_native_nested_exploded_view",
+      "id": "TEST-EXPLODED-SC-NESTED",
+      "verifies": [
+        "VER-EXPLODED-SC-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen[literal]",
+      "id": "TEST-PARAM-SET-SC-NATIVE",
+      "verifies": [
+        "VER-PARAM-SET-SC-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen[symbolic]",
+      "id": "TEST-PARAM-SET-SC-NATIVE",
+      "verifies": [
+        "VER-PARAM-SET-SC-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen[component]",
+      "id": "TEST-PARAM-SET-SC-NATIVE",
+      "verifies": [
+        "VER-PARAM-SET-SC-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_mixed_unit_parameter_batch",
+      "id": "TEST-PARAM-SET-SC-MIXED-UNITS",
+      "verifies": [
+        "VER-PARAM-SET-SC-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_failed_parameter_edit_invalidates_output",
+      "id": "TEST-PARAM-SET-SC-FAILURE",
+      "verifies": [
+        "VER-PARAM-SET-SC-FAILURE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_pattern.py::test_adapter_pattern_one_original_saved_edits[False-linear]",
+      "id": "TEST-SOLPAT-COUNT-ONE-EDIT",
+      "verifies": [
+        "VER-SOLPAT-COUNT-ONE-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_pattern.py::test_adapter_pattern_one_original_saved_edits[False-rectangular]",
+      "id": "TEST-SOLPAT-COUNT-ONE-EDIT",
+      "verifies": [
+        "VER-SOLPAT-COUNT-ONE-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_pattern.py::test_adapter_pattern_one_original_saved_edits[True-linear]",
+      "id": "TEST-SOLPAT-COUNT-ONE-EDIT",
+      "verifies": [
+        "VER-SOLPAT-COUNT-ONE-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_pattern.py::test_adapter_pattern_one_original_saved_edits[True-rectangular]",
+      "id": "TEST-SOLPAT-COUNT-ONE-EDIT",
+      "verifies": [
+        "VER-SOLPAT-COUNT-ONE-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_pattern_suppression_saved_edits",
+      "id": "TEST-CONFIG-SC-SHEET-PATTERN-SWITCH",
+      "verifies": [
+        "VER-CONFIG-SC-SHEET-PATTERN-SWITCH"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_pattern_initial_absence",
+      "id": "TEST-CONFIG-SC-SHEET-INITIAL-ABSENT",
+      "verifies": [
+        "VER-CONFIG-SC-SHEET-INITIAL-ABSENT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_fold_saved_edits[fixed]",
+      "id": "TEST-SC-SHEET-FOLD-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-FOLD-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_fold_saved_edits[sketch]",
+      "id": "TEST-SC-SHEET-FOLD-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-FOLD-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_edge_flange_saved_edits",
+      "id": "TEST-SC-SHEET-EDGE-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-EDGE-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_hem_saved_edits",
+      "id": "TEST-SC-SHEET-HEM-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-HEM-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_path_flange_saved_edits",
+      "id": "TEST-SC-SHEET-PATH-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-PATH-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_perforate_saved_edits",
+      "id": "TEST-SC-SHEET-PERFORATE-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-PERFORATE-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_cut_pattern_fold_saved_edits",
+      "id": "TEST-SC-SHEET-CUT-PATTERN-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-CUT-PATTERN-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_components_saved_edits[2]",
+      "id": "TEST-SC-SHEET-COMPONENT-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-COMPONENT-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_components_saved_edits[1]",
+      "id": "TEST-SC-SHEET-COMPONENT-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-COMPONENT-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_counterbore_and_formed_cuts[False]",
+      "id": "TEST-SC-SHEET-PHYSICAL-CUT-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-PHYSICAL-CUT-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_counterbore_and_formed_cuts[True]",
+      "id": "TEST-SC-SHEET-PHYSICAL-CUT-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-PHYSICAL-CUT-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_contour_ordinary_hole[False]",
+      "id": "TEST-SC-SHEET-CONTOUR-HOLE-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-CONTOUR-HOLE-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_contour_ordinary_hole[True]",
+      "id": "TEST-SC-SHEET-CONTOUR-HOLE-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-CONTOUR-HOLE-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_independent_sheet_sketch_patterns",
+      "id": "TEST-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS",
+      "verifies": [
+        "VER-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_grouped_sheet_bodies_saved_edits",
+      "id": "TEST-SC-SHEET-MIXED-OWNER",
+      "verifies": [
+        "VER-SC-SHEET-MIXED-OWNER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_optional_cut_before_fold_in_linked_component[120]",
+      "id": "TEST-CONFIG-SC-SHEET-PRE-FOLD-SWITCH",
+      "verifies": [
+        "VER-CONFIG-SC-SHEET-PRE-FOLD-SWITCH"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_optional_cut_before_fold_in_linked_component[50]",
+      "id": "TEST-CONFIG-SC-SHEET-PRE-FOLD-SWITCH",
+      "verifies": [
+        "VER-CONFIG-SC-SHEET-PRE-FOLD-SWITCH"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_independent_sheet_switches_saved_edits[False]",
+      "id": "TEST-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES",
+      "verifies": [
+        "VER-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_independent_sheet_switches_saved_edits[True]",
+      "id": "TEST-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES",
+      "verifies": [
+        "VER-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_bracket_fixed_edge_names",
+      "id": "TEST-SC-SHEET-BRACKET-EDGE-NAMES",
+      "verifies": [
+        "VER-SC-SHEET-BRACKET-EDGE-NAMES"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_bracket_semantic_edge_names[cardinal]",
+      "id": "TEST-SC-SHEET-BRACKET-SEMANTIC",
+      "verifies": [
+        "VER-SC-SHEET-BRACKET-SEMANTIC"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_bracket_semantic_edge_names[named]",
+      "id": "TEST-SC-SHEET-BRACKET-SEMANTIC",
+      "verifies": [
+        "VER-SC-SHEET-BRACKET-SEMANTIC"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_semantic_sheet_owner[cardinal]",
+      "id": "TEST-SC-SHEET-EDGE-OWNER",
+      "verifies": [
+        "VER-SC-SHEET-EDGE-OWNER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_semantic_sheet_owner[named]",
+      "id": "TEST-SC-SHEET-EDGE-OWNER",
+      "verifies": [
+        "VER-SC-SHEET-EDGE-OWNER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_named_sheet_skin_direction[top]",
+      "id": "TEST-SC-SHEET-NAMED-SKIN",
+      "verifies": [
+        "VER-SC-SHEET-NAMED-SKIN"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_named_sheet_skin_direction[bottom]",
+      "id": "TEST-SC-SHEET-NAMED-SKIN",
+      "verifies": [
+        "VER-SC-SHEET-NAMED-SKIN"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_construction_plane_native.py::test_native_rotated_positioned_sketch",
+      "id": "TEST-SC-FRAME-SAVED-EDIT",
+      "verifies": [
+        "VER-SC-FRAME-SAVED-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_saved_native_edits",
+      "id": "TEST-SKPAT-AUTO-SAVED",
+      "verifies": [
+        "VER-SKPAT-AUTO-SAVED"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_count_domain[False]",
+      "id": "TEST-SKPAT-AUTO-EDIT-DOMAIN",
+      "verifies": [
+        "VER-SKPAT-AUTO-EDIT-DOMAIN"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_count_domain[True]",
+      "id": "TEST-SKPAT-AUTO-EDIT-DOMAIN",
+      "verifies": [
+        "VER-SKPAT-AUTO-EDIT-DOMAIN"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_automatic_pattern_native.py::test_automatic_pattern_independent_sheet_definitions",
+      "id": "TEST-SKPAT-AUTO-SHEET",
+      "verifies": [
+        "VER-SKPAT-AUTO-SHEET"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_boolean_join_edges_native.py::test_mirrored_join_roots_survive_later_joins_and_saved_edit",
+      "id": "TEST-JOINEDGE-NATIVE-FILLET",
+      "verifies": [
+        "VER-JOINEDGE-NATIVE-FILLET"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_boolean_join_edges_native.py::test_scoped_join_root_chamfer",
+      "id": "TEST-JOINEDGE-NATIVE-CHAMFER",
+      "verifies": [
+        "VER-JOINEDGE-NATIVE-CHAMFER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_detached_multi_profile_cut_native.py::test_detached_multi_profile_cut_saved_edit",
+      "id": "TEST-EXTRUDE-DETACHED-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-DETACHED-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_drawing_native.py::test_public_drawing_saved_dimension",
+      "id": "TEST-DRAWING-SC-SAVED-DIMENSION",
+      "verifies": [
+        "VER-DRAWING-SC-SAVED-DIMENSION"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_drawing_native.py::test_public_drawing_tangent_edges",
+      "id": "TEST-DRAWING-SC-TANGENT-EDGES",
+      "verifies": [
+        "VER-DRAWING-SC-TANGENT-EDGES"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_positive-96000-minimum0-maximum0]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_negative-96000-minimum1-maximum1]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_symmetric-96000-minimum2-maximum2]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_interval-96000-minimum3-maximum3]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_xz-96000-minimum4-maximum4]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_tube-1130.9733552923256-minimum5-maximum5]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_cut-83433.62938564083-minimum6-maximum6]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_union-96000-minimum7-maximum7]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_intersection-12566.370614359172-minimum8-maximum8]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_independent_lettering[single-I-YZ-1-1-0]",
+      "id": "TEST-EXTRUDE-TEXT",
+      "verifies": [
+        "VER-EXTRUDE-TEXT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_independent_lettering[counter-O-XY--1-1-1]",
+      "id": "TEST-EXTRUDE-TEXT",
+      "verifies": [
+        "VER-EXTRUDE-TEXT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_independent_lettering[dot-i-XZ-1-2-0]",
+      "id": "TEST-EXTRUDE-TEXT",
+      "verifies": [
+        "VER-EXTRUDE-TEXT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_independent_lettering[space-I O-XY-1-2-1]",
+      "id": "TEST-EXTRUDE-TEXT",
+      "verifies": [
+        "VER-EXTRUDE-TEXT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_independent_lettering[word-HELLO-XY-1-5-1]",
+      "id": "TEST-EXTRUDE-TEXT",
+      "verifies": [
+        "VER-EXTRUDE-TEXT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_independent_lettering[multiple_counters-ABP-XY-1-3-4]",
+      "id": "TEST-EXTRUDE-TEXT",
+      "verifies": [
+        "VER-EXTRUDE-TEXT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_documented_independent_text",
+      "id": "TEST-EXTRUDE-TEXT-EXAMPLE",
+      "verifies": [
+        "VER-EXTRUDE-TEXT-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_independent_lettering_owners",
+      "id": "TEST-EXTRUDE-TEXT-OWNERS",
+      "verifies": [
+        "VER-EXTRUDE-TEXT-OWNERS"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_historical_cap_native.py::test_box_loft_current_top_saved_edit",
+      "id": "TEST-LOFT-COMPOSITE-DATUM",
+      "verifies": [
+        "VER-LOFT-COMPOSITE-DATUM"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_mirror_inside_independently_placed_occurrences",
+      "id": "TEST-BMIRROR-OCCURRENCE-PLACEMENT",
+      "verifies": [
+        "VER-BMIRROR-OCCURRENCE-PLACEMENT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_dependent_mirror_removal_with_appearance",
+      "id": "TEST-BMIRROR-DEPENDENT-NATIVE",
+      "verifies": [
+        "VER-BMIRROR-DEPENDENT-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_first_editable_occurrence_placement",
+      "id": "TEST-OCCURRENCE-EDITABLE-NATIVE",
+      "verifies": [
+        "VER-OCCURRENCE-EDITABLE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_interleaved_nested_mirror_copy",
+      "id": "TEST-OCCURRENCE-DEFERRED-NATIVE",
+      "verifies": [
+        "VER-OCCURRENCE-DEFERRED-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_untouched_linked_copy_keeps_earlier_pose",
+      "id": "TEST-OCCURRENCE-COPY-INHERITED-NATIVE",
+      "verifies": [
+        "VER-OCCURRENCE-COPY-INHERITED-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[before-definition]",
+      "id": "TEST-OCCURRENCE-COPY-ORDER",
+      "verifies": [
+        "VER-OCCURRENCE-COPY-ORDER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[before-copy]",
+      "id": "TEST-OCCURRENCE-COPY-ORDER",
+      "verifies": [
+        "VER-OCCURRENCE-COPY-ORDER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_mirror_occurrence_native.py::test_unrelated_copy_order_preserves_mirrored_definition[after-copy]",
+      "id": "TEST-OCCURRENCE-COPY-ORDER",
+      "verifies": [
+        "VER-OCCURRENCE-COPY-ORDER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation[sheet_fold]",
+      "id": "TEST-SC-SHEET-CONTINUATION-EXAMPLE",
+      "verifies": [
+        "VER-SC-SHEET-CONTINUATION-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation[sheet_edge_flange]",
+      "id": "TEST-SC-SHEET-CONTINUATION-EXAMPLE",
+      "verifies": [
+        "VER-SC-SHEET-CONTINUATION-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_hem]",
+      "id": "TEST-SC-SHEET-ADDITIONAL-EXAMPLE",
+      "verifies": [
+        "VER-SC-SHEET-ADDITIONAL-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_path_flange]",
+      "id": "TEST-SC-SHEET-ADDITIONAL-EXAMPLE",
+      "verifies": [
+        "VER-SC-SHEET-ADDITIONAL-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_perforate]",
+      "id": "TEST-SC-SHEET-ADDITIONAL-EXAMPLE",
+      "verifies": [
+        "VER-SC-SHEET-ADDITIONAL-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_tapered_extrude_native.py::test_tapered_rectangle_saved_edits",
+      "id": "TEST-EXTRUDE-TAPER-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-TAPER-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_saved_edits",
+      "id": "TEST-TAPERED-BOX-NATIVE",
+      "verifies": [
+        "VER-TAPERED-BOX-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_documented_example",
+      "id": "TEST-TAPERED-BOX-EXAMPLE",
+      "verifies": [
+        "VER-TAPERED-BOX-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_tapered_extrude_native.py::test_tapered_circle_negative_direction",
+      "id": "TEST-EXTRUDE-TAPER-CIRCLE",
+      "verifies": [
+        "VER-EXTRUDE-TAPER-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_hub75_seam_loft_native.py::test_hub75_exact_seam_loft_and_saved_edits",
+      "id": "TEST-SC-LOFT-HUB75-SEAM",
+      "verifies": [
+        "VER-SC-LOFT-HUB75-SEAM"
+      ]
+    }
+  ]
+}
