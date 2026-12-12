@@ -112,8 +112,8 @@ class SketchDimensionsIR:
             raise _invalid("Explicitly declare every initial source as a numeric seed.")
         if sketch.open_chain is not None:
             _seed(sketch.open_chain)
-        for source in sketch.entities:
-            _seed(source)
+        for entity in sketch.entities:
+            _seed(entity)
         if (
             not isinstance(self.anchors, tuple)
             or not self.anchors

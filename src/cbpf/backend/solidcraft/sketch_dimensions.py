@@ -86,7 +86,8 @@ def verify_dimension(
         or result.get("redundant", False) is not False
         or result.get("type") != kind
         or result.get("unit") != unit
-        or type(measured) not in (int, float)
+        or not isinstance(measured, (int, float))
+        or isinstance(measured, bool)
         or not math.isfinite(measured)
         or not math.isclose(measured, scalar_value(dimension.value), abs_tol=1e-6)
         or not isinstance(solve, dict)
