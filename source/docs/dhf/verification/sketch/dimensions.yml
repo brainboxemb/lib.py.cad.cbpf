@@ -96,3 +96,48 @@ verifications:
     method: Measure connected tangent arcs and point-on-curve geometry after edits.
     criteria:
       - Shared points, tangent direction, independent dimensions and identities agree.
+  - id: VER-SKPATH-INTENT
+    verifies: [SPEC-SKPATH-INTENT]
+    owner: unit.ir
+    method: Compare open and closed segment validity, references and seed intent.
+    criteria:
+      - Original members and terminal vertex remain exact; invalid and unqualified seeds are refused.
+  - id: VER-SKPATH-BIND
+    verifies: [SPEC-SKPATH-BIND]
+    owner: unit.backend
+    method: Compare controlled opaque curve binding for mixed open paths.
+    criteria:
+      - Only the authored adjacent endpoint is bound, including reversed observed arcs.
+  - id: VER-SKPATH-EDIT
+    verifies: [SPEC-SKPATH-EDIT]
+    owner: integration.backend
+    method: Independently measure open line and arc geometry before and after parameter edits and reopen.
+    criteria:
+      - Exact tangent, center, endpoints, dimensions and curve identities agree; no solid is created.
+  - id: VER-SKPATH-SHEET
+    verifies: [SPEC-SKPATH-SHEET]
+    owner: integration.backend
+    method: Compare exact contour joints, sheet commands and developed geometry through saved edits.
+    criteria:
+      - The roll angles, inner radii, developed dimensions and material volume agree with independent formulas.
+      - Exact observed curves are used by the sheet feature without an extrusion substitute.
+
+  - id: VER-SKPROJ-INTENT
+    verifies: [SPEC-SKPROJ-INTENT]
+    owner: unit.ir
+    method: Compare neutral wire data and reject invalid projection roles and sources.
+    criteria:
+      - Original source identity, target-local address and parameter discovery agree.
+  - id: VER-SKPROJ-BIND
+    verifies: [SPEC-SKPROJ-BIND]
+    owner: unit.backend
+    method: Translate exact earlier roots and inspect controlled linked curve evidence.
+    criteria:
+      - Missing, ambiguous, lost, frozen or material projections are refused.
+  - id: VER-SKPROJ-EDIT
+    verifies: [SPEC-SKPROJ-EDIT]
+    owner: integration.backend
+    method: Measure independent source and target solids and inspect links through edits and reopen.
+    criteria:
+      - Exact original curve and linked construction identities remain associated.
+      - Target center, independent radius and both volumes agree with geometric formulas.
