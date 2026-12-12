@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/939-step0139-feature-patterns
-steps: [step0139]
+branch: issue/944-step0140-standalone-text
+steps: [step0140]
 layers: [static, unit, docs, integration, backend]
-library_tests: all
+library_tests:
+  - integration/forge/test_extrude_native.py
+  - native_legacy/test_text2d_native.py

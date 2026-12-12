@@ -16,6 +16,27 @@ and API of the step in which they appear.
 
 ### Public API and behavior
 
+- **Changed:** `Text2D()` in a standard-plane `Sketch` can be extruded
+  independently using `Sketch.extrude(distance)`. Disconnected letter
+  regions become separate closed solids, preserving letter openings and
+  editable text. Height, baseline and thickness can be parameter driven.
+  Existing face-attached lettering requires no migration. Independent
+  lettering is a final result, not a single-body operand.
+
+  ```python
+  from cbpf import Plane, Sketch, Text2D
+
+  with Sketch("Letters", plane=Plane.XY) as text:
+      Text2D("HELLO", height=20)
+  model = text.extrude(3)
+  ```
+
+  This behavior is under verification in the development candidate.
+
+## [Step 0139] - 2026-12-11
+
+### Public API and behavior
+
 - **Changed:** `Shape.linear_pattern()`, `rectangular_pattern()`,
   `circular_pattern()` and `path_pattern()` accept an immediate
   fillet or chamfer result as a feature source on corresponding existing
@@ -54,7 +75,7 @@ and API of the step in which they appear.
 
   This makes eight beveled holes, with one corner of the grid omitted.
   Existing single-source models require no migration. The new behavior
-  is in the development candidate, not the stable package release.
+  is in the accepted development step, not the stable package release.
 
 ### Internal implementation
 

@@ -8,6 +8,8 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 MAX_BYTES = 100 * 1024 * 1024
+# Bound expansion separately from the compressed archive download.
+MAX_UNPACKED_BYTES = 256 * 1024 * 1024
 
 
 class StaleEvidence(ValueError):
@@ -18,7 +20,7 @@ def extract_evidence(archive: bytes, output: Path, source: str) -> None:
     """Validate archive paths, size and provenance before writing data only."""
     with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
         members = bundle.infolist()
-        if sum(item.file_size for item in members) > MAX_BYTES:
+        if sum(item.file_size for item in members) > MAX_UNPACKED_BYTES:
             raise ValueError("PR evidence exceeds unpacked size limit.")
         names = set()
         for item in members:
