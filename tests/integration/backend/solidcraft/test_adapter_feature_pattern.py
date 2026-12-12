@@ -98,7 +98,12 @@ def test_adapter_direct_feature_mirror(
         assert not any(c["command"] == "solid.remove" for c in commands)
         assert sum(c["command"] == "solid.hole" for c in commands) == 1
         _verify(
-            backend, native_query, values, modifier, holes=2, modified=2,
+            backend,
+            native_query,
+            values,
+            modifier,
+            holes=2,
+            modified=2,
             stations=stations,
         )
         backend.save(design)
@@ -107,7 +112,12 @@ def test_adapter_direct_feature_mirror(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         _verify(
-            backend, native_query, values, modifier, holes=2, modified=2,
+            backend,
+            native_query,
+            values,
+            modifier,
+            holes=2,
+            modified=2,
             stations=stations,
         )
         for name, value in (
@@ -124,7 +134,12 @@ def test_adapter_direct_feature_mirror(
             assert edit["errors"] == [], (name, value, edit)
             values[name] = value
             _verify(
-                backend, native_query, values, modifier, holes=2, modified=2,
+                backend,
+                native_query,
+                values,
+                modifier,
+                holes=2,
+                modified=2,
                 stations=stations,
             )
 

@@ -234,7 +234,10 @@ class SolidExecutor:
                     section_ids.append(sketch_id)
                     sketches.append(sketch_id)
                 command = command.bind_sections((section_ids[0], section_ids[1]))
-            if isinstance(command, (PatternCommand, FeatureMirrorCommand)) and command.feature_sources:
+            if (
+                isinstance(command, (PatternCommand, FeatureMirrorCommand))
+                and command.feature_sources
+            ):
                 command = command.bind_features(
                     tuple(execution.feature(index) for index in command.feature_sources)
                 )

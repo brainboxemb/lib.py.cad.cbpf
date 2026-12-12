@@ -80,7 +80,9 @@ def plan_transform(
         return context.emit(PlannedCommand(RenameBodyCommand(geometry.name), source))
     if isinstance(geometry, FeatureMirrorIR):
         if position != (0, 0, 0):
-            raise planning_error("Feature mirror requires an unshifted owner-local source.")
+            raise planning_error(
+                "Feature mirror requires an unshifted owner-local source."
+            )
         selected = geometry.feature_sources()
         if any(
             not (
@@ -96,8 +98,7 @@ def plan_transform(
         source = context.realize(geometry.source, position)
         spans, indices = resolve_feature_spans(context, source, selected)
         if any(len(span) != 1 for span in spans) or any(
-            context.step(index).tool is not None
-            or context.step(index).target is None
+            context.step(index).tool is not None or context.step(index).target is None
             for index in indices
         ):
             raise _unsupported_feature_mirror()

@@ -47,7 +47,10 @@ def plan_pattern(
     feature_indices: tuple[int, ...] = ()
     if geometry.has_feature_source:
         spans, feature_indices = resolve_feature_spans(
-            context, source, geometry.feature_sources(), named=geometry.feature is not None
+            context,
+            source,
+            geometry.feature_sources(),
+            named=geometry.feature is not None,
         )
         if geometry.operation_ref is not None:
             if len(feature_indices) != 1:

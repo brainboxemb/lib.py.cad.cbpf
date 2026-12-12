@@ -71,8 +71,8 @@ from cbpf.ir.shape import (
     BodyRotateIR,
     BooleanIR,
     EdgeModifierIR,
-    FeatureMirrorIR,
     Face,
+    FeatureMirrorIR,
     HoleIR,
     PlasticIR,
     Reference,
@@ -524,7 +524,8 @@ class ShapeTranslator:
                 shape, geometry, parent, _PlanContext(self, commands, copies)
             )
         if isinstance(
-            geometry, (BodyMirrorIR, BodyMoveIR, BodyRenameIR, BodyRotateIR, FeatureMirrorIR)
+            geometry,
+            (BodyMirrorIR, BodyMoveIR, BodyRenameIR, BodyRotateIR, FeatureMirrorIR),
         ):
             return plan_transform(
                 shape, geometry, position, _PlanContext(self, commands, copies)
