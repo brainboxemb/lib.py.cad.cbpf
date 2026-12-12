@@ -111,3 +111,21 @@ an error. A nonintersecting cut can legitimately remove no material;
 its contract needs separate treatment. The saved-document parameter
 edit path must be considered as well as initial execution. No new
 product behavior is admitted by this diagnostic.
+
+## Attached annular mounting-post alternative
+
+Focused run 49026984261 at b7984ca7b4010ab015e030e0f5f919088db98eb4
+passed all five CAD cases and all selected CI jobs. The attached
+annular test uses the same rounded shell, seed location, diameters and
+2×2 layout as the Raspberry Pi request. Through a pitch reduction to
+29 mm, x count grows from 2 to 3 (six posts), later falls to 1 (two
+posts), regrows to 3 and restores to 2. Height 4→5→4, wall 2→3→2,
+pitch and every saved count reopen, including final restored reopen,
+pass independent closed volume, bounds, bore bottom and annular top
+height checks. One exact applied extrusion and one feature pattern
+retain Tray; no Combine or separate post bodies.
+
+This completes the proposed bounded alternative witnesses for #483,
+not the public ordinary-tool-set implementation. The strict disjoint
+join policy, ordinary lowering eligibility, shared-set ownership and
+exact first P3 checkpoint are still review decisions.
