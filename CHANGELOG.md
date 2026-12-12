@@ -14,6 +14,19 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [Step 0150] - 2026-12-12
+
+### Internal implementation
+
+- **Added:** Positive origin-relative X/Y driving coordinates, connected
+  line/arc and arc/arc tangency, and point-on-line/arc/circle relations.
+  The common sketch solver retains exact referenced point and curve identities.
+  Independent radius, endpoint and profile dimensions survive saved edits,
+  restoration and fresh construction of a revolved crown. Impossible geometry
+  is refused. Signed or zero driving point coordinates and free-point merging
+  remain unsupported. Public modeling signatures and existing coordinate-driven
+  models are unchanged; no migration is required.
+
 ## [Step 0149] - 2026-12-12
 
 ### Internal implementation
