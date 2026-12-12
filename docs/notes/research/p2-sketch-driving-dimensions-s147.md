@@ -240,7 +240,7 @@ length L and angle A should have end (L cos A, L sin A). An arc with fixed
 center and declared start direction, radius R and signed sweep S should
 have end at center + R (cos(start+S), sin(start+S)); preserve the intended
 major/minor branch. These are independent numerical test oracles, not
-lowering formulas. A circle with fixed center and driven diameter D should
+lowering formulas. A circle with fixed center and driving diameter D should
 have area pi D^2 / 4 and extrusion volume pi D^2 h / 4. Require the actual
 backend dimension expressions to remain driving and inspect edited/reopened
 geometry. Use only authoring modes explicitly proven by those cases.
