@@ -607,3 +607,61 @@ applied repeats. A later change must establish equivalent semantics
 for a single unshared eligible tool, exact owner/receiver, authored
 frame, no independent use and the actual kernel rebuild policy.
 Keep generic group consumption and member identity review separate.
+
+
+## 14. Next bounded P3 capability — ordinary pattern as a Boolean tool
+
+Proposed public extension for review after S154. Prioritize #483 over
+specialized cut/fillet groups. Keep the existing Shape API and neutral
+BooleanIR/BodyPatternIR serialization; no separate public selector:
+
+```python
+from cbpf import Box, Cylinder
+
+plate = Box(60, 40, 5)
+seed = Cylinder(d=4, h=8).move(x=-20, y=-5, z=5.5)
+posts = seed.rectangular_pattern(count=(3, 1), spacing=(10, 20))
+model = plate + posts
+```
+
+The measured alternative in #995 proves the required associative count,
+pitch, dimension and reopen behavior through an applied repeat. Start with
+one exact unshared independent cylinder tool and same-owner solid receiver;
+then a direct face-attached single-region extrusion (the annular Raspberry
+Pi mounting post). Keep the actual user-authored pattern and Boolean in IR.
+In SolidCraft lower one tool seed as a direct material operation followed
+by one existing original-inclusive feature pattern. Do not construct a
+list of independent bodies and freeze the Combine participant names.
+Preserve existing unshared operand detection, source and result ownership,
+symbolic dimensions, placements and supported alignment/reversal. A named
+or independently reused seed or pattern, cross-owner dependency, unsupported
+source family, independent tool-set presentation, or unsupported pattern
+mode must remain explicit refusal until separately established. No new
+body-set registry, geometry classifier, public group type, or fallback
+on a failed kernel command. Other ordinary pattern uses remain terminal.
+
+Clarify the disjoint case against actual public contracts, not a new
+kernel responsibility. Current booleans.union explicitly supports
+connected unions producing one solid and does not establish arbitrary
+disconnected unions. Current booleans.cut removes material where it
+overlaps and already includes an unchanged-cut example. The observed
+disjoint applied join warning and nonintersecting-cut warning are not
+evidence of a new required CBPF geometry validation algorithm. Preserve
+these documented limitations, let SolidCraft judge the actual Boolean,
+and retain its diagnostics. Do not claim a disconnected joined result
+is supported or infer connectivity from a body name, closed flag or
+shell count. No additional CBPF connectivity rule is proposed. Compare
+the existing ordinary command behavior to the bounded applied route
+before asserting equivalence beyond connected material.
+
+Acceptance: independent join/cut volumes and axes, exact command plan
+with one receiver-bound seed and one repeat, no surviving independent
+tool bodies, count one/growth/shrink, pitch/height edits and saved
+reopen. Attached annulus includes measured floor/wall edits and bore
+depth. Source-only negative tests for shared/independent operands,
+presentation, wrong owner, unsupported source and modes; retain all
+existing terminal restrictions outside this bounded right-hand Boolean
+case. Add an executable API/CHANGELOG example and explain scope.
+Treat arbitrary multi-targets, text body sets, member selection and
+occurrence ownership as separate P3 steps. No implementation authorized
+by this design note.
