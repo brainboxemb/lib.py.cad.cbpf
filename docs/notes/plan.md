@@ -28,17 +28,31 @@ belongs to the separate Remote workstream. #989 / draft #992 tracks
 the unresolved Boss support query; measured classification is not a
 replacement for strict boundary rejection without review.
 
-## Active modeling priority — P3
+## Active modeling priority — selected-face Draft
 
 Maintainer direction 2026-12-12: resume the general modeling program at
 S154 (#997, Change 0422); park the specific Star Knob cut/fillet group
 #975 with its research branch #996 retained. General result and ownership
-semantics and ordinary pattern composition take precedence over this
-consumer extension. S154 is internal only; #483 consumption follows a
-separate design decision. #989 Boss Desktop and #990 taper research stay
-open without interrupting the active checkpoint.
+semantics and ordinary pattern composition remain the general program.
+Maintainer direction 2026-12-12 21:51 UTC: after S154, prioritize the
+selected-face Draft feature #999 (Acrylic Letter Clamp) before resuming
+ordinary patterned Boolean tools #483. Research PR #1000 provides
+direct SolidCraft evidence; review exact public syntax and feature
+composition scope before implementation. Preserve #990 tapered extrusion
+research separately; it is not selected-face Draft. #989 Boss Desktop
+and #975 remain independent. No catalog migration is a library gate.
 
-## Current status — S153 accepted (2026-12-12)
+## Current status — S154 accepted (2026-12-12)
+
+S154 (#998, Change 0422) is accepted on DEV at `cb4b4c08`.
+Permanent primary 49031003565 published `cb920e37`; immutable
+`snapshot/step0154` at `2d9ac506` matches the accepted source tree.
+All required checks passed: 1719 unit, 479 integration, 539 tooling,
+691 SolidCraft. Extended 49031453839 is independent. Internal result
+roles only; public behavior unchanged.
+[Review](../dhf/history/reviews/step0154-planned-material-results.md).
+
+## S153 accepted (2026-12-12)
 
 S153 (#979, Change 0419) is accepted on DEV at `80adec91`.
 Permanent primary 49014171986 published `82c11357`; immutable
@@ -168,7 +182,7 @@ independent; no catalog migration is an acceptance gate for these steps.
 | --- | --- | --- |
 | P1 | Applied Operation Composition | Bounded S141–S146 scope accepted; retain recorded limits. |
 | P2 | Sketch Dimensions and Geometric Constraints | Bounded internal S147–S153 accepted; public related sketch authoring remains for review. |
-| P3 | Result Cardinality and Ownership | S154 candidate #997; planned material result semantics. #948 retains broader design. |
+| P3 | Result Cardinality and Ownership | S154 accepted #998; resume #483 after selected-face Draft #999. #948 retains broader design. |
 | P4 | Pattern Distance and Extrusion Extent | Design available in #948 (formerly P3). |
 | P5 | Feature and Reference Coverage | Partial design in #948 (formerly P4); coordinate sketch references with P2. |
 | P6 | Remaining Modeling Domains | Review scope (formerly P5). |
@@ -187,8 +201,8 @@ Do not rename immutable history or duplicate research merely to renumber it.
 | S152 | Associative Sketch References | Accepted #977; exact original circle/line linked construction projection from earlier independent extrusion roots, separate receiving circle and saved edits. [Change 0418](../dhf/changes/0418-associative-sketch-references.md). |
 | S153 | Integrated Sketch Verification | Accepted #979; exact two-member construction projection and independently edited extrusion/revolution roots, restoration and reopen. No additional public syntax or transformed/repeated related-sketch support. [Change 0419](../dhf/changes/0419-integrated-sketch-verification.md). |
 
-The bounded internal P2 sequence S147–S153 is accepted. S154 is the first
-internal P3 checkpoint after Desktop compatibility #963. Further public
+The bounded internal P2 sequence S147–S153 and the first internal P3
+checkpoint S154 are accepted. Selected-face Draft #999 is next priority. Further public
 API spellings, compatibility decisions and acceptance contracts require
 the normal change-first review.
 Public related-sketch authoring remains open (#957). No dependent
