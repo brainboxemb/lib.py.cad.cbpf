@@ -367,3 +367,257 @@ def test_geometric_equal_circles(native_case, native_session, native_query):
     with native_session(output, command, "reopen-session.json") as backend:
         native_query(backend, "doc.open", {"path": str(path)})
         assert check(backend, identity, 7) == ids
+
+
+@pytest.mark.parametrize("mode", ["horizontal", "vertical"])
+@pytest.mark.verifies("VER-SKREL-EDIT", id="TEST-SKREL-POINT-ALIGNMENT")
+def test_geometric_point_alignment(mode, native_case, native_session, native_query):
+    """Given: A two-line chain with a point aligned to the fixed start.
+    When: Edit the first length while retaining the second.
+    Then: The final point stays aligned but not coincident with the start.
+    """
+    output, command = native_case(f"geometric_point_{mode}")
+    a, b = (SketchReferenceIR("curve", member=i) for i in range(2))
+    start = SketchReferenceIR("vertex", member=0)
+    end = SketchReferenceIR("vertex", member=2)
+    first_mode = "horizontal" if mode == "vertical" else "vertical"
+
+    def orient(point):
+        return point if mode == "vertical" else point[::-1]
+
+    chain = OpenChainIR(
+        tuple(orient(point) for point in ((0, 0), (10, 0.3), (0.4, 8))),
+        (LineSegmentIR("a"), LineSegmentIR("b")),
+    )
+    size = ParameterIR("length_mm", LiteralIR(10), "mm")
+    sketch = SketchIR(
+        "AlignedPoints",
+        Plane.XY,
+        (),
+        open_chain=chain,
+        dimensions=SketchDimensionsIR(
+            (None,),
+            (start,),
+            (
+                SketchLengthDimensionIR(a, "length", size),
+                SketchLengthDimensionIR(b, "length", 13),
+            ),
+            (
+                SketchGeometricConstraintIR(first_mode, (a,)),
+                SketchGeometricConstraintIR(mode, (start, end)),
+            ),
+        ),
+    )
+    path = output / "model.sc"
+
+    def check(backend, identity, length):
+        first, second = _solved(backend, native_query, identity)
+        expected = orient((0, math.sqrt(13**2 - length**2)))
+        assert first["start_at"] == pytest.approx((0, 0), abs=1e-6)
+        assert first["end_at"] == pytest.approx(orient((length, 0)), abs=1e-6)
+        assert second["start_at"] == pytest.approx(orient((length, 0)), abs=1e-6)
+        assert second["end_at"] == pytest.approx(expected, abs=1e-6)
+        return first["id"], second["id"]
+
+    with native_session(output, command) as backend:
+        (identity,) = backend.execute(ModelIR((sketch,))).created_sketches
+        ids = check(backend, identity, 10)
+        result = native_query(
+            backend, "parameters.change", {"name": "length_mm", "expression": "12 mm"}
+        )
+        assert result["errors"] == []
+        assert check(backend, identity, 12) == ids
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identity, 12) == ids
+
+
+@pytest.mark.verifies("VER-SKREL-EDIT", id="TEST-SKREL-EQUAL-LINES")
+def test_geometric_equal_lines(native_case, native_session, native_query):
+    """Given: Two connected perpendicular lines with only one driving length.
+    When: Edit the length after adding equality.
+    Then: Both lengths follow without losing their direction or identity.
+    """
+    output, command = native_case("geometric_equal_lines")
+    a, b = (SketchReferenceIR("curve", member=i) for i in range(2))
+    chain = OpenChainIR(
+        ((0, 0), (10, 0.2), (10.3, 11)),
+        (LineSegmentIR("a"), LineSegmentIR("b")),
+    )
+    size = ParameterIR("length_mm", LiteralIR(10), "mm")
+    sketch = SketchIR(
+        "EqualLines",
+        Plane.XY,
+        (),
+        open_chain=chain,
+        dimensions=SketchDimensionsIR(
+            (None,),
+            (SketchReferenceIR("vertex", member=0),),
+            (SketchLengthDimensionIR(a, "length", size),),
+            (
+                SketchGeometricConstraintIR("horizontal", (a,)),
+                SketchGeometricConstraintIR("perpendicular", (a, b)),
+                SketchGeometricConstraintIR("equal", (a, b)),
+            ),
+        ),
+    )
+    path = output / "model.sc"
+
+    def check(backend, identity, length):
+        first, second = _solved(backend, native_query, identity)
+        assert first["start_at"] == pytest.approx((0, 0), abs=1e-6)
+        assert first["end_at"] == pytest.approx((length, 0), abs=1e-6)
+        assert second["start_at"] == pytest.approx((length, 0), abs=1e-6)
+        assert second["end_at"] == pytest.approx((length, length), abs=1e-6)
+        return first["id"], second["id"]
+
+    with native_session(output, command) as backend:
+        (identity,) = backend.execute(ModelIR((sketch,))).created_sketches
+        ids = check(backend, identity, 10)
+        result = native_query(
+            backend, "parameters.change", {"name": "length_mm", "expression": "14 mm"}
+        )
+        assert result["errors"] == []
+        assert check(backend, identity, 14) == ids
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identity, 14) == ids
+
+
+@pytest.mark.verifies("VER-SKREL-EDIT", id="TEST-SKREL-ARC-CENTER")
+def test_geometric_arc_center_alignment(native_case, native_session, native_query):
+    """Given: An anchored apex, driving radius and sweep, and vertical center alignment.
+    When: Change radius and reopen the closed extruded section.
+    Then: The center stays on the vertical axis, not at the origin.
+    """
+    output, command = native_case("geometric_arc_center")
+    radius = ParameterIR("radius_mm", LiteralIR(130), "mm")
+    arc = SketchReferenceIR("curve", 0, 0)
+    seed = ContourIR(
+        (ContourVertexIR((0, 35), "a"), ContourVertexIR((130, -95), "b")),
+        (ArcThroughSegmentIR("arc", (92, -3)), LineSegmentIR("chord")),
+    )
+    sketch = SketchIR(
+        "AlignedArc",
+        Plane.XY,
+        (seed,),
+        dimensions=SketchDimensionsIR(
+            (0,),
+            (SketchReferenceIR("vertex", 0, 0),),
+            (
+                SketchLengthDimensionIR(arc, "radius", radius),
+                SketchAngleDimensionIR(arc, "sweep", -90),
+            ),
+            (
+                SketchGeometricConstraintIR(
+                    "vertical",
+                    (SketchReferenceIR("center", 0, 0), SketchReferenceIR("origin")),
+                ),
+            ),
+        ),
+    )
+    path = output / "model.sc"
+
+    def check(backend, identity, size):
+        curves = _solved(backend, native_query, identity)
+        (curve,) = [item for item in curves if item["type"] == "arc"]
+        (chord,) = [item for item in curves if item["type"] == "line"]
+        assert curve["center_at"] == pytest.approx((0, 35 - size), abs=1e-6)
+        assert curve["radius"] == pytest.approx(size)
+        assert chord["start_at"] == pytest.approx((size, 35 - size), abs=1e-6)
+        assert chord["end_at"] == pytest.approx((0, 35), abs=1e-6)
+        assert curve["end_at"] == pytest.approx((0, 35), abs=1e-6)
+        assert curve["start_at"] == pytest.approx((size, 35 - size), abs=1e-6)
+        (body,) = backend.measure()
+        assert body.closed
+        assert body.volume_mm3 == pytest.approx(5 * size**2 * (math.pi / 2 - 1) / 2)
+        return curve["id"], chord["id"]
+
+    with native_session(output, command) as backend:
+        model = ModelIR((ShapeIR(ExtrudeIR(sketch, 5)),))
+        (identity,) = backend.execute(model).created_sketches
+        ids = check(backend, identity, 130)
+        result = native_query(
+            backend, "parameters.change", {"name": "radius_mm", "expression": "100 mm"}
+        )
+        assert result["errors"] == []
+        assert check(backend, identity, 100) == ids
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identity, 100) == ids
+
+
+@pytest.mark.verifies("VER-SKREL-EDIT", id="TEST-SKREL-RECTANGLE")
+def test_geometric_rectangle_extrusion(native_case, native_session, native_query):
+    """Given: A skewed four-line closed contour with two driving dimensions.
+    When: Solve orthogonal sides, edit width and height and reopen.
+    Then: The rectangle and independently calculated volume follow both sizes.
+    """
+    output, command = native_case("geometric_rectangle")
+    refs = tuple(SketchReferenceIR("curve", 0, i) for i in range(4))
+    seed = ContourIR(
+        tuple(
+            ContourVertexIR(point, name)
+            for point, name in zip(
+                ((0, 0), (10, 0.2), (10.3, 15), (-0.2, 14.8)),
+                ("a", "b", "c", "d"),
+                strict=True,
+            )
+        ),
+        tuple(LineSegmentIR(name) for name in ("bottom", "right", "top", "left")),
+    )
+    width = ParameterIR("width_mm", LiteralIR(10), "mm")
+    height = ParameterIR("height_mm", LiteralIR(15), "mm")
+    sketch = SketchIR(
+        "RelatedRectangle",
+        Plane.XY,
+        (seed,),
+        dimensions=SketchDimensionsIR(
+            (0,),
+            (SketchReferenceIR("vertex", 0, 0),),
+            (
+                SketchLengthDimensionIR(refs[0], "length", width),
+                SketchLengthDimensionIR(refs[1], "length", height),
+            ),
+            tuple(
+                SketchGeometricConstraintIR(
+                    "horizontal" if i % 2 == 0 else "vertical", (ref,)
+                )
+                for i, ref in enumerate(refs)
+            ),
+        ),
+    )
+    path = output / "model.sc"
+
+    def check(backend, identity, w, h):
+        curves = _solved(backend, native_query, identity)
+        assert len(curves) == 4
+        points = ((0, 0), (w, 0), (w, h), (0, h), (0, 0))
+        for curve, start, end in zip(curves, points[:-1], points[1:], strict=True):
+            assert curve["type"] == "line"
+            assert curve["start_at"] == pytest.approx(start, abs=1e-6)
+            assert curve["end_at"] == pytest.approx(end, abs=1e-6)
+        (body,) = backend.measure()
+        assert body.closed
+        assert body.volume_mm3 == pytest.approx(w * h * 5)
+        return tuple(curve["id"] for curve in curves)
+
+    with native_session(output, command) as backend:
+        model = ModelIR((ShapeIR(ExtrudeIR(sketch, 5)),))
+        (identity,) = backend.execute(model).created_sketches
+        ids = check(backend, identity, 10, 15)
+        for name, value in (("width_mm", 12), ("height_mm", 17)):
+            result = native_query(
+                backend,
+                "parameters.change",
+                {"name": name, "expression": f"{value} mm"},
+            )
+            assert result["errors"] == []
+        assert check(backend, identity, 12, 17) == ids
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identity, 12, 17) == ids
