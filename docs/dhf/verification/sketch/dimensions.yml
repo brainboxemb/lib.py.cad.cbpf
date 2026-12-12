@@ -29,3 +29,27 @@ verifications:
     method: Measure related sketches and a closed extrusion after parameter edits and reopen.
     criteria:
       - Independent measured geometry, driving parameters, exact identities and solved degrees of freedom agree.
+  - id: VER-SKREL-INTENT
+    verifies: [SPEC-SKREL-INTENT]
+    owner: unit.ir
+    method: Compare neutral wire data for explicit geometric relationships.
+    criteria:
+      - Ordered authored references and the origin are preserved.
+  - id: VER-SKREL-INVALID
+    verifies: [SPEC-SKREL-INVALID]
+    owner: unit.ir
+    method: Construct incompatible operands and duplicate relationships.
+    criteria:
+      - Invalid geometric relationships are refused before solver execution.
+  - id: VER-SKREL-BIND
+    verifies: [SPEC-SKREL-BIND]
+    owner: unit.backend
+    method: Bind controlled opaque identities and validate constraint responses.
+    criteria:
+      - Exact observed identities and new solved constraint evidence are required.
+  - id: VER-SKREL-EDIT
+    verifies: [SPEC-SKREL-EDIT]
+    owner: integration.backend
+    method: Measure geometric relationships before and after parameter changes and reopen.
+    criteria:
+      - Independent coordinates, sizes, curve identities and solved degrees of freedom agree.

@@ -5,9 +5,11 @@ from dataclasses import replace
 import pytest
 
 from cbpf.backend.solidcraft.sketch_dimensions import (
+    bind_constraints,
     bind_dimensions,
     bind_seed_topology,
     observe_arc_order,
+    verify_constraint,
     verify_dimension,
 )
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
@@ -24,6 +26,7 @@ from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_dimensions import (
     SketchAngleDimensionIR,
     SketchDimensionsIR,
+    SketchGeometricConstraintIR,
     SketchLengthDimensionIR,
 )
 from cbpf.ir.sketch_reference import SketchReferenceIR
@@ -266,3 +269,67 @@ def test_observed_reversed_arc_roles():
             "opaque_arc",
             {"curves": [{**inspected["curves"][0], "end_at": [1, 2]}]},
         )
+
+
+@pytest.mark.verifies("VER-SKREL-BIND", id="TEST-SKREL-BIND")
+def test_geometric_binding_uses_observed_references():
+    """Given: Round sources with opaque curve identities.
+    When: Bind center alignment and equality.
+    Then: Select the exact center, origin and pair with redundancy refusal.
+    """
+    sketch = _circles()
+    relations = replace(
+        sketch.dimensions,
+        constraints=(
+            SketchGeometricConstraintIR(
+                "vertical",
+                (SketchReferenceIR("center", 1), SketchReferenceIR("origin")),
+            ),
+            SketchGeometricConstraintIR(
+                "equal",
+                (SketchReferenceIR("curve", 0), SketchReferenceIR("curve", 1)),
+            ),
+        ),
+    )
+    sketch = replace(sketch, dimensions=relations)
+    commands = bind_constraints(sketch, [["opaqueA"], ["opaqueB"]])
+    assert [command.to_dict() for command in commands] == [
+        {
+            "command": "sketch.constraint.horizontal_vertical",
+            "params": {
+                "mode": "vertical",
+                "points": ["opaqueB.center", "origin"],
+                "if_redundant": "refuse",
+            },
+        },
+        {
+            "command": "sketch.constraint.equal",
+            "params": {"a": "opaqueA", "b": "opaqueB", "if_redundant": "refuse"},
+        },
+    ]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"constraint": ""},
+        {"constraint": None},
+        {"redundant": True},
+        {"existing": True},
+        {"point": "merged"},
+        {"constraints": ["a", "b"]},
+        {"sketch": {"solved": False, "dof": 0}},
+        {"sketch": {"solved": True, "dof": -1}},
+        {"sketch": {"solved": True, "dof": False}},
+    ],
+)
+@pytest.mark.verifies("VER-SKREL-BIND", id="TEST-SKREL-REPLY")
+def test_geometric_reply_must_prove_new_constraint(change):
+    """Given: A claimed explicit geometric constraint with invalid evidence.
+    When: Validate the result.
+    Then: Reject missing, redundant, merged or unsolved outcomes.
+    """
+    reply = {"constraint": "opaque", "sketch": {"solved": True, "dof": 1}}
+    assert verify_constraint(reply) == "opaque"
+    with pytest.raises(ForgeError):
+        verify_constraint({**reply, **change})

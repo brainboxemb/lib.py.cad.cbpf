@@ -19,6 +19,7 @@ from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_dimensions import (
     SketchAngleDimensionIR,
     SketchDimensionsIR,
+    SketchGeometricConstraintIR,
     SketchLengthDimensionIR,
 )
 from cbpf.ir.sketch_reference import SketchReferenceIR
@@ -251,5 +252,98 @@ def test_explicit_seed_selection(seeds):
                 seeds,
                 (SketchReferenceIR("center", 0),),
                 (SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "radius", 5),),
+            ),
+        )
+
+
+@pytest.mark.verifies("VER-SKREL-INTENT", id="TEST-SKREL-INTENT")
+def test_geometric_constraints_keep_owner_local_intent():
+    """Given: A chain with geometric relations and no implicit point anchor.
+    When: Serialize the typed relationships.
+    Then: Preserve the exact operands and explicit origin reference.
+    """
+    first = SketchReferenceIR("curve", member=0)
+    second = SketchReferenceIR("curve", member=1)
+    start = SketchReferenceIR("vertex", member=0)
+    origin = SketchReferenceIR("origin")
+    chain = OpenChainIR(
+        ((1, 1), (10, 2), (11, 12)),
+        (LineSegmentIR("first"), LineSegmentIR("second")),
+    )
+    constraints = (
+        SketchGeometricConstraintIR("coincident", (start, origin)),
+        SketchGeometricConstraintIR("horizontal", (first,)),
+        SketchGeometricConstraintIR("perpendicular", (first, second)),
+        SketchGeometricConstraintIR("equal", (first, second)),
+    )
+    sketch = SketchIR(
+        "Chain",
+        Plane.XY,
+        (),
+        open_chain=chain,
+        dimensions=SketchDimensionsIR(
+            (None,), (), (SketchLengthDimensionIR(first, "length", 10),), constraints
+        ),
+    )
+    assert sketch.to_dict()["dimensions"] == {
+        "seed_sources": [None],
+        "anchors": [],
+        "dimensions": [{"kind": "length", "target": first.to_dict(), "value": 10}],
+        "constraints": [
+            {"kind": "coincident", "operands": [start.to_dict(), origin.to_dict()]},
+            {"kind": "horizontal", "operands": [first.to_dict()]},
+            {"kind": "perpendicular", "operands": [first.to_dict(), second.to_dict()]},
+            {"kind": "equal", "operands": [first.to_dict(), second.to_dict()]},
+        ],
+    }
+
+
+@pytest.mark.parametrize(
+    "kind,operands",
+    [
+        ("horizontal", (SketchReferenceIR("curve", 0),)),
+        ("parallel", (SketchReferenceIR("curve", 0), SketchReferenceIR("curve", 1))),
+        ("coincident", (SketchReferenceIR("curve", 0), SketchReferenceIR("origin"))),
+        ("equal", (SketchReferenceIR("center", 0), SketchReferenceIR("center", 1))),
+        ("vertical", (SketchReferenceIR("center", 0), SketchReferenceIR("axis_y"))),
+    ],
+)
+@pytest.mark.verifies("VER-SKREL-INVALID", id="TEST-SKREL-OPERANDS")
+def test_geometric_operand_mismatch(kind, operands):
+    """Given: Two round sources and incompatible geometric operand roles.
+    When: Validate the complete sketch.
+    Then: Refuse the relation before backend execution.
+    """
+    with pytest.raises(ForgeError, match="Incompatible"):
+        SketchIR(
+            "Circles",
+            Plane.XY,
+            (Circle2DIR(10), Circle2DIR(10, (20, 0))),
+            dimensions=SketchDimensionsIR(
+                (0, 1), (), (), (SketchGeometricConstraintIR(kind, operands),)
+            ),
+        )
+
+
+@pytest.mark.verifies("VER-SKREL-INVALID", id="TEST-SKREL-DUPLICATE")
+def test_reversed_geometric_pair_refused():
+    """Given: A repeated equal relation with the operand order reversed.
+    When: Validate the related sketch.
+    Then: Refuse duplicate intent without adding a solver constraint.
+    """
+    a, b = SketchReferenceIR("curve", 0), SketchReferenceIR("curve", 1)
+    with pytest.raises(ForgeError, match="Duplicate geometric"):
+        SketchIR(
+            "Circles",
+            Plane.XY,
+            (Circle2DIR(10), Circle2DIR(10, (20, 0))),
+            dimensions=SketchDimensionsIR(
+                (0, 1),
+                (),
+                (),
+                (
+                    SketchGeometricConstraintIR("equal", (a, b)),
+                    SketchGeometricConstraintIR("equal", (b, a)),
+                ),
             ),
         )

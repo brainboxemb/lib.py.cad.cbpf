@@ -19,6 +19,7 @@ from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_dimensions import (
     SketchAngleDimensionIR,
     SketchDimensionsIR,
+    SketchGeometricConstraintIR,
     SketchLengthDimensionIR,
 )
 from cbpf.ir.sketch_reference import SketchReferenceIR
@@ -255,3 +256,114 @@ def _arc(backend, query, identity, radius, degrees):
         5 * radius**2 * (theta - math.sin(theta)) / 2
     )
     return (arc["id"], chord["id"])
+
+
+@pytest.mark.verifies("VER-SKREL-EDIT", id="TEST-SKREL-LINES")
+def test_geometric_line_relations(native_case, native_session, native_query):
+    """Given: A skewed three-line seed with explicit direction and size relations.
+    When: Solve, change the first length, save and reopen.
+    Then: The exact line identities, lengths and oriented endpoints remain correct.
+    """
+    output, command = native_case("geometric_lines")
+    a, b, c = (SketchReferenceIR("curve", member=i) for i in range(3))
+    chain = OpenChainIR(
+        ((1, 1), (11, 2), (12, 16), (31, 17)),
+        (LineSegmentIR("a"), LineSegmentIR("b"), LineSegmentIR("c")),
+    )
+    size = ParameterIR("length_mm", LiteralIR(10), "mm")
+    sketch = SketchIR(
+        "RelatedLines",
+        Plane.XY,
+        (),
+        open_chain=chain,
+        dimensions=SketchDimensionsIR(
+            (None,),
+            (),
+            (
+                SketchLengthDimensionIR(a, "length", size),
+                SketchLengthDimensionIR(b, "length", 15),
+                SketchLengthDimensionIR(c, "length", 20),
+            ),
+            (
+                SketchGeometricConstraintIR(
+                    "coincident",
+                    (
+                        SketchReferenceIR("vertex", member=0),
+                        SketchReferenceIR("origin"),
+                    ),
+                ),
+                SketchGeometricConstraintIR("horizontal", (a,)),
+                SketchGeometricConstraintIR("perpendicular", (a, b)),
+                SketchGeometricConstraintIR("parallel", (a, c)),
+            ),
+        ),
+    )
+    path = output / "model.sc"
+
+    def check(backend, identity, length):
+        curves = _solved(backend, native_query, identity)
+        assert len(curves) == 3
+        points = ((0, 0), (length, 0), (length, 15), (length + 20, 15))
+        for curve, start, end in zip(curves, points[:-1], points[1:], strict=True):
+            assert curve["type"] == "line"
+            assert curve["start_at"] == pytest.approx(start, abs=1e-6)
+            assert curve["end_at"] == pytest.approx(end, abs=1e-6)
+        return tuple(curve["id"] for curve in curves)
+
+    with native_session(output, command) as backend:
+        (identity,) = backend.execute(ModelIR((sketch,))).created_sketches
+        ids = check(backend, identity, 10)
+        result = native_query(
+            backend, "parameters.change", {"name": "length_mm", "expression": "12 mm"}
+        )
+        assert result["errors"] == []
+        assert check(backend, identity, 12) == ids
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identity, 12) == ids
+
+
+@pytest.mark.verifies("VER-SKREL-EDIT", id="TEST-SKREL-ROUND")
+def test_geometric_equal_circles(native_case, native_session, native_query):
+    """Given: Two distinct fixed centers and only one driving circular size.
+    When: Apply equality, change the radius, save and reopen.
+    Then: Both radii follow the parameter and both centers remain fixed.
+    """
+    output, command = native_case("geometric_equal_circles")
+    a, b = SketchReferenceIR("curve", 0), SketchReferenceIR("curve", 1)
+    radius = ParameterIR("radius_mm", LiteralIR(5), "mm")
+    sketch = SketchIR(
+        "EqualCircles",
+        Plane.XY,
+        (Circle2DIR(10), Circle2DIR(12, (30, 0))),
+        dimensions=SketchDimensionsIR(
+            (0, 1),
+            (SketchReferenceIR("center", 0), SketchReferenceIR("center", 1)),
+            (SketchLengthDimensionIR(a, "radius", radius),),
+            (SketchGeometricConstraintIR("equal", (a, b)),),
+        ),
+    )
+    path = output / "model.sc"
+
+    def check(backend, identity, size):
+        curves = _solved(backend, native_query, identity)
+        assert len(curves) == 2
+        for curve, center in zip(curves, ((0, 0), (30, 0)), strict=True):
+            assert curve["type"] == "circle"
+            assert curve["center_at"] == pytest.approx(center, abs=1e-6)
+            assert curve["radius"] == pytest.approx(size)
+        return tuple(curve["id"] for curve in curves)
+
+    with native_session(output, command) as backend:
+        (identity,) = backend.execute(ModelIR((sketch,))).created_sketches
+        ids = check(backend, identity, 5)
+        result = native_query(
+            backend, "parameters.change", {"name": "radius_mm", "expression": "7 mm"}
+        )
+        assert result["errors"] == []
+        assert check(backend, identity, 7) == ids
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identity, 7) == ids

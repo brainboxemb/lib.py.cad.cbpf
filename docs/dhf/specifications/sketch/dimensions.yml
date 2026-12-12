@@ -23,3 +23,20 @@ specifications:
       Related sketches retain measured driving sizes and angles after
       parameter edits and reopen, with independent geometry and solved
       degrees of freedom verified before use.
+  - id: SPEC-SKREL-INTENT
+    statement: >-
+      Retain explicit geometric relationships between compatible owner-local
+      point or curve references without changing dimension-only serialization.
+  - id: SPEC-SKREL-INVALID
+    statement: >-
+      Refuse incompatible operand roles, duplicate relationships and ambiguous
+      references before execution.
+  - id: SPEC-SKREL-BIND
+    statement: >-
+      Bind geometric constraints to observed references and require new,
+      nonredundant solved constraint evidence. Unqualified point merge replies
+      are refused.
+  - id: SPEC-SKREL-EDIT
+    statement: >-
+      Related sketches preserve independent measured geometry, exact curve
+      identity and zero remaining freedom after parameter edits and reopen.
