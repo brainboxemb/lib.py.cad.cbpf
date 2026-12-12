@@ -99,3 +99,25 @@ before broadening other cut families. No new topology registry or public
 selector. If the measured witness succeeds, use an independently accepted
 small S145 checkpoint for the product reference extension; full catalog
 verification and adoption can follow separately rather than holding DEV.
+
+For the measured minimal witness, inspect the actual pre-modifier edge
+and face observations independently of the selector. The bound edge
+indices must be exactly the four edges adjacent to a Slot-generated wall
+and the top face, with lengths [20, 20, pi*4, pi*4] and no unrelated
+bore or outside edge. After chamfering, each straight sloping surface
+has area L*c*sqrt(2), each semicircular conical surface has area
+pi*(2*r+c)*c*sqrt(2)/2, and each semicylindrical wall has area
+pi*r*(t-c). Check the lower sharp slot boundary remains two straight
+edges and two semicircular arcs with unchanged lengths. The independent
+through bore remains full height. Saved pitch edits from 35 to 32 mm,
+thickness from 10 to 12 mm and chamfer from 0.5 to 0.7 mm keep all
+slots disjoint; update analytic expectations and restore.
+
+Unit targets: immediate named cut and earlier cut after an unrelated
+hole, for both fillet and chamfer; exact operation name and typed face
+in IR, exact extrusion command index in the plan. Unknown name, duplicate
+name, suppressed cut and copied/foreign receiver fail closed. Controlled
+topology cases exercise exact four wall/top adjacencies, stale generated
+face identity and ambiguous cardinal top face. The existing selectors
+and topology observer already cover those invariants; no parallel
+implementation is needed.
