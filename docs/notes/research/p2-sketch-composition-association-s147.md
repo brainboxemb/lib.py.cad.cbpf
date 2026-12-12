@@ -334,3 +334,116 @@ record it explicitly without relaxing the geometry criteria.
 
 This is a proposed generic open-path interaction case. No source
 changes to the catalog, public sheet API or production SCPF.
+
+
+## Public authoring review proposal — one Sketch owns its relations
+
+This is a candidate spelling for maintainer review, not implemented
+API and not an additional approval. S150 proves the neutral IR and
+measured geometry; it does not yet expose these operations in Python.
+Do not publish this snippet as a working API example.
+
+```python
+with Sketch("Section", plane=Plane.XZ) as sketch:
+    profile = Path2D([
+        Start(0, 0),
+        LineTo(14, 0, name="bottom"),
+        LineTo(14, 17, name="stem"),
+        LineTo(22, 17, name="shoulder"),
+        LineTo(22, 33, name="wall"),
+        ArcTo(through=(11, 34.5), end=(0, 35), name="crown"),
+        Close(name="axis"),
+    ])
+    sketch.seed(profile)  # Mark an already-owned source; do not append it.
+
+    bottom = sketch.curve(profile, "bottom")
+    stem = sketch.curve(profile, "stem")
+    shoulder = sketch.curve(profile, "shoulder")
+    wall = sketch.curve(profile, "wall")
+    crown = sketch.curve(profile, "crown")
+    axis = sketch.curve(profile, "axis")
+
+    sketch.constraints.coincident(bottom.start, sketch.origin_ref)
+    sketch.constraints.horizontal(bottom)
+    sketch.constraints.vertical(stem)
+    sketch.constraints.horizontal(shoulder)
+    sketch.constraints.vertical(wall)
+    sketch.constraints.vertical(axis)
+    sketch.constraints.vertical(crown.center, sketch.origin_ref)
+
+    sketch.dimensions.length(bottom, stem_radius_mm)
+    sketch.dimensions.coordinate(crown.start, Axis.X, head_radius_mm)
+    sketch.dimensions.length(wall, wall_height_mm)
+    sketch.dimensions.length(axis, height_mm)
+    sketch.dimensions.radius(crown, crown_radius_mm)
+
+knob = sketch.revolve(Axis.Z)
+```
+
+The example intentionally retains the existing numeric Path2D geometry
+as approximate solver seeds. All engineering dimensions are separate
+driving expressions; no apex/endpoint calculation, implicit solver
+anchor or second modeling graph is required. The nominal solved curve
+is the one already demonstrated by S150, not a second consumer model.
+A regular Path2D without explicit seed intent remains coordinate-driven.
+In the initial related mode every authored source must be explicitly
+marked as a seed; mixing fixed-coordinate and free sources requires a
+later approved extension. Numeric seed geometry must not contain
+Parameter expressions that are then silently discarded.
+
+The proposed sketch.curve operation resolves a named or indexed original
+member against its exact active owner and stores the original source slot
+and member index. Its start/end/center values are owner-local reference
+handles, not geometric coordinates or global identifiers. For circular
+primitives the one curve needs no member index. The existing
+Contour2D.vertices and segments are theoretical geometry/reference
+collections used by other operations; do not silently change them or
+reinterpret a stale immutable ContourIR instance as an owned source.
+Expose the relation-specific owner handle separately until compatibility
+is explicitly approved. No backend command names or engine IDs appear
+in the public contract.
+
+The namespaces in the example are optional spelling choices. Direct
+typed Sketch methods would also be reasonable if they do not overload
+existing geometry constructors. Either design must produce the same
+SketchDimensionsIR, the same exact owner-local reference and the same
+validated frozen SketchIR. Avoid a second ConstraintGraph or a parallel
+public modeling framework. Decide names and transformation semantics
+before writing public code.
+
+### Freeze and ownership requirements
+
+- Sketch.__exit__ already freezes the ordered entity tuple and the
+  optional finished open chain, then registers the completed sketch.
+  Freeze the relation record at that same boundary, before registration.
+  A failed context must restore the active context and never expose
+  a partially completed model.
+- Shape2D is appended automatically in its active owner. A seed marker
+  selects that existing slot; duplicate, foreign or already detached
+  source markers are errors. The sole open chain has the existing None
+  address, not a fake closed entity index.
+- Relation declaration may refer only to an active owner and an existing
+  original member. Normalize endpoints with the existing reference
+  helper, including a terminal open endpoint. Construction/projected
+  or generated members require an explicitly qualified later contract.
+- During the initial authoring slice, prohibit move/mirror/copy or pattern
+  operations that would ambiguously change declared relations. Before
+  relations are declared, existing owner-slot movement can retain member
+  addresses if the source remains an eligible numeric seed. Decide
+  relation-aware transforms and copying separately.
+- Sketch.extrude and Sketch.revolve already carry the full SketchIR.
+  OpenSketchChain.contour_flange already verifies exact identity with
+  the owner's completed chain and passes the entire sketch. Shape2D
+  detached extraction and planar Booleans do not; reject them for a
+  solver-controlled source until a relation-preserving selection is
+  independently qualified. Never silently include unrelated regions.
+- Existing legacy closed and open authoring, imports and serialization
+  stay unchanged when no related intent is declared. Current internal
+  positive X/Y coordinates must be described as positive-only;
+  signed/zero and arbitrary sign-crossing saved edits remain out of
+  scope. Do not equate public Axis with an engine curve operand.
+
+The general modeling program and S151 internal shared-path work are
+approved, but the new public spelling above is not. Keep implementation
+of public handles, related transforms and projected reference authoring
+behind the normal review boundary.
