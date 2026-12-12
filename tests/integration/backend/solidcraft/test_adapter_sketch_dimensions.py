@@ -621,3 +621,52 @@ def test_geometric_rectangle_extrusion(native_case, native_session, native_query
     with native_session(output, command, "reopen-session.json") as backend:
         native_query(backend, "doc.open", {"path": str(path)})
         assert check(backend, identity, 12, 17) == ids
+
+
+@pytest.mark.verifies("VER-SKREL-EDIT", id="TEST-SKREL-COINCIDENT-CENTERS")
+def test_geometric_coincident_centers(native_case, native_session, native_query):
+    """Given: Two round sources with independent sizes and one fixed center.
+    When: Constrain the other center to the fixed center and edit its radius.
+    Then: Both centers coincide, both curve identities and separate sizes survive.
+    """
+    output, command = native_case("geometric_coincident_centers")
+    a, b = SketchReferenceIR("curve", 0), SketchReferenceIR("curve", 1)
+    first, second = SketchReferenceIR("center", 0), SketchReferenceIR("center", 1)
+    radius = ParameterIR("outer_mm", LiteralIR(10), "mm")
+    sketch = SketchIR(
+        "CoincidentCenters",
+        Plane.XY,
+        (Circle2DIR(10, (3, 4)), Circle2DIR(20, (4, 5))),
+        dimensions=SketchDimensionsIR(
+            (0, 1),
+            (first,),
+            (
+                SketchLengthDimensionIR(a, "radius", 5),
+                SketchLengthDimensionIR(b, "radius", radius),
+            ),
+            (SketchGeometricConstraintIR("coincident", (first, second)),),
+        ),
+    )
+    path = output / "model.sc"
+
+    def check(backend, identity, size):
+        curves = _solved(backend, native_query, identity)
+        assert len(curves) == 2
+        for curve, expected in zip(curves, (5, size), strict=True):
+            assert curve["type"] == "circle"
+            assert curve["center_at"] == pytest.approx((3, 4), abs=1e-6)
+            assert curve["radius"] == pytest.approx(expected)
+        return tuple(curve["id"] for curve in curves)
+
+    with native_session(output, command) as backend:
+        (identity,) = backend.execute(ModelIR((sketch,))).created_sketches
+        ids = check(backend, identity, 10)
+        result = native_query(
+            backend, "parameters.change", {"name": "outer_mm", "expression": "12 mm"}
+        )
+        assert result["errors"] == []
+        assert check(backend, identity, 12) == ids
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identity, 12) == ids
