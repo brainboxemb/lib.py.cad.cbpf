@@ -55,7 +55,7 @@ def test_standalone_text_rejects_single_body_operations(operation):
         elif operation == "cut":
             model = Box(50, 50, 10) - model
         else:
-            model = model.with_material("Plastic")
+            model = model.with_material("Plastic", density_g_cm3=1.2)
     with pytest.raises(ForgeError):
         ShapeTranslator().plan_model(ModelIR((model.to_ir(),)))
 
@@ -99,7 +99,9 @@ def test_text_capability_retains_caller_specific_diagnostics():
         SketchTranslator().translate(sketch.to_ir())
     assert error.value.code == "BACKEND_UNSUPPORTED_OPERATION"
     assert ExtrudeTranslator().translate(ExtrudeIR(sketch.to_ir(), 1)).independent_text
-    commands = SketchTranslator().translate(sketch.to_ir(), allow_independent_text=True)
+    commands = SketchTranslator().translate(
+        sketch.to_ir(), allow_independent_text=True
+    )
     assert isinstance(commands[1], SketchTextCommand)
 
 
