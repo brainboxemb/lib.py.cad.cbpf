@@ -489,3 +489,95 @@ Tangent and point-on-curve remain separate arc-relationship work
 within the S150 plan. A crown solved with radius and alignment
 does not qualify tangent. Review and test connected tangent operands
 explicitly without silently widening S149 pair semantics.
+
+
+## 10. S150 connected tangent and point-on-curve witnesses
+
+The pinned
+[TangentMade](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/schema/sketch.rs#L559-L579)
+contract distinguishes two-curve tangency from an endpoint command
+that may create several constraints. Use the two-curve form only
+for the initial connected line/arc and arc/arc cases. The authored
+contour already shares its joint vertex. Do not send an endpoint
+tangent form to recreate coincidence or accept arbitrary multiple
+constraint replies. The upstream
+[repeated tangent test](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_constraints_tests.rs#L183-L200)
+shows one constraint for a distinct curve pair, with repeated
+calls reporting the original as redundant.
+
+For a connected tangent relation, independently measure the common
+endpoint, the two curve directions at that point, and the intended
+oriented branch. For line/arc use the dot product between line
+direction and the radius to the shared endpoint. For arc/arc use
+parallel radial vectors and check directed tangent continuity;
+collinear radius vectors alone are not sufficient to distinguish
+a reversed or cusped branch. Exact shared authored vertex identity
+is part of the operand contract, not proximity inference.
+
+### T01 — Tangent rounded end
+
+Closed section with bottom A(0,0) to B(L,0), semicircle to
+C(L,2R), top to D(0,2R), then vertical closing side. Seed near
+L10/R5 with a deliberately skewed right arc and top line.
+Anchor A; bottom/top H, closing side V; two tangent relations
+at B and C; bottom length L and arc radius R. Ideal count:
+four vertices (8) plus one arc freedom = 9, removed by 2+3+2+2.
+No authored height expression, sweep dimension or fixed arc center.
+
+Independent solution: center (L,R), both shared endpoint radii
+vertical, arc bulges to positive X. Area is 2RL + πR²/2.
+At L10/R5/depth5 volume is 696.349540849 mm³. At R7 it is
+1084.845100065 mm³. At L12/R7 it is 1224.845100065 mm³.
+Check each parameter independently, combined edit and reopen.
+
+### T02 — Two opposite-curvature tangent arcs
+
+Use four authored vertices with nominal A(0,0), B(10,10),
+C(16,16), D(16,0). Arc AB has center (0,10), radius R1=10,
+and turns counterclockwise from A to B; arc BC has center
+(16,10), radius R2=6, turns clockwise from B to C. Close with
+straight CD and DA. The arcs share B and have the same directed
+upward tangent there, despite opposite curvature signs.
+
+Anchor A; DA horizontal; CD vertical; first center vertically
+aligned with origin; centers horizontally aligned; second center
+vertically aligned with C; explicit AB/BC tangent; independent
+radii R1/R2. Ideal freedom count is 4×2+2=10, removed by
+2+2+3+1+2. Use nondegenerate numeric seeds near this solution,
+not calculated parameter expressions. Independently expect
+B=(R1,R1), C=(R1+R2,R1+R2), D=(R1+R2,0), both centers at Y=R1.
+Area is R1²(1−π/4)+R1 R2+πR2²/4, so volume at depth5
+is 548.672587713 mm³ for R1=10,R2=6 and 885.840734641 mm³
+for R1=12,R2=8. Verify exact curve IDs, both directed sweeps,
+center alignment, joint tangency and saved parameter edits.
+If the solver cannot retain the branch, do not adjust the oracle
+or claim arbitrary arc/arc tangency from T01.
+
+### T03 — Point on circle, not coincident centers
+
+Two independent circular sources. Anchor first center at origin;
+place second seed center near (10,0). Constrain that center
+horizontally with the first and explicitly point-on-first-circle.
+Drive first radius R10 and second r2 independently. Ideal six
+freedoms removed by 2+1+1+2. Expected second center (R,0),
+first center remains origin, both radii independent. Edit R to
+12 and r to 3, then reopen. Inspect sketch geometry rather than
+assuming a single material region for intersecting circles.
+
+Point-on-curve is a distinct typed point/curve relationship, even
+though the pinned SolidCraft command is coincident with one point
+and one curve. Never pass two round curves to that command:
+it would request both concentric and equal, changing intent.
+Require explicit new PointOnCurve constraint evidence and reject
+a shared-point or multi-constraint reply for this form.
+
+### Negative and compatibility cases
+
+Refuse line/line tangent, duplicate/reversed tangent pair, same
+curve twice, disconnected curve pair in the connected-only scope,
+invalid generated endpoint, point-on-curve with two point or two
+curve operands, and conflict with independently fixed incompatible
+geometry. Preserve S149 coincidence meaning. Use controlled exact
+command and reply tests before the three measured witnesses.
+These are independently calculated proposals, not executed CBPF
+results or public API approval.
