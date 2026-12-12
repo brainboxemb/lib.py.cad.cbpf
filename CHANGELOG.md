@@ -49,6 +49,19 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0154] - 2026-12-12
+
+### Internal implementation
+
+- **Changed:** Distinguish single material results, terminal whole-body
+  patterns and independent lettering, variable Boolean results, and
+  removal in the command plan. A body pattern with count one remains
+  terminal, just like a larger body pattern. Independent lettering also
+  remains terminal. Existing scalar operands, applied feature patterns,
+  modeling syntax and behavior are unchanged. Combining a whole-body
+  pattern as an ordinary Boolean operand is not yet supported.
+  No model-source migration is required.
+
 ## [Step 0153] - 2026-12-12
 
 ### Verification only

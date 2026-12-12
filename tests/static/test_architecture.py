@@ -1837,6 +1837,10 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/plan.py": {
+            "cbpf.backend.solidcraft.commands.cone",
+            "cbpf.backend.solidcraft.commands.mirror",
+            "cbpf.backend.solidcraft.commands.pattern",
+            "cbpf.backend.solidcraft.commands.torus",
             "typing",
             "cbpf.shared.diagnostics",
             "dataclasses",

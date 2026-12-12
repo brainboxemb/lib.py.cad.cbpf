@@ -209,7 +209,7 @@ class ShapeTranslator:
                 if dependency is None:
                     continue
                 source = commands[dependency]
-                if source.extrusion is not None and source.extrusion.independent_text:
+                if source.result_role == "terminal_text":
                     raise _copy_error(
                         "Independent lettering is not a single-body operand."
                     )
@@ -219,8 +219,7 @@ class ShapeTranslator:
                     raise _copy_error(
                         "Apply material and appearance after geometry operations."
                     )
-                command = source.command
-                if isinstance(command, PatternCommand) and not command.feature_sources:
+                if source.result_role == "terminal_pattern":
                     raise _copy_error(
                         "Body pattern results are terminal; multi-body operations are deferred."
                     )
