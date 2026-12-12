@@ -950,9 +950,9 @@ The numeric Path2D coordinates in this example are initial solver
 positions, not measured dimensions. The five driving parameters
 are ordinary declared model parameters; the radius, center alignment
 and other relations determine the exact solved endpoint. The example
-does not work with the current public CBPF API. Even the proposed
-`Sketch.revolve` call must match the existing axis signature in a
-final change review, not assume a new signature.
+does not work with the current public CBPF API. The final `sketch.revolve(axis=Axis.Z)` call already matches the
+existing keyword-only axis signature; it is the relationship authoring
+inside the context that requires a new reviewed public contract.
 
 Alternative: an explicit `sketch.seed(profile)` call instead of
 a sketch-wide mode. This can later distinguish fixed and free sources
@@ -984,3 +984,41 @@ tests for detached or foreign inputs. Public API documentation and
 executable examples are required before claiming that model designers
 can use the feature. This is design preparation only; no new
 numbered step or API spelling is approved here.
+
+### Concrete lifecycle and compatibility review
+
+Reviewed current `frontend/sketch.py`, `frontend/primitives2d/shape.py`,
+`frontend/primitives2d/path.py` and `ir/sketch_reference.py` after S152.
+The current Path2D element and revolve signatures in the example above
+are already supported. The missing public operations are the explicit
+seed mode, reference handles and dimension/relationship methods.
+
+A minimal first implementation should use existing owner-local entity
+indices, and normalize a named curve to the existing authored member
+index. Do not retain a stale immutable entity instance when its owning
+Shape2D is moved. For a first bounded related-mode contract, refuse
+geometry-changing transformations after a relationship has been authored
+until an exact handle-rebinding policy is reviewed. In particular:
+
+| Acceptance case | Expected behavior |
+| --- | --- |
+| Default sketch, existing symbolic coordinates | Identical authored IR and parameter dependencies; no implicit solver mode. |
+| Explicit related sketch with numeric contour seeds | Ordered seed indices and exact authored references; freeze existing SketchDimensionsIR only on successful exit. |
+| Two distinct profiles with equal coordinates | Their reference addresses remain distinct; foreign or unowned handles refused. |
+| Adjacent path endpoints | Existing endpoint_reference normalization resolves a shared authored vertex; do not compare seed coordinates. |
+| Radius/diameter conflict, duplicate relation, wrong operand type | Existing neutral validation; no parallel validation rules. |
+| Symbolic seed, generated corner fillet, patterned/offset sketch | Explicit refusal matching the current internal boundary; no silent approximation. |
+| Failed context exit | Active sketch reset, no registered or partially frozen model, same lifecycle as current Sketch. |
+| Detached Shape2D extrusion or planar Boolean | Refuse when relations would be lost; use the complete owning Sketch operation. |
+| Existing coordinate-driven Shape2D extraction | Keep current behavior unchanged. |
+| Projection | Separate public design: source must identify the exact retained extrusion, not merely a completed Sketch or a matching contour name. |
+
+The existing neutral validator also limits coordinate dimensions to
+positive local X/Y on authored vertices; an explicit fixed point is an
+anchor, not an arbitrary signed coordinate dimension. Retain the current
+solver capability boundary in a first public review. The sketch axes
+used for point alignment in the crown example are expressed as point
+relationships, not an unqualified axis-constraint operation.
+
+This specifies acceptance boundaries for review rather than authorizing
+new methods or a numbered implementation step.
