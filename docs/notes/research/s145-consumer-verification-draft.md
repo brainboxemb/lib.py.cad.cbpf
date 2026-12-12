@@ -302,3 +302,62 @@ when adopting the new source. Assembly worktop position is initially
 the root frame; this does not prove arbitrary turned-owner feature
 mirroring. Keep the upstream C07 rotated-owner scenario distinct
 unless a dedicated library witness proves it.
+
+### Library test selection after reading existing regression modules
+
+S145 already proves the exact four slot-rim edges, one/eight slots,
+fillet and chamfer and saved scalar edits in the primary
+`tests/integration/forge/test_named_cut_rims_geometry.py`. Do not
+repeat that axis-aligned witness in another test module.
+
+Two existing Extended tests must remain unchanged:
+- `tests/integration/extended/test_worktop_feature_pattern_native.py`
+  proves the earlier 51-hole, 12-omission board with grouped hole
+  modifiers and sharp sketch-patterned slots. It is an independent
+  earlier library contract, not the current 46-hole consumer.
+- `tests/integration/extended/test_simple_mft_consumer_native.py`
+  pins an older production source and STEP with 67 cylindrical walls.
+  Its byte and import-adaptation assertions are intentional and must
+  not be replaced with current consumer geometry.
+
+The additional library obligation is a compact public-chain composition
+test with a previous revolved cutter pattern, diagonal symbolic slot
+spacing, bottom stock datum and component ownership. Prefer one
+additional primary case using the current Forge fixtures; the complete
+46-hole worktop, all eleven assembly placements and historical STEP
+comparison stay with the catalog verifier rather than duplicating it
+inside CBPF. If actual consumer execution identifies another gap,
+reproduce the minimum failing chain before broadening library scope.
+
+A compact proposed witness has a 220 × 180 × t plate, 4 mm
+plan-view corner chamfers, four radius-3 round lead-in bores centered at
+(x,y)=(±95,±30), and eight radius-4, L=20 diagonal slots with pitch
+p=25. Use one positioned revolved bore cut, a 2×2 feature pattern
+(190,60), then one named face-attached slot cut, upper chamfer and
+recursive feature group. Share c=0.5 between the bore profile and slot
+chamfer. With t=10 the independent volume is
+
+```text
+V = [220*180 - 2*4² - 4*pi*3² - 8*(2*4*20 + pi*4²)]*t
+    - 4*pi*c²*(3+c/3) - 8*c²*(20+pi*(4+c/3))
+```
+
+At p=25 the positive-quadrant cap coordinates are
+25, 39.1421356237, 60.8578643763 and 75 along both axes. Edit p to
+24, t to 12 and c to 0.7, restore, then save and reopen the changed
+state as appropriate. Independent cylindrical wall stations and areas,
+cone stations and straight sloping faces must match at each state.
+Check the original bore pattern and stock corner features are excluded
+from the slot repetitions, including in the exact ordered feature
+groups. The two rectangular-pattern commands have one and two selected
+feature IDs respectively; subsequent mirrors have three and four.
+
+A linked occurrence placed at (300,50,0) with 90° Z rotation shares
+the same definition. Its expected bounds are [210,-60,0] to
+[390,160,t]; its local points (x,y,z) map to (300-y,50+x,z).
+If included in the case, check exact component ownership and world
+geometry at independently transformed slot/bore bevel points, not just
+a second body volume. The existing component placement and parameter
+tests demonstrate the required fixture usage; no new transport or
+test framework is required. This is a proposed test design, not an
+implemented or qualified S146 test.
