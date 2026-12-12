@@ -1,58 +1,28 @@
-# Step0139 — Feature pattern recovery (Draft)
+# Step0140 — Standalone extruded lettering (Draft)
 
-[Change 0404](changes/0404-feature-pattern-recovery.md), issue #939,
-candidate PR #941. S138 remains the last accepted modeling milestone.
-This summary describes the proposed implementation, not an accepted
-release or archive.
+[Change 0406](changes/0406-standalone-text-extrusion.md), issue #944.
+S139 was accepted at fe15634f; its exact snapshot is 242fa0f5.
 
 ## Design
 
-Reuse the existing applied-operation identity, receiver history and
-SolidCraft feature-pattern commands. Support immediate chamfer and
-fillet repetition, selected hole/modifier groups in timeline order,
-and feature-instance omission in all four pattern modes. Keep neutral geometry
-and source selection independent of the CAD backend. Preserve
-existing single-source serialization and body-pattern behavior.
-
-Reuse the named operation selector for an unsuppressed Hole and its
-top rim, including after a feature pattern if the original rim
-survives. Retain the exact shared path sketch identity during
-one receiver execution. Do not introduce a coordinate-based
-selection fallback or separate feature-pattern architecture.
+Keep Text2D and Sketch.extrude unchanged at the public signature level.
+For one independent text entity, select its observed material regions and
+extrude them together. Retain the editable sketch and each actual new
+body identity. Do not select enclosed letter openings as material.
+The ordinary single-body response requirement and owner ledger remain
+in effect for other operations. Independent lettering is a terminal result.
 
 ## Production comparison
 
-Pinned SCPF stable bd9f4a4749c72be115eec78637ebf75667770cb1.
-Preserve existing single-source use and grouped rectangular/circular
-source selection. CBPF also supports its existing independent
-linear/path methods, exact receiver references, rectangular grid
-alignment and initial physical-position suppression. Path groups and
-feature-instance omission are candidate CBPF extensions beyond the
-reviewed production pattern interface. Existing models do not
-require migration; new source sequences and omission need the
-candidate library. Production Forge is unchanged.
+Pinned SCPF stable bd9f4a4749c72be115eec78637ebf75667770cb1 does not
+export Text2D. This is a CBPF capability extension, not a production
+parity claim. Existing attached lettering remains unchanged and existing
+models need no migration. Production Forge is unchanged.
 
-## Limits and deferred work
+## Limits and verification
 
-Ordinary-solid feature omission is required in all four modes.
-Body and sheet omission remain excluded. See Change 0404 for the
-initial index and saved-edit behavior. Each grouped application must
-produce one feature on the receiver; additive joins retain the
-existing immediate rectangular subset. General cut-edge lineage,
-arbitrary histories, copied bodies, Boss patterns and grouped
-multi-command operations remain outside the qualified scope.
-
-The full-size worktop is an Extended library regression, not
-approval of the catalog's physical bevel dimension or model change.
-Actual consumer adoption remains separate (#939, catalog #286).
-
-## Qualification
-
-Draft revision 2996f6ed passed the full primary suite in run
-48809362247: 1,437 unit, 475 source integration, 606 SolidCraft
-and 538 tooling tests, with four affected independent modules.
-The prior worktop witness passed run 48806173550. A later source
-review repaired an additive group eligibility gap and added
-neutral planning and rejection tests; requalify the new revision
-before Ready. No permanent S139 evidence, accepted snapshot or
-catalog version pin exists yet.
+One printable ASCII text entity, standard sketch plane, finite one-sided
+extrusion, no mixed geometry, no single body name or subsequent single-body
+operation. Preserve signed direction and editable height, baseline and depth.
+No font conversion or new body collection interface. Initial focused CAD
+verification is pending; the feature is not accepted yet.

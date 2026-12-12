@@ -187,11 +187,19 @@ class ShapeTranslator:
         for index in dict.fromkeys(copies.results.values()):
             if index not in roots and _available(index, commands):
                 commands.append(PlannedCommand(RemoveCommand(), index))
-        for step in commands:
+        for index, step in enumerate(commands):
+            if step.extrusion is not None and step.extrusion.independent_text and (
+                index not in roots or step.material is not None or step.appearance is not None
+            ):
+                raise _copy_error(
+                    "Independent lettering requires an unannotated terminal result."
+                )
             for dependency in (step.target, step.tool):
                 if dependency is None:
                     continue
                 source = commands[dependency]
+                if source.extrusion is not None and source.extrusion.independent_text:
+                    raise _copy_error("Independent lettering is not a single-body operand.")
                 if source.presentation_owner is not None and not isinstance(
                     step.command, (CopyBodyCommand, RemoveCommand)
                 ):
@@ -730,8 +738,8 @@ def _component_presentation(
         if index not in roots:
             continue
         if (
-            isinstance(step.command, PatternCommand)
-            and not step.command.feature_sources
+            (isinstance(step.command, PatternCommand) and not step.command.feature_sources)
+            or (step.extrusion is not None and step.extrusion.independent_text)
         ):
             raise _copy_error("Component presentation requires single-body roots.")
         commands[index] = replace(

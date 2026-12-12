@@ -31,11 +31,33 @@ def test_invalid_text(text):
             Text2D(text)
 
 
-def test_standalone_text_extrusion_rejected():
+def test_standalone_text_extrusion_plan():
     with Sketch() as sketch:
         Text2D("IO")
+    plan, roots = ShapeTranslator().plan_model(ModelIR((sketch.extrude(1).to_ir(),)))
+    assert roots == (0,)
+    assert len(plan) == 1
+    assert plan[0].extrusion.independent_text
+    assert plan[0].command.operation == "new"
+    assert plan[0].target is None
+
+
+@pytest.mark.parametrize("operation", ["move", "cut", "name", "material"])
+def test_standalone_text_rejects_single_body_operations(operation):
+    with Sketch() as sketch:
+        Text2D("IO")
+    if operation == "name":
+        model = sketch.extrude(1, name="Letters")
+    else:
+        model = sketch.extrude(1)
+        if operation == "move":
+            model = model.move(x=10)
+        elif operation == "cut":
+            model = Box(50, 50, 10) - model
+        else:
+            model = model.with_material("Plastic")
     with pytest.raises(ForgeError):
-        ShapeTranslator().plan_model(ModelIR((sketch.extrude(1).to_ir(),)))
+        ShapeTranslator().plan_model(ModelIR((model.to_ir(),)))
 
 
 def test_native_region_selection_excludes_counter():
@@ -69,18 +91,16 @@ def test_native_region_selection_excludes_counter():
 def test_text_capability_retains_caller_specific_diagnostics():
     """Given: A standalone text sketch without attached support.
     When: Translate the sketch and a finite extrusion of it.
-    Then: Reject both using their existing caller-specific diagnostics.
+    Then: Only the explicitly enabled extrusion may translate the sketch.
     """
     with Sketch() as sketch:
         Text2D("IO")
     with pytest.raises(ForgeError, match="Text requires one entity") as error:
         SketchTranslator().translate(sketch.to_ir())
     assert error.value.code == "BACKEND_UNSUPPORTED_OPERATION"
-    with pytest.raises(
-        ForgeError, match="Text requires finite attached extrusion"
-    ) as error:
-        ExtrudeTranslator().translate(ExtrudeIR(sketch.to_ir(), 1))
-    assert error.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert ExtrudeTranslator().translate(ExtrudeIR(sketch.to_ir(), 1)).independent_text
+    commands = SketchTranslator().translate(sketch.to_ir(), allow_independent_text=True)
+    assert isinstance(commands[1], SketchTextCommand)
 
 
 @pytest.mark.parametrize(
@@ -102,7 +122,7 @@ def test_attached_text_extrusion_rejects_unqualified_extent(extent):
         Text2D("IO")
     intent = ExtrudeIR(sketch.to_ir(), **extent)
     with pytest.raises(
-        ForgeError, match="Text requires finite attached extrusion"
+        ForgeError, match="Text requires finite one-sided extrusion"
     ) as caught:
         ExtrudeTranslator().translate(intent)
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"

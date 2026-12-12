@@ -54,6 +54,7 @@ class SketchExecutor:
         *,
         datum: CardinalDatumPlan | None = None,
         require_single_profile: bool = False,
+        allow_independent_text: bool = False,
     ) -> tuple[int, tuple[tuple[str, ...], ...], float, tuple[tuple[str, ...], ...]]:
         """Realize and validate the native sketch and selected profile identities."""
         session = self._context.session
@@ -63,7 +64,9 @@ class SketchExecutor:
             and sketch.plane.is_extrusion_datum
         ):
             datum = plan_extrusion_datum(sketch.plane)
-        commands = self._sketch_translator.translate(sketch, face, datum)
+        commands = self._sketch_translator.translate(
+            sketch, face, datum, allow_independent_text=allow_independent_text
+        )
         create, finish = commands[0], commands[-1]
         if not isinstance(create, SketchCreateCommand):
             raise invalid_response("Expected a sketch creation command.")

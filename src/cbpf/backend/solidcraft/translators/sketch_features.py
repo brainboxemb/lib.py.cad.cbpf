@@ -49,6 +49,12 @@ def plan_sketch_feature(
                 "backend_translation",
             )
         extrusion = translate(geometry, f"Profile{context.next_index() + 1}")
+        if extrusion.independent_text and shape.name is not None:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Independent lettering cannot have a single body name.",
+                "backend_translation",
+            )
         step = PlannedCommand(
             replace(extrusion.command, body_name=shape.name),
             extrusion=extrusion,

@@ -68,6 +68,8 @@ class SketchTranslator:
         sketch: SketchIR,
         face: NativeFace | None = None,
         datum: CardinalDatumPlan | None = None,
+        *,
+        allow_independent_text: bool = False,
     ) -> list[Command]:
         """Create, populate and finish a sketch without executing CAD.
 
@@ -75,6 +77,7 @@ class SketchTranslator:
             sketch: The immutable sketch owner and its local entities.
             face: Observed native support for an attached face sketch.
             datum: Qualified associative datum frame, when present.
+            allow_independent_text: Permit text on a standard extrusion plane.
 
         Returns:
             Ordered native commands, with one create and one finish.
@@ -83,7 +86,9 @@ class SketchTranslator:
             ForgeError: An entity has no supported native translator.
         """
         require_text_sketch(
-            sketch, "Text requires one entity in an attached face sketch."
+            sketch,
+            "Text requires one entity in a supported text sketch.",
+            allow_independent=allow_independent_text,
         )
         if datum is not None and face is None:
             create = datum.sketch_command(sketch.name)
