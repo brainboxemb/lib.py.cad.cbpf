@@ -1,19 +1,21 @@
-# Step0152 — Associative sketch references (Draft)
+# Step0153 — Integrated sketch verification (Draft)
 
-[Change 0418](changes/0418-associative-sketch-references.md), #947 and #959.
-S151 permanent primary and exact archive verified.
+[Change 0419](changes/0419-integrated-sketch-verification.md), #947 and #959.
+S152 permanent primary and exact immutable snapshot verified.
 
 ## Design
 
-Project one exact original circle or straight contour member from an
-earlier independent extrusion as linked construction geometry. Keep
-source and receiver separate, retain target-local projected addresses,
-and qualify point-on-curve without admitting projection into material
-profiles. Arbitrary planes, transformed occurrences and public syntax
-remain outside this slice.
+Retain the existing neutral solver contracts. Verify two exact linked
+construction members controlling a single independently sized circle,
+and separate related extrusion and revolution roots with independent
+parameters. Public signatures, serialized IR and architecture are
+unchanged. No consumer migration or general result-group behavior.
+Related sketch repetition, arbitrary frames, cross-occurrence and
+public constraint authoring remain deferred.
 
 ## Verification
 
-Neutral IR, exact earlier-root planning, controlled link inspection,
-and measured independent source and target extrusions through edits
-and reopen. Execution evidence pending.
+Two additional measured integration witnesses with independent formulas,
+exact sketch/curve/link/constraint identity, material membership,
+individual edits, reopen and restore. Keep all existing tests and gates.
+Execution evidence pending.
