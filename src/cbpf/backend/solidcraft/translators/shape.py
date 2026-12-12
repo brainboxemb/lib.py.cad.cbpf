@@ -72,6 +72,7 @@ from cbpf.ir.shape import (
     BooleanIR,
     EdgeModifierIR,
     Face,
+    FeatureMirrorIR,
     HoleIR,
     PlasticIR,
     Reference,
@@ -522,7 +523,10 @@ class ShapeTranslator:
             return plan_pattern(
                 shape, geometry, parent, _PlanContext(self, commands, copies)
             )
-        if isinstance(geometry, (BodyMirrorIR, BodyMoveIR, BodyRenameIR, BodyRotateIR)):
+        if isinstance(
+            geometry,
+            (BodyMirrorIR, BodyMoveIR, BodyRenameIR, BodyRotateIR, FeatureMirrorIR),
+        ):
             return plan_transform(
                 shape, geometry, position, _PlanContext(self, commands, copies)
             )
@@ -649,11 +653,13 @@ class _CopyPlan:
         if shape.name is not None:
             self.names.add(shape.name)
         geometry = shape.geometry
-        if isinstance(geometry, BodyPatternIR) and geometry.has_feature_source:
+        if isinstance(geometry, FeatureMirrorIR) or (
+            isinstance(geometry, BodyPatternIR) and geometry.has_feature_source
+        ):
             for source in geometry.feature_sources():
                 selected = id(source)
                 self.pattern_sources.add(selected)
-                if geometry.feature is None:
+                if isinstance(geometry, FeatureMirrorIR) or geometry.feature is None:
                     self.direct_pattern_sources.add(selected)
         if isinstance(geometry, BodyCopyIR):
             self.dependencies.setdefault(id(geometry.source), []).append(shape)

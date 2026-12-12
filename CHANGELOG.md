@@ -14,6 +14,27 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+### Public API and behavior
+
+- **Added:** `Shape.mirror(plane, source=...)` or `mirror(plane, feature=...)`
+  selects direct applied cuts and associated chamfers or fillets for reflection
+  on the same body, retaining the original operations. The existing
+  `mirror(plane)` still reflects and replaces the whole body. Recursive
+  repeat sources and multi-command or additive groups are not included.
+  Existing models require no migration. This behavior is under verification.
+
+  ```python
+  from cbpf import Box, Hole, Plane
+
+  plate = Box(120, 100, 10)
+  hole = Hole(d=8).on(plate.top, x=20, y=15)
+  cut = plate + hole
+  beveled = cut.chamfer(1, edges=[(24, 15, 5)])
+  model = beveled.mirror(Plane.YZ, source=[hole, beveled])
+  ```
+
+## [Step 0141] - 2026-12-12
+
 ### Internal implementation
 
 - **Changed:** Applied feature selection in the four existing `Shape` pattern

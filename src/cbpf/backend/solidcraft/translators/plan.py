@@ -141,6 +141,32 @@ class PlanContext(Protocol):
         ...
 
 
+def resolve_feature_spans(
+    context: PlanContext,
+    receiver: int,
+    sources: tuple[ShapeIR, ...],
+    *,
+    named: bool = False,
+) -> tuple[tuple[tuple[int, ...], ...], tuple[int, ...]]:
+    """Resolve exact applied spans on a single planned receiver history."""
+    spans = tuple(context.feature_indices(node) for node in sources)
+    indices = tuple(sorted(index for span in spans for index in span))
+    ancestors: set[int] = set()
+    ancestor: int | None = receiver
+    while ancestor is not None:
+        ancestors.add(ancestor)
+        ancestor = context.step(ancestor).target
+    if (
+        any(not span for span in spans)
+        or len(set(indices)) != len(indices)
+        or not set(indices) <= ancestors
+    ):
+        if named:
+            raise planning_error("Missing named feature in source history.")
+        raise planning_error("Missing exact applied operation in native history.")
+    return spans, indices
+
+
 def planning_error(message: str) -> ForgeError:
     """Preserve the existing owner/copy planning diagnostic."""
     return ForgeError("INVALID_BODY_COPY", message, "backend_translation")
