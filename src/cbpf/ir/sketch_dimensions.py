@@ -361,9 +361,19 @@ def _seed(source: object) -> None:
             ),
         )
     elif isinstance(source, OpenChainIR):
-        if not all(isinstance(s, LineSegmentIR) for s in source.segments):
-            raise _invalid("Related open chains currently require straight segments.")
-        values = tuple(value for point in source.points for value in point)
+        if not all(
+            isinstance(s, (LineSegmentIR, ArcThroughSegmentIR)) for s in source.segments
+        ):
+            raise _invalid("Related open chains require line or three-point arc seeds.")
+        values = (
+            *(value for point in source.points for value in point),
+            *(
+                value
+                for segment in source.segments
+                if isinstance(segment, ArcThroughSegmentIR)
+                for value in segment.through
+            ),
+        )
     else:
         raise _invalid("Unsupported related sketch seed.")
     if any(type(value) not in (int, float) for value in values):

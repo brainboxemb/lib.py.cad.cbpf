@@ -5,14 +5,23 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current status — S149 accepted (2026-12-12)
+## Current status — S150 accepted (2026-12-12)
+
+S150 (#971, Change 0416) is accepted on DEV at `4a75cb71`.
+Permanent primary 49002012452 published `83fce301`; immutable
+`snapshot/step0150` at `007ce7f4` matches the accepted source tree.
+Extended 49002668904 independently requested; not asserted complete.
+Positive driving coordinates, connected tangency, point-on-curve,
+and a measured revolved crown with independent parameter edits,
+restore/reopen and fresh construction are verified. No public syntax
+change. S151 is next.
 
 S149 (#964, Change 0415) is accepted on DEV at `b50af995`.
 Permanent primary 48997829465 published `b70b25f0`; immutable
 `snapshot/step0149` at `2a570739` matches the accepted source tree.
-Extended 48998504716 independently requested; not asserted complete. Geometric relationships, explicit
+Extended 48998504716 passed. Geometric relationships, explicit
 point coincidence, geometric-only solving and conflict refusal are
-verified. Automatic free-point merging remains refused. S150 is next.
+verified. Automatic free-point merging remains refused.
 
 
 S148 (#962, Change 0414) is accepted on DEV at `4d7e994e`.
@@ -109,12 +118,12 @@ Do not rename immutable history or duplicate research merely to renumber it.
 | S147 | Sketch Entity and Reference Contract | Accepted #960; shared internal owner-local reference semantics for authored curves, vertices, centers and sketch datums; exact identity, validation and compatibility. [Change 0413](../dhf/changes/0413-sketch-entity-reference-contract.md). |
 | S148 | Sketch Driving Dimensions | Accepted #962; typed driving radius, diameter, length, angle and signed sweep; explicit numeric seeds and exact observed binding. [Change 0414](../dhf/changes/0414-sketch-driving-dimensions.md). |
 | S149 | Geometric Constraints | Accepted #964; bounded horizontal, vertical, coincident, parallel, perpendicular and equal relationships with exact solver evidence. Free-point merging is refused. [Change 0415](../dhf/changes/0415-sketch-geometric-constraints.md). |
-| S150 | Arc Construction | Radius, center, sweep, tangent and endpoint relationships using the common dimension/constraint contract. No separate consumer-specific geometry formula. |
+| S150 | Arc Construction | Accepted #971; positive driving coordinates, connected tangency and point-on-curve with exact observed references, revolved crown and independent edit witnesses. [Change 0416](../dhf/changes/0416-sketch-arc-construction.md). |
 | S151 | Path2D and Sketch Composition | Shared semantics for closed paths, sketch entities and open chains where applicable; retain explicit coordinate compatibility. |
 | S152 | Associative Sketch References | Construction geometry and supported projected references, exact ownership and saved association; coordinate existing plane/face contracts. |
 | S153 | Integrated Sketch Verification | Independent closed profiles, extrude/revolve and supported transform/repetition combinations; parameter edits and reopen. Star Knob geometry is one representative library witness, not a catalog migration task. |
 
-S149 is accepted; S150 is the next checkpoint. The step sequence and general objective
+S150 is accepted; S151 is the next checkpoint. The step sequence and general objective
 are approved; later public API spellings, compatibility decisions and exact
 acceptance contracts still require the normal change-first review. No dependent
 implementation before the preceding step's permanent primary and archive.

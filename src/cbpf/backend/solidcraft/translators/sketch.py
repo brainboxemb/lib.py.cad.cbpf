@@ -43,7 +43,7 @@ from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import Face, Reference
-from cbpf.ir.sketch import SketchIR
+from cbpf.ir.sketch import ArcThroughSegmentIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
 
@@ -187,6 +187,19 @@ def _translate_open_chain(chain: OpenChainIR) -> list[Command]:
                     chain.segments[i - 1].name,
                     (scalar_value(end[0]), scalar_value(end[1])),
                     segment.name,
+                )
+            )
+        elif isinstance(segment, ArcThroughSegmentIR):
+            commands.append(
+                SketchArcCommand(
+                    (native_scalar(start[0]), native_scalar(start[1])),
+                    (native_scalar(end[0]), native_scalar(end[1])),
+                    (
+                        native_scalar(segment.through[0]),
+                        native_scalar(segment.through[1]),
+                    ),
+                    segment.name,
+                    continuation=bool(commands),
                 )
             )
         else:
