@@ -85,3 +85,29 @@ and independently known geometry. The query proves membership in
 the authored floor; the kernel decides whether the feature can build.
 Record geometry/refusal and saved wall/height edits without converting
 these diagnostics into new acceptance criteria.
+
+## Measured direct Boss geometry — 2026-12-12
+
+Focused run 49022578149, artifact 16636729965, SolidCraft 0.61.0.
+All eight direct commands succeeded, changed only Tray, retained one
+closed body and reported no warning or timeline error.
+
+| Entry | Added mm³, inferred direction | Added mm³, explicit +Z | Inferred cylinder axis |
+| --- | ---: | ---: | --- |
+| Floor interior | 93.462381 | 93.462381 | +Z |
+| Vent rim | 93.462381 | 93.462381 | +Z |
+| Wall-floor edge | 51.698433 | 51.698433 | +Z |
+| Wall-floor corner | 30.834873 | 31.915087 | -Y |
+
+Explicit +Z produced vertical cylinders in every case. The corner is
+therefore a measured reason not to delegate the authored support direction:
+the default kernel direction can produce a horizontal boss on the wrong
+support without an error. For a face-relative floor boss, preserve the
+authored support normal in the command. Absolute Boss behavior is unrelated.
+
+A candidate design, subject to approval of boundary acceptance, is named
+trimmed-face membership plus explicit authored support normal, followed by
+one kernel Boss operation. Retain the current lineage, floor height and
+unsupported-support refusals. Do not treat successful direct operations
+as evidence of saved wall/height edits or Desktop parity; those remain
+outstanding. No product behavior has changed.
