@@ -377,3 +377,9 @@ verifications:
     method: Execute the named slot cut with chamfer or fillet alone or as eight finished slots via linear pattern and two feature mirrors; save, reopen and edit dimensions.
     criteria:
       - Exact four seed edge indices, independently calculated volume, bounds, cap stations, cylindrical areas, expanded upper arcs, independent chamfer or fillet surface areas and sharp lower rims agree. One unrelated through bore stays sharp. No fixed coordinate picks, duplicate tools or extra bodies.
+  - id: VER-SOLPAT-COMBINED-WORKTOP
+    verifies: [SPEC-SOLPAT-GROUP, SPEC-SOLPAT-RECURSIVE, SPEC-SOLPAT-EDIT, SPEC-CUT-RIM, BKS-SC-SOLPAT-RECURSIVE, BKS-SC-CUT-RIM]
+    owner: integration.forge
+    method: Build a component with a bottom datum, corner chamfers, a revolved lead-in bore pattern and a diagonal named slot cut with a grouped chamfer, pattern and two mirrors. Place a linked rotated occurrence, edit saved dimensions and reopen.
+    criteria:
+      - Both placements retain independently calculated volume, bounds, exact bore and slot wall and cone stations, bevel areas, rim lengths and picked bevel heights. The slot repetition binds only the selected observed operation identities in order, and both placements share one definition.
