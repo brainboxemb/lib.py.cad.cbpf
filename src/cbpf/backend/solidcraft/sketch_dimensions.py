@@ -58,9 +58,7 @@ def observe_arc_order(
     curves = inspected.get("curves")
     if not isinstance(curves, list):
         raise _invalid("Missing observed seed arc.")
-    matches = [
-        c for c in curves if isinstance(c, dict) and c.get("id") == identity
-    ]
+    matches = [c for c in curves if isinstance(c, dict) and c.get("id") == identity]
     if len(matches) != 1 or matches[0].get("type") != "arc":
         raise _invalid("Missing or ambiguous observed seed arc.")
     start, end = matches[0].get("start_at"), matches[0].get("end_at")
