@@ -216,3 +216,91 @@ observed from SolidCraft. Actual sketch solve, parameter replay
 and geometry remain the S150 verification obligation. Later S151–S153
 cover broader composition, transformations, references and integrated
 regressions; no one-off consumer workaround or catalog migration.
+
+## 5. S149 implementation preparation against S148
+
+Reviewed candidate `3b17ff9e1ea82fac27b2fe97a8f5fed266ba8fb0`.
+S148 Ready qualification 48993050066 passed. Permanent acceptance is
+separate. This section refines the test and design proposal only.
+
+- The existing dimension binder assumes a curve source and indexes a
+  boundary even for a datum. Handle the local origin explicitly before
+  indexing; no invented curve or coordinate reference. Use the existing
+  observed arc endpoint mapping for vertex operands.
+- A related sketch currently requires nonempty anchors and dimensions.
+  An origin coincidence may replace an explicit fixed point, and a
+  purely geometric relation set need not contain a dimension. Review
+  these invariants and execute only nonempty groups. Preserve the S148
+  serialized representation and existing coordinate-driven behavior.
+- For the related path, explicitly request `if_redundant: refuse` on
+  geometric constraints. The existing polygon alignment command keeps
+  its current payload. Pair commands use `a` and `b`; H/V uses
+  `line` or `points` and the explicit `mode`. Do not use the
+  inference-based constrainer. Require a new constraint identity,
+  solved status, and nonnegative remaining freedom, then verify the
+  final fully constrained sketch independently.
+- Preserve the current seed source boundary: one open straight chain
+  or a tuple of circles and unrounded closed contours. Independent
+  open chains, generated vertices, and other source families are not
+  automatically added by this checkpoint.
+
+### Bounded measured witnesses
+
+The following values are independently calculated test expectations,
+not executed SolidCraft results. All coordinates are local sketch
+millimeters. Use deliberately skewed but nondegenerate numeric seeds
+and check the intended solution branch.
+
+| Witness | Declared relationships | Expected result and edit |
+| --- | --- | --- |
+| Open chain, three lines | Fixed start (0,0), first horizontal, second perpendicular to first, third parallel to first, lengths 10/15/20 | (10,0), (10,15), (30,15); first length 12 moves the vertices to (12,0), (12,15), (32,15). |
+| Open chain, two lines | First vertex at origin by coincidence, first line horizontal, second perpendicular, one length 10 and equal lines | Endpoints (10,0), (10,10); length 14 gives (14,0), (14,14). No extra fixed point. |
+| Two-point alignment | Fixed start, first line horizontal and length 10, second length 13, final vertex vertically aligned with initial vertex | Final point (0, sqrt(69)) = (0,8.306623862918075); distinct from origin. Swap axes for horizontal point alignment. |
+| Two disjoint circles | Both centers fixed, e.g. (0,0) and (30,0), one driving radius and equal relationship | Both radii 5→7; both areas 78.53981633974483→153.93804002589985 mm²; centers remain distinct. |
+| Two concentric circles | First center fixed, distinct second center seed, coincidence of the two center references, independent radii 5 and 10 | Both centers coincide, radii remain distinct, one annular region after solve; check 5π(10²−5²) for depth 5 if extruded. |
+| Arc/chord closed profile | Fixed apex (0,35), center vertically aligned with origin, radius and clockwise quarter sweep; choose the center-below branch | Center (0,-95) at R130 and (0,-65) at R100. Right endpoint (130,-95)→(100,-65); independent segment volume for depth 5 is 24116.14480708438→14269.908169872413 mm³. |
+| Closed rectangle | Fixed first vertex, four independent line H/V relations, width and height | Width/height 10/15→12/17; volume 750→1020 mm³ at depth 5. |
+
+The rectangular witness has eight vertex coordinate freedoms; the
+fixed vertex removes two, the four H/V relations remove four, and
+two independent side lengths remove the final two. An independent
+linear equation rank check gives rank 8 for this nondegenerate
+oriented branch. Do not drop a valid fourth H/V relation or add
+an unnecessary parallel relation. Verify actual engine freedom
+separately. For the circle and arc witnesses, measure actual
+coordinates and curve identities, not just command success.
+
+Retain the C06–C17 negative cases: distinct versus already shared
+points, invalid curve types, duplicate/reversed pairs, incompatible
+driving values, missing backend identities, and solver conflict.
+Use direct IR tests and controlled responses before the measured
+witnesses. Save and reopen edited geometry; do not broaden the
+public API on the basis of these proposed tests alone.
+
+## 6. S150 point-coordinate dimension risk
+
+The crown witness requires a driving radial coordinate rather than
+a calculated endpoint. The pinned SolidCraft schema
+[SketchDimensionParams](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/schema/sketch_dimension.rs)
+accepts two point references, type horizontal (distance_x) or vertical
+(distance_y), a length expression, and scale_sketch false. For the
+positive crown radius coordinate use origin and the exact rim vertex.
+
+Do not directly reuse S148's signed measurement equality for all
+point-coordinate cases. The pinned upstream
+[negative_distance_dimension_flips_to_the_opposite_side](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_constraints_tests.rs#L2789-L2842)
+test shows that a requested -10 mm horizontal coordinate can report
+a positive measured 10 mm and expression "10 mm", with the point
+actually at x=-10. A negative expression "-w" can be stored as
+"-(-w)". Editing a dimension to another negative value can flip its
+side. These are upstream source observations, not CBPF replay evidence.
+
+Consequently, a future signed coordinate contract needs a separate
+decision on signed point position versus sided magnitude, including
+edits across zero, expression preservation, and exact reference
+order. Test positive creation and positive parameter edit, negative
+literal, negative expression, zero, sign-changing edits and reopen
+independently. Do not claim arbitrary signed coordinate behavior
+from a positive crown test. Keep that extension within its own
+approved scope; do not silently loosen S148 validation or change
+the existing public API.
