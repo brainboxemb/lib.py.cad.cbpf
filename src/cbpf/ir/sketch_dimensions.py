@@ -86,7 +86,12 @@ class SketchGeometricConstraintIR:
     def __post_init__(self) -> None:
         """Reject unknown kinds, invalid arity and repeated addresses."""
         if self.kind not in (
-            "horizontal", "vertical", "coincident", "parallel", "perpendicular", "equal"
+            "horizontal",
+            "vertical",
+            "coincident",
+            "parallel",
+            "perpendicular",
+            "equal",
         ):
             raise _invalid("Unknown geometric constraint kind.")
         counts = (1, 2) if self.kind in ("horizontal", "vertical") else (2,)
@@ -177,11 +182,8 @@ class SketchDimensionsIR:
             _seed(sketch.open_chain)
         for entity in sketch.entities:
             _seed(entity)
-        if (
-            not isinstance(self.constraints, tuple)
-            or not all(
-                isinstance(c, SketchGeometricConstraintIR) for c in self.constraints
-            )
+        if not isinstance(self.constraints, tuple) or not all(
+            isinstance(c, SketchGeometricConstraintIR) for c in self.constraints
         ):
             raise _invalid("Expected immutable geometric constraints.")
         seen_constraints: set[tuple[str, frozenset[SketchReferenceIR]]] = set()
