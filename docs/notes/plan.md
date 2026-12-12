@@ -5,7 +5,7 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Immediate priority — Desktop execution compatibility (#963)
+## Completed compatibility work — Desktop Hole placement (#963)
 
 Maintainer direction 2026-12-12: resolve the Remote/Desktop execution
 blocker before beginning P3 implementation. Existing catalog Bracket
@@ -20,11 +20,14 @@ modeling semantics. Verify actual unchanged Bracket on Windows and Linux
 before closing #963. Update CHANGELOG. No runtime upgrade or new step.
 Change 0420 merged via #987 at ddf39ffb; permanent 49021276968 and
 extended 49021836797 passed. The Remote retest is isolated in PR #283
-with the exact matched API reference and SolidCraft 0.61.0. Keep #963
-open pending actual Windows and Linux evidence. #989 / draft #992
-tracks the separate Boss support query; measured classification is not
-a replacement for strict boundary rejection without review.
-P3 remains the next modeling package after this priority is resolved.
+with the exact matched API reference and SolidCraft 0.61.0. Run
+49023048535 passed both Windows and Linux Standard and Secure jobs;
+unchanged Bracket geometry, saved edits and earlier models are verified.
+CBPF compatibility acceptance is complete; Remote dependency promotion
+belongs to the separate Remote workstream. #989 / draft #992 tracks
+the unresolved Boss support query; measured classification is not a
+replacement for strict boundary rejection without review.
+P3 is the next modeling package, subject to exact checkpoint review.
 
 ## Current status — S153 accepted (2026-12-12)
 
