@@ -121,3 +121,7 @@ The next design review, [result cardinality and ownership](p2-result-cardinality
 ## 7. P3 preparation
 
 The [pattern distance and extrusion extent review](p3-repeat-distance-extent-s145.md) compares current scalar/interval semantics with pinned upstream count+extent, spacing+extent, cyclic gap list, mixed per-axis modes, associated guide and independent-sided extrusion witnesses. It records twenty independent expected-result scenarios. Existing original-inclusive order, suppression, units and symmetric total-distance conventions remain unchanged; no new API or milestone is authorized by the design review.
+
+## 8. P4 connected solid fillet review
+
+The [connected fillet coverage review](p4-connected-fillet-s145.md) distinguishes already measured direct edge groups, saved radius changes, named slot rims and repeated modifiers from the upstream three-round spherical corner and connected tangent-chain obligations. Existing tests select all twelve box edges and assert a closed body, but the explicit three-cylinder/one-sphere corner contract has not been mapped to an accepted CBPF test. A compact no-new-API witness is proposed with independent analytic volumes at radii 1, 2 and 3 mm. This is not a new implementation step or a report of a failing solid fillet.
