@@ -581,3 +581,40 @@ geometry. Preserve S149 coincidence meaning. Use controlled exact
 command and reply tests before the three measured witnesses.
 These are independently calculated proposals, not executed CBPF
 results or public API approval.
+
+
+## 11. Exact observation of point references
+
+The pinned
+[SketchInspected and CurveShape schemas](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/schema/inspect.rs#L1718-L1865)
+expose both curve-member point IDs (start, end, center) and
+the points array with ID and local at coordinates. The
+[inspection implementation](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/inspect.rs#L510-L533)
+reads those IDs from the actual sketch point records, rather than
+reconstructing names from numeric position.
+
+For S150 point-coordinate verification, resolve the authored vertex
+to its already bound curve-member alias; inspect that exact curve ID
+and member field, then resolve the returned point ID against the
+unique points array entry. Require the local at coordinate and
+curve-member _at coordinate to agree, finite numeric values, and
+the requested coordinate component on the intended positive side.
+Do not use world coordinates for local dimensions. Verify the
+final solve, not just the intermediate dimension response: later
+dimensions may move the point while preserving a distance magnitude.
+S148 arc order mapping is used when binding; inspect the actual
+point identity rather than matching by proximity after solve.
+
+This also gives the evidence needed for a future qualified point
+merge. The surviving point ID returned by a new Coincident merge
+must equal both observed member point IDs, with curve identities
+unchanged and two freedoms removed in the independent witness.
+No such merge is accepted by S149. Do not mix this follow-up
+into S150 unless needed and explicitly scoped.
+
+A saved positive point coordinate may be edited externally to an
+unqualified sign; an initial positive creation test does not qualify
+that edit. Distinguish the CBPF build/parameter-edit contract from
+arbitrary later changes in SolidCraft. Verify supported parameter
+edits through both measured geometry and retained expression; avoid
+claiming sign-crossing behavior or weakening existing response checks.
