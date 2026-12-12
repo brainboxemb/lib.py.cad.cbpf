@@ -618,3 +618,49 @@ that edit. Distinguish the CBPF build/parameter-edit contract from
 arbitrary later changes in SolidCraft. Verify supported parameter
 edits through both measured geometry and retained expression; avoid
 claiming sign-crossing behavior or weakening existing response checks.
+
+
+## 12. Concrete implementation seams for S150
+
+The S149 executor already calls bind_dimensions before geometric
+constraints and driving dimensions, then inspects the finished sketch
+and requires zero DOF, no failing constraints and exact curve
+inventory. Keep that execution owner. The new point coordinate does
+not need an additional model-building path.
+
+- Extend the existing dimension union with a point-coordinate record
+  whose value field carries unit_role mm, just as size dimensions do.
+  Existing parameter discovery walks dataclass fields and their unit
+  metadata. Do not separately register derived dimension parameters.
+- Keep the existing curve command wire format. A point command carries
+  the bound point alias, explicit axis and scalar; its entity list is
+  origin plus the exact point. A small union of bound dimension command
+  types keeps the existing typed executor loop and common response checks.
+- Resolve a coordinate target through the current owner-local binding.
+  To check the finished geometry, use the exact bound curve ID and
+  member role (start/end/center), retrieve that member's point ID from
+  the inspected curve, and match the unique point record by ID. Compare
+  the local coordinate and member _at coordinate, not world placement.
+  Reject missing/ambiguous IDs, unsupported member roles, malformed
+  coordinates and a positive magnitude on the wrong side.
+- The scalar has one initial finite positive domain in the first
+  coordinate witness; document that supported saved edits must remain
+  on the qualified positive branch. Arbitrary external SolidCraft
+  sign-crossing edits are not claimed. A later signed coordinate scope
+  must test expression normalization, initial negative side, zero and
+  both edit directions. Do not silently convert a signed expression
+  to abs(value) in the neutral IR.
+- Add point-coordinate and connected arc constraint verification under
+  the existing sketch specification and verification owners. Keep
+  TEST-SKDIM/TEST-SKREL evidence and old cases unchanged. Use the existing
+  primary adapter sketch test file or a correctly registered new module;
+  do not create an alternate test framework.
+- First qualify simple line coordinates and the closed crown witness.
+  Then tangent and point-on-curve within the bounded S150 scope. If a
+  case exposes an independent architecture or unsupported solver
+  requirement, record the limit and seek the normal decision before
+  expanding the contract.
+
+This is an implementation plan, not completed software. S149 permanent
+qualification and exact snapshot must be verified before the first
+dependent code commit.
