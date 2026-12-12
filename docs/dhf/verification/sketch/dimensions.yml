@@ -53,3 +53,46 @@ verifications:
     method: Measure geometric relationships before and after parameter changes and reopen.
     criteria:
       - Independent coordinates, sizes, curve identities and solved degrees of freedom agree.
+  - id: VER-SKCOORD-INTENT
+    verifies: [SPEC-SKCOORD-INTENT]
+    owner: unit.ir
+    method: Compare coordinate wire data and parameter unit discovery.
+    criteria:
+      - Exact original vertex, axis and expression are retained.
+  - id: VER-SKCOORD-INVALID
+    verifies: [SPEC-SKCOORD-INVALID]
+    owner: unit.ir
+    method: Construct invalid coordinate values, operands and duplicate axes.
+    criteria:
+      - Unsupported coordinate intent is refused before execution.
+  - id: VER-SKCOORD-BIND
+    verifies: [SPEC-SKCOORD-BIND]
+    owner: unit.backend
+    method: Bind opaque curve members and validate local point observations.
+    criteria:
+      - Missing, ambiguous, malformed or wrong-side point evidence is refused.
+  - id: VER-SKCOORD-EDIT
+    verifies: [SPEC-SKCOORD-EDIT]
+    owner: integration.backend
+    method: Measure line coordinates and the closed revolved crown after edits and reopen.
+    criteria:
+      - Independent coordinates, dimensions, curve identities and solid volume agree.
+  - id: VER-SKARC-INVALID
+    verifies: [SPEC-SKARC-INVALID]
+    owner: unit.ir
+    method: Construct unsupported arc relationship operands.
+    criteria:
+      - Invalid operand roles and disconnected tangent pairs are refused.
+  - id: VER-SKARC-BIND
+    verifies: [SPEC-SKARC-BIND]
+    owner: unit.backend
+    method: Bind arc relationships and compare inspected constraint kind and operand identities.
+    criteria:
+      - Point coincidence cannot substitute for point-on-curve.
+      - The stored point and curve indices resolve to the exact bound identities.
+  - id: VER-SKARC-EDIT
+    verifies: [SPEC-SKARC-EDIT]
+    owner: integration.backend
+    method: Measure connected tangent arcs and point-on-curve geometry after edits.
+    criteria:
+      - Shared points, tangent direction, independent dimensions and identities agree.

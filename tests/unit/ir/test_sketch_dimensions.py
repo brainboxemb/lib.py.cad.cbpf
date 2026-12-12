@@ -18,6 +18,7 @@ from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_dimensions import (
     SketchAngleDimensionIR,
+    SketchCoordinateDimensionIR,
     SketchDimensionsIR,
     SketchGeometricConstraintIR,
     SketchLengthDimensionIR,
@@ -345,5 +346,212 @@ def test_reversed_geometric_pair_refused():
                     SketchGeometricConstraintIR("equal", (a, b)),
                     SketchGeometricConstraintIR("equal", (b, a)),
                 ),
+            ),
+        )
+
+
+@pytest.mark.verifies("VER-SKCOORD-INTENT", id="TEST-SKCOORD-INTENT")
+def test_independent_point_coordinates():
+    """Given: A line with two explicit endpoint coordinates in length units.
+    When: Serialize the sketch and resolve parameter declarations.
+    Then: Preserve both axis roles, the target and the original expressions.
+    """
+    target = SketchReferenceIR("vertex", member=1)
+    x = ParameterIR("end_x", LiteralIR(12))
+    y = ParameterIR("end_y", LiteralIR(8))
+    sketch = SketchIR(
+        "Coordinates",
+        Plane.XY,
+        (),
+        open_chain=OpenChainIR(((0, 0), (11, 7)), (LineSegmentIR("line"),)),
+        dimensions=SketchDimensionsIR(
+            (None,),
+            (SketchReferenceIR("vertex", member=0),),
+            (
+                SketchCoordinateDimensionIR(target, "x", x),
+                SketchCoordinateDimensionIR(target, "y", y),
+            ),
+        ),
+    )
+    assert sketch.to_dict()["dimensions"]["dimensions"] == [
+        {
+            "kind": "coordinate",
+            "target": target.to_dict(),
+            "axis": "x",
+            "value": x.to_dict(),
+        },
+        {
+            "kind": "coordinate",
+            "target": target.to_dict(),
+            "axis": "y",
+            "value": y.to_dict(),
+        },
+    ]
+    assert [(p.name, p.unit) for p in resolve_parameters(sketch)] == [
+        ("end_x", "mm"),
+        ("end_y", "mm"),
+    ]
+
+
+@pytest.mark.parametrize("value", [0, -1, True, float("inf"), float("nan")])
+@pytest.mark.verifies("VER-SKCOORD-INVALID", id="TEST-SKCOORD-VALUE")
+def test_unqualified_coordinate_values(value):
+    """Given: A zero, negative, Boolean or nonfinite coordinate.
+    When: Construct the initial positive-coordinate dimension.
+    Then: Refuse the unsupported value rather than silently normalize it.
+    """
+    with pytest.raises(ForgeError):
+        SketchCoordinateDimensionIR(SketchReferenceIR("vertex", member=1), "x", value)
+
+
+@pytest.mark.parametrize("kind", ["curve", "origin", "axis_x", "axis_y"])
+@pytest.mark.verifies("VER-SKCOORD-INVALID", id="TEST-SKCOORD-TARGET")
+def test_coordinate_requires_vertex(kind):
+    """Given: A curve or datum rather than an authored vertex.
+    When: Declare a driving point coordinate.
+    Then: Reject the unsupported operand.
+    """
+    with pytest.raises(ForgeError, match="authored vertex"):
+        SketchCoordinateDimensionIR(SketchReferenceIR(kind), "x", 10)
+
+
+@pytest.mark.verifies("VER-SKCOORD-INVALID", id="TEST-SKCOORD-DUPLICATE")
+def test_duplicate_coordinate_axis():
+    """Given: Two driving X coordinates on the same vertex.
+    When: Validate the complete sketch.
+    Then: Reject the duplicate axis even if both values agree.
+    """
+    target = SketchReferenceIR("vertex", member=1)
+    with pytest.raises(ForgeError, match="Duplicate driving point coordinate"):
+        SketchIR(
+            "Coordinates",
+            Plane.XY,
+            (),
+            open_chain=OpenChainIR(((0, 0), (11, 7)), (LineSegmentIR("line"),)),
+            dimensions=SketchDimensionsIR(
+                (None,),
+                (SketchReferenceIR("vertex", member=0),),
+                (
+                    SketchCoordinateDimensionIR(target, "x", 12),
+                    SketchCoordinateDimensionIR(target, "x", 12),
+                ),
+            ),
+        )
+
+
+@pytest.mark.parametrize(
+    "kind,operands",
+    [
+        ("tangent", (SketchReferenceIR("curve", 0), SketchReferenceIR("curve", 1))),
+        (
+            "point_on_curve",
+            (SketchReferenceIR("curve", 0), SketchReferenceIR("curve", 1)),
+        ),
+        (
+            "point_on_curve",
+            (SketchReferenceIR("center", 0), SketchReferenceIR("center", 1)),
+        ),
+    ],
+)
+@pytest.mark.verifies("VER-SKARC-INVALID", id="TEST-SKARC-OPERANDS")
+def test_arc_relationship_invalid_operands(kind, operands):
+    """Given: Disconnected round curves or an invalid point/curve pair.
+    When: Validate the bounded connected relationship contract.
+    Then: Refuse it instead of inferring a different relationship.
+    """
+    with pytest.raises(ForgeError, match="Incompatible"):
+        SketchIR(
+            "Circles",
+            Plane.XY,
+            (Circle2DIR(10), Circle2DIR(10, (30, 0))),
+            dimensions=SketchDimensionsIR(
+                (0, 1), (), (), (SketchGeometricConstraintIR(kind, operands),)
+            ),
+        )
+
+
+@pytest.mark.verifies("VER-SKCOORD-INTENT", id="TEST-SKCOORD-UNIT-CONFLICT")
+def test_coordinate_parameter_cannot_also_drive_angle():
+    """Given: A single untyped parameter used for position and line heading.
+    When: Resolve the complete sketch's unit roles.
+    Then: Reject incompatible length and angle usage before execution.
+    """
+    value = ParameterIR("quantity", LiteralIR(10))
+    sketch = SketchIR(
+        "CoordinateAngle",
+        Plane.XY,
+        (),
+        open_chain=OpenChainIR(((0, 0), (12, 8)), (LineSegmentIR("line"),)),
+        dimensions=SketchDimensionsIR(
+            (None,),
+            (SketchReferenceIR("vertex", member=0),),
+            (
+                SketchCoordinateDimensionIR(
+                    SketchReferenceIR("vertex", member=1), "x", value
+                ),
+                SketchAngleDimensionIR(
+                    SketchReferenceIR("curve", member=0), "angle", value
+                ),
+            ),
+        ),
+    )
+    with pytest.raises(ForgeError, match="requires"):
+        resolve_parameters(sketch)
+
+
+@pytest.mark.parametrize("member", [3, 7])
+@pytest.mark.verifies("VER-SKCOORD-INVALID", id="TEST-SKCOORD-FOREIGN-VERTEX")
+def test_coordinate_requires_existing_vertex(member):
+    """Given: An index outside the original line chain.
+    When: Validate a driving coordinate on that index.
+    Then: Refuse the unresolved vertex rather than select another point.
+    """
+    with pytest.raises(ForgeError, match="Unknown sketch vertex"):
+        SketchIR(
+            "Coordinate",
+            Plane.XY,
+            (),
+            open_chain=OpenChainIR(((0, 0), (11, 7)), (LineSegmentIR("line"),)),
+            dimensions=SketchDimensionsIR(
+                (None,),
+                (SketchReferenceIR("vertex", member=0),),
+                (
+                    SketchCoordinateDimensionIR(
+                        SketchReferenceIR("vertex", member=member), "x", 12
+                    ),
+                ),
+            ),
+        )
+
+
+@pytest.mark.parametrize("pair", [(0, 1), (0, 2)])
+@pytest.mark.verifies("VER-SKARC-INVALID", id="TEST-SKARC-NONADJACENT")
+def test_tangent_requires_adjacent_arc_and_curve(pair):
+    """Given: A closed contour with two consecutive lines and a nonadjacent arc.
+    When: Request line-line or disconnected line-arc tangency.
+    Then: Reject an unsupported pair even within the same owner.
+    """
+    contour = ContourIR(
+        (
+            ContourVertexIR((0, 0), "a"),
+            ContourVertexIR((10, 0), "b"),
+            ContourVertexIR((10, 10), "c"),
+            ContourVertexIR((0, 10), "d"),
+        ),
+        (
+            LineSegmentIR("bottom"),
+            LineSegmentIR("right"),
+            ArcThroughSegmentIR("arc", (5, 12)),
+            LineSegmentIR("left"),
+        ),
+    )
+    refs = tuple(SketchReferenceIR("curve", 0, index) for index in pair)
+    with pytest.raises(ForgeError, match="Incompatible"):
+        SketchIR(
+            "Tangent",
+            Plane.XY,
+            (contour,),
+            dimensions=SketchDimensionsIR(
+                (0,), (), (), (SketchGeometricConstraintIR("tangent", refs),)
             ),
         )
