@@ -14,6 +14,18 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [Step 0153] - 2026-12-12
+
+### Verification only
+
+- **Verified:** Two original linked construction members can jointly constrain
+  an independent receiving circle, retaining exact identities and separate
+  material volumes through independent saved edits and reopen. Independent
+  extrusion and revolution roots also retain their geometry and identities
+  through radius edits, restoration and reopen. Existing modeling code and
+  public signatures are unchanged; general related-sketch authoring remains
+  unavailable through the public API.
+
 ## [Step 0152] - 2026-12-12
 
 ### Internal implementation
