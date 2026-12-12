@@ -5,6 +5,19 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
+## Immediate priority — Desktop execution compatibility (#963)
+
+Maintainer direction 2026-12-12: resolve the Remote/Desktop execution
+blocker before beginning P3 implementation. Existing catalog Bracket
+source must run unchanged on Linux and Windows Desktop and headless.
+SolidCraft 0.61.0 and 0.62.0 both reproduce the world-ray response mismatch.
+Coordinate the exact geometry-query contract with SolidCraft and Remote;
+retain topology, warnings, document targeting and the existing geometric
+acceptance criteria. Do not relabel viewport observations or relax Hole
+entry validation. Record the known limitation and the verified fix in
+CHANGELOG.md. No new modeling step number or runtime upgrade is assumed.
+P3 remains the next modeling package after this priority is resolved.
+
 ## Current status — S153 accepted (2026-12-12)
 
 S153 (#979, Change 0419) is accepted on DEV at `80adec91`.
@@ -155,7 +168,7 @@ Do not rename immutable history or duplicate research merely to renumber it.
 | S153 | Integrated Sketch Verification | Accepted #979; exact two-member construction projection and independently edited extrusion/revolution roots, restoration and reopen. No additional public syntax or transformed/repeated related-sketch support. [Change 0419](../dhf/changes/0419-integrated-sketch-verification.md). |
 
 The bounded internal P2 sequence S147–S153 is accepted. P3 is next in the
-approved program. Exact next-step scope, public API spellings, compatibility
+approved modeling program after the Desktop compatibility priority (#963). Exact next-step scope, public API spellings, compatibility
 decisions and acceptance contracts still require the normal change-first review.
 Public related-sketch authoring remains open (#957). No dependent
 implementation before the preceding step's permanent primary and archive.
