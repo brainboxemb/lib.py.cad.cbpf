@@ -646,3 +646,131 @@ and copying source coordinates. No public spelling, arbitrary profile
 selection, multi-sketch root support or topology-changing projection
 repair is approved by this review. S151 permanent acceptance remains
 the prerequisite for S152 code.
+
+
+### Concrete bounded S152 candidate — earlier root sketch projection
+
+Prefer the earlier direct extrusion source over broad face-loop
+projection for the first internal checkpoint. Both source and target
+use the same standard XY frame at zero offset. The source remains an
+exact earlier, independently retained root ShapeIR in the same model
+owner, with a direct ExtrudeIR from a SketchIR. The target is a separate
+direct extrusion of one authored closed sketch. Initial scope: linked
+construction projection of one original circle or one straight contour
+member. No public spelling, mixed roots, occurrence projection, model
+edge picking, material projection, generated source, or arbitrary
+plane transformation. The alternative attached-face witness remains
+a later design boundary. This choice isolates the new association
+from unresolved support-frame and material-cardinality contracts.
+
+A proposed immutable SketchProjectionIR holds the exact authored
+source ShapeIR and original SketchReferenceIR of kind curve. A
+separate ProjectedCurveReferenceIR identifies its slot in the target
+sketch's projection tuple. Do not assign a projected reference an
+original entity index. Keep projection mode explicitly construction;
+do not permit an unqualified normal-profile projection. Validate
+source type, original member family, absence of generated/ambiguous
+members and compatible standard planes before lowering. Use exact
+object identity when resolving the earlier owner root, never equality
+or its name. The existing parameter walker traverses immutable
+dataclasses with identity and cycle tracking; it can retain the same
+source parameter object without a duplicate declaration. Verify this
+in the neutral model and retain existing parameter conflict checks.
+
+Use the existing ShapeTranslator.plan_model local realized-root
+mapping and ordered PlannedCommand list. A post-plan binding pass can
+resolve exact earlier source root to its already emitted direct
+extrusion step; ensure source step index is earlier than the receiving
+step and its extrusion.sketch is the source's exact sketch. Demand
+only those source step observations. Refuse missing, later, duplicated
+or cross-owner roots and source transforms, rather than realize the
+source a second time. Do not turn a nonconsuming reference into
+target/tool material ownership or add an alternate scheduler.
+Reject projections in unsupported sketch consumers before executing
+any commands. Parameter-plan validation should exercise the same plan.
+
+The current SolidExecutor already receives the created sketch ID and
+ordered boundaries from SketchExecutor.create for each extrusion.
+Retain these in a per-execution, per-plan map only for demanded source
+steps. Use source entity and original member indices to resolve the
+exact observed curve ID; no geometry matching. Pass bound source
+sketch/curve IDs to the target's existing create method. Draw authored
+curves first; issue explicit projection before relation solving and
+finish. Keep returned construction curve IDs in the existing
+construction inventory, never append them to original boundaries.
+Use the same SketchExecutor and no profile-synthesis fallback.
+
+The saved link contract is in pinned
+[link.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/sketch/src/link.rs).
+LinkSource is tagged type=sketch_curve with numeric sketch and string
+curve; Link.kind is project; lost and frozen are omitted when false.
+[sketch.inspect](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/schema/inspect.rs#L1718-L1865)
+returns links, curve.link, point.link, fixed/fully_constrained and
+profile outer/hole IDs. Require exact identity, live link, expected
+curve kind and point membership, and no projected curve in material
+outer/hole loops. A previous note that construction geometry can be
+lost on rebuild must be read with the matched-identity behavior in
+[link_rebuild.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/sketch/src/link_rebuild.rs#L706-L748):
+matched rebuilt curves can retain their construction flags. Neither
+code reading establishes arbitrary topology-changing edit support.
+
+For the first relational operand, admit ProjectedCurveReferenceIR only
+as the curve operand of the existing point_on_curve relationship.
+Other roles, dimensions and anchors remain original-only. Binding
+uses the observed projected curve ID; existing point-on-curve
+inspection already verifies the actual point and curve indices.
+The projected source is fixed by its live link, not an additional
+numeric seed. No new dimension graph or nearest-curve choice.
+
+### Measured oracle and acceptance inventory
+
+Source circle centered at (0,0), diameter parameter 10→14, extrusion
++2 mm. Target circle numeric seed near (4.8,0.2), independent radius
+2 mm; its center is horizontal with the origin and on the projected
+circle. Target extrusion -3 mm avoids material overlap (the bodies
+meet only on the common plane). Expected center (5,0)→(7,0),
+target volume 12π = 37.699111843 mm³ throughout; source volume
+50π→98π = 157.079632679→307.876080052 mm³. Edit target radius to
+3 mm independently, expected target volume 27π = 84.823001647 mm³.
+Inspect both original and linked IDs, source radius, target center,
+zero DOF, exact constraint operands, positive-side branch, link state
+and profile membership before and after each edit, reopen, restore.
+
+For a straight contour source use a rectangle with right edge x=W,
+base x=0, y=±10, W=10→14. Its direct extrusion +2 has volume
+40W = 400→560 mm³. Target radius2 center on the projected right
+edge and on y=0, depth -3. Target center (W,0) and volume 12π.
+A coordinate-driven source is acceptable if its right edge is the
+exact authored line member; the source must not be a generated
+rectangle edge with a guessed order. Verify an independent second
+source member with a different orientation so a wrong member
+cannot pass the geometry check.
+
+| ID | Layer | Required evidence |
+| --- | --- | --- |
+| J01 | IR | Projection is explicit construction intent, source exact shape/member retained. |
+| J02 | IR | Projected reference addresses projection slot, never authored entity index. |
+| J03 | IR | Source must be a direct eligible extrusion with one original curve. |
+| J04 | IR | Reject invalid member, generated fillet, patterns, nonmatching planes or transforms. |
+| J05 | IR | Reject projection used as anchor or driving size, or unsupported relation operand. |
+| J06 | IR | Reject duplicate source/member projections and unknown projection slots. |
+| J07 | IR | Parameter discovery preserves one declaration per exact source parameter and existing unit roles. |
+| J08 | Plan | Prior source root resolves to its exact already emitted operation, not a second extrusion. |
+| J09 | Plan | Equal but foreign source, later source or duplicate root identity refused before execution. |
+| J10 | Plan | Unsupported cross-owner/source/consumer combinations refused; ordinary legacy plans unchanged. |
+| J11 | Controlled | Explicit source sketch/curve ID, link true, construction true, strict occurrence mode. |
+| J12 | Controlled | Missing/reused link or curve, duplicate/already projected reply and wrong cardinality refused. |
+| J13 | Controlled | Exact saved kind/source and linked fixed curve/points; lost/frozen and wrong type refused. |
+| J14 | Controlled | Projected IDs excluded from authored boundary list and material outer/hole profiles. |
+| J15 | Controlled | Existing point-on-curve command binds the projected curve and actual original point; wrong operand index refused. |
+| J16 | CAD | Construction circle without consuming relation: projection follows source edit, independent material stays unchanged. |
+| J17 | CAD | Point-on-projected-circle: independent source radius and target radius edits, reopen/restore and exact link/constraint evidence. |
+| J18 | CAD | Point-on-projected-line: exact authored right-edge member follows source width edit and reopen. |
+| J19 | CAD | Coordinate-driven face attachment remains unchanged with project_edges false; no implicit projections. |
+| J20 | Compatibility | S147–S151 related and legacy geometry, especially open path and sheet major roll, remain green in the complete gate. |
+
+This is a bounded internal candidate for the existing approved S152
+objective. It does not settle public syntax, general multi-sketch
+scheduling, material projections, arbitrary external sign changes or
+topology replacement. The numbered change record and implementation
+must follow confirmed S151 permanent evidence and immutable archive.
