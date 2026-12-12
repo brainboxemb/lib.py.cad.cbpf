@@ -9,7 +9,7 @@ Create geometry here. For methods on existing objects, see [Shape operations](..
 
 Step: **step0153** · Qualification: **passed**
 
-Source revision: `9b49b9713563a002d48ca6191a43db79a4ddf3f5`
+Source revision: `ddf39ffbc533d4d5cf8a1aff35ed95e0ce7fe17b`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -100,13 +100,13 @@ Box(length_mm, width_mm, height_mm, anchor=BOTTOM)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/single_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/single_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/single_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/stub_single_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.box/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.box/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.box/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/single_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/single_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/single_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/stub_single_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.box/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.box/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.box/3.json)
 
 {{< /forge-details >}}
 
@@ -197,11 +197,11 @@ Cone(d=40, top_r=10, h=30)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/cone/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/cone/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/cone/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.cone/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.cone/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/cone/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/cone/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/cone/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.cone/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.cone/2.json)
 
 {{< /forge-details >}}
 
@@ -276,10 +276,10 @@ model = Box(60, 40, 10, name="Plate") + CounterboreHole(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_counterbore/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_counterbore/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_counterbore/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.counterbore-hole/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_counterbore/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_counterbore/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_counterbore/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.counterbore-hole/1.json)
 
 {{< /forge-details >}}
 
@@ -354,10 +354,10 @@ model = Box(60, 40, 10, name="Plate") + CountersinkHole(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_countersink/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_countersink/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_countersink/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.countersink-hole/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_countersink/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_countersink/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_countersink/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.countersink-hole/1.json)
 
 {{< /forge-details >}}
 
@@ -516,19 +516,19 @@ Cylinder(r=5, h=20)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/cylinder_diagonal/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/cylinder_diagonal/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/cylinder_diagonal/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/stub_cylinder_diagonal/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.cylinder/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.cylinder/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.cylinder/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.cylinder/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.cylinder/5.json)
-- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.cylinder/6.json)
-- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.cylinder/7.json)
-- [Example 8 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.cylinder/8.json)
-- [Example 9 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.cylinder/9.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/cylinder_diagonal/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/cylinder_diagonal/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/cylinder_diagonal/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/stub_cylinder_diagonal/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.cylinder/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.cylinder/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.cylinder/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.cylinder/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.cylinder/5.json)
+- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.cylinder/6.json)
+- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.cylinder/7.json)
+- [Example 8 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.cylinder/8.json)
+- [Example 9 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.cylinder/9.json)
 
 {{< /forge-details >}}
 
@@ -560,7 +560,7 @@ Hole(*, d=None, r=None, depth=None, through_all=None, direction=None)
 | r | Scalar &#124; None | — | None | Drill radius in mm; alternative to d.  |
 | depth | Scalar &#124; None | — | None | Positive blind drill depth in mm.  |
 | through_all | bool &#124; None | — | None | True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.  |
-| direction | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) &#124; None | — | None | Drilling direction. If omitted, the receiving surface determines the inward direction.  |
+| direction | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) &#124; None | — | None | Drilling direction. If omitted, SolidCraft resolves the inward direction; specify an axis when the direction must be explicit.  |
 
 **Returns:** Hole. A hole definition that must be positioned before it is applied to a body.
 
@@ -570,7 +570,7 @@ Define a cylindrical drilled hole. Specify exactly one of diameter d or radius r
 
 **Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.
 
-**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.
+**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. Use an absolute entry on the actual receiving surface. If direction is omitted, SolidCraft resolves the drilling direction and geometry; supported edge, corner and curved-surface entries are allowed. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.
 
 {{< forge-details "Complete examples" >}}
 
@@ -598,10 +598,10 @@ model = Box(60, 40, 10, name="Plate") + Hole(d=6, direction=Vector(0, 0, -1)).at
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_simple/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_simple/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_simple/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.hole/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_simple/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_simple/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_simple/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.hole/1.json)
 
 {{< /forge-details >}}
 
@@ -667,7 +667,7 @@ model = OvalTube(60, 40, 2, 30)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.oval-tube/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.oval-tube/1.json)
 
 {{< /forge-details >}}
 
@@ -733,7 +733,7 @@ model = RectTube(80, 50, 2, 30)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.rect-tube/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.rect-tube/1.json)
 
 {{< /forge-details >}}
 
@@ -831,14 +831,14 @@ Sphere(d=20)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/sphere/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/sphere/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/sphere/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/stub_sphere/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.sphere/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.sphere/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.sphere/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.sphere/4.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/sphere/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/sphere/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/sphere/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/stub_sphere/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.sphere/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.sphere/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.sphere/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.sphere/4.json)
 
 {{< /forge-details >}}
 
@@ -910,10 +910,10 @@ model = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name="Dr
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/tapered_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/tapered_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/tapered_box/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.tapered-box/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/tapered_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/tapered_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/tapered_box/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.tapered-box/1.json)
 
 {{< /forge-details >}}
 
@@ -990,10 +990,10 @@ model = Box(60, 40, 10, name="Plate") + ThreadedHole(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_threaded/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_threaded/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_threaded/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.threaded-hole/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_threaded/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_threaded/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_threaded/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.threaded-hole/1.json)
 
 {{< /forge-details >}}
 
@@ -1062,10 +1062,10 @@ Torus(major=30, minor=5)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/torus/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/torus/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/torus/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.torus/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/torus/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/torus/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/torus/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.torus/1.json)
 
 {{< /forge-details >}}
 
@@ -1129,7 +1129,7 @@ model = Tube(d=40, wall=2, h=30)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.tube/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.tube/1.json)
 
 {{< /forge-details >}}
 
@@ -1149,6 +1149,15 @@ from cbpf import Box, Hole
 model = Box(60, 40, 10) + Hole(d=6, through_all=True).at(0, 0, 5)
 ```
 
+Drill a half hole at a plate edge.
+
+```python
+from cbpf import Box, Hole
+
+plate = Box(60, 40, 10)
+model = plate + Hole(d=6).at(30, 0, 5)
+```
+
 **Syntax**
 
 ```python
@@ -1165,11 +1174,11 @@ hole.at(x, y, z)
 
 **Behavior and limitations**
 
-Set the hole entry point at coordinates x, y and z in the coordinate system owning the receiving body. The point must lie on the actual surface of that body.
+Set the hole entry point at coordinates x, y and z in the coordinate system owning the receiving body. The point should lie on the actual surface of that body.
 
-**Direction.** If the drilling direction is omitted, the initial model evaluation requires an entry in the interior of one identifiable planar face. The hole extends into the body along its inward normal. Missing surface entries and ambiguous edge or corner entries are rejected. A through-all hole starts at the specified entry.
+**Direction.** If the drilling direction is omitted, SolidCraft determines the inward drilling direction and whether the operation is possible. Supported entries include planar faces, edges, corners and curved surfaces. A hole at an edge may remove only part of its cylindrical volume. Specify direction when a particular drilling axis is required. SolidCraft reports entries or operations it cannot resolve.
 
-**Parameter changes.** The saved SolidCraft model retains the original coordinate expressions. If the model is edited directly in SolidCraft, Forge does not repeat its initial entry-point validation.
+**Parameter changes.** The saved SolidCraft model retains the original coordinate expressions.
 
 Apply the placed hole to the body using +.
 
@@ -1199,10 +1208,10 @@ model = Box(60, 40, 10, name="Plate") + Hole(d=6, direction=Vector(0, 0, -1)).at
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_simple/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_simple/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_simple/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.hole-at/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_simple/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_simple/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_simple/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.hole-at/1.json)
 
 {{< /forge-details >}}
 
@@ -1271,10 +1280,10 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.hole-compose/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.hole-compose/1.json)
 
 {{< /forge-details >}}
 
@@ -1341,10 +1350,10 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.hole-copy/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.hole-copy/1.json)
 
 {{< /forge-details >}}
 
@@ -1414,10 +1423,10 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.hole-move/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.hole-move/1.json)
 
 {{< /forge-details >}}
 
@@ -1519,11 +1528,11 @@ model = plate + CountersinkHole(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_face/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_face/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_face/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.hole-on/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.hole-on/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_face/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_face/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_face/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.hole-on/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.hole-on/2.json)
 
 {{< /forge-details >}}
 
@@ -1593,10 +1602,10 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.hole-placed-at/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.hole-placed-at/1.json)
 
 {{< /forge-details >}}
 
@@ -1668,10 +1677,10 @@ model = Box(60, 40, 10, name="Plate") + seat.copy().at(0, -5, 5).rotate(z=90).mo
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/examples/hole_composition/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/515867ddbec5ba11fdd71c511fa670af176ff57e/current/step0153/api-examples/primitives3d.hole-rotate/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/examples/hole_composition/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/aebedd70dbe0828723fddcd02321d5fca3b2a1ee/current/step0153/api-examples/primitives3d.hole-rotate/1.json)
 
 {{< /forge-details >}}
 
