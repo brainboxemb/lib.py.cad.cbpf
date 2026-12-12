@@ -76,7 +76,9 @@ class FeatureMirrorCommand(Command):
             "command": "solid.mirror",
             "params": {
                 "features": list(self.features),
-                "plane": self.plane.value if isinstance(self.plane, Plane) else self.plane,
+                "plane": self.plane.value
+                if isinstance(self.plane, Plane)
+                else self.plane,
             },
         }
 

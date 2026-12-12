@@ -103,9 +103,9 @@ class SolidExecutor:
             tool = execution.operand(step.tool)
             live = execution.live
             command = step.command.bind(target, tool)
-            if isinstance(command, (MirrorCommand, FeatureMirrorCommand)) and isinstance(
-                command.plane, ConstructionPlaneIR
-            ):
+            if isinstance(
+                command, (MirrorCommand, FeatureMirrorCommand)
+            ) and isinstance(command.plane, ConstructionPlaneIR):
                 command = replace(
                     command, plane=self._context.plane_reference(command.plane)
                 )
