@@ -319,3 +319,24 @@ an omitted member. Do not silently duplicate the original for a count-one
 repeat with zero generated members; define and test the explicit
 diagnostic or no-copy semantics from actual engine behavior before
 accepting that case. No P2 body-group changes are implied.
+
+### S143 implementation boundary after S142
+
+S141 is accepted and archived; S142 is a separate candidate (#950).
+The shared offset functions and receiver-span planner are now the
+intended reuse points. After S142 acceptance, Change 0409 should
+admit same-receiver applied repetition nodes as selectable results
+in the existing eligibility policy. Independent body patterns and
+body mirrors remain boundaries. Mark the prior repeat's exact
+feature-producing command in the existing plan; bind the single
+observed repeat feature ID/name, not each generated instance.
+
+Retain the existing original-inclusive count and skip semantics.
+Do not enable broader additive or multi-command sources merely to
+make recursive repeats pass. Use the eight-station target and the
+copies-only cases above, direct IR assertions, controlled response
+tests and a small real geometry/edit set. Review any existing negative
+tests for the exact contract changed; retain unrelated rejection
+assertions. No second registry or new public class is needed for
+recursive selection. Implementation remains deferred until S142's
+permanent evidence and archive are verified.
