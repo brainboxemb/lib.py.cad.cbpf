@@ -24,5 +24,7 @@ models need no migration. Production Forge is unchanged.
 One printable ASCII text entity, standard sketch plane, finite one-sided
 extrusion, no mixed geometry, no single body name or subsequent single-body
 operation. Preserve signed direction and editable height, baseline and depth.
-No font conversion or new body collection interface. Initial focused CAD
-verification is pending; the feature is not accepted yet.
+No font conversion or new body collection interface. Focused run
+48953521382 passed all 18 selected SolidCraft cases, including six new
+standalone lettering cases. Full Ready verification and acceptance remain
+pending.

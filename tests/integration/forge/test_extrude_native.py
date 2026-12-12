@@ -149,6 +149,7 @@ def _write(path, value):
         ("dot", "i", Plane.XZ, 1, 2, 0),
         ("space", "I O", Plane.XY, 1, 2, 1),
         ("word", "HELLO", Plane.XY, 1, 5, 1),
+        ("multiple_counters", "ABP", Plane.XY, 1, 3, 4),
     ],
 )
 @pytest.mark.verifies("VER-EXTRUDE-TEXT", id="TEST-EXTRUDE-TEXT")
@@ -258,7 +259,10 @@ def test_independent_lettering(
                     [new_origin + (value - old_origin) * 8 / 6 for value in old],
                     abs=1e-4,
                 )
-        fresh.save(output / "edited.sc")
+        edited_path = output / "edited.sc"
+        fresh.save(edited_path)
+        native_query(reopened, "doc.open", {"path": str(edited_path.resolve())})
+        assert fresh.measure() == edited
     _write(output / "reopen-session.json", reopened.trace)
     _write(
         output / "verification.json",
@@ -382,3 +386,51 @@ def test_documented_independent_text(native_case, native_query):
         output / "verification.json",
         {"result": "passed", "bodies": [asdict(body) for body in bodies]},
     )
+
+
+@pytest.mark.verifies("VER-EXTRUDE-TEXT-OWNERS", id="TEST-EXTRUDE-TEXT-OWNERS")
+def test_independent_lettering_owners(native_case, forge_session, native_query):
+    """Given: Two components containing identical glyphs with different spacing.
+    When: Extrude their text sketches and inspect the component body inventories.
+    Then: Four closed bodies retain separate ownership, area and spacing.
+    """
+    source = """
+from cbpf import Component, Sketch, Text2D
+with Component("Compact"):
+    with Sketch("Letters") as text:
+        Text2D("IO", height=6)
+    text.extrude(3)
+with Component("Spaced"):
+    with Sketch("Letters") as text:
+        Text2D("I O", height=6).move(y=30)
+    text.extrude(3)
+"""
+    output, command = native_case("text2d_independent_owners")
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(forge.load_model(source, filename="text_owners.py"))
+        assert len(result.created_bodies) == 4
+        assert len(result.created_sketches) == len(result.created_features) == 2
+        compact = next(c for c in result.created_components if c.name == "Compact")
+        spaced = next(c for c in result.created_components if c.name == "Spaced")
+        assert len(compact.bodies) == len(spaced.bodies) == 2
+        assert not set(compact.bodies).intersection(spaced.bodies)
+        tree = native_query(backend, "component.list", {})
+        by_id = {entry["id"]: entry for entry in tree["components"]}
+        for component in (compact, spaced):
+            assert set(by_id[component.component]["bodies"]) == set(component.bodies)
+        bodies = forge.measure()
+        assert len(bodies) == 4 and all(body.closed for body in bodies)
+        rows = (
+            [body for body in bodies if body.minimum[1] < 15],
+            [body for body in bodies if body.minimum[1] >= 15],
+        )
+        gaps = []
+        for row in rows:
+            assert len(row) == 2
+            assert sum(body.volume_mm3 for body in row) == pytest.approx(
+                30.9410358408 * 3, rel=1e-5
+            )
+            left, right = sorted(row, key=lambda body: body.minimum[0])
+            gaps.append(right.minimum[0] - left.maximum[0])
+        assert gaps[1] > gaps[0] > 0
+        forge.save(output / "model.sc")

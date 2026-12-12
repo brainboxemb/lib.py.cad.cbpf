@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf import Box, Direction, Faces, ForgeError, Parameter, Sketch, Text2D
+from cbpf import Box, Direction, Faces, ForgeError, Parameter, Plane, Sketch, Text2D
 from cbpf.backend.solidcraft.commands.sketch import SketchTextCommand
 from cbpf.backend.solidcraft.text import observe_text, text_regions
 from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
@@ -112,13 +112,15 @@ def test_text_capability_retains_caller_specific_diagnostics():
         {"distance": 1, "profiles": PointProfileSelectionIR(((0, 0),))},
     ],
 )
-def test_attached_text_extrusion_rejects_unqualified_extent(extent):
-    """Given: One supported face-attached text entity and an invalid extent.
+@pytest.mark.parametrize("attached", [False, True])
+def test_text_extrusion_rejects_unqualified_extent(extent, attached):
+    """Given: An independent or face-attached text entity and an invalid extent.
     When: Translate its otherwise valid neutral extrusion intent.
-    Then: Retain the explicit native text capability boundary.
+    Then: Retain the explicit one-sided text extrusion boundary.
     """
     plate = Box(60, 40, 10)
-    with Sketch("Label", plane=plate.top) as sketch:
+    sketch_plane = plate.face(Faces.TOP) if attached else Plane.XY
+    with Sketch("Label", plane=sketch_plane) as sketch:
         Text2D("IO")
     intent = ExtrudeIR(sketch.to_ir(), **extent)
     with pytest.raises(

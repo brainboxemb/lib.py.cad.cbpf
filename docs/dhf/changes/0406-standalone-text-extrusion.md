@@ -77,4 +77,13 @@ immutable S140 snapshot.
 
 Approved by the maintainer on 2026-12-12. S140 replaces the previous
 provisional position in the plan; former S140/S141 proposals move to
-S141/S142. Issue #944. Implementation and measured evidence pending.
+S141/S142. Issue #944, PR #945. Implemented; focused verification passed.
+
+Focused run 48953521382 on 9ce49cd0: 1,465 unit, 475 source integration,
+and 18 SolidCraft cases passed (77.7 s total, 13.9 s CAD). One editable
+HELLO sketch and one extrusion yielded five closed bodies, 3 mm thick,
+with an open O and total measured volume 2,874.630167 mm³. Single-letter,
+detached-dot, spacing, all three standard planes, negative extent, saved
+parameter edits and the existing attached lettering cases passed.
+Additional multiple-opening and component-ownership coverage precedes the
+full Ready verification. No merge or snapshot has been requested.
