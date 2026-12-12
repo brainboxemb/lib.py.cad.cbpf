@@ -265,7 +265,7 @@ verifications:
     owner: unit.backend
     method: Plan grouped sources containing a direct join or a multi-command cut.
     criteria:
-      - An unsupported box join, non-rectangular cylinder join, earlier cylinder join or multi-command cut raises BACKEND_UNSUPPORTED_OPERATION during backend translation.
+      - An unsupported box join, non-rectangular cylinder join, incomplete earlier cylinder group or unsupported composite tool is rejected during backend translation.
       - An immediate rectangular cylinder join and earlier direct cut bind two distinct target-bound commands in timeline order. This criterion verifies command planning, not measured geometry.
   - id: VER-SOLPAT-ROW-OMISSION-EDIT
     verifies: [SPEC-SOLPAT-OMISSION, BKS-SC-SOLPAT-OMISSION, SPEC-SOLPAT-EDIT]
@@ -323,3 +323,27 @@ verifications:
     method: Repeat a count-one pattern or a fully omitted generated set by mirror or pattern, save, reopen, grow count and restore.
     criteria:
       - Initially and after restoration only the seed bore exists. Growth generates exactly the non-omitted copies and their nested repetitions; one closed receiver, exact bore centers, independent volume and rim topology agree.
+  - id: VER-SOLPAT-SPAN-PLAN
+    verifies: [SPEC-SOLPAT-SPAN, BKS-SC-SOLPAT-SPAN]
+    owner: unit.backend
+    method: Plan a composed cut and modifier through all four pattern modes and feature mirror with both selection orders.
+    criteria:
+      - Two logical references bind the same three target-bound command indices in timeline order; no tool bodies are emitted.
+  - id: VER-SOLPAT-ADDITIVE-GROUP-PLAN
+    verifies: [SPEC-SOLPAT-SPAN, BKS-SC-SOLPAT-SPAN]
+    owner: unit.backend
+    method: Plan an explicitly selected cylinder join, cut and modifier group.
+    criteria:
+      - Rectangular pattern and feature mirror bind exactly the join, cut and modifier on the same receiver, with no tool bodies.
+  - id: VER-SOLPAT-SPAN-GEOMETRY
+    verifies: [SPEC-SOLPAT-SPAN, BKS-SC-SOLPAT-SPAN, SPEC-SOLPAT-EDIT]
+    owner: integration.backend.solidcraft
+    method: Repeat a complete two-cutter span with one dependent upper rim chamfer through all four pattern modes and feature mirror; edit saved dimensions and reopen.
+    criteria:
+      - One closed receiver has exact independent bore stations, volume, bounds, cylinder areas, upper chamfer locations and sharp lower rims. Each span member is bound by its distinct observed feature name.
+  - id: VER-SOLPAT-ADDITIVE-GROUP-GEOMETRY
+    verifies: [SPEC-SOLPAT-SPAN, BKS-SC-SOLPAT-SPAN, SPEC-SOLPAT-EDIT]
+    owner: integration.backend.solidcraft
+    method: Repeat a cylinder join followed by a through cut and rim chamfer with rectangular pattern and feature mirror; save, reopen and edit dimensions.
+    criteria:
+      - One closed receiver has two raised annuli with exact bore stations, cylinder areas, conical rim locations, independent volume and bounds; all three observed feature names are bound in order.

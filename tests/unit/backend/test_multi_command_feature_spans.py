@@ -22,6 +22,7 @@ from cbpf.shared.geometry import Edges, Plane
 
 @pytest.mark.parametrize("kind", ["linear", "rectangular", "circular", "path", "mirror"])
 @pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.verifies("VER-SOLPAT-SPAN-PLAN", id="TEST-SOLPAT-SPAN-PLAN")
 def test_composite_cut_and_modifier_preserve_complete_span(kind, reverse):
     """Given: A logical two-cutter operation and one dependent modifier.
     When: Repeat both logical sources in either order.
@@ -78,6 +79,9 @@ def test_composite_cut_and_modifier_preserve_complete_span(kind, reverse):
 
 
 @pytest.mark.parametrize("kind", ["rectangular", "mirror"])
+@pytest.mark.verifies(
+    "VER-SOLPAT-ADDITIVE-GROUP-PLAN", id="TEST-SOLPAT-ADDITIVE-GROUP-PLAN"
+)
 def test_dependent_additive_group_preserves_join_cut_modifier(kind):
     """Given: A raised boss, through cut and rim chamfer on one receiver.
     When: Repeat the entire dependent group.
