@@ -166,3 +166,29 @@ an upstream feature-coverage percentage.
 Detailed design and remaining obligations:
 [p2-sketch-relationships-and-arcs-s147.md](p2-sketch-relationships-and-arcs-s147.md)
 and [p2-sketch-composition-association-s147.md](p2-sketch-composition-association-s147.md).
+
+
+## 8. K01j — Related open three-point paths and sheet rolls
+
+S151 #974 passed full Ready [49008150588](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49008150588)
+on `4475fff2` and was policy-merged at `e6a5caf5`. Permanent
+primary [49008713788](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49008713788)
+is a separate publication/archiving obligation, not yet asserted
+complete here. The full Ready gate passed 1706 unit, 479 source
+integration, 539 tooling and 681 SolidCraft cases.
+
+| Capability | CBPF evidence | Remaining limit |
+| --- | --- | --- |
+| Common open/closed three-point arc definition and validation | TEST-SKPATH-RELATED-OPEN, -INVALID-ARC, -SEED-REJECT | Open three-point arcs require explicit related numeric seeds; fixed-endpoint tangent serialization remains separate. |
+| Exact open line/arc and arc/line continuation | TEST-SKPATH-OPEN-BIND, -OPEN-EDIT | Both CW and CCW, no implicit closing member, exact joint identity; arbitrary direction-crossing edits not qualified. |
+| Major open tangent roll used by a sheet contour flange | TEST-SKPATH-MAJOR-ROLL | Two rolls, drawn radii 1.5 and 1.7 mm, signed sweeps -90 and -262 degrees. Exact curve list enters the sheet flange, not a solid extrusion. |
+| Independent saved roll edits | TEST-SKPATH-MAJOR-ROLL | Nominal flat length 34.629645340 mm and volume 203.622314600 mm³; sweep -240 gives 34.111282552 mm and 200.574341407 mm³; radius 1.9 then gives 34.949040593 mm and 205.500358688 mm³. Inside radii and saved geometry checked. |
+
+These witnesses close the bounded internal open-path/major-roll gap,
+not all of public Path2D authoring or consumer migration #138.
+No new public constructor, transformed related source, general
+center-point arc, or open material-profile contract is claimed.
+S152 design now identifies exact earlier sketch-source dependency,
+separate projection-slot references, observed link/point/curve
+membership, and measured construction-only consumption. See the
+[S152 design review](p2-sketch-composition-association-s147.md#s152-implementation-review--exact-source-and-execution-dependency).
