@@ -23,6 +23,7 @@ from cbpf.ir.sketch_dimensions import (
     SketchLengthDimensionIR,
 )
 from cbpf.ir.sketch_reference import SketchReferenceIR
+from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
 
 
@@ -670,3 +671,111 @@ def test_geometric_coincident_centers(native_case, native_session, native_query)
     with native_session(output, command, "reopen-session.json") as backend:
         native_query(backend, "doc.open", {"path": str(path)})
         assert check(backend, identity, 12) == ids
+
+
+@pytest.mark.verifies("VER-SKREL-EDIT", id="TEST-SKREL-GEOMETRIC-ONLY")
+def test_geometric_only_chain(native_case, native_session, native_query):
+    """Given: A two-line chain with fixed outer endpoints but no dimensions.
+    When: Apply horizontal and vertical direction relationships.
+    Then: The shared corner is solved independently and retained after reopen.
+    """
+    output, command = native_case("geometric_only_chain")
+    a, b = (SketchReferenceIR("curve", member=i) for i in range(2))
+    sketch = SketchIR(
+        "GeometricOnly",
+        Plane.XY,
+        (),
+        open_chain=OpenChainIR(
+            ((0, 0), (9, 0.3), (10, 10)),
+            (LineSegmentIR("a"), LineSegmentIR("b")),
+        ),
+        dimensions=SketchDimensionsIR(
+            (None,),
+            (
+                SketchReferenceIR("vertex", member=0),
+                SketchReferenceIR("vertex", member=2),
+            ),
+            (),
+            (
+                SketchGeometricConstraintIR("horizontal", (a,)),
+                SketchGeometricConstraintIR("vertical", (b,)),
+            ),
+        ),
+    )
+    path = output / "model.sc"
+
+    def check(backend, identity):
+        first, second = _solved(backend, native_query, identity)
+        assert first["start_at"] == pytest.approx((0, 0), abs=1e-6)
+        assert first["end_at"] == pytest.approx((10, 0), abs=1e-6)
+        assert second["start_at"] == pytest.approx((10, 0), abs=1e-6)
+        assert second["end_at"] == pytest.approx((10, 10), abs=1e-6)
+        return first["id"], second["id"]
+
+    with native_session(output, command) as backend:
+        (identity,) = backend.execute(ModelIR((sketch,))).created_sketches
+        ids = check(backend, identity)
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identity) == ids
+
+
+@pytest.mark.verifies("VER-SKREL-EDIT", id="TEST-SKREL-CONFLICT")
+def test_geometric_equal_conflicting_radii_refused(native_case, native_session):
+    """Given: Equal circles with contradictory independent driving radii.
+    When: Build a model from the related sketch.
+    Then: Reject the conflicting model rather than silently replacing a size.
+    """
+    output, command = native_case("geometric_conflicting_radii")
+    a, b = SketchReferenceIR("curve", 0), SketchReferenceIR("curve", 1)
+    sketch = SketchIR(
+        "ConflictingRadii",
+        Plane.XY,
+        (Circle2DIR(10), Circle2DIR(12, (30, 0))),
+        dimensions=SketchDimensionsIR(
+            (0, 1),
+            (SketchReferenceIR("center", 0), SketchReferenceIR("center", 1)),
+            (
+                SketchLengthDimensionIR(a, "radius", 5),
+                SketchLengthDimensionIR(b, "radius", 7),
+            ),
+            (SketchGeometricConstraintIR("equal", (a, b)),),
+        ),
+    )
+    with native_session(output, command) as backend:
+        with pytest.raises(ForgeError):
+            backend.execute(ModelIR((sketch,)))
+
+
+@pytest.mark.verifies("VER-SKREL-EDIT", id="TEST-SKREL-POINT-MERGE-REFUSED")
+def test_unqualified_point_merge_refused(native_case, native_session):
+    """Given: Independent unanchored circle centers eligible for point merging.
+    When: Apply a coincidence relationship before locating the shared center.
+    Then: Refuse the unqualified point-merge reply, not accept a missing constraint.
+    """
+    output, command = native_case("geometric_unqualified_merge")
+    a, b = SketchReferenceIR("curve", 0), SketchReferenceIR("curve", 1)
+    first, second = SketchReferenceIR("center", 0), SketchReferenceIR("center", 1)
+    sketch = SketchIR(
+        "UnqualifiedMerge",
+        Plane.XY,
+        (Circle2DIR(10, (3, 4)), Circle2DIR(20, (4, 5))),
+        dimensions=SketchDimensionsIR(
+            (0, 1),
+            (),
+            (
+                SketchLengthDimensionIR(a, "radius", 5),
+                SketchLengthDimensionIR(b, "radius", 10),
+            ),
+            (
+                SketchGeometricConstraintIR("coincident", (first, second)),
+                SketchGeometricConstraintIR(
+                    "coincident", (first, SketchReferenceIR("origin"))
+                ),
+            ),
+        ),
+    )
+    with native_session(output, command) as backend:
+        with pytest.raises(ForgeError, match="Invalid new geometric constraint"):
+            backend.execute(ModelIR((sketch,)))
