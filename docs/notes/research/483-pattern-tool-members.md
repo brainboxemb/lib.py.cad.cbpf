@@ -87,3 +87,27 @@ This supports investigation of a narrowly equivalent lowering for one
 unshared tool and one receiver. It does not prove equivalence for a
 station that ceases to intersect the receiver, for an attached annular
 profile, or for shared tool sets or arbitrary multi-body ownership.
+
+## Disjoint station boundary
+
+Run 49026671057 at ad5e16c5, artifact 16638923952, records the applied
+alternative with pitch edited from 10 to 30. The third station is x=70,
+wholly outside the plate ending at x=60. Both parameter replies report
+errors=[]; the distinction is in the feature timeline warning.
+
+- Join: one reported named Plate, volume 12276.460153515904 mm³,
+  maximum x=72. SolidCraft explicitly warns that Plate is now in two
+  separate pieces. One reported body name and a closed-body check do
+  not prove connected material or reject a disjoint join.
+- Cut: one Plate, volume 11949.734517542565 mm³, the expected two-pocket
+  result. SolidCraft warns that one of two cut copies removes no material.
+- Restoring pitch 10 recovers the independent three-station result in
+  both cases; all four focused tests passed.
+
+A safe ordinary-join lowering needs an explicit connected-material /
+warning policy; checking result tuple length alone is insufficient.
+Do not implement a Python geometry classifier or treat every warning as
+an error. A nonintersecting cut can legitimately remove no material;
+its contract needs separate treatment. The saved-document parameter
+edit path must be considered as well as initial execution. No new
+product behavior is admitted by this diagnostic.
