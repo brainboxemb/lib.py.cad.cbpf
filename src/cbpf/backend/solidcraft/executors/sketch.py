@@ -12,6 +12,7 @@ from cbpf.backend.solidcraft.commands.sketch import (
     SketchEntityCommand,
     SketchFinishCommand,
     SketchFixPointsCommand,
+    SketchPairConstraintCommand,
     SketchTextCommand,
 )
 from cbpf.backend.solidcraft.commands.sketch_pattern import (
@@ -29,7 +30,9 @@ from cbpf.backend.solidcraft.sketch_dimensions import (
     bind_dimensions,
     bind_seed_topology,
     observe_arc_order,
+    verify_arc_constraints,
     verify_constraint,
+    verify_coordinate_positions,
     verify_dimension,
 )
 from cbpf.backend.solidcraft.text import observe_text, text_regions
@@ -244,13 +247,21 @@ class SketchExecutor:
                 if anchored.get("sketch", {}).get("solved") is not True:
                     raise invalid_response("Authored sketch anchors did not solve.")
             constraint_ids: set[str] = set()
-            for bound_constraint in bind_constraints(sketch, boundaries, reversed_arcs):
+            arc_constraints: dict[str, SketchPairConstraintCommand] = {}
+            bound_constraints = bind_constraints(sketch, boundaries, reversed_arcs)
+            for authored, bound_constraint in zip(
+                sketch.dimensions.constraints, bound_constraints, strict=True
+            ):
                 constraint_id = verify_constraint(
                     self._context.execute(bound_constraint)
                 )
                 if constraint_id in constraint_ids:
                     raise invalid_response("Reused geometric constraint identity.")
                 constraint_ids.add(constraint_id)
+                if authored.kind in ("tangent", "point_on_curve"):
+                    if not isinstance(bound_constraint, SketchPairConstraintCommand):
+                        raise invalid_response("Expected a bound arc constraint pair.")
+                    arc_constraints[constraint_id] = bound_constraint
             dimension_names: set[str] = set()
             for dimension, bound_dimension in zip(
                 sketch.dimensions.dimensions, dimensions, strict=True
@@ -290,6 +301,11 @@ class SketchExecutor:
                 or inspected.get("failing") != []
             ):
                 raise invalid_response("Related sketch must be fully constrained.")
+            if sketch.dimensions is not None:
+                verify_arc_constraints(arc_constraints, inspected)
+                verify_coordinate_positions(
+                    sketch.dimensions.dimensions, dimensions, inspected
+                )
             if datum is not None:
                 datum.validate_frame(inspected.get("plane"))
             if verify_curves:

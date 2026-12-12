@@ -12,7 +12,11 @@ from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, ContourIR, LineSegmentIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.sketch_reference import SketchReferenceIR, resolve_sketch_reference
+from cbpf.ir.sketch_reference import (
+    SketchReferenceIR,
+    endpoint_reference,
+    resolve_sketch_reference,
+)
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
 
@@ -71,7 +75,40 @@ class SketchAngleDimensionIR:
         }
 
 
-SketchDimensionIR = SketchLengthDimensionIR | SketchAngleDimensionIR
+@dataclass(frozen=True)
+class SketchCoordinateDimensionIR:
+    """One driving positive local coordinate of an authored vertex."""
+
+    target: SketchReferenceIR
+    axis: Literal["x", "y"]
+    value: ScalarValue = field(metadata={"unit_role": "mm"})
+    kind: Literal["coordinate"] = field(default="coordinate", init=False)
+
+    def __post_init__(self) -> None:
+        """Require an original vertex, an explicit axis and a positive value."""
+        if (
+            not isinstance(self.target, SketchReferenceIR)
+            or self.target.kind != "vertex"
+        ):
+            raise _invalid("A driving coordinate requires an authored vertex.")
+        if self.axis not in ("x", "y"):
+            raise _invalid("Expected local X or Y coordinate axis.")
+        if _number(self.value) <= 0:
+            raise _invalid("A driving coordinate must be positive in this scope.")
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the explicit coordinate component and driving expression."""
+        return {
+            "kind": self.kind,
+            "target": self.target.to_dict(),
+            "axis": self.axis,
+            "value": dimension_dict(self.value),
+        }
+
+
+SketchDimensionIR = (
+    SketchLengthDimensionIR | SketchAngleDimensionIR | SketchCoordinateDimensionIR
+)
 
 
 @dataclass(frozen=True)
@@ -79,7 +116,14 @@ class SketchGeometricConstraintIR:
     """One explicit geometric relationship between authored references."""
 
     kind: Literal[
-        "horizontal", "vertical", "coincident", "parallel", "perpendicular", "equal"
+        "horizontal",
+        "vertical",
+        "coincident",
+        "parallel",
+        "perpendicular",
+        "equal",
+        "tangent",
+        "point_on_curve",
     ]
     operands: tuple[SketchReferenceIR, ...]
 
@@ -92,6 +136,8 @@ class SketchGeometricConstraintIR:
             "parallel",
             "perpendicular",
             "equal",
+            "tangent",
+            "point_on_curve",
         ):
             raise _invalid("Unknown geometric constraint kind.")
         counts = (1, 2) if self.kind in ("horizontal", "vertical") else (2,)
@@ -131,6 +177,13 @@ class SketchGeometricConstraintIR:
             valid = roles == ["point", "point"]
         elif self.kind in ("parallel", "perpendicular"):
             valid = roles == ["line", "line"]
+        elif self.kind == "point_on_curve":
+            valid = roles in (["point", "line"], ["point", "round"])
+        elif self.kind == "tangent":
+            valid = roles in (["line", "round"], ["round", "line"], ["round", "round"])
+            if valid:
+                a, b = self.operands
+                valid = _connected_curves(sketch, a, b)
         else:
             valid = roles in (["line", "line"], ["round", "round"])
         if not valid:
@@ -213,6 +266,12 @@ class SketchDimensionsIR:
         seen: set[tuple[SketchReferenceIR, str]] = set()
         for dimension in self.dimensions:
             source = resolve_sketch_reference(sketch, dimension.target)
+            if isinstance(dimension, SketchCoordinateDimensionIR):
+                coordinate_key = (dimension.target, f"coordinate_{dimension.axis}")
+                if coordinate_key in seen:
+                    raise _invalid("Duplicate driving point coordinate.")
+                seen.add(coordinate_key)
+                continue
             member = dimension.target.member
             curve: object
             if isinstance(source, (ContourIR, OpenChainIR)) and member is not None:
@@ -258,6 +317,18 @@ class SketchDimensionsIR:
                 constraint.to_dict() for constraint in self.constraints
             ]
         return result
+
+
+def _connected_curves(
+    sketch: SketchIR, a: SketchReferenceIR, b: SketchReferenceIR
+) -> bool:
+    """Require one exact shared authored joint, not coincident seed coordinates."""
+    source = resolve_sketch_reference(sketch, a)
+    if a.entity != b.entity or not isinstance(source, (ContourIR, OpenChainIR)):
+        return False
+    first = {endpoint_reference(sketch, a, end=end) for end in (False, True)}
+    second = {endpoint_reference(sketch, b, end=end) for end in (False, True)}
+    return len(first & second) == 1
 
 
 def _curve(target: SketchReferenceIR) -> None:

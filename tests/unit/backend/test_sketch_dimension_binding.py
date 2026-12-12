@@ -4,12 +4,15 @@ from dataclasses import replace
 
 import pytest
 
+from cbpf.backend.solidcraft.commands.sketch import SketchPairConstraintCommand
 from cbpf.backend.solidcraft.sketch_dimensions import (
     bind_constraints,
     bind_dimensions,
     bind_seed_topology,
     observe_arc_order,
+    verify_arc_constraints,
     verify_constraint,
+    verify_coordinate_positions,
     verify_dimension,
 )
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
@@ -21,10 +24,12 @@ from cbpf.ir.primitives2d.contour import (
     ContourVertexIR,
     LineSegmentIR,
 )
+from cbpf.ir.primitives2d.open_chain import OpenChainIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_dimensions import (
     SketchAngleDimensionIR,
+    SketchCoordinateDimensionIR,
     SketchDimensionsIR,
     SketchGeometricConstraintIR,
     SketchLengthDimensionIR,
@@ -333,3 +338,184 @@ def test_geometric_reply_must_prove_new_constraint(change):
     assert verify_constraint(reply) == "opaque"
     with pytest.raises(ForgeError):
         verify_constraint({**reply, **change})
+
+
+def _coordinate_sketch():
+    end = SketchReferenceIR("vertex", member=1)
+    return SketchIR(
+        "Coordinate",
+        Plane.XY,
+        (),
+        open_chain=OpenChainIR(((0, 0), (11, 7)), (LineSegmentIR("line"),)),
+        dimensions=SketchDimensionsIR(
+            (None,),
+            (SketchReferenceIR("vertex", member=0),),
+            (
+                SketchCoordinateDimensionIR(end, "x", 12),
+                SketchCoordinateDimensionIR(end, "y", 8),
+            ),
+        ),
+    )
+
+
+@pytest.mark.verifies("VER-SKCOORD-BIND", id="TEST-SKCOORD-BIND")
+def test_coordinate_command_binding():
+    """Given: A terminal point with two driving coordinate dimensions.
+    When: Bind the observed line identity.
+    Then: Use its exact end alias, origin and explicit axis without scaling.
+    """
+    sketch = _coordinate_sketch()
+    _, commands = bind_dimensions(sketch, [["opaque"]])
+    assert [command.to_dict() for command in commands] == [
+        {
+            "command": "sketch.dimension",
+            "params": {
+                "entities": ["origin", "opaque.end"],
+                "type": "horizontal",
+                "value": 12,
+                "scale_sketch": False,
+            },
+        },
+        {
+            "command": "sketch.dimension",
+            "params": {
+                "entities": ["origin", "opaque.end"],
+                "type": "vertical",
+                "value": 8,
+                "scale_sketch": False,
+            },
+        },
+    ]
+
+
+@pytest.mark.parametrize(
+    "point,member,at",
+    [
+        ("p9", "p9", [-12, 8]),
+        ("p9", "p9", [12, -8]),
+        ("other", "p9", [12, 8]),
+        ("p9", "p9", [12, float("nan")]),
+        ("p9", "p9", [True, 8]),
+    ],
+)
+@pytest.mark.verifies("VER-SKCOORD-BIND", id="TEST-SKCOORD-SIDE")
+def test_wrong_or_missing_coordinate_observation(point, member, at):
+    """Given: An apparent dimension magnitude and contradictory point evidence.
+    When: Verify the final sketch against its exact authored coordinates.
+    Then: Reject the wrong side, missing identity or invalid numbers.
+    """
+    sketch = _coordinate_sketch()
+    _, commands = bind_dimensions(sketch, [["opaque"]])
+    good = {
+        "curves": [{"id": "opaque", "end": "p9", "end_at": [12, 8]}],
+        "points": [{"id": "p9", "at": [12, 8]}],
+    }
+    verify_coordinate_positions(sketch.dimensions.dimensions, commands, good)
+    bad = {
+        "curves": [{"id": "opaque", "end": member, "end_at": at}],
+        "points": [{"id": point, "at": at}],
+    }
+    with pytest.raises(ForgeError):
+        verify_coordinate_positions(sketch.dimensions.dimensions, commands, bad)
+
+
+@pytest.mark.verifies("VER-SKCOORD-BIND", id="TEST-SKCOORD-REVERSED-ARC")
+def test_coordinate_binding_uses_authored_arc_endpoint_order():
+    """Given: A closed arc whose reported endpoints are reversed.
+    When: Bind a coordinate on its authored first vertex.
+    Then: Use the actual reversed member alias rather than a guessed start.
+    """
+    path = ContourIR(
+        (ContourVertexIR((10, 0), "a"), ContourVertexIR((0, -10), "b")),
+        (ArcThroughSegmentIR("arc", (7, -7)), LineSegmentIR("chord")),
+    )
+    sketch = SketchIR(
+        "CoordinateArc",
+        Plane.XY,
+        (path,),
+        dimensions=SketchDimensionsIR(
+            (0,),
+            (SketchReferenceIR("vertex", 0, 1),),
+            (SketchCoordinateDimensionIR(SketchReferenceIR("vertex", 0, 0), "x", 10),),
+        ),
+    )
+    _, commands = bind_dimensions(sketch, [["arcID", "lineID"]], {"arcID"})
+    assert commands[0].to_dict()["params"]["entities"] == ["origin", "arcID.end"]
+
+
+@pytest.mark.verifies("VER-SKARC-BIND", id="TEST-SKARC-POINT-CURVE")
+def test_point_on_curve_preserves_typed_intent():
+    """Given: A center explicitly held on another round curve.
+    When: Bind the command and inspect the new constraint.
+    Then: Use exact operands and refuse ordinary point coincidence evidence.
+    """
+    sketch = _circles()
+    relations = replace(
+        sketch.dimensions,
+        constraints=(
+            SketchGeometricConstraintIR(
+                "point_on_curve",
+                (SketchReferenceIR("center", 1), SketchReferenceIR("curve", 0)),
+            ),
+        ),
+    )
+    sketch = replace(sketch, dimensions=relations)
+    (command,) = bind_constraints(sketch, [["a"], ["b"]])
+    assert command.to_dict() == {
+        "command": "sketch.constraint.coincident",
+        "params": {"a": "b.center", "b": "a", "if_redundant": "refuse"},
+    }
+    inspected = {
+        "curves": [{"id": "a"}, {"id": "b", "center": "p7"}],
+        "points": [{"id": "origin"}, {"id": "p7"}],
+        "constraints": [{"id": "k9", "type": "point_on_curve", "p": 1, "c": 0}],
+    }
+    verify_arc_constraints({"k9": command}, inspected)
+    for change in (
+        {"type": "coincident"},
+        {"p": 0},
+        {"c": 1},
+        {"c": False},
+        {"p": 5},
+        {"id": "other"},
+    ):
+        with pytest.raises(ForgeError):
+            verify_arc_constraints(
+                {"k9": command},
+                {
+                    **inspected,
+                    "constraints": [{**inspected["constraints"][0], **change}],
+                },
+            )
+
+
+@pytest.mark.verifies("VER-SKARC-BIND", id="TEST-SKARC-TANGENT-OPERANDS")
+def test_tangent_requires_observed_curve_pair():
+    """Given: A tangent between exact opaque curve identities.
+    When: Inspect the stored solver constraint indices.
+    Then: Accept either pair order but refuse substituted or malformed operands.
+    """
+    command = SketchPairConstraintCommand("tangent", "arc", "line")
+    inspected = {
+        "curves": [{"id": "unrelated"}, {"id": "line"}, {"id": "arc"}],
+        "constraints": [{"id": "k7", "type": "tangent", "a": 2, "b": 1}],
+    }
+    verify_arc_constraints({"k7": command}, inspected)
+    verify_arc_constraints(
+        {"k7": command},
+        {**inspected, "constraints": [{"id": "k7", "type": "tangent", "a": 1, "b": 2}]},
+    )
+    for change in ({"a": 0}, {"b": 2}, {"b": True}, {"a": 99}):
+        with pytest.raises(ForgeError):
+            verify_arc_constraints(
+                {"k7": command},
+                {
+                    **inspected,
+                    "constraints": [{**inspected["constraints"][0], **change}],
+                },
+            )
+    with pytest.raises(ForgeError):
+        verify_arc_constraints(
+            {"k7": command},
+            {**inspected, "curves": [*inspected["curves"], {"id": "arc"}]},
+        )
