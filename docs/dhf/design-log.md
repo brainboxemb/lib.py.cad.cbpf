@@ -1,28 +1,25 @@
-# Step0147 — Sketch entity and reference contract (Accepted)
+# Step0148 — Sketch driving dimensions (Draft)
 
-[Change 0413](changes/0413-sketch-entity-reference-contract.md), #947 and #957.
-S146 permanent primary, Extended and exact archive verified.
+[Change 0414](changes/0414-sketch-driving-dimensions.md), #947 and #957.
+S147 permanent primary, Extended and exact archive verified.
 
 ## Design
 
-Resolve semantic references relative to the existing immutable SketchIR
-and its original authored geometry. Closed and open connected curves
-share existing endpoint indices; arc centers, whole round curves and
-local datums have explicit kinds. Reject foreign, ambiguous, generated
-or unsupported references. No second geometry graph or runtime registry.
+Use typed length and angle driving expressions and existing sketch-local
+curve/point addresses. Explicitly opt in numeric seed geometry and fixed
+point anchors. No new public modeling API; existing sketches and command
+wire data remain unchanged. Bind actual returned curve identities using
+the existing sketch executor, require driving dimension evidence and a
+fully constrained result. Patterned, projected and mixed seed/coordinate
+sources are deferred.
 
-Production Forge `bd9f4a4749c72be115eec78637ebf75667770cb1` uses
-SketchPointIR, SketchLineIR and SketchRelationsIR with sketch-local
-indices. Preserve the principle while using CBPF's existing contour and
-open-chain members. Public line relation authoring and solver binding are
-not yet restored. No change to public API or existing serialized sketches.
+Production Forge `bd9f4a4749c72be115eec78637ebf75667770cb1` has scoped
+segment selection and length/orientation relations. Reuse its ownership
+principle; circular size and sweep are extensions, not assumed parity.
+Public selection and seed authoring syntax remain for review.
 
 ## Verification
 
-Source-level identity, connectivity, datums, malformed addresses and
-existing wire compatibility. Existing CAD cases remain unchanged.
-Focused 48986837871 and Ready 48986966494 passed. Permanent primary
-48987547239 passed with 1605 unit, 479 source integration, 539 tooling and
-651 CAD cases. Accepted source `4fbaef3e`, evidence `3d5ff11e`, and
-`snapshot/step0147` at `5f94f6a5` verified. Extended 48988217324 is separate.
-See [final review](history/reviews/step0147-sketch-entity-references.md).
+Neutral dimension/seed validation, exact controlled binding, and measured
+line, circle and closed arc/chord witnesses with edited reopen.
+Execution evidence pending.

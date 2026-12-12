@@ -1,0 +1,133 @@
+"""Check exact driving dimension binding and fail-closed response validation."""
+
+from dataclasses import replace
+
+import pytest
+
+from cbpf.backend.solidcraft.sketch_dimensions import bind_dimensions, verify_dimension
+from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.primitives2d.circle import Circle2DIR
+from cbpf.ir.primitives2d.contour import (
+    ContourIR,
+    ContourVertexIR,
+    LineSegmentIR,
+)
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.sketch import SketchIR
+from cbpf.ir.sketch_dimensions import (
+    SketchAngleDimensionIR,
+    SketchDimensionsIR,
+    SketchLengthDimensionIR,
+)
+from cbpf.ir.sketch_reference import SketchReferenceIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.plane import Plane
+
+
+def _circles():
+    first = Circle2DIR(10, (3, 4))
+    second = Circle2DIR(10, (30, 40))
+    parameter = ParameterIR("radius", LiteralIR(7), "mm")
+    return SketchIR(
+        "Circles", Plane.XY, (first, second),
+        dimensions=SketchDimensionsIR(
+            (0, 1),
+            (SketchReferenceIR("center", 0), SketchReferenceIR("center", 1)),
+            (
+                SketchLengthDimensionIR(SketchReferenceIR("curve", 1), "radius", parameter),
+                SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "diameter", 10),
+            ),
+        ),
+    )
+
+
+@pytest.mark.verifies("VER-SKDIM-BIND", id="TEST-SKDIM-BIND")
+def test_observed_curve_binding():
+    """Given: Two round sources with different opaque backend curve identities.
+    When: Bind anchors and dimensions in the opposite order to source creation.
+    Then: The commands select the exact source, never an inferred ID or first curve.
+    """
+    anchors, commands = bind_dimensions(_circles(), [["opaqueA"], ["opaqueB"]])
+    assert anchors.to_dict() == {
+        "command": "sketch.constraint.fix",
+        "params": {"entities": ["opaqueA.center", "opaqueB.center"], "fixed": True},
+    }
+    assert [command.to_dict() for command in commands] == [
+        {
+            "command": "sketch.dimension",
+            "params": {"entities": ["opaqueB"], "type": "radius", "value": "radius",
+                       "scale_sketch": False},
+        },
+        {
+            "command": "sketch.dimension",
+            "params": {"entities": ["opaqueA"], "type": "diameter", "value": 10,
+                       "scale_sketch": False},
+        },
+    ]
+
+
+@pytest.mark.parametrize("boundaries", [
+    [], [["a"]], [["a"], ["a"]], [[""], ["b"]], [["a", "x"], ["b"]],
+])
+@pytest.mark.verifies("VER-SKDIM-BIND", id="TEST-SKDIM-BIND-INVALID")
+def test_missing_or_reused_curves(boundaries):
+    """Given: Missing, malformed or reused observed identities.
+    When: Bind a related sketch.
+    Then: Refuse before a relationship command can target the wrong curve.
+    """
+    with pytest.raises(ForgeError, match="observed dimension"):
+        bind_dimensions(_circles(), boundaries)
+
+
+@pytest.mark.parametrize("change", [
+    {"param": None}, {"param": ""},
+    {"expression": "7 mm"}, {"unit": "deg"}, {"type": "LinearDimension"},
+    {"measured": 5}, {"measured": True}, {"measured": float("nan")},
+    {"driven": True}, {"redundant": True},
+    {"sketch": {"solved": False, "dof": 0}},
+    {"sketch": {"solved": True, "dof": -1}},
+    {"sketch": {"solved": True, "dof": False}},
+])
+@pytest.mark.verifies("VER-SKDIM-BIND", id="TEST-SKDIM-BIND-RESPONSE")
+def test_bad_driving_reply(change):
+    """Given: A requested parameter-driven radius and a contradictory engine reply.
+    When: Validate evidence for the dimension.
+    Then: Refuse the reply rather than accepting a driven or substituted value.
+    """
+    sketch = _circles()
+    _, commands = bind_dimensions(sketch, [["a"], ["b"]])
+    dim = sketch.dimensions.dimensions[0]
+    reply = {
+        "param": "d17", "expression": "radius", "type": "RadialDimension",
+        "measured": 7, "unit": "mm", "sketch": {"solved": True, "dof": 1},
+    }
+    assert verify_dimension(dim, commands[0], reply) == "d17"
+    with pytest.raises(ForgeError):
+        verify_dimension(dim, commands[0], {**reply, **change})
+
+
+@pytest.mark.verifies("VER-SKDIM-BIND", id="TEST-SKDIM-DRAW-MODE")
+def test_seed_inference_is_disabled_only_when_explicitly_requested():
+    """Given: The same contour as explicit coordinates and as a related seed.
+    When: Translate both through the existing sketch translator.
+    Then: Only the related seed suppresses inferred line constraints.
+    """
+    path = ContourIR(
+        (ContourVertexIR((2, 3), "a"), ContourVertexIR((12, 3), "b"),
+         ContourVertexIR((12, 13), "c")),
+        (LineSegmentIR("floor"), LineSegmentIR("side"), LineSegmentIR("diagonal")),
+    )
+    old = SketchIR("Profile", Plane.XY, (path,))
+    sketch = replace(old, dimensions=SketchDimensionsIR(
+        (0,), (SketchReferenceIR("vertex", 0, 0),),
+        (SketchAngleDimensionIR(SketchReferenceIR("curve", 0, 0), "angle", 0),),
+    ))
+    previous = SketchTranslator().translate(old)[1].to_dict()
+    related = SketchTranslator().translate(sketch)[1].to_dict()
+    assert related == {
+        **previous, "params": {**previous["params"], "infer": False}
+    }
+    anchors, commands = bind_dimensions(sketch, [["alpha", "beta", "gamma"]])
+    assert anchors.points == ("alpha.start",)
+    assert commands[0].curve == "alpha"
