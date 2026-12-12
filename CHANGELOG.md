@@ -14,6 +14,21 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [Step 0152] - 2026-12-12
+
+### Internal implementation
+
+- **Added:** Associative construction references to original circles and
+  straight contour segments from an earlier independent extrusion.
+  Projected geometry remains linked, separate from authored material
+  boundaries, and can control a receiving circle center through a
+  point-on-curve constraint. Source and target sizes remain independently
+  editable and the association survives saving and reopening. The current
+  scope is direct extrusions on the same unshifted standard plane.
+  Public modeling signatures are unchanged; general sketch constraint
+  authoring is not yet available through the public API. No migration
+  is required.
+
 ## [Step 0151] - 2026-12-12
 
 ### Internal implementation
