@@ -5,12 +5,16 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current status — S140 accepted (2026-12-12)
+## Current status — S141 accepted (2026-12-12)
+
+S141 (#949, Change 0407) is accepted on DEV at `3d7975a7`.
+Permanent primary 48966125455 passed; immutable `snapshot/step0141`
+at `af9f56bd` has the same source tree. S142 is the next bounded step.
 
 S140 (#944/#945, Change 0406) is accepted on DEV at `e13ef0d4`.
 Permanent primary run 48957414526 and Extended run 48957767331 passed;
 `snapshot/step0140` was checked against the accepted source tree.
-The S141 candidate is tracked separately in #949.
+The S141 candidate was tracked separately in #949.
 
 S139 (#939, #941, [Change 0404](../dhf/changes/0404-feature-pattern-recovery.md))
 is accepted at `fe15634f`; permanent primary publication in run
@@ -28,7 +32,7 @@ remain separate.
 Maintainer direction 2026-12-12 (#947): deliver P1 in small independently
 accepted steps. Split the former S141 scope into shared selection, direct
 feature mirror, recursive composition and multi-command groups. Preserve
-integrated consumer verification after them. Only S141 is active in this
+integrated consumer verification after them. Only S142 is active in this
 candidate; later numbers are provisional, with P2–P5 not yet allocated.
 Each step retains the normal checks, DEV integration and snapshot cycle.
 
@@ -127,8 +131,8 @@ Writing and acceptance rules: [API writing standard](../dhf/architecture/documen
 | S138 | SolidCraft 0.61.0 compatibility (#930) | Accepted #931 at `ce6a2b6e`; permanent 48778459949 and Extended 48779268647 passed; exact snapshot `7719327b` verified. [Review](../dhf/history/reviews/step0138-solidcraft-061.md). Catalog acceptance separate. |
 | S139 | Feature patterns and named hole-rim selection (#939) | Accepted #941 at fe15634f; primary publication, Extended and exact snapshot verified. |
 | S140 | Standalone Text2D extrusion (#944) | Accepted #945 at `e13ef0d4`; permanent primary 48957414526 and Extended 48957767331 passed. Independent lettering, preserved counters and saved parameter edits. |
-| S141 | Shared applied-operation selection (#947) | Change 0407; neutral identity/offset contract, no public API or backend behavior change. |
-| S142 (proposed) | Direct applied feature mirror (#946) | Exact cut and supported modifier group; retain original and same receiver; preserve body mirror. Depends on accepted S141. |
+| S141 | Shared applied-operation selection (#947) | Accepted #949 at `3d7975a7`; permanent 48966125455 and snapshot verified. No public API or backend behavior change. |
+| S142 | Direct applied feature mirror (#946) | Change 0408; active candidate. Exact cut and supported modifier group; retain original and same receiver; preserve body mirror. |
 | S143 (proposed) | Recursive applied pattern and mirror composition | Explicit copies-only and seed-plus-copies; four existing pattern modes where valid, saved edits and reopen. Depends on S142. |
 | S144 (proposed) | Multi-command feature spans and additive groups | Ordered composed cutter and dependent join/cut/modifier groups; review exact scope after S143. |
 | S145 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |

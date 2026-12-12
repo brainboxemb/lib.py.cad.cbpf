@@ -6,7 +6,7 @@
 | Baseline | S141 DEV `3d7975a7e50ab44f08b933ff93a07339d77d058c` |
 | CAD system | SolidCraft 0.61.0 |
 | Change request | #946, #947 P1 |
-| Status | Prepared; implementation follows S141 permanent acceptance |
+| Status | Implemented in S142 candidate after S141 permanent acceptance; checks pending |
 
 ## Existing and desired behavior
 
