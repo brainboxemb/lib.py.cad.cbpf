@@ -27,7 +27,6 @@ from cbpf.ir.sketch_dimensions import (
 from cbpf.ir.sketch_reference import SketchReferenceIR, resolve_sketch_reference
 from cbpf.shared.diagnostics import ForgeError
 
-
 BoundDimensionCommand = SketchDimensionCommand | SketchPointCoordinateCommand
 
 
