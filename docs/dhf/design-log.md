@@ -1,28 +1,29 @@
-# Step0142 — Direct applied feature mirror (Draft)
+# Step0143 — Recursive applied feature composition (Draft)
 
-[Change 0408](changes/0408-direct-applied-feature-mirror.md), issues #946 and #947.
-S141 accepted at 3d7975a7; permanent primary run 48966125455 and the
-identical-tree snapshot at af9f56bd were verified.
+[Change 0409](changes/0409-recursive-applied-feature-composition.md), issue #947.
+S142 accepted at c3069116; permanent primary run 48968965141 and identical
+source-tree snapshot 08123fb9 verified before product implementation.
 
 ## Design
 
-Keep the existing whole-body mirror and add keyword-only applied feature
-selection. Reuse S141's exact selection and offset helpers, shared
-receiver-history span resolution and the existing observed feature ledger.
-FeatureMirrorIR retains same-receiver continuity, owner-local plane,
-canonical operation references and original history. No new body is
-created by the feature mirror.
+An applied repeat is a same-receiver PATTERN or MIRROR lineage. Its exact
+result can be selected as one operation using the existing neutral reference
+helpers and planned feature spans. Independent body repetition remains a
+boundary. Preserve the existing IR wire formats and use the observed feature
+name of the earlier repeat, not its original sources or separate generated
+tools. Original sources are included only by explicit selection.
 
 ## Production comparison
 
-Pinned SCPF stable bd9f4a4749c72be115eec78637ebf75667770cb1 exposes
-rectangular/circular feature selection but not this public mirror contract.
-Existing public pattern and body mirror signatures remain compatible.
-Production Forge is unchanged; no consumer migration required.
+Pinned SCPF stable bd9f4a4749c72be115eec78637ebf75667770cb1 does not
+expose this recursive applied mirror/pattern contract. Existing public
+pattern and mirror signatures remain unchanged. No model migration or
+production Forge change. Direct additive and multi-command groups remain
+separate S144 work.
 
 ## Limits and verification
 
-Direct single-command applied cuts and associated edge modifiers only.
-Recursive repeat sources and multi-command/additive spans remain separate
-S143/S144. Keep the existing test infrastructure. Controlled responses
-and independent CAD geometry tests are prepared; execution evidence pending.
+The candidate adds exact identity, command plan, controlled reply and
+independent CAD cases for nested repeats. Initial empty-repeat behavior and
+saved count/omission transitions require real engine evidence. No new
+registry, framework or consumer-specific geometry. Execution evidence pending.

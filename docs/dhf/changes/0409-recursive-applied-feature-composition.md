@@ -1,6 +1,6 @@
 # Change 0409 — S143 recursive applied feature composition
 
-Status: test-first candidate. Baseline DEV S142 `c3069116efabf775656c49ed687dda9a4aaa698b`. Implementation follows verified permanent primary and archive of S142.
+Status: implemented candidate; focused tests pending. Baseline DEV S142 `c3069116efabf775656c49ed687dda9a4aaa698b`. Implementation began after permanent primary 48968965141 and identical-tree S142 snapshot 08123fb9 were verified.
 
 ## Existing and desired behavior
 
