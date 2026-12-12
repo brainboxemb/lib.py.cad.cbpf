@@ -10,7 +10,7 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 S145 (#954, Change 0411) is accepted on DEV at `dc60c1e3`.
 Permanent primary 48981548192 published `b177d7ed`; immutable
 `snapshot/step0145` at `3c593b78` matches the accepted source tree.
-The next proposed checkpoint is S146, integrated consumer verification.
+S146 is the active verification candidate (Change 0412).
 
 S144 (#953, Change 0410) is accepted on DEV at `c42ce8f2`.
 Permanent primary 48974374287 and identical-tree `snapshot/step0144`
@@ -49,7 +49,7 @@ remain separate.
 Maintainer direction 2026-12-12 (#947): deliver P1 in small independently
 accepted steps. Split the former S141 scope into shared selection, direct
 feature mirror, recursive composition and multi-command groups. Preserve
-integrated consumer verification after them. S145 is accepted; S146 is the next proposed checkpoint.
+integrated consumer verification after them. S145 is accepted; S146 is the active verification checkpoint.
 P2–P5 are not yet allocated.
 Each step retains the normal checks, DEV integration and snapshot cycle.
 
@@ -153,7 +153,7 @@ Writing and acceptance rules: [API writing standard](../dhf/architecture/documen
 | S143 | Recursive applied pattern and mirror composition | Accepted #952 at `e954c092`; permanent, Extended and snapshot verified. |
 | S144 | Multi-command feature spans and additive groups | Accepted #953 at `c42ce8f2`; permanent primary 48974374287 and snapshot verified. |
 | S145 | Named cut-generated rims | Accepted #954 at `dc60c1e3`; permanent primary 48981548192 and snapshot verified. One-slot and eight-slot chamfer/fillet witnesses. [Review](../dhf/history/reviews/step0145-named-cut-generated-rims.md). |
-| S146 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |
+| S146 | Combined applied worktop operations | Active verification candidate, Change 0412. Compact public-chain witness; retain historical regressions. Actual Simple MFT and Flex Bench Dog catalog acceptance separate. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |
