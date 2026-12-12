@@ -30,3 +30,45 @@ explicit approval to delegate validity to SolidCraft as for Hole.
 Do not change mode-specific modeling semantics, existing acceptance
 assertions, dependency pins, or snapshots. The actual Desktop Boss
 reproduction remains outstanding.
+
+## Measured headless results — 2026-12-12
+
+SolidCraft 0.61.0, focused CI run 49021812456 at
+18ac29241eee8f590e37f2c81de47938e059254a; downloaded artifact
+16636709325. Two models and nine point cases executed. Pytest 3.95 s,
+backend stage 4.5 s. Both models closed with independently calculated
+volume. All queries left the geometry and revision unchanged.
+
+| Point | Default classification | Named floor classification | Existing ray guard |
+| --- | --- | --- | --- |
+| Floor interior | on, floor | on, floor | accepts face 5 |
+| Vent centre | outside | outside | missing entry |
+| Vent rim | on, floor | on, floor | ambiguous boundary |
+| Wall-floor edge | on, floor | on, floor | incomplete observations |
+| Wall-floor corner | on, side wall | on, floor | incomplete observations |
+| Exterior coplanar tab | on, different face | refuses wrong face | returns face 13, not floor |
+| Inside wall | inside | inside | missing entry |
+| Original split floor descendant | on, correct name | accepts only correct descendant | face 12 |
+| Text counter floor descendant | on, correct name | accepts only correct descendant | face 21 |
+
+The classifier reliably distinguishes the requested support lineage from
+an unrelated coplanar face, void and material interior in these cases.
+A named query accepts a point on the correct trimmed boundary, including
+a vent rim, wall edge and corner. The default reply can choose a side
+face at a corner. Neither is equivalent to the former strict interior
+guard. The current headless ray guard also refuses two boundary cases
+because the ray response is incomplete. Do not equate this with a
+successful exact edge classification.
+
+Recommendation for review: separate the authored support obligation
+from the unnecessary kernel-style boundary policy. If the maintainer
+agrees that a Boss may be placed on its explicitly requested floor's
+boundary when SolidCraft can build it, the named point query is a
+candidate; preserve exact lineage and height and let plastic.boss
+judge the geometry. For multiple floor descendants, first try the
+default result when it identifies a valid descendant; do not silently
+choose a wrong face or replace a backend error with another query.
+This still needs a measured real Boss creation/saved-edit matrix and
+Desktop parity. If strict interior remains required, no one-call
+replacement has yet been established. Do not implement a per-face
+search over all topology merely to mimic the previous check.
