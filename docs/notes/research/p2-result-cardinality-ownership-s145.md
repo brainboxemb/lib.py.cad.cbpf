@@ -370,3 +370,27 @@ For A1–A10 above use existing pure response and ledger tests as the
 first test owner. Add only missing semantic-kind and complete-set
 binding witnesses; do not introduce a second result inventory or
 rewrite the command protocol as part of the initial internal step.
+
+### Stable member identity: additional upstream evidence
+
+The pinned engine already distinguishes logical copy slots from a
+compacted result list. [feature_and_body_pattern_copy_names_keep_their_slots_when_skipped](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L2306-L2350)
+proves both body and feature pattern copy names remain attached to
+positions 10/20/30 when the middle station is omitted and restored,
+including reopen. [Pinned feature copy names](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L2352-L2379)
+explicitly retain empty logical slots in saved history. [Multiple bodies
+per feature station](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L8194-L8211)
+require distinct station and within-station body indices for name
+templates; [removed/split bodies](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L8270-L8295)
+are tracked separately from the original identities.
+
+This supports a candidate identity of authored original/operation,
+logical station and source member, rather than a compacted ordinal or
+inferred runtime body name. It does not by itself prove CBPF's binding
+of a selected member after suppression/count edits or dynamic Combine
+membership. Require initial and restored exact identity at the same
+station, refuse a missing station rather than selecting its neighbor,
+and do not use a generated name template as an authored identity.
+Reuse existing pattern grid/suppression mapping where applicable; keep
+feature spans separate from body member selection. A stable member
+selector and its missing-member policy remain a public review decision.
