@@ -272,4 +272,15 @@ show the exact test boundary. Record the actual SolidCraft mirror response
 before freezing a measured replay fixture; no real response has been
 captured for the new contract yet.
 
+The pinned SolidCraft implementation provides a useful response contract:
+[features.rs:5638–5679](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/features.rs#L5638-L5679)
+selects feature mode when bodies are absent;
+[4605–4614](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/features.rs#L4605-L4614)
+resolves feature names in the active component;
+[1532–1611](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/features.rs#L1532-L1611)
+reports the created/changed/removed body sets plus feature identity and name.
+These are source-based expectations for controlled response tests, not a
+recorded execution. The initial same-body witness must report only Plate
+changed, no new/removed bodies, and a distinct mirror feature ID.
+
 This is the S142 preparation, not a second active implementation.
