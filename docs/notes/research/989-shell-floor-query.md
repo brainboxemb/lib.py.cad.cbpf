@@ -111,3 +111,9 @@ one kernel Boss operation. Retain the current lineage, floor height and
 unsupported-support refusals. Do not treat successful direct operations
 as evidence of saved wall/height edits or Desktop parity; those remain
 outstanding. No product behavior has changed.
+
+The follow-up saved-edit probe was added in 0d093da3. Runs 49023110074
+and 49023380884 stopped before CAD execution because the event base
+was stale after the documentation merge #993. Refreshed the PR base
+metadata to current DEV 8afc8ca1. No CI guard was bypassed; the
+saved-edit probe has not yet been measured.
