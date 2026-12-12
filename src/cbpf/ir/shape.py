@@ -288,7 +288,9 @@ class ShapeIR:
                         isinstance(current.geometry, BooleanIR)
                         and isinstance(current.geometry.right.geometry, ExtrudeIR)
                         and isinstance(current.geometry.right.geometry.source, SketchIR)
-                        and isinstance(current.geometry.right.geometry.source.plane, Face)
+                        and isinstance(
+                            current.geometry.right.geometry.source.plane, Face
+                        )
                     )
                 )
                 and current.feature_name is not None

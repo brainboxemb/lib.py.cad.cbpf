@@ -114,8 +114,7 @@ model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
         volume = (
             200 * 120 * t
             - math.pi * 2.5**2 * t
-            - n
-            * ((2 * 4 * 20 + math.pi * 4**2) * t + removal)
+            - n * ((2 * 4 * 20 + math.pi * 4**2) * t + removal)
         )
         assert body.volume_mm3 == pytest.approx(volume, abs=1e-4, rel=0)
         faces = native_query(backend, "model.faces", {"body": "Plate"})["faces"]
