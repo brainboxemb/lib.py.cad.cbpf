@@ -117,3 +117,7 @@ ownership remains the proposed S146 check; see
 ## 6. P2 preparation
 
 The next design review, [result cardinality and ownership](p2-result-cardinality-ownership-s145.md), maps current result kinds against downstream operations, identifies the scalar target/tool assumption in the existing command planner, and records twenty initial scenarios and seven proposed neutral contract obligations. It distinguishes whole-set operations from exact member selection, linked occurrence from independent body copy and independent history clone, and explicitly selected multi-target cuts from implicit scene-wide operations. No P2 implementation or milestone is authorized by the research note.
+
+## 7. P3 preparation
+
+The [pattern distance and extrusion extent review](p3-repeat-distance-extent-s145.md) compares current scalar/interval semantics with pinned upstream count+extent, spacing+extent, cyclic gap list, mixed per-axis modes, associated guide and independent-sided extrusion witnesses. It records twenty independent expected-result scenarios. Existing original-inclusive order, suppression, units and symmetric total-distance conventions remain unchanged; no new API or milestone is authorized by the design review.
