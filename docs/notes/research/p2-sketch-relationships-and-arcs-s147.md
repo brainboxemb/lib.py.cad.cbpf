@@ -1,0 +1,218 @@
+# P2 / S149–S150 preparation — Geometric relations and connected arcs
+
+Design proposal, not accepted public syntax or qualified behavior.
+Maintainer-approved sequence #959; Change 0413 / S147 defines
+internal owner-local references. S148 driving-dimension design
+is in [p2-sketch-driving-dimensions-s147.md](p2-sketch-driving-dimensions-s147.md).
+Do not implement dependent steps before their prerequisites' permanent
+qualification and archive. Baseline SolidCraft 0.61.0 at
+`4779e45a4dc7e81bded1b43a708281fc55cd3988`.
+No catalog code or acceptance is part of this proposal.
+
+## 1. Separate geometric relationships from dimensions and seed geometry
+
+A dimensional relationship has an authored scalar value and unit role.
+A geometric relationship has typed references and a geometric meaning,
+but no invented scalar value. A seed point is the initial placement
+of a solver-controlled source, not a hidden driving constraint.
+Keep these distinct in the neutral IR; preserve old explicit-coordinate
+authoring without any change. Use S147's existing vertex/curve/center
+and local datum addresses. Do not define a separate reference scheme
+for each relationship or switch to runtime coordinates.
+
+The production SCPF segment orientation API establishes explicit
+horizontal/vertical line intent. SolidCraft also supports two-point
+alignment, coincidence, point-on-curve, parallel, perpendicular, equal,
+tangent, concentric, midpoint and symmetry. The upstream family is
+broader than the initial bounded CBPF proposal. Distinguish shared
+connected endpoints (one existing vertex identity) from independent
+points that are constrained coincident (two identities and a relation).
+Horizontal alignment between points means equal local Y; vertical
+alignment means equal local X. Neither means the points coincide.
+In particular, aligning an arc center vertically with the origin
+must not move the center to the origin.
+
+### Operand contract
+
+| Relationship | Initial valid typed operands | Independent meaning |
+| --- | --- | --- |
+| horizontal / vertical | One straight curve, or two point-like references (vertex, center, origin) | Line direction along local X/Y, or equal Y/X of points |
+| coincident | Two distinct point-like references | Same local coordinates; preserve independent authored identity |
+| point_on_curve | Point-like reference and supported line or circular curve | Point lies on curve; distinct from endpoint coincidence |
+| parallel / perpendicular | Two distinct straight curves | Zero cross/dot product, respectively; no implicit equal length |
+| equal | Two straight curves or two circular curves, compatible kinds | Equal length or radius; not equal centers or orientation |
+| tangent | Supported straight/circular or circular/circular pair | Shared tangent direction with explicit branch/connected intent |
+| concentric | Two distinct circular curves | Same center; no implicit same radius |
+
+The first S149 scope is horizontal, vertical, coincident, parallel,
+perpendicular and equal. Point-on-curve and tangent are needed in
+the S150 arc construction review; do not claim all combinations
+from the table above. SolidCraft perpendicular also supports a line
+normal to a circle or arc. That is a distinct, useful later operand
+combination (line through center), not automatically two-line parity.
+Midpoint, symmetry, curvature continuity, projected curves and
+other reference types must be mapped and scoped rather than inferred.
+
+Proposed immutable constraint record: explicit kind plus ordered
+tuple of S147 references. A line-alignment relation has one curve;
+a point-alignment relation has two point-like references. Two-operand
+symmetrical relations normalize duplicate identity for validation
+without replacing authored order in a diagnostic. Point-on-curve
+normalizes point versus curve role, not the geometric source.
+Use one existing sketch relation owner. No backend command names
+or guessed point IDs in the IR. Before adding a relation, validate
+scope, compatible roles, distinct operands, supported source families,
+and duplicate relation. Preserve existing source and root state when
+a known-invalid relation is refused. A solver conflict is not always
+decidable at authoring time; report failure and do not accept the
+resulting model or substitute different geometry. Do not promise
+arbitrary transactional undo across the whole backend model.
+
+## 2. Concrete upstream evidence
+
+| Witness at pinned source | Observed assertions in upstream test |
+| --- | --- |
+| [horizontal_and_vertical_go_the_way_they_say](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_constraints_tests.rs#L4011-L4047) | With inference disabled, line H/V changes direction, two-point H/V sets equal Y/X. |
+| [horizontal_and_vertical_turn_a_line_running_the_other_way_keeping_its_length](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_constraints_tests.rs#L4051-L4086) | Fixed start stays; otherwise turns about midpoint and retains length. |
+| [redundant_dimensions_are_refused_driven_ones_measure](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_constraints_tests.rs#L125-L153) | Explicit refusal of redundant H/V, origin coincidence and length give DOF 0; driven dimension follows edited length. |
+| [the_same_constraint_twice_adds_nothing](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_constraints_tests.rs#L155-L178) | Same parallel pair reversed/repeated returns original constraint identity; explicit refusal supported. |
+| [equal_over_a_list_of_curves_makes_them_all_equal_in_one_step](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_constraints_tests.rs#L2263-L2280) | Four circles follow dimensioned radius independent of order; repeated equality adds nothing. |
+| [equal_over_a_list_refuses_bad_lists_and_conflicts_without_changing_the_sketch](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_constraints_tests.rs#L2325-L2340) | Repeated/missing/invalid curve lists and incompatible driving sizes refused atomically in the engine. |
+| [a_point_held_on_a_curve_is_named_coincident_as_the_rest_of_the_product_names_it](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_constraints_tests.rs#L2648-L2658) | Engine command coincident accepts point and curve; underlying relation is PointOnCurve. Preserve the semantic distinction in CBPF. |
+| [a_three_point_arc_round_the_corner_of_an_l_keeps_its_centre_on_the_corner](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch_dimensioned_tests.rs#L108-L125) | Arc center reference coincident with origin, radius 50. |
+
+Source inspection is not execution of CBPF. Use the existing
+SketchAlignmentCommand for line/point H/V where equivalent; its
+current optional mode and operands already distinguish these forms.
+Other relations use explicit typed commands under the same executor.
+Do not use the engine's generic nearest-geometry constrainer or infer
+relationship kinds from numeric seed positions. Use the observed
+curve/point identities; require solved status and appropriate
+constraint evidence. For relationships expected to remove freedom,
+do not accept a silently redundant result.
+
+## 3. Test-first corpus — generic relationships
+
+| Case | Expected independent result |
+| --- | --- |
+| C01 | Horizontal line with fixed start (0,0), length 10: endpoint (10,0). |
+| C02 | Vertical line with fixed start (0,0), length 10: endpoint (0,10). |
+| C03 | Horizontal two-point relation: same Y, different X; no accidental coincidence. |
+| C04 | Vertical two-point relation: same X, different Y; no accidental coincidence. |
+| C05 | Arc center aligned vertically with origin: center X=0, center Y not forced to zero. |
+| C06 | Independently authored coincident endpoints: same coordinates, exact selected identities; no other point chosen. |
+| C07 | Already shared connected vertex: duplicate coincidence refused or explicitly defined as no new relation; never add a redundant solver constraint silently. |
+| C08 | Two parallel dimensioned lines retain separate lengths 10 and 15 and zero cross product. |
+| C09 | Two perpendicular lines retain lengths 10 and 15 and zero dot product. |
+| C10 | Equal length pair: one driving length 10→14, both measured lengths follow. |
+| C11 | Equal circular radii: one R5→R7, distinct centers and both measured radii follow. |
+| C12 | Equality between line and circle, or two centers as curves: typed refusal. |
+| C13 | Two different driving circle radii and equality: solver conflict, no accepted invalid geometry. |
+| C14 | Duplicate/reversed parallel relation: detect same pair, refuse or defined idempotence; no doubled relation. |
+| C15 | Two equal-named contours in one sketch: exact selected source/vertex, controlled backend binds observed opaque IDs. |
+| C16 | Foreign sketch reference or generated fillet vertex: refuse before authored relation mutation. |
+| C17 | Missing/malformed backend curve/point identity or unsolved reply: no fabricated reference or accepted model. |
+| C18 | Point on circle R10: distance from center 10; separate from coincidence with center. |
+| C19 | Connected line/arc and arc/arc tangency: independent dot/cross and endpoint checks; branch remains after edit. |
+| C20 | Fully constrained closed rectangle with two independent dimensions: exact edited area, one closed extruded body, saved/reopened geometry. |
+
+Use direct IR tests and controlled transport for eligibility, exact
+binding and refusal; few measured CAD witnesses for actual solver
+behavior. C18–C19 are S150 or later; C20 combines S148/S149.
+All cases are proposed and must be reconciled with existing tests
+before adding new cases. Do not use the catalog to define the
+library's acceptance boundary.
+
+## 4. S150 representative closed crown profile
+
+A generic stepped axisymmetric crown combines existing closed path,
+line dimensions, circle/arc radius, center alignment and revolution.
+It is an independent library witness inspired by #957, not a special
+Star Knob helper. Let stem radius a, head radius b, total height H,
+wall height w and crown radius R be independent length parameters.
+For the nominal a=14, b=22, H=35, w=16, R=130 mm, the source
+section has six connected vertices in local XZ.
+
+Seed-only example points (not driving coordinate expressions):
+(0,0), (14,0), (14,17), (22,17), (22,33), (0,35).
+Use a minor arc from rim to apex with a plausible through seed near
+(11,34.5); that point is not an engineering dimension. The closed
+path returns along the axis. Explicitly select the convex crown
+branch (center below apex, rim below apex). No sqrt expressions in
+the authored model.
+
+### Independent degrees of freedom
+
+Six shared planar points have twelve coordinate freedoms; one
+circular arc through the two connected endpoints adds one geometric
+freedom, giving thirteen for an ideal nondegenerate section. This
+is a design count, not the engine's measured DOF (which may represent
+auxiliary points or constraints differently).
+
+| Driving relationship | Removed freedoms |
+| --- | ---: |
+| Bottom axis point coincident with sketch origin | 2 |
+| Bottom and shoulder straight segments horizontal | 2 |
+| Stem, outer wall and closing axis straight segments vertical | 3 |
+| Bottom length a | 1 |
+| Rim radial coordinate b relative to origin | 1 |
+| Wall length w | 1 |
+| Closing axis length H | 1 |
+| Crown radius R | 1 |
+| Arc center vertically aligned with origin | 1 |
+| Total | 13 |
+
+The shoulder length is derived from b−a, not another independent
+dimension. The rim and shoulder heights are solved from radius,
+center alignment and wall height. The apex height is set by the
+closing axis; the center height is not an authored input. Never
+fix the through seed or prescribe both endpoint heights in addition
+to radius and center alignment. The closing axis and center relation
+give the needed radial symmetry without a manually calculated arc.
+
+An explicit independent point coordinate dimension (b) is needed
+for this witness; if S148 initially implements only curve sizes,
+scope the signed point-coordinate extension in S149/S150 rather than
+hiding it in a special formula. Production SCPF already has
+SketchCoordinateDimensionIR for signed local point coordinates.
+
+### Analytical oracle (verification only)
+
+For R>b>0 and H>w+sag, define q=sqrt(R²−b²), sag=R−q.
+Then z_rim=H−sag, z_shoulder=z_rim−w,
+center=(0,H−R) and the volume after revolving about Axis.Z is:
+
+```text
+V = pi*a²*z_shoulder + pi*b²*w + pi*sag²*(R-sag/3)
+```
+
+The last term is the spherical cap volume. This formula belongs
+only to independent verification, never to the model's authoring
+or backend geometry implementation.
+
+| R | b | H | w | Center Z | Rim Z | Shoulder Z | Volume mm³ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 130 | 22 | 35 | 16 | -95 | 33.124939024 | 17.124939024 | 36302.207523038 |
+| 100 | 22 | 35 | 16 | -65 | 32.549987186 | 16.549987186 | 36389.544125075 |
+| 160 | 22 | 35 | 16 | -125 | 33.480282685 | 17.480282685 | 36249.241610585 |
+| 130 | 24 | 35 | 16 | -95 | 32.765410029 | 16.765410029 | 41303.907121196 |
+| 130 | 20 | 35 | 16 | -95 | 33.452325787 | 17.452325787 | 31826.873725110 |
+| 100 | 24 | 35 | 16 | -65 | 32.077288796 | 16.077288796 | 41510.022428071 |
+| 130 | 22 | 36 | 17 | -94 | 34.124939024 | 17.124939024 | 37822.738367375 |
+
+Require actual driving radius, local center X=0, exact end
+stations and declared wall/axis sizes, convex arc branch, one
+closed revolved body and independent volume. Save, edit R and b
+independently and together, reopen the edited state, restore and
+compare with fresh build. Also vary height and wall independently.
+Use dimensional tolerance 0.0001 mm and volume tolerance 0.05 mm³,
+with no tolerance relaxation for solver failures. Reject R<=b
+for this particular convex-minor crown construction and invalid
+height combinations through the appropriate generic geometry/
+constraint validation boundary; not a new global rule for all arcs.
+
+The numerical values above were calculated independently, not
+observed from SolidCraft. Actual sketch solve, parameter replay
+and geometry remain the S150 verification obligation. Later S151–S153
+cover broader composition, transformations, references and integrated
+regressions; no one-off consumer workaround or catalog migration.
