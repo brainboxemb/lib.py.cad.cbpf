@@ -64,3 +64,16 @@ is split to avoid holding DEV for a separate reference change.
 Research baseline and exact catalog oracle:
 `docs/notes/research/s145-consumer-verification-draft.md` in #948,
 revision 1c877d3ec79230ed5afe2a74db8568ad4b82d80c.
+
+## Fillet parity
+
+The owner requested measured fillet parity, not merely shared unit
+selection. Parameterize the existing one-slot and eight-slot geometry
+witnesses over chamfer and fillet. Use independent fillet cross-section
+area A=c²(1−π/4), first moment M=c³(5/6−π/4), and removed volume
+(2L+2πr)A+2πM. Check original wall and expanded upper arc lengths,
+quarter-torus blend areas, unchanged lower and unrelated hole rims, and
+saved size, thickness and pitch edits. The existing named-operation
+policy remains restricted to holes and direct face-attached sketch
+extrusion cuts; do not admit an arbitrary named boolean cut simply
+because its lineage is CUT. The old negative box-cutter case remains.

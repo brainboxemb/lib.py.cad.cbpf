@@ -282,6 +282,15 @@ class ShapeIR:
             elif (
                 lineage is not None
                 and lineage.relation is Relation.CUT
+                and (
+                    isinstance(current.geometry, HoleIR)
+                    or (
+                        isinstance(current.geometry, BooleanIR)
+                        and isinstance(current.geometry.right.geometry, ExtrudeIR)
+                        and isinstance(current.geometry.right.geometry.source, SketchIR)
+                        and isinstance(current.geometry.right.geometry.source.plane, Face)
+                    )
+                )
                 and current.feature_name is not None
                 and not current.feature_suppressed
             ):

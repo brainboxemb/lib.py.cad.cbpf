@@ -23,12 +23,12 @@ def _reply_before(backend, command, before_index):
     return backend._payload(response["result"])
 
 
-def _assert_exact_seed_rim(backend, selected):
+def _assert_exact_seed_rim(backend, selected, modifier):
     index = next(
         i
         for i, row in enumerate(backend.trace)
         if row.get("request", {}).get("params", {}).get("arguments", {}).get("command")
-        == "solid.chamfer"
+        == f"solid.{modifier}"
     )
     cut = _reply_before(backend, "solid.extrude", index)["feature"]
     faces = _reply_before(backend, "model.faces", index)["faces"]
@@ -51,15 +51,18 @@ def _assert_exact_seed_rim(backend, selected):
     assert sorted(lengths) == pytest.approx(sorted([20, 20, math.pi * 4, math.pi * 4]))
 
 
+@pytest.mark.parametrize("modifier", ["chamfer", "fillet"])
 @pytest.mark.parametrize("repeat", [False, True])
 @pytest.mark.verifies("VER-CUT-RIM-GEOMETRY", id="TEST-CUT-RIM-GEOMETRY")
-def test_named_cut_rim_saved_geometry(repeat, native_case, forge_session, native_query):
+def test_named_cut_rim_saved_geometry(
+    repeat, modifier, native_case, forge_session, native_query
+):
     """Given: A named slot extrusion cut and an unrelated central hole.
-    When: Chamfer the exact upper rim and optionally repeat the full slot.
+    When: Chamfer or fillet the exact upper rim and optionally repeat the full slot.
     Then: Preserve the sharp underside, independent bore, and saved dimensions.
     """
-    output, command = native_case(f"named_slot_rim_{repeat}")
-    source = """
+    output, command = native_case(f"named_slot_rim_{modifier}_{repeat}")
+    source = f"""
 from cbpf import Box, Edges, Faces, Hole, Plane, Sketch, SlotCenterToCenter2D, feature
 
 thickness_mm = 10
@@ -72,7 +75,7 @@ with Sketch("Clamp slot", plane=board.face(Faces.TOP)) as slot:
 tool = slot.extrude(through_all=True)
 with feature("Slot"):
     cut = board - tool
-finished = cut.chamfer(
+finished = cut.{modifier}(
     size_mm, edges=Edges.from_operation("Slot", faces=(Faces.TOP,)), name="SlotRim"
 )
 model = finished
@@ -102,11 +105,17 @@ model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
         assert body.name == "Plate" and body.closed
         assert body.minimum == pytest.approx((-100, -60, -t / 2), abs=1e-6)
         assert body.maximum == pytest.approx((100, 60, t / 2), abs=1e-6)
+        if modifier == "chamfer":
+            removal = c**2 * (20 + math.pi * (4 + c / 3))
+        else:
+            area = c**2 * (1 - math.pi / 4)
+            moment = c**3 * (5 / 6 - math.pi / 4)
+            removal = (40 + 8 * math.pi) * area + 2 * math.pi * moment
         volume = (
             200 * 120 * t
             - math.pi * 2.5**2 * t
             - n
-            * ((2 * 4 * 20 + math.pi * 4**2) * t + c**2 * (20 + math.pi * (4 + c / 3)))
+            * ((2 * 4 * 20 + math.pi * 4**2) * t + removal)
         )
         assert body.volume_mm3 == pytest.approx(volume, abs=1e-4, rel=0)
         faces = native_query(backend, "model.faces", {"body": "Plate"})["faces"]
@@ -129,25 +138,26 @@ model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
         ]
         assert bore["cylinder"]["origin"][:2] == pytest.approx([0, 0])
         assert bore["area"] == pytest.approx(2 * math.pi * 2.5 * t)
-        cones = [face for face in faces if face.get("cone")]
-        assert len(cones) == 2 * n
-        assert {
-            tuple(round(v, 6) for v in face["cone"]["apex"][:2]) for face in cones
-        } == stations
-        assert all(
-            face["area"] == pytest.approx(math.pi * (8 + c) * c * math.sqrt(2) / 2)
-            for face in cones
-        )
-        slopes = [
-            face
-            for face in faces
-            if face.get("plane_normal")
-            and abs(face["plane_normal"][2]) == pytest.approx(1 / math.sqrt(2))
-        ]
-        assert len(slopes) == 2 * n
-        assert all(
-            face["area"] == pytest.approx(20 * c * math.sqrt(2)) for face in slopes
-        )
+        if modifier == "chamfer":
+            cones = [face for face in faces if face.get("cone")]
+            assert len(cones) == 2 * n
+            assert {
+                tuple(round(v, 6) for v in face["cone"]["apex"][:2]) for face in cones
+            } == stations
+            assert all(
+                face["area"] == pytest.approx(math.pi * (8 + c) * c * math.sqrt(2) / 2)
+                for face in cones
+            )
+            slopes = [
+                face
+                for face in faces
+                if face.get("plane_normal")
+                and abs(face["plane_normal"][2]) == pytest.approx(1 / math.sqrt(2))
+            ]
+            assert len(slopes) == 2 * n
+            assert all(
+                face["area"] == pytest.approx(20 * c * math.sqrt(2)) for face in slopes
+            )
         edges = native_query(backend, "model.edges", {"body": "Plate"})["edges"]
         names = {face["name"] for face in faces}
         (bottom,) = [
@@ -155,6 +165,39 @@ model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
             for face in faces
             if face.get("plane_normal") == pytest.approx([0, 0, -1], abs=1e-9)
         ]
+        (top,) = [
+            face["name"]
+            for face in faces
+            if face.get("plane_normal") == pytest.approx([0, 0, 1], abs=1e-9)
+        ]
+        for face in caps:
+            (blend,) = [
+                next(iter(pair - {face["name"]}))
+                for edge in edges
+                if (pair := adjacent_faces(edge["name"], names))
+                and len(pair) == 2
+                and face["name"] in pair
+                and bottom not in pair
+                and edge["length"] == pytest.approx(math.pi * 4)
+            ]
+            assert blend not in {top, bottom}
+            (upper,) = [
+                edge["length"]
+                for edge in edges
+                if adjacent_faces(edge["name"], names) == {blend, top}
+            ]
+            assert upper == pytest.approx(math.pi * (4 + c))
+            if modifier == "fillet":
+                (surface,) = [f for f in faces if f["name"] == blend]
+                assert surface["area"] == pytest.approx(
+                    math.pi * c * ((4 + c) * math.pi / 2 - c)
+                )
+        (bore_top,) = [
+            edge["length"]
+            for edge in edges
+            if adjacent_faces(edge["name"], names) == {bore["name"], top}
+        ]
+        assert bore_top == pytest.approx(2 * math.pi * 2.5)
         for face in [*caps, bore]:
             (rim,) = [
                 edge["length"]
@@ -179,9 +222,9 @@ model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
         commands = [item.to_dict() for item in backend.last_commands]
         assert sum(item["command"] == "solid.extrude" for item in commands) == 1
         assert sum(item["command"] == "solid.hole" for item in commands) == 1
-        (chamfer,) = [item for item in commands if item["command"] == "solid.chamfer"]
-        assert len(chamfer["params"]["edges"]) == 4
-        _assert_exact_seed_rim(backend, chamfer["params"]["edges"])
+        (rim,) = [item for item in commands if item["command"] == f"solid.{modifier}"]
+        assert len(rim["params"]["edges"]) == 4
+        _assert_exact_seed_rim(backend, rim["params"]["edges"], modifier)
         assert sum(
             item["command"] == "solid.pattern.rectangular" for item in commands
         ) == int(repeat)
