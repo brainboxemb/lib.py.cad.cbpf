@@ -1,0 +1,25 @@
+title: Sketch driving dimensions
+api: [sketch.sketch]
+specifications:
+  - id: SPEC-SKDIM-INTENT
+    statement: >-
+      Retain explicit owner-local size and signed angle dimensions with
+      authored scalar expressions and static length/angle unit roles.
+      Preserve old sketch serialization when no dimensions are present.
+  - id: SPEC-SKDIM-INVALID
+    statement: >-
+      Reject incompatible curve types, duplicate circular size dimensions,
+      nonpositive/nonfinite sizes and invalid signed arc sweeps.
+  - id: SPEC-SKDIM-SEEDS
+    statement: >-
+      Require explicit numeric seed sources and point anchors, refusing
+      silent conversion of existing symbolic geometry or malformed sources.
+  - id: SPEC-SKDIM-BIND
+    statement: >-
+      Bind driving dimension and anchor commands to exact observed curve
+      identities; reject missing, duplicated, driven or unsolved evidence.
+  - id: SPEC-SKDIM-EDIT
+    statement: >-
+      Related sketches retain measured driving sizes and angles after
+      parameter edits and reopen, with independent geometry and solved
+      degrees of freedom verified before use.

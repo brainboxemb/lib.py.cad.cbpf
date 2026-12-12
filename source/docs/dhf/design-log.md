@@ -1,21 +1,25 @@
-# Step0146 — Combined applied worktop operations (Draft)
+# Step0148 — Sketch driving dimensions (Draft)
 
-[Change 0412](changes/0412-s146-combined-worktop.md), #946 and #947.
-S145 permanent primary, Extended and exact-tree archive verified.
+[Change 0414](changes/0414-sketch-driving-dimensions.md), #947 and #957.
+S147 permanent primary, Extended and exact archive verified.
 
 ## Design
 
-Verify the existing public chain in a bottom-anchored component:
-stock chamfer, positioned revolved cut and pattern, named diagonal
-slot cut, rim chamfer and recursive applied repetitions. Compare
-against production Forge `bd9f4a4749c72be115eec78637ebf75667770cb1`:
-retain its positioned revolve, pattern and component concepts, with
-already accepted CBPF feature-mirror and named-rim extensions.
-No new API, IR format or production change is proposed.
+Use typed length and angle driving expressions and existing sketch-local
+curve/point addresses. Explicitly opt in numeric seed geometry and fixed
+point anchors. No new public modeling API; existing sketches and command
+wire data remain unchanged. Bind actual returned curve identities using
+the existing sketch executor, require driving dimension evidence and a
+fully constrained result. Patterned, projected and mixed seed/coordinate
+sources are deferred.
+
+Production Forge `bd9f4a4749c72be115eec78637ebf75667770cb1` has scoped
+segment selection and length/orientation relations. Reuse its ownership
+principle; circular size and sweep are extensions, not assumed parity.
+Public selection and seed authoring syntax remain for review.
 
 ## Verification
 
-One additional primary public-chain integration case with independent
-volume, topology, observed feature identities, linked rotated occurrence,
-saved edits and reopen. Preserve the existing historical regressions.
-Catalog acceptance remains separate. Execution evidence pending.
+Neutral dimension/seed validation, exact controlled binding, and measured
+line, circle and closed arc/chord witnesses with edited reopen.
+Execution evidence pending.
