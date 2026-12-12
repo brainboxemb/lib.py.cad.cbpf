@@ -27,7 +27,15 @@ CBPF compatibility acceptance is complete; Remote dependency promotion
 belongs to the separate Remote workstream. #989 / draft #992 tracks
 the unresolved Boss support query; measured classification is not a
 replacement for strict boundary rejection without review.
-P3 is the next modeling package, subject to exact checkpoint review.
+## Active modeling priority — P3
+
+Maintainer direction 2026-12-12: resume the general modeling program at
+S154 (#997, Change 0422); park the specific Star Knob cut/fillet group
+#975 with its research branch #996 retained. General result and ownership
+semantics and ordinary pattern composition take precedence over this
+consumer extension. S154 is internal only; #483 consumption follows a
+separate design decision. #989 Boss Desktop and #990 taper research stay
+open without interrupting the active checkpoint.
 
 ## Current status — S153 accepted (2026-12-12)
 
@@ -159,7 +167,7 @@ independent; no catalog migration is an acceptance gate for these steps.
 | --- | --- | --- |
 | P1 | Applied Operation Composition | Bounded S141–S146 scope accepted; retain recorded limits. |
 | P2 | Sketch Dimensions and Geometric Constraints | Bounded internal S147–S153 accepted; public related sketch authoring remains for review. |
-| P3 | Result Cardinality and Ownership | Next program package; design available in research PR #948 (formerly P2); exact first checkpoint for review. |
+| P3 | Result Cardinality and Ownership | S154 candidate #997; planned material result semantics. #948 retains broader design. |
 | P4 | Pattern Distance and Extrusion Extent | Design available in #948 (formerly P3). |
 | P5 | Feature and Reference Coverage | Partial design in #948 (formerly P4); coordinate sketch references with P2. |
 | P6 | Remaining Modeling Domains | Review scope (formerly P5). |
@@ -178,9 +186,10 @@ Do not rename immutable history or duplicate research merely to renumber it.
 | S152 | Associative Sketch References | Accepted #977; exact original circle/line linked construction projection from earlier independent extrusion roots, separate receiving circle and saved edits. [Change 0418](../dhf/changes/0418-associative-sketch-references.md). |
 | S153 | Integrated Sketch Verification | Accepted #979; exact two-member construction projection and independently edited extrusion/revolution roots, restoration and reopen. No additional public syntax or transformed/repeated related-sketch support. [Change 0419](../dhf/changes/0419-integrated-sketch-verification.md). |
 
-The bounded internal P2 sequence S147–S153 is accepted. P3 is next in the
-approved modeling program after the Desktop compatibility priority (#963). Exact next-step scope, public API spellings, compatibility
-decisions and acceptance contracts still require the normal change-first review.
+The bounded internal P2 sequence S147–S153 is accepted. S154 is the first
+internal P3 checkpoint after Desktop compatibility #963. Further public
+API spellings, compatibility decisions and acceptance contracts require
+the normal change-first review.
 Public related-sketch authoring remains open (#957). No dependent
 implementation before the preceding step's permanent primary and archive.
 Prepare later designs during qualification without stacking implementations.
