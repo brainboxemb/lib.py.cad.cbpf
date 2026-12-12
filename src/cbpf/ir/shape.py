@@ -80,6 +80,7 @@ __all__ = [
     "AttachmentIR",
     "BodyCopyIR",
     "BodyMirrorIR",
+    "FeatureMirrorIR",
     "BodyMoveIR",
     "BodyPatternIR",
     "BodyRenameIR",
@@ -124,6 +125,7 @@ class ShapeIR:
         | BooleanIR
         | BodyMoveIR
         | BodyMirrorIR
+        | FeatureMirrorIR
         | BodyCopyIR
         | BodyRenameIR
         | BodyPatternIR
@@ -163,6 +165,7 @@ class ShapeIR:
                 BooleanIR,
                 BodyMoveIR,
                 BodyMirrorIR,
+                FeatureMirrorIR,
                 BodyCopyIR,
                 BodyRenameIR,
                 BodyPatternIR,
@@ -228,6 +231,7 @@ class ShapeIR:
                     BooleanIR,
                     BodyMoveIR,
                     BodyMirrorIR,
+                    FeatureMirrorIR,
                     BodyCopyIR,
                     BodyRenameIR,
                     BodyPatternIR,
@@ -291,6 +295,7 @@ class ShapeIR:
                     Relation.CUT,
                     Relation.MODIFIER,
                     Relation.TRANSFORM,
+                    Relation.MIRROR,
                 )
                 or (lineage.relation is Relation.JOIN and not lineage.tools)
                 or (
@@ -395,6 +400,7 @@ class ShapeIR:
                 BooleanIR,
                 BodyMoveIR,
                 BodyMirrorIR,
+                FeatureMirrorIR,
                 BodyCopyIR,
                 BodyRenameIR,
                 BodyPatternIR,
@@ -508,6 +514,7 @@ class ShapeIR:
                     BooleanIR,
                     BodyMoveIR,
                     BodyMirrorIR,
+                    FeatureMirrorIR,
                     BodyCopyIR,
                     BodyRenameIR,
                     BodyPatternIR,
@@ -566,6 +573,7 @@ class ShapeIR:
                 BooleanIR,
                 BodyMoveIR,
                 BodyMirrorIR,
+                FeatureMirrorIR,
                 BodyCopyIR,
                 BodyRenameIR,
                 BodyPatternIR,
@@ -723,6 +731,7 @@ class BodyMoveIR(SourceOperationIR):
                     BooleanIR,
                     BodyMoveIR,
                     BodyMirrorIR,
+                    FeatureMirrorIR,
                     BodyCopyIR,
                     BodyRenameIR,
                     BodyPatternIR,
@@ -765,6 +774,53 @@ class BodyMoveIR(SourceOperationIR):
             "type": "body_move",
             "source": self.source.to_dict(),
             "offset": [dimension_dict(value) for value in self.offset],
+        }
+
+
+@dataclass(frozen=True)
+class FeatureMirrorIR(SourceOperationIR):
+    """Reflect exact applied operations while preserving their receiver."""
+
+    source: ShapeIR
+    plane: Plane | ConstructionPlaneIR
+    operation_refs: tuple[int, ...]
+
+    def lineage(self) -> Lineage:
+        """Keep the original receiver and its operation history."""
+        return Lineage(self.source, relation=Relation.MIRROR)
+
+    def __post_init__(self) -> None:
+        """Validate exact authored references and the owner-local plane."""
+        if not isinstance(self.source, ShapeIR) or not isinstance(
+            self.plane, (Plane, ConstructionPlaneIR)
+        ):
+            raise ForgeError(
+                "INVALID_MIRROR",
+                "Expected a shape and named Plane.",
+                "model_definition",
+            )
+        self.feature_sources()
+        object.__setattr__(
+            self, "operation_refs", tuple(sorted(self.operation_refs, reverse=True))
+        )
+
+    def feature_sources(self) -> tuple[ShapeIR, ...]:
+        """Resolve the selected operations in their original timeline order."""
+        return resolve_operation_refs(
+            self.source, self.operation_refs, eligible=is_pattern_source
+        )
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize authored selection without backend feature names."""
+        return {
+            "type": "feature_mirror",
+            "source": self.source.to_dict(),
+            "plane": (
+                self.plane.value
+                if isinstance(self.plane, Plane)
+                else self.plane.to_dict()
+            ),
+            "operation_refs": list(self.operation_refs),
         }
 
 

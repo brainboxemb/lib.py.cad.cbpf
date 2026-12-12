@@ -50,6 +50,7 @@ from cbpf.ir.shape import (
     BooleanIR,
     EdgeModifierIR,
     Face,
+    FeatureMirrorIR,
     Reference,
     ShapeIR,
     ShellIR,
@@ -254,18 +255,49 @@ class Shape:
         register(result, self)
         return result
 
-    def mirror(self, plane: Plane | ConstructionPlane) -> Shape:
-        """Reflect this shape across a plane of its owning component.
+    def mirror(
+        self,
+        plane: Plane | ConstructionPlane,
+        *,
+        source: Shape
+        | PlacedHole
+        | PlacedPlasticFeature
+        | Sequence[Shape | PlacedHole | PlacedPlasticFeature]
+        | None = None,
+        feature: Feature | None = None,
+    ) -> Shape:
+        """Reflect a body or exact applied operations in its owning component.
 
         Args:
             plane: Standard or transformed owner-local plane.
+            source: Applied operand, exact result, or distinct source sequence.
+            feature: Completed named feature; mutually exclusive with source.
 
         Returns:
-            A new reflected shape replacing the source among authored roots.
+            Reflected body, or the same receiver with reflected features.
         """
         require_owned(self)
         support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
-        result = Shape(ShapeIR(BodyMirrorIR(self._intent, support), name=self.name))
+        if source is None and feature is None:
+            intent = ShapeIR(BodyMirrorIR(self._intent, support), name=self.name)
+        else:
+            if source is not None and feature is not None:
+                raise ForgeError(
+                    "INVALID_FEATURE",
+                    "Pass an applied source, or a named feature, not both.",
+                    "model_definition",
+                )
+            if feature is not None:
+                target = feature._configuration_target()
+                require_owned(self, target)
+                targets = (target,)
+            else:
+                targets = self._applied_sources(source)
+            refs = operation_offsets(self._intent, targets, eligible=is_pattern_source)
+            intent = ShapeIR(
+                FeatureMirrorIR(self._intent, support, refs), name=self.name
+            )
+        result = Shape(intent)
         register(result, self)
         return result
 
@@ -1145,12 +1177,7 @@ class Shape:
                 "Pass an applied source, or a named feature, not both.",
                 "model_definition",
             )
-        sources = tuple(source) if isinstance(source, Sequence) else (source,)
-        if not sources:
-            raise ForgeError(
-                "INVALID_FEATURE", "Expected applied sources.", "model_definition"
-            )
-        targets = tuple(self._resolve_pattern_source(item) for item in sources)
+        targets = self._applied_sources(source)
         if len(targets) > 1:
             refs = operation_offsets(self._intent, targets, eligible=is_pattern_source)
             return None, None, None, refs
@@ -1165,7 +1192,16 @@ class Shape:
             None,
         )
 
-    def _resolve_pattern_source(self, source: object) -> ShapeIR:
+    def _applied_sources(self, source: object) -> tuple[ShapeIR, ...]:
+        """Normalize and resolve a nonempty selection for applied repetition."""
+        sources = tuple(source) if isinstance(source, Sequence) else (source,)
+        if not sources:
+            raise ForgeError(
+                "INVALID_FEATURE", "Expected applied sources.", "model_definition"
+            )
+        return tuple(self._resolve_applied_source(item) for item in sources)
+
+    def _resolve_applied_source(self, source: object) -> ShapeIR:
         """Resolve one exact authored operand or applied result."""
         if not isinstance(source, Operand):
             raise ForgeError(
