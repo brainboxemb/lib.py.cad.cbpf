@@ -155,7 +155,9 @@ def test_planned_copy_and_feature_mirror_retain_scalar_results():
     assert roots == (0, 1)
     assert [step.result_role for step in steps] == ["single", "single"]
     assert steps[1].target == 0
-    cut = ShapeIR(BooleanIR(base, ShapeIR(CylinderIR(4, 20), position=(10, 0, 0)), "cut"))
+    cut = ShapeIR(
+        BooleanIR(base, ShapeIR(CylinderIR(4, 20), position=(10, 0, 0)), "cut")
+    )
     mirror = ShapeIR(FeatureMirrorIR(cut, Plane.YZ, (0,)))
     steps = translator.translate_shape(mirror)
     assert [step.result_role for step in steps] == ["single", "variable", "single"]
