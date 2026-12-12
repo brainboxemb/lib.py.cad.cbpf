@@ -12,6 +12,7 @@ from cbpf.backend.solidcraft.commands.sketch import (
     SketchEntityCommand,
     SketchFinishCommand,
     SketchFixPointsCommand,
+    SketchPairConstraintCommand,
     SketchTextCommand,
 )
 from cbpf.backend.solidcraft.commands.sketch_pattern import (
@@ -29,7 +30,7 @@ from cbpf.backend.solidcraft.sketch_dimensions import (
     bind_dimensions,
     bind_seed_topology,
     observe_arc_order,
-    verify_arc_constraint_types,
+    verify_arc_constraints,
     verify_constraint,
     verify_coordinate_positions,
     verify_dimension,
@@ -245,7 +246,8 @@ class SketchExecutor:
                 anchored = self._context.execute(anchors)
                 if anchored.get("sketch", {}).get("solved") is not True:
                     raise invalid_response("Authored sketch anchors did not solve.")
-            constraint_ids: dict[str, str] = {}
+            constraint_ids: set[str] = set()
+            arc_constraints: dict[str, SketchPairConstraintCommand] = {}
             bound_constraints = bind_constraints(sketch, boundaries, reversed_arcs)
             for authored, bound_constraint in zip(
                 sketch.dimensions.constraints, bound_constraints, strict=True
@@ -255,7 +257,11 @@ class SketchExecutor:
                 )
                 if constraint_id in constraint_ids:
                     raise invalid_response("Reused geometric constraint identity.")
-                constraint_ids[constraint_id] = authored.kind
+                constraint_ids.add(constraint_id)
+                if authored.kind in ("tangent", "point_on_curve"):
+                    if not isinstance(bound_constraint, SketchPairConstraintCommand):
+                        raise invalid_response("Expected a bound arc constraint pair.")
+                    arc_constraints[constraint_id] = bound_constraint
             dimension_names: set[str] = set()
             for dimension, bound_dimension in zip(
                 sketch.dimensions.dimensions, dimensions, strict=True

@@ -221,28 +221,49 @@ def verify_dimension(
     return name
 
 
-def verify_arc_constraint_types(
-    expected: dict[str, str], inspected: dict[str, Any]
+def verify_arc_constraints(
+    expected: dict[str, SketchPairConstraintCommand],
+    inspected: dict[str, Any],
 ) -> None:
-    """Distinguish point-on-curve from point coincidence in saved evidence."""
-    required = {
-        identity: kind
-        for identity, kind in expected.items()
-        if kind in ("tangent", "point_on_curve")
-    }
-    if not required:
+    """Check the observed kind and exact operands of each new arc relationship."""
+    if not expected:
         return
     constraints = inspected.get("constraints")
     if not isinstance(constraints, list):
         raise _invalid("Missing observed arc constraint inventory.")
-    for identity, kind in required.items():
+    for identity, command in expected.items():
         matches = [
             item
             for item in constraints
             if isinstance(item, dict) and item.get("id") == identity
         ]
-        if len(matches) != 1 or matches[0].get("type") != kind:
+        if len(matches) != 1 or matches[0].get("type") != command.kind:
             raise _invalid("Observed arc constraint differs from authored kind.")
+        observed = matches[0]
+        if command.kind == "tangent":
+            a = _observed_index(inspected, "curves", command.a)
+            b = _observed_index(inspected, "curves", command.b)
+            actual = observed.get("a"), observed.get("b")
+            if (
+                any(type(index) is not int for index in actual)
+                or set(actual) != {a, b}
+            ):
+                raise _invalid("Observed tangent operands differ from authored pair.")
+        elif command.kind == "point_on_curve":
+            if command.a == "origin":
+                point_id = "origin"
+            else:
+                point_id, _ = _observed_member(command.a, inspected)
+            p = _observed_index(inspected, "points", point_id)
+            c = _observed_index(inspected, "curves", command.b)
+            if (
+                type(observed.get("p")) is not int
+                or type(observed.get("c")) is not int
+                or (observed["p"], observed["c"]) != (p, c)
+            ):
+                raise _invalid("Observed point-on-curve operands differ from intent.")
+        else:
+            raise _invalid("Unsupported observed arc constraint kind.")
 
 
 def verify_coordinate_positions(
@@ -285,38 +306,46 @@ def _bind_dimension(
     )
 
 
-def _observed_point(alias: str, inspected: dict[str, Any]) -> tuple[float, float]:
-    curve_id, _, member = alias.rpartition(".")
-    curves = inspected.get("curves")
-    points = inspected.get("points")
-    if (
-        member not in ("start", "end", "center")
-        or not curve_id
-        or not isinstance(curves, list)
-        or not isinstance(points, list)
-    ):
-        raise _invalid("Missing observed coordinate point inventory.")
+def _observed_index(inspected: dict[str, Any], group: str, identity: str) -> int:
+    """Resolve an exact identity in the inspected engine index order."""
+    items = inspected.get(group)
+    if not isinstance(items, list):
+        raise _invalid("Missing observed coordinate or constraint inventory.")
     matches = [
-        item for item in curves if isinstance(item, dict) and item.get("id") == curve_id
+        index
+        for index, item in enumerate(items)
+        if isinstance(item, dict) and item.get("id") == identity
     ]
     if len(matches) != 1:
-        raise _invalid("Missing or ambiguous coordinate curve identity.")
-    point_id = matches[0].get(member)
+        raise _invalid("Missing or ambiguous observed geometry identity.")
+    return matches[0]
+
+
+def _observed_member(
+    alias: str, inspected: dict[str, Any]
+) -> tuple[str, object]:
+    curve_id, _, member = alias.rpartition(".")
+    if member not in ("start", "end", "center") or not curve_id:
+        raise _invalid("Missing observed coordinate point inventory.")
+    index = _observed_index(inspected, "curves", curve_id)
+    curve = inspected["curves"][index]
+    point_id = curve.get(member)
     if not isinstance(point_id, str) or not point_id:
         raise _invalid("Missing coordinate member point identity.")
-    actual = [
-        item for item in points if isinstance(item, dict) and item.get("id") == point_id
-    ]
-    if len(actual) != 1:
-        raise _invalid("Missing or ambiguous coordinate point identity.")
-    at = actual[0].get("at")
+    return point_id, curve.get(f"{member}_at")
+
+
+def _observed_point(alias: str, inspected: dict[str, Any]) -> tuple[float, float]:
+    point_id, member_at = _observed_member(alias, inspected)
+    index = _observed_index(inspected, "points", point_id)
+    at = inspected["points"][index].get("at")
     if (
         not isinstance(at, (list, tuple))
         or len(at) != 2
         or any(
             type(value) not in (int, float) or not math.isfinite(value) for value in at
         )
-        or not _same_point(matches[0].get(f"{member}_at"), (at[0], at[1]))
+        or not _same_point(member_at, (at[0], at[1]))
     ):
         raise _invalid("Invalid observed coordinate point geometry.")
     return float(at[0]), float(at[1])

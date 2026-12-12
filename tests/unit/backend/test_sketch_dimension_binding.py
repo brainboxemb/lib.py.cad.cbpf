@@ -4,12 +4,13 @@ from dataclasses import replace
 
 import pytest
 
+from cbpf.backend.solidcraft.commands.sketch import SketchPairConstraintCommand
 from cbpf.backend.solidcraft.sketch_dimensions import (
     bind_constraints,
     bind_dimensions,
     bind_seed_topology,
     observe_arc_order,
-    verify_arc_constraint_types,
+    verify_arc_constraints,
     verify_constraint,
     verify_coordinate_positions,
     verify_dimension,
@@ -464,12 +465,57 @@ def test_point_on_curve_preserves_typed_intent():
         "command": "sketch.constraint.coincident",
         "params": {"a": "b.center", "b": "a", "if_redundant": "refuse"},
     }
-    verify_arc_constraint_types(
-        {"k9": "point_on_curve"},
-        {"constraints": [{"id": "k9", "type": "point_on_curve"}]},
+    inspected = {
+        "curves": [{"id": "a"}, {"id": "b", "center": "p7"}],
+        "points": [{"id": "origin"}, {"id": "p7"}],
+        "constraints": [{"id": "k9", "type": "point_on_curve", "p": 1, "c": 0}],
+    }
+    verify_arc_constraints({"k9": command}, inspected)
+    for change in (
+        {"type": "coincident"},
+        {"p": 0},
+        {"c": 1},
+        {"c": False},
+        {"p": 5},
+        {"id": "other"},
+    ):
+        with pytest.raises(ForgeError):
+            verify_arc_constraints(
+                {"k9": command},
+                {
+                    **inspected,
+                    "constraints": [{**inspected["constraints"][0], **change}],
+                },
+            )
+
+
+@pytest.mark.verifies("VER-SKARC-BIND", id="TEST-SKARC-TANGENT-OPERANDS")
+def test_tangent_requires_observed_curve_pair():
+    """Given: A tangent between exact opaque curve identities.
+    When: Inspect the stored solver constraint indices.
+    Then: Accept either pair order but refuse substituted or malformed operands.
+    """
+    command = SketchPairConstraintCommand("tangent", "arc", "line")
+    inspected = {
+        "curves": [{"id": "unrelated"}, {"id": "line"}, {"id": "arc"}],
+        "constraints": [{"id": "k7", "type": "tangent", "a": 2, "b": 1}],
+    }
+    verify_arc_constraints({"k7": command}, inspected)
+    verify_arc_constraints(
+        {"k7": command},
+        {**inspected, "constraints": [{"id": "k7", "type": "tangent", "a": 1, "b": 2}]},
     )
-    with pytest.raises(ForgeError, match="differs"):
-        verify_arc_constraint_types(
-            {"k9": "point_on_curve"},
-            {"constraints": [{"id": "k9", "type": "coincident"}]},
+    for change in ({"a": 0}, {"b": 2}, {"b": True}, {"a": 99}):
+        with pytest.raises(ForgeError):
+            verify_arc_constraints(
+                {"k7": command},
+                {
+                    **inspected,
+                    "constraints": [{**inspected["constraints"][0], **change}],
+                },
+            )
+    with pytest.raises(ForgeError):
+        verify_arc_constraints(
+            {"k7": command},
+            {**inspected, "curves": [*inspected["curves"], {"id": "arc"}]},
         )

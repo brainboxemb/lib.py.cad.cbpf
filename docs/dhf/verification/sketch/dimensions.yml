@@ -86,9 +86,10 @@ verifications:
   - id: VER-SKARC-BIND
     verifies: [SPEC-SKARC-BIND]
     owner: unit.backend
-    method: Bind point-on-curve and verify exact constraint type evidence.
+    method: Bind arc relationships and compare inspected constraint kind and operand identities.
     criteria:
       - Point coincidence cannot substitute for point-on-curve.
+      - The stored point and curve indices resolve to the exact bound identities.
   - id: VER-SKARC-EDIT
     verifies: [SPEC-SKARC-EDIT]
     owner: integration.backend
