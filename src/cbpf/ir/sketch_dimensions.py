@@ -1,0 +1,204 @@
+"""Driving dimensions on explicitly declared solver seed geometry."""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Literal
+
+from cbpf.ir.coordinates import ScalarValue
+from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.primitives2d.circle import Circle2DIR
+from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, ContourIR, LineSegmentIR
+from cbpf.ir.primitives2d.open_chain import OpenChainIR
+from cbpf.ir.scalar import scalar_value
+from cbpf.ir.sketch_reference import SketchReferenceIR, resolve_sketch_reference
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.plane import Plane
+
+if TYPE_CHECKING:
+    from cbpf.ir.sketch import SketchIR
+
+
+@dataclass(frozen=True)
+class SketchLengthDimensionIR:
+    """One driving straight length or circular size in millimeters."""
+
+    target: SketchReferenceIR
+    kind: Literal["length", "radius", "diameter"]
+    value: ScalarValue = field(metadata={"unit_role": "mm"})
+
+    def __post_init__(self) -> None:
+        """Validate the kind and initial scalar domain."""
+        if self.kind not in ("length", "radius", "diameter"):
+            raise _invalid("Expected length, radius or diameter.")
+        _curve(self.target)
+        if _number(self.value) <= 0:
+            raise _invalid("A driving size must be positive.")
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the typed scalar expression and relative address."""
+        return {
+            "kind": self.kind,
+            "target": self.target.to_dict(),
+            "value": dimension_dict(self.value),
+        }
+
+
+@dataclass(frozen=True)
+class SketchAngleDimensionIR:
+    """One driving line heading or signed nonclosed arc sweep in degrees."""
+
+    target: SketchReferenceIR
+    kind: Literal["angle", "sweep"]
+    value: ScalarValue = field(metadata={"unit_role": "deg"})
+
+    def __post_init__(self) -> None:
+        """Validate the kind and initial scalar domain."""
+        if self.kind not in ("angle", "sweep"):
+            raise _invalid("Expected angle or sweep.")
+        _curve(self.target)
+        value = _number(self.value)
+        if self.kind == "sweep" and not 0 < abs(value) < 360:
+            raise _invalid("A signed arc sweep must be nonzero and below 360 degrees.")
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the signed scalar expression and relative address."""
+        return {
+            "kind": self.kind,
+            "target": self.target.to_dict(),
+            "value": dimension_dict(self.value),
+        }
+
+
+SketchDimensionIR = SketchLengthDimensionIR | SketchAngleDimensionIR
+
+
+@dataclass(frozen=True)
+class SketchDimensionsIR:
+    """Explicit seed sources, point anchors and ordered driving dimensions.
+
+    Source indices address the existing sketch entity tuple; None denotes
+    its sole open chain. This initial internal slice admits only numeric
+    seeds and no generated geometry. Coordinates remain seeds except at
+    explicitly anchored points.
+    """
+
+    seed_sources: tuple[int | None, ...]
+    anchors: tuple[SketchReferenceIR, ...]
+    dimensions: tuple[SketchDimensionIR, ...]
+
+    def validate(self, sketch: SketchIR) -> None:
+        """Check exact local addresses, seed eligibility and independent kinds."""
+        if (
+            not isinstance(sketch.plane, Plane)
+            or sketch.offset != 0
+            or sketch.origin is not None
+            or sketch.rotation is not None
+            or sketch.patterns
+        ):
+            raise _invalid("Related sketch requires an unpatterned standard plane.")
+        expected = (
+            (None,) if sketch.open_chain is not None else tuple(range(len(sketch.entities)))
+        )
+        if (
+            not isinstance(self.seed_sources, tuple)
+            or not expected
+            or self.seed_sources != expected
+            or any(i is not None and type(i) is not int for i in self.seed_sources)
+        ):
+            raise _invalid("Explicitly declare every initial source as a numeric seed.")
+        if sketch.open_chain is not None:
+            _seed(sketch.open_chain)
+        for source in sketch.entities:
+            _seed(source)
+        if (
+            not isinstance(self.anchors, tuple)
+            or not self.anchors
+            or not all(isinstance(a, SketchReferenceIR) for a in self.anchors)
+            or len(set(self.anchors)) != len(self.anchors)
+        ):
+            raise _invalid("Expected distinct explicit point anchors.")
+        for anchor in self.anchors:
+            if anchor.kind not in ("vertex", "center"):
+                raise _invalid("An anchor must identify an authored point.")
+            resolve_sketch_reference(sketch, anchor)
+        if (
+            not isinstance(self.dimensions, tuple)
+            or not self.dimensions
+            or not all(isinstance(d, SketchDimensionIR) for d in self.dimensions)
+        ):
+            raise _invalid("Expected immutable driving dimensions.")
+        seen: set[tuple[SketchReferenceIR, str]] = set()
+        for dimension in self.dimensions:
+            source = resolve_sketch_reference(sketch, dimension.target)
+            member = dimension.target.member
+            if isinstance(source, (ContourIR, OpenChainIR)) and member is not None:
+                curve = source.segments[member]
+            else:
+                curve = source
+            if (
+                dimension.kind in ("length", "angle")
+                and not isinstance(curve, LineSegmentIR)
+            ) or (
+                dimension.kind in ("radius", "diameter")
+                and not isinstance(curve, (Circle2DIR, ArcThroughSegmentIR))
+            ) or (
+                dimension.kind == "sweep" and not isinstance(curve, ArcThroughSegmentIR)
+            ):
+                raise _invalid("Dimension kind is incompatible with its authored curve.")
+            kind = "circular_size" if dimension.kind in ("radius", "diameter") else dimension.kind
+            key = (dimension.target, kind)
+            if key in seen:
+                raise _invalid("Duplicate or conflicting driving dimensions.")
+            seen.add(key)
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize seeds and relationships without engine identities."""
+        return {
+            "seed_sources": list(self.seed_sources),
+            "anchors": [anchor.to_dict() for anchor in self.anchors],
+            "dimensions": [dimension.to_dict() for dimension in self.dimensions],
+        }
+
+
+def _curve(target: SketchReferenceIR) -> None:
+    if not isinstance(target, SketchReferenceIR) or target.kind != "curve":
+        raise _invalid("A driving size or angle requires a curve reference.")
+
+
+def _number(value: ScalarValue) -> float:
+    actual = scalar_value(value)
+    if type(actual) not in (int, float) or not math.isfinite(actual):
+        raise _invalid("Expected a finite driving value.")
+    return actual
+
+
+def _seed(source: object) -> None:
+    if isinstance(source, Circle2DIR):
+        values = (*source.position, source.diameter)
+    elif isinstance(source, ContourIR):
+        if any(vertex.radius is not None for vertex in source.vertices):
+            raise _invalid("Generated corner fillets are not yet related seeds.")
+        values = (
+            *source.position,
+            *(value for vertex in source.vertices for value in vertex.point),
+            *(
+                value
+                for segment in source.segments
+                if isinstance(segment, ArcThroughSegmentIR)
+                for value in segment.through
+            ),
+        )
+    elif isinstance(source, OpenChainIR):
+        if not all(isinstance(s, LineSegmentIR) for s in source.segments):
+            raise _invalid("Related open chains currently require straight segments.")
+        values = tuple(value for point in source.points for value in point)
+    else:
+        raise _invalid("Unsupported related sketch seed.")
+    if any(type(value) not in (int, float) for value in values):
+        raise _invalid("Symbolic geometry cannot be discarded as an initial seed.")
+
+
+def _invalid(message: str) -> ForgeError:
+    return ForgeError("INVALID_SKETCH_DIMENSION", message, "model_definition")
