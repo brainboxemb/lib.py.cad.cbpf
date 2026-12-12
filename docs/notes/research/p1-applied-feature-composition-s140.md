@@ -220,3 +220,56 @@ public feature. Reassess the exact scope of S144 after S143 evidence; retain
 P2–P5 as subsequent work packages without reserved milestone numbers. Each
 accepted step must leave DEV usable, pass its normal complete checks and be
 archived before the next dependent step begins. No multi-day all-or-nothing PR.
+
+## 9. Next bounded step: S142 direct feature mirror
+
+Prepare this design while S141 checks run; implement only after S141 is
+accepted. The public signature in section 2 applies, but the initial
+geometry is limited to direct applied hole/cut and immediate fillet or
+chamfer groups on one ordinary solid. A prior pattern/mirror as source
+remains explicitly unsupported until S143. Multi-command logical source
+spans and broader additive groups remain S144.
+
+```python
+from cbpf import Box, Hole, Plane
+
+plate = Box(120, 100, 10)
+hole = Hole(d=8, through_all=True).on(plate.top, x=20, y=15)
+cut = plate + hole
+beveled = cut.chamfer(1, edges=[(24, 15, 5)])
+model = beveled.mirror(Plane.YZ, source=[hole, beveled])
+```
+
+Expected geometry: one closed plate; bores centered at (20, 15) and
+(-20, 15), radius 4 mm, upper chamfer 1 mm and sharp lower rims. Independent
+volume = 120000 - 2 × pi × (4² × 10 + 4 + 1/3) mm³. This is a fixed
+local pick for the composition witness only; the general semantic slot
+rim and catalog model remain separately verified.
+
+Neutral geometry: `type: feature_mirror`, receiver `source`, `plane: YZ`,
+`operation_refs: [1, 0]`, same receiver continuity. The source's authored
+origin and name stay unchanged. Use S141's common offset encoding and
+decoding, not a second selection implementation. Preserve the existing
+whole-body mirror serialization and replacement behavior with no selector.
+
+| Test boundary | Specific independent checks |
+| --- | --- |
+| Frontend | Exact source group and reversed order; single applied cut; named earlier cut; no selector legacy behavior; empty, aliased, unapplied and foreign sources; independent copy boundary. |
+| Neutral IR | Singleton [0] and group [1, 0]; canonical order; malformed and conflicting selection rejected; same receiver, origin, symbolic construction plane; reject prior repeat source until S143. |
+| Adapter unit | One target-bound mirror plan step; feature indices in timeline order; no body copy/remove command; bound command has features, plane, no bodies. |
+| StubConnector | Existing controlled transport test style: independent source names deliberately different from guessed names, exact command and one changed receiver. Reject missing/duplicate feature identity, unexpected created/removed body or foreign receiver. Controlled responses test protocol; do not label them measured geometry. |
+| SolidCraft adapter integration | Neutral IR hole + chamfer and hole + fillet, one closed receiver, exact centers, volume and topology, saved edits and reopen. |
+| Public full-chain | One representative mirror example through Forge; verify authored source, observed command binding and geometry. |
+
+Use the existing response validator and execution ledger. The existing
+`MirrorCommand` represents an independent body creation; a feature mirror
+must instead validate exactly the existing receiver as changed and never
+execute the body-removal path. Reuse shared feature binding and construction
+plane resolution. Do not interpret a generated engine name as neutral IR.
+The existing controlled transport cases in
+[feature response tests](../../../tests/unit/backend/test_native_pattern_feature_response.py)
+show the exact test boundary. Record the actual SolidCraft mirror response
+before freezing a measured replay fixture; no real response has been
+captured for the new contract yet.
+
+This is the S142 preparation, not a second active implementation.
