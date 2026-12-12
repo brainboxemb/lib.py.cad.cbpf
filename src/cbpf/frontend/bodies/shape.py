@@ -33,8 +33,8 @@ from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from cbpf.ir.operations.history import (
     Relation,
-    history_offset,
     is_pattern_source,
+    operation_offsets,
     resolve_applied,
 )
 from cbpf.ir.operations.origin import SourceOperationIR
@@ -1152,17 +1152,8 @@ class Shape:
             )
         targets = tuple(self._resolve_pattern_source(item) for item in sources)
         if len(targets) > 1:
-            refs = tuple(
-                history_offset(self._intent, target, eligible=is_pattern_source)
-                for target in targets
-            )
-            if len(set(refs)) != len(refs):
-                raise ForgeError(
-                    "INVALID_FEATURE",
-                    "Expected distinct applied operation sources.",
-                    "model_definition",
-                )
-            return None, None, None, tuple(sorted(refs, reverse=True))
+            refs = operation_offsets(self._intent, targets, eligible=is_pattern_source)
+            return None, None, None, refs
         target = targets[0]
         for index, operation in enumerate(self._intent.pattern_history()):
             if operation is target:
@@ -1170,7 +1161,7 @@ class Shape:
         return (
             None,
             None,
-            history_offset(self._intent, target, eligible=is_pattern_source),
+            operation_offsets(self._intent, (target,), eligible=is_pattern_source)[0],
             None,
         )
 

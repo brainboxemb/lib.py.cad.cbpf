@@ -161,6 +161,43 @@ def at_history_offset(
     raise _invalid("Expected an eligible operation at the receiver history offset.")
 
 
+def operation_offsets(
+    receiver: ShapeIR,
+    targets: tuple[ShapeIR, ...],
+    *,
+    eligible: Callable[[ShapeIR], bool] = is_material_application,
+) -> tuple[int, ...]:
+    """Encode exact selected operations in their original timeline order."""
+    if not targets:
+        raise _invalid("Expected applied sources.")
+    refs = tuple(
+        history_offset(receiver, target, eligible=eligible) for target in targets
+    )
+    if len(set(refs)) != len(refs):
+        raise _invalid("Expected distinct applied operation sources.")
+    return tuple(sorted(refs, reverse=True))
+
+
+def resolve_operation_refs(
+    receiver: ShapeIR,
+    refs: tuple[int, ...],
+    *,
+    eligible: Callable[[ShapeIR], bool] = is_material_application,
+) -> tuple[ShapeIR, ...]:
+    """Resolve distinct receiver offsets to exact snapshots, oldest first."""
+    if (
+        not isinstance(refs, tuple)
+        or not refs
+        or any(type(ref) is not int or ref < 0 for ref in refs)
+        or len(set(refs)) != len(refs)
+    ):
+        raise _invalid("Expected distinct applied operation selectors.")
+    return tuple(
+        at_history_offset(receiver, ref, eligible=eligible)
+        for ref in sorted(refs, reverse=True)
+    )
+
+
 def can_name(node: ShapeIR) -> bool:
     """Allow explicit naming of a Box creation, cut or direct revolve join."""
     from cbpf.ir.primitives3d.box import BoxIR

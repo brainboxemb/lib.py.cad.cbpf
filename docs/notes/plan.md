@@ -20,6 +20,13 @@ consumer-verification steps to S141 and S142 respectively. Preserve their
 scope and existing dependencies. Catalog changes and infrastructure work
 remain separate.
 
+Maintainer direction 2026-12-12 (#947): deliver P1 in small independently
+accepted steps. Split the former S141 scope into shared selection, direct
+feature mirror, recursive composition and multi-command groups. Preserve
+integrated consumer verification after them. Only S141 is active in this
+candidate; later numbers are provisional, with P2–P5 not yet allocated.
+Each step retains the normal checks, DEV integration and snapshot cycle.
+
 ## Previous API documentation priority (2026-12-09)
 
 The public API reference is the primary deliverable. Suspend the product
@@ -115,8 +122,11 @@ Writing and acceptance rules: [API writing standard](../dhf/architecture/documen
 | S138 | SolidCraft 0.61.0 compatibility (#930) | Accepted #931 at `ce6a2b6e`; permanent 48778459949 and Extended 48779268647 passed; exact snapshot `7719327b` verified. [Review](../dhf/history/reviews/step0138-solidcraft-061.md). Catalog acceptance separate. |
 | S139 | Feature patterns and named hole-rim selection (#939) | Accepted #941 at fe15634f; primary publication, Extended and exact snapshot verified. |
 | S140 | Standalone Text2D extrusion (#944) | Approved next step; Change 0406. Independent lettering, preserved counters and saved parameter edits. |
-| S141 (proposed) | Edge modifiers and composition | Verify connected groups, operation identity, replay and performance where grouping is required. |
-| S142 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |
+| S141 | Shared applied-operation selection (#947) | Change 0407; neutral identity/offset contract, no public API or backend behavior change. |
+| S142 (proposed) | Direct applied feature mirror (#946) | Exact cut and supported modifier group; retain original and same receiver; preserve body mirror. Depends on accepted S141. |
+| S143 (proposed) | Recursive applied pattern and mirror composition | Explicit copies-only and seed-plus-copies; four existing pattern modes where valid, saved edits and reopen. Depends on S142. |
+| S144 (proposed) | Multi-command feature spans and additive groups | Ordered composed cutter and dependent join/cut/modifier groups; review exact scope after S143. |
+| S145 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |

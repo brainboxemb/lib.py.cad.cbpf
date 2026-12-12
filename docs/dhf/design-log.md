@@ -1,30 +1,28 @@
-# Step0140 — Standalone extruded lettering (Draft)
+# Step0141 — Shared applied-operation selection (Draft)
 
-[Change 0406](changes/0406-standalone-text-extrusion.md), issue #944.
-S139 was accepted at fe15634f; its exact snapshot is 242fa0f5.
+[Change 0407](changes/0407-shared-applied-operation-selection.md), issue #947.
+S140 baseline DEV is e13ef0d45088fe1edb238e3d8f03b99a656af1f3.
 
 ## Design
 
-Keep Text2D and Sketch.extrude unchanged at the public signature level.
-For one independent text entity, select its observed material regions and
-extrude them together. Retain the editable sketch and each actual new
-body identity. Do not select enclosed letter openings as material.
-The ordinary single-body response requirement and owner ledger remain
-in effect for other operations. Independent lettering is a terminal result.
+Reuse receiver-history identity and eligibility. Encode selected exact
+snapshots to canonical timeline offsets and decode offsets to exact
+snapshots in a common neutral owner. Existing patterns use this contract.
+Preserve existing public syntax, serialization, legacy selectors, error
+diagnostics and body boundaries. No new public feature or backend changes.
 
 ## Production comparison
 
-Pinned SCPF stable bd9f4a4749c72be115eec78637ebf75667770cb1 does not
-export Text2D. This is a CBPF capability extension, not a production
-parity claim. Existing attached lettering remains unchanged and existing
-models need no migration. Production Forge is unchanged.
+Pinned SCPF stable bd9f4a4749c72be115eec78637ebf75667770cb1 uses Shape
+or a list of Shapes for rectangular and circular feature selection.
+CBPF retains its current public selection contract. This is internal
+preparation, not a new CAD capability or parity claim. No migration.
 
 ## Limits and verification
 
-One printable ASCII text entity, standard sketch plane, finite one-sided
-extrusion, no mixed geometry, no single body name or subsequent single-body
-operation. Preserve signed direction and editable height, baseline and depth.
-No font conversion or new body collection interface. Focused run
-48953521382 passed all 18 selected SolidCraft cases, including six new
-standalone lettering cases. Full Ready verification and acceptance remain
-pending.
+The existing feature eligibility rules remain unchanged. Direct feature
+mirror and recursive repetition are separate future steps; no new
+multi-body or geometry reference contracts. New unit cases cover exact
+identity, canonical offsets, singleton selection, invalid offsets,
+eligibility and body boundaries. Existing pattern/translation tests
+remain unchanged. Execution and integration evidence pending.
