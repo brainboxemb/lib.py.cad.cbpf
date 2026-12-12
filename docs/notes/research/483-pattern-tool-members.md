@@ -35,3 +35,37 @@ pretend static tool names denote a dynamic set.
 This witness does not establish the attached annular Raspberry Pi
 case, arbitrary group operations or stable public member selectors.
 No integration or milestone assignment is proposed.
+
+## Measured result — 2026-12-12
+
+Focused run 49025642770 at 7f68f5cc, artifact 16638139458, inspected
+pattern-members.json for both join and cut. Both tests executed
+successfully (2 passed, 3.43 s). Fixed tool membership is viable,
+but it is not an associative whole-set selection.
+
+| Edit | Join receiver mm³ | Cut receiver mm³ | Observed result |
+| --- | ---: | ---: | --- |
+| Initial count 3 | 12263.893782901545 | 11924.601776313848 | One closed Plate; all three tools consumed |
+| Pitch and height independently changed and restored | matches formula | matches formula | One Plate; all requested axes |
+| Count 3 to 2 | 12175.929188601029 | 11949.734517542565 | One Plate, two stations; reopen correct |
+| Count 2 to 3 | 12263.893782901545 | 11924.601776313848 | Restored |
+| Count 3 to 4 | 12263.893782901545 | 11924.601776313848 | Plate unchanged and separate Tool (4) |
+| Count 4 to 3 | 12263.893782901545 | 11924.601776313848 | Restored |
+
+Growing count creates an unconsumed fourth body (join 100.53096491487331
+mm³; cut 62.831853071795805 mm³). SolidCraft reports no parameter
+errors. Saving and reopening preserves the unintended extra body and
+only three material stations. Shrinking and restoring the original
+slots works. This is a silent geometry/membership gap, not an ordinary
+command refusal. A fixed Combine list cannot satisfy the full
+parameter-driven pattern contract in #483.
+
+Do not expose a dynamically editable count for this implementation.
+Investigate an exact internal lowering to an already supported applied
+feature repeat when the ordinary tool composition is provably equivalent
+(e.g. one unshared seed and one receiver). That route must preserve the
+original independent tool geometry intent, station dimensions, count,
+pitch, feature order and all owner boundaries; it is not permission to
+rewrite every Boolean pattern as a feature pattern. Test the direct
+applied alternative separately and compare against this witness. Keep
+the general body-set/participant contract distinct.
