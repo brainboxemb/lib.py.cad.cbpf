@@ -242,10 +242,13 @@ def _arc(backend, query, identity, radius, degrees):
         10 - distance / math.sqrt(2),
         math.copysign(distance / math.sqrt(2), degrees),
     )
-    assert arc["start_at"] == pytest.approx((10, 0), abs=1e-6)
-    assert arc["end_at"] == pytest.approx(end, abs=1e-6)
+    # The directed chord checks authored endpoint roles independently of
+    # SolidCraft's counterclockwise geometric arc inspection order.
     assert chord["start_at"] == pytest.approx(end, abs=1e-6)
     assert chord["end_at"] == pytest.approx((10, 0), abs=1e-6)
+    native_start, native_end = ((10, 0), end) if degrees > 0 else (end, (10, 0))
+    assert arc["start_at"] == pytest.approx(native_start, abs=1e-6)
+    assert arc["end_at"] == pytest.approx(native_end, abs=1e-6)
     (body,) = backend.measure()
     assert body.closed
     assert body.volume_mm3 == pytest.approx(
