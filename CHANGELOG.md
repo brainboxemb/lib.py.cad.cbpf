@@ -24,6 +24,18 @@ and API of the step in which they appear.
   does not have this response mismatch. No model-source migration is
   prescribed; the compatibility fix is pending.
 
+  ```python
+  from cbpf import Box, Hole
+
+  plate = Box(40, 30, 10)
+  model = plate + Hole(d=8, through_all=True).at(10, 4, 5)
+  ```
+
+  This is valid CBPF model source. Desktop execution can fail with
+  `ForgeError: Incomplete native entry observations.` The same exact
+  query is also used for point-selected shell-floor Boss placement;
+  that additional Desktop case has not yet been reproduced.
+
 ## [Step 0153] - 2026-12-12
 
 ### Verification only
