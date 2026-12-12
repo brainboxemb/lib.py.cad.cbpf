@@ -114,3 +114,10 @@ verifications:
     method: Independently measure open line and arc geometry before and after parameter edits and reopen.
     criteria:
       - Exact tangent, center, endpoints, dimensions and curve identities agree; no solid is created.
+  - id: VER-SKPATH-SHEET
+    verifies: [SPEC-SKPATH-SHEET]
+    owner: integration.backend
+    method: Compare exact contour joints, sheet commands and developed geometry through saved edits.
+    criteria:
+      - The roll angles, inner radii, developed dimensions and material volume agree with independent formulas.
+      - Exact observed curves are used by the sheet feature without an extrusion substitute.
