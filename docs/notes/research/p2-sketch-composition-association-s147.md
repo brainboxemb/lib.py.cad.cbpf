@@ -447,3 +447,55 @@ The general modeling program and S151 internal shared-path work are
 approved, but the new public spelling above is not. Keep implementation
 of public handles, related transforms and projected reference authoring
 behind the normal review boundary.
+
+
+### Production comparison and public path compatibility decision
+
+Pinned production SCPF
+`127bfc01a03abe3e3590b6366e44162e8a2c846e`:
+[SketchChainIR and segment IR](https://github.com/brainboxemb/lib.py.cad.scpf/blob/127bfc01a03abe3e3590b6366e44162e8a2c846e/cadlib/src/scpf/ir/sketch.py#L280-L359)
+use one closed flag and support line, tangent arc, three-point arc
+and center-point arc. The
+[public builders](https://github.com/brainboxemb/lib.py.cad.scpf/blob/127bfc01a03abe3e3590b6366e44162e8a2c846e/cadlib/src/scpf/frontend/sketch.py#L1238-L1443)
+remain distinct: the closed builder accepts through/center-point
+arcs; the open builder exposes only the fixed-endpoint tangent
+arc after a line. A new related open three-point chain is therefore
+a bounded extension, not demonstrated parity with production public
+authoring. CBPF's existing shared endpoints and original-member
+references should not be replaced by duplicated start/end coordinates
+or coordinate-based member selection. Center-point authoring remains
+a distinct deferred parity question.
+
+Path2D is currently a Contour2D and therefore a Shape2D; an open
+chain is not a closed ProfileIR and cannot participate in its
+planar material Booleans or detached extrusion. Removing the
+Close requirement without changing the owner/consumption type
+would break that invariant. Two design options for later review:
+
+1. Keep the existing closed Path2D class and expose the same
+   Start/LineTo/LineBy/ArcTo/ArcBy/Close vocabulary through a
+   Sketch-owned path entry point; normalize into the existing
+   closed ContourIR or open OpenChainIR based on explicit closure.
+   Existing Path2D callers and open Sketch.chain callers remain
+   valid. The open return handle is OpenSketchChain and consumes
+   its whole owning sketch for a contour flange.
+2. Generalize Path2D itself to represent either open or closed
+   intent. This requires reviewing the Shape2D inheritance,
+   registration and public return type, and every closed-profile
+   operation. It is not a safe constructor-only change.
+
+Prefer the first compatibility boundary for the initial review;
+reuse one path-element normalizer and neutral segment semantics.
+This is a proposal, not a decision to implement a new entry
+point. No public spelling is needed for the S151 internal
+open-arc checkpoint. The existing explicit Close behavior,
+generated corner radii and legacy fixed-endpoint tangent commands
+must remain unchanged. Internal qualification should prove both
+open and closed connectivity before a public authoring change.
+
+ExtrudeIR already refuses a SketchIR with open_chain. RevolveIR
+requires one standalone closed sketch profile. Use these existing
+guards rather than new special-case solid operations. A related
+open chain may be a sheet contour source through the existing
+exact owner/curve binding, but only measured qualifying evidence
+can establish that behavior.
