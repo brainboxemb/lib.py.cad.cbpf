@@ -224,3 +224,71 @@ Require source-identity traceability, independent expected results and
 save/edit/reopen evidence. Separate pure IR and controlled command checks
 from measured backend integration. Do not make actual catalog migration
 or a consumer-specific helper an acceptance criterion.
+
+
+## S151 follow-up — open and closed three-point arc semantics
+
+Reviewed S150 candidate 110c7959. The current closed ContourIR has
+LineSegmentIR and ArcThroughSegmentIR; the latter retains an explicit
+through point and validates non-collinearity against its neighboring
+vertices. OpenChainIR currently accepts LineSegmentIR and a separate
+TangentArcSegmentIR whose endpoint is fixed and whose preceding curve
+must be straight. The latter is not a three-point seed. It invokes
+SketchTangentArcCommand with the previous line's name, while a closed
+three-point contour invokes SketchArcCommand. SketchDimensionsIR._seed
+currently refuses all open arc segments, including the legacy tangent
+form. The related sketch translator disables connect/infer on the
+existing three-point and line commands. Its exact continuation binder
+already distinguishes open versus closed topology and does not join
+the terminal vertex to the initial vertex for an open chain.
+
+For a bounded internal S151 extension, reuse ArcThroughSegmentIR in
+OpenChainIR rather than create a new arc primitive or reinterpret
+TangentArcSegmentIR. Share the numeric three-point validation used
+by ContourIR; preserve existing field names and serialized types.
+Translate explicit open three-point segments with SketchArcCommand,
+using the actual consecutive endpoints and the through point. Keep
+the legacy line/tangent chain route unchanged. Related seed validation
+must include through-point coordinates; reject symbolic initial seed
+coordinates rather than discard them. Existing endpoint_reference
+normalizes the final open endpoint to index len(segments); resolve
+both open and closed original arc centers through the common existing
+reference contract. The exact observed endpoint-order binder already
+accepts OpenChainIR. Do not copy the clockwise correction or infer
+connectivity by distance.
+
+An open chain can be inspected as a standalone sketch and has no
+closed material profile. The existing SheetContourFlangeIR accepts
+an open SketchIR; its backend route and legacy tangent command must
+be reviewed separately before claiming related open-arc flange
+compatibility. Do not implicitly make open arcs into closed profiles,
+allow a mixed open/closed sketch or change fold's single-line rule.
+
+### Initial independent open-path witnesses (design, not executed)
+
+| Case | Expected result |
+| --- | --- |
+| A01 | A straight line followed by a numeric three-point arc has exactly three authored vertices and two segments; terminal member 2 is not member 0. |
+| A02 | Shared endpoints of neighboring curves resolve to identical owner-local references; same-coordinate vertices of different owners remain distinct. |
+| A03 | Collinear through point, repeated endpoint, malformed or symbolic related seed through coordinate is refused before execution. |
+| A04 | Legacy fixed-endpoint tangent arc retains its distinct wire type and command payload; no conversion to three-point seed. |
+| A05 | Related open line/arc with fixed start (0,0), line length L=10, horizontal line, tangent at joint, arc R=5, CCW sweep 90: joint (10,0), center (10,5), end (15,5). R=7 and L=12 gives (12,0), (12,7), (19,7). Exact two curve IDs, one shared point, no closed profile; saved edits and reopen. |
+| A06 | Clockwise counterpart has center (L,-R) and end (L+R,-R); authored start/end preserved despite canonical engine arc order. |
+| A07 | An open arc followed by a line binds its successor to the observed arc end, not the canonical end when reversed. |
+| A08 | A closed path with the same numeric segment seeds still includes its explicitly authored closing segment; the old Path2D coordinate-driven wire form remains unchanged. |
+| A09 | Two nonadjacent curves that happen to share numeric seed positions are not accepted as a connected tangent pair. |
+| A10 | An open path cannot be extruded or revolved as a closed area merely by adding solver relations. |
+
+For A05/A06, measure zero DOF, observed endpoints and radius, shared
+member ID and exact geometric branch. The first line uses a length and
+horizontal relationship; the arc uses a radius, signed sweep and one
+tangent relationship. With three vertices plus one arc freedom there
+are seven freedoms, removed by the fixed start (2), line length and
+orientation (2), radius and sweep (2), and tangency (1). The expected
+geometry is independent of the numeric seeds. No trigonometric
+computation in authoring code is needed.
+
+This is internal preparation only; it does not approve any new
+public Path2D constructor spelling, related profile extraction,
+pattern/transform support, or broader sheet-metal behavior. Start
+dependent code only after S150 permanent primary and archive.
