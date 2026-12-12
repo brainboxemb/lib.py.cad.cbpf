@@ -1,6 +1,6 @@
 """Test-first logical operation span contracts for Change 0410.
 
-These cases define S144 target behavior; they are not passing S143 tests.
+Exact logical membership is checked independently of physical feature names.
 """
 
 import pytest
@@ -9,7 +9,13 @@ from cbpf.backend.solidcraft.commands.mirror import FeatureMirrorCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
-from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, FeatureMirrorIR, ShapeIR
+from cbpf.ir.shape import (
+    BodyPatternIR,
+    BooleanIR,
+    EdgeModifierIR,
+    FeatureMirrorIR,
+    ShapeIR,
+)
 from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
 from cbpf.shared.geometry import Edges, Plane
 
@@ -37,7 +43,7 @@ def test_composite_cut_and_modifier_preserve_complete_span(kind, reverse):
     else:
         counts = (2,)
         spacing = (20,)
-        args = {"operation_refs": refs}
+        args: dict = {"operation_refs": refs}
         if kind == "rectangular":
             counts = (2, 2)
             spacing = (20, 20)
@@ -91,9 +97,15 @@ def test_dependent_additive_group_preserves_join_cut_modifier(kind):
         FeatureMirrorIR(bevel, Plane.YZ, (2, 1, 0))
         if kind == "mirror"
         else BodyPatternIR(
-            bevel, "rectangular", (2, 1), (20, 20), (1, 0, 0),
-            direction2=(0, 1, 0), alignment=("start", "start"),
-            reversed=(False, False), operation_refs=(2, 1, 0),
+            bevel,
+            "rectangular",
+            (2, 1),
+            (20, 20),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            operation_refs=(2, 1, 0),
         )
     )
     plan = ShapeTranslator().translate_shape(ShapeIR(intent))

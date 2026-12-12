@@ -121,14 +121,14 @@ def test_group_cannot_bypass_additive_scope(kind):
 
 
 @pytest.mark.verifies("VER-SOLPAT-GROUP-SCOPE", id="TEST-SOLPAT-GROUP-COMPOSED-SCOPE")
-def test_group_rejects_multi_command_cut():
-    """Given: A composed cut followed by a separate modifier.
+def test_group_rejects_unsupported_composite_tool():
+    """Given: A composite cutter outside the supported primitive union.
     When: Plan both applied operations as one rectangular group.
-    Then: Reject the multi-command cut instead of expanding the group.
+    Then: Reject the unsupported tool without substituting a body copy.
     """
     base = ShapeIR(BoxIR(60, 40, 8))
     first = ShapeIR(CylinderIR(2, 20), position=(-15, 0, 0))
-    second = ShapeIR(CylinderIR(3, 5), position=(-15, 0, 3))
+    second = ShapeIR(BoxIR(3, 3, 5), position=(-15, 0, 3))
     tool = ShapeIR(BooleanIR(first, second, "join"))
     cut = ShapeIR(BooleanIR(base, tool, "cut"))
     receiver = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.VERTICAL))
@@ -145,5 +145,6 @@ def test_group_rejects_multi_command_cut():
     )
     with pytest.raises(ForgeError) as caught:
         ShapeTranslator().translate_shape(ShapeIR(pattern))
-    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert caught.value.code == "INVALID_BODY_COPY"
+    assert "Patterned composite cuts" in str(caught.value)
     assert caught.value.phase == "backend_translation"
