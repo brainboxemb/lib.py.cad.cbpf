@@ -97,7 +97,13 @@ class PlannedCommand:
         if isinstance(command, CombineCommand) or (
             isinstance(
                 command,
-                (BoxCommand, CylinderCommand, ConeCommand, SphereCommand, TorusCommand),
+                (
+                    BoxCommand,
+                    CylinderCommand,
+                    ConeCommand,
+                    SphereCommand,
+                    TorusCommand,
+                ),
             )
             and command.operation != "new"
         ):
