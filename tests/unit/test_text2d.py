@@ -115,13 +115,19 @@ def test_text_capability_retains_caller_specific_diagnostics():
 @pytest.mark.parametrize("attached", [False, True])
 def test_text_extrusion_rejects_unqualified_extent(extent, attached):
     """Given: An independent or face-attached text entity and an invalid extent.
-    When: Translate its otherwise valid neutral extrusion intent.
+    When: Construct and translate its extrusion intent.
     Then: Retain the explicit one-sided text extrusion boundary.
     """
     plate = Box(60, 40, 10)
     sketch_plane = plate.face(Faces.TOP) if attached else Plane.XY
     with Sketch("Label", plane=sketch_plane) as sketch:
         Text2D("IO")
+    if not attached and extent.get("through_all"):
+        with pytest.raises(ForgeError, match="Through-all requires a Face") as caught:
+            ExtrudeIR(sketch.to_ir(), **extent)
+        assert caught.value.code == "INVALID_EXTRUDE"
+        assert caught.value.phase == "model_definition"
+        return
     intent = ExtrudeIR(sketch.to_ir(), **extent)
     with pytest.raises(
         ForgeError, match="Text requires finite one-sided extrusion"
