@@ -877,9 +877,7 @@ def _crown_model():
             (),
             (
                 SketchLengthDimensionIR(refs[0], "length", a),
-                SketchCoordinateDimensionIR(
-                    SketchReferenceIR("vertex", 0, 4), "x", b
-                ),
+                SketchCoordinateDimensionIR(SketchReferenceIR("vertex", 0, 4), "x", b),
                 SketchLengthDimensionIR(refs[3], "length", wall),
                 SketchLengthDimensionIR(refs[5], "length", height),
                 SketchLengthDimensionIR(refs[4], "radius", radius),

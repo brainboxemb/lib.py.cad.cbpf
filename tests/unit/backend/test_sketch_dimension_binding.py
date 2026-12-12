@@ -434,9 +434,7 @@ def test_coordinate_binding_uses_authored_arc_endpoint_order():
         dimensions=SketchDimensionsIR(
             (0,),
             (SketchReferenceIR("vertex", 0, 1),),
-            (
-                SketchCoordinateDimensionIR(SketchReferenceIR("vertex", 0, 0), "x", 10),
-            ),
+            (SketchCoordinateDimensionIR(SketchReferenceIR("vertex", 0, 0), "x", 10),),
         ),
     )
     _, commands = bind_dimensions(sketch, [["arcID", "lineID"]], {"arcID"})
