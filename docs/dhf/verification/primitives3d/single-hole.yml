@@ -75,9 +75,10 @@ verifications:
   - id: VER-DRILL-ENTRY-INTERIOR
     verifies: [BKS-SC-DRILL-GUARD]
     owner: unit.backend
-    method: "Supply an exact planar-face interior hit, then mark the hit as an edge."
+    method: "Supply an exact planar-face interior hit, then boundary identities, viewport frames and a ray-casting warning."
     criteria:
-      - "One candidate ray; the interior hit validates and the edge fails as ambiguous."
+      - "One candidate ray; the exact interior hit validates and edge or vertex hits fail as ambiguous."
+      - "Viewport frames and warnings fail with BACKEND_INVALID_RESPONSE even when the hit otherwise appears to identify the interior."
   - id: VER-DRILL-ENTRY-MISSING
     verifies: [BKS-SC-DRILL-GUARD]
     owner: unit.backend
