@@ -304,3 +304,45 @@ independently. Do not claim arbitrary signed coordinate behavior
 from a positive crown test. Keep that extension within its own
 approved scope; do not silently loosen S148 validation or change
 the existing public API.
+
+## 7. Coincidence result contract correction
+
+The pinned
+[CoincidentMade schema](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/schema/sketch.rs#L585-L629)
+and
+[command implementation](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sketch.rs#L4255-L4409)
+show an important exception to the preceding single-constraint reply
+rule: coincidence between two eligible curve points can merge the
+actual points and return a surviving point ID rather than a constraint
+ID. The authored references and curve IDs must remain distinguishable;
+the engine point IDs need not remain distinct. The source also shows
+that fixed or otherwise protected points are not eligible for merging.
+
+For S149, accept only the two explicitly verified point-point outcomes:
+a newly added nonredundant Coincident constraint, or a new point merge
+with a nonempty surviving ID, solved status and independently observed
+alias convergence. A reply with `existing: true`, a reused constraint,
+a missing ID, or a multi-constraint circle coincidence is not proof of
+a new declared point relationship. The latter is out of this operand
+scope. In particular `if_redundant: refuse` is insufficient by itself:
+some existing-point paths return before the ordinary redundancy check.
+Track actual aliases through later dimensions and constraints; use
+the curve-member reference rather than a removed point ID. Verify a
+decrease of two degrees of freedom for independent point coincidence
+where the witness requires it, and reject degeneracy.
+
+Add two controlled response cases for Added and Merged, and negative
+cases for Existing, malformed merge identity and unexpected multi-
+constraint response. Use a fixed-center circle pair for the explicit
+constraint witness. For the merge witness, use two unanchored circle
+centers with different seed positions and radii, apply the coincidence
+before later positioning or anchoring consumes freedom, then qualify
+the exact binding and final fully constrained state. If execution
+ordering cannot support this without changing the approved contract,
+record the narrower accepted scope rather than accepting an unverified
+merge. Source inspection does not prove that the CBPF route has executed
+either outcome.
+
+For Equal, use the two-operand command form: the pinned schema explicitly
+ignores `if_redundant` for the list form. Retain the pair-only initial
+scope and require one new constraint rather than an arbitrary list.
