@@ -204,7 +204,9 @@ def test_direct_boss_geometry(
         print("DIRECT_BOSS_OBSERVATION", json.dumps(row))
 
 
-def test_direct_floor_boss_saved_edits(native_case, forge_session, native_session, native_query):
+def test_direct_floor_boss_saved_edits(
+    native_case, forge_session, native_session, native_query
+):
     """Research: preserve the named floor normal through saved parameter edits."""
     output, command = native_case("direct_floor_boss_saved_edits")
     source = """
@@ -234,12 +236,18 @@ body = Box(60, 40, 20, anchor=BOTTOM, name="Tray").shell(wall_mm, open=Faces.TOP
         )
         assert classification["body"] == "Tray"
         assert [row["class"] for row in classification["results"]] == [
-            "inside", "outside", "inside", "outside"
+            "inside",
+            "outside",
+            "inside",
+            "outside",
         ]
         observations.append(
             {
-                "wall": wall, "height": height, "body": asdict(body),
-                "expected_mm3": expected, "points": points,
+                "wall": wall,
+                "height": height,
+                "body": asdict(body),
+                "expected_mm3": expected,
+                "points": points,
                 "classification": classification,
             }
         )
