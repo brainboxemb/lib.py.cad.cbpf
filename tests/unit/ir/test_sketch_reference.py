@@ -59,7 +59,7 @@ def test_independent_equal_entities():
     assert resolve_sketch_reference(sketch, b) is second
     assert a != b
     with pytest.raises(FrozenInstanceError):
-        a.member = 2
+        setattr(a, "member", 2)
 
 
 @pytest.mark.verifies("VER-SKREF-IDENTITY", id="TEST-SKREF-FOREIGN")
@@ -93,7 +93,9 @@ def test_closed_endpoints_share_vertex(index, following):
     end = endpoint_reference(sketch, curve, end=True)
     start = endpoint_reference(sketch, next_curve, end=False)
     assert end == start == SketchReferenceIR("vertex", 0, following)
-    assert end == sketch_reference(sketch, path, "vertex", path.vertices[following].name)
+    assert end == sketch_reference(
+        sketch, path, "vertex", path.vertices[following].name
+    )
 
 
 @pytest.mark.verifies("VER-SKREF-CONNECTIVITY", id="TEST-SKREF-OPEN")
@@ -114,7 +116,8 @@ def test_open_chain_terminal_and_arc_center():
         sketch, b, end=False
     )
     assert endpoint_reference(sketch, b, end=True).to_dict() == {
-        "kind": "vertex", "member": 2
+        "kind": "vertex",
+        "member": 2,
     }
     assert sketch_reference(sketch, chain, "center", 1) == SketchReferenceIR(
         "center", member=1
@@ -144,7 +147,8 @@ def test_whole_round_curve_and_center(source):
     """
     sketch = SketchIR("Round", Plane.XY, (source,))
     assert sketch_reference(sketch, source, "curve").to_dict() == {
-        "kind": "curve", "entity": 0
+        "kind": "curve",
+        "entity": 0,
     }
     center = sketch_reference(sketch, source, "center")
     assert center.to_dict() == {"kind": "center", "entity": 0}
@@ -160,7 +164,9 @@ def test_generated_fillet_is_not_an_authored_segment():
     Then: Use authored line indices and refuse the virtual vertex.
     """
     path = _path()
-    path = replace(path, vertices=(replace(path.vertices[0], radius=1), *path.vertices[1:]))
+    path = replace(
+        path, vertices=(replace(path.vertices[0], radius=1), *path.vertices[1:])
+    )
     sketch = SketchIR("Rounded", Plane.XY, (path,))
     assert path.segment_names() == ("fillet_a", "floor", "round", "top", "side")
     floor = sketch_reference(sketch, path, "curve", "floor")
@@ -216,7 +222,9 @@ def test_invalid_reference_in_owner(reference):
     When: Resolve an absent, incompatible or unsupported member.
     Then: Reject the address rather than choosing an alternative.
     """
-    sketch = SketchIR("Profile", Plane.XY, (_path(), Circle2DIR(5), Rectangle2DIR(2, 3)))
+    sketch = SketchIR(
+        "Profile", Plane.XY, (_path(), Circle2DIR(5), Rectangle2DIR(2, 3))
+    )
     with pytest.raises(ForgeError) as caught:
         resolve_sketch_reference(sketch, reference)
     assert caught.value.code == "INVALID_SKETCH_REFERENCE"
@@ -231,7 +239,9 @@ def test_reference_does_not_change_existing_sketch_wire():
     path, circle = _path(), Circle2DIR(5)
     sketch = SketchIR("Profile", Plane.XY, (path, circle))
     expected = {
-        "type": "sketch", "name": "Profile", "plane": "XY",
+        "type": "sketch",
+        "name": "Profile",
+        "plane": "XY",
         "entities": [path.to_dict(), circle.to_dict()],
     }
     assert sketch.to_dict() == expected

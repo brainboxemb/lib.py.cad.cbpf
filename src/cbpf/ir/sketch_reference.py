@@ -38,7 +38,9 @@ class SketchReferenceIR:
         for index in (self.entity, self.member):
             if index is not None and (type(index) is not int or index < 0):
                 raise _invalid("Expected a nonnegative reference index.")
-        if self.kind in _DATUMS and (self.entity is not None or self.member is not None):
+        if self.kind in _DATUMS and (
+            self.entity is not None or self.member is not None
+        ):
             raise _invalid("A sketch datum has no entity or member.")
 
     def to_dict(self) -> dict[str, object]:
@@ -88,6 +90,7 @@ def resolve_sketch_reference(
     """Validate a relative address against its owner and return the source."""
     if reference.kind in _DATUMS:
         return None
+    source: SketchEntityIR | OpenChainIR | None
     if reference.entity is None:
         source = sketch.open_chain
     elif reference.entity < len(sketch.entities):
@@ -104,7 +107,10 @@ def resolve_sketch_reference(
             )
             if member is None or member >= count:
                 raise _invalid("Unknown sketch vertex index.")
-            if isinstance(source, ContourIR) and source.vertices[member].radius is not None:
+            if (
+                isinstance(source, ContourIR)
+                and source.vertices[member].radius is not None
+            ):
                 raise _invalid("A rounded theoretical vertex is not a curve endpoint.")
         else:
             if member is None or member >= len(source.segments):
@@ -116,7 +122,9 @@ def resolve_sketch_reference(
         return source
     if isinstance(source, (Circle2DIR, Ellipse2DIR)):
         if member is not None or reference.kind not in ("curve", "center"):
-            raise _invalid("A closed round curve has no authored vertex or segment index.")
+            raise _invalid(
+                "A closed round curve has no authored vertex or segment index."
+            )
         return source
     raise _invalid("Unsupported or absent sketch reference source.")
 
