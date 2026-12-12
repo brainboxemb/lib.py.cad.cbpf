@@ -180,9 +180,7 @@ class SketchGeometricConstraintIR:
         elif self.kind == "point_on_curve":
             valid = roles in (["point", "line"], ["point", "round"])
         elif self.kind == "tangent":
-            valid = roles in (
-                ["line", "round"], ["round", "line"], ["round", "round"]
-            )
+            valid = roles in (["line", "round"], ["round", "line"], ["round", "round"])
             if valid:
                 a, b = self.operands
                 valid = _connected_curves(sketch, a, b)
