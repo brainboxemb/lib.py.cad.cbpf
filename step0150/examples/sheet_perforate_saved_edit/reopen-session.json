@@ -1,0 +1,693 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 389,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 389,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"430dc9f5e8f7bee8bae932a1dfe675bc-29\",\n  \"revision\": 3835139576833774\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 390,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 390,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 391,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 391,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"430dc9f5e8f7bee8bae932a1dfe675bc-30\",\n  \"revision\": 3835139576833776\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 392,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 392,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 393,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 393,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 394,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 394,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 395,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 395,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 396,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0150/native-workers/worker-1/examples/sheet_perforate_saved_edit/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 396,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0150/native-workers/worker-1/examples/sheet_perforate_saved_edit/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 397,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 397,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          30.0,\n          20.0,\n          2.0\n        ],\n        \"min\": [\n          -30.0,\n          -20.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sheet\",\n      \"volume_mm3\": 4210.951377451914\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 4210.951377451914\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 398,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Sheet"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 398,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Sheet\",\n  \"faces\": [\n    {\n      \"area\": 2400.0,\n      \"centroid\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        -16.055512754639892,\n        6.055512754639893,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2400.0,\n      \"centroid\": [\n        0.0,\n        0.0,\n        2.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:top\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        16.055512754639892,\n        -6.055512754639893,\n        2.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 80.0,\n      \"centroid\": [\n        -30.0,\n        0.0,\n        1.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        -30.0,\n        19.024984394500787,\n        1.0249843945007857\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 120.0,\n      \"centroid\": [\n        0.0,\n        20.0,\n        1.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        -0.0\n      ],\n      \"point\": [\n        29.01666203960727,\n        20.0,\n        1.0166620396072688\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 80.0,\n      \"centroid\": [\n        30.0,\n        0.0,\n        1.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        30.0,\n        -19.024984394500787,\n        1.0249843945007857\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 120.0,\n      \"centroid\": [\n        0.0,\n        -20.0,\n        1.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        -29.01666203960727,\n        -20.0,\n        1.0166620396072688\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 399,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Sheet"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 399,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [],\n  \"bends\": [],\n  \"blank_angle_deg\": 0.0,\n  \"blank_axes\": \"min_area\",\n  \"blank_size_mm\": [\n    60.0,\n    40.0\n  ],\n  \"body\": \"Sheet\",\n  \"cutout_shapes\": [],\n  \"cutouts\": [],\n  \"flat_size_mm\": [\n    60.0,\n    40.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline\": [\n    [\n      [\n        -30.0,\n        -20.0\n      ],\n      [\n        30.0,\n        -20.0\n      ],\n      [\n        30.0,\n        20.0\n      ],\n      [\n        -30.0,\n        20.0\n      ]\n    ]\n  ],\n  \"perforations\": [\n    {\n      \"count\": 15,\n      \"diameter\": 5.0,\n      \"feature\": 3,\n      \"margin\": 5.0,\n      \"open_area_mm2\": 294.5243112740431,\n      \"pattern\": \"square\",\n      \"pitch\": 10.0\n    }\n  ],\n  \"pockets\": [],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 400,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "diameter_mm",
+            "expression": "6 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 400,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 6.0,\n  \"errors\": [],\n  \"expression\": \"6 mm\",\n  \"name\": \"diameter_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 6.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 401,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "pitch_mm",
+            "expression": "12 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 401,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 12.0,\n  \"errors\": [],\n  \"expression\": \"12 mm\",\n  \"name\": \"pitch_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 12.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 402,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "margin_mm",
+            "expression": "6 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 402,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 6.0,\n  \"errors\": [],\n  \"expression\": \"6 mm\",\n  \"name\": \"margin_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 6.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 403,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 403,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          30.0,\n          20.0,\n          2.0\n        ],\n        \"min\": [\n          -30.0,\n          -20.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sheet\",\n      \"volume_mm3\": 4347.6106578830695\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 4347.6106578830695\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 404,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Sheet"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 404,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Sheet\",\n  \"faces\": [\n    {\n      \"area\": 2400.0,\n      \"centroid\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        -16.055512754639892,\n        6.055512754639893,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2400.0,\n      \"centroid\": [\n        0.0,\n        0.0,\n        2.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:top\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        16.055512754639892,\n        -6.055512754639893,\n        2.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 80.0,\n      \"centroid\": [\n        -30.0,\n        0.0,\n        1.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        -30.0,\n        19.024984394500787,\n        1.0249843945007857\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 120.0,\n      \"centroid\": [\n        0.0,\n        20.0,\n        1.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        -0.0\n      ],\n      \"point\": [\n        29.01666203960727,\n        20.0,\n        1.0166620396072688\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 80.0,\n      \"centroid\": [\n        30.0,\n        0.0,\n        1.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        30.0,\n        -19.024984394500787,\n        1.0249843945007857\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 120.0,\n      \"centroid\": [\n        0.0,\n        -20.0,\n        1.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        -29.01666203960727,\n        -20.0,\n        1.0166620396072688\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 405,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Sheet"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 405,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [],\n  \"bends\": [],\n  \"blank_angle_deg\": 0.0,\n  \"blank_axes\": \"min_area\",\n  \"blank_size_mm\": [\n    60.0,\n    40.0\n  ],\n  \"body\": \"Sheet\",\n  \"cutout_shapes\": [],\n  \"cutouts\": [],\n  \"flat_size_mm\": [\n    60.0,\n    40.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline\": [\n    [\n      [\n        -30.0,\n        -20.0\n      ],\n      [\n        30.0,\n        -20.0\n      ],\n      [\n        30.0,\n        20.0\n      ],\n      [\n        -30.0,\n        20.0\n      ]\n    ]\n  ],\n  \"perforations\": [\n    {\n      \"count\": 8,\n      \"diameter\": 6.0,\n      \"feature\": 3,\n      \"margin\": 6.0,\n      \"open_area_mm2\": 226.1946710584651,\n      \"pattern\": \"square\",\n      \"pitch\": 12.0\n    }\n  ],\n  \"pockets\": [],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 406,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "margin_mm",
+            "expression": "5 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 406,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 5.0,\n  \"errors\": [],\n  \"expression\": \"5 mm\",\n  \"name\": \"margin_mm\",\n  \"recomputed\": 0,\n  \"restored\": 1,\n  \"value\": 5.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 407,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "pitch_mm",
+            "expression": "10 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 407,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 10.0,\n  \"errors\": [],\n  \"expression\": \"10 mm\",\n  \"name\": \"pitch_mm\",\n  \"recomputed\": 0,\n  \"restored\": 1,\n  \"value\": 10.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 408,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "diameter_mm",
+            "expression": "5 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 408,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 5.0,\n  \"errors\": [],\n  \"expression\": \"5 mm\",\n  \"name\": \"diameter_mm\",\n  \"recomputed\": 0,\n  \"restored\": 1,\n  \"value\": 5.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 409,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 409,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          30.0,\n          20.0,\n          2.0\n        ],\n        \"min\": [\n          -30.0,\n          -20.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sheet\",\n      \"volume_mm3\": 4210.951377451914\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 4210.951377451914\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 410,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Sheet"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 410,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Sheet\",\n  \"faces\": [\n    {\n      \"area\": 2400.0,\n      \"centroid\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        -16.055512754639892,\n        6.055512754639893,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2400.0,\n      \"centroid\": [\n        0.0,\n        0.0,\n        2.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F2:top\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        16.055512754639892,\n        -6.055512754639893,\n        2.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 80.0,\n      \"centroid\": [\n        -30.0,\n        0.0,\n        1.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        -30.0,\n        19.024984394500787,\n        1.0249843945007857\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 120.0,\n      \"centroid\": [\n        0.0,\n        20.0,\n        1.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        -0.0\n      ],\n      \"point\": [\n        29.01666203960727,\n        20.0,\n        1.0166620396072688\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 80.0,\n      \"centroid\": [\n        30.0,\n        0.0,\n        1.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        30.0,\n        -19.024984394500787,\n        1.0249843945007857\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 120.0,\n      \"centroid\": [\n        0.0,\n        -20.0,\n        1.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        -29.01666203960727,\n        -20.0,\n        1.0166620396072688\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 411,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sheet.flat_pattern",
+          "params": {
+            "body": "Sheet"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 411,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bend_zones\": [],\n  \"bends\": [],\n  \"blank_angle_deg\": 0.0,\n  \"blank_axes\": \"min_area\",\n  \"blank_size_mm\": [\n    60.0,\n    40.0\n  ],\n  \"body\": \"Sheet\",\n  \"cutout_shapes\": [],\n  \"cutouts\": [],\n  \"flat_size_mm\": [\n    60.0,\n    40.0,\n    2.0\n  ],\n  \"k_factor\": 0.5,\n  \"outline\": [\n    [\n      [\n        -30.0,\n        -20.0\n      ],\n      [\n        30.0,\n        -20.0\n      ],\n      [\n        30.0,\n        20.0\n      ],\n      [\n        -30.0,\n        20.0\n      ]\n    ]\n  ],\n  \"perforations\": [\n    {\n      \"count\": 15,\n      \"diameter\": 5.0,\n      \"feature\": 3,\n      \"margin\": 5.0,\n      \"open_area_mm2\": 294.5243112740431,\n      \"pattern\": \"square\",\n      \"pitch\": 10.0\n    }\n  ],\n  \"pockets\": [],\n  \"roll_lines\": [],\n  \"roll_table\": [],\n  \"rolls\": 0,\n  \"rule\": \"Sheet Rule\",\n  \"thickness\": 2.0,\n  \"unfolded\": false\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
