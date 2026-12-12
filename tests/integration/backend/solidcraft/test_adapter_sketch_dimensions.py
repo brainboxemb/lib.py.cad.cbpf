@@ -1214,3 +1214,158 @@ def test_point_on_circle_preserves_separate_centers(
     with native_session(output, command, "reopen-session.json") as backend:
         native_query(backend, "doc.open", {"path": str(path)})
         assert check(backend, identity, 12, 3) == ids
+
+
+@pytest.mark.verifies("VER-SKARC-EDIT", id="TEST-SKARC-POINT-ON-LINE")
+def test_point_on_moving_line(native_case, native_session, native_query):
+    """Given: A circle center held on a moving horizontal contour edge.
+    When: Change the contour height and independent circle radius.
+    Then: The center follows the exact edge and the reopened sketch retains both sizes.
+    """
+    output, command = native_case("related_point_on_line")
+    refs = tuple(SketchReferenceIR("curve", 0, i) for i in range(4))
+    center = SketchReferenceIR("center", 1)
+    origin = SketchReferenceIR("origin")
+    height = ParameterIR("height_mm", LiteralIR(12), "mm")
+    radius = ParameterIR("radius_mm", LiteralIR(2), "mm")
+    contour = ContourIR(
+        tuple(
+            ContourVertexIR(point, name)
+            for point, name in zip(
+                ((-10, 0), (10, 0), (10.2, 11), (-9.8, 11.2)),
+                ("a", "b", "c", "d"),
+                strict=True,
+            )
+        ),
+        tuple(LineSegmentIR(name) for name in ("bottom", "right", "top", "left")),
+    )
+    sketch = SketchIR(
+        "PointOnLine",
+        Plane.XY,
+        (contour, Circle2DIR(4, (0.3, 10.5))),
+        dimensions=SketchDimensionsIR(
+            (0, 1),
+            (
+                SketchReferenceIR("vertex", 0, 0),
+                SketchReferenceIR("vertex", 0, 1),
+            ),
+            (
+                SketchLengthDimensionIR(refs[1], "length", height),
+                SketchLengthDimensionIR(
+                    SketchReferenceIR("curve", 1), "radius", radius
+                ),
+            ),
+            (
+                SketchGeometricConstraintIR("vertical", (refs[1],)),
+                SketchGeometricConstraintIR("horizontal", (refs[2],)),
+                SketchGeometricConstraintIR("vertical", (refs[3],)),
+                SketchGeometricConstraintIR("vertical", (center, origin)),
+                SketchGeometricConstraintIR("point_on_curve", (center, refs[2])),
+            ),
+        ),
+    )
+    path = output / "model.sc"
+
+    def check(backend, identity, h, r):
+        bottom, right, top, left, circle = _solved(backend, native_query, identity)
+        points = ((-10, 0), (10, 0), (10, h), (-10, h), (-10, 0))
+        for curve, start, end in zip(
+            (bottom, right, top, left), points[:-1], points[1:], strict=True
+        ):
+            assert curve["start_at"] == pytest.approx(start, abs=1e-6)
+            assert curve["end_at"] == pytest.approx(end, abs=1e-6)
+        assert circle["center_at"] == pytest.approx((0, h), abs=1e-6)
+        assert circle["radius"] == pytest.approx(r)
+        return tuple(curve["id"] for curve in (bottom, right, top, left, circle))
+
+    with native_session(output, command) as backend:
+        (identity,) = backend.execute(ModelIR((sketch,))).created_sketches
+        ids = check(backend, identity, 12, 2)
+        for name, value in (("height_mm", 16), ("radius_mm", 3)):
+            result = native_query(
+                backend,
+                "parameters.change",
+                {"name": name, "expression": f"{value} mm"},
+            )
+            assert result["errors"] == []
+        assert check(backend, identity, 16, 3) == ids
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identity, 16, 3) == ids
+
+
+@pytest.mark.verifies("VER-SKARC-EDIT", id="TEST-SKARC-POINT-ON-ARC")
+def test_point_on_moving_arc(native_case, native_session, native_query):
+    """Given: A circle center held on the interior of a symmetric circular arc.
+    When: Change both independent radii and reopen the saved sketch.
+    Then: The point follows the arc rather than its chord, center or endpoint.
+    """
+    output, command = native_case("related_point_on_arc")
+    arc = SketchReferenceIR("curve", 0, 0)
+    center = SketchReferenceIR("center", 1)
+    radius = ParameterIR("arc_mm", LiteralIR(10), "mm")
+    other = ParameterIR("circle_mm", LiteralIR(2), "mm")
+    seed = ContourIR(
+        (ContourVertexIR((8, -6), "a"), ContourVertexIR((8, 6), "b")),
+        (ArcThroughSegmentIR("arc", (10, 0)), LineSegmentIR("chord")),
+    )
+    sketch = SketchIR(
+        "PointOnArc",
+        Plane.XY,
+        (seed, Circle2DIR(4, (9.5, 0.5))),
+        dimensions=SketchDimensionsIR(
+            (0, 1),
+            (SketchReferenceIR("center", 0, 0),),
+            (
+                SketchLengthDimensionIR(arc, "radius", radius),
+                SketchAngleDimensionIR(arc, "sweep", 90),
+                SketchLengthDimensionIR(
+                    SketchReferenceIR("curve", 1), "radius", other
+                ),
+            ),
+            (
+                SketchGeometricConstraintIR(
+                    "vertical",
+                    (
+                        SketchReferenceIR("vertex", 0, 0),
+                        SketchReferenceIR("vertex", 0, 1),
+                    ),
+                ),
+                SketchGeometricConstraintIR(
+                    "horizontal", (center, SketchReferenceIR("origin"))
+                ),
+                SketchGeometricConstraintIR("point_on_curve", (center, arc)),
+            ),
+        ),
+    )
+    path = output / "model.sc"
+
+    def check(backend, identity, r, small):
+        arc, chord, circle = _solved(backend, native_query, identity)
+        half = r / math.sqrt(2)
+        assert arc["center_at"] == pytest.approx((0, 0), abs=1e-6)
+        assert arc["start_at"] == pytest.approx((half, -half), abs=1e-6)
+        assert arc["end_at"] == pytest.approx((half, half), abs=1e-6)
+        assert arc["radius"] == pytest.approx(r)
+        assert chord["start_at"] == pytest.approx((half, half), abs=1e-6)
+        assert chord["end_at"] == pytest.approx((half, -half), abs=1e-6)
+        assert circle["center_at"] == pytest.approx((r, 0), abs=1e-6)
+        assert circle["radius"] == pytest.approx(small)
+        return arc["id"], chord["id"], circle["id"]
+
+    with native_session(output, command) as backend:
+        (identity,) = backend.execute(ModelIR((sketch,))).created_sketches
+        ids = check(backend, identity, 10, 2)
+        for name, value in (("arc_mm", 14), ("circle_mm", 3)):
+            result = native_query(
+                backend,
+                "parameters.change",
+                {"name": name, "expression": f"{value} mm"},
+            )
+            assert result["errors"] == []
+        assert check(backend, identity, 14, 3) == ids
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identity, 14, 3) == ids
