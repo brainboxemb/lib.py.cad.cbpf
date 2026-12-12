@@ -189,10 +189,10 @@ class SketchDimensionsIR:
         seen_constraints: set[tuple[str, frozenset[SketchReferenceIR]]] = set()
         for constraint in self.constraints:
             constraint.validate(sketch)
-            key = (constraint.kind, frozenset(constraint.operands))
-            if key in seen_constraints:
+            constraint_key = (constraint.kind, frozenset(constraint.operands))
+            if constraint_key in seen_constraints:
                 raise _invalid("Duplicate geometric constraint.")
-            seen_constraints.add(key)
+            seen_constraints.add(constraint_key)
         if (
             not isinstance(self.anchors, tuple)
             or (not self.anchors and not self.constraints)
