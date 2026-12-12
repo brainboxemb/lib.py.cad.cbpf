@@ -133,3 +133,72 @@ def test_shell_floor_query_observations(case, native_case, forge_session, native
         }
         (output / "floor-query.json").write_text(json.dumps(evidence, indent=2))
         print("FLOOR_QUERY_OBSERVATIONS", json.dumps(evidence))
+
+
+@pytest.mark.parametrize(
+    ("case", "point"),
+    [
+        ("interior", (10, 0, 2)),
+        ("vent_rim", (4, 0, 2)),
+        ("wall_edge", (28, 0, 2)),
+        ("wall_corner", (28, 18, 2)),
+    ],
+)
+@pytest.mark.parametrize("explicit", [False, True])
+def test_direct_boss_geometry(
+    case, point, explicit, native_case, forge_session, native_query
+):
+    """Given: The original floor and an entry proven to be on it.
+    When: Send plastic.boss directly, with omitted or upward direction.
+    Then: Record the actual feature result and independent geometry.
+          Do not turn observed boundary outcomes into a new contract.
+    """
+    output, command = native_case(f"direct_floor_boss_{case}_{explicit}")
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_model(_TRAY)
+        assert forge.execute(model).created_bodies == ("Tray",)
+        (before,) = forge.measure()
+        topology = native_query(backend, "model.faces", {"body": "Tray"})
+        reference = Face(model.objects[0], Faces.INNER_BOTTOM)
+        name = shell_face_name(reference, backend._solid_executor.topology.shell_faces)
+        (floor,) = shell_descendants(reference, "Tray", topology, name)
+        membership = native_query(
+            backend,
+            "inspect.classify_points",
+            {"body": "Tray", "points": [list(point)], "face": floor.name},
+        )
+        assert membership["results"] == [
+            {"class": "on", "face": floor.name, "normal": [0, 0, 1]}
+        ]
+        params = {
+            "body": "Tray", "position": list(point), "diameter": 6,
+            "height": 4, "hole_diameter": 2.5,
+        }
+        if explicit:
+            params["direction"] = [0, 0, 1]
+        row = _query_result(backend, native_query, "plastic.boss", params)
+        row.update(case=case, explicit_direction=explicit, before=asdict(before))
+        after = backend.measure()
+        row["after"] = [asdict(body) for body in after]
+        row["timeline"] = native_query(backend, "document.inspect", {})
+        if "result" in row:
+            assert len(after) == 1 and after[0].closed and after[0].name == "Tray"
+            row["added_mm3"] = after[0].volume_mm3 - before.volume_mm3
+            faces = native_query(backend, "model.faces", {"body": "Tray"})
+            row["boss_cylinders"] = [
+                face["cylinder"]
+                for face in faces["faces"]
+                if face.get("cylinder")
+                and any(
+                    math.isclose(face["cylinder"]["radius"], radius, abs_tol=1e-6)
+                    for radius in (3, 1.25)
+                )
+            ]
+            if case == "interior":
+                assert row["added_mm3"] == pytest.approx(
+                    math.pi * (9 - 1.25**2) * 4, rel=0, abs=1e-5
+                )
+        else:
+            assert after == (before,)
+        (output / "direct-boss.json").write_text(json.dumps(row, indent=2))
+        print("DIRECT_BOSS_OBSERVATION", json.dumps(row))
