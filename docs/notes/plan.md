@@ -5,21 +5,20 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current status — S138 accepted (2026-12-11)
+## Current status — S139 accepted (2026-12-12)
 
-S138 (#930, #931) is accepted on DEV at `ce6a2b6e`. Permanent
-qualification 48778459949 and Extended 48779268647 passed. The immutable
-`snapshot/step0138` at `7719327b` matches the accepted source tree.
-See [Change 0401](../dhf/changes/0401-s138-solidcraft-061.md) and the
-[final review](../dhf/history/reviews/step0138-solidcraft-061.md).
-Catalog acceptance and stable promotion remain independent. S139 is the
-active Draft feature-pattern candidate (#939, #941, [Change 0404](../dhf/changes/0404-feature-pattern-recovery.md)).
-The prior full primary run 48809362247 passed; the grouped eligibility
-repair needs new qualification. Review candidate API additions, complete
-Ready qualification, owner integration, permanent evidence and immutable
-archive before starting dependent modeling work. All four omission modes
-are required for S139; one-dimensional omission qualification is pending. S140–S141 remain proposals. The previous API
-documentation priority remains recorded below.
+S139 (#939, #941, [Change 0404](../dhf/changes/0404-feature-pattern-recovery.md))
+is accepted at `fe15634f`; permanent primary publication in run
+48836088010 and Extended 48837197693 passed. Archive retry succeeded;
+`snapshot/step0139` at `242fa0f5` matches the accepted source tree.
+The subsequent evidence size correction #943 is integrated at
+`eaea743c`; permanent 48839469418 and Extended 48840364877 passed.
+
+Maintainer decision 2026-12-12: insert independent Text2D extrusion
+as S140 (#944). Move the previously proposed edge-modifier and
+consumer-verification steps to S141 and S142 respectively. Preserve their
+scope and existing dependencies. Catalog changes and infrastructure work
+remain separate.
 
 ## Previous API documentation priority (2026-12-09)
 
@@ -114,9 +113,10 @@ Writing and acceptance rules: [API writing standard](../dhf/architecture/documen
 | S137 | Positioned sketch revolution (#840) | Accepted #898 at `5d128adc`; permanent primary evidence `5485490b` passed (227.0 s, SolidCraft phase 151.2 s); `snapshot/step0137` at `a85f37be` matches the accepted source tree. [Change 0397](../dhf/changes/0397-s137-positioned-sketch-revolve.md). Catalog consumer acceptance independent. |
 | Deferred | Feature patterns | Qualify individual modifiers, then dependent operation sets if supported; retain existing cases. |
 | S138 | SolidCraft 0.61.0 compatibility (#930) | Accepted #931 at `ce6a2b6e`; permanent 48778459949 and Extended 48779268647 passed; exact snapshot `7719327b` verified. [Review](../dhf/history/reviews/step0138-solidcraft-061.md). Catalog acceptance separate. |
-| S139 (Draft) | Feature patterns and named hole-rim selection (#939) | #941; Change 0404. Exact groups, immediate modifiers and all four omission modes; complete qualification before integration. General cut/join lineage remains deferred. |
-| S140 (proposed) | Edge modifiers and composition | Verify connected groups, operation identity, replay and performance where grouping is required. |
-| S141 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |
+| S139 | Feature patterns and named hole-rim selection (#939) | Accepted #941 at fe15634f; primary publication, Extended and exact snapshot verified. |
+| S140 | Standalone Text2D extrusion (#944) | Approved next step; Change 0406. Independent lettering, preserved counters and saved parameter edits. |
+| S141 (proposed) | Edge modifiers and composition | Verify connected groups, operation identity, replay and performance where grouping is required. |
+| S142 (proposed) | Integrated consumer verification | Simple MFT, Flex Bench Dog and existing pattern/attachment regression models. Catalog adoption separate. |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |
