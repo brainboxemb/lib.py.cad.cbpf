@@ -12,7 +12,11 @@ from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, ContourIR, LineSegmentIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.sketch_reference import SketchReferenceIR, resolve_sketch_reference
+from cbpf.ir.sketch_reference import (
+    SketchReferenceIR,
+    endpoint_reference,
+    resolve_sketch_reference,
+)
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
 
@@ -112,7 +116,14 @@ class SketchGeometricConstraintIR:
     """One explicit geometric relationship between authored references."""
 
     kind: Literal[
-        "horizontal", "vertical", "coincident", "parallel", "perpendicular", "equal"
+        "horizontal",
+        "vertical",
+        "coincident",
+        "parallel",
+        "perpendicular",
+        "equal",
+        "tangent",
+        "point_on_curve",
     ]
     operands: tuple[SketchReferenceIR, ...]
 
@@ -125,6 +136,8 @@ class SketchGeometricConstraintIR:
             "parallel",
             "perpendicular",
             "equal",
+            "tangent",
+            "point_on_curve",
         ):
             raise _invalid("Unknown geometric constraint kind.")
         counts = (1, 2) if self.kind in ("horizontal", "vertical") else (2,)
@@ -164,6 +177,15 @@ class SketchGeometricConstraintIR:
             valid = roles == ["point", "point"]
         elif self.kind in ("parallel", "perpendicular"):
             valid = roles == ["line", "line"]
+        elif self.kind == "point_on_curve":
+            valid = roles in (["point", "line"], ["point", "round"])
+        elif self.kind == "tangent":
+            valid = roles in (
+                ["line", "round"], ["round", "line"], ["round", "round"]
+            )
+            if valid:
+                a, b = self.operands
+                valid = _connected_curves(sketch, a, b)
         else:
             valid = roles in (["line", "line"], ["round", "round"])
         if not valid:
@@ -297,6 +319,18 @@ class SketchDimensionsIR:
                 constraint.to_dict() for constraint in self.constraints
             ]
         return result
+
+
+def _connected_curves(
+    sketch: SketchIR, a: SketchReferenceIR, b: SketchReferenceIR
+) -> bool:
+    """Require one exact shared authored joint, not coincident seed coordinates."""
+    source = resolve_sketch_reference(sketch, a)
+    if a.entity != b.entity or not isinstance(source, (ContourIR, OpenChainIR)):
+        return False
+    first = {endpoint_reference(sketch, a, end=end) for end in (False, True)}
+    second = {endpoint_reference(sketch, b, end=end) for end in (False, True)}
+    return len(first & second) == 1
 
 
 def _curve(target: SketchReferenceIR) -> None:

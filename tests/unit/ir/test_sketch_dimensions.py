@@ -437,3 +437,34 @@ def test_duplicate_coordinate_axis():
                 ),
             ),
         )
+
+
+@pytest.mark.parametrize(
+    "kind,operands",
+    [
+        ("tangent", (SketchReferenceIR("curve", 0), SketchReferenceIR("curve", 1))),
+        (
+            "point_on_curve",
+            (SketchReferenceIR("curve", 0), SketchReferenceIR("curve", 1)),
+        ),
+        (
+            "point_on_curve",
+            (SketchReferenceIR("center", 0), SketchReferenceIR("center", 1)),
+        ),
+    ],
+)
+@pytest.mark.verifies("VER-SKARC-INVALID", id="TEST-SKARC-OPERANDS")
+def test_arc_relationship_invalid_operands(kind, operands):
+    """Given: Disconnected round curves or an invalid point/curve pair.
+    When: Validate the bounded connected relationship contract.
+    Then: Refuse it instead of inferring a different relationship.
+    """
+    with pytest.raises(ForgeError, match="Incompatible"):
+        SketchIR(
+            "Circles",
+            Plane.XY,
+            (Circle2DIR(10), Circle2DIR(10, (30, 0))),
+            dimensions=SketchDimensionsIR(
+                (0, 1), (), (), (SketchGeometricConstraintIR(kind, operands),)
+            ),
+        )

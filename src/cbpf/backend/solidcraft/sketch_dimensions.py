@@ -221,6 +221,30 @@ def verify_dimension(
     return name
 
 
+def verify_arc_constraint_types(
+    expected: dict[str, str], inspected: dict[str, Any]
+) -> None:
+    """Distinguish point-on-curve from point coincidence in saved evidence."""
+    required = {
+        identity: kind
+        for identity, kind in expected.items()
+        if kind in ("tangent", "point_on_curve")
+    }
+    if not required:
+        return
+    constraints = inspected.get("constraints")
+    if not isinstance(constraints, list):
+        raise _invalid("Missing observed arc constraint inventory.")
+    for identity, kind in required.items():
+        matches = [
+            item
+            for item in constraints
+            if isinstance(item, dict) and item.get("id") == identity
+        ]
+        if len(matches) != 1 or matches[0].get("type") != kind:
+            raise _invalid("Observed arc constraint differs from authored kind.")
+
+
 def verify_coordinate_positions(
     dimensions: tuple[SketchDimensionIR, ...],
     commands: tuple[BoundDimensionCommand, ...],

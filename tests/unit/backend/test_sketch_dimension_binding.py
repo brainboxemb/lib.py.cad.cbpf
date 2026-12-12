@@ -9,6 +9,7 @@ from cbpf.backend.solidcraft.sketch_dimensions import (
     bind_dimensions,
     bind_seed_topology,
     observe_arc_order,
+    verify_arc_constraint_types,
     verify_constraint,
     verify_coordinate_positions,
     verify_dimension,
@@ -439,3 +440,36 @@ def test_coordinate_binding_uses_authored_arc_endpoint_order():
     )
     _, commands = bind_dimensions(sketch, [["arcID", "lineID"]], {"arcID"})
     assert commands[0].to_dict()["params"]["entities"] == ["origin", "arcID.end"]
+
+
+@pytest.mark.verifies("VER-SKARC-BIND", id="TEST-SKARC-POINT-CURVE")
+def test_point_on_curve_preserves_typed_intent():
+    """Given: A center explicitly held on another round curve.
+    When: Bind the command and inspect the new constraint.
+    Then: Use exact operands and refuse ordinary point coincidence evidence.
+    """
+    sketch = _circles()
+    relations = replace(
+        sketch.dimensions,
+        constraints=(
+            SketchGeometricConstraintIR(
+                "point_on_curve",
+                (SketchReferenceIR("center", 1), SketchReferenceIR("curve", 0)),
+            ),
+        ),
+    )
+    sketch = replace(sketch, dimensions=relations)
+    (command,) = bind_constraints(sketch, [["a"], ["b"]])
+    assert command.to_dict() == {
+        "command": "sketch.constraint.coincident",
+        "params": {"a": "b.center", "b": "a", "if_redundant": "refuse"},
+    }
+    verify_arc_constraint_types(
+        {"k9": "point_on_curve"},
+        {"constraints": [{"id": "k9", "type": "point_on_curve"}]},
+    )
+    with pytest.raises(ForgeError, match="differs"):
+        verify_arc_constraint_types(
+            {"k9": "point_on_curve"},
+            {"constraints": [{"id": "k9", "type": "coincident"}]},
+        )

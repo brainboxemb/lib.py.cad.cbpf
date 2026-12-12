@@ -29,6 +29,7 @@ from cbpf.backend.solidcraft.sketch_dimensions import (
     bind_dimensions,
     bind_seed_topology,
     observe_arc_order,
+    verify_arc_constraint_types,
     verify_constraint,
     verify_coordinate_positions,
     verify_dimension,
@@ -244,14 +245,17 @@ class SketchExecutor:
                 anchored = self._context.execute(anchors)
                 if anchored.get("sketch", {}).get("solved") is not True:
                     raise invalid_response("Authored sketch anchors did not solve.")
-            constraint_ids: set[str] = set()
-            for bound_constraint in bind_constraints(sketch, boundaries, reversed_arcs):
+            constraint_ids: dict[str, str] = {}
+            bound_constraints = bind_constraints(sketch, boundaries, reversed_arcs)
+            for authored, bound_constraint in zip(
+                sketch.dimensions.constraints, bound_constraints, strict=True
+            ):
                 constraint_id = verify_constraint(
                     self._context.execute(bound_constraint)
                 )
                 if constraint_id in constraint_ids:
                     raise invalid_response("Reused geometric constraint identity.")
-                constraint_ids.add(constraint_id)
+                constraint_ids[constraint_id] = authored.kind
             dimension_names: set[str] = set()
             for dimension, bound_dimension in zip(
                 sketch.dimensions.dimensions, dimensions, strict=True
@@ -292,6 +296,7 @@ class SketchExecutor:
             ):
                 raise invalid_response("Related sketch must be fully constrained.")
             if sketch.dimensions is not None:
+                verify_arc_constraint_types(constraint_ids, inspected)
                 verify_coordinate_positions(
                     sketch.dimensions.dimensions, dimensions, inspected
                 )

@@ -77,3 +77,21 @@ verifications:
     method: Measure line coordinates and the closed revolved crown after edits and reopen.
     criteria:
       - Independent coordinates, dimensions, curve identities and solid volume agree.
+  - id: VER-SKARC-INVALID
+    verifies: [SPEC-SKARC-INVALID]
+    owner: unit.ir
+    method: Construct unsupported arc relationship operands.
+    criteria:
+      - Invalid operand roles and disconnected tangent pairs are refused.
+  - id: VER-SKARC-BIND
+    verifies: [SPEC-SKARC-BIND]
+    owner: unit.backend
+    method: Bind point-on-curve and verify exact constraint type evidence.
+    criteria:
+      - Point coincidence cannot substitute for point-on-curve.
+  - id: VER-SKARC-EDIT
+    verifies: [SPEC-SKARC-EDIT]
+    owner: integration.backend
+    method: Measure connected tangent arcs and point-on-curve geometry after edits.
+    criteria:
+      - Shared points, tangent direction, independent dimensions and identities agree.

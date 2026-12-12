@@ -390,8 +390,9 @@ class SketchPairConstraintCommand(Command):
 
     def to_dict(self) -> dict[str, object]:
         """Return the explicit SolidCraft relationship command."""
+        kind = "coincident" if self.kind == "point_on_curve" else self.kind
         return {
-            "command": f"sketch.constraint.{self.kind}",
+            "command": f"sketch.constraint.{kind}",
             "params": {"a": self.a, "b": self.b, "if_redundant": "refuse"},
         }
 
