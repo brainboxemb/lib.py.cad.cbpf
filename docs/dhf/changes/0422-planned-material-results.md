@@ -42,4 +42,19 @@ establish generic set consumption or disjoint join policy.
    internal implementation scope and explicit unchanged public behavior.
    Do not start a dependent step until the accepted snapshot is verified.
 
-Status: implementation in progress.
+## Draft feedback
+
+Run 49029087656 at 12d649da passed lint, format, types, all seven
+architecture tests, active API, composition and test contracts, and
+1719 unit tests (eight additional role cases). Exact existing plan,
+response and ledger tests passed. Four explicit same-layer command
+imports were recorded in the existing plan-file allowlist; no broad
+allowance or layering change.
+
+Earlier draft requests: 49028769746 was refused because library_tests
+is only available with the backend layer; 49028836425 reported one
+formatting difference in the new test; 49028937943 reported the four
+new command imports. Corrected the request, formatting and exact
+allowlist only. No product assertion was relaxed.
+
+Status: source checks passed; full Ready and permanent evidence pending.
