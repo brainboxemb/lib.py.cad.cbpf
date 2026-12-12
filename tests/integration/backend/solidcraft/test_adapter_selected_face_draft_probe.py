@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ExtrudeIR, ModelIR, ShapeIR
 from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
 from cbpf.shared.geometry import Plane
 
@@ -133,3 +133,153 @@ def test_selected_face_draft(
             backend.save(edited)
             native_query(backend, "doc.open", {"path": str(edited)})
             verify(backend, angle)
+
+
+@pytest.mark.parametrize("operation", ["cut", "join"])
+def test_drafted_tool_repeat(
+    operation, native_case, native_session, native_query
+):
+    """Given: A stock and independent drafted dovetail tool.
+    When: Combine the tool, repeat the observed Combine, and mirror the cut row.
+    Then: Every station matches independent volume and side-section checks,
+          including edits to the original draft and repeat quantity.
+    """
+    output, command = native_case(f"drafted_tool_{operation}")
+    path = output / "model.sc"
+    cut = operation == "cut"
+    z0, z1 = (4, 14) if cut else (11, 17)
+    slope = -0.1
+    center = -15
+    lower, upper = 4, 4 + slope * (z1 - z0)
+    points = (
+        (center - lower, z0),
+        (center + lower, z0),
+        (center + upper, z1),
+        (center - upper, z1),
+    )
+    section = SketchIR(
+        "Dovetail", Plane.YZ,
+        (
+            ContourIR(
+                tuple(ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)),
+                tuple(LineSegmentIR(f"s{i}") for i in range(4)),
+            ),
+        ),
+        offset=2,
+    )
+    stock = ShapeIR(BoxIR(44, 60, 12), position=(0, 0, 6), name="Stock")
+    tool = ShapeIR(ExtrudeIR(section, 20), name="Tool")
+    base_volume = 44 * 60 * 12
+
+    def verify(backend, angle, count, mirrored=False):
+        (body,) = backend.measure()
+        assert body.name == "Stock" and body.closed
+        low, high = (4, 12) if cut else (12, 17)
+        height = high - low
+        half = 4 + slope * (low - z0)
+        factor = math.sqrt(1 + slope**2) * math.tan(math.radians(angle))
+        volume = 20 * (2 * half * height + slope * height**2)
+        volume -= height * 400 * factor
+        expected = base_volume + (-1 if cut else 1) * count * volume
+        if mirrored:
+            expected -= count * volume
+        assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
+        z = (low + high) / 2
+        samples = [
+            (x_sign, x, center + station * 15, sign)
+            for x_sign in ((1, -1) if mirrored else (1,))
+            for x in (4, 12, 20)
+            for station in range(count)
+            for sign in (-1, 1)
+        ]
+        rays = [
+            {
+                "origin": [x_sign * x, y if cut else y + sign * 7, z],
+                "dir": [0, sign if cut else -sign, 0],
+            }
+            for x_sign, x, y, sign in samples
+        ]
+        hits = native_query(
+            backend, "view.pick", {"bodies": ["Stock"], "clouds": False, "rays": rays}
+        )["hits"]
+        assert len(hits) == len(samples)
+        for hit, (x_sign, x, y, sign) in zip(hits, samples, strict=True):
+            half = 4 + slope * (z - z0) - (x - 2) * factor
+            assert hit["point"] == pytest.approx(
+                [x_sign * x, y + sign * half, z], abs=1e-5
+            )
+        print("DRAFT_REPEAT", operation, angle, count, mirrored, expected)
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(ModelIR((stock, tool)))
+        for name, expression, unit in (
+            ("draft_deg", "3 deg", "deg"),
+            ("repeat_count", 3, ""),
+        ):
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": name, "expression": expression, "unit": unit},
+            )
+        z = (z0 + z1) / 2
+        native_query(
+            backend,
+            "solid.draft",
+            {
+                "body": "Tool",
+                "faces": [[12, center + sign * (4 + slope * (z - z0)), z]
+                          for sign in (-1, 1)],
+                "angle": "draft_deg",
+                "neutral": {"origin": [2, 0, 0], "normal": [1, 0, 0]},
+            },
+        )
+        applied = native_query(
+            backend,
+            "solid.combine",
+            {
+                "target": "Stock", "tools": ["Tool"],
+                "operation": operation, "keep_tools": False,
+            },
+        )
+        assert applied["removed_bodies"] == ["Tool"]
+        assert applied["changed_bodies"] == ["Stock"]
+        verify(backend, 3, 1)
+        repeat = native_query(
+            backend,
+            "solid.pattern.rectangular",
+            {
+                "features": [applied["name"]],
+                "count1": "repeat_count",
+                "spacing1": 15,
+                "dir1": [0, 1, 0],
+                "alignment": "right",
+                "reversed": False,
+            },
+        )
+        verify(backend, 3, 3)
+        if cut:
+            native_query(
+                backend, "solid.mirror",
+                {"features": [applied["name"], repeat["name"]], "plane": "YZ"},
+            )
+            verify(backend, 3, 3, mirrored=True)
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        verify(backend, 3, 3, mirrored=cut)
+        for name, expression, angle, count in (
+            ("repeat_count", 2, 3, 2),
+            ("draft_deg", "-3 deg", -3, 2),
+            ("repeat_count", 3, -3, 3),
+            ("draft_deg", "3 deg", 3, 3),
+        ):
+            reply = native_query(
+                backend,
+                "parameters.change",
+                {"name": name, "expression": expression},
+            )
+            assert reply["errors"] == []
+            verify(backend, angle, count, mirrored=cut)
+            backend.save(path)
+            native_query(backend, "doc.open", {"path": str(path)})
+            verify(backend, angle, count, mirrored=cut)
