@@ -13,7 +13,7 @@ from cbpf.ir.primitives2d.contour import (
     ContourVertexIR,
     LineSegmentIR,
 )
-from cbpf.ir.primitives2d.open_chain import OpenChainIR
+from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_dimensions import (
@@ -555,3 +555,74 @@ def test_tangent_requires_adjacent_arc_and_curve(pair):
                 (0,), (), (), (SketchGeometricConstraintIR("tangent", refs),)
             ),
         )
+
+
+@pytest.mark.verifies("VER-SKPATH-INTENT", id="TEST-SKPATH-RELATED-OPEN")
+def test_related_open_arc_intent():
+    """Given: A line followed by a three-point arc with independent dimensions.
+    When: Construct the related sketch.
+    Then: Preserve the shared arc wire form and exact open owner.
+    """
+    chain = OpenChainIR(
+        ((0, 0), (10, 0), (15, 5)),
+        (LineSegmentIR("lead"), ArcThroughSegmentIR("arc", (13, 1))),
+    )
+    arc = SketchReferenceIR("curve", member=1)
+    relation = SketchDimensionsIR(
+        (None,),
+        (SketchReferenceIR("vertex", member=0),),
+        (SketchLengthDimensionIR(arc, "radius", 5),),
+    )
+    sketch = SketchIR("OpenArc", Plane.XY, (), open_chain=chain, dimensions=relation)
+    assert sketch.to_dict()["open_chain"] == {
+        "type": "open_chain",
+        "points": [[0, 0], [10, 0], [15, 5]],
+        "segments": [
+            {"type": "line", "name": "lead"},
+            {"type": "arc_three_point", "name": "arc", "through": [13, 1]},
+        ],
+    }
+    with pytest.raises(ForgeError, match="explicit related seeds"):
+        SketchIR("Unqualified", Plane.XY, (), open_chain=chain)
+
+
+@pytest.mark.parametrize("through", [(10, 0), (15, 5), (12, 2)])
+@pytest.mark.verifies("VER-SKPATH-INTENT", id="TEST-SKPATH-INVALID-ARC")
+def test_open_and_closed_three_point_validity(through):
+    """Given: An invalid through point.
+    When: Construct either path topology.
+    Then: The common validity rules refuse the same arc.
+    """
+    arc = ArcThroughSegmentIR("arc", through)
+    with pytest.raises(ForgeError, match="Arc"):
+        OpenChainIR(((10, 0), (15, 5)), (arc,))
+    with pytest.raises(ForgeError, match="Arc"):
+        ContourIR(
+            (ContourVertexIR((10, 0), "a"), ContourVertexIR((15, 5), "b")),
+            (arc, LineSegmentIR("chord")),
+        )
+
+
+@pytest.mark.verifies("VER-SKPATH-INTENT", id="TEST-SKPATH-SEED-REJECT")
+def test_open_arc_seed_boundaries():
+    """Given: A symbolic through point or legacy fixed-endpoint tangent arc.
+    When: Declare the chain as related seed geometry.
+    Then: Neither is silently converted to a numeric three-point seed.
+    """
+    points = ((0, 0), (10, 0), (15, 5))
+    relation = SketchDimensionsIR(
+        (None,),
+        (SketchReferenceIR("vertex", member=0),),
+        (SketchLengthDimensionIR(SketchReferenceIR("curve", member=0), "length", 10),),
+    )
+    for segment, message in (
+        (ArcThroughSegmentIR("arc", (ParameterIR("x", LiteralIR(13)), 1)), "Symbolic"),
+        (TangentArcSegmentIR("arc"), "three-point arc seeds"),
+    ):
+        chain = OpenChainIR(points, (LineSegmentIR("lead"), segment))
+        with pytest.raises(ForgeError, match=message):
+            SketchIR("Rejected", Plane.XY, (), open_chain=chain, dimensions=relation)
+    legacy = OpenChainIR(points, (LineSegmentIR("lead"), TangentArcSegmentIR("arc")))
+    assert SketchIR("Legacy", Plane.XY, (), open_chain=legacy).to_dict()[
+        "open_chain"
+    ]["segments"][1] == {"type": "arc_tangent", "name": "arc"}

@@ -1393,3 +1393,73 @@ def test_point_on_moving_arc(native_case, native_session, native_query):
     with native_session(output, command, "reopen-session.json") as backend:
         native_query(backend, "doc.open", {"path": str(path)})
         assert check(backend, identity, 14, 3) == ids
+
+
+@pytest.mark.verifies("VER-SKPATH-EDIT", id="TEST-SKPATH-OPEN-EDIT")
+@pytest.mark.parametrize("orientation", [1, -1])
+def test_open_tangent_arc_edits(orientation, native_case, native_session, native_query):
+    """Given: An open line and arc with a fixed start and exact tangent joint.
+    When: Edit independent length, radius and signed sweep and reopen.
+    Then: Preserve the analytic endpoints, center, curve identity and open topology.
+    """
+    output, command = native_case(f"related_open_arc_{orientation}")
+    line, arc = (SketchReferenceIR("curve", member=i) for i in range(2))
+    sketch = SketchIR(
+        "OpenArc",
+        Plane.XY,
+        (),
+        open_chain=OpenChainIR(
+            ((0, 0), (10, 0), (15, orientation * 5)),
+            (LineSegmentIR("lead"), ArcThroughSegmentIR("arc", (13.5, orientation * 1.5))),
+        ),
+        dimensions=SketchDimensionsIR(
+            (None,),
+            (SketchReferenceIR("vertex", member=0),),
+            (
+                SketchLengthDimensionIR(line, "length", ParameterIR("length_mm", LiteralIR(10), "mm")),
+                SketchLengthDimensionIR(arc, "radius", ParameterIR("radius_mm", LiteralIR(5), "mm")),
+                SketchAngleDimensionIR(arc, "sweep", ParameterIR("sweep_deg", LiteralIR(orientation * 90), "deg")),
+            ),
+            (
+                SketchGeometricConstraintIR("horizontal", (line,)),
+                SketchGeometricConstraintIR("tangent", (line, arc)),
+            ),
+        ),
+    )
+    path = output / "model.sc"
+
+    def check(backend, identity, length, radius, sweep):
+        curves = _solved(backend, native_query, identity)
+        assert len(curves) == 2
+        (line,) = [curve for curve in curves if curve["type"] == "line"]
+        (arc,) = [curve for curve in curves if curve["type"] == "arc"]
+        joint = (length, 0)
+        theta = math.radians(sweep)
+        end = (
+            length + radius * math.sin(theta),
+            orientation * radius * (1 - math.cos(theta)),
+        )
+        assert line["start_at"] == pytest.approx((0, 0), abs=1e-6)
+        assert line["end_at"] == pytest.approx(joint, abs=1e-6)
+        assert arc["center_at"] == pytest.approx((length, orientation * radius), abs=1e-6)
+        assert arc["radius"] == pytest.approx(radius)
+        start, finish = (joint, end) if orientation > 0 else (end, joint)
+        assert arc["start_at"] == pytest.approx(start, abs=1e-6)
+        assert arc["end_at"] == pytest.approx(finish, abs=1e-6)
+        assert backend.measure() == ()
+        return line["id"], arc["id"]
+
+    with native_session(output, command) as backend:
+        (identity,) = backend.execute(ModelIR((sketch,))).created_sketches
+        identities = check(backend, identity, 10, 5, 90)
+        for name, value in (
+            ("length_mm", "12 mm"),
+            ("radius_mm", "7 mm"),
+            ("sweep_deg", f"{orientation * 120} deg"),
+        ):
+            assert native_query(backend, "parameters.change", {"name": name, "expression": value})["errors"] == []
+        assert check(backend, identity, 12, 7, 120) == identities
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identity, 12, 7, 120) == identities

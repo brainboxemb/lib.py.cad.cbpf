@@ -519,3 +519,34 @@ def test_tangent_requires_observed_curve_pair():
             {"k7": command},
             {**inspected, "curves": [*inspected["curves"], {"id": "arc"}]},
         )
+
+
+@pytest.mark.verifies("VER-SKPATH-BIND", id="TEST-SKPATH-OPEN-BIND")
+def test_open_arc_observed_continuation():
+    """Given: A mixed open path containing a reversed observed arc.
+    When: Bind the adjacent drawing commands.
+    Then: Join only the actual shared endpoint; never close the path.
+    """
+    chain = OpenChainIR(
+        ((0, 0), (10, 0), (15, -5), (15, -15)),
+        (
+            LineSegmentIR("lead"),
+            ArcThroughSegmentIR("arc", (13, -1)),
+            LineSegmentIR("tail"),
+        ),
+    )
+    sketch = SketchIR(
+        "OpenArc", Plane.XY, (), open_chain=chain,
+        dimensions=SketchDimensionsIR(
+            (None,), (SketchReferenceIR("vertex", member=0),),
+            (SketchLengthDimensionIR(SketchReferenceIR("curve", member=1), "radius", 5),),
+        ),
+    )
+    _, first, arc, tail, _ = SketchTranslator().translate(sketch)
+    assert first.to_dict()["params"]["connect"] is False
+    bound = bind_seed_topology(sketch, arc, [["first"]])
+    assert bound.to_dict()["params"]["start"] == "first.end"
+    assert bound.to_dict()["params"]["end"] == [15, -5]
+    assert bound.to_dict()["params"]["connect"] is False
+    bound = bind_seed_topology(sketch, tail, [["first", "arc"]], {"arc"})
+    assert bound.to_dict()["params"]["points"] == ["arc.start", [15, -15]]
