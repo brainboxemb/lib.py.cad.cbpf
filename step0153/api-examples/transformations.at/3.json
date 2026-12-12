@@ -1,0 +1,82 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "body_move",
+        "source": {
+          "geometry": {
+            "type": "boolean",
+            "operation": "join",
+            "left": {
+              "geometry": {
+                "type": "box",
+                "length": 30.0,
+                "width": 30.0,
+                "height": 5.0
+              },
+              "position": [
+                0.0,
+                0.0,
+                -2.5
+              ],
+              "anchor": "bottom"
+            },
+            "right": {
+              "geometry": {
+                "type": "boolean",
+                "operation": "join",
+                "left": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 20.0,
+                    "width": 20.0,
+                    "height": 8.0
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    6.5
+                  ]
+                },
+                "right": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 10.0,
+                    "width": 10.0,
+                    "height": 5.0
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    13.0
+                  ]
+                }
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "offset": [
+          12.0,
+          0.0,
+          22.5
+        ]
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
