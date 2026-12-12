@@ -1910,8 +1910,8 @@ def test_two_projected_members_drive_one_center(
             assert curve["type"] == "line"
             assert curve["start_at"] == pytest.approx(corners[i], abs=1e-6)
             assert curve["end_at"] == pytest.approx(corners[(i + 1) % 4], abs=1e-6)
-        source_inspected = native_query(backend, "sketch.inspect", {"sketch": source_id})
-        (source_profile,) = source_inspected["profiles"]
+        source_info = native_query(backend, "sketch.inspect", {"sketch": source_id})
+        (source_profile,) = source_info["profiles"]
         assert set(source_profile["curves"]) == {c["id"] for c in source_curves}
         assert not source_profile.get("holes")
 
