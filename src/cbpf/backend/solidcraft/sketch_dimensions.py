@@ -5,10 +5,12 @@ from dataclasses import replace
 from typing import Any
 
 from cbpf.backend.solidcraft.commands.sketch import (
+    SketchAlignmentCommand,
     SketchArcCommand,
     SketchDimensionCommand,
     SketchEntityCommand,
     SketchFixPointsCommand,
+    SketchPairConstraintCommand,
     SketchPolylineCommand,
 )
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
@@ -116,6 +118,64 @@ def bind_dimensions(
     )
 
 
+def bind_constraints(
+    sketch: SketchIR,
+    boundaries: list[list[str]],
+    reversed_arcs: set[str] | None = None,
+) -> tuple[SketchAlignmentCommand | SketchPairConstraintCommand, ...]:
+    """Bind geometric operands after the observed boundary inventory is validated."""
+    if sketch.dimensions is None:
+        raise _invalid("Expected authored sketch relationships.")
+    commands: list[SketchAlignmentCommand | SketchPairConstraintCommand] = []
+    for constraint in sketch.dimensions.constraints:
+        refs = tuple(
+            _bind(sketch, ref, boundaries, reversed_arcs or set())
+            for ref in constraint.operands
+        )
+        if len(set(refs)) != len(refs):
+            raise _invalid("Repeated observed constraint operand.")
+        if constraint.kind in ("horizontal", "vertical"):
+            if len(refs) == 1:
+                commands.append(
+                    SketchAlignmentCommand(
+                        constraint.kind, line=refs[0], refuse_redundant=True
+                    )
+                )
+            else:
+                commands.append(
+                    SketchAlignmentCommand(
+                        constraint.kind,
+                        points=(refs[0], refs[1]),
+                        refuse_redundant=True,
+                    )
+                )
+        else:
+            commands.append(
+                SketchPairConstraintCommand(constraint.kind, refs[0], refs[1])
+            )
+    return tuple(commands)
+
+
+def verify_constraint(result: dict[str, Any]) -> str:
+    """Require a newly added explicit geometric constraint and a valid solve."""
+    identity = result.get("constraint")
+    solve = result.get("sketch")
+    if (
+        not isinstance(identity, str)
+        or not identity
+        or result.get("redundant", False) is not False
+        or result.get("existing", False) is not False
+        or "point" in result
+        or "constraints" in result
+        or not isinstance(solve, dict)
+        or solve.get("solved") is not True
+        or type(solve.get("dof")) is not int
+        or solve["dof"] < 0
+    ):
+        raise _invalid("Invalid new geometric constraint or solve evidence.")
+    return identity
+
+
 def verify_dimension(
     dimension: SketchDimensionIR,
     command: SketchDimensionCommand,
@@ -187,6 +247,8 @@ def _bind(
     reversed_arcs: set[str],
 ) -> str:
     source = resolve_sketch_reference(sketch, ref)
+    if ref.kind == "origin":
+        return "origin"
     boundary = boundaries[0 if ref.entity is None else ref.entity]
     member = ref.member
     if ref.kind == "vertex":
