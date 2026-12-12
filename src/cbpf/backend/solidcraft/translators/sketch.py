@@ -1,9 +1,12 @@
 """Compose native commands for a standalone sketch."""
 
+from dataclasses import replace
 from typing import Any
 
 from cbpf.backend.solidcraft.commands import Command
 from cbpf.backend.solidcraft.commands.sketch import (
+    SketchArcCommand,
+    SketchCircleCommand,
     SketchCreateCommand,
     SketchFinishCommand,
     SketchPolylineCommand,
@@ -160,6 +163,15 @@ class SketchTranslator:
                 commands.extend(entity_commands)
             else:
                 commands.append(entity_commands)
+        if sketch.dimensions is not None:
+            commands = [
+                replace(command, infer=False, connect=False)
+                if isinstance(command, SketchPolylineCommand)
+                else replace(command, connect=False)
+                if isinstance(command, (SketchArcCommand, SketchCircleCommand))
+                else command
+                for command in commands
+            ]
         commands.extend(translate_pattern(pattern) for pattern in sketch.patterns)
         commands.append(SketchFinishCommand())
         return commands
