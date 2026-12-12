@@ -2,7 +2,7 @@
 
 Pinned CBPF source `e13ef0d45088fe1edb238e3d8f03b99a656af1f3`, issue #947. Inventory exact quoted registry-ID references in all 92 Python files under `src/cbpf/backend/solidcraft/`. Each command is recorded once per file with its first source line. A reference can occur in a command serializer, executor, parser, comment or stub; it is not evidence that the command executed or that the public contract covers its full parameter space. A missing literal is not a gap: command families may be constructed dynamically, and a high-level operation may lower to a different engine command. Dynamic serializer/prefix leads are listed separately for manual review. The evidence matrix remains authoritative for observed behavior.
 
-Checkpoint: files 1–84 of 92; 84 read; 0 failures.
+Checkpoint: files 1–92 of 92; 92 read; 0 failures.
 
 | CBPF source file | Registry command ID:first line | Dynamic construction leads (lines) | State |
 | --- | --- | --- | --- |
@@ -90,3 +90,11 @@ Checkpoint: files 1–84 of 92; 84 read; 0 failures.
 | [translators/primitives3d/cylinder.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives3d/cylinder.py) | — | — | Read |
 | [translators/primitives3d/primitive.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives3d/primitive.py) | — | — | Read |
 | [translators/primitives3d/sphere.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives3d/sphere.py) | — | — | Read |
+| [translators/primitives3d/torus.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/primitives3d/torus.py) | — | — | Read |
+| [translators/revolve.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/revolve.py) | — | — | Read |
+| [translators/shape.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/shape.py) | — | — | Read |
+| [translators/sheet_metal.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/sheet_metal.py) | — | — | Read |
+| [translators/sketch.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/sketch.py) | — | — | Read |
+| [translators/sketch_features.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/sketch_features.py) | — | — | Read |
+| [translators/sketch_pattern.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/sketch_pattern.py) | `sketch.pattern.rectangular`:50, `sketch.pattern.circular`:58, `sketch.mirror`:70 | — | Read |
+| [translators/transforms.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e13ef0d45088fe1edb238e3d8f03b99a656af1f3/src/cbpf/backend/solidcraft/translators/transforms.py) | — | — | Read |
