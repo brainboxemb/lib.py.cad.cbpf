@@ -137,3 +137,27 @@ The [connected fillet coverage review](p4-connected-fillet-s145.md) distinguishe
 ## 9. P4 sheet pockets and projection review
 
 The [sheet pocket and sketch projection review](p4-sheet-projection-s145.md) distinguishes already qualified physical sheet pockets, formed cuts, exact face attachments and shared construction planes from unverified rectangular pocket/flange and bend-crossing cases and the explicit projected-curve constraint authoring gap. It proposes independent volume, profile and association checks; no new API is authorized.
+
+## 10. Approved revised package order and sketch design
+
+The maintainer approved S147–S153 before the result/ownership package.
+The [DEV plan](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dev/docs/notes/plan.md)
+and Change 0413 were integrated in #959. The initial P1 remains accepted
+for its stated scope; the new P2 is Sketch Dimensions and Geometric
+Constraints. The original P2 (cardinality/ownership), P3 (distance/extent),
+P4 (feature/reference) and P5 (other domains) become P3–P6 for future
+execution. Historical document names and prior source comparisons stay
+unchanged. Actual catalog migration is outside this library plan.
+
+The [generic sketch audit on #947](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/947#issuecomment-7653220309)
+records twenty initial relationship cases following #957. S147 #960
+implements the bounded internal owner-local reference contract before
+introducing dimensions: 30 new IR unit cases and existing cheap gates
+passed in focused 48986837871; full Ready remains a separate gate.
+The [S148 driving-dimension design](p2-sketch-driving-dimensions-s147.md)
+compares production segment/length/constraint usage and the pinned
+SolidCraft dimension schema, specifies explicit numeric seed versus
+driving intent, static length/angle unit roles, exact observed curve
+binding and solve validation, and adds twenty proposed test-first cases.
+The public spelling and final relation contract still need review.
+No dependent implementation before S147 permanent/archive.
