@@ -746,12 +746,9 @@ def _component_presentation(
         if index not in roots:
             continue
         if (
-            (
-                isinstance(step.command, PatternCommand)
-                and not step.command.feature_sources
-            )
-            or (step.extrusion is not None and step.extrusion.independent_text)
-        ):
+            isinstance(step.command, PatternCommand)
+            and not step.command.feature_sources
+        ) or (step.extrusion is not None and step.extrusion.independent_text):
             raise _copy_error("Component presentation requires single-body roots.")
         commands[index] = replace(
             step,

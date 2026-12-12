@@ -155,7 +155,10 @@ def _write(path, value):
 def test_independent_lettering(
     case, text, plane, sign, count, counters, native_case, native_query
 ):
-    """Create separate letter solids and retain their geometry through saved edits."""
+    """Given: One text entity on a standard plane with independent regions.
+    When: Extrude, reopen and edit height, baseline and thickness.
+    Then: Closed separate bodies, open letter holes and signed bounds are retained.
+    """
     output, command = native_case(f"text2d_independent_{case}")
     height = Parameter("letter_height_mm", 6)
     x = Parameter("letter_x_mm", -10)
@@ -175,8 +178,18 @@ def test_independent_lettering(
         assert len(result.created_bodies) == count
         identity = result.created_sketches[0]
         initial = _check_lettering(
-            forge, backend, native_query, identity, text, plane, sign,
-            count, counters, 6, -10, 3,
+            forge,
+            backend,
+            native_query,
+            identity,
+            text,
+            plane,
+            sign,
+            count,
+            counters,
+            6,
+            -10,
+            3,
         )
         assert set(result.created_bodies) == {body.name for body in initial}
         forge.save(saved)
@@ -195,8 +208,18 @@ def test_independent_lettering(
     with fresh:
         native_query(reopened, "doc.open", {"path": str(saved.resolve())})
         before = _check_lettering(
-            fresh, reopened, native_query, identity, text, plane, sign,
-            count, counters, 6, -10, 3,
+            fresh,
+            reopened,
+            native_query,
+            identity,
+            text,
+            plane,
+            sign,
+            count,
+            counters,
+            6,
+            -10,
+            3,
         )
         assert {body.name for body in before} == {body.name for body in initial}
         for name, value in (
@@ -209,8 +232,18 @@ def test_independent_lettering(
             )
             assert response["errors"] == []
         edited = _check_lettering(
-            fresh, reopened, native_query, identity, text, plane, sign,
-            count, counters, 8, -5, 5,
+            fresh,
+            reopened,
+            native_query,
+            identity,
+            text,
+            plane,
+            sign,
+            count,
+            counters,
+            8,
+            -5,
+            5,
         )
         assert sorted(body.volume_mm3 for body in edited) == pytest.approx(
             sorted(body.volume_mm3 * (8 / 6) ** 2 * 5 / 3 for body in initial),
@@ -239,13 +272,24 @@ def test_independent_lettering(
 
 
 def _letter_axes(plane):
-    return {Plane.XY: (0, 1, 2, 1), Plane.XZ: (0, 2, 1, -1),
-            Plane.YZ: (1, 2, 0, 1)}[plane]
+    return {Plane.XY: (0, 1, 2, 1), Plane.XZ: (0, 2, 1, -1), Plane.YZ: (1, 2, 0, 1)}[
+        plane
+    ]
 
 
 def _check_lettering(
-    forge, backend, query, identity, text, plane, sign,
-    count, counters, height, x, depth,
+    forge,
+    backend,
+    query,
+    identity,
+    text,
+    plane,
+    sign,
+    count,
+    counters,
+    height,
+    x,
+    depth,
 ):
     bodies = forge.measure()
     assert len(bodies) == count
@@ -290,8 +334,6 @@ def _check_lettering(
             direction[n] = -1
             rays.append({"origin": origin, "dir": direction})
     if rays:
-        hits = query(
-            backend, "view.pick", {"rays": rays, "clouds": False}
-        )["hits"]
+        hits = query(backend, "view.pick", {"rays": rays, "clouds": False})["hits"]
         assert hits == [None] * counters
     return bodies
