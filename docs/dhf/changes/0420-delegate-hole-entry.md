@@ -71,8 +71,34 @@ session startup, measurement, save and preview. It measures command
 count, not a controlled elapsed-time benchmark. Executor source is
 52 lines shorter.
 
-Status: integrated and verified on headless SolidCraft 0.61.0. Actual
-Desktop acceptance of the unchanged catalog Bracket is separate
-Remote PR #283 (candidate pin matches this source; no product pin
-change). Boss.on retains its support check and is tracked in #989.
-Research PR #992 is diagnostic only. No new milestone or MAIN promotion.
+## Desktop acceptance — 2026-12-12
+
+Remote draft #283 at 94c951e3d8d816091a77b5824528a0e676df3050
+used the exact CBPF source above, its byte-identical API reference
+and SolidCraft 0.61.0. All four Standard and Secure engine jobs
+passed in run 49023048535. Standard artifacts:
+Linux 16637827299, Windows 16637349820.
+
+The unchanged catalog Bracket (blob add45b8c4f874012148e0a9455dcd1916db3d7fd)
+produces one closed body on both desktops. Independent measurement,
+two exact cylindrical axes, void/material point classification, save
+and reopen, width and diameter edits and preservation of previous
+models/source passed. Nominal volume 22385.30976972615 mm³;
+width 70 mm gives 26216.72569626205 mm³; subsequent diameter 10 mm
+gives 25877.43368967435 mm³. Windows CLI execution 4.031 s;
+earlier Linux run 49022405010 measured 1.404 s. These are individual
+observations, not a controlled performance comparison.
+
+The initial Remote Linux CAD check passed but the Standard job
+failed an outdated S139 reference assertion. Updating the expected
+step to S153 (without changing other assertions) and rerunning all
+four jobs resolved that failure. The first Windows jobs were
+cancelled by the new candidate. The original failing ray diagnostic
+remains preserved in Remote #256; the new Bracket diagnostic still
+returns a window frame. No frame reinterpretation is used.
+
+Status: CBPF implementation and both Desktop compatibility checks
+complete. Remote's production dependency update is a separate
+owner-reviewed integration, not performed here. Boss.on retains its
+support check (#989); research #992 remains diagnostic only.
+No new milestone or MAIN promotion.
