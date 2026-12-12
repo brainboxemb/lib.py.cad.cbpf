@@ -10,6 +10,7 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d.hole import Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyPatternIR, EdgeModifierIR, FeatureMirrorIR
+from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
 from cbpf.shared.geometry import Anchor, Edges, Plane
 
 
@@ -141,6 +142,157 @@ def test_adapter_direct_feature_mirror(
                 holes=2,
                 modified=2,
                 stations=stations,
+            )
+
+
+@pytest.mark.parametrize(
+    "case",
+    ["mirror-copies", "mirror-seed", "linear", "rectangular", "circular", "path",
+     "mirror-mirror", "pattern-mirror", "complete", "suppressed"],
+)
+def test_adapter_recursive_feature_group(case, native_case, native_session, native_query):
+    """Given: One hole with a chamfer, then an applied pattern or mirror.
+    When: Repeat the generated members, or explicitly include the seed.
+    Then: One plate has exactly the independently expected finished bores.
+    """
+    output, command = native_case(f"adapter_recursive_{case}")
+    values = {
+        "thickness_mm": 8,
+        "diameter_mm": 6,
+        "modifier_mm": 0.5,
+        "pitch_x_mm": 10,
+        "pitch_y_mm": 30,
+    }
+    parameters = {
+        name: ParameterIR(name, LiteralIR(value), "mm")
+        for name, value in values.items()
+    }
+    thickness = parameters["thickness_mm"]
+    diameter = parameters["diameter_mm"]
+    pitch = parameters["pitch_x_mm"]
+    base = ShapeIR(BoxIR(80, 60, thickness), anchor=Anchor.BOTTOM, name="Plate")
+    bore = ShapeIR(
+        HoleIR(base, diameter, Depth.THROUGH_ALL, (-20, -15, thickness), (0, 0, -1))
+    )
+    seed = ShapeIR(
+        EdgeModifierIR(
+            bore,
+            parameters["modifier_mm"],
+            Edges("points", points=((-17, -15, 8),)),
+            kind="chamfer",
+        ),
+        operation_name="BoreModifier",
+    )
+    if case in ("mirror-mirror", "pattern-mirror"):
+        first = ShapeIR(FeatureMirrorIR(seed, Plane.YZ, (1, 0)))
+        stations = {(-20, -15), (20, -15), (20, 15)}
+    else:
+        first = ShapeIR(
+            BodyPatternIR(
+                seed,
+                "linear",
+                (3 if case == "suppressed" else 2,),
+                (pitch,),
+                (1, 0, 0),
+                operation_refs=(1, 0),
+                suppress=(2,) if case == "suppressed" else (),
+            )
+        )
+        stations = {(-20, -15), (-10, -15)}
+    if case in ("mirror-copies", "suppressed"):
+        root = ShapeIR(FeatureMirrorIR(first, Plane.YZ, (0,)))
+        stations.add((10, -15))
+    elif case == "mirror-seed":
+        root = ShapeIR(FeatureMirrorIR(first, Plane.YZ, (2, 1, 0)))
+        stations.update({(10, -15), (20, -15)})
+    elif case == "complete":
+        upper = ShapeIR(FeatureMirrorIR(first, Plane.YZ, (2, 1, 0)))
+        root = ShapeIR(FeatureMirrorIR(upper, Plane.XZ, (3, 2, 1, 0)))
+        stations = {(x, y) for x in (-20, -10, 10, 20) for y in (-15, 15)}
+    elif case == "mirror-mirror":
+        root = ShapeIR(FeatureMirrorIR(first, Plane.XZ, (0,)))
+    elif case in ("linear", "pattern-mirror"):
+        root = ShapeIR(
+            BodyPatternIR(first, "linear", (2,), (30,), (0, 1, 0), operation_ref=0)
+        )
+        if case == "linear":
+            stations.add((-10, 15))
+    elif case == "rectangular":
+        root = ShapeIR(
+            BodyPatternIR(
+                first,
+                "rectangular",
+                (1, 2),
+                (10, 30),
+                (1, 0, 0),
+                direction2=(0, 1, 0),
+                alignment=("start", "start"),
+                reversed=(False, False),
+                operation_ref=0,
+            )
+        )
+        stations.add((-10, 15))
+    elif case == "circular":
+        root = ShapeIR(
+            BodyPatternIR(first, "circular", (2,), (), (0, 0, 1), operation_ref=0)
+        )
+        stations.add((10, 15))
+    else:
+        points = ((0, 0), (0, 30), (20, 30), (20, 0))
+        guide = SketchIR(
+            "Guide",
+            Plane.XY,
+            (
+                ContourIR(
+                    tuple(ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)),
+                    tuple(LineSegmentIR(f"s{i}") for i in range(4)),
+                ),
+            ),
+        )
+        root = ShapeIR(
+            BodyPatternIR(
+                first, "path", (2,), (30,), (1, 0, 0), path=guide, operation_ref=0
+            )
+        )
+        stations.add((-10, 15))
+    model = ModelIR((root,))
+    design = output / "model.sc"
+    with native_session(output, command, role="build") as backend:
+        executed = backend.execute(model)
+        assert executed.created_bodies == ("Plate",)
+        commands = [c.to_dict() for c in backend.last_commands]
+        repeats = [
+            c for c in commands
+            if c["command"].startswith("solid.pattern.") or c["command"] == "solid.mirror"
+        ]
+        assert len(repeats) == (3 if case == "complete" else 2)
+        assert all("bodies" not in c["params"] for c in repeats)
+        assert len(repeats[-1]["params"]["features"]) == (
+            4 if case == "complete" else 3 if case == "mirror-seed" else 1
+        )
+        assert sum(c["command"] == "solid.hole" for c in commands) == 1
+        assert not any(c["command"] == "solid.remove" for c in commands)
+        _verify(
+            backend, native_query, values, "chamfer",
+            holes=len(stations), modified=len(stations), stations=stations,
+        )
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify(
+            backend, native_query, values, "chamfer",
+            holes=len(stations), modified=len(stations), stations=stations,
+        )
+        for name, value in (("diameter_mm", 7), ("modifier_mm", 0.7),
+                            ("modifier_mm", 0.5), ("diameter_mm", 6)):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == [], (name, value, edit)
+            values[name] = value
+            _verify(
+                backend, native_query, values, "chamfer",
+                holes=len(stations), modified=len(stations), stations=stations,
             )
 
 
