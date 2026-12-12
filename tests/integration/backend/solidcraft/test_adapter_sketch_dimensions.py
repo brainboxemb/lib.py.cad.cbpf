@@ -1320,9 +1320,7 @@ def test_point_on_moving_arc(native_case, native_session, native_query):
             (
                 SketchLengthDimensionIR(arc, "radius", radius),
                 SketchAngleDimensionIR(arc, "sweep", 90),
-                SketchLengthDimensionIR(
-                    SketchReferenceIR("curve", 1), "radius", other
-                ),
+                SketchLengthDimensionIR(SketchReferenceIR("curve", 1), "radius", other),
             ),
             (
                 SketchGeometricConstraintIR(
