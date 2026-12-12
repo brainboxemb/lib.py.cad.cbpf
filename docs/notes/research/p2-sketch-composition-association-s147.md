@@ -774,3 +774,103 @@ objective. It does not settle public syntax, general multi-sketch
 scheduling, material projections, arbitrary external sign changes or
 topology replacement. The numbered change record and implementation
 must follow confirmed S151 permanent evidence and immutable archive.
+
+
+## S153 follow-up — concrete integration boundary after S152 Ready
+
+Reviewed S152 merged DEV source `f59f9e06b117bb0621979529fc21b404261b9b04`
+and successful Ready 49011180764 (1711 unit, 479 source integration,
+539 tooling, 684 SolidCraft cases). Permanent run 49012192913 and
+archive are not yet confirmed at this observation. Do not start the
+dependent implementation until both are verified.
+
+### Avoid redundant tests and accidental scope extensions
+
+The current `test_adapter_sketch_dimensions.py` already contains
+`test_geometric_rectangle_extrusion`, `test_related_crown_revolve`,
+`test_connected_line_arc_tangents`, the open tangent and sheet roll
+cases, and three measured S152 projection cases. These are retained
+regression coverage, not new S153 witnesses. In particular S150
+already proves the representative Star Knob crown and its geometry
+without hand-calculated endpoint coordinates in the neutral input.
+This does not expose a public authoring method for it.
+
+Current `SketchDimensionsIR.validate` explicitly refuses patterns,
+nonstandard planes, nonzero offsets, origins and rotations.
+`SketchIR.__post_init__` limits projected receivers to one authored
+circle on the same standard plane; `SketchProjectionIR` refuses
+generated members, projected sources and transformed sources.
+The shape planner limits projections to unshifted independent
+extrusion roots, not occurrence owners. Do not relax these guards
+to satisfy a conceptual S153 example. Sketch repetition with driving
+dimensions, cross-occurrence association, arbitrary frames, and
+projection of material boundaries are separate behavior decisions.
+The public frontend remains coordinate-driven. No public spelling or
+new cardinality contract is authorized by this verification step.
+
+### S153-A — two projected members from one related closed contour
+
+Use the existing earlier-root binding and one receiving circle.
+Source rectangle at (0,0), width W=10, height H=15, positive
+extrusion depth 2. Drive its two lengths and four line orientations
+with the existing rectangle seed and explicit fixed start. Project
+the original right and top segment, in that order, as construction.
+The receiving circle has seed center near (W,H), radius seed near 2,
+independent driving radius R=2, two point-on-curve constraints from
+its own center to the two distinct projected slots, depth -3.
+No new projection source family, scheduler, public syntax, or
+profile-selection machinery is needed. The two solids have no
+overlapping material volume.
+
+| Edit | Center mm | Source volume mm³ | Target volume mm³ |
+| --- | --- | ---: | ---: |
+| Initial W10 H15 R2 | (10,15) | 300 | 12π |
+| W12 | (12,15) | 360 | 12π |
+| H17 | (12,17) | 408 | 12π |
+| R3 | (12,17) | 408 | 27π |
+
+Inspect exact source sketch/curve identities for both links,
+right/top endpoints, fixed construction geometry, actual point-on-curve
+operands (point index and curve index resolve to the intended IDs),
+zero remaining freedoms, one material profile per sketch, and exactly
+two closed named solids. The two projected curves must remain absent
+from material loops and distinct from the original circle. Require
+the same link/curve identities after each individual edit, save,
+reopen and individual restoration. This adds a multiple-link,
+multiple-constraint interaction not established by either single-link
+S152 witness. Verify no second source extrusion in the command trace.
+If the solver cannot retain both links, diagnose the exact failure;
+do not replace the constraints with derived coordinates.
+
+### S153-B — independent related profiles in a shared model
+
+Use two separate sketches, not a multi-body result group. One related
+circle in XY with fixed center (60,0), driving radius R=5, extrusion
+depth 4; one related XZ crown using the existing S150 six-member
+profile and radius parameter (different parameter identity). The
+independent model roots must preserve each named body's closed volume,
+sketch and parameter ownership. Use independent circular volume
+4πR² and the existing cylinder/stem/spherical-cap crown formula.
+Edit the circle radius 5→7, then crown radius 130→150, measuring both
+after each edit. Reopen, restore, and ensure the unrelated body's
+geometry and exact sketch identities do not change. The crown has
+maximum nominal radius 22 and remains separate from the circle
+at x=60. This is a shared model ownership and independent parameter
+test, not a duplicate stand-alone crown test. A simpler equivalent
+two-root witness is acceptable if it still proves extrude/revolve
+independence and exact saved identity.
+
+### Acceptance and sequencing
+
+Use the existing backend integration module and neutral IR;
+extend its verification criteria only for new combined obligations.
+No new framework or test-only production API. Keep existing
+negative tests for unsupported geometry and the full active test
+gate. Test A and B are proposals until execution; run focused source
+and CAD feedback first, then full Ready, policy integration,
+permanent evidence and exact snapshot. Retain the explicit
+limitations in the design log and review. Separate public sketch
+authoring review from internal verification: #957 is not resolved
+for model authors solely by successful neutral-IR witnesses.
+Do not start P3 implementation or reserve another step from this
+design preparation.
