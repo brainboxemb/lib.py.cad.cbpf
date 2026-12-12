@@ -18,6 +18,7 @@ from cbpf.backend.solidcraft.translators.plan import (
     planning_error,
     resolve_feature_spans,
 )
+from cbpf.ir.operations.history import is_applied_repeat
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
 from cbpf.shared.diagnostics import ForgeError
@@ -57,7 +58,10 @@ def plan_pattern(
                 raise _unqualified_pattern()
             seed = context.step(feature_indices[0])
             if (
-                feature_indices[0] != source
+                (
+                    feature_indices[0] != source
+                    and not is_applied_repeat(geometry.feature_source())
+                )
                 or seed.tool is not None
                 or seed.target is None
             ):
@@ -135,6 +139,9 @@ def _unqualified_pattern() -> ForgeError:
 
 
 def _validate_operation_pattern(pattern: BodyPatternIR) -> None:
-    """Require the supported immediate applied feature."""
-    if not is_immediate_feature_pattern(pattern):
+    """Require a prior applied repeat or the existing immediate source subset."""
+    if not (
+        is_applied_repeat(pattern.feature_source())
+        or is_immediate_feature_pattern(pattern)
+    ):
         raise _unqualified_pattern()

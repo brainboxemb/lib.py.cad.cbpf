@@ -16,6 +16,7 @@ from cbpf.backend.solidcraft.translators.plan import (
     resolve_feature_spans,
 )
 from cbpf.ir.dimensions import literal_dimension
+from cbpf.ir.operations.history import is_applied_repeat
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
     BodyMirrorIR,
@@ -87,6 +88,7 @@ def plan_transform(
         if any(
             not (
                 isinstance(node.geometry, (HoleIR, EdgeModifierIR))
+                or is_applied_repeat(node)
                 or (
                     isinstance(node.geometry, BooleanIR)
                     and node.geometry.operation == "cut"
@@ -138,6 +140,6 @@ def plan_transform(
 def _unsupported_feature_mirror() -> ForgeError:
     return ForgeError(
         "BACKEND_UNSUPPORTED_OPERATION",
-        "Feature mirror requires supported direct cuts or edge modifiers.",
+        "Feature mirror requires supported cuts, edge modifiers or applied repeats.",
         "backend_translation",
     )

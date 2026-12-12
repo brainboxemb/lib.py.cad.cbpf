@@ -371,6 +371,8 @@ def validate_sheet_rule(command: SheetRuleCommand, response: dict[str, Any]) -> 
 
 def has_direct_pattern_feature_result(command: Command) -> bool:
     """Identify applied features with a schema-backed feature/name reply."""
+    if isinstance(command, (PatternCommand, FeatureMirrorCommand)):
+        return bool(command.feature_sources)
     return isinstance(
         command, (CylinderCommand, ConeCommand, ExtrudeCommand, RevolveCommand)
     ) and command.operation in ("cut", "join")
