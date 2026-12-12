@@ -131,6 +131,13 @@ def bind_constraints(
     """Bind geometric operands after the observed boundary inventory is validated."""
     if sketch.dimensions is None:
         raise _invalid("Expected authored sketch relationships.")
+    if (
+        len(projected) != len(sketch.projections)
+        or not all(isinstance(curve, str) and curve for curve in projected)
+        or len(set(projected)) != len(projected)
+        or set(projected).intersection(curve for boundary in boundaries for curve in boundary)
+    ):
+        raise _invalid("Invalid observed projected curve inventory.")
     commands: list[SketchAlignmentCommand | SketchPairConstraintCommand] = []
     for constraint in sketch.dimensions.constraints:
         refs = tuple(

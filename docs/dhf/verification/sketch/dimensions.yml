@@ -121,3 +121,23 @@ verifications:
     criteria:
       - The roll angles, inner radii, developed dimensions and material volume agree with independent formulas.
       - Exact observed curves are used by the sheet feature without an extrusion substitute.
+
+  - id: VER-SKPROJ-INTENT
+    verifies: [SPEC-SKPROJ-INTENT]
+    owner: unit.ir
+    method: Compare neutral wire data and reject invalid projection roles and sources.
+    criteria:
+      - Original source identity, target-local address and parameter discovery agree.
+  - id: VER-SKPROJ-BIND
+    verifies: [SPEC-SKPROJ-BIND]
+    owner: unit.backend
+    method: Translate exact earlier roots and inspect controlled linked curve evidence.
+    criteria:
+      - Missing, ambiguous, lost, frozen or material projections are refused.
+  - id: VER-SKPROJ-EDIT
+    verifies: [SPEC-SKPROJ-EDIT]
+    owner: integration.backend
+    method: Measure independent source and target solids and inspect links through edits and reopen.
+    criteria:
+      - Exact original curve and linked construction identities remain associated.
+      - Target center, independent radius and both volumes agree with geometric formulas.

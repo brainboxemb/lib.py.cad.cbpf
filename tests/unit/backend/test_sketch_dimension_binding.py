@@ -15,7 +15,14 @@ from cbpf.backend.solidcraft.sketch_dimensions import (
     verify_coordinate_positions,
     verify_dimension,
 )
+from cbpf.backend.solidcraft.sketch_projection import (
+    bind_projection,
+    observe_projection,
+    verify_projections,
+)
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
+from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import (
@@ -34,7 +41,11 @@ from cbpf.ir.sketch_dimensions import (
     SketchGeometricConstraintIR,
     SketchLengthDimensionIR,
 )
-from cbpf.ir.sketch_reference import SketchReferenceIR
+from cbpf.ir.sketch_reference import (
+    ProjectedCurveReferenceIR,
+    SketchProjectionIR,
+    SketchReferenceIR,
+)
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
 
@@ -558,3 +569,80 @@ def test_open_arc_observed_continuation():
     assert bound.to_dict()["params"]["connect"] is False
     bound = bind_seed_topology(sketch, tail, [["first", "arc"]], {"arc"})
     assert bound.to_dict()["params"]["points"] == ["arc.start", [15, -15]]
+
+
+def _projection_model():
+    source = ShapeIR(ExtrudeIR(SketchIR("Source", Plane.XY, (Circle2DIR(10),)), 2))
+    projection = SketchProjectionIR(source, SketchReferenceIR("curve", 0))
+    target = SketchIR(
+        "Target", Plane.XY, (Circle2DIR(4, (5, 0)),),
+        projections=(projection,),
+        dimensions=SketchDimensionsIR(
+            (0,), (), (),
+            (SketchGeometricConstraintIR("point_on_curve", (SketchReferenceIR("center", 0), ProjectedCurveReferenceIR(0))),),
+        ),
+    )
+    return source, ShapeIR(ExtrudeIR(target, -3)), target
+
+
+@pytest.mark.verifies("VER-SKPROJ-BIND", id="TEST-SKPROJ-PLAN")
+def test_projection_requires_exact_earlier_root():
+    """Given: Two independent extrusion roots with a directed projection.
+    When: Translate valid, reversed, missing and merely equal sources.
+    Then: Only the exact earlier root is bound, without consuming it.
+    """
+    source, target, _ = _projection_model()
+    commands, roots = ShapeTranslator().plan_model(ModelIR((source, target)))
+    assert len(commands) == 2 and roots == (0, 1)
+    assert commands[0].projection_sources == ()
+    assert commands[1].projection_sources == (0,)
+    assert commands[1].target is None and commands[1].tool is None
+    for objects in ((target, source), (target,), (replace(source), target)):
+        with pytest.raises(ForgeError):
+            ShapeTranslator().plan_model(ModelIR(objects))
+
+
+@pytest.mark.verifies("VER-SKPROJ-BIND", id="TEST-SKPROJ-OBSERVE")
+def test_projection_command_and_inspection_are_exact():
+    """Given: Opaque source, linked curve and point identities.
+    When: Bind and inspect the new construction projection.
+    Then: Reject wrong source, lost links and material profile membership.
+    """
+    _, _, target = _projection_model()
+    command = bind_projection(target.projections[0], 17, (("sourceCurve",),))
+    assert command.to_dict() == {
+        "command": "sketch.project",
+        "params": {
+            "refs": [{"sketch": 17, "curve": "sourceCurve"}],
+            "projection_link": True,
+            "construction": True,
+            "strict_occurrence_references": True,
+        },
+    }
+    reply = {"links": [{"link": "link", "curves": ["projected"], "points": ["p"]}]}
+    observed = observe_projection(command, reply)
+    link = {"id": "link", "kind": "project", "source": {"type": "sketch_curve", "sketch": 17, "curve": "sourceCurve"}}
+    curve = {"id": "projected", "type": "circle", "center": "p", "link": "link", "construction": True, "fixed": True, "fully_constrained": True}
+    inspected = {"links": [link], "curves": [curve], "points": [{"id": "p", "link": "link", "fixed": True}], "profiles": [{"curves": ["own"], "holes": []}]}
+    verify_projections((observed,), inspected)
+    for change in (
+        {"links": [{**link, "lost": True}]},
+        {"links": [{**link, "frozen": True}]},
+        {"links": [{**link, "source": {**link["source"], "curve": "other"}}]},
+        {"curves": [{**curve, "construction": False}]},
+        {"curves": [{**curve, "center": []}]},
+        {"profiles": [{"curves": ["own"], "holes": [["projected"]]}]},
+        {"profiles": [{"curves": ["own"], "holes": None}]},
+        {"points": []},
+    ):
+        with pytest.raises(ForgeError):
+            verify_projections((observed,), {**inspected, **change})
+    with pytest.raises(ForgeError):
+        observe_projection(command, {**reply, "already_projected": ["link"]})
+    with pytest.raises(ForgeError):
+        bind_projection(target.projections[0], 17, ((),))
+    (constraint,) = bind_constraints(target, [["own"]], projected=("projected",))
+    assert constraint.a == "own.center" and constraint.b == "projected"
+    for projected in ((), ("own",), ("",)):
+        with pytest.raises(ForgeError):
+            bind_constraints(target, [["own"]], projected=projected)

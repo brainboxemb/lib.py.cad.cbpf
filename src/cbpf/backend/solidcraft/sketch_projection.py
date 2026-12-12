@@ -102,7 +102,11 @@ def verify_projections(
         ):
             raise _invalid("Projected curve is not fixed linked construction geometry.")
         roles = ("center",) if command.kind == "circle" else ("start", "end")
-        if {curve.get(role) for role in roles} != set(projection.points):
+        members = [curve.get(role) for role in roles]
+        if (
+            not all(isinstance(member, str) for member in members)
+            or set(members) != set(projection.points)
+        ):
             raise _invalid("Projected member point identities differ.")
         for identity in projection.points:
             point = _entry(inspected.get("points"), identity)
@@ -111,7 +115,10 @@ def verify_projections(
         for profile in profiles:
             if not isinstance(profile, dict):
                 raise _invalid("Invalid inspected profile.")
-            loops = [profile.get("curves"), *profile.get("holes", [])]
+            holes = profile.get("holes", [])
+            if not isinstance(holes, list):
+                raise _invalid("Invalid inspected profile holes.")
+            loops = [profile.get("curves"), *holes]
             if any(
                 not isinstance(loop, list) or projection.curve in loop for loop in loops
             ):
