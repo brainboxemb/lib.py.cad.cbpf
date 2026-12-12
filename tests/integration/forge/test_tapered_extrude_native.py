@@ -8,11 +8,16 @@ import pytest
 
 from cbpf import (
     Anchor,
+    Close,
     Circle2D,
     Direction,
+    LineTo,
     Parameter,
+    Path2D,
     Rectangle2D,
+    Right,
     Sketch,
+    Start,
     TaperedBox,
 )
 from cbpf.ir import ModelIR
@@ -254,3 +259,57 @@ def _verify_circle(forge, backend, query, height, angle):
         and face["point"][2] == pytest.approx(-height)
     ]
     assert cap["area"] == pytest.approx(math.pi * radius**2, rel=1e-7)
+
+
+@pytest.mark.verifies("VER-EXTRUDE-TAPER-NATIVE", id="TEST-EXTRUDE-TAPER-CONTOUR-GEOMETRY")
+def test_tapered_trapezoid_saved_edits(native_case, forge_session, native_query):
+    """Given: A 10/6 mm trapezoid, 3 mm high, and editable depth and draft.
+    When: Extrude, reopen, edit depth and angle, and restore the inputs.
+    Then: The far cap and volume follow the independent edge-offset formula.
+    """
+    depth = Parameter("depth_mm", 8)
+    draft = Parameter("draft_deg", -2)
+    with Sketch("Dovetail section") as sketch:
+        Path2D([Start(-5, 0), Right(10), LineTo(3, 3), LineTo(-3, 3), Close()])
+    shape = sketch.extrude(depth, taper_deg=draft, name="Dovetail")
+    output, command = native_case("tapered_trapezoid")
+    design = output / "model.sc"
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(ModelIR((shape.to_ir(),)))
+        assert result.created_bodies == ("Dovetail",)
+        _verify_trapezoid(forge, backend, native_query, 8, -2)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_trapezoid(fresh, backend, native_query, 8, -2)
+        for name, value, height, angle in (
+            ("draft_deg", 2, 8, 2),
+            ("depth_mm", 10, 10, 2),
+            ("draft_deg", -2, 10, -2),
+            ("depth_mm", 8, 8, -2),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == []
+            _verify_trapezoid(fresh, backend, native_query, height, angle)
+
+
+def _verify_trapezoid(forge, backend, query, height, angle):
+    (body,) = forge.measure()
+    assert body.closed and body.name == "Dovetail"
+    delta = height * math.tan(math.radians(angle))
+    perimeter = 16 + 2 * math.sqrt(13)
+    corner_factor = 4 * math.sqrt(13) / 3
+    volume = height * (24 + perimeter * delta / 2 + corner_factor * delta**2 / 3)
+    assert body.volume_mm3 == pytest.approx(volume, rel=1e-7)
+    faces = query(backend, "model.faces", {"body": body.name})["faces"]
+    (cap,) = [
+        face
+        for face in faces
+        if face.get("plane_normal") is not None
+        and face["plane_normal"][2] == pytest.approx(1)
+        and face["point"][2] == pytest.approx(height)
+    ]
+    area = 24 + perimeter * delta + corner_factor * delta**2
+    assert cap["area"] == pytest.approx(area, rel=1e-7)

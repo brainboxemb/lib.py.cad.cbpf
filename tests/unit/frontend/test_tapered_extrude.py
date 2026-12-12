@@ -4,12 +4,17 @@ import pytest
 
 from cbpf import (
     Anchor,
+    Close,
     Circle2D,
     Direction,
     ForgeError,
+    LineTo,
     Parameter,
+    Path2D,
     Rectangle2D,
+    Right,
     Sketch,
+    Start,
     TaperedBox,
 )
 from cbpf.ir import ModelIR
@@ -124,3 +129,37 @@ def test_tapered_box_invalid_dimensions(from_z, inset):
     """
     with pytest.raises(ForgeError):
         TaperedBox(60, 40, 20, from_z=from_z, inset=inset)
+
+
+@pytest.mark.verifies("VER-EXTRUDE-TAPER-PLAN", id="TEST-EXTRUDE-TAPER-CONTOUR")
+def test_straight_contour_taper_intent():
+    """Given: A closed trapezoid and a symbolic draft angle.
+    When: Extrude the sketch with taper.
+    Then: Retain the original contour and angular parameter in neutral IR.
+    """
+    angle = Parameter("draft_deg", -2)
+    with Sketch("Trapezoid") as sketch:
+        Path2D([Start(-5, 0), Right(10), LineTo(3, 3), LineTo(-3, 3), Close()])
+    shape = sketch.extrude(8, taper_deg=angle)
+    geometry = shape.to_ir().geometry
+    assert isinstance(geometry, ExtrudeIR)
+    assert geometry.source is sketch.to_ir()
+    assert geometry.to_dict()["taper_deg"] == angle.ir.to_dict()
+    assert [(p.name, p.unit) for p in ModelIR((shape.to_ir(),)).parameters] == [
+        ("draft_deg", "deg")
+    ]
+
+
+@pytest.mark.verifies("VER-EXTRUDE-TAPER-PLAN", id="TEST-EXTRUDE-TAPER-ROUNDED-CONTOUR")
+def test_rounded_contour_taper_stays_excluded():
+    """Given: A closed contour with an explicit corner radius.
+    When: Request a nonzero taper.
+    Then: Refuse the profile at definition time.
+    """
+    with Sketch("Rounded") as sketch:
+        Path2D([
+            Start(-5, 0, radius=0.2), Right(10),
+            LineTo(3, 3), LineTo(-3, 3), Close(),
+        ])
+    with pytest.raises(ForgeError, match="Expected finite taper"):
+        sketch.extrude(8, taper_deg=-2)

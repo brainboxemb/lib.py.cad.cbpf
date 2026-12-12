@@ -1,6 +1,8 @@
 schema: 1
-branch: issue/947-s153-integrated-sketch-verification
+branch: issue/990-contour-extrusion-taper
 steps: [step0153]
-layers: [static, unit, docs, integration, backend]
+layers: [unit, backend]
 library_tests:
-  - integration/backend/solidcraft/test_adapter_sketch_dimensions.py
+  - unit/frontend/test_tapered_extrude.py
+  - unit/backend/test_native_taper_translation.py
+  - integration/forge/test_tapered_extrude_native.py
