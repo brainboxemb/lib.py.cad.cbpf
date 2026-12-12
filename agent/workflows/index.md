@@ -1,8 +1,8 @@
 # Develop, test and verify Forge
 
 Use this route for an approved change or bug fix. Read
-[fundamentals](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/architecture/fundamentals.md), [architecture orientation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/architecture/orientation.md) and the
-applicable [development policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/architecture/development-policy.md) once per relevant
+[fundamentals](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/architecture/fundamentals.md), [architecture orientation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/architecture/orientation.md) and the
+applicable [development policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/architecture/development-policy.md) once per relevant
 context, not every file for every task. Confirm branch, source SHA,
 current issue, approved delta and test owner before editing.
 
@@ -13,7 +13,7 @@ packages, run the qualification runner or start SolidCraft just to find an
 API or its tests. A human can use the existing website's API and specification
 views. An agent can read the same generated relationships as ordinary files.
 
-1. Read the active source revision's [AGENTS.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/AGENTS.md) and
+1. Read the active source revision's [AGENTS.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/AGENTS.md) and
    the applicable development policy. An agent with GitHub file access can
    read these files without a checkout.
 2. Resolve `doc/dev` to an exact commit and read its
@@ -49,7 +49,7 @@ their source/build identities; it avoids bulk transfer of build history.
 The selective records avoid requiring a full checkout for a read-only
 lookup. Their file sizes do not establish model token or monetary savings.
 The measured file comparison and research limits are retained in the
-[engineering record](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/changes/0395-i057-agent-discovery-costs.md);
+[engineering record](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/changes/0395-i057-agent-discovery-costs.md);
 no independent cross-agent benchmark has been completed.
 
 This route is vendor-independent. Any agent with ordinary GitHub or
@@ -62,7 +62,7 @@ Do not duplicate repository policy in vendor-specific instruction files.
 Prerequisites: a clean active-root checkout, Git, Python 3.12 and a fresh
 activated virtual environment (create it with python -m venv .venv, then
 activate it for your shell). Docker and the pinned runtime in
-[ci.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/ci.yml) are needed only for SolidCraft
+[ci.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/ci.yml) are needed only for SolidCraft
 integration tests and model execution.
 For local development, the explicit installed-tooling route remains available
 in one command:
@@ -74,7 +74,7 @@ python -m pip install -e . ./modules/common ./modules/verification ./modules/doc
 Current CI instead executes the four qualification module source roots and
 installs only their declared external dependencies. The installed route above
 remains useful for local feedback and historical checkouts. See the [module
-instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/README.md) for ownership and installation. No CAD
+instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/README.md) for ownership and installation. No CAD
 runtime is started. An install error means setup is not complete.
 
 ## Modify or fix a feature — first executable route
@@ -95,14 +95,14 @@ runtime is started. An install error means setup is not complete.
 
 Box rejects non-finite, zero, negative and otherwise unsupported input
 at both public construction and direct neutral BoxIR construction.
-Read the [functional specification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/specifications/primitives3d/box.yml),
-[verification criteria](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/verification/primitives3d/box.yml),
-[public constructor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/src/cbpf/frontend/primitives3d/box.py),
-[BoxIR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/src/cbpf/ir/primitives3d/box.py) and
-[shared dimension validation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/src/cbpf/ir/dimensions.py).
+Read the [functional specification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/specifications/primitives3d/box.yml),
+[verification criteria](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/verification/primitives3d/box.yml),
+[public constructor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/src/cbpf/frontend/primitives3d/box.py),
+[BoxIR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/src/cbpf/ir/primitives3d/box.py) and
+[shared dimension validation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/src/cbpf/ir/dimensions.py).
 The validator is shared, so the Box test is not a complete impact proof.
-The [frontend test](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/tests/unit/frontend/test_box.py) and
-[direct IR test](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/tests/unit/ir/test_box_dimensions.py) check all
+The [frontend test](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/frontend/test_box.py) and
+[direct IR test](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/ir/test_box_dimensions.py) check all
 three axes independently. Measured SolidCraft geometry is a different obligation.
 
 ### Find the test file from an API change
@@ -135,12 +135,12 @@ public and direct IR rejection matrices explicit (30 cases each).
 
 | Changed behavior to review | Existing test file | Test function | Box API relationship |
 | --- | --- | --- | --- |
-| Public construction and dimension validation | [test_box.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/tests/unit/frontend/test_box.py) | `test_box_intent`, `test_invalid_dimensions` | Explicit |
-| Direct IR dimension validation | [test_box_dimensions.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/tests/unit/ir/test_box_dimensions.py) | `test_invalid_dimensions` | Family-related |
-| Anchor selection | [test_anchors.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/tests/unit/frontend/test_anchors.py) | `test_all_named_anchors_and_compositions` | Family-related |
-| SolidCraft command translation | [test_translation.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/tests/unit/backend/test_translation.py) | `test_box_translation` | Family-related |
-| Measured SolidCraft geometry | [test_adapter_box.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/tests/integration/backend/solidcraft/test_adapter_box.py) | `test_adapter_box_geometry` | Family-related |
-| Saved bottom-anchor parameter edits | [test_parametric_placement_native.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/tests/native_legacy/test_parametric_placement_native.py) | `test_unmodified_consumer_bottom_box` | Family-related |
+| Public construction and dimension validation | [test_box.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/frontend/test_box.py) | `test_box_intent`, `test_invalid_dimensions` | Explicit |
+| Direct IR dimension validation | [test_box_dimensions.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/ir/test_box_dimensions.py) | `test_invalid_dimensions` | Family-related |
+| Anchor selection | [test_anchors.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/frontend/test_anchors.py) | `test_all_named_anchors_and_compositions` | Family-related |
+| SolidCraft command translation | [test_translation.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/backend/test_translation.py) | `test_box_translation` | Family-related |
+| Measured SolidCraft geometry | [test_adapter_box.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/backend/solidcraft/test_adapter_box.py) | `test_adapter_box_geometry` | Family-related |
+| Saved bottom-anchor parameter edits | [test_parametric_placement_native.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/native_legacy/test_parametric_placement_native.py) | `test_unmodified_consumer_bottom_box` | Family-related |
 
 A new public dimension rejection belongs in the existing frontend test
 file; a change to the shared dimension rule also needs direct IR coverage.
@@ -214,7 +214,7 @@ configured layer. The merge policy requires a successful
 merge tree. Only the owner may request integration. Historical maintenance,
 Pages, and Extended qualification are not substitutes for this required
 check. Independent module checks must still be reviewed for the affected
-scope. Read the [merge policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/architecture/development-policy.md#merge-policy--maintainer-directed-2026-12-05)
+scope. Read the [merge policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/architecture/development-policy.md#merge-policy--maintainer-directed-2026-12-05)
 for exact authorization and freshness rules.
 
 Markdown-only changes use branch and change-classification checks, but skip
@@ -237,14 +237,14 @@ identity and stale flag before treating a record as current.
 
 | Workflow | Purpose | Writes |
 | --- | --- | --- |
-| [ci.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/.github/workflows/ci.yml) | Candidate checks, affected-module tests, permanent qualification, archive request | Permanent evidence and accepted archive only on trusted routes |
-| [merge-policy.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/.github/workflows/merge-policy.yml) | Owner commands, exact qualification validation, integration and temporary branch retirement | Reviewed source refs and explicit workflow requests |
-| [extended-models.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/.github/workflows/extended-models.yml) | Separately selected expensive regression tests | Extended evidence, not primary acceptance |
-| [pages.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/.github/workflows/pages.yml) | Render qualified current documentation and isolated PR previews | Documentation/site refs; no CAD execution |
-| [history.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/.github/workflows/history.yml) | Append one archived milestone to the published history | History pages only |
-| [maintenance.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/.github/workflows/maintenance.yml) | Explicit historical verification, requalification or publication; developer diagnostics | Only the requested maintenance scope |
-| [branch-cleanup.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/.github/workflows/branch-cleanup.yml) | Owner requests conservative cleanup or explicit exact-SHA retirement of individually reviewed superseded branches | Same shared released tool; preserves active and permanent refs; unique work is never retired automatically |
-| [pr-claim-change.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/.github/workflows/pr-claim-change.yml) | Control the shared PR preview slot | Preview claim administration |
+| [ci.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/.github/workflows/ci.yml) | Candidate checks, affected-module tests, permanent qualification, archive request | Permanent evidence and accepted archive only on trusted routes |
+| [merge-policy.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/.github/workflows/merge-policy.yml) | Owner commands, exact qualification validation, integration and temporary branch retirement | Reviewed source refs and explicit workflow requests |
+| [extended-models.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/.github/workflows/extended-models.yml) | Separately selected expensive regression tests | Extended evidence, not primary acceptance |
+| [pages.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/.github/workflows/pages.yml) | Render qualified current documentation and isolated PR previews | Documentation/site refs; no CAD execution |
+| [history.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/.github/workflows/history.yml) | Append one archived milestone to the published history | History pages only |
+| [maintenance.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/.github/workflows/maintenance.yml) | Explicit historical verification, requalification or publication; developer diagnostics | Only the requested maintenance scope |
+| [branch-cleanup.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/.github/workflows/branch-cleanup.yml) | Owner requests conservative cleanup or explicit exact-SHA retirement of individually reviewed superseded branches | Same shared released tool; preserves active and permanent refs; unique work is never retired automatically |
+| [pr-claim-change.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/.github/workflows/pr-claim-change.yml) | Control the shared PR preview slot | Preview claim administration |
 
 ### CI implementation and ownership
 
@@ -254,7 +254,7 @@ are the reference for separating permanent CI configuration from branch-local
 build selection. The SolidCraft image, expected CLI version and repository
 digest are defined together in `ci.yml` under `runtimes.solidcraft`.
 The CBPF host path grants are an extension of that runtime role.
-The shared [configuration reader](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/common/src/forge_dev_tools/layout.py)
+The shared [configuration reader](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/common/src/forge_dev_tools/layout.py)
 retains the original format for historical snapshots. Composition cases
 identify the backend role without duplicating its runtime configuration.
 Validate that configuration before starting CAD, including in backend-only
@@ -269,12 +269,12 @@ differences.
 
 | Reference field | CBPF today and its owner |
 | --- | --- |
-| `schema`, `runtimes.solidcraft` | Shared configuration shape, read by [common layout](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/common/src/forge_dev_tools/layout.py); CBPF additionally records the expected repository digest and host font path policy. |
-| `branches` | SCPF declares stable/development roles and temporary prefixes. CBPF's allowed integration directions and prefixes remain in the [merge policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/merge-policy/src/forge_dev_merge_policy/merge.py), with actual triggers in GitHub workflow YAML. A candidate configuration must not grant itself merge authority. |
-| `generated` | SCPF declares build and Pages branch names. CBPF currently publishes `build/main`, `build/dev`, document projections and `gh-pages` through the build and Pages owners. See [evidence publication](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/build/src/forge_dev_tools/publish_evidence.py) and [Pages workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/.github/workflows/pages.yml). |
-| `qualification.pull_requests.docs_only` | SCPF uses configured documentation prefixes; CBPF deliberately classifies Markdown-only diffs, because YAML specifications and verification definitions under docs/ are executable qualification inputs. The [classifier](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/ci/src/forge_dev_ci/classify.py) verifies the actual comparison before deciding. |
+| `schema`, `runtimes.solidcraft` | Shared configuration shape, read by [common layout](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/common/src/forge_dev_tools/layout.py); CBPF additionally records the expected repository digest and host font path policy. |
+| `branches` | SCPF declares stable/development roles and temporary prefixes. CBPF's allowed integration directions and prefixes remain in the [merge policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/merge-policy/src/forge_dev_merge_policy/merge.py), with actual triggers in GitHub workflow YAML. A candidate configuration must not grant itself merge authority. |
+| `generated` | SCPF declares build and Pages branch names. CBPF currently publishes `build/main`, `build/dev`, document projections and `gh-pages` through the build and Pages owners. See [evidence publication](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/build/src/forge_dev_tools/publish_evidence.py) and [Pages workflow](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/.github/workflows/pages.yml). |
+| `qualification.pull_requests.docs_only` | SCPF uses configured documentation prefixes; CBPF deliberately classifies Markdown-only diffs, because YAML specifications and verification definitions under docs/ are executable qualification inputs. The [classifier](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/ci/src/forge_dev_ci/classify.py) verifies the actual comparison before deciding. |
 | `qualification.permanent.reuse_pr_qualification` | SCPF selects reuse branches in configuration. CBPF reuses exact Ready evidence on DEV only through trusted merge-policy binding and permanent validation. A configuration flag alone must not permit reuse. |
-| `roots` | SCPF declares owner roots and output. CBPF has fixed product/module roots and a fixed build output; the current consumers include [module selection](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/ci/src/forge_dev_ci/module_selection.py), [selection](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/build/src/forge_dev_tools/selection.py) and [Pages source lookup](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/pages/src/forge_dev_tools/pages/git_source.py). |
+| `roots` | SCPF declares owner roots and output. CBPF has fixed product/module roots and a fixed build output; the current consumers include [module selection](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/ci/src/forge_dev_ci/module_selection.py), [selection](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/build/src/forge_dev_tools/selection.py) and [Pages source lookup](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/pages/src/forge_dev_tools/pages/git_source.py). |
 | `active_step`, `steps`, `run_strategy` | CBPF-specific qualification selection and ordering, read by the existing build owner. |
 
 The branch, publication and root configuration migration is not complete.
@@ -289,20 +289,20 @@ and execution so they can be exercised independently of GitHub Actions.
 
 | Workflow or job | Implementation and responsibility |
 | --- | --- |
-| `ci.yml / qualify-read-only` | [Branch validation and qualification reuse](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/merge-policy/src/forge_dev_merge_policy/merge.py), [software-changes action](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/.github/actions/software-changes/action.yml) and [qualify action](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/.github/actions/qualify/action.yml). Candidate checks have no write permission for accepted evidence. |
-| Software change classification | [classify.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/ci/src/forge_dev_ci/classify.py) verifies the PR comparison and identifies Markdown-only changes; Ready always uses the complete candidate diff. |
-| `module-select`, `module-tests` | [module_selection.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/ci/src/forge_dev_ci/module_selection.py) resolves affected owners and reverse dependencies; [CI workflow helpers](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/ci/src/forge_dev_ci/workflow.py) install and test each selected module. Independent jobs continue even if another fails. |
-| Qualification entry | [workflow.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/build/src/forge_dev_tools/workflow.py) translates workflow inputs into the existing runner arguments; [selection.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/build/src/forge_dev_tools/selection.py) resolves valid scope and order. |
-| Qualification execution | [runner.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/build/src/forge_dev_tools/runner.py) coordinates the run; [qualification_plan.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/build/src/forge_dev_tools/qualification_plan.py) defines check dependencies; [checks.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/build/src/forge_dev_tools/checks.py) executes checks and captures outcomes. |
-| Environments and SolidCraft execution | [qualification_environment.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/build/src/forge_dev_tools/qualification_environment.py), [runtime.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/build/src/forge_dev_tools/runtime.py), [model_collections.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/build/src/forge_dev_tools/model_collections.py) and [native_parallel.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/build/src/forge_dev_tools/native_parallel.py) prepare the required environments, collect and run independent CAD cases. |
-| `qualify-and-publish` | The same qualification action, plus [publish_evidence.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/build/src/forge_dev_tools/publish_evidence.py) for permanent evidence. Invalid adoption candidates fall back to fresh qualification. |
-| `archive-accepted` | [archive_workflow.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/archive/src/forge_dev_tools/archive_workflow.py) verifies source and evidence identities, appends the accepted snapshot and requests history publication. |
-| `publish-agent`, `request-dev-pages` | [publish_agent.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/verification/src/forge_dev_tools/publish_agent.py) refreshes the generated reading records; [CI workflow helpers](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/ci/src/forge_dev_ci/workflow.py) request Pages independently. |
-| `extended-models.yml` | [extended_workflow.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/build/src/forge_dev_tools/extended_workflow.py) and the existing runner handle Extended evidence separately from primary acceptance. |
-| `merge-policy.yml` | [merge.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/merge-policy/src/forge_dev_merge_policy/merge.py) verifies owner, branch roles, exact checks and integration; trusted MAIN owns the actual merge route. |
-| `pages.yml` | [lane_workflow.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/pages/src/forge_dev_tools/pages/lane_workflow.py) and [test_lane.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/pages/src/forge_dev_tools/pages/test_lane.py) coordinate source/evidence selection, read-only rendering and trusted publication. |
-| `history.yml` | [history_update.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/pages/src/forge_dev_tools/pages/history_update.py) prepares and appends the requested accepted milestone separately. |
-| `maintenance.yml` | [maintenance_workflow.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/archive/src/forge_dev_tools/maintenance_workflow.py) handles explicit historical maintenance; the build module owns developer diagnostics. |
+| `ci.yml / qualify-read-only` | [Branch validation and qualification reuse](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/merge-policy/src/forge_dev_merge_policy/merge.py), [software-changes action](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/.github/actions/software-changes/action.yml) and [qualify action](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/.github/actions/qualify/action.yml). Candidate checks have no write permission for accepted evidence. |
+| Software change classification | [classify.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/ci/src/forge_dev_ci/classify.py) verifies the PR comparison and identifies Markdown-only changes; Ready always uses the complete candidate diff. |
+| `module-select`, `module-tests` | [module_selection.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/ci/src/forge_dev_ci/module_selection.py) resolves affected owners and reverse dependencies; [CI workflow helpers](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/ci/src/forge_dev_ci/workflow.py) install and test each selected module. Independent jobs continue even if another fails. |
+| Qualification entry | [workflow.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/build/src/forge_dev_tools/workflow.py) translates workflow inputs into the existing runner arguments; [selection.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/build/src/forge_dev_tools/selection.py) resolves valid scope and order. |
+| Qualification execution | [runner.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/build/src/forge_dev_tools/runner.py) coordinates the run; [qualification_plan.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/build/src/forge_dev_tools/qualification_plan.py) defines check dependencies; [checks.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/build/src/forge_dev_tools/checks.py) executes checks and captures outcomes. |
+| Environments and SolidCraft execution | [qualification_environment.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/build/src/forge_dev_tools/qualification_environment.py), [runtime.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/build/src/forge_dev_tools/runtime.py), [model_collections.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/build/src/forge_dev_tools/model_collections.py) and [native_parallel.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/build/src/forge_dev_tools/native_parallel.py) prepare the required environments, collect and run independent CAD cases. |
+| `qualify-and-publish` | The same qualification action, plus [publish_evidence.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/build/src/forge_dev_tools/publish_evidence.py) for permanent evidence. Invalid adoption candidates fall back to fresh qualification. |
+| `archive-accepted` | [archive_workflow.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/archive/src/forge_dev_tools/archive_workflow.py) verifies source and evidence identities, appends the accepted snapshot and requests history publication. |
+| `publish-agent`, `request-dev-pages` | [publish_agent.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/verification/src/forge_dev_tools/publish_agent.py) refreshes the generated reading records; [CI workflow helpers](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/ci/src/forge_dev_ci/workflow.py) request Pages independently. |
+| `extended-models.yml` | [extended_workflow.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/build/src/forge_dev_tools/extended_workflow.py) and the existing runner handle Extended evidence separately from primary acceptance. |
+| `merge-policy.yml` | [merge.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/merge-policy/src/forge_dev_merge_policy/merge.py) verifies owner, branch roles, exact checks and integration; trusted MAIN owns the actual merge route. |
+| `pages.yml` | [lane_workflow.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/pages/src/forge_dev_tools/pages/lane_workflow.py) and [test_lane.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/pages/src/forge_dev_tools/pages/test_lane.py) coordinate source/evidence selection, read-only rendering and trusted publication. |
+| `history.yml` | [history_update.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/pages/src/forge_dev_tools/pages/history_update.py) prepares and appends the requested accepted milestone separately. |
+| `maintenance.yml` | [maintenance_workflow.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/archive/src/forge_dev_tools/maintenance_workflow.py) handles explicit historical maintenance; the build module owns developer diagnostics. |
 
 The separation is intentional:
 
@@ -344,7 +344,7 @@ agent refresh does not block publication after successful software
 qualification. A Markdown-only owner merge can request Pages without
 requalifying CAD. The website may show older generated evidence; the
 projection records its source identity and stale state. The TEST preview
-has a separate claim and candidate identity. See the [site instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/site/README.md)
+has a separate claim and candidate identity. See the [site instructions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/site/README.md)
 for exact publication and recovery procedures.
 
 ### Qualification execution
@@ -371,7 +371,7 @@ flowchart TD
 ```
 
 This diagram groups checks by dependency, not by a rigid serial schedule.
-The [qualification plan](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/modules/build/src/forge_dev_tools/qualification_plan.py)
+The [qualification plan](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/modules/build/src/forge_dev_tools/qualification_plan.py)
 defines the exact prerequisites and overlap. The runner records that plan
 and every actual check result. Source-only runs do not initialize SolidCraft.
 Full hosted primary runs normally use four workers; focused path requests
@@ -383,12 +383,12 @@ parallel with primary feedback, not in place of it.
 
 | Input | Meaning |
 | --- | --- |
-| [ci.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/ci.yml) | Active milestone, required layers, execution priority and pinned runtime roles |
-| [build.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/build.yml) | Explicit temporary-branch feedback request; ignored for Ready/permanent acceptance |
-| [qualification.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/tests/qualification.yml) | Complete, disjoint SolidCraft integration module scopes |
-| [composition.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/tests/composition.yml) | Required operation-composition observations |
-| [Test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/architecture/testing.md) | Test ownership and acceptance expectations |
-| [Traceability](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/architecture/traceability.md) | How specification, test and observed result are connected |
+| [ci.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/ci.yml) | Active milestone, required layers, execution priority and pinned runtime roles |
+| [build.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/build.yml) | Explicit temporary-branch feedback request; ignored for Ready/permanent acceptance |
+| [qualification.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/qualification.yml) | Complete, disjoint SolidCraft integration module scopes |
+| [composition.yml](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/composition.yml) | Required operation-composition observations |
+| [Test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/architecture/testing.md) | Test ownership and acceptance expectations |
+| [Traceability](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/architecture/traceability.md) | How specification, test and observed result are connected |
 
 ### Publication and evidence reuse
 
@@ -536,7 +536,7 @@ relevant existing tests and any new independent regression pass, required
 documentation agrees, applicable cheap and full gates pass, and the
 evidence identifies the source, runtime and execution scope. Report
 unknown impacts and unexecuted checks. Do not merge until the applicable
-[development policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/architecture/development-policy.md) permits it.
+[development policy](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/architecture/development-policy.md) permits it.
 
 ## Experiment and inspect a model without CAD
 
@@ -628,7 +628,7 @@ These entry points use the existing authorities and direct development commands.
 | Add feature | Modeling guide, architecture, approved change and public contract | Design approval, independent test and qualification |
 | Internal refactor | Architecture owner, current callers and affected tests | Preserve public behavior; no new contract IDs by default |
 | Experiment / probe | Trusted model and model-probe command above | Inspect intent, commands and measurement; not acceptance |
-| Add or modify test | [Test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/architecture/testing.md) and existing test source | Independent expectation, correct owner, targeted proof |
+| Add or modify test | [Test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/architecture/testing.md) and existing test source | Independent expectation, correct owner, targeted proof |
 | Debug SolidCraft failure | Exact test node, matching report and available trace | Use the exact SolidCraft reproduction route above; inspect report and trace |
 | Verify or review | Approved delta, exact diff and evidence | Apply completion rules above; distinguish historical evidence |
 
