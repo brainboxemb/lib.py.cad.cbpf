@@ -88,7 +88,9 @@ def test_foreign_cut_name_does_not_enter_local_receiver():
             local = Box(120, 80, 10)
             before = tuple(roots.values())
             with pytest.raises(ForgeError) as caught:
-                local.chamfer(0.5, edges=Edges.from_operation("Slot", faces=(Faces.TOP,)))
+                local.chamfer(
+                    0.5, edges=Edges.from_operation("Slot", faces=(Faces.TOP,))
+                )
             assert caught.value.code == "INVALID_OPERATION_REFERENCE"
             assert tuple(roots.values()) == before
 
@@ -104,15 +106,15 @@ def _observed_topology():
     after = before + [
         {"name": name, "exact": True, "plane_normal": None} for name in walls
     ]
-    edges = [
-        {"index": i, "name": f"{name}|top"} for i, name in enumerate(walls, 10)
-    ] + [
-        {"index": i, "name": f"{name}|bottom"} for i, name in enumerate(walls, 20)
-    ] + [
-        {"index": 30, "name": "bore|top"},
-        {"index": 31, "name": "outer|top"},
-        {"index": 32, "name": f"{walls[0]}|{walls[1]}"},
-    ]
+    edges = (
+        [{"index": i, "name": f"{name}|top"} for i, name in enumerate(walls, 10)]
+        + [{"index": i, "name": f"{name}|bottom"} for i, name in enumerate(walls, 20)]
+        + [
+            {"index": 30, "name": "bore|top"},
+            {"index": 31, "name": "outer|top"},
+            {"index": 32, "name": f"{walls[0]}|{walls[1]}"},
+        ]
+    )
     return before, after, edges
 
 
@@ -135,7 +137,10 @@ def test_slot_topology_selects_four_exact_upper_edges(fault):
     selector = Edges.from_operation("Slot", faces=(Faces.TOP,))
     if fault is None:
         assert select_operation_edges(selector, generated, edges, after) == (
-            10, 11, 12, 13
+            10,
+            11,
+            12,
+            13,
         )
     else:
         with pytest.raises(ForgeError):

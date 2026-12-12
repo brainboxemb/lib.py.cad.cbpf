@@ -102,9 +102,11 @@ model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
         assert body.name == "Plate" and body.closed
         assert body.minimum == pytest.approx((-100, -60, -t / 2), abs=1e-6)
         assert body.maximum == pytest.approx((100, 60, t / 2), abs=1e-6)
-        volume = 200 * 120 * t - math.pi * 2.5**2 * t - n * (
-            (2 * 4 * 20 + math.pi * 4**2) * t
-            + c**2 * (20 + math.pi * (4 + c / 3))
+        volume = (
+            200 * 120 * t
+            - math.pi * 2.5**2 * t
+            - n
+            * ((2 * 4 * 20 + math.pi * 4**2) * t + c**2 * (20 + math.pi * (4 + c / 3)))
         )
         assert body.volume_mm3 == pytest.approx(volume, abs=1e-4, rel=0)
         faces = native_query(backend, "model.faces", {"body": "Plate"})["faces"]
@@ -117,7 +119,9 @@ model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
         assert {
             tuple(round(v, 6) for v in face["cylinder"]["origin"][:2]) for face in caps
         } == stations
-        assert all(face["area"] == pytest.approx(math.pi * 4 * (t - c)) for face in caps)
+        assert all(
+            face["area"] == pytest.approx(math.pi * 4 * (t - c)) for face in caps
+        )
         (bore,) = [
             face
             for face in faces
@@ -141,7 +145,9 @@ model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
             and abs(face["plane_normal"][2]) == pytest.approx(1 / math.sqrt(2))
         ]
         assert len(slopes) == 2 * n
-        assert all(face["area"] == pytest.approx(20 * c * math.sqrt(2)) for face in slopes)
+        assert all(
+            face["area"] == pytest.approx(20 * c * math.sqrt(2)) for face in slopes
+        )
         edges = native_query(backend, "model.edges", {"body": "Plate"})["edges"]
         names = {face["name"] for face in faces}
         (bottom,) = [
@@ -157,11 +163,14 @@ model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
             ]
             length = 2 * math.pi * 2.5 if face is bore else math.pi * 4
             assert rim == pytest.approx(length)
-        assert sum(
-            edge["length"] == pytest.approx(20)
-            and bottom in (adjacent_faces(edge["name"], names) or set())
-            for edge in edges
-        ) == 2 * n
+        assert (
+            sum(
+                edge["length"] == pytest.approx(20)
+                and bottom in (adjacent_faces(edge["name"], names) or set())
+                for edge in edges
+            )
+            == 2 * n
+        )
 
     design = output / "model.sc"
     with forge_session(output, command) as (forge, backend):
@@ -173,9 +182,15 @@ model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
         (chamfer,) = [item for item in commands if item["command"] == "solid.chamfer"]
         assert len(chamfer["params"]["edges"]) == 4
         _assert_exact_seed_rim(backend, chamfer["params"]["edges"])
-        assert sum(item["command"] == "solid.pattern.rectangular" for item in commands) == int(repeat)
-        assert sum(item["command"] == "solid.mirror" for item in commands) == 2 * int(repeat)
-        assert not any(item["command"] in ("solid.combine", "solid.remove") for item in commands)
+        assert sum(
+            item["command"] == "solid.pattern.rectangular" for item in commands
+        ) == int(repeat)
+        assert sum(item["command"] == "solid.mirror" for item in commands) == 2 * int(
+            repeat
+        )
+        assert not any(
+            item["command"] in ("solid.combine", "solid.remove") for item in commands
+        )
         verify(forge, backend)
         forge.save(design)
     with forge_session(output, command, "reopen-session.json") as (forge, backend):
@@ -184,7 +199,10 @@ model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
         edits = [("thickness_mm", 12), ("size_mm", 0.7)]
         if repeat:
             edits.append(("pitch_mm", 32))
-        for name, value in [*edits, *((name, values[name]) for name, _ in reversed(edits))]:
+        for name, value in [
+            *edits,
+            *((name, values[name]) for name, _ in reversed(edits)),
+        ]:
             edit = native_query(
                 backend, "parameters.change", {"name": name, "expression": value}
             )
