@@ -44,3 +44,106 @@ contracts; initially limit to demonstrated selections and planes.
 Public spelling and exact scope require review. Grouped cut/join pattern
 and mirror are separate feasibility cases; a Draft feature is not a
 seed extrusion. Do not claim a group is supported from the prism test.
+
+## Measured results, 2026-12-12
+
+S154 was accepted on DEV at cb4b4c08 with permanent run 49031003565
+and matching snapshot/step0154. Extended run 49031453839 passed.
+The review and changed development priority are on DEV at 16cdf801.
+
+The [six-case focused run](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49031505182)
+passed all six selected CAD tests in 7.26 s at research head d425704c.
+The build, verification and pages checks also passed. All geometric
+checks use independent volume and ray-section expectations, not an
+output regenerated from the result under test.
+
+| Witness | Result |
+| --- | --- |
+| Rectangular prism, standard neutral plane, face names | Pass |
+| Rectangular prism, offset neutral plane, negative pull, points | Pass |
+| Inclined trapezoid, standard neutral plane, points | Pass |
+| Inclined trapezoid, offset neutral plane, negative pull, face names | Pass |
+| Drafted tool consumed by cut; repeat Combine and mirror row | Pass |
+| Drafted tool consumed by join; repeat Combine | Pass |
+
+For the first four, angle 5 → -4 → 8 → 5 survives save/reopen with
+both selected flank sections, the other four planes and the analytic
+volume intact. For the last two, the exact observed Combine feature,
+not a guessed extrusion or Draft feature name, is the repeat source.
+Count 3 → 2 → 3 and angle 3 → -3 → 3 survive reopen with the
+expected closed receiver and sampled flank sections. The cut also
+mirrors the original Combine and its repeat. This establishes that
+the consuming Combine can carry the already-drafted tool geometry;
+it does not establish a general group of independent operations.
+
+Two additional cases exercise source width/length edits, a symbolic
+neutral offset, positive/negative angles, neutral-section invariance
+and preservation of an unrelated body, with save/reopen at every edit.
+Their focused run is [49032308579](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49032308579);
+the original six-case result is independent of this additional run.
+No full product qualification or merge is claimed for this research.
+
+## Proposed implementation checkpoint S155 (contract review required)
+
+Recommend the spelling from #999, with the existing Axis and Vector
+direction vocabulary:
+
+```python
+from cbpf import Box, Faces, Plane, Axis
+
+body = Box(20, 12, 6)
+body = body.draft(
+    angle_deg=5,
+    faces=(Faces.FRONT, Faces.BACK),
+    neutral_plane=Plane.YZ.move(x=-10),
+    pull=Axis.X,
+)
+```
+
+Omitting pull means the neutral-plane normal; reversing it can use
+`-Axis.X`. The neutral section is fixed, not a second sketch or an
+all-edge offset. The initial proposed plane scope is standard and
+translated standard planes, including expression-driven translation
+once the corresponding execution witness passes. Rotation and a
+general oblique pull contract are deferred. The existing construction
+plane command can bind a plane by observed feature ID; pinned
+SolidCraft's plane parser accepts an ID. Verify that path before
+claiming it works through CBPF.
+
+Cardinal selection must use the existing unique observed planar
+face resolution on the exact receiver. Inclined dovetail flanks
+need an explicit owner-local XYZ selection, following the existing
+point-selection convention, or an already-supported exact face
+reference that identifies those flanks. Proposed point input is
+a tuple of XYZ triples. Do not equate an inclined flank with a
+cardinal selector, expose SolidCraft-specific topology names in
+the public API, or silently accept a nearest unrelated face.
+The SolidCraft face parser accepts numeric points; the explicit
+body is necessary but by itself does not prove that the point
+is on one unique intended face. Verify wrong-body, off-surface
+and boundary picks; reject ambiguous selections using actual
+kernel observations. Do not implement geometry classification
+in CBPF. Expression-driven point authoring needs separate
+evidence and is not included in the initial public claim.
+
+Implementation sequence after contract review:
+
+1. Author a receiver-preserving Draft operation in the existing
+   frontend/IR style; validate types, ownership, selection and
+   direction, keeping angle expressions and plane intent.
+2. Translate through the existing modifier planner and bind exact
+   body and face observations at execution. Use SolidCraft
+   `solid.draft` and preserve the feature identity. No loft, taper
+   substitution or change to the kernel.
+3. Exercise public API, unit/IR contracts, saved geometry and
+   rejection cases; provide the API example and CHANGELOG entry.
+   Preserve existing tapered-extrusion behavior.
+4. Address applied cut/join repetition as a separately bounded
+   checkpoint, using the observed consuming Combine demonstrated
+   here. Existing detached-tool additive eligibility is not
+   silently broadened. Prove matching socket/key clearance in
+   both insertion directions before a consumer migration.
+
+The user-visible Draft API has not been implemented. Exact argument
+names and selection scope require review; the catalog and SCPF
+remain unchanged. Resume #483 after the Draft work.
