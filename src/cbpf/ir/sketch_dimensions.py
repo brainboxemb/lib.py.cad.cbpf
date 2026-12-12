@@ -75,6 +75,73 @@ SketchDimensionIR = SketchLengthDimensionIR | SketchAngleDimensionIR
 
 
 @dataclass(frozen=True)
+class SketchGeometricConstraintIR:
+    """One explicit geometric relationship between authored references."""
+
+    kind: Literal[
+        "horizontal", "vertical", "coincident", "parallel", "perpendicular", "equal"
+    ]
+    operands: tuple[SketchReferenceIR, ...]
+
+    def __post_init__(self) -> None:
+        """Reject unknown kinds, invalid arity and repeated addresses."""
+        if self.kind not in (
+            "horizontal",
+            "vertical",
+            "coincident",
+            "parallel",
+            "perpendicular",
+            "equal",
+        ):
+            raise _invalid("Unknown geometric constraint kind.")
+        counts = (1, 2) if self.kind in ("horizontal", "vertical") else (2,)
+        if (
+            not isinstance(self.operands, tuple)
+            or len(self.operands) not in counts
+            or not all(isinstance(ref, SketchReferenceIR) for ref in self.operands)
+            or len(set(self.operands)) != len(self.operands)
+        ):
+            raise _invalid("Expected distinct geometric constraint operands.")
+
+    def validate(self, sketch: SketchIR) -> None:
+        """Validate point and curve roles against the actual sketch owner."""
+        roles = []
+        for ref in self.operands:
+            source = resolve_sketch_reference(sketch, ref)
+            if ref.kind in ("vertex", "center", "origin"):
+                roles.append("point")
+            elif ref.kind == "curve":
+                curve: object = source
+                if (
+                    isinstance(source, (ContourIR, OpenChainIR))
+                    and ref.member is not None
+                ):
+                    curve = source.segments[ref.member]
+                if isinstance(curve, LineSegmentIR):
+                    roles.append("line")
+                elif isinstance(curve, (Circle2DIR, ArcThroughSegmentIR)):
+                    roles.append("round")
+                else:
+                    roles.append("unsupported")
+            else:
+                roles.append("unsupported")
+        if self.kind in ("horizontal", "vertical"):
+            valid = roles in (["line"], ["point", "point"])
+        elif self.kind == "coincident":
+            valid = roles == ["point", "point"]
+        elif self.kind in ("parallel", "perpendicular"):
+            valid = roles == ["line", "line"]
+        else:
+            valid = roles in (["line", "line"], ["round", "round"])
+        if not valid:
+            raise _invalid("Incompatible geometric constraint operands.")
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the ordered authored references."""
+        return {"kind": self.kind, "operands": [ref.to_dict() for ref in self.operands]}
+
+
+@dataclass(frozen=True)
 class SketchDimensionsIR:
     """Explicit seed sources, point anchors and ordered driving dimensions.
 
@@ -87,6 +154,7 @@ class SketchDimensionsIR:
     seed_sources: tuple[int | None, ...]
     anchors: tuple[SketchReferenceIR, ...]
     dimensions: tuple[SketchDimensionIR, ...]
+    constraints: tuple[SketchGeometricConstraintIR, ...] = ()
 
     def validate(self, sketch: SketchIR) -> None:
         """Check exact local addresses, seed eligibility and independent kinds."""
@@ -114,9 +182,20 @@ class SketchDimensionsIR:
             _seed(sketch.open_chain)
         for entity in sketch.entities:
             _seed(entity)
+        if not isinstance(self.constraints, tuple) or not all(
+            isinstance(c, SketchGeometricConstraintIR) for c in self.constraints
+        ):
+            raise _invalid("Expected immutable geometric constraints.")
+        seen_constraints: set[tuple[str, frozenset[SketchReferenceIR]]] = set()
+        for constraint in self.constraints:
+            constraint.validate(sketch)
+            constraint_key = (constraint.kind, frozenset(constraint.operands))
+            if constraint_key in seen_constraints:
+                raise _invalid("Duplicate geometric constraint.")
+            seen_constraints.add(constraint_key)
         if (
             not isinstance(self.anchors, tuple)
-            or not self.anchors
+            or (not self.anchors and not self.constraints)
             or not all(isinstance(a, SketchReferenceIR) for a in self.anchors)
             or len(set(self.anchors)) != len(self.anchors)
         ):
@@ -127,7 +206,7 @@ class SketchDimensionsIR:
             resolve_sketch_reference(sketch, anchor)
         if (
             not isinstance(self.dimensions, tuple)
-            or not self.dimensions
+            or (not self.dimensions and not self.constraints)
             or not all(isinstance(d, SketchDimensionIR) for d in self.dimensions)
         ):
             raise _invalid("Expected immutable driving dimensions.")
@@ -169,11 +248,16 @@ class SketchDimensionsIR:
 
     def to_dict(self) -> dict[str, object]:
         """Serialize seeds and relationships without engine identities."""
-        return {
+        result: dict[str, object] = {
             "seed_sources": list(self.seed_sources),
             "anchors": [anchor.to_dict() for anchor in self.anchors],
             "dimensions": [dimension.to_dict() for dimension in self.dimensions],
         }
+        if self.constraints:
+            result["constraints"] = [
+                constraint.to_dict() for constraint in self.constraints
+            ]
+        return result
 
 
 def _curve(target: SketchReferenceIR) -> None:

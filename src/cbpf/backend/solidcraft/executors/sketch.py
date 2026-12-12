@@ -25,9 +25,11 @@ from cbpf.backend.solidcraft.executors.context import (
 )
 from cbpf.backend.solidcraft.faces import NativeFace
 from cbpf.backend.solidcraft.sketch_dimensions import (
+    bind_constraints,
     bind_dimensions,
     bind_seed_topology,
     observe_arc_order,
+    verify_constraint,
     verify_dimension,
 )
 from cbpf.backend.solidcraft.text import observe_text, text_regions
@@ -237,9 +239,18 @@ class SketchExecutor:
                 )
         if sketch.dimensions is not None:
             anchors, dimensions = bind_dimensions(sketch, boundaries, reversed_arcs)
-            anchored = self._context.execute(anchors)
-            if anchored.get("sketch", {}).get("solved") is not True:
-                raise invalid_response("Authored sketch anchors did not solve.")
+            if anchors.points:
+                anchored = self._context.execute(anchors)
+                if anchored.get("sketch", {}).get("solved") is not True:
+                    raise invalid_response("Authored sketch anchors did not solve.")
+            constraint_ids: set[str] = set()
+            for bound_constraint in bind_constraints(sketch, boundaries, reversed_arcs):
+                constraint_id = verify_constraint(
+                    self._context.execute(bound_constraint)
+                )
+                if constraint_id in constraint_ids:
+                    raise invalid_response("Reused geometric constraint identity.")
+                constraint_ids.add(constraint_id)
             dimension_names: set[str] = set()
             for dimension, bound_dimension in zip(
                 sketch.dimensions.dimensions, dimensions, strict=True
