@@ -37,7 +37,9 @@ def _repeat(seed, mode, refs):
         )
     guide = None
     if mode == "path":
-        points = ((0, 0), (20, 0), (20, 30), (0, 30))
+        # Both seed centers project onto one long forward segment. The
+        # implicit path start is the projected source, not the first vertex.
+        points = ((0, 15), (60, 15), (60, 45), (0, 45))
         guide = SketchIR(
             "Guide",
             Plane.XY,
