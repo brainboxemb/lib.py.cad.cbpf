@@ -14,6 +14,18 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [Step 0146] - 2026-12-12
+
+### Verification only
+
+- **Verified:** A bottom-anchored component can combine stock chamfers,
+  a revolved lead-in bore pattern, a named diagonal slot cut and chamfer,
+  and recursive applied feature repetitions. Independent geometry checks
+  cover eight slots, four bores and a rotated linked occurrence, including
+  saved thickness, pitch and chamfer edits. Existing modeling code, public
+  signatures and serialized IR remain unchanged. Actual catalog adoption
+  remains separate.
+
 ## [Step 0145] - 2026-12-12
 
 ### Public API and behavior

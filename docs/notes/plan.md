@@ -5,12 +5,19 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current status — S145 accepted (2026-12-12)
+## Current status — S146 accepted (2026-12-12)
+
+S146 (#956, Change 0412) is accepted on DEV at `a83d22e7`.
+Permanent primary 48984438736 published `fa0ea88a`; immutable
+`snapshot/step0146` at `dddcf95a` matches the accepted source tree.
+The compact combined operation witness passed without changes to the
+modeling implementation. Actual catalog migration is deferred by the
+catalog maintainer; broader P2–P5 design remains unallocated.
 
 S145 (#954, Change 0411) is accepted on DEV at `dc60c1e3`.
 Permanent primary 48981548192 published `b177d7ed`; immutable
 `snapshot/step0145` at `3c593b78` matches the accepted source tree.
-S146 is the active verification candidate (Change 0412).
+S146 followed this bounded step.
 
 S144 (#953, Change 0410) is accepted on DEV at `c42ce8f2`.
 Permanent primary 48974374287 and identical-tree `snapshot/step0144`
@@ -49,8 +56,9 @@ remain separate.
 Maintainer direction 2026-12-12 (#947): deliver P1 in small independently
 accepted steps. Split the former S141 scope into shared selection, direct
 feature mirror, recursive composition and multi-command groups. Preserve
-integrated consumer verification after them. S145 is accepted; S146 is the active verification checkpoint.
-P2–P5 are not yet allocated.
+integrated consumer verification after them. S146 is the accepted compact
+verification checkpoint; the actual catalog consumer remains independent.
+P2–P5 are not yet allocated; design proposals are in research PR #948.
 Each step retains the normal checks, DEV integration and snapshot cycle.
 
 ## Previous API documentation priority (2026-12-09)
@@ -153,7 +161,7 @@ Writing and acceptance rules: [API writing standard](../dhf/architecture/documen
 | S143 | Recursive applied pattern and mirror composition | Accepted #952 at `e954c092`; permanent, Extended and snapshot verified. |
 | S144 | Multi-command feature spans and additive groups | Accepted #953 at `c42ce8f2`; permanent primary 48974374287 and snapshot verified. |
 | S145 | Named cut-generated rims | Accepted #954 at `dc60c1e3`; permanent primary 48981548192 and snapshot verified. One-slot and eight-slot chamfer/fillet witnesses. [Review](../dhf/history/reviews/step0145-named-cut-generated-rims.md). |
-| S146 | Combined applied worktop operations | Active verification candidate, Change 0412. Compact public-chain witness; retain historical regressions. Actual Simple MFT and Flex Bench Dog catalog acceptance separate. |
+| S146 | Combined applied worktop operations | Accepted #956 at `a83d22e7`; permanent primary 48984438736 and snapshot verified. Compact worktop and linked rotated occurrence; no product implementation change. Actual catalog migration deferred. [Review](../dhf/history/reviews/step0146-combined-worktop.md). |
 | Deferred | Associative in-plane plastic feature placement (#210) | Maintainer decision 15:34 UTC: extra capability, not missing production parity; no reserved step. |
 | Later | Sheet-metal manufacturing/export and unfold/refold (#413) | Existing verification evidence retained; new public API deferred for separate review. |
 | Later joint phase | Native rigid/as-built/revolute relationships (#412) | Separate delivery after static assemblies; exact milestone position remains for review. |
