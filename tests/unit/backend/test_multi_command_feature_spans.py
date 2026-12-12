@@ -20,7 +20,9 @@ from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
 from cbpf.shared.geometry import Edges, Plane
 
 
-@pytest.mark.parametrize("kind", ["linear", "rectangular", "circular", "path", "mirror"])
+@pytest.mark.parametrize(
+    "kind", ["linear", "rectangular", "circular", "path", "mirror"]
+)
 @pytest.mark.parametrize("reverse", [False, True])
 @pytest.mark.verifies("VER-SOLPAT-SPAN-PLAN", id="TEST-SOLPAT-SPAN-PLAN")
 def test_composite_cut_and_modifier_preserve_complete_span(kind, reverse):
@@ -34,9 +36,7 @@ def test_composite_cut_and_modifier_preserve_complete_span(kind, reverse):
     tool = ShapeIR(BooleanIR(a, b, "join"))
     cut = ShapeIR(BooleanIR(base, tool, "cut"))
     bevel = ShapeIR(
-        EdgeModifierIR(
-            cut, 0.5, Edges("points", points=((18, 15, 5),)), kind="chamfer"
-        )
+        EdgeModifierIR(cut, 0.5, Edges("points", points=((18, 15, 5),)), kind="chamfer")
     )
     refs = (0, 1) if reverse else (1, 0)
     if kind == "mirror":
@@ -62,7 +62,9 @@ def test_composite_cut_and_modifier_preserve_complete_span(kind, reverse):
                 Plane.XY,
                 (
                     ContourIR(
-                        tuple(ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)),
+                        tuple(
+                            ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)
+                        ),
                         tuple(LineSegmentIR(f"s{i}") for i in range(4)),
                     ),
                 ),

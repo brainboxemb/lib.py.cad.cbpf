@@ -265,9 +265,7 @@ def test_mirror_complete_logical_span_binds_all_observed_features(fault):
     b = ShapeIR(CylinderIR(4, 20), position=(20, 5, 0))
     cut = ShapeIR(BooleanIR(base, ShapeIR(BooleanIR(a, b, "join")), "cut"))
     bevel = ShapeIR(
-        EdgeModifierIR(
-            cut, 0.5, Edges("points", points=((13, 5, 4),)), kind="chamfer"
-        )
+        EdgeModifierIR(cut, 0.5, Edges("points", points=((13, 5, 4),)), kind="chamfer")
     )
     model = ModelIR((ShapeIR(FeatureMirrorIR(bevel, Plane.YZ, (1, 0))),))
     box = {
@@ -382,7 +380,8 @@ def test_mirror_complete_logical_span_binds_all_observed_features(fault):
             ]
         else:
             with pytest.raises(
-                ForgeError, match="Missing (named native feature identity|observed feature name)"
+                ForgeError,
+                match="Missing (named native feature identity|observed feature name)",
             ) as caught:
                 backend.execute(model)
             assert caught.value.code == "BACKEND_INVALID_RESPONSE"

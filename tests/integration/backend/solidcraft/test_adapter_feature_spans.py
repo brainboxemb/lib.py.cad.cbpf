@@ -64,22 +64,15 @@ def _check_features(backend, query, expected_operations):
     ]
     (repeat,) = repeats
     assert "bodies" not in repeat["params"]
-    assert not any(
-        c["command"] in ("solid.combine", "solid.remove") for c in commands
-    )
+    assert not any(c["command"] in ("solid.combine", "solid.remove") for c in commands)
     actual = [
-        c["params"]["operation"]
-        for c in commands
-        if c["command"] == "solid.cylinder"
+        c["params"]["operation"] for c in commands if c["command"] == "solid.cylinder"
     ]
     assert actual == expected_operations
     requests = [
         row["request"]
         for row in backend.trace
-        if row.get("request", {})
-        .get("params", {})
-        .get("arguments", {})
-        .get("command")
+        if row.get("request", {}).get("params", {}).get("arguments", {}).get("command")
         in ("solid.cylinder", "solid.chamfer")
     ]
     names = []
@@ -95,7 +88,9 @@ def _check_features(backend, query, expected_operations):
     assert repeat["params"]["features"] == names
 
 
-@pytest.mark.parametrize("mode", ["linear", "rectangular", "circular", "path", "mirror"])
+@pytest.mark.parametrize(
+    "mode", ["linear", "rectangular", "circular", "path", "mirror"]
+)
 @pytest.mark.verifies("VER-SOLPAT-SPAN-GEOMETRY", id="TEST-SOLPAT-SPAN-GEOMETRY")
 def test_composite_span_geometry(mode, native_case, native_session, native_query):
     """Given: Two applied cylindrical cutters as one logical operation.
@@ -146,7 +141,8 @@ def test_composite_span_geometry(mode, native_case, native_session, native_query
         assert body.minimum == pytest.approx((-60, -50, -thickness / 2), abs=1e-6)
         assert body.maximum == pytest.approx((60, 50, thickness / 2), abs=1e-6)
         expected = 120 * 100 * thickness - math.pi * (
-            len(a_stations) * (radius**2 * thickness + chamfer**2 * (radius + chamfer / 3))
+            len(a_stations)
+            * (radius**2 * thickness + chamfer**2 * (radius + chamfer / 3))
             + len(b_stations) * 4 * thickness
         )
         assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
@@ -164,7 +160,9 @@ def test_composite_span_geometry(mode, native_case, native_session, native_query
             assert {
                 tuple(round(v, 6) for v in f["cylinder"]["origin"][:2]) for f in bores
             } == stations
-            assert all(f["area"] == pytest.approx(2 * math.pi * r * height) for f in bores)
+            assert all(
+                f["area"] == pytest.approx(2 * math.pi * r * height) for f in bores
+            )
         cones = [f for f in faces if f.get("cone")]
         assert len(cones) == len(a_stations)
         assert {
@@ -215,8 +213,12 @@ def test_composite_span_geometry(mode, native_case, native_session, native_query
 
 
 @pytest.mark.parametrize("mode", ["rectangular", "mirror"])
-@pytest.mark.verifies("VER-SOLPAT-ADDITIVE-GROUP-GEOMETRY", id="TEST-SOLPAT-ADDITIVE-GROUP-GEOMETRY")
-def test_dependent_join_cut_span_geometry(mode, native_case, native_session, native_query):
+@pytest.mark.verifies(
+    "VER-SOLPAT-ADDITIVE-GROUP-GEOMETRY", id="TEST-SOLPAT-ADDITIVE-GROUP-GEOMETRY"
+)
+def test_dependent_join_cut_span_geometry(
+    mode, native_case, native_session, native_query
+):
     """Given: A joined cylinder drilled through and chamfered on its upper rim.
     When: Repeat the entire join, cut and modifier.
     Then: Both raised annuli retain the through bore and chamfer on one plate.
