@@ -170,3 +170,9 @@ design evidence, not executed CBPF solver tests. S147 full Ready
 48986966494 passed (1605 unit, 479 source integration, 539 tooling,
 651 CAD); #960 merged at `4fbaef3e`. Permanent qualification remains
 separate.
+
+The [S151–S153 composition and association preparation](p2-sketch-composition-association-s147.md)
+identifies detached profile extraction and seed-driven datum extents as
+specific relation-loss risks in current source paths. It proposes owner
+identity, transform/repetition ordering, associative references and six
+integrated acceptance families without changing existing contracts.
