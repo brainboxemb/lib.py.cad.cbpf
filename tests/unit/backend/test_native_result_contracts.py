@@ -3,6 +3,7 @@
 import pytest
 
 from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.results import (
@@ -352,3 +353,36 @@ def test_exact_dependent_mirror_remove_observation():
         SolidCraftBackend._result_bodies(
             response, "Source", None, live, False, dependent="Unknown"
         )
+
+
+@pytest.mark.parametrize("count", [1, 2, 3])
+def test_independent_text_body_count(count):
+    """Given: Two new body identities returned by an independent extrusion.
+    When: Validate against one, two or three selected text material regions.
+    Then: Only the exact count passes; changing an existing body is rejected.
+    """
+    response = {
+        "created_bodies": ["I", "O"],
+        "changed_bodies": [],
+        "removed_bodies": [],
+        "bodies": ["I", "O", "Existing"],
+    }
+    command = ExtrudeCommand(3, "positive")
+    kwargs = dict(
+        target=None,
+        tool=None,
+        live={"Existing"},
+        completed=set(),
+        expected_name=None,
+        native_owner=None,
+        expected_new_bodies=count,
+    )
+    if count == 2:
+        assert validate_transition(command, response, **kwargs).identities == ("I", "O")
+        with pytest.raises(ForgeError):
+            validate_transition(
+                command, {**response, "changed_bodies": ["Existing"]}, **kwargs
+            )
+    else:
+        with pytest.raises(ForgeError):
+            validate_transition(command, response, **kwargs)

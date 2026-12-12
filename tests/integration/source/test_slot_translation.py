@@ -77,7 +77,7 @@ def test_symbolic_straight_slot_keeps_endpoint_and_width_dependencies():
 
     Given: An overall-length slot with three named dimension parameters.
     When: Build an extrusion model and translate its slot.
-    Then: Parameter publication, horizontal axis, width and midpoint expressions agree.
+    Then: Both endpoint expressions and width are sent without auxiliary constraints.
     """
     end = Parameter("end_mm", 20)
     y = Parameter("y_mm", 10)
@@ -86,24 +86,38 @@ def test_symbolic_straight_slot_keeps_endpoint_and_width_dependencies():
     model = ModelIR((profile.extrude(5).to_ir(),))
     assert {p.name for p in model.parameters} == {"end_mm", "y_mm", "width_mm"}
     command = StraightSlotTranslator().translate(profile.to_ir())
-    assert command.axis == "horizontal"
-    assert command.midpoint is not None
-    assert command.to_dict()["params"]["params"]["width"] == "width_mm"
-    assert "end_mm" in command.length
-    assert "y_mm" in command.midpoint[1]
+    request = command.to_dict()["params"]
+    assert request["command"] == "sketch.slot.center_to_center"
+    assert request["params"]["p0"] == list(command.p0)
+    assert request["params"]["p1"] == list(command.p1)
+    assert request["params"]["width"] == "width_mm"
+    for point in (command.p0, command.p1):
+        assert all(isinstance(value, str) for value in point)
+        assert "end_mm" in point[0] and "width_mm" in point[0]
+        assert "y_mm" in point[1]
+    assert request["params"]["connect"] is False
+    assert request["dimensions"] == {}
+    assert request["locate"] is False
+    assert command.finishing_constraints({}) == ()
 
 
-def test_symbolic_diagonal_slot_fails_as_backend_limit():
-    """Reject unsupported symbolic diagonal slot translation.
+def test_mixed_diagonal_slot_fixes_only_the_literal_cap():
+    """Translate a diagonal slot with one fixed and one editable point.
 
-    Given: A diagonal slot with a named endpoint X coordinate.
-    When: Translate the profile.
-    Then: ForgeError identifies the backend translation phase.
+    Given: A fixed origin and a named X coordinate for the other cap.
+    When: Translate and bind the actual created cap identities.
+    Then: The editable point stays symbolic and only the origin cap is fixed.
     """
     profile = SlotCenterToCenter2D((0, 0), (Parameter("x_mm", 20), 10), 8)
-    with pytest.raises(ForgeError) as caught:
-        StraightSlotTranslator().translate(profile.to_ir())
-    assert caught.value.phase == "backend_translation"
+    command = StraightSlotTranslator().translate(profile.to_ir())
+    assert command.p0 == (0, 0)
+    assert command.p1 == ("x_mm", 10)
+    assert command.dimensions == {"width": 8}
+    (fix,) = command.finishing_constraints({"curves": ["l1", "a1", "l2", "a2"]})
+    assert fix.to_dict() == {
+        "command": "sketch.constraint.fix",
+        "params": {"entities": ["a2.center"], "fixed": True},
+    }
 
 
 @pytest.mark.parametrize("angle", [30, 45, 135])
@@ -111,9 +125,9 @@ def test_fixed_diagonal_symbolic_translation_preserves_native_dimensions(angle):
     """Translate diagonal slots with symbolic placement.
 
     Given: An 80 mm centerline at 30, 45 or 135 degrees and named X/Y offsets.
-    When: Collect and translate the slot and bind its finishing constraints.
-    Then: The original endpoints, length, angle, width, offset expressions
-          and angle/horizontal/vertical constraints agree.
+    When: Collect and translate the slot using the authored position.
+    Then: The two point expressions drive placement and the fixed width is
+          dimensioned without additional angle or location commands.
     """
     x = Parameter("x_mm", 100)
     y = Parameter("y_mm", 120)
@@ -124,16 +138,27 @@ def test_fixed_diagonal_symbolic_translation_preserves_native_dimensions(angle):
     assert intent.p0 == (0, 0)
     assert intent.p1 == end
     command = StraightSlotTranslator().translate(intent)
-    assert command.length == pytest.approx(80)
-    assert command.angle == pytest.approx(angle)
-    assert command.to_dict()["params"]["dimensions"]["width"] == 24
-    assert command.midpoint is not None
-    assert "x_mm" in command.midpoint[0]
-    assert "y_mm" in command.midpoint[1]
-    constraints = command.finishing_constraints({"centre_line": "l1", "middle": "p1"})
-    angular, horizontal, vertical = [item.to_dict() for item in constraints]
-    assert angular["params"]["entities"] == ["l1", "x"]
-    assert angular["params"]["type"] == "angle"
-    assert angular["params"]["value"] == pytest.approx(angle)
-    assert horizontal["params"]["type"] == "horizontal"
-    assert vertical["params"]["type"] == "vertical"
+    assert command.p0 == ("x_mm", "y_mm")
+    assert command.p1 == (f"({end[0]} mm + x_mm)", f"({end[1]} mm + y_mm)")
+    assert command.dimensions == {"width": 24}
+    assert command.to_dict()["params"]["locate"] is False
+    assert command.finishing_constraints({}) == ()
+
+
+def test_mixed_overall_slot_derives_both_cap_centers():
+    """Retain the fixed outer endpoint of an editable horizontal slot.
+
+    Given: A fixed point and one parameter-driven X coordinate at Y=12.
+    When: Translate the profile.
+    Then: Both cap centers depend on the signed direction and half width,
+          without a separate placement or length command.
+    """
+    end = Parameter("end_mm", 30)
+    profile = SlotOverall2D((10, 12), (end, 12), 8)
+    command = StraightSlotTranslator().translate(profile.to_ir())
+    request = command.to_dict()["params"]
+    assert request["command"] == "sketch.slot.center_to_center"
+    assert command.dimensions == {"width": 8}
+    assert request["locate"] is False
+    assert "end_mm" in command.p0[0] and "end_mm" in command.p1[0]
+    assert command.finishing_constraints({}) == ()

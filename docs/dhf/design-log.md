@@ -1,34 +1,28 @@
-# Step0137 — Positioned sketch revolution
+# Step0142 — Direct applied feature mirror (Draft)
 
-[Change 0397](changes/0397-s137-positioned-sketch-revolve.md), issue #840. Approved consumer priority: Corner Bracket
-(catalog #331). The accepted S136 snapshot 889dc2fc remains immutable.
+[Change 0408](changes/0408-direct-applied-feature-mirror.md), issues #946 and #947.
+S141 accepted at 3d7975a7; permanent primary run 48966125455 and the
+identical-tree snapshot at af9f56bd were verified.
 
 ## Design
 
-For a reusable positioned plane or explicit sketch frame, resolve Axis
-as the owner-local Cartesian direction through the authored sketch origin.
-Keep standard-plane Axis and legacy offset/AxisLine behavior. Validate
-coplanarity in neutral IR; retain symbolic origin coordinates and fixed
-rotation. Reuse the current sketch and revolve translators and direct
-cut/pattern ownership. No new public signature or IR field.
+Keep the existing whole-body mirror and add keyword-only applied feature
+selection. Reuse S141's exact selection and offset helpers, shared
+receiver-history span resolution and the existing observed feature ledger.
+FeatureMirrorIR retains same-receiver continuity, owner-local plane,
+canonical operation references and original history. No new body is
+created by the feature mirror.
 
 ## Production comparison
 
-Pinned SCPF 92a32a8d08ae7dd50579a19f72edfaf21c3ce5f9 supports the unrotated
-closed profile, explicit coplanar axis line, partial/symmetric sweep and
-direct cut. The positioned-frame extension is new, not qualified parity.
+Pinned SCPF stable bd9f4a4749c72be115eec78637ebf75667770cb1 exposes
+rectangular/circular feature selection but not this public mirror contract.
+Existing public pattern and body mirror signatures remain compatible.
+Production Forge is unchanged; no consumer migration required.
 
-## Limits and deferred work
+## Limits and verification
 
-Editable rotations are not yet supported for revolve. Face/datum support,
-open chains, patterned/multiple profiles and text remain excluded.
-Feature-pattern expansion and source-ownership architecture remain
-separate workstreams; the consumer priority supersedes their previous
-execution order.
-
-## Qualification
-
-Library S137 accepted; immutable snapshot a85f37be, permanent qualification
-run 48580297262. See the controlled change for the library evidence and
-separate catalog acceptance checkpoints. This does not claim that the
-catalog migration has passed.
+Direct single-command applied cuts and associated edge modifiers only.
+Recursive repeat sources and multi-command/additive spans remain separate
+S143/S144. Keep the existing test infrastructure. Controlled responses
+and independent CAD geometry tests are prepared; execution evidence pending.

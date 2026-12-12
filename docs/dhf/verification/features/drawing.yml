@@ -13,6 +13,7 @@ verifications:
     method: Execute neutral IR with two components and two drawing declarations.
     criteria:
       - Explicit creation and actual PDF, PNG, STEP and STL outputs preserve measured geometry.
+      - All three derived views inherit the exact front occurrence, including an explicit isometric style and saved reopen.
       - Foreign handles, stale handles and incompatible formats fail.
       - Linear, face and radial dimensions measure 80, 80 and 10 mm on a known plate.
       - Native properties, title block override, revision and note are retained.
@@ -32,4 +33,5 @@ verifications:
     criteria:
       - Default and explicit hidden settings omit tangent transitions while silhouettes remain.
       - Explicit show draws tangent transitions; per-view false overrides inherited show.
+      - The linked standard isometric view inherits the front view's tangent setting, and the projected tangent line follows that setting.
       - Geometry remains unchanged.

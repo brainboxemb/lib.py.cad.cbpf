@@ -69,6 +69,60 @@ def test_shape_pattern(
     )
 
 
+@pytest.mark.verifies("VER-FMIRROR-PUBLIC-EXAMPLE", id="TEST-FMIRROR-PUBLIC-EXAMPLE")
+def test_feature_mirror_example(
+    native_case, native_query, forge_session, snapshot_examples
+):
+    """Given: The public applied-cutter mirror example and its expected IR.
+    When: Load and execute the example through Forge.
+    Then: One closed plate has the two exact through bores and one mirror.
+    """
+    output, command = native_case("feature_mirror")
+    folder = snapshot_examples / "feature_mirror"
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(folder / "model.py")
+        assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+        result = forge.execute(model)
+        (body,) = forge.measure()
+        assert body.closed
+        assert body.minimum == pytest.approx((-30, -20, -5), abs=1e-6)
+        assert body.maximum == pytest.approx((30, 20, 5), abs=1e-6)
+        assert body.volume_mm3 == pytest.approx(60 * 40 * 10 - 2 * math.pi * 16 * 10)
+        faces = native_query(backend, "model.faces", {"body": body.name})["faces"]
+        bores = [
+            face["cylinder"]
+            for face in faces
+            if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(4)
+        ]
+        assert len(bores) == 2
+        assert {
+            tuple(round(value, 6) for value in bore["origin"][:2]) for bore in bores
+        } == {(-15, 8), (15, 8)}
+        commands = [item.to_dict() for item in backend.last_commands]
+        (mirror,) = [item for item in commands if item["command"] == "solid.mirror"]
+        assert mirror["params"]["plane"] == "YZ"
+        assert len(mirror["params"]["features"]) == 1
+        assert "bodies" not in mirror["params"]
+        assert not any(item["command"] == "solid.remove" for item in commands)
+        assert result.created_bodies == (body.name,)
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
+    (output / "execution.json").write_text(
+        json.dumps({**asdict(result), "status": "passed"}, indent=2)
+    )
+    (output / "verification.json").write_text(
+        json.dumps(
+            {
+                "result": "passed",
+                "execution_id": result.execution_id,
+                "bodies": [asdict(body)],
+            },
+            indent=2,
+        )
+    )
+
+
 @pytest.mark.verifies("VER-SOLPAT-CIRCULAR-PHASE", id="TEST-SOLPAT-CIRCULAR-PHASE")
 def test_partial_circular_body_phase(native_case, forge_session):
     """Given: Three independent radial seeds in separate Z bands.

@@ -13,7 +13,11 @@ from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.loft import LoftCommand
-from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
+from cbpf.backend.solidcraft.commands.mirror import (
+    FeatureMirrorCommand,
+    MirrorCommand,
+    RemoveCommand,
+)
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
@@ -66,8 +70,17 @@ def validate_transition(
     named_feature: bool = False,
     join_required: bool = False,
     sheet_history: bool = False,
+    expected_new_bodies: int = 1,
 ) -> ValidatedTransition:
     """Validate native body/feature effects without queries or ledger mutation."""
+    if expected_new_bodies != 1 and (
+        expected_new_bodies < 1
+        or not isinstance(command, ExtrudeCommand)
+        or command.operation != "new"
+        or target is not None
+        or tool is not None
+    ):
+        raise _invalid("Multiple new bodies require an independent extrusion.")
     observed: BodyResponse | None = None
     identities: tuple[str, ...]
     if isinstance(command, RenameBodyCommand):
@@ -97,6 +110,7 @@ def validate_transition(
             live,
             isinstance(command, (AlignCommand, MoveCommand, RotateCommand)),
             dependent=dependent,
+            expected_new_bodies=expected_new_bodies,
         )
 
     feature: int | None = None
@@ -183,6 +197,21 @@ def validate_transition(
         ):
             raise _invalid("Perforation must preserve the exact body inventory.")
         feature = feature_identity(response, "Missing native sheet feature identity.")
+    if isinstance(command, FeatureMirrorCommand):
+        assert observed is not None
+        if (
+            target is None
+            or command.body != target
+            or target not in live
+            or tool is not None
+            or identities != (target,)
+            or observed.changed != (target,)
+            or observed.created
+            or observed.removed
+            or set(observed.bodies) != live | completed
+        ):
+            raise _invalid("Feature mirror must change only its exact receiver.")
+        feature = feature_identity(response, "Missing mirror feature identity.")
     if isinstance(command, PatternCommand):
         if (
             len(identities) != (1 if command.feature_sources else command.count)
@@ -432,6 +461,7 @@ def _body_result(
     move: bool,
     *,
     dependent: str | None = None,
+    expected_new_bodies: int = 1,
 ) -> tuple[str, ...]:
     created, changed, removed, bodies = (
         response.created,
@@ -440,8 +470,10 @@ def _body_result(
         response.bodies,
     )
     if target is None:
-        if len(created) != 1 or changed or removed:
-            raise _invalid("Expected exactly one new body.")
+        if len(created) != expected_new_bodies or changed or removed:
+            if expected_new_bodies == 1:
+                raise _invalid("Expected exactly one new body.")
+            raise _invalid("New body count differs from selected text regions.")
         result = created
     else:
         allowed = {target} if tool is None else {target, tool}

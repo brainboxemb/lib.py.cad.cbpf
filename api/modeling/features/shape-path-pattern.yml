@@ -1,7 +1,7 @@
 id: features.shape-path-pattern
 name: path_pattern
 form: method
-summary: Repeat a body or applied cut along a closed sketch path.
+summary: Repeat a body or applied feature along a closed sketch path.
 description: |
   **Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source.
 
@@ -9,8 +9,22 @@ description: |
 
   **Count and pitch.** Count includes the original and must evaluate to an integer from 2 to 500. Spacing is a positive distance in millimeters measured along the path.
 
-  **Limitations.** Open paths and other orientation modes are not supported. Repetition of cuts is restricted to the documented hole and Boolean histories; arbitrary modifiers and multiple selected operations have not been verified. Fillet and chamfer can be selected in the Python definition but cannot be repeated in SolidCraft. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
+  **Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges, or supply a sequence of distinct applied sources to repeat selected operations together in their original order. Each group source must create one feature on the same body.
+
+  **Omitting instances.** Use suppress to omit zero-based positions in increasing travel distance from the original station. For a closed path, distances continue in the same order when the path returns to its starting point. The original cannot be omitted. Excluded steps remain excluded when restored after a saved count reduction. Pitch or angle edits can move the corresponding position. Duplicate and out-of-range indices are invalid.
+
+  **Limitations.** Open paths and other orientation modes are not supported. Arbitrary histories, composed multi-operation groups, body or sheet omission, additive joins and Boss patterns are not qualified.
 usage:
+  - description: Repeat a hole along a turning path, leaving one empty position.
+    code: |
+      from cbpf import Box, Hole, Polygon2D, Sketch
+
+      plate = Box(100, 100, 10)
+      hole = Hole(d=8).on(plate.top)
+      plate = plate + hole
+      with Sketch("Guide") as path:
+          Polygon2D([(0, 0), (20, 0), (20, 30), (0, 30)])
+      model = plate.path_pattern(hole, path=path, count=4, spacing=20, suppress=[1])
   - description: Repeat a body along a closed path.
     code: |
       from cbpf import Box, Polygon2D, Sketch
@@ -24,11 +38,12 @@ usage:
       seed = Box(10, 6, 4)
       seed = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 parameters:
-  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Previously applied tool or operation result; omit to repeat the whole body.}
+  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None", default: null, description: "Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body."}
   - {name: path, type: Sketch, kind: keyword-only, description: Completed one-contour path sketch.}
   - {name: count, type: Scalar, kind: keyword-only, description: Number of instances including the original.}
   - {name: spacing, type: Scalar, kind: keyword-only, description: Pitch along the path in mm.}
   - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
+  - {name: suppress, type: "list[int] | None", kind: keyword-only, default: null, description: Initial zero-based feature positions to omit.}
 returns: Shape
 return_description: The repeated bodies or features.
 examples:

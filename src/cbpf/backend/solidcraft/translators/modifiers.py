@@ -5,7 +5,9 @@ from collections.abc import Callable
 from cbpf.backend.solidcraft.commands import CombineCommand, MoveCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
+from cbpf.backend.solidcraft.commands.mirror import FeatureMirrorCommand
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
+from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
 from cbpf.backend.solidcraft.named_edges import plan_named_member
@@ -199,7 +201,11 @@ def _operation_source(context: PlanContext, source: int, name: str) -> int:
     while True:
         step = context.step(source)
         command = step.command
-        if isinstance(command, EdgeModifierCommand) and command.name == name:
+        if (isinstance(command, EdgeModifierCommand) and command.name == name) or (
+            isinstance(command, HoleCommand)
+            and step.named_feature == name
+            and not step.feature_suppressed
+        ):
             matches.append(source)
         if (
             not isinstance(
@@ -213,6 +219,8 @@ def _operation_source(context: PlanContext, source: int, name: str) -> int:
                 ),
             )
             and getattr(command, "operation", None) != "cut"
+            and not (isinstance(command, PatternCommand) and command.feature_sources)
+            and not isinstance(command, FeatureMirrorCommand)
         ):
             break
         if step.target is None:

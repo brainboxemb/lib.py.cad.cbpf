@@ -62,8 +62,13 @@ class SketchEntityCommand(Command):
         """Whether the native command can return additional auxiliary curves."""
         return False
 
+    @property
+    def requires_constrained_boundary(self) -> bool:
+        """Require observed boundary curves to be fully constrained."""
+        return False
+
     def finishing_constraints(self, result: dict[str, object]) -> tuple[Command, ...]:
-        """Return extra native constraints needed to preserve authored intent."""
+        """Return extra SolidCraft constraints needed to preserve authored intent."""
         return ()
 
     def fixed_points(self, curves: list[str]) -> tuple[str, ...]:
@@ -207,11 +212,13 @@ class SketchEllipseCommand(SketchEntityCommand):
 
 @dataclass(frozen=True)
 class SketchRegularPolygonCommand(SketchEntityCommand):
-    """Draw native equal straight sides around a construction support circle."""
+    """Draw equal straight sides around a construction support circle."""
 
-    center: tuple[float, float]
+    center: tuple[float | str, float | str]
     diameter: float | str
     sides: int
+    center_driven: bool = False
+    fixed_radius: float | str | None = None
 
     @property
     def curve_count(self) -> int:
@@ -223,16 +230,36 @@ class SketchRegularPolygonCommand(SketchEntityCommand):
         """Identify the native construction support circle."""
         return ("support_circle",)
 
+    def finishing_constraints(self, result: dict[str, object]) -> tuple[Command, ...]:
+        """Preserve the horizontal upper flat during parameter edits."""
+        if not self.center_driven:
+            return ()
+        curves = result.get("curves")
+        if not isinstance(curves, list) or len(curves) != self.sides:
+            raise ValueError("Missing polygon boundary identities.")
+        line = curves[-1]
+        if not isinstance(line, str):
+            raise ValueError("Missing polygon upper flat identity.")
+        return (SketchAlignmentCommand("horizontal", line=line),)
+
     def to_dict(self) -> dict[str, object]:
-        """Return native polygon geometry measured across flats."""
-        return {
-            "command": "sketch.polygon.circumscribed",
-            "params": {
-                "center": list(self.center),
-                "diameter": self.diameter,
-                "sides": self.sides,
-            },
+        """Return polygon geometry measured across flats."""
+        params: dict[str, object] = {
+            "center": list(self.center),
+            "diameter": self.diameter,
+            "sides": self.sides,
         }
+        command = "sketch.polygon.circumscribed"
+        if self.fixed_radius is not None:
+            return {
+                "command": "sketch.draw.dimensioned",
+                "params": {
+                    "command": command,
+                    "params": params,
+                    "dimensions": {"radius": self.fixed_radius},
+                },
+            }
+        return {"command": command, "params": params}
 
 
 @dataclass(frozen=True)
@@ -241,57 +268,40 @@ class SketchStraightSlotCommand(SketchEntityCommand):
 
     curve_count = 4
     kind: str
-    p0: tuple[float, float]
-    p1: tuple[float, float]
+    p0: tuple[float | str, float | str]
+    p1: tuple[float | str, float | str]
     width: float | str
-    length: float | str
-    midpoint: tuple[float | str, float | str] | None = None
-    axis: str | None = None
-    angle: float | None = None
+    dimensions: dict[str, float | str]
+    fixed_endpoint: int | None = None
 
     @property
     def construction_keys(self) -> tuple[str, ...]:
         """Identify the native centerline separately from the boundary."""
         return ("centre_line",)
 
+    @property
+    def requires_constrained_boundary(self) -> bool:
+        """Direct point placement must constrain the entire slot boundary."""
+        return "length" not in self.dimensions
+
     def finishing_constraints(self, result: dict[str, object]) -> tuple[Command, ...]:
-        """Constrain symbolic midpoint coordinates without extra user parameters."""
-        if self.midpoint is None:
+        """Fix the wholly literal point by its observed sketch identity."""
+        if self.fixed_endpoint is None:
             return ()
-        centre_line = result.get("centre_line")
-        middle = result.get("middle")
-        if not isinstance(centre_line, str) or not isinstance(middle, str):
-            raise ValueError("Missing native slot centerline or midpoint.")
-        commands: list[Command]
-        if self.angle is not None and self.axis is None:
-            commands = [SketchSlotAngleCommand(centre_line, self.angle)]
-        elif self.axis in ("horizontal", "vertical") and self.angle is None:
-            commands = [SketchSlotAlignmentCommand(self.axis, line=centre_line)]
+        if self.kind == "center_point" and self.fixed_endpoint == 0:
+            point = result.get("middle")
         else:
-            raise ValueError("Expected a qualified slot orientation.")
-        x, y = self.midpoint
-        for direction, coordinate, align in (
-            ("horizontal", x, "vertical"),
-            ("vertical", y, "horizontal"),
-        ):
-            if coordinate == 0:
-                commands.append(
-                    SketchSlotAlignmentCommand(align, points=("origin", middle))
-                )
-            else:
-                value = (
-                    f"abs({coordinate})"
-                    if isinstance(coordinate, str)
-                    else abs(coordinate)
-                )
-                commands.append(SketchSlotLocationCommand(middle, direction, value))
-        return tuple(commands)
+            curves = result.get("curves")
+            if not isinstance(curves, list) or len(curves) != self.curve_count:
+                raise ValueError("Missing slot boundary identities.")
+            cap = curves[3 if self.fixed_endpoint == 0 else 1]
+            point = f"{cap}.center" if isinstance(cap, str) else None
+        if not isinstance(point, str):
+            raise ValueError("Missing slot fixed point identity.")
+        return (SketchFixPointsCommand((point,)),)
 
     def to_dict(self) -> dict[str, object]:
-        """Use the native dimensioned creator; numeric points are solver seeds."""
-        dimensions = {"length": self.length}
-        if self.midpoint is not None and not isinstance(self.width, str):
-            dimensions["width"] = self.width
+        """Draw using placed points or explicit length and location dimensions."""
         first, second = (
             ("center", "end") if self.kind == "center_point" else ("p0", "p1")
         )
@@ -305,8 +315,8 @@ class SketchStraightSlotCommand(SketchEntityCommand):
                     "width": self.width,
                     "connect": False,
                 },
-                "dimensions": dimensions,
-                "locate": self.midpoint is None,
+                "dimensions": self.dimensions,
+                "locate": "length" in self.dimensions,
             },
         }
 
@@ -344,8 +354,8 @@ class SketchCurvedSlotCommand(SketchEntityCommand):
 
 
 @dataclass(frozen=True)
-class SketchSlotAlignmentCommand(Command):
-    """Constrain a slot line or the origin-to-midpoint direction."""
+class SketchAlignmentCommand(Command):
+    """Constrain a line or two points horizontally or vertically."""
 
     mode: str
     line: str | None = None
@@ -361,47 +371,6 @@ class SketchSlotAlignmentCommand(Command):
         else:
             raise ValueError("Expected a line or two point identities.")
         return {"command": "sketch.constraint.horizontal_vertical", "params": params}
-
-
-@dataclass(frozen=True)
-class SketchSlotAngleCommand(Command):
-    """Constrain the native slot centerline relative to sketch X."""
-
-    line: str
-    angle: float
-
-    def to_dict(self) -> dict[str, object]:
-        """Return the driving angular dimension in degrees."""
-        return {
-            "command": "sketch.dimension",
-            "params": {
-                "entities": [self.line, "x"],
-                "type": "angle",
-                "value": self.angle,
-                "scale_sketch": False,
-            },
-        }
-
-
-@dataclass(frozen=True)
-class SketchSlotLocationCommand(Command):
-    """Drive one midpoint coordinate with a length expression."""
-
-    point: str
-    direction: str
-    value: float | str
-
-    def to_dict(self) -> dict[str, object]:
-        """Dimension the midpoint from the actual sketch origin."""
-        return {
-            "command": "sketch.dimension",
-            "params": {
-                "entities": ["origin", self.point],
-                "type": self.direction,
-                "value": self.value,
-                "scale_sketch": False,
-            },
-        }
 
 
 @dataclass(frozen=True)

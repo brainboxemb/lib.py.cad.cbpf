@@ -65,3 +65,51 @@ verifications:
     method: "Supply a native removal response that changes an unrelated body despite a known mirror survivor."
     criteria:
       - "Pure validation rejects the unexplained native effect without any runtime query."
+  - id: VER-FMIRROR-SOURCE
+    verifies: [SPEC-FMIRROR-SOURCE, SPEC-FMIRROR-IR]
+    owner: unit.frontend
+    method: Reflect the exact hole and dependent modifier using both selection orders.
+    criteria:
+      - Exact receiver snapshots and canonical offsets agree; source origin and same-body continuity are preserved; one authored root remains.
+  - id: VER-FMIRROR-NAMED
+    verifies: [SPEC-FMIRROR-SOURCE]
+    owner: unit.frontend
+    method: Select an earlier cut by operand, exact result or completed named handle.
+    criteria:
+      - All three select only the cut at its exact receiver-history offset, not the later modifier.
+  - id: VER-FMIRROR-INVALID
+    verifies: [SPEC-FMIRROR-SOURCE]
+    owner: unit.frontend
+    method: Select empty, duplicate, unapplied or conflicting sources.
+    criteria:
+      - INVALID_FEATURE is raised and the authored roots are unchanged.
+  - id: VER-FMIRROR-IR
+    verifies: [SPEC-FMIRROR-IR]
+    owner: unit.ir
+    method: Construct direct feature mirror IR with both source orders and inspect the serialized geometry.
+    criteria:
+      - The exact selected snapshots, same-receiver continuity, unchanged origin and canonical offsets agree.
+  - id: VER-FMIRROR-IR-INVALID
+    verifies: [SPEC-FMIRROR-IR]
+    owner: unit.ir
+    method: Construct invalid direct mirror offset tuples.
+    criteria:
+      - Malformed, duplicate and unavailable references raise INVALID_FEATURE before backend use.
+  - id: VER-FMIRROR-RESPONSE
+    verifies: [BKS-SC-FMIRROR-EFFECT]
+    owner: unit.backend
+    method: Execute direct cut mirror through independently scripted transport replies.
+    criteria:
+      - The observed cut name is bound exactly; valid result retains one receiver; unexpected new/removed/foreign/unchanged body effects and invalid feature identity are rejected. Simulated evidence only.
+  - id: VER-FMIRROR-GEOMETRY
+    verifies: [SPEC-FMIRROR-SCOPE, BKS-SC-FMIRROR-EFFECT]
+    owner: integration.backend.solidcraft
+    method: Execute and reopen a mirrored through hole with chamfer or fillet; edit the saved dimensions.
+    criteria:
+      - One closed plate has the two exact bore stations, independent volume and bounds, modified upper rings and sharp lower rings. One seed hole and one mirror use the observed feature identities. No body removal. Saved edits and restoration agree.
+  - id: VER-FMIRROR-PUBLIC-EXAMPLE
+    verifies: [SPEC-FMIRROR-SOURCE, SPEC-FMIRROR-IR, BKS-SC-FMIRROR-EFFECT]
+    owner: integration.forge
+    method: Load the documented cutter mirror example through Forge and execute it.
+    criteria:
+      - Expected IR, one closed plate, two exact cylindrical bores, independent volume and bounds agree; one feature-mode mirror and no body removal. Retain IR, execution, measurement and preview evidence.

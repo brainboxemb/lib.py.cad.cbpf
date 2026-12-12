@@ -13,7 +13,11 @@ from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.loft import LoftCommand
-from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
+from cbpf.backend.solidcraft.commands.mirror import (
+    FeatureMirrorCommand,
+    MirrorCommand,
+    RemoveCommand,
+)
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
@@ -87,19 +91,21 @@ class SolidExecutor:
         self._context.plane_owner = native_owner
         execution: BodyExecution[str, str] = BodyExecution()
         sketches: list[int] = []
+        paths: dict[int, tuple[int, tuple[str, ...]]] = {}
         features: list[int] = []
         suppressed_features: list[int] = []
         self.topology.begin(plan)
         for index, step in enumerate(plan):
             source_bindings: dict[str, str] = {}
             source_sketch: int | None = None
+            expected_new_bodies = 1
             target = execution.operand(step.target)
             tool = execution.operand(step.tool)
             live = execution.live
             command = step.command.bind(target, tool)
-            if isinstance(command, MirrorCommand) and isinstance(
-                command.plane, ConstructionPlaneIR
-            ):
+            if isinstance(
+                command, (MirrorCommand, FeatureMirrorCommand)
+            ) and isinstance(command.plane, ConstructionPlaneIR):
                 command = replace(
                     command, plane=self._context.plane_reference(command.plane)
                 )
@@ -195,7 +201,12 @@ class SolidExecutor:
                     if self.topology.requires_named_source(index)
                     else None,
                     datum=datum,
+                    allow_independent_text=step.extrusion.independent_text,
                 )
+                if step.extrusion.independent_text:
+                    if not selected:
+                        raise invalid_response("Missing text material regions.")
+                    expected_new_bodies = len(selected)
                 source_sketch = sketch_id
                 if command.through_all and normal_sign < 0:
                     command = replace(command, direction="positive")
@@ -223,18 +234,24 @@ class SolidExecutor:
                     section_ids.append(sketch_id)
                     sketches.append(sketch_id)
                 command = command.bind_sections((section_ids[0], section_ids[1]))
-            if isinstance(command, PatternCommand) and command.feature_sources:
+            if (
+                isinstance(command, (PatternCommand, FeatureMirrorCommand))
+                and command.feature_sources
+            ):
                 command = command.bind_features(
                     tuple(execution.feature(index) for index in command.feature_sources)
                 )
             if step.pattern_path is not None:
                 if not isinstance(command, PatternCommand):
                     raise invalid_response("Expected path pattern command.")
-                path_id, boundaries, _, _ = self._sketches.create(step.pattern_path)
-                if len(boundaries) != 1:
-                    raise invalid_response("Expected one native path contour.")
-                sketches.append(path_id)
-                command = command.bind_path(path_id, boundaries[0])
+                key = id(step.pattern_path)
+                if key not in paths:
+                    path_id, boundaries, _, _ = self._sketches.create(step.pattern_path)
+                    if len(boundaries) != 1:
+                        raise invalid_response("Expected one native path contour.")
+                    paths[key] = (path_id, boundaries[0])
+                    sketches.append(path_id)
+                command = command.bind_path(*paths[key])
             bound_faces = None
             if (
                 isinstance(command, EdgeModifierCommand)
@@ -354,6 +371,7 @@ class SolidExecutor:
                 named_feature=step.named_feature is not None,
                 join_required=join_required,
                 sheet_history=step.sheet_receiver,
+                expected_new_bodies=expected_new_bodies,
             )
             identities = transition.identities
             if isinstance(command, RemoveCommand) and target is not None:
@@ -365,6 +383,13 @@ class SolidExecutor:
             if transition.owner_check is not None:
                 assert native_owner is not None
                 self._verify_native_body_owner(native_owner, transition.owner_check)
+            if (
+                native_owner is not None
+                and step.extrusion is not None
+                and step.extrusion.independent_text
+            ):
+                for body in identities:
+                    self._verify_native_body_owner(native_owner, body)
             self.topology.verify_join(index, target)
             if transition.feature is not None:
                 operation_features.append(transition.feature)

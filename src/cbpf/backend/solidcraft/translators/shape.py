@@ -7,6 +7,7 @@ from cbpf.backend.core.references import local_owner_orientation
 from cbpf.backend.solidcraft.commands import MoveCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
 from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
+from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
@@ -71,6 +72,7 @@ from cbpf.ir.shape import (
     BooleanIR,
     EdgeModifierIR,
     Face,
+    FeatureMirrorIR,
     HoleIR,
     PlasticIR,
     Reference,
@@ -186,11 +188,27 @@ class ShapeTranslator:
         for index in dict.fromkeys(copies.results.values()):
             if index not in roots and _available(index, commands):
                 commands.append(PlannedCommand(RemoveCommand(), index))
-        for step in commands:
+        for index, step in enumerate(commands):
+            if (
+                step.extrusion is not None
+                and step.extrusion.independent_text
+                and (
+                    index not in roots
+                    or step.material is not None
+                    or step.appearance is not None
+                )
+            ):
+                raise _copy_error(
+                    "Independent lettering requires an unannotated terminal result."
+                )
             for dependency in (step.target, step.tool):
                 if dependency is None:
                     continue
                 source = commands[dependency]
+                if source.extrusion is not None and source.extrusion.independent_text:
+                    raise _copy_error(
+                        "Independent lettering is not a single-body operand."
+                    )
                 if source.presentation_owner is not None and not isinstance(
                     step.command, (CopyBodyCommand, RemoveCommand)
                 ):
@@ -426,6 +444,10 @@ class ShapeTranslator:
                         and isinstance(step.command, HoleCommand)
                     )
                     or (
+                        isinstance(geometry, EdgeModifierIR)
+                        and isinstance(step.command, EdgeModifierCommand)
+                    )
+                    or (
                         isinstance(geometry, BooleanIR)
                         and getattr(step.command, "operation", None)
                         == geometry.operation
@@ -501,7 +523,10 @@ class ShapeTranslator:
             return plan_pattern(
                 shape, geometry, parent, _PlanContext(self, commands, copies)
             )
-        if isinstance(geometry, (BodyMirrorIR, BodyMoveIR, BodyRenameIR, BodyRotateIR)):
+        if isinstance(
+            geometry,
+            (BodyMirrorIR, BodyMoveIR, BodyRenameIR, BodyRotateIR, FeatureMirrorIR),
+        ):
             return plan_transform(
                 shape, geometry, position, _PlanContext(self, commands, copies)
             )
@@ -628,11 +653,14 @@ class _CopyPlan:
         if shape.name is not None:
             self.names.add(shape.name)
         geometry = shape.geometry
-        if isinstance(geometry, BodyPatternIR) and geometry.has_feature_source:
-            selected = id(geometry.feature_source())
-            self.pattern_sources.add(selected)
-            if geometry.feature is None:
-                self.direct_pattern_sources.add(selected)
+        if isinstance(geometry, FeatureMirrorIR) or (
+            isinstance(geometry, BodyPatternIR) and geometry.has_feature_source
+        ):
+            for source in geometry.feature_sources():
+                selected = id(source)
+                self.pattern_sources.add(selected)
+                if isinstance(geometry, FeatureMirrorIR) or geometry.feature is None:
+                    self.direct_pattern_sources.add(selected)
         if isinstance(geometry, BodyCopyIR):
             self.dependencies.setdefault(id(geometry.source), []).append(shape)
         # Relative placement has its own support scheduling; do not treat its
@@ -726,7 +754,7 @@ def _component_presentation(
         if (
             isinstance(step.command, PatternCommand)
             and not step.command.feature_sources
-        ):
+        ) or (step.extrusion is not None and step.extrusion.independent_text):
             raise _copy_error("Component presentation requires single-body roots.")
         commands[index] = replace(
             step,

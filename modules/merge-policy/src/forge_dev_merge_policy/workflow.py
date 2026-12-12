@@ -33,8 +33,10 @@ def main() -> None:
     if operation == "merged":
         revision = merged_revision(repository, int(os.environ["PR"]))
         if revision is not None:
-            ref, sha = revision
-            _write_outputs(ref=ref, sha=sha)
+            ref, sha, synchronized_dev = revision
+            _write_outputs(
+                ref=ref, sha=sha, synchronized_dev=str(synchronized_dev).lower()
+            )
     elif operation == "qualification":
         dispatch_qualification(
             repository,
@@ -42,6 +44,7 @@ def main() -> None:
             os.environ["TARGET"],
             os.environ["EXPECTED"],
             os.environ.get("ADOPTION_ARTIFACT_ID", ""),
+            synchronized_dev=os.environ["SYNCHRONIZED_DEV"] == "true",
         )
     else:
         try:
@@ -63,8 +66,8 @@ def main() -> None:
         )
 
 
-def merged_revision(repository: str, number: int) -> tuple[str, str] | None:
-    """Return only an exact current merged main or dev revision."""
+def merged_revision(repository: str, number: int) -> tuple[str, str, bool] | None:
+    """Return the exact accepted revision and whether DEV was synchronized."""
     pr = request(repository, f"pulls/{number}")
     if pr["merged"] is not True:
         raise ValueError("PR has not been merged")
@@ -77,7 +80,7 @@ def merged_revision(repository: str, number: int) -> tuple[str, str] | None:
         return None
     exact_sha(sha)
     require_ref(repository, ref, sha)
-    return ref, sha
+    return ref, sha, ref == "main" and pr["head"]["ref"] == "dev"
 
 
 def dispatch_qualification(
@@ -86,10 +89,12 @@ def dispatch_qualification(
     target: str,
     expected: str,
     adoption_id: str,
+    *,
+    synchronized_dev: bool = False,
 ) -> None:
-    """Dispatch only software changes on the still-current accepted revision."""
+    """Dispatch software qualification for the accepted and synchronized lanes."""
     exact_sha(expected)
-    if target not in {"main", "dev"}:
+    if target not in {"main", "dev"} or (synchronized_dev and target != "main"):
         raise ValueError("Invalid permanent qualification lane")
     actual = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=source, text=True
@@ -104,18 +109,8 @@ def dispatch_qualification(
         print("Markdown-only or empty merge; no software qualification.")
         return
     require_ref(repository, target, expected)
-    command = [
-        "gh",
-        "workflow",
-        "run",
-        "ci.yml",
-        "--repo",
-        repository,
-        "--ref",
-        target,
-        "-f",
-        "mode=qualification",
-    ]
+    base_command = ["gh", "workflow", "run", "ci.yml", "--repo", repository]
+    command = [*base_command, "--ref", target, "-f", "mode=qualification"]
     ci = source / ".github/workflows/ci.yml"
     if (
         target == "dev"
@@ -132,6 +127,14 @@ def dispatch_qualification(
             "::warning::Optional adoption dispatch unavailable; running fresh qualification."
         )
     subprocess.run(command, check=True)
+    if synchronized_dev:
+        # The owner merge uses GITHUB_TOKEN to fast-forward DEV. That update
+        # does not trigger a push workflow, so request qualification explicitly.
+        require_ref(repository, "dev", expected)
+        subprocess.run(
+            [*base_command, "--ref", "dev", "-f", "mode=qualification"],
+            check=True,
+        )
 
 
 def parse_dispatch_event(
@@ -150,7 +153,7 @@ def parse_dispatch_event(
 
 
 def parse_owner_request(body: str) -> Dispatch:
-    """Parse the original exact maintenance, history and build grammar."""
+    """Parse exact maintenance, history and build commands."""
     if match := re.fullmatch(r"/history bootstrap (main|dev)", body):
         return Dispatch(
             "history.yml",
@@ -200,20 +203,21 @@ def parse_owner_request(body: str) -> Dispatch:
             {"mode": "archive", "source_sha": match[1], "evidence_sha": match[2]},
             "Explicit archive recovery requested for immutable source and evidence.",
         )
-    if body == "/build main qualification":
+    if match := re.fullmatch(r"/build (main|dev) qualification", body):
         return Dispatch(
             "ci.yml",
-            "main",
+            match[1],
             {"mode": "qualification"},
-            "Explicit stable qualification requested.",
+            f"Explicit {match[1]} qualification requested.",
         )
     if body in {"/build dev all-steps", "/build main all-steps"}:
         return Dispatch(
             "maintenance.yml", "main", {"operation": "qualify", "step": "all"}
         )
     raise ValueError(
-        "Unsupported request. Use /maintenance verify|qualify|publish all|stepXXXX "
-        "or /maintenance contracts all."
+        "Unsupported request. Use /build main|dev qualification, "
+        "/build main|dev all-steps, /build dev archive <source-sha> <evidence-sha>, "
+        "/maintenance verify|qualify|publish all|stepXXXX or /maintenance contracts all."
     )
 
 

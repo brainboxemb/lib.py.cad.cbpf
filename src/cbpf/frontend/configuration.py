@@ -10,8 +10,7 @@ from cbpf.ir.configuration import (
     SuppressionSwitchIR,
     invalid_configuration,
 )
-from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.parameter_edits import parameter_references
+from cbpf.ir.parameter import ParameterIR, parameter_references
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import ShapeIR

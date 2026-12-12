@@ -91,6 +91,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TARGET: ${{ steps.merged.outputs.ref }}
           EXPECTED: ${{ steps.merged.outputs.sha }}
+          SYNCHRONIZED_DEV: ${{ steps.merged.outputs.synchronized_dev }}
           ADOPTION_ARTIFACT_ID: ${{ needs.merge.outputs.adoption_artifact_id }}
           ACCEPTED_SOURCE: accepted-source
           PYTHONPATH: workflow-source/modules/merge-policy/src

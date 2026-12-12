@@ -10,8 +10,7 @@ from cbpf.ir.operations.history import (
     lineage_of,
     receiver_history,
 )
-from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.parameter_edits import parameter_references
+from cbpf.ir.parameter import ParameterIR, parameter_references
 from cbpf.ir.primitives3d.box import BoxIR
 from cbpf.ir.scalar import LiteralIR, ScalarIR
 from cbpf.ir.shape import ShapeIR

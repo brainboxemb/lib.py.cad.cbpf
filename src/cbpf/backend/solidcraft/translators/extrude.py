@@ -27,6 +27,7 @@ from cbpf.ir.sketch import (
     Rectangle2DIR,
     SketchEntityIR,
     SketchIR,
+    Text2DIR,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.direction import Direction
@@ -45,6 +46,13 @@ class ExtrudePlan:
     pattern_selection: PatternProfileSelectionIR | None = None
     datum: CardinalDatumPlan | None = None
 
+    @property
+    def independent_text(self) -> bool:
+        """Identify the independent lettering result from the authored sketch."""
+        return isinstance(self.sketch.plane, Plane) and any(
+            isinstance(entity, Text2DIR) for entity in self.sketch.entities
+        )
+
 
 class ExtrudeTranslator:
     """Preserve native sketch/extrude history without a planar kernel."""
@@ -62,7 +70,8 @@ class ExtrudeTranslator:
             raise _unsupported()
         require_text_sketch(
             sketch,
-            "Text requires finite attached extrusion of one text entity.",
+            "Text requires finite one-sided extrusion of one text entity.",
+            allow_independent=isinstance(source, SketchIR),
             unsupported_extent=(
                 intent.through_all
                 or intent.profiles is not None

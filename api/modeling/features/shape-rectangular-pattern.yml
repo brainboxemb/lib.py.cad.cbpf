@@ -13,7 +13,11 @@ description: |
 
   **Supported cutting features.** In addition to holes and direct cuts, an unnamed union of relatively moved Cylinder and Cone cutters can be applied as ordered cuts and repeated together, retaining parameter-dependent placement, dimensions, counts and pitches. Other compound tools have not been verified. A direct cut of multiple profiles in one sketch can be repeated on the original flat sheet before folding; use separate closed regions in that sketch for disjoint openings.
 
-  **Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
+  **Applied modifiers and groups.** An immediate fillet or chamfer result can be repeated on corresponding existing edges. Supply a sequence of distinct applied sources to repeat selected operations together in their original timeline order. Each selected operation must produce one feature on the same body. The additive restrictions above also apply to groups.
+
+  **Omitting instances.** Use suppress with a list of zero-based (i, j) indices in the initial grid, increasing along the authored axes even when reversed. The original seed cannot be omitted. Exclusions retain their logical offsets from the original across saved count edits; an inactive excluded slot remains omitted when restored. The indices are not a dynamic complement of a changing grid.
+
+  **Limitations.** Instance omission requires a feature pattern on an ordinary solid. Body and sheet omissions, arbitrary histories, copied bodies and composed multi-command groups are not qualified. Boss patterns are not supported; no substitute geometry is created.
 usage:
   - description: Repeat an applied hole directly without a feature context.
     code: |
@@ -23,6 +27,21 @@ usage:
       hole = Hole(d=8, through_all=True).on(plate.top, x=-35, y=-15)
       plate = plate + hole
       plate = plate.rectangular_pattern(hole, count=(2, 2), spacing=(70, 30))
+  - description: Repeat a hole and its entry bevel together, omitting one grid position.
+    code: |
+      from cbpf import Box, Edges, Faces, Hole, feature
+
+      plate = Box(100, 80, 10)
+      hole = Hole(d=8).on(plate.top)
+      with feature("Bore"):
+          plate = plate + hole
+      beveled = plate.chamfer(
+          0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,))
+      )
+      model = beveled.rectangular_pattern(
+          [hole, beveled], count=(3, 3), spacing=20,
+          alignment="center", suppress=[(0, 0)],
+      )
   - description: Repeat a reusable composed tapered blind cutter.
     code: |
       from cbpf import Anchor, Axis, Box, Cone, Cylinder, Plane
@@ -59,13 +78,14 @@ usage:
           count=(count_count, 2), spacing=(pitch_mm, 20), plane=Plane.XY
       )
 parameters:
-  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Previously applied tool or operation result; omit to repeat the whole body.}
+  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None", default: null, description: "Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body."}
   - {name: count, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Instance counts along the two plane axes.}
   - {name: spacing, type: "Scalar | tuple[Scalar, Scalar]", kind: keyword-only, description: Shared pitch or two pitches in mm.}
   - {name: plane, type: Plane, kind: keyword-only, default: Plane.XY, default_kind: symbol, description: Grid plane in the owning component.}
   - {name: alignment, type: "str | tuple[str, str]", kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: "bool | tuple[bool, bool]", kind: keyword-only, default: false, description: Reverse direction.}
   - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
+  - {name: suppress, type: "list[tuple[int, int]] | None", kind: keyword-only, default: null, description: Initial physical grid positions to omit.}
 returns: Shape
 return_description: Pattern result.
 examples:

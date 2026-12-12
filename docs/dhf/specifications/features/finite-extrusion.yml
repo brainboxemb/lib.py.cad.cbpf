@@ -1,5 +1,5 @@
 title: Finite extrusion of planar sources
-api: [features.extrude, features.extrude-sketch, primitives3d.tapered-box]
+api: [features.extrude, features.extrude-sketch, primitives3d.tapered-box, primitives2d.text]
 specifications:
   - id: SPEC-EXTRUDE-EXTENT
     statement: "A finite scalar follows the authored sketch normal; a negative scalar reverses it. Explicit direction uses a positive magnitude, BOTH splits the total thickness, and literal ordered interval bounds span zero. Invalid or ambiguous extents fail."
@@ -17,3 +17,5 @@ specifications:
     statement: "TaperedBox has a rectangular base up to from_z measured from the bottom and an inward drafted upper section with inset per side. Dimensions and inset are positive; transition lies strictly inside height and inset below half either side. Preserve the selected outer bounds anchor and symbolic height/inset."
   - id: SPEC-LOFT-COMPOSITE-DATUM
     statement: "A current joined body with Box and finite extrusion or two-section loft operands may use an authored cardinal datum. Loft support is bounded to its two axial caps. Resolve the support from both operands and preserve symbolic extrema, not arbitrary native face selection."
+  - id: SPEC-EXTRUDE-TEXT
+    statement: "Extrude a single editable text entity on an independent standard sketch plane into separate closed bodies for all disconnected material regions. Preserve enclosed letter openings, font, baseline position, height and finite one-sided depth through saved parameter edits. Treat the independent lettering as a terminal result, without single-body naming or subsequent single-body operations. Existing attached lettering remains unchanged."

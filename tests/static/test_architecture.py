@@ -895,10 +895,10 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.sketch",
             "cbpf.backend.solidcraft.translators.parameters",
             "cbpf.backend.solidcraft.translators.primitives2d.primitive",
+            "cbpf.ir.parameter",
             "cbpf.ir.scalar",
             "cbpf.ir.sketch",
             "math",
-            "cbpf.shared.diagnostics",
         },
         "frontend/primitives2d/rectangle.py": {
             "cbpf.frontend.parameters",
@@ -1164,7 +1164,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.configuration",
             "cbpf.ir.extrude",
             "cbpf.ir.operations.history",
-            "cbpf.ir.parameter_edits",
+            "cbpf.ir.parameter",
             "cbpf.ir.scalar",
             "cbpf.ir.shape",
             "cbpf.ir.sheet_metal",
@@ -1173,7 +1173,6 @@ def test_layer_dependencies() -> None:
         },
         "ir/configuration.py": {
             "cbpf.ir.primitives3d.box",
-            "cbpf.ir.parameter_edits",
             "cbpf.ir.sheet_metal",
             "cbpf.ir.operations.history",
             "cbpf.ir.component",
@@ -1185,7 +1184,6 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "frontend/configuration.py": {
-            "cbpf.ir.parameter_edits",
             "cbpf.ir.parameter_units",
             "cbpf.shared.diagnostics",
             "cbpf.ir.sheet_metal",
@@ -1269,6 +1267,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.sketch",
             "cbpf.ir.shape",
             "cbpf.shared.diagnostics",
+            "cbpf.shared.geometry.plane",
         },
         "backend/solidcraft/text.py": {
             "math",
@@ -1432,6 +1431,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/shape.py": {
+            "cbpf.ir.sketch_pattern",
             "cbpf.ir.construction_plane",
             "cbpf.ir.operations.history",
             "cbpf.ir.primitives3d.plastic",
@@ -1806,6 +1806,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/modifiers.py": {
+            "cbpf.backend.solidcraft.commands.mirror",
+            "cbpf.backend.solidcraft.commands.pattern",
             "collections.abc",
             "cbpf.backend.solidcraft.commands",
             "cbpf.backend.solidcraft.commands.edge_modifier",
@@ -1826,6 +1828,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "backend/solidcraft/translators/transforms.py": {
+            "cbpf.shared.diagnostics",
             "cbpf.backend.solidcraft.commands",
             "cbpf.backend.solidcraft.commands.mirror",
             "cbpf.backend.solidcraft.commands.naming",
@@ -1976,6 +1979,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.sketch",
             "cbpf.backend.solidcraft.translators.parameters",
             "cbpf.backend.solidcraft.translators.primitives2d.primitive",
+            "cbpf.ir.parameter",
             "cbpf.ir.scalar",
             "cbpf.ir.sketch",
             "cbpf.shared.diagnostics",

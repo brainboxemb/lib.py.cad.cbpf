@@ -29,7 +29,10 @@ def test_integrated_publication_reports_acceptance_intent(
     )
     calls = []
 
-    def publish_stub(repo, branch, revision, *, accept_step):
+    monkeypatch.setattr(publish_evidence, "_git", lambda *args: "c" * 40)
+
+    def publish_stub(repo, branch, revision, *, accept_step, required_snapshot):
+        assert required_snapshot is None
         calls.append((repo, branch, revision, accept_step))
         return evidence
 
@@ -253,6 +256,109 @@ def test_ordinary_integration_preserves_accepted_step(checkout):
         assert publish(repo, "dev", source, accept_step=False) == result
         with pytest.raises(ValueError, match="archived"):
             publish(repo, "dev", source, accept_step=True)
+
+
+@pytest.mark.parametrize("archived", [True, False])
+def test_synchronized_promotion_publishes_current_without_reaccepting(
+    checkout, monkeypatch, archived
+):
+    origin, seed, repo, previous = checkout
+    shutil.rmtree(seed / "step0001")
+    shutil.rmtree(seed / "step0002")
+    (seed / "pyproject.toml").touch()
+    gates = dict.fromkeys(
+        ("static", "unit", "integration", "docs", "backend"), "passed"
+    )
+    for step in ("step0001", "step0002"):
+        (seed / "ci.yml").write_text(
+            json.dumps(
+                {
+                    "schema": 1,
+                    "active_step": step,
+                    "steps": {step: list(gates)},
+                }
+            )
+        )
+        _git(seed, "add", ".")
+        _git(seed, "commit", "-m", step)
+        if step == "step0001":
+            old_main = _git(seed, "rev-parse", "HEAD")
+    accepted = _git(seed, "rev-parse", "HEAD")
+    _git(seed, "push", "origin", "dev")
+    _git(repo, "pull", "--ff-only")
+
+    def prepare(source):
+        _prepare(repo, source)
+        summary_path = repo / "build/summary.json"
+        summary = json.loads(summary_path.read_text())
+        row = summary["steps"][0]
+        row.update(gates=gates, native_scope="primary")
+        summary_path.write_text(json.dumps(summary))
+        (repo / "build/step0002/manifest.json").write_text(json.dumps(row))
+
+    prepare(accepted)
+    evidence = publish(repo, "dev", accepted, accept_step=True)
+    frozen_tree = _git(origin, "rev-parse", f"{evidence}:step0002")
+    snapshot = _git(
+        seed,
+        "commit-tree",
+        f"{accepted}^{{tree}}",
+        "-p",
+        previous,
+        "-p",
+        accepted,
+        "-m",
+        "Archive step0002",
+    )
+    if archived:
+        _git(seed, "tag", "snapshot/step0002", snapshot)
+        _git(seed, "push", "origin", "refs/tags/snapshot/step0002")
+    promotion = _git(
+        seed,
+        "commit-tree",
+        f"{accepted}^{{tree}}",
+        "-p",
+        old_main,
+        "-p",
+        accepted,
+        "-m",
+        "Promote accepted DEV to MAIN",
+    )
+    _git(
+        seed,
+        "push",
+        "origin",
+        f"{promotion}:refs/heads/main",
+        f"{promotion}:refs/heads/dev",
+    )
+    _git(repo, "fetch", "--depth=2", "origin", "dev")
+    _git(repo, "merge", "--ff-only", "FETCH_HEAD")
+    prepare(promotion)
+    output = repo / "github-output"
+    monkeypatch.setenv("GITHUB_REF_NAME", "dev")
+    monkeypatch.setenv("GITHUB_SHA", promotion)
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
+    if not archived:
+        with pytest.raises(ValueError, match="no archived snapshot"):
+            publish_evidence.publish_integrated(repo)
+        assert _git(origin, "rev-parse", "build/dev") == evidence
+        assert not output.exists()
+        return
+
+    publish_evidence.publish_integrated(repo)
+    current = _git(origin, "rev-parse", "build/dev")
+    assert _git(origin, "rev-parse", f"{current}:step0002") == frozen_tree
+    assert _git(origin, "rev-parse", "snapshot/step0002") == snapshot
+    manifest = json.loads(
+        _git(origin, "show", f"{current}:current/step0002/manifest.json")
+    )
+    assert manifest["source_sha"] == promotion
+    assert output.read_text() == (
+        f"evidence_sha={current}\naccept_step=false\nstep=step0002\n"
+    )
+    with pytest.raises(ValueError, match="Required archived snapshot differs"):
+        publish(repo, "dev", promotion, accept_step=False, required_snapshot="a" * 40)
+    assert _git(origin, "rev-parse", "build/dev") == current
 
 
 def test_main_ordinary_integration_preserves_historical_evidence(checkout):

@@ -6,7 +6,7 @@ from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.ir.component import ComponentIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_edits import ParameterEditIR
-from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.scalar import BinaryIR, LiteralIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -68,6 +68,51 @@ def test_adapter_parameter_edit_save_reopen(
             assert rows["length_mm"]["uses"] == ["target_length_mm"]
 
 
+@pytest.mark.verifies("VER-PARAM-SET-SC-NATIVE", id="TEST-PARAM-SET-SC-MIXED-UNITS")
+def test_mixed_unit_parameter_batch(native_case, native_session, native_query):
+    """Given: A 25 cm length, 27 mm width and edit-only 3 cm driver.
+    When: Apply dependent expressions together, save, reopen and edit the driver.
+    Then: Dimensions, units and dependencies follow the final parameter graph.
+    """
+    output, command = native_case("mixed_unit_parameter_batch")
+    length = ParameterIR("length_cm", LiteralIR(25), "cm")
+    width = ParameterIR("width_mm", LiteralIR(27), "mm")
+    driver = ParameterIR("driver_cm", LiteralIR(3), "cm")
+    edit = ParameterEditIR(
+        (("length_cm", BinaryIR("*", width, LiteralIR(2))), ("width_mm", driver))
+    )
+    model = ModelIR((ShapeIR(BoxIR(length, width, 4)),), parameter_edits=(edit,))
+    design = output / "model.sc"
+    with native_session(output, command) as backend:
+        backend.execute(model)
+        names = [item.to_dict()["command"] for item in backend.last_commands]
+        assert names.count("solid.box") == names.count("parameters.change") == 1
+        assert names.index("solid.box") < names.index("parameters.change")
+        _assert_mixed_unit_graph(backend, native_query, 30)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        _assert_mixed_unit_graph(backend, native_query, 30)
+        response = native_query(
+            backend, "parameters.change", {"name": "driver_cm", "expression": "4 cm"}
+        )
+        assert response["errors"] == []
+        _assert_mixed_unit_graph(backend, native_query, 40)
+
+
+def _assert_mixed_unit_graph(backend, query, width):
+    _measure(backend, 2 * width, width)
+    rows = _parameters(backend, query)
+    assert set(rows) == {"length_cm", "width_mm", "driver_cm"}
+    assert rows["length_cm"]["value"] == pytest.approx(2 * width)
+    assert rows["width_mm"]["value"] == pytest.approx(width)
+    assert rows["driver_cm"]["value"] == pytest.approx(width)
+    assert rows["length_cm"]["unit"] == rows["driver_cm"]["unit"] == "cm"
+    assert rows["width_mm"]["unit"] == "mm"
+    assert rows["length_cm"]["uses"] == ["width_mm"]
+    assert rows["width_mm"]["uses"] == ["driver_cm"]
+
+
 @pytest.mark.verifies("VER-PARAM-SET-SC-FAILURE", id="TEST-PARAM-SET-SC-FAILURE")
 def test_failed_parameter_edit_invalidates_output(native_case, native_session):
     """Given: A valid initial body and a zero-length edit.
@@ -96,10 +141,10 @@ def _parameters(backend, query):
     return {row["name"]: row for row in result["parameters"]}
 
 
-def _measure(backend, length):
+def _measure(backend, length, width=30):
     (body,) = backend.measure()
     assert body.closed
-    assert body.volume_mm3 == pytest.approx(length * 30 * 4)
-    assert body.minimum == pytest.approx((-length / 2, -15, -2))
-    assert body.maximum == pytest.approx((length / 2, 15, 2))
+    assert body.volume_mm3 == pytest.approx(length * width * 4)
+    assert body.minimum == pytest.approx((-length / 2, -width / 2, -2))
+    assert body.maximum == pytest.approx((length / 2, width / 2, 2))
     return body

@@ -14,6 +14,181 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+### Public API and behavior
+
+- **Added:** `Shape.mirror(plane, source=...)` or `mirror(plane, feature=...)`
+  selects direct applied cuts and associated chamfers or fillets for reflection
+  on the same body, retaining the original operations. The existing
+  `mirror(plane)` still reflects and replaces the whole body. Recursive
+  repeat sources and multi-command or additive groups are not included.
+  Existing models require no migration. This behavior is under verification.
+
+  ```python
+  from cbpf import Box, Hole, Plane
+
+  plate = Box(120, 100, 10)
+  hole = Hole(d=8).on(plate.top, x=20, y=15)
+  cut = plate + hole
+  beveled = cut.chamfer(1, edges=[(24, 15, 5)])
+  model = beveled.mirror(Plane.YZ, source=[hole, beveled])
+  ```
+
+## [Step 0141] - 2026-12-12
+
+### Internal implementation
+
+- **Changed:** Applied feature selection in the four existing `Shape` pattern
+  methods uses a common receiver-history reference contract. Public arguments,
+  selected operation order, serialized IR, geometry support and error behavior
+  remain unchanged. No model migration is needed. This is preparation for
+  feature mirroring; feature mirroring and recursive feature repetition are
+  not part of this step.
+
+## [Step 0140] - 2026-12-12
+
+### Public API and behavior
+
+- **Changed:** `Text2D()` in a standard-plane `Sketch` can be extruded
+  independently using `Sketch.extrude(distance)`. Disconnected letter
+  regions become separate closed solids, preserving letter openings and
+  editable text. Height, baseline and thickness can be parameter driven.
+  Existing face-attached lettering requires no migration. Independent
+  lettering is a final result, not a single-body operand.
+
+  ```python
+  from cbpf import Plane, Sketch, Text2D
+
+  with Sketch("Letters", plane=Plane.XY) as text:
+      Text2D("HELLO", height=20)
+  model = text.extrude(3)
+  ```
+
+  This behavior is available in the accepted development step.
+
+## [Step 0139] - 2026-12-11
+
+### Public API and behavior
+
+- **Changed:** `Shape.linear_pattern()`, `rectangular_pattern()`,
+  `circular_pattern()` and `path_pattern()` accept an immediate
+  fillet or chamfer result as a feature source on corresponding existing
+  edges. A sequence of distinct applied holes, cuts and modifiers repeats
+  the selected operations together in their original order. Each grouped
+  operation must produce one feature on the same body. Existing additive
+  restrictions remain in effect; arbitrary histories, Boss patterns and
+  multi-command groups are not supported.
+- **Added:** The four pattern methods accept `suppress=None` or a list of
+  initial zero-based feature positions. Use `(i, j)` pairs for rectangular
+  grids and integer positions for linear, circular and path patterns.
+  Circular positions follow signed angular order; path positions follow
+  travel distance. The original cannot be omitted. An omitted step remains
+  omitted when restored after saved count edits. Body and sheet omission
+  are not supported.
+- **Changed:** `Edges.from_operation(name, faces=(Faces.TOP,))` selects
+  the top rim of an unsuppressed named through hole without fixed XYZ
+  edge picks. An intervening feature pattern is supported when the
+  original rim survives; an unrelated bore is not selected.
+
+  ```python
+  from cbpf import Box, Edges, Faces, Hole, feature
+
+  plate = Box(100, 80, 10)
+  hole = Hole(d=8).on(plate.top)
+  with feature("Bore"):
+      plate = plate + hole
+  beveled = plate.chamfer(
+      0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,))
+  )
+  model = beveled.rectangular_pattern(
+      [hole, beveled], count=(3, 3), spacing=20,
+      alignment="center", suppress=[(0, 0)],
+  )
+  ```
+
+  This makes eight beveled holes, with one corner of the grid omitted.
+  Existing single-source models require no migration. The new behavior
+  is in the accepted development step, not the stable package release.
+
+### Internal implementation
+
+- **Fixed:** Two path patterns using the same authored path sketch reuse
+  its SolidCraft sketch and curve identities, avoiding a duplicate sketch
+  name when repeating holes and their edge modifiers separately.
+
+## [Step 0138] - 2026-12-11
+
+### Public API and behavior
+
+- **Fixed:** `SlotArcCenter2D(center, start, width, sweep=...)` retains
+  its specified width when the centerline radius changes in a saved
+  SolidCraft model. Parameter-driven radius and sweep require a fixed
+  center and a start point on its positive X radius. Other editable
+  point coordinates remain unsupported.
+- **Changed:** `SlotCenterToCenter2D(p0, p1, width)`,
+  `SlotCenterPoint2D(center, end, width)` and
+  `SlotOverall2D(p0, p1, width)` support independently parameter-driven
+  defining points, including a fixed point paired with an editable point.
+  The slot can change direction while retaining its size convention and
+  specified width. Points must remain distinct; overall length must exceed
+  width.
+
+  ```python
+  from cbpf import Parameter, SlotCenterToCenter2D
+
+  x = Parameter("slot_x", 20)
+  y = Parameter("slot_y", 10)
+  model = SlotCenterToCenter2D((0, 0), (x, y), 4).extrude(5)
+  ```
+
+  Editing either coordinate of the second endpoint in the saved SolidCraft model changes
+  the direction of the 4 mm wide slot while the first cap center stays fixed.
+- **Changed:** `RegularPolygon2D(...).move(x=..., y=...)` accepts
+  parameter-driven center coordinates while retaining the selected
+  `across_flats` or `across_corners` dimension and orientation after
+  saved edits. Side count remains a fixed even integer; named contour
+  references remain unsupported.
+
+  ```python
+  from cbpf import Parameter, RegularPolygon2D
+
+  x = Parameter("center_x", 8)
+  size = Parameter("flat_distance", 13)
+  model = RegularPolygon2D(sides=6, across_flats=size).move(x=x).extrude(10)
+  ```
+
+  Editing the center or flat-to-flat distance preserves the hexagon's
+  orientation, with a flat along positive Y.
+- **Changed:** Standard drawing views inherit the selected front occurrence.
+  When the isometric tangent-edge preference is omitted, it inherits the
+  explicitly set front-view preference. New full title blocks include units.
+
+### Dependencies and compatibility
+
+- **Changed:** The qualified SolidCraft CLI moves from 0.57.0 to 0.61.0,
+  supplied by Docker v0.3.14 instead of v0.3.13. Update separately managed
+  runtime pins accordingly. Existing Python modeling signatures and source
+  require no migration. Compatibility of saved SolidCraft models and
+  drawings with older SolidCraft versions has not been established.
+
+### Infrastructure and tooling
+
+- **Changed:** Qualification reads the SolidCraft image, CLI version and
+  expected digest from one runtime configuration in `ci.yml`. Composition
+  cases identify the backend role rather than duplicate runtime pins.
+  This changes repository qualification configuration, not modeling code.
+
+### Internal implementation
+
+- **Changed:** Remove redundant straight-slot placement and drawing source
+  commands. The measured diagonal-slot sequence drops from 17 to 13 commands;
+  two drawing PNG exports remain pixel-identical. This is not a claim of
+  reduced total runtime.
+
+### Documentation
+
+- **Changed:** Update the straight-slot and regular-polygon API reference
+  to describe supported parameter edits and remaining geometry limits.
+
 ## [0.1.0] - 2026-12-11
 
 First packaged release of CBPF, based on the qualified S0137 milestone.

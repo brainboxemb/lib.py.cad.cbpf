@@ -1,11 +1,12 @@
 schema: 1
 runtimes:
   solidcraft:
-    image: ghcr.io/brainboxemb/cad-solidcraft:v0.3.13
-    version: "0.57.0"
+    image: ghcr.io/brainboxemb/cad-solidcraft:v0.3.14
+    version: "0.61.0"
+    digest: ghcr.io/brainboxemb/cad-solidcraft@sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947
     allowed_paths: [/usr/share/fonts]
     path_policy: host
 run_strategy: continue-on-error
-active_step: step0137
+active_step: step0142
 steps:
-  step0137: [static, unit, docs, integration, backend]
+  step0142: [static, unit, docs, integration, backend]
