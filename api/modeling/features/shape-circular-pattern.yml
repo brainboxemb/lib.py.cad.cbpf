@@ -13,6 +13,8 @@ description: |
 
   **Omitting instances.** Use suppress to omit zero-based initial positions in ascending signed angular order, without wrapping angles at 360 degrees. A negative angle or reversal changes the order. The angular pitch is angle/count for a full circle and angle/(count-1) for a partial circle. The original cannot be omitted. Excluded steps remain excluded when restored after a saved count reduction. Pitch or angle edits can move the corresponding position. Duplicate and out-of-range indices are invalid.
 
+  **Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
+
   **Limitations.** Arbitrary histories, copied bodies, composed multi-command groups, body or sheet omission, additive joins and Boss patterns are not qualified.
 usage:
   - description: Repeat a hole around an axis, leaving one empty position.

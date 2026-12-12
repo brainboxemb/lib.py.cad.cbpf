@@ -13,6 +13,8 @@ description: |
 
   **Omitting instances.** Use suppress to omit zero-based initial positions in ascending order along the authored direction. Alignment and reversal determine the original's index. For a centered five-instance row, suppress=[0, 4] leaves the middle three positions. The original cannot be omitted. Excluded steps remain excluded when restored after a saved count reduction. Pitch or angle edits can move the corresponding position. Duplicate and out-of-range indices are invalid.
 
+  **Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
+
   **Limitations.** Arbitrary histories, copied bodies, composed multi-operation groups and body or sheet omission are not supported. Direct additive joins outside the documented rectangular cases and Boss patterns are not supported.
 usage:
   - description: Repeat a hole along a row, leaving two empty positions.

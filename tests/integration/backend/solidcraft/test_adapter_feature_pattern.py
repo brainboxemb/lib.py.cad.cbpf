@@ -150,6 +150,7 @@ def test_adapter_direct_feature_mirror(
     ["mirror-copies", "mirror-seed", "linear", "rectangular", "circular", "path",
      "mirror-mirror", "pattern-mirror", "complete", "suppressed"],
 )
+@pytest.mark.verifies("VER-SOLPAT-RECURSIVE-GEOMETRY", id="TEST-SOLPAT-RECURSIVE-GEOMETRY")
 def test_adapter_recursive_feature_group(case, native_case, native_session, native_query):
     """Given: One hole with a chamfer, then an applied pattern or mirror.
     When: Repeat the generated members, or explicitly include the seed.

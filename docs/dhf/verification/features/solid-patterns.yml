@@ -287,3 +287,33 @@ verifications:
     method: Plan an ordinary rectangular sheet cut pattern with and without an omitted position.
     criteria:
       - The existing sheet cut pattern generates a plan on the same sheet; the omission is rejected before CAD execution.
+  - id: VER-SOLPAT-RECURSIVE-IR
+    verifies: [SPEC-SOLPAT-RECURSIVE, SPEC-SOLPAT-GROUP]
+    owner: unit.frontend
+    method: Select an earlier same-body pattern or mirror through each public pattern mode.
+    criteria:
+      - One exact prior repeat snapshot and canonical operation offset are retained; its seed is not substituted.
+  - id: VER-SOLPAT-RECURSIVE-MEMBERS
+    verifies: [SPEC-SOLPAT-RECURSIVE]
+    owner: unit.frontend
+    method: Select copies alone or explicitly include the original cut and modifier.
+    criteria:
+      - Exact original and repeat membership is represented by distinct timeline-ordered references.
+  - id: VER-SOLPAT-RECURSIVE-PLAN
+    verifies: [BKS-SC-SOLPAT-RECURSIVE]
+    owner: unit.backend
+    method: Plan a repeat of an earlier pattern or mirror.
+    criteria:
+      - The prior repeat command is the single exact source on the receiver, with no tool bodies or implicit seed.
+  - id: VER-SOLPAT-RECURSIVE-RESPONSE
+    verifies: [BKS-SC-SOLPAT-RECURSIVE]
+    owner: unit.backend
+    method: Execute recursively selected repeats with independently controlled feature replies.
+    criteria:
+      - The observed repeat name is used; malformed identity or name is rejected before the next operation. Simulated evidence only.
+  - id: VER-SOLPAT-RECURSIVE-GEOMETRY
+    verifies: [SPEC-SOLPAT-RECURSIVE, BKS-SC-SOLPAT-RECURSIVE]
+    owner: integration.backend.solidcraft
+    method: Repeat a finished bore through nested pattern and mirror combinations, including an omitted member, and edit saved dimensions.
+    criteria:
+      - Exact independent bore stations, one closed receiver, bounds, volume and enlarged upper rims with sharp lower rims agree after execution, reopen and parameter edits. One seed hole remains; no extra tool or body removal is generated.

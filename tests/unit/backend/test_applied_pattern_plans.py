@@ -340,6 +340,7 @@ def test_sheet_feature_pattern_rejects_omission_before_execution():
 
 @pytest.mark.parametrize("prior", ["pattern", "mirror"])
 @pytest.mark.parametrize("later", ["pattern", "mirror"])
+@pytest.mark.verifies("VER-SOLPAT-RECURSIVE-PLAN", id="TEST-SOLPAT-RECURSIVE-PLAN")
 def test_recursive_repeat_plan_binds_prior_command(prior, later):
     """Given: A direct cut followed by a same-body repeat.
     When: Repeat the generated features with another operation.

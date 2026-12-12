@@ -9,7 +9,7 @@ description: |
 
   **Applied feature mirror.** Supply the exact applied Hole, cut or modifier result, or a sequence of distinct sources. The original and reflected features remain on the same body. Use the completed named Feature handle instead of source if desired; do not combine both selectors. The selected operations are reflected in their original order.
 
-  **Limitations.** The supported feature mirror cases are single-command applied cuts and associated fillets or chamfers. Recursive patterns and mirrors as sources, additive groups, composed multi-command cutters and independent copied body histories are not supported. The operation reflects geometry, not component or occurrence placement.
+  **Limitations.** The supported feature mirror cases are single-command applied cuts and associated fillets or chamfers. An earlier applied pattern or feature mirror can be selected as one source, referring only to its generated members. Include the original operations explicitly to mirror them as well. Direct additive groups, composed multi-command cutters and independent copied body histories are not supported. The operation reflects geometry, not component or occurrence placement.
 usage:
   - description: Reflect an asymmetric shape across YZ.
     code: |

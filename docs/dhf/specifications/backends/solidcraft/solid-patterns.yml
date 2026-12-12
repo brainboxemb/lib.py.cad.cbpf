@@ -30,3 +30,6 @@ specifications:
   - id: BKS-SC-SOLPAT-RIM
     realizes: [SPEC-SOLPAT-RIM]
     statement: Use the existing observed operation face provenance and exact adjacent top face to bind the named hole rim. Do not select by fixed coordinates or include unrelated edges.
+  - id: BKS-SC-SOLPAT-RECURSIVE
+    realizes: [SPEC-SOLPAT-RECURSIVE, SPEC-SOLPAT-EDIT, SPEC-SOLPAT-OMISSION]
+    statement: Bind each earlier same-receiver feature repeat as its own observed history feature, in exact timeline order. Use the existing feature-span plan and execution ledger. Never substitute its original seed, replay separate cutters or treat independent body results as applied features.

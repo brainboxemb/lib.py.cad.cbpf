@@ -8,7 +8,7 @@ specifications:
   - id: SPEC-SOLPAT-PATH
     statement: A path pattern uses a completed principal-plane sketch with one unrounded closed Polygon2D or Path2D contour in authored order. Copies keep identical orientation.
   - id: SPEC-SOLPAT-SOURCE
-    statement: Select one or more distinct previously applied material cuts, joins or exact fillet or chamfer results on the current receiver. Use the authored operand or exact applied result; retain legacy named feature selection. Reject unrelated equal objects, unapplied or multiply applied sources, and sources across independent body boundaries. Shell, sheet forming, intersection, transforms and prior pattern results are not eligible seeds. Selection does not imply backend support.
+    statement: Select one or more distinct previously applied material cuts, joins or exact fillet or chamfer results on the current receiver. Use the authored operand or exact applied result; retain legacy named feature selection. Reject unrelated equal objects, unapplied or multiply applied sources, and sources across independent body boundaries. Shell, sheet forming, intersection, transforms and independent body repetition results are not eligible seeds. Selection does not imply backend support.
   - id: SPEC-SOLPAT-COMPOSED
     statement: A selected unnamed union of relatively moved Cylinder and Cone cutters supports rectangular feature patterns as an ordered set of applied cuts. Other composed histories are not implied.
   - id: SPEC-SOLPAT-EDIT
@@ -28,3 +28,5 @@ specifications:
     statement: Omit complete non-original instances of a solid feature pattern. Use distinct in-range zero-based initial positions. Use grid pairs for rectangular patterns, ascending authored-axis distance for linear patterns, ascending signed unwrapped angle for circular patterns and increasing travel distance for path patterns. Preserve the original and retain omitted logical steps after saved count changes and restoration. Body and sheet omission are excluded.
   - id: SPEC-SOLPAT-RIM
     statement: Select the top rim of an unsuppressed named through hole with Edges.from_operation and Faces.TOP on the same receiver. Exclude unrelated holes and the outer boundary; reject missing, ambiguous or suppressed source names. A feature pattern may intervene if the original rim survives; an independent body pattern remains a boundary.
+  - id: SPEC-SOLPAT-RECURSIVE
+    statement: An applied feature pattern or feature mirror result may be selected as one exact operation on the same receiver. It denotes only its generated members, not its original sources. Include original operations explicitly when required; preserve original-inclusive quantities, omitted members, owner continuity and symbolic dependencies.

@@ -18,6 +18,7 @@ def _seed():
 
 @pytest.mark.parametrize("prior", ["pattern", "mirror"])
 @pytest.mark.parametrize("mode", ["linear", "rectangular", "circular", "path"])
+@pytest.mark.verifies("VER-SOLPAT-RECURSIVE-IR", id="TEST-SOLPAT-RECURSIVE-IR")
 def test_recursive_pattern_selects_exact_repeat(prior, mode):
     """Given: A finished hole and an applied repeat.
     When: Repeat only that earlier operation in any public pattern mode.
@@ -55,6 +56,7 @@ def test_recursive_pattern_selects_exact_repeat(prior, mode):
 
 @pytest.mark.parametrize("prior", ["pattern", "mirror"])
 @pytest.mark.parametrize("include_seed", [False, True])
+@pytest.mark.verifies("VER-SOLPAT-RECURSIVE-MEMBERS", id="TEST-SOLPAT-RECURSIVE-MEMBERS")
 def test_recursive_mirror_membership_is_explicit(prior, include_seed):
     """Given: A direct hole/modifier repeat.
     When: Mirror copies alone or explicitly include the seed group.

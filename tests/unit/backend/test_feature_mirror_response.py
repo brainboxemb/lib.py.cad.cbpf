@@ -125,6 +125,7 @@ def test_direct_cut_mirror_uses_observed_feature_identity(fault):
 
 @pytest.mark.parametrize("prior", ["pattern", "mirror"])
 @pytest.mark.parametrize("fault", [None, "id", "name"])
+@pytest.mark.verifies("VER-SOLPAT-RECURSIVE-RESPONSE", id="TEST-SOLPAT-RECURSIVE-RESPONSE")
 def test_recursive_mirror_binds_observed_repeat_name(prior, fault):
     """Given: A direct cut and a repeat with a controlled feature reply.
     When: Mirror only the generated features.
