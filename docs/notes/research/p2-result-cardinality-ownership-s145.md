@@ -280,3 +280,52 @@ SCPF source `bd9f4a4749c72be115eec78637ebf75667770cb1`:
 - [Occurrence copying](https://github.com/brainboxemb/lib.py.cad.scpf/blob/bd9f4a4749c72be115eec78637ebf75667770cb1/cadlib/src/scpf/frontend/model_components.py#L236-L258): copy retains the same reusable definition, inherits placement unless explicitly replaced, clears attachment state, and allocates a new occurrence identity. Assembly addition combines instances; it does not join material.
 
 Consequently production parity does not require interpreting a feature list as a multi-target cut, treating a body set as a component, or changing the existing CBPF linked copy contract to an independent clone. Those capabilities have separate upstream engine evidence and require separate reviewed CBPF semantics. This is a source comparison, not a qualification of new operations.
+
+## 10. Consumer #483 — one patterned tool set, one material receiver
+
+The existing public requirement is `body + post.rectangular_pattern(...)`
+(and the corresponding subtraction), not a new feature-pattern API.
+The current terminal-pattern restriction must remain until that behavior
+is actually reviewed and qualified. This is separate from #975's applied
+cut/fillet group, which has one receiver throughout.
+
+At SolidCraft 0.61.0, [CombineParams](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/schema/features.rs#L1006-L1056)
+accepts one target body and a nonempty named tool list. The [handler](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/features.rs#L3986-L4069)
+resolves those names into stored FeatureKind::Combine tools. Current
+CBPF CombineCommand binds one target and one tool, emits a list with one
+tool and keep_tools=false. A fixed list of exact observed pattern members
+is a plausible bounded next route, but the schema alone does not establish
+that a saved count increase adds new tools to the stored Combine feature.
+Do not substitute a wildcard or assume dynamic membership.
+
+### Proposed measurable initial witness (not yet executed)
+
+Use a 60×40×5 plate in XY, from z=0 to 5; a detached round post
+with r=2, base z=4, height H=8, seed center (10,15). Pattern N=3
+along +X at pitch 10. Require three distinct original-inclusive tool
+members, then one material receiver with all temporary tools consumed.
+Each post overlaps the plate by 1 mm and projects H−1 above it.
+The independent volume is 12000 + Nπr²(H−1) mm³; nominal
+12000 + 84π mm³. Changing height 8→9 gives 12000 + 96π;
+changing count 3→4 at the original height gives 12000 + 112π.
+With fixed count, edit pitch 10→12 and require changed centers and
+unchanged total volume. All posts remain inside the plate's XY bounds.
+A cut companion uses z=3, height 5, so each post removes 2πr²
+and nominal volume is 12000−24π. The cut is a blind pocket, not a
+through-hole.
+
+Test fixed count and geometry/pitch edits independently of count changes.
+For the count-change investigation require all stations, exact surviving
+receiver and member/consumption inventory, restoration and reopen. If a
+stored tool list cannot track new members, that is a real contract gap:
+refuse a parameter-driven count in the proposed operation or qualify a
+history-preserving alternative before claiming full #483. A fixed-count
+success would not resolve the entire requirement. Do not silently drop
+new tools, expand the cut to every scene body, or implement an unrolled
+Python loop instead of the associative operation. Retain the separate
+terminal pattern and applied-feature pattern contracts.
+
+Only after this detached geometry is proven, review the actual Raspberry
+Pi annular post and shell-floor attachment case in #483; attachment adds
+exact support provenance and body ownership obligations. This note does
+not assign a new milestone or approve an implementation.
