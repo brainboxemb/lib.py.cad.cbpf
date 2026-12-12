@@ -1,0 +1,208 @@
+"""Verify the neutral driving dimension contract independently of a solver."""
+
+from dataclasses import replace
+
+import pytest
+
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.parameter_units import resolve_parameters
+from cbpf.ir.primitives2d.circle import Circle2DIR
+from cbpf.ir.primitives2d.contour import (
+    ArcThroughSegmentIR,
+    ContourIR,
+    ContourVertexIR,
+    LineSegmentIR,
+)
+from cbpf.ir.primitives2d.open_chain import OpenChainIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.sketch import SketchIR
+from cbpf.ir.sketch_dimensions import (
+    SketchAngleDimensionIR,
+    SketchDimensionsIR,
+    SketchLengthDimensionIR,
+)
+from cbpf.ir.sketch_reference import SketchReferenceIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.plane import Plane
+
+
+def _contour():
+    return ContourIR(
+        (ContourVertexIR((10, 0), "a"), ContourVertexIR((0, 10), "b")),
+        (ArcThroughSegmentIR("arc", (7, 7)), LineSegmentIR("chord")),
+    )
+
+
+@pytest.mark.verifies("VER-SKDIM-INTENT", id="TEST-SKDIM-INTENT")
+def test_typed_dimensions_keep_expression_and_units():
+    """Given: A related arc and chord with distinct driving length and angle parameters.
+    When: Serialize the sketch and resolve declarations.
+    Then: Preserve the original expression identity, signed value and field unit roles.
+    """
+    radius = ParameterIR("radius", LiteralIR(10))
+    turn = ParameterIR("turn", LiteralIR(-90))
+    arc = SketchReferenceIR("curve", 0, 0)
+    chord = SketchReferenceIR("curve", 0, 1)
+    relations = SketchDimensionsIR(
+        (0,),
+        (SketchReferenceIR("vertex", 0, 0),),
+        (
+            SketchLengthDimensionIR(arc, "radius", radius),
+            SketchAngleDimensionIR(arc, "sweep", turn),
+            SketchAngleDimensionIR(chord, "angle", 45),
+        ),
+    )
+    old = SketchIR("Section", Plane.XY, (_contour(),))
+    sketch = replace(old, dimensions=relations)
+    assert sketch.to_dict() == {
+        **old.to_dict(),
+        "dimensions": {
+            "seed_sources": [0],
+            "anchors": [{"kind": "vertex", "entity": 0, "member": 0}],
+            "dimensions": [
+                {"kind": "radius", "target": arc.to_dict(), "value": radius.to_dict()},
+                {"kind": "sweep", "target": arc.to_dict(), "value": turn.to_dict()},
+                {"kind": "angle", "target": chord.to_dict(), "value": 45},
+            ],
+        },
+    }
+    assert [(p.name, p.unit) for p in resolve_parameters(sketch)] == [
+        ("radius", "mm"), ("turn", "deg")
+    ]
+    assert "dimensions" not in old.to_dict()
+
+
+@pytest.mark.parametrize("kind,value", [
+    ("length", 0), ("radius", -1), ("diameter", True),
+    ("radius", float("inf")), ("length", float("nan")),
+])
+@pytest.mark.verifies("VER-SKDIM-INVALID", id="TEST-SKDIM-SIZE")
+def test_invalid_size(kind, value):
+    """Given: A nonpositive, nonfinite or Boolean size.
+    When: Construct a driving dimension.
+    Then: Refuse the invalid value before execution.
+    """
+    with pytest.raises(ForgeError, match="driving"):
+        SketchLengthDimensionIR(SketchReferenceIR("curve", 0, 0), kind, value)
+
+
+@pytest.mark.parametrize("value", [0, -360, 360, 361, float("inf"), True])
+@pytest.mark.verifies("VER-SKDIM-INVALID", id="TEST-SKDIM-SWEEP")
+def test_invalid_sweep(value):
+    """Given: A zero, full-turn or invalid sweep.
+    When: Construct a driving arc sweep.
+    Then: Refuse a nonclosed arc's invalid scalar.
+    """
+    with pytest.raises(ForgeError):
+        SketchAngleDimensionIR(SketchReferenceIR("curve", 0, 0), "sweep", value)
+
+
+@pytest.mark.parametrize("value", [-270, -90, 90, 270])
+@pytest.mark.verifies("VER-SKDIM-INTENT", id="TEST-SKDIM-SIGNED")
+def test_signed_sweep(value):
+    """Given: A valid signed arc sweep.
+    When: Serialize the dimension.
+    Then: Preserve its sign and major/minor intent without normalization.
+    """
+    dim = SketchAngleDimensionIR(SketchReferenceIR("curve", 0, 0), "sweep", value)
+    assert dim.to_dict()["value"] == value
+
+
+@pytest.mark.parametrize("dimension", [
+    SketchLengthDimensionIR(SketchReferenceIR("curve", 0, 0), "length", 10),
+    SketchLengthDimensionIR(SketchReferenceIR("curve", 0, 1), "radius", 10),
+    SketchAngleDimensionIR(SketchReferenceIR("curve", 0, 1), "sweep", 90),
+    SketchAngleDimensionIR(SketchReferenceIR("curve", 0, 0), "angle", 90),
+])
+@pytest.mark.verifies("VER-SKDIM-INVALID", id="TEST-SKDIM-OPERANDS")
+def test_curve_kind_mismatch(dimension):
+    """Given: An arc/chord contour and an incompatible dimension.
+    When: Validate the complete sketch.
+    Then: Reject the operand rather than infer an alternative dimension.
+    """
+    with pytest.raises(ForgeError, match="incompatible"):
+        SketchIR("Section", Plane.XY, (_contour(),), dimensions=SketchDimensionsIR(
+            (0,), (SketchReferenceIR("vertex", 0, 0),), (dimension,)
+        ))
+
+
+@pytest.mark.verifies("VER-SKDIM-INVALID", id="TEST-SKDIM-DUPLICATE")
+def test_radius_diameter_conflict():
+    """Given: Radius and diameter constraints on the same circular curve.
+    When: Validate even initially consistent values.
+    Then: Refuse duplicate driving size intent.
+    """
+    ref = SketchReferenceIR("curve", 0)
+    with pytest.raises(ForgeError, match="Duplicate"):
+        SketchIR("Circle", Plane.XY, (Circle2DIR(10),), dimensions=SketchDimensionsIR(
+            (0,), (SketchReferenceIR("center", 0),),
+            (SketchLengthDimensionIR(ref, "radius", 5),
+             SketchLengthDimensionIR(ref, "diameter", 10)),
+        ))
+
+
+@pytest.mark.verifies("VER-SKDIM-SEEDS", id="TEST-SKDIM-SEEDS")
+def test_symbolic_seed_is_not_discarded():
+    """Given: A legacy circle diameter driven by a named parameter.
+    When: Try to treat that diameter as a numeric solver seed.
+    Then: Refuse the conversion; the legacy declaration remains intact.
+    """
+    diameter = ParameterIR("diameter", LiteralIR(10))
+    circle = Circle2DIR(diameter)
+    sketch = SketchIR("Legacy", Plane.XY, (circle,))
+    relation = SketchDimensionsIR(
+        (0,), (SketchReferenceIR("center", 0),),
+        (SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "radius", 5),),
+    )
+    with pytest.raises(ForgeError, match="Symbolic geometry"):
+        replace(sketch, dimensions=relation)
+    assert resolve_parameters(sketch)[0].name == "diameter"
+    assert sketch.to_dict()["entities"] == [circle.to_dict()]
+
+
+@pytest.mark.verifies("VER-SKDIM-INTENT", id="TEST-SKDIM-UNIT-CONFLICT")
+def test_shared_length_angle_parameter_refused():
+    """Given: The same undeclared-unit scalar drives radius and sweep.
+    When: Resolve the complete sketch's parameters.
+    Then: Reject the conflicting length and angle roles.
+    """
+    value = ParameterIR("quantity", LiteralIR(10))
+    arc = SketchReferenceIR("curve", 0, 0)
+    sketch = SketchIR("Section", Plane.XY, (_contour(),), dimensions=SketchDimensionsIR(
+        (0,), (SketchReferenceIR("vertex", 0, 0),),
+        (SketchLengthDimensionIR(arc, "radius", value),
+         SketchAngleDimensionIR(arc, "sweep", value)),
+    ))
+    with pytest.raises(ForgeError, match="requires"):
+        resolve_parameters(sketch)
+
+
+@pytest.mark.verifies("VER-SKDIM-INTENT", id="TEST-SKDIM-OPEN")
+def test_open_line_dimensions():
+    """Given: An explicitly anchored standalone line chain.
+    When: Author independent length and heading.
+    Then: Preserve the open-chain relative reference and seed coordinates.
+    """
+    chain = OpenChainIR(((2, 3), (12, 3)), (LineSegmentIR("line"),))
+    target = SketchReferenceIR("curve", member=0)
+    sketch = SketchIR("Line", Plane.XY, (), open_chain=chain, dimensions=SketchDimensionsIR(
+        (None,), (SketchReferenceIR("vertex", member=0),),
+        (SketchLengthDimensionIR(target, "length", 20),
+         SketchAngleDimensionIR(target, "angle", 135)),
+    ))
+    assert sketch.to_dict()["open_chain"] == chain.to_dict()
+    assert sketch.to_dict()["dimensions"]["seed_sources"] == [None]
+
+
+@pytest.mark.parametrize("seeds", [(), (1,), (False,), (0, 0)])
+@pytest.mark.verifies("VER-SKDIM-SEEDS", id="TEST-SKDIM-EXPLICIT-SEEDS")
+def test_explicit_seed_selection(seeds):
+    """Given: A circle with absent, foreign, Boolean or repeated seed addresses.
+    When: Validate the related sketch.
+    Then: Reject implicit or malformed source selection.
+    """
+    with pytest.raises(ForgeError, match="numeric seed"):
+        SketchIR("Circle", Plane.XY, (Circle2DIR(10),), dimensions=SketchDimensionsIR(
+            seeds, (SketchReferenceIR("center", 0),),
+            (SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "radius", 5),),
+        ))

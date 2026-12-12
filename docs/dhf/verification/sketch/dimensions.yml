@@ -1,0 +1,31 @@
+verifications:
+  - id: VER-SKDIM-INTENT
+    verifies: [SPEC-SKDIM-INTENT]
+    owner: unit.ir
+    method: Compare neutral wire data and parameter discovery for line, circular and angular dimensions.
+    criteria:
+      - Existing serialization, signed values, source identity and unit roles are preserved.
+  - id: VER-SKDIM-INVALID
+    verifies: [SPEC-SKDIM-INVALID]
+    owner: unit.ir
+    method: Construct invalid size, sweep, duplicate and incompatible dimensions.
+    criteria:
+      - Invalid authored dimensions are refused before solver execution.
+  - id: VER-SKDIM-SEEDS
+    verifies: [SPEC-SKDIM-SEEDS]
+    owner: unit.ir
+    method: Attempt to use symbolic geometry or malformed source indices as numeric seeds.
+    criteria:
+      - No implicit seed conversion or source selection is accepted.
+  - id: VER-SKDIM-BIND
+    verifies: [SPEC-SKDIM-BIND]
+    owner: unit.backend
+    method: Bind controlled opaque curve identities and validate typed driving responses.
+    criteria:
+      - Exact observed identities, value, kind and units are required; invalid replies are refused.
+  - id: VER-SKDIM-EDIT
+    verifies: [SPEC-SKDIM-EDIT]
+    owner: integration.backend
+    method: Measure related sketches and a closed extrusion after parameter edits and reopen.
+    criteria:
+      - Independent measured geometry, driving parameters, exact identities and solved degrees of freedom agree.
