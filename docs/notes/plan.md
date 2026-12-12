@@ -18,6 +18,12 @@ SolidCraft geometry. Keep exact shell-floor Boss checks and investigate
 that separate ray limitation. No response relabeling or mode-specific
 modeling semantics. Verify actual unchanged Bracket on Windows and Linux
 before closing #963. Update CHANGELOG. No runtime upgrade or new step.
+Change 0420 merged via #987 at ddf39ffb; permanent 49021276968 and
+extended 49021836797 passed. The Remote retest is isolated in PR #283
+with the exact matched API reference and SolidCraft 0.61.0. Keep #963
+open pending actual Windows and Linux evidence. #989 / draft #992
+tracks the separate Boss support query; measured classification is not
+a replacement for strict boundary rejection without review.
 P3 remains the next modeling package after this priority is resolved.
 
 ## Current status — S153 accepted (2026-12-12)
