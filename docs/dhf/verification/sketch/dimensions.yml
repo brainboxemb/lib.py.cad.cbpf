@@ -53,3 +53,27 @@ verifications:
     method: Measure geometric relationships before and after parameter changes and reopen.
     criteria:
       - Independent coordinates, sizes, curve identities and solved degrees of freedom agree.
+  - id: VER-SKCOORD-INTENT
+    verifies: [SPEC-SKCOORD-INTENT]
+    owner: unit.ir
+    method: Compare coordinate wire data and parameter unit discovery.
+    criteria:
+      - Exact original vertex, axis and expression are retained.
+  - id: VER-SKCOORD-INVALID
+    verifies: [SPEC-SKCOORD-INVALID]
+    owner: unit.ir
+    method: Construct invalid coordinate values, operands and duplicate axes.
+    criteria:
+      - Unsupported coordinate intent is refused before execution.
+  - id: VER-SKCOORD-BIND
+    verifies: [SPEC-SKCOORD-BIND]
+    owner: unit.backend
+    method: Bind opaque curve members and validate local point observations.
+    criteria:
+      - Missing, ambiguous, malformed or wrong-side point evidence is refused.
+  - id: VER-SKCOORD-EDIT
+    verifies: [SPEC-SKCOORD-EDIT]
+    owner: integration.backend
+    method: Measure line coordinates and the closed revolved crown after edits and reopen.
+    criteria:
+      - Independent coordinates, dimensions, curve identities and solid volume agree.

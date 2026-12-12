@@ -18,6 +18,7 @@ from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_dimensions import (
     SketchAngleDimensionIR,
+    SketchCoordinateDimensionIR,
     SketchDimensionsIR,
     SketchGeometricConstraintIR,
     SketchLengthDimensionIR,
@@ -344,6 +345,95 @@ def test_reversed_geometric_pair_refused():
                 (
                     SketchGeometricConstraintIR("equal", (a, b)),
                     SketchGeometricConstraintIR("equal", (b, a)),
+                ),
+            ),
+        )
+
+
+@pytest.mark.verifies("VER-SKCOORD-INTENT", id="TEST-SKCOORD-INTENT")
+def test_independent_point_coordinates():
+    """Given: A line with two explicit endpoint coordinates in length units.
+    When: Serialize the sketch and resolve parameter declarations.
+    Then: Preserve both axis roles, the target and the original expressions.
+    """
+    target = SketchReferenceIR("vertex", member=1)
+    x = ParameterIR("end_x", LiteralIR(12))
+    y = ParameterIR("end_y", LiteralIR(8))
+    sketch = SketchIR(
+        "Coordinates",
+        Plane.XY,
+        (),
+        open_chain=OpenChainIR(((0, 0), (11, 7)), (LineSegmentIR("line"),)),
+        dimensions=SketchDimensionsIR(
+            (None,),
+            (SketchReferenceIR("vertex", member=0),),
+            (
+                SketchCoordinateDimensionIR(target, "x", x),
+                SketchCoordinateDimensionIR(target, "y", y),
+            ),
+        ),
+    )
+    assert sketch.to_dict()["dimensions"]["dimensions"] == [
+        {
+            "kind": "coordinate",
+            "target": target.to_dict(),
+            "axis": "x",
+            "value": x.to_dict(),
+        },
+        {
+            "kind": "coordinate",
+            "target": target.to_dict(),
+            "axis": "y",
+            "value": y.to_dict(),
+        },
+    ]
+    assert [(p.name, p.unit) for p in resolve_parameters(sketch)] == [
+        ("end_x", "mm"),
+        ("end_y", "mm"),
+    ]
+
+
+@pytest.mark.parametrize("value", [0, -1, True, float("inf"), float("nan")])
+@pytest.mark.verifies("VER-SKCOORD-INVALID", id="TEST-SKCOORD-VALUE")
+def test_unqualified_coordinate_values(value):
+    """Given: A zero, negative, Boolean or nonfinite coordinate.
+    When: Construct the initial positive-coordinate dimension.
+    Then: Refuse the unsupported value rather than silently normalize it.
+    """
+    with pytest.raises(ForgeError):
+        SketchCoordinateDimensionIR(SketchReferenceIR("vertex", member=1), "x", value)
+
+
+@pytest.mark.parametrize("kind", ["curve", "origin", "axis_x", "axis_y"])
+@pytest.mark.verifies("VER-SKCOORD-INVALID", id="TEST-SKCOORD-TARGET")
+def test_coordinate_requires_vertex(kind):
+    """Given: A curve or datum rather than an authored vertex.
+    When: Declare a driving point coordinate.
+    Then: Reject the unsupported operand.
+    """
+    with pytest.raises(ForgeError, match="authored vertex"):
+        SketchCoordinateDimensionIR(SketchReferenceIR(kind), "x", 10)
+
+
+@pytest.mark.verifies("VER-SKCOORD-INVALID", id="TEST-SKCOORD-DUPLICATE")
+def test_duplicate_coordinate_axis():
+    """Given: Two driving X coordinates on the same vertex.
+    When: Validate the complete sketch.
+    Then: Reject the duplicate axis even if both values agree.
+    """
+    target = SketchReferenceIR("vertex", member=1)
+    with pytest.raises(ForgeError, match="Duplicate driving point coordinate"):
+        SketchIR(
+            "Coordinates",
+            Plane.XY,
+            (),
+            open_chain=OpenChainIR(((0, 0), (11, 7)), (LineSegmentIR("line"),)),
+            dimensions=SketchDimensionsIR(
+                (None,),
+                (SketchReferenceIR("vertex", member=0),),
+                (
+                    SketchCoordinateDimensionIR(target, "x", 12),
+                    SketchCoordinateDimensionIR(target, "x", 12),
                 ),
             ),
         )
