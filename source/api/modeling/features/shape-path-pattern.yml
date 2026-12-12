@@ -13,6 +13,8 @@ description: |
 
   **Omitting instances.** Use suppress to omit zero-based positions in increasing travel distance from the original station. For a closed path, distances continue in the same order when the path returns to its starting point. The original cannot be omitted. Excluded steps remain excluded when restored after a saved count reduction. Pitch or angle edits can move the corresponding position. Duplicate and out-of-range indices are invalid.
 
+  **Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
+
   **Limitations.** Open paths and other orientation modes are not supported. Arbitrary histories, composed multi-operation groups, body or sheet omission, additive joins and Boss patterns are not qualified.
 usage:
   - description: Repeat a hole along a turning path, leaving one empty position.

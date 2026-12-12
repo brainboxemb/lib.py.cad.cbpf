@@ -7,7 +7,7 @@ excludeSearch: true
 
 Repeat a body or applied feature along a straight line.
 
-Snapshot **step0142** · passed
+Snapshot **step0143** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -23,9 +23,9 @@ seed = Box(10, 6, 4)
 model = seed.linear_pattern(count=count_count, spacing=pitch_mm, direction=Axis.X)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_linear/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_linear/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_linear/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_linear/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_linear/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_linear/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_linear/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_linear/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_linear/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_linear/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_linear/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_linear/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_linear/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_linear/preview.png)
 
 ## Expected behavior
 
@@ -34,7 +34,7 @@ model = seed.linear_pattern(count=count_count, spacing=pitch_mm, direction=Axis.
 | {{< forge-anchor "spec-solpat-body" "Body" >}} | Omitting the feature source copies the entire body as distinct terminal bodies, including the original in the count. |
 | {{< forge-anchor "spec-solpat-placement" "Placement" >}} | Preserve the original and arrange linear, rectangular and circular copies with authored direction or plane, alignment and reversal. Circular copies use the authored axis through the owner origin. |
 | {{< forge-anchor "spec-solpat-path" "Path" >}} | A path pattern uses a completed principal-plane sketch with one unrounded closed Polygon2D or Path2D contour in authored order. Copies keep identical orientation. |
-| {{< forge-anchor "spec-solpat-source" "Source" >}} | Select one or more distinct previously applied material cuts, joins or exact fillet or chamfer results on the current receiver. Use the authored operand or exact applied result; retain legacy named feature selection. Reject unrelated equal objects, unapplied or multiply applied sources, and sources across independent body boundaries. Shell, sheet forming, intersection, transforms and prior pattern results are not eligible seeds. Selection does not imply backend support. |
+| {{< forge-anchor "spec-solpat-source" "Source" >}} | Select one or more distinct previously applied material cuts, joins or exact fillet or chamfer results on the current receiver. Use the authored operand or exact applied result; retain legacy named feature selection. Reject unrelated equal objects, unapplied or multiply applied sources, and sources across independent body boundaries. Shell, sheet forming, intersection, transforms and independent body repetition results are not eligible seeds. Selection does not imply backend support. |
 | {{< forge-anchor "spec-solpat-composed" "Composed" >}} | A selected unnamed union of relatively moved Cylinder and Cone cutters supports rectangular feature patterns as an ordered set of applied cuts. Other composed histories are not implied. |
 | {{< forge-anchor "spec-solpat-edit" "Edit" >}} | Supported native patterns retain authored parameter expressions and update the body or applied feature geometry after saved count, pitch and source dimension edits. |
 | {{< forge-anchor "spec-solpat-additive" "Additive" >}} | Repeat a supported previously joined additive tool as a feature on the same receiver, without requiring a named feature context or native identity from the author. Backend capability limits are explicit. |
@@ -43,6 +43,7 @@ model = seed.linear_pattern(count=count_count, spacing=pitch_mm, direction=Axis.
 | {{< forge-anchor "spec-solpat-group" "Group" >}} | Select a sequence of distinct previously applied operations on the exact receiver. Repeat only those operations in their original timeline order regardless of selection order. Preserve existing single-source behavior and reject duplicate, ambiguous, unrelated and empty source sequences. |
 | {{< forge-anchor "spec-solpat-omission" "Omission" >}} | Omit complete non-original instances of a solid feature pattern. Use distinct in-range zero-based initial positions. Use grid pairs for rectangular patterns, ascending authored-axis distance for linear patterns, ascending signed unwrapped angle for circular patterns and increasing travel distance for path patterns. Preserve the original and retain omitted logical steps after saved count changes and restoration. Body and sheet omission are excluded. |
 | {{< forge-anchor "spec-solpat-rim" "Rim" >}} | Select the top rim of an unsuppressed named through hole with Edges.from_operation and Faces.TOP on the same receiver. Exclude unrelated holes and the outer boundary; reject missing, ambiguous or suppressed source names. A feature pattern may intervene if the original rim survives; an independent body pattern remains a boundary. |
+| {{< forge-anchor "spec-solpat-recursive" "Recursive" >}} | An applied feature pattern or feature mirror result may be selected as one exact operation on the same receiver. It denotes only its generated members, not its original sources. Include original operations explicitly when required; preserve original-inclusive quantities, omitted members, owner continuity and symbolic dependencies. An initially empty generated set remains an editable repeat, without implicitly repeating the seed. |
 
 {{< forge-details "API definition — signatures, parameters and examples" >}}
 
@@ -50,9 +51,9 @@ model = seed.linear_pattern(count=count_count, spacing=pitch_mm, direction=Axis.
 
 ## API definition
 
-Snapshot: **step0142**
+Snapshot: **step0143**
 
-Qualified source: `c3069116efabf775656c49ed687dda9a4aaa698b`
+Qualified source: `e954c092c76a773eaeb53037d6fe99e57e34972b`
 
 Qualification: **passed**
 
@@ -69,6 +70,8 @@ Qualification: **passed**
 **Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges, or supply a sequence of distinct applied sources to repeat selected operations together in their original order. Each group source must create one feature on the same body.
 
 **Omitting instances.** Use suppress to omit zero-based initial positions in ascending order along the authored direction. Alignment and reversal determine the original's index. For a centered five-instance row, suppress=&#91;0, 4&#93; leaves the middle three positions. The original cannot be omitted. Excluded steps remain excluded when restored after a saved count reduction. Pitch or angle edits can move the corresponding position. Duplicate and out-of-range indices are invalid.
+
+**Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
 
 **Limitations.** Arbitrary histories, copied bodies, composed multi-operation groups and body or sheet omission are not supported. Direct additive joins outside the documented rectangular cases and Boss patterns are not supported.
 
@@ -168,11 +171,11 @@ model = plate.linear_pattern(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_linear/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_linear/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_linear/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/api-examples/features.shape-linear-pattern/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/api-examples/features.shape-linear-pattern/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_linear/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_linear/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_linear/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/api-examples/features.shape-linear-pattern/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/api-examples/features.shape-linear-pattern/2.json)
 
 #### rectangular_pattern {#features-shape-rectangular-pattern}
 
@@ -189,6 +192,8 @@ model = plate.linear_pattern(
 **Applied modifiers and groups.** An immediate fillet or chamfer result can be repeated on corresponding existing edges. Supply a sequence of distinct applied sources to repeat selected operations together in their original timeline order. Each selected operation must produce one feature on the same body. The additive restrictions above also apply to groups.
 
 **Omitting instances.** Use suppress with a list of zero-based (i, j) indices in the initial grid, increasing along the authored axes even when reversed. The original seed cannot be omitted. Exclusions retain their logical offsets from the original across saved count edits; an inactive excluded slot remains omitted when restored. The indices are not a dynamic complement of a changing grid.
+
+**Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
 
 **Limitations.** Instance omission requires a feature pattern on an ordinary solid. Body and sheet omissions, arbitrary histories, copied bodies and composed multi-command groups are not qualified. Boss patterns are not supported; no substitute geometry is created.
 
@@ -339,11 +344,11 @@ body = body.rectangular_pattern(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/consumer_plate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/consumer_plate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/consumer_plate/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/api-examples/features.shape-rectangular-pattern/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/api-examples/features.shape-rectangular-pattern/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/consumer_plate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/consumer_plate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/consumer_plate/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/api-examples/features.shape-rectangular-pattern/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/api-examples/features.shape-rectangular-pattern/2.json)
 
 #### circular_pattern {#features-shape-circular-pattern}
 
@@ -356,6 +361,8 @@ body = body.rectangular_pattern(
 **Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges. Supply a sequence of distinct applied sources to repeat selected operations together in their original timeline order. Each selected operation must produce one feature on the same body.
 
 **Omitting instances.** Use suppress to omit zero-based initial positions in ascending signed angular order, without wrapping angles at 360 degrees. A negative angle or reversal changes the order. The angular pitch is angle/count for a full circle and angle/(count-1) for a partial circle. The original cannot be omitted. Excluded steps remain excluded when restored after a saved count reduction. Pitch or angle edits can move the corresponding position. Duplicate and out-of-range indices are invalid.
+
+**Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
 
 **Limitations.** Arbitrary histories, copied bodies, composed multi-command groups, body or sheet omission, additive joins and Boss patterns are not qualified.
 
@@ -424,10 +431,10 @@ model = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_circular/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_circular/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_circular/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/api-examples/features.shape-circular-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_circular/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_circular/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_circular/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/api-examples/features.shape-circular-pattern/1.json)
 
 #### path_pattern {#features-shape-path-pattern}
 
@@ -440,6 +447,8 @@ model = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
 **Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges, or supply a sequence of distinct applied sources to repeat selected operations together in their original order. Each group source must create one feature on the same body.
 
 **Omitting instances.** Use suppress to omit zero-based positions in increasing travel distance from the original station. For a closed path, distances continue in the same order when the path returns to its starting point. The original cannot be omitted. Excluded steps remain excluded when restored after a saved count reduction. Pitch or angle edits can move the corresponding position. Duplicate and out-of-range indices are invalid.
+
+**Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
 
 **Limitations.** Open paths and other orientation modes are not supported. Arbitrary histories, composed multi-operation groups, body or sheet omission, additive joins and Boss patterns are not qualified.
 
@@ -514,10 +523,10 @@ model = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_path/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_path/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_path/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/api-examples/features.shape-path-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_path/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_path/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_path/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/api-examples/features.shape-path-pattern/1.json)
 
 #### feature {#features-feature}
 
@@ -582,10 +591,10 @@ model = plate.linear_pattern(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_feature/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_feature/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/examples/shape_pattern_feature/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/api-examples/features.feature/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_feature/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_feature/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/examples/shape_pattern_feature/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/api-examples/features.feature/1.json)
 
 
 {{< /forge-details >}}
@@ -646,15 +655,21 @@ Use the existing observed operation face provenance and exact adjacent top face 
 
 Realizes: [`SPEC-SOLPAT-RIM`](#spec-solpat-rim)
 
+#### solidcraft · Recursive {#bks-sc-solpat-recursive}
+
+Bind each earlier same-receiver feature repeat as its own observed history feature, in exact timeline order. Use the existing feature-span plan and execution ledger. Never substitute its original seed, replay separate cutters or treat independent body results as applied features.
+
+Realizes: [`SPEC-SOLPAT-RECURSIVE`](#spec-solpat-recursive), [`SPEC-SOLPAT-EDIT`](#spec-solpat-edit), [`SPEC-SOLPAT-OMISSION`](#spec-solpat-omission)
+
 {{< /forge-details >}}
 
 ## Verification evidence
 
-**47 verification obligations** · 12 functional specifications · 9 backend specifications
+**53 verification obligations** · 13 functional specifications · 10 backend specifications
 
-Snapshot: **step0142** · Qualification: **passed**
+Snapshot: **step0143** · Qualification: **passed**
 
-Qualified source: `c3069116efabf775656c49ed687dda9a4aaa698b`
+Qualified source: `e954c092c76a773eaeb53037d6fe99e57e34972b`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -677,11 +692,11 @@ Verifies: `SPEC-CONFIG-SUPPRESSION`, `features.feature`
 
 Owner: unit.frontend
 
-Test: **[TEST-CONFIG-FRONTEND-SUPPRESSION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/frontend/test_configuration.py#L60)**
+Test: **[TEST-CONFIG-FRONTEND-SUPPRESSION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/frontend/test_configuration.py#L60)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_configuration.py::test_initial_suppression_preserves_named_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/frontend/test_configuration.py::test_initial_suppression_preserves_named_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -701,19 +716,19 @@ Verifies: `SPEC-CONFIG-COMPONENT-BOX`, `features.feature`, `components.configure
 
 Owner: integration.source
 
-Test: **[TEST-CONFIG-SOURCE-COMPONENT-BOX](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/source/test_configuration_source.py#L428)**
+Test: **[TEST-CONFIG-SOURCE-COMPONENT-BOX](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/source/test_configuration_source.py#L428)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_configuration_source.py::test_independent_box_creation_columns | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_independent_box_creation_columns | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/integration.xml) |
 
-Test: **[TEST-CONFIG-SOURCE-INVALID-COMPONENT-BOX](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/source/test_configuration_source.py#L467)**
+Test: **[TEST-CONFIG-SOURCE-INVALID-COMPONENT-BOX](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/source/test_configuration_source.py#L467)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets&#91;with Component("Part") as model:\n    with feature("Body") as box:\n        body = Box(80, 2, 50)\n    body - Box(4, 4, 4)\nmodel.configure(active="Off", columns=(box,), rows={"Off": (True,)})-INVALID_CONFIGURATION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/integration.xml) |
-| tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets&#91;with feature("Body") as box:\n    model = Box(80, 2, 50)\nmodel.configure(active="Off", columns=(box,), rows={"Off": (True,)})-INVALID_CONFIGURATION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/integration.xml) |
-| tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets&#91;with feature("Body", suppressed=True):\n    model = Box(80, 2, 50)-INVALID_FEATURE&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets&#91;with Component("Part") as model:\n    with feature("Body") as box:\n        body = Box(80, 2, 50)\n    body - Box(4, 4, 4)\nmodel.configure(active="Off", columns=(box,), rows={"Off": (True,)})-INVALID_CONFIGURATION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets&#91;with feature("Body") as box:\n    model = Box(80, 2, 50)\nmodel.configure(active="Off", columns=(box,), rows={"Off": (True,)})-INVALID_CONFIGURATION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/integration.xml) |
+| tests/integration/source/test_configuration_source.py::test_creation_feature_rejects_unqualified_targets&#91;with feature("Body", suppressed=True):\n    model = Box(80, 2, 50)-INVALID_FEATURE&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -731,11 +746,11 @@ Verifies: [`SPEC-SOLPAT-PLACEMENT`](#spec-solpat-placement), [`BKS-SC-SOLPAT-BOD
 
 Owner: unit.legacy
 
-Test: **[TEST-SOLPAT-GRID-PLANE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/test_shape_patterns.py#L10)**
+Test: **[TEST-SOLPAT-GRID-PLANE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/test_shape_patterns.py#L10)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_shape_patterns.py::test_grid_plane_and_count | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/test_shape_patterns.py::test_grid_plane_and_count | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -753,11 +768,11 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source), [`BKS-SC-SOLPAT-FEATURE`]
 
 Owner: unit.legacy
 
-Test: **[TEST-SOLPAT-NAMED-CUT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/test_shape_patterns.py#L22)**
+Test: **[TEST-SOLPAT-NAMED-CUT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/test_shape_patterns.py#L22)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_shape_patterns.py::test_named_cut_is_distinct_from_body | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/test_shape_patterns.py::test_named_cut_is_distinct_from_body | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -775,11 +790,11 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source)
 
 Owner: unit.frontend
 
-Test: **[TEST-SOLPAT-FOREIGN-FEATURE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/frontend/test_solid_pattern_validation.py#L9)**
+Test: **[TEST-SOLPAT-FOREIGN-FEATURE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/frontend/test_solid_pattern_validation.py#L9)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_wrong_feature_owner | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_wrong_feature_owner | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -797,11 +812,11 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source)
 
 Owner: unit.frontend
 
-Test: **[TEST-SOLPAT-EMPTY-FEATURE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/frontend/test_solid_pattern_validation.py#L23)**
+Test: **[TEST-SOLPAT-EMPTY-FEATURE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/frontend/test_solid_pattern_validation.py#L23)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_empty_feature | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_empty_feature | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -819,11 +834,11 @@ Verifies: [`SPEC-SOLPAT-BODY`](#spec-solpat-body)
 
 Owner: unit.legacy
 
-Test: **[TEST-SOLPAT-TERMINAL-BODY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/test_shape_patterns.py#L37)**
+Test: **[TEST-SOLPAT-TERMINAL-BODY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/test_shape_patterns.py#L37)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_shape_patterns.py::test_terminal_body_pattern | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/test_shape_patterns.py::test_terminal_body_pattern | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -841,13 +856,13 @@ Verifies: [`SPEC-SOLPAT-PLACEMENT`](#spec-solpat-placement), [`BKS-SC-SOLPAT-BOD
 
 Owner: unit.legacy
 
-Test: **[TEST-SOLPAT-ALIGNMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/test_shape_patterns.py#L47)**
+Test: **[TEST-SOLPAT-ALIGNMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/test_shape_patterns.py#L47)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_shape_patterns.py::test_solid_alignment_is_neutral_until_native_lowering&#91;center-center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/test_shape_patterns.py::test_solid_alignment_is_neutral_until_native_lowering&#91;end-left&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/test_shape_patterns.py::test_solid_alignment_is_neutral_until_native_lowering&#91;start-right&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/test_shape_patterns.py::test_solid_alignment_is_neutral_until_native_lowering&#91;center-center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/test_shape_patterns.py::test_solid_alignment_is_neutral_until_native_lowering&#91;end-left&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/test_shape_patterns.py::test_solid_alignment_is_neutral_until_native_lowering&#91;start-right&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -865,13 +880,13 @@ Verifies: [`SPEC-SOLPAT-PLACEMENT`](#spec-solpat-placement)
 
 Owner: unit.frontend
 
-Test: **[TEST-SOLPAT-INVALID-ALIGNMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/frontend/test_solid_pattern_validation.py#L37)**
+Test: **[TEST-SOLPAT-INVALID-ALIGNMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/frontend/test_solid_pattern_validation.py#L37)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_old_solid_alignment_is_rejected&#91;invalid&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_old_solid_alignment_is_rejected&#91;left&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_old_solid_alignment_is_rejected&#91;right&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_old_solid_alignment_is_rejected&#91;invalid&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_old_solid_alignment_is_rejected&#91;left&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_old_solid_alignment_is_rejected&#91;right&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -889,11 +904,11 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source), [`BKS-SC-SOLPAT-FEATURE`]
 
 Owner: unit.legacy
 
-Test: **[TEST-SOLPAT-EXACT-HOLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/test_direct_pattern_sources.py#L11)**
+Test: **[TEST-SOLPAT-EXACT-HOLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/test_direct_pattern_sources.py#L11)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_direct_pattern_sources.py::test_exact_hole_not_geometrically_equal_new_operand | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/test_direct_pattern_sources.py::test_exact_hole_not_geometrically_equal_new_operand | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -911,11 +926,11 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source)
 
 Owner: unit.legacy
 
-Test: **[TEST-SOLPAT-EARLIER-CUT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/test_direct_pattern_sources.py#L30)**
+Test: **[TEST-SOLPAT-EARLIER-CUT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/test_direct_pattern_sources.py#L30)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_direct_pattern_sources.py::test_earlier_cut_not_last_operation_and_explicit_cut_result | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/test_direct_pattern_sources.py::test_earlier_cut_not_last_operation_and_explicit_cut_result | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -933,11 +948,11 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source), [`BKS-SC-SOLPAT-FEATURE`]
 
 Owner: unit.legacy
 
-Test: **[TEST-SOLPAT-EXTRUDE-CUT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/test_direct_pattern_sources.py#L47)**
+Test: **[TEST-SOLPAT-EXTRUDE-CUT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/test_direct_pattern_sources.py#L47)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_direct_pattern_sources.py::test_attached_through_all_extrude_is_applied_operation_not_tool_body | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/test_direct_pattern_sources.py::test_attached_through_all_extrude_is_applied_operation_not_tool_body | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -955,14 +970,14 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source)
 
 Owner: unit.legacy
 
-Test: **[TEST-SOLPAT-ALL-KINDS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/test_direct_pattern_sources.py#L62)**
+Test: **[TEST-SOLPAT-ALL-KINDS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/test_direct_pattern_sources.py#L62)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_direct_pattern_sources.py::test_all_patterns_accept_same_applied_source&#91;circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/test_direct_pattern_sources.py::test_all_patterns_accept_same_applied_source&#91;linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/test_direct_pattern_sources.py::test_all_patterns_accept_same_applied_source&#91;path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/test_direct_pattern_sources.py::test_all_patterns_accept_same_applied_source&#91;rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/test_direct_pattern_sources.py::test_all_patterns_accept_same_applied_source&#91;circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/test_direct_pattern_sources.py::test_all_patterns_accept_same_applied_source&#91;linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/test_direct_pattern_sources.py::test_all_patterns_accept_same_applied_source&#91;path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/test_direct_pattern_sources.py::test_all_patterns_accept_same_applied_source&#91;rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -980,11 +995,11 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source)
 
 Owner: unit.frontend
 
-Test: **[TEST-SOLPAT-INVALID-SOURCES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/frontend/test_solid_pattern_validation.py#L59)**
+Test: **[TEST-SOLPAT-INVALID-SOURCES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/frontend/test_solid_pattern_validation.py#L59)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_unapplied_unrelated_and_multiply_applied_source_are_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_unapplied_unrelated_and_multiply_applied_source_are_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1002,11 +1017,11 @@ Verifies: [`BKS-SC-SOLPAT-COMPOSED`](#bks-sc-solpat-composed)
 
 Owner: integration.source
 
-Test: **[TEST-SOLPAT-COMPOSED-BINDING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/source/test_composed_cut_pattern.py#L11)**
+Test: **[TEST-SOLPAT-COMPOSED-BINDING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/source/test_composed_cut_pattern.py#L11)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_composed_cut_pattern.py::test_composed_cut_binds_ordered_observed_features | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/integration.xml) |
+| tests/integration/source/test_composed_cut_pattern.py::test_composed_cut_binds_ordered_observed_features | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -1024,11 +1039,11 @@ Verifies: [`BKS-SC-SOLPAT-COMPOSED`](#bks-sc-solpat-composed), [`SPEC-SOLPAT-EDI
 
 Owner: integration.source
 
-Test: **[TEST-SOLPAT-COMPOSED-SYMBOLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/source/test_composed_cut_pattern.py#L47)**
+Test: **[TEST-SOLPAT-COMPOSED-SYMBOLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/source/test_composed_cut_pattern.py#L47)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_composed_cut_pattern.py::test_symbolic_placed_composed_cut_retains_offsets | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/integration.xml) |
+| tests/integration/source/test_composed_cut_pattern.py::test_symbolic_placed_composed_cut_retains_offsets | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -1046,11 +1061,11 @@ Verifies: [`SPEC-SOLPAT-COMPOSED`](#spec-solpat-composed)
 
 Owner: integration.source
 
-Test: **[TEST-SOLPAT-COMPOSED-SCOPE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/source/test_composed_cut_pattern.py#L81)**
+Test: **[TEST-SOLPAT-COMPOSED-SCOPE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/source/test_composed_cut_pattern.py#L81)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_composed_cut_pattern.py::test_composed_cut_scope_does_not_change_other_booleans | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/integration.xml) |
+| tests/integration/source/test_composed_cut_pattern.py::test_composed_cut_scope_does_not_change_other_booleans | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/integration.xml) |
 
 {{< /forge-record >}}
 
@@ -1068,15 +1083,15 @@ Verifies: [`SPEC-SOLPAT-BODY`](#spec-solpat-body), [`SPEC-SOLPAT-PLACEMENT`](#sp
 
 Owner: integration.forge
 
-Test: **[TEST-SOLPAT-NATIVE-EXAMPLES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/forge/test_shape_patterns_native.py#L17)**
+Test: **[TEST-SOLPAT-NATIVE-EXAMPLES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/forge/test_shape_patterns_native.py#L17)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern&#91;circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern&#91;feature&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern&#91;linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern&#91;path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern&#91;rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern&#91;circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern&#91;feature&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern&#91;linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern&#91;path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern&#91;rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1094,13 +1109,13 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source), [`BKS-SC-SOLPAT-FEATURE`]
 
 Owner: integration.forge
 
-Test: **[TEST-SOLPAT-NATIVE-DIRECT-HOLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/forge/test_direct_hole_pattern_native.py#L15)**
+Test: **[TEST-SOLPAT-NATIVE-DIRECT-HOLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/forge/test_direct_hole_pattern_native.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_direct_hole_pattern_native.py::test_direct_hole_pattern_native&#91;circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_direct_hole_pattern_native.py::test_direct_hole_pattern_native&#91;linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_direct_hole_pattern_native.py::test_direct_hole_pattern_native&#91;path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_direct_hole_pattern_native.py::test_direct_hole_pattern_native&#91;circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_direct_hole_pattern_native.py::test_direct_hole_pattern_native&#91;linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_direct_hole_pattern_native.py::test_direct_hole_pattern_native&#91;path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1118,11 +1133,11 @@ Verifies: [`BKS-SC-SOLPAT-FEATURE`](#bks-sc-solpat-feature), [`SPEC-SOLPAT-EDIT`
 
 Owner: integration.forge
 
-Test: **[TEST-SOLPAT-NATIVE-VENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/forge/test_direct_vent_pattern_native.py#L39)**
+Test: **[TEST-SOLPAT-NATIVE-VENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/forge/test_direct_vent_pattern_native.py#L39)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_direct_vent_pattern_native.py::test_direct_vent_pattern_native | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_direct_vent_pattern_native.py::test_direct_vent_pattern_native | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1140,11 +1155,11 @@ Verifies: [`SPEC-SOLPAT-COMPOSED`](#spec-solpat-composed), [`BKS-SC-SOLPAT-COMPO
 
 Owner: integration.forge
 
-Test: **[TEST-SOLPAT-NATIVE-COMPOSED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/forge/test_composed_cut_pattern_native.py#L50)**
+Test: **[TEST-SOLPAT-NATIVE-COMPOSED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/forge/test_composed_cut_pattern_native.py#L50)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_composed_cut_pattern_native.py::test_composed_cut_pattern_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_composed_cut_pattern_native.py::test_composed_cut_pattern_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1162,11 +1177,11 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source), [`SPEC-SOLPAT-EDIT`](#spe
 
 Owner: native.legacy
 
-Test: **[TEST-SOLPAT-NATIVE-PLATE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/native_legacy/test_consumer_plate_native.py#L16)**
+Test: **[TEST-SOLPAT-NATIVE-PLATE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/native_legacy/test_consumer_plate_native.py#L16)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_consumer_plate_native.py::test_consumer_plate_native | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-3/tests/backend.xml) |
+| tests/native_legacy/test_consumer_plate_native.py::test_consumer_plate_native | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1184,11 +1199,11 @@ Verifies: [`SPEC-SOLPAT-BODY`](#spec-solpat-body), [`SPEC-SOLPAT-PLACEMENT`](#sp
 
 Owner: native.legacy
 
-Test: **[TEST-SOLPAT-NATIVE-LINEAR-ALIGNMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/native_legacy/test_pattern_alignment_native.py#L198)**
+Test: **[TEST-SOLPAT-NATIVE-LINEAR-ALIGNMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/native_legacy/test_pattern_alignment_native.py#L198)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_pattern_alignment_native.py::test_solid_alignment_matrix | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
+| tests/native_legacy/test_pattern_alignment_native.py::test_solid_alignment_matrix | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1206,11 +1221,11 @@ Verifies: [`SPEC-SOLPAT-PLACEMENT`](#spec-solpat-placement)
 
 Owner: integration.forge
 
-Test: **[TEST-SOLPAT-CIRCULAR-PHASE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/forge/test_shape_patterns_native.py#L127)**
+Test: **[TEST-SOLPAT-CIRCULAR-PHASE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/forge/test_shape_patterns_native.py#L127)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_shape_patterns_native.py::test_partial_circular_body_phase | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_shape_patterns_native.py::test_partial_circular_body_phase | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1228,11 +1243,11 @@ Verifies: [`SPEC-SOLPAT-PATH`](#spec-solpat-path)
 
 Owner: integration.forge
 
-Test: **[TEST-SOLPAT-PATH-ORIENTATION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/forge/test_shape_patterns_native.py#L174)**
+Test: **[TEST-SOLPAT-PATH-ORIENTATION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/forge/test_shape_patterns_native.py#L174)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_shape_patterns_native.py::test_asymmetric_path_orientation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_shape_patterns_native.py::test_asymmetric_path_orientation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1250,30 +1265,30 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source)
 
 Owner: unit.frontend
 
-Test: **[TEST-SOLPAT-GENERIC-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/frontend/test_generic_pattern_source.py#L15)**
+Test: **[TEST-SOLPAT-GENERIC-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/frontend/test_generic_pattern_source.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;additive-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;additive-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;additive-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;additive-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;boss-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;boss-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;boss-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;boss-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;chamfer-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;chamfer-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;chamfer-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;chamfer-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;earlier-cut-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;earlier-cut-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;earlier-cut-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;earlier-cut-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;fillet-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;fillet-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;fillet-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;fillet-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;additive-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;additive-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;additive-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;additive-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;boss-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;boss-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;boss-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;boss-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;chamfer-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;chamfer-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;chamfer-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;chamfer-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;earlier-cut-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;earlier-cut-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;earlier-cut-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;earlier-cut-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;fillet-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;fillet-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;fillet-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_new_source_selection_keeps_exact_receiver_operation&#91;fillet-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1291,12 +1306,12 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source)
 
 Owner: unit.backend
 
-Test: **[TEST-SOLPAT-MODIFIER-SCOPE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/backend/test_unqualified_pattern_sources.py#L58)**
+Test: **[TEST-SOLPAT-MODIFIER-SCOPE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/backend/test_unqualified_pattern_sources.py#L58)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_unqualified_pattern_sources.py::test_modifier_source_is_identified_but_not_realized&#91;chamfer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_unqualified_pattern_sources.py::test_modifier_source_is_identified_but_not_realized&#91;fillet&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/backend/test_unqualified_pattern_sources.py::test_modifier_source_is_identified_but_not_realized&#91;chamfer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_unqualified_pattern_sources.py::test_modifier_source_is_identified_but_not_realized&#91;fillet&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1314,14 +1329,14 @@ Verifies: [`BKS-SC-SOLPAT-ADDITIVE`](#bks-sc-solpat-additive)
 
 Owner: unit.backend
 
-Test: **[TEST-SOLPAT-ADDITIVE-SCOPE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/backend/test_unqualified_pattern_sources.py#L15)**
+Test: **[TEST-SOLPAT-ADDITIVE-SCOPE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/backend/test_unqualified_pattern_sources.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_unqualified_pattern_sources.py::test_new_selector_fails_closed_before_native_lowering&#91;boss&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_unqualified_pattern_sources.py::test_new_selector_fails_closed_before_native_lowering&#91;box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_unqualified_pattern_sources.py::test_new_selector_fails_closed_before_native_lowering&#91;earlier-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_unqualified_pattern_sources.py::test_new_selector_fails_closed_before_native_lowering&#91;linear-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/backend/test_unqualified_pattern_sources.py::test_new_selector_fails_closed_before_native_lowering&#91;boss&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_unqualified_pattern_sources.py::test_new_selector_fails_closed_before_native_lowering&#91;box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_unqualified_pattern_sources.py::test_new_selector_fails_closed_before_native_lowering&#91;earlier-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_unqualified_pattern_sources.py::test_new_selector_fails_closed_before_native_lowering&#91;linear-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1339,14 +1354,14 @@ Verifies: [`SPEC-SOLPAT-ADDITIVE`](#spec-solpat-additive), [`BKS-SC-SOLPAT-ADDIT
 
 Owner: integration.forge
 
-Test: **[TEST-SOLPAT-NATIVE-ADDITIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/forge/test_applied_additive_pattern_native.py#L62)**
+Test: **[TEST-SOLPAT-NATIVE-ADDITIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/forge/test_applied_additive_pattern_native.py#L62)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_applied_additive_pattern_native.py::test_applied_additive_pattern_native&#91;annulus&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_applied_additive_pattern_native.py::test_applied_additive_pattern_native&#91;cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_applied_additive_pattern_native.py::test_applied_additive_pattern_native&#91;extrude&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_applied_additive_pattern_native.py::test_applied_additive_pattern_native&#91;tray-annulus&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_applied_additive_pattern_native.py::test_applied_additive_pattern_native&#91;annulus&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_applied_additive_pattern_native.py::test_applied_additive_pattern_native&#91;cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_applied_additive_pattern_native.py::test_applied_additive_pattern_native&#91;extrude&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_applied_additive_pattern_native.py::test_applied_additive_pattern_native&#91;tray-annulus&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1364,12 +1379,12 @@ Verifies: [`BKS-SC-SOLPAT-BODY`](#bks-sc-solpat-body), [`BKS-SC-SOLPAT-FEATURE`]
 
 Owner: unit.backend
 
-Test: **[TEST-SOLPAT-RESULT-EFFECT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/backend/test_native_result_contracts.py#L247)**
+Test: **[TEST-SOLPAT-RESULT-EFFECT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/backend/test_native_result_contracts.py#L247)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_native_result_contracts.py::test_pattern_result_cardinality_is_defined_by_its_actual_source_mode&#91;feature_sources0-created0-expected0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_native_result_contracts.py::test_pattern_result_cardinality_is_defined_by_its_actual_source_mode&#91;feature_sources1-created1-expected1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/backend/test_native_result_contracts.py::test_pattern_result_cardinality_is_defined_by_its_actual_source_mode&#91;feature_sources0-created0-expected0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_native_result_contracts.py::test_pattern_result_cardinality_is_defined_by_its_actual_source_mode&#91;feature_sources1-created1-expected1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1389,14 +1404,14 @@ Verifies: [`SPEC-SOLPAT-COUNT-ONE`](#spec-solpat-count-one), [`BKS-SC-SOLPAT-COU
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-SOLPAT-COUNT-ONE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/backend/solidcraft/test_adapter_pattern.py#L17)**
+Test: **[TEST-SOLPAT-COUNT-ONE-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/backend/solidcraft/test_adapter_pattern.py#L17)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_pattern.py::test_adapter_pattern_one_original_saved_edits&#91;False-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_pattern.py::test_adapter_pattern_one_original_saved_edits&#91;False-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_pattern.py::test_adapter_pattern_one_original_saved_edits&#91;True-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_pattern.py::test_adapter_pattern_one_original_saved_edits&#91;True-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_pattern.py::test_adapter_pattern_one_original_saved_edits&#91;False-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_pattern.py::test_adapter_pattern_one_original_saved_edits&#91;False-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_pattern.py::test_adapter_pattern_one_original_saved_edits&#91;True-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_pattern.py::test_adapter_pattern_one_original_saved_edits&#91;True-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1414,12 +1429,12 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source), [`BKS-SC-SOLPAT-FEATURE`]
 
 Owner: unit.backend
 
-Test: **[TEST-SOLPAT-MODIFIER-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/backend/test_applied_pattern_plans.py#L129)**
+Test: **[TEST-SOLPAT-MODIFIER-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/backend/test_applied_pattern_plans.py#L137)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_applied_pattern_plans.py::test_modifier_pattern_binds_exact_feature&#91;chamfer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_applied_pattern_plans.py::test_modifier_pattern_binds_exact_feature&#91;fillet&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_modifier_pattern_binds_exact_feature&#91;chamfer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_modifier_pattern_binds_exact_feature&#91;fillet&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1439,12 +1454,12 @@ Verifies: [`SPEC-SOLPAT-MODIFIER`](#spec-solpat-modifier), [`BKS-SC-SOLPAT-MODIF
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-SOLPAT-MODIFIER-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/backend/solidcraft/test_adapter_feature_pattern.py#L18)**
+Test: **[TEST-SOLPAT-MODIFIER-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/backend/solidcraft/test_adapter_feature_pattern.py#L19)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_modifier_pattern_saved_edits&#91;chamfer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_modifier_pattern_saved_edits&#91;fillet&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_modifier_pattern_saved_edits&#91;chamfer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_modifier_pattern_saved_edits&#91;fillet&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1462,18 +1477,18 @@ Verifies: [`SPEC-SOLPAT-GROUP`](#spec-solpat-group)
 
 Owner: unit.frontend
 
-Test: **[TEST-SOLPAT-GROUP-IDENTITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/frontend/test_generic_pattern_source.py#L178)**
+Test: **[TEST-SOLPAT-GROUP-IDENTITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/frontend/test_generic_pattern_source.py#L178)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;False-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;False-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;False-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;False-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;True-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;True-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;True-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;True-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;False-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;False-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;False-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;False-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;True-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;True-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;True-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order&#91;True-rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1491,14 +1506,14 @@ Verifies: [`SPEC-SOLPAT-GROUP`](#spec-solpat-group)
 
 Owner: unit.frontend
 
-Test: **[TEST-SOLPAT-GROUP-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/frontend/test_generic_pattern_source.py#L213)**
+Test: **[TEST-SOLPAT-GROUP-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/frontend/test_generic_pattern_source.py#L213)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_generic_pattern_source.py::test_invalid_group_rejected_before_registration&#91;alias&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_invalid_group_rejected_before_registration&#91;duplicate&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_invalid_group_rejected_before_registration&#91;empty&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_generic_pattern_source.py::test_invalid_group_rejected_before_registration&#91;unapplied&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_invalid_group_rejected_before_registration&#91;alias&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_invalid_group_rejected_before_registration&#91;duplicate&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_invalid_group_rejected_before_registration&#91;empty&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_generic_pattern_source.py::test_invalid_group_rejected_before_registration&#91;unapplied&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1517,12 +1532,12 @@ Verifies: [`SPEC-SOLPAT-GROUP`](#spec-solpat-group), [`BKS-SC-SOLPAT-GROUP`](#bk
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-SOLPAT-GROUP-RECTANGULAR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/backend/solidcraft/test_adapter_feature_pattern.py#L34)**
+Test: **[TEST-SOLPAT-GROUP-RECTANGULAR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/backend/solidcraft/test_adapter_feature_pattern.py#L35)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_grouped_pattern_saved_edits&#91;chamfer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_grouped_pattern_saved_edits&#91;fillet&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_grouped_pattern_saved_edits&#91;chamfer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_grouped_pattern_saved_edits&#91;fillet&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1541,12 +1556,12 @@ Verifies: [`SPEC-SOLPAT-GROUP`](#spec-solpat-group), [`BKS-SC-SOLPAT-GROUP`](#bk
 
 Owner: integration.forge
 
-Test: **[TEST-SOLPAT-GROUP-CIRCULAR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/forge/test_direct_hole_pattern_native.py#L59)**
+Test: **[TEST-SOLPAT-GROUP-CIRCULAR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/forge/test_direct_hole_pattern_native.py#L59)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_direct_hole_pattern_native.py::test_circular_hole_and_two_chamfers&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_direct_hole_pattern_native.py::test_circular_hole_and_two_chamfers&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_direct_hole_pattern_native.py::test_circular_hole_and_two_chamfers&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_direct_hole_pattern_native.py::test_circular_hole_and_two_chamfers&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1564,27 +1579,27 @@ Verifies: [`SPEC-SOLPAT-OMISSION`](#spec-solpat-omission)
 
 Owner: unit.frontend
 
-Test: **[TEST-SOLPAT-OMISSION-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/frontend/test_solid_pattern_validation.py#L91)**
+Test: **[TEST-SOLPAT-OMISSION-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/frontend/test_solid_pattern_validation.py#L91)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_feature_grid_cannot_omit_original&#91;alignment6-reverse6-original6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_feature_grid_cannot_omit_original&#91;center-False-original4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_feature_grid_cannot_omit_original&#91;center-True-original5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_feature_grid_cannot_omit_original&#91;end-False-original2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_feature_grid_cannot_omit_original&#91;end-True-original3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_feature_grid_cannot_omit_original&#91;start-False-original0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_feature_grid_cannot_omit_original&#91;start-True-original1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_feature_grid_cannot_omit_original&#91;alignment6-reverse6-original6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_feature_grid_cannot_omit_original&#91;center-False-original4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_feature_grid_cannot_omit_original&#91;center-True-original5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_feature_grid_cannot_omit_original&#91;end-False-original2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_feature_grid_cannot_omit_original&#91;end-True-original3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_feature_grid_cannot_omit_original&#91;start-False-original0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_feature_grid_cannot_omit_original&#91;start-True-original1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
-Test: **[TEST-SOLPAT-ROW-OMISSION-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/frontend/test_solid_pattern_validation.py#L150)**
+Test: **[TEST-SOLPAT-ROW-OMISSION-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/frontend/test_solid_pattern_validation.py#L150)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_row_omission_rejects_seed_and_invalid_indices&#91;circular-center-True--120-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_row_omission_rejects_seed_and_invalid_indices&#91;circular-start-False--360-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_row_omission_rejects_seed_and_invalid_indices&#91;linear-center-True-360-2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_row_omission_rejects_seed_and_invalid_indices&#91;linear-start-False-360-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/frontend/test_solid_pattern_validation.py::test_row_omission_rejects_seed_and_invalid_indices&#91;path-start-False-360-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_row_omission_rejects_seed_and_invalid_indices&#91;circular-center-True--120-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_row_omission_rejects_seed_and_invalid_indices&#91;circular-start-False--360-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_row_omission_rejects_seed_and_invalid_indices&#91;linear-center-True-360-2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_row_omission_rejects_seed_and_invalid_indices&#91;linear-start-False-360-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_solid_pattern_validation.py::test_row_omission_rejects_seed_and_invalid_indices&#91;path-start-False-360-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1604,16 +1619,16 @@ Verifies: [`SPEC-SOLPAT-OMISSION`](#spec-solpat-omission), [`BKS-SC-SOLPAT-OMISS
 
 Owner: integration.forge
 
-Test: **[TEST-SOLPAT-OMISSION-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/forge/test_direct_hole_pattern_native.py#L204)**
+Test: **[TEST-SOLPAT-OMISSION-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/forge/test_direct_hole_pattern_native.py#L204)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_direct_hole_pattern_native.py::test_feature_grid_omission_saved_edits&#91;False-center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_direct_hole_pattern_native.py::test_feature_grid_omission_saved_edits&#91;False-mixed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_direct_hole_pattern_native.py::test_feature_grid_omission_saved_edits&#91;False-start&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_direct_hole_pattern_native.py::test_feature_grid_omission_saved_edits&#91;True-center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_direct_hole_pattern_native.py::test_feature_grid_omission_saved_edits&#91;True-mixed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_direct_hole_pattern_native.py::test_feature_grid_omission_saved_edits&#91;True-start&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_direct_hole_pattern_native.py::test_feature_grid_omission_saved_edits&#91;False-center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_direct_hole_pattern_native.py::test_feature_grid_omission_saved_edits&#91;False-mixed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_direct_hole_pattern_native.py::test_feature_grid_omission_saved_edits&#91;False-start&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_direct_hole_pattern_native.py::test_feature_grid_omission_saved_edits&#91;True-center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_direct_hole_pattern_native.py::test_feature_grid_omission_saved_edits&#91;True-mixed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_direct_hole_pattern_native.py::test_feature_grid_omission_saved_edits&#91;True-start&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1633,12 +1648,12 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source), [`BKS-SC-SOLPAT-FEATURE`]
 
 Owner: integration.forge
 
-Test: **[TEST-SOLPAT-ALTERNATIVE-CUT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/forge/test_direct_hole_pattern_native.py#L333)**
+Test: **[TEST-SOLPAT-ALTERNATIVE-CUT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/forge/test_direct_hole_pattern_native.py#L333)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_direct_hole_pattern_native.py::test_alternative_rectangular_cut_saved_edits&#91;countersink&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_direct_hole_pattern_native.py::test_alternative_rectangular_cut_saved_edits&#91;revolve&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_direct_hole_pattern_native.py::test_alternative_rectangular_cut_saved_edits&#91;countersink&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_direct_hole_pattern_native.py::test_alternative_rectangular_cut_saved_edits&#91;revolve&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1657,11 +1672,11 @@ Verifies: [`SPEC-SOLPAT-RIM`](#spec-solpat-rim), [`BKS-SC-SOLPAT-RIM`](#bks-sc-s
 
 Owner: integration.forge
 
-Test: **[TEST-SOLPAT-RIM-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/forge/test_direct_hole_pattern_native.py#L461)**
+Test: **[TEST-SOLPAT-RIM-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/forge/test_direct_hole_pattern_native.py#L461)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_direct_hole_pattern_native.py::test_semantic_hole_rim_group_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_direct_hole_pattern_native.py::test_semantic_hole_rim_group_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1681,7 +1696,7 @@ Verifies: [`SPEC-SOLPAT-RIM`](#spec-solpat-rim), [`SPEC-SOLPAT-GROUP`](#spec-sol
 
 Owner: integration.extended
 
-Test: **[TEST-SOLPAT-WORKTOP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/extended/test_worktop_feature_pattern_native.py#L9)**
+Test: **[TEST-SOLPAT-WORKTOP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/extended/test_worktop_feature_pattern_native.py#L9)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
@@ -1705,22 +1720,22 @@ Verifies: [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source), [`SPEC-SOLPAT-MODIFIER`](
 
 Owner: integration.forge
 
-Test: **[TEST-SOLPAT-MODES-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/forge/test_modifier_pattern_modes_native.py#L14)**
+Test: **[TEST-SOLPAT-MODES-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/forge/test_modifier_pattern_modes_native.py#L14)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;False-chamfer-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;False-chamfer-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;False-chamfer-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;False-fillet-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;False-fillet-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;False-fillet-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;True-chamfer-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;True-chamfer-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;True-chamfer-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;True-fillet-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;True-fillet-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;True-fillet-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;False-chamfer-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;False-chamfer-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;False-chamfer-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;False-fillet-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;False-fillet-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;False-fillet-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;True-chamfer-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;True-chamfer-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;True-chamfer-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;True-fillet-circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;True-fillet-linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_modifier_modes_saved_edits&#91;True-fillet-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1739,25 +1754,25 @@ Verifies: [`BKS-SC-SOLPAT-GROUP`](#bks-sc-solpat-group), [`BKS-SC-SOLPAT-ADDITIV
 
 Owner: unit.backend
 
-Test: **[TEST-SOLPAT-GROUP-ADDITIVE-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/backend/test_applied_pattern_plans.py#L178)**
+Test: **[TEST-SOLPAT-GROUP-ADDITIVE-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/backend/test_applied_pattern_plans.py#L186)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_applied_pattern_plans.py::test_group_binds_supported_immediate_join | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_group_binds_supported_immediate_join | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
-Test: **[TEST-SOLPAT-GROUP-ADDITIVE-SCOPE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/backend/test_unqualified_pattern_sources.py#L83)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/unit/backend/test_unqualified_pattern_sources.py::test_group_cannot_bypass_additive_scope&#91;box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_unqualified_pattern_sources.py::test_group_cannot_bypass_additive_scope&#91;earlier-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_unqualified_pattern_sources.py::test_group_cannot_bypass_additive_scope&#91;linear-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-
-Test: **[TEST-SOLPAT-GROUP-COMPOSED-SCOPE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/backend/test_unqualified_pattern_sources.py#L124)**
+Test: **[TEST-SOLPAT-GROUP-ADDITIVE-SCOPE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/backend/test_unqualified_pattern_sources.py#L83)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_unqualified_pattern_sources.py::test_group_rejects_multi_command_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/backend/test_unqualified_pattern_sources.py::test_group_cannot_bypass_additive_scope&#91;box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_unqualified_pattern_sources.py::test_group_cannot_bypass_additive_scope&#91;earlier-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_unqualified_pattern_sources.py::test_group_cannot_bypass_additive_scope&#91;linear-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+
+Test: **[TEST-SOLPAT-GROUP-COMPOSED-SCOPE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/backend/test_unqualified_pattern_sources.py#L124)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_unqualified_pattern_sources.py::test_group_rejects_multi_command_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1777,18 +1792,18 @@ Verifies: [`SPEC-SOLPAT-OMISSION`](#spec-solpat-omission), [`BKS-SC-SOLPAT-OMISS
 
 Owner: integration.forge
 
-Test: **[TEST-SOLPAT-ROW-OMISSION-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/forge/test_modifier_pattern_modes_native.py#L158)**
+Test: **[TEST-SOLPAT-ROW-OMISSION-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/forge/test_modifier_pattern_modes_native.py#L158)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;False-closed-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;False-full-circle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;False-partial-circle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;False-row&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;True-closed-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;True-full-circle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;True-partial-circle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;True-row&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;False-closed-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;False-full-circle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;False-partial-circle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;False-row&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;True-closed-path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;True-full-circle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;True-partial-circle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_modifier_pattern_modes_native.py::test_row_omission_saved_edits&#91;True-row&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1806,20 +1821,20 @@ Verifies: [`BKS-SC-SOLPAT-OMISSION`](#bks-sc-solpat-omission)
 
 Owner: unit.backend
 
-Test: **[TEST-SOLPAT-OMISSION-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/backend/test_applied_pattern_plans.py#L234)**
+Test: **[TEST-SOLPAT-OMISSION-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/backend/test_applied_pattern_plans.py#L242)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;circular-4-center-True--120-indices7-slots7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;circular-4-start-False--360-indices4-slots4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;circular-4-start-False-360-indices3-slots3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;circular-5-center-False-120-indices5-slots5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;circular-5-center-True-120-indices6-slots6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;linear-4-center-True-360-indices1-slots1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;linear-4-end-True-360-indices2-slots2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;linear-5-center-False-360-indices0-slots0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;path-4-start-False-360-indices8-slots8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
-| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;rectangular-4-center-True-360-indices9-slots9&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;circular-4-center-True--120-indices7-slots7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;circular-4-start-False--360-indices4-slots4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;circular-4-start-False-360-indices3-slots3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;circular-5-center-False-120-indices5-slots5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;circular-5-center-True-120-indices6-slots6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;linear-4-center-True-360-indices1-slots1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;linear-4-end-True-360-indices2-slots2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;linear-5-center-False-360-indices0-slots0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;path-4-start-False-360-indices8-slots8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_pattern_omission_command_numbers&#91;rectangular-4-center-True-360-indices9-slots9&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1837,11 +1852,173 @@ Verifies: [`SPEC-SOLPAT-OMISSION`](#spec-solpat-omission)
 
 Owner: unit.backend
 
-Test: **[TEST-SOLPAT-SHEET-OMISSION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/unit/backend/test_applied_pattern_plans.py#L290)**
+Test: **[TEST-SOLPAT-SHEET-OMISSION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/backend/test_applied_pattern_plans.py#L298)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_applied_pattern_plans.py::test_sheet_feature_pattern_rejects_omission_before_execution | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/92f61cd47dd2f1819b6a7efb7b430621664dbf44/step0142/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_sheet_feature_pattern_rejects_omission_before_execution | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-solpat-recursive-ir" "Recursive ir" "Frontend unit" "ok" "8 passed" >}}
+
+Select an earlier same-body pattern or mirror through each public pattern mode.
+
+**Acceptance criteria**
+
+- One exact prior repeat snapshot and canonical operation offset are retained; its seed is not substituted.
+
+Verification ID: `VER-SOLPAT-RECURSIVE-IR`
+
+Verifies: [`SPEC-SOLPAT-RECURSIVE`](#spec-solpat-recursive), [`SPEC-SOLPAT-GROUP`](#spec-solpat-group)
+
+Owner: unit.frontend
+
+Test: **[TEST-SOLPAT-RECURSIVE-IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/frontend/test_recursive_feature_composition.py#L22)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/frontend/test_recursive_feature_composition.py::test_recursive_pattern_selects_exact_repeat&#91;circular-mirror&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_recursive_feature_composition.py::test_recursive_pattern_selects_exact_repeat&#91;circular-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_recursive_feature_composition.py::test_recursive_pattern_selects_exact_repeat&#91;linear-mirror&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_recursive_feature_composition.py::test_recursive_pattern_selects_exact_repeat&#91;linear-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_recursive_feature_composition.py::test_recursive_pattern_selects_exact_repeat&#91;path-mirror&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_recursive_feature_composition.py::test_recursive_pattern_selects_exact_repeat&#91;path-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_recursive_feature_composition.py::test_recursive_pattern_selects_exact_repeat&#91;rectangular-mirror&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_recursive_feature_composition.py::test_recursive_pattern_selects_exact_repeat&#91;rectangular-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-solpat-recursive-members" "Recursive members" "Frontend unit" "ok" "4 passed" >}}
+
+Select copies alone or explicitly include the original cut and modifier.
+
+**Acceptance criteria**
+
+- Exact original and repeat membership is represented by distinct timeline-ordered references.
+
+Verification ID: `VER-SOLPAT-RECURSIVE-MEMBERS`
+
+Verifies: [`SPEC-SOLPAT-RECURSIVE`](#spec-solpat-recursive)
+
+Owner: unit.frontend
+
+Test: **[TEST-SOLPAT-RECURSIVE-MEMBERS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/frontend/test_recursive_feature_composition.py#L62)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/frontend/test_recursive_feature_composition.py::test_recursive_mirror_membership_is_explicit&#91;False-mirror&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_recursive_feature_composition.py::test_recursive_mirror_membership_is_explicit&#91;False-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_recursive_feature_composition.py::test_recursive_mirror_membership_is_explicit&#91;True-mirror&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/frontend/test_recursive_feature_composition.py::test_recursive_mirror_membership_is_explicit&#91;True-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-solpat-recursive-plan" "Recursive plan" "Backend unit" "ok" "4 passed" >}}
+
+Plan a repeat of an earlier pattern or mirror.
+
+**Acceptance criteria**
+
+- The prior repeat command is the single exact source on the receiver, with no tool bodies or implicit seed.
+
+Verification ID: `VER-SOLPAT-RECURSIVE-PLAN`
+
+Verifies: [`BKS-SC-SOLPAT-RECURSIVE`](#bks-sc-solpat-recursive)
+
+Owner: unit.backend
+
+Test: **[TEST-SOLPAT-RECURSIVE-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/backend/test_applied_pattern_plans.py#L344)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_applied_pattern_plans.py::test_recursive_repeat_plan_binds_prior_command&#91;mirror-mirror&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_recursive_repeat_plan_binds_prior_command&#91;mirror-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_recursive_repeat_plan_binds_prior_command&#91;pattern-mirror&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_applied_pattern_plans.py::test_recursive_repeat_plan_binds_prior_command&#91;pattern-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-solpat-recursive-response" "Recursive response" "Backend unit" "ok" "6 passed" >}}
+
+Execute recursively selected repeats with independently controlled feature replies.
+
+**Acceptance criteria**
+
+- The observed repeat name is used; malformed identity or name is rejected before the next operation. Simulated evidence only.
+
+Verification ID: `VER-SOLPAT-RECURSIVE-RESPONSE`
+
+Verifies: [`BKS-SC-SOLPAT-RECURSIVE`](#bks-sc-solpat-recursive)
+
+Owner: unit.backend
+
+Test: **[TEST-SOLPAT-RECURSIVE-RESPONSE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/unit/backend/test_feature_mirror_response.py#L131)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_feature_mirror_response.py::test_recursive_mirror_binds_observed_repeat_name&#91;None-mirror&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_feature_mirror_response.py::test_recursive_mirror_binds_observed_repeat_name&#91;None-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_feature_mirror_response.py::test_recursive_mirror_binds_observed_repeat_name&#91;id-mirror&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_feature_mirror_response.py::test_recursive_mirror_binds_observed_repeat_name&#91;id-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_feature_mirror_response.py::test_recursive_mirror_binds_observed_repeat_name&#91;name-mirror&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+| tests/unit/backend/test_feature_mirror_response.py::test_recursive_mirror_binds_observed_repeat_name&#91;name-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-solpat-recursive-geometry" "Recursive geometry" "SolidCraft native" "ok" "10 passed" >}}
+
+Repeat a finished bore through nested pattern and mirror combinations, including an omitted member, and edit saved dimensions.
+
+**Acceptance criteria**
+
+- Exact independent bore stations, one closed receiver, bounds, volume and enlarged upper rims with sharp lower rims agree after execution, reopen and parameter edits. One seed hole remains; no extra tool or body removal is generated.
+
+Verification ID: `VER-SOLPAT-RECURSIVE-GEOMETRY`
+
+Verifies: [`SPEC-SOLPAT-RECURSIVE`](#spec-solpat-recursive), [`BKS-SC-SOLPAT-RECURSIVE`](#bks-sc-solpat-recursive)
+
+Owner: integration.backend.solidcraft
+
+Test: **[TEST-SOLPAT-RECURSIVE-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/backend/solidcraft/test_adapter_feature_pattern.py#L166)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group&#91;circular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group&#91;complete&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group&#91;linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group&#91;mirror-copies&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group&#91;mirror-mirror&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group&#91;mirror-seed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group&#91;path&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group&#91;pattern-mirror&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group&#91;rectangular&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group&#91;suppressed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-solpat-recursive-empty" "Recursive empty" "SolidCraft native" "ok" "4 passed" >}}
+
+Repeat a count-one pattern or a fully omitted generated set by mirror or pattern, save, reopen, grow count and restore.
+
+**Acceptance criteria**
+
+- Initially and after restoration only the seed bore exists. Growth generates exactly the non-omitted copies and their nested repetitions; one closed receiver, exact bore centers, independent volume and rim topology agree.
+
+Verification ID: `VER-SOLPAT-RECURSIVE-EMPTY`
+
+Verifies: [`SPEC-SOLPAT-RECURSIVE`](#spec-solpat-recursive), [`SPEC-SOLPAT-COUNT-ONE`](#spec-solpat-count-one), [`SPEC-SOLPAT-OMISSION`](#spec-solpat-omission), [`BKS-SC-SOLPAT-RECURSIVE`](#bks-sc-solpat-recursive)
+
+Owner: integration.backend.solidcraft
+
+Test: **[TEST-SOLPAT-RECURSIVE-EMPTY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e954c092c76a773eaeb53037d6fe99e57e34972b/tests/integration/backend/solidcraft/test_adapter_feature_pattern.py#L340)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_empty_repeat_preserves_seed&#91;mirror-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_empty_repeat_preserves_seed&#91;mirror-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_empty_repeat_preserves_seed&#91;pattern-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_empty_repeat_preserves_seed&#91;pattern-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e9a801f6650fbed4120cd4c0c00f44dd92943991/step0143/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1861,6 +2038,7 @@ Test: **[TEST-SOLPAT-SHEET-OMISSION](https://github.com/brainboxemb/lib.py.cad.c
 | [`SPEC-SOLPAT-GROUP`](#spec-solpat-group) | Group | — |
 | [`SPEC-SOLPAT-OMISSION`](#spec-solpat-omission) | Omission | — |
 | [`SPEC-SOLPAT-RIM`](#spec-solpat-rim) | Rim | — |
+| [`SPEC-SOLPAT-RECURSIVE`](#spec-solpat-recursive) | Recursive | — |
 | [`BKS-SC-SOLPAT-BODY`](#bks-sc-solpat-body) | Body | [`SPEC-SOLPAT-BODY`](#spec-solpat-body), [`SPEC-SOLPAT-PLACEMENT`](#spec-solpat-placement), [`SPEC-SOLPAT-PATH`](#spec-solpat-path) |
 | [`BKS-SC-SOLPAT-FEATURE`](#bks-sc-solpat-feature) | Feature | [`SPEC-SOLPAT-SOURCE`](#spec-solpat-source), [`SPEC-SOLPAT-EDIT`](#spec-solpat-edit) |
 | [`BKS-SC-SOLPAT-COMPOSED`](#bks-sc-solpat-composed) | Composed | [`SPEC-SOLPAT-COMPOSED`](#spec-solpat-composed), [`SPEC-SOLPAT-EDIT`](#spec-solpat-edit) |
@@ -1870,6 +2048,7 @@ Test: **[TEST-SOLPAT-SHEET-OMISSION](https://github.com/brainboxemb/lib.py.cad.c
 | [`BKS-SC-SOLPAT-GROUP`](#bks-sc-solpat-group) | Group | [`SPEC-SOLPAT-GROUP`](#spec-solpat-group), [`SPEC-SOLPAT-EDIT`](#spec-solpat-edit) |
 | [`BKS-SC-SOLPAT-OMISSION`](#bks-sc-solpat-omission) | Omission | [`SPEC-SOLPAT-OMISSION`](#spec-solpat-omission), [`SPEC-SOLPAT-EDIT`](#spec-solpat-edit) |
 | [`BKS-SC-SOLPAT-RIM`](#bks-sc-solpat-rim) | Rim | [`SPEC-SOLPAT-RIM`](#spec-solpat-rim) |
+| [`BKS-SC-SOLPAT-RECURSIVE`](#bks-sc-solpat-recursive) | Recursive | [`SPEC-SOLPAT-RECURSIVE`](#spec-solpat-recursive), [`SPEC-SOLPAT-EDIT`](#spec-solpat-edit), [`SPEC-SOLPAT-OMISSION`](#spec-solpat-omission) |
 
 {{< /forge-details >}}
 

@@ -12,4 +12,4 @@ specifications:
   - id: SPEC-FMIRROR-IR
     statement: Encode a feature mirror as a typed plane and nonempty distinct receiver-history offsets on the complete preceding receiver, normalized oldest first. Preserve receiver origin, name, same-body continuity and symbolic dependencies. Existing body mirror and pattern formats remain unchanged.
   - id: SPEC-FMIRROR-SCOPE
-    statement: Direct feature mirror supports single-command applied cuts and associated fillets or chamfers. Prior repeat sources, additive groups, multi-command sources and sheet-metal continuation remain outside this step.
+    statement: Direct feature mirror supports single-command applied cuts and associated fillets or chamfers. Applied repeat sources follow SPEC-SOLPAT-RECURSIVE. Direct additive groups, multi-command sources and sheet-metal continuation remain outside the supported mirror scope.
