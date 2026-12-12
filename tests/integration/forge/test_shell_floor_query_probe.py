@@ -202,3 +202,92 @@ def test_direct_boss_geometry(
             assert after == (before,)
         (output / "direct-boss.json").write_text(json.dumps(row, indent=2))
         print("DIRECT_BOSS_OBSERVATION", json.dumps(row))
+
+
+def test_direct_floor_boss_saved_edits(native_case, forge_session, native_session, native_query):
+    """Research: preserve the named floor normal through saved parameter edits."""
+    output, command = native_case("direct_floor_boss_saved_edits")
+    source = """
+from cbpf import BOTTOM, Box, Faces
+
+wall_mm = 2
+body = Box(60, 40, 20, anchor=BOTTOM, name="Tray").shell(wall_mm, open=Faces.TOP)
+"""
+    observations = []
+
+    def verify(backend, wall, height):
+        (body,) = backend.measure()
+        expected = 60 * 40 * 20 - (60 - 2 * wall) * (40 - 2 * wall) * (20 - wall)
+        expected += math.pi * (9 - 1.25**2) * height
+        assert body.name == "Tray" and body.closed
+        assert body.minimum == pytest.approx((-30, -20, 0))
+        assert body.maximum == pytest.approx((30, 20, 20))
+        assert body.volume_mm3 == pytest.approx(expected, rel=0, abs=1e-4)
+        points = [
+            [10, 0, wall - 0.1],
+            [10, 0, wall + 0.1],
+            [12, 0, wall + height - 0.1],
+            [12, 0, wall + height + 0.1],
+        ]
+        classification = native_query(
+            backend, "inspect.classify_points", {"body": "Tray", "points": points}
+        )
+        assert classification["body"] == "Tray"
+        assert [row["class"] for row in classification["results"]] == [
+            "inside", "outside", "inside", "outside"
+        ]
+        observations.append(
+            {
+                "wall": wall, "height": height, "body": asdict(body),
+                "expected_mm3": expected, "points": points,
+                "classification": classification,
+            }
+        )
+
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_model(source)
+        assert forge.execute(model).created_bodies == ("Tray",)
+        topology = native_query(backend, "model.faces", {"body": "Tray"})
+        reference = Face(model.objects[0], Faces.INNER_BOTTOM)
+        name = shell_face_name(reference, backend._solid_executor.topology.shell_faces)
+        (floor,) = shell_descendants(reference, "Tray", topology, name)
+        point = [10, 0, 2]
+        membership = native_query(
+            backend, "inspect.classify_points",
+            {"body": "Tray", "points": [point], "face": floor.name},
+        )
+        assert membership["results"] == [
+            {"class": "on", "face": floor.name, "normal": [0, 0, 1]}
+        ]
+        native_query(
+            backend, "parameters.add",
+            {"name": "boss_height_mm", "expression": 4, "unit": "mm"},
+        )
+        result = native_query(
+            backend, "plastic.boss",
+            {
+                "body": "Tray", "position": point, "diameter": 6,
+                "height": "boss_height_mm", "hole_diameter": 2.5,
+                "direction": membership["results"][0]["normal"],
+            },
+        )
+        assert result["changed_bodies"] == ["Tray"]
+        assert not result.get("warning")
+        verify(backend, 2, 4)
+        forge.save(output / "model.sc")
+    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+        native_query(backend, "doc.open", {"path": str(output / "model.sc")})
+        verify(backend, 2, 4)
+        for parameter, value, wall, height in (
+            ("wall_mm", 3, 3, 4),
+            ("boss_height_mm", 5, 3, 5),
+            ("wall_mm", 2, 2, 5),
+            ("boss_height_mm", 4, 2, 4),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": parameter, "expression": value}
+            )
+            assert edit["errors"] == [], (parameter, edit)
+            verify(backend, wall, height)
+        backend.save(output / "restored.sc")
+    (output / "saved-boss.json").write_text(json.dumps(observations, indent=2))
