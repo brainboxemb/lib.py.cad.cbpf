@@ -71,3 +71,26 @@ has rectangular/circular feature selection; the recursive CBPF contract
 is an extension, not a production parity claim. Existing models require
 no migration. SolidCraft 0.61.0 upstream patterns_tests.rs:2766–2838 and
 8586–8612 provide copies-only and explicit seed-plus-pattern witnesses.
+
+## Focused evidence and zero-copy result contract
+
+Run 48969866141 on eff7324f passed 1,547 unit cases, 475 source
+integration and all sixteen selected CAD cases, including all ten new
+recursive combinations, exact geometry and saved diameter/rim edits.
+The complete eight-hole witness and all four pattern modes passed.
+The initial formatting failure and obsolete negative recursive-source
+assertion were corrected; the material-only policy and independent-body
+negative tests remain intact.
+
+Run 48970120048 exposed a legitimate empty repeat: SolidCraft created
+a mirror history feature with feature=5, bodies=[Plate], and empty
+created/changed/removed sets when the selected prior pattern had count
+one. The S142 strict changed-receiver check correctly rejected that new
+case. Derive initially empty generated membership from the exact authored
+count, omitted positions and recursively selected repeat results. For an
+entirely empty selection require no changed body, valid feature identity
+and the exact unchanged body inventory; all nonempty mirrors retain the
+strict changed-receiver check. Keep the mirror history operation so saved
+count growth can generate members without reauthoring the seed. Four
+measured cases cover count one or fully omitted copies followed by mirror
+or pattern, saved growth and restoration. Execution evidence pending.

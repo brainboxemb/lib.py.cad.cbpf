@@ -243,6 +243,8 @@ def test_recursive_mirror_binds_observed_repeat_name(prior, fault):
                 first,
                 last,
             ]
+            assert result.created_features.count(71) == 1
+            assert result.created_features.count(93) == 1
         else:
             with pytest.raises(ForgeError) as caught:
                 backend.execute(model)

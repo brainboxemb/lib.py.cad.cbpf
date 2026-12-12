@@ -397,3 +397,27 @@ def test_recursive_full_group_plan_retains_explicit_seed_and_repeats():
     assert plan[4].command.feature_sources == (1, 2, 3)
     assert plan[5].command.feature_sources == (1, 2, 3, 4)
     assert tuple(step.target for step in plan[1:]) == (0, 1, 2, 3, 4)
+
+
+@pytest.mark.parametrize("count,omit,expected", [(1, (), True), (2, (1,), True), (2, (), False)])
+def test_empty_repeat_mirror_effect_is_derived_from_exact_selection(count, omit, expected):
+    """Given: A pattern with authored count and omission, then a feature mirror.
+    When: Select copies only or also select the original cut.
+    Then: Expect an unchanged receiver only when every selected source is empty.
+    """
+    base = ShapeIR(BoxIR(80, 60, 8))
+    tool = ShapeIR(CylinderIR(6, 20), position=(-20, -15, 0))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    prior = ShapeIR(
+        BodyPatternIR(
+            cut, "linear", (count,), (10,), (1, 0, 0), source_step=0, suppress=omit
+        )
+    )
+    copies = ShapeIR(FeatureMirrorIR(prior, Plane.YZ, (0,)))
+    all_members = ShapeIR(FeatureMirrorIR(prior, Plane.YZ, (1, 0)))
+    command = ShapeTranslator().translate_shape(copies)[-1].command
+    complete = ShapeTranslator().translate_shape(all_members)[-1].command
+    assert isinstance(command, FeatureMirrorCommand)
+    assert isinstance(complete, FeatureMirrorCommand)
+    assert command.empty_source is expected
+    assert not complete.empty_source

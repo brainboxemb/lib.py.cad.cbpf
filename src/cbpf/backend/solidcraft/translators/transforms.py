@@ -8,6 +8,7 @@ from cbpf.backend.solidcraft.commands.mirror import (
 )
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
+from cbpf.backend.solidcraft.pattern_sources import is_empty_applied_repeat
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.plan import (
     PlanContext,
@@ -106,7 +107,11 @@ def plan_transform(
             raise _unsupported_feature_mirror()
         return context.emit(
             PlannedCommand(
-                FeatureMirrorCommand(geometry.plane, indices),
+                FeatureMirrorCommand(
+                    geometry.plane,
+                    indices,
+                    empty_source=all(is_empty_applied_repeat(node) for node in selected),
+                ),
                 source,
                 expected_name=shape.name,
             )

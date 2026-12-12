@@ -199,18 +199,19 @@ def validate_transition(
         feature = feature_identity(response, "Missing native sheet feature identity.")
     if isinstance(command, FeatureMirrorCommand):
         assert observed is not None
+        changed = () if command.empty_source else (target,)
         if (
             target is None
             or command.body != target
             or target not in live
             or tool is not None
             or identities != (target,)
-            or observed.changed != (target,)
+            or observed.changed != changed
             or observed.created
             or observed.removed
             or set(observed.bodies) != live | completed
         ):
-            raise _invalid("Feature mirror must change only its exact receiver.")
+            raise _invalid("Feature mirror must preserve its exact receiver and expected effect.")
         feature = feature_identity(response, "Missing mirror feature identity.")
     if isinstance(command, PatternCommand):
         if (

@@ -695,6 +695,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.frame",
         },
         "backend/solidcraft/pattern_sources.py": {
+            "math",
+            "cbpf.ir.scalar",
             "cbpf.ir.extrude",
             "cbpf.ir.primitives3d",
             "cbpf.ir.shape",
@@ -1829,6 +1831,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "backend/solidcraft/translators/transforms.py": {
+            "cbpf.backend.solidcraft.pattern_sources",
             "cbpf.ir.operations.history",
             "cbpf.shared.diagnostics",
             "cbpf.backend.solidcraft.commands",
