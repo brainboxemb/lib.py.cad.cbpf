@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha": "9b49b9713563a002d48ca6191a43db79a4ddf3f5",
+  "source_sha": "ddf39ffbc533d4d5cf8a1aff35ed95e0ce7fe17b",
   "exploratory": false,
   "require_all": true,
   "native_scope": "primary",
@@ -296,7 +296,7 @@
       }
     },
     {
-      "id": "absolute-hole-edge-reject",
+      "id": "absolute-hole-edge",
       "operations": [
         "primitives3d.box",
         "primitives3d.hole-at",
@@ -304,26 +304,27 @@
       ],
       "selector": "absolute-entry",
       "scope": "same-owner",
-      "result": "rejected",
+      "result": "one-solid",
       "dimensions": "literal",
       "evidence": {
         "solidcraft": {
-          "kind": "expected_rejection",
+          "kind": "native_geometry",
           "tests": [
-            "tests.integration.forge.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry1]"
+            "tests.integration.forge.test_hole_inferred_direction_native::test_boundary_entry[edge]"
           ],
           "checks": [
-            "backend execution refusal at edge; not later native edits"
+            "closed plate with independently calculated half bore",
+            "direction omitted; exact receiver retained"
           ],
-          "status": "verified_rejection",
+          "status": "verified",
           "observed_tests": {
-            "tests.integration.forge.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry1]": "passed"
+            "tests.integration.forge.test_hole_inferred_direction_native::test_boundary_entry[edge]": "passed"
           }
         }
       }
     },
     {
-      "id": "absolute-hole-corner-reject",
+      "id": "absolute-hole-corner",
       "operations": [
         "primitives3d.box",
         "primitives3d.hole-at",
@@ -331,20 +332,21 @@
       ],
       "selector": "absolute-entry",
       "scope": "same-owner",
-      "result": "rejected",
+      "result": "one-solid",
       "dimensions": "literal",
       "evidence": {
         "solidcraft": {
-          "kind": "expected_rejection",
+          "kind": "native_geometry",
           "tests": [
-            "tests.integration.forge.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry2]"
+            "tests.integration.forge.test_hole_inferred_direction_native::test_boundary_entry[corner]"
           ],
           "checks": [
-            "backend execution refusal at corner"
+            "closed plate with independently calculated quarter bore",
+            "direction omitted; exact receiver retained"
           ],
-          "status": "verified_rejection",
+          "status": "verified",
           "observed_tests": {
-            "tests.integration.forge.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry2]": "passed"
+            "tests.integration.forge.test_hole_inferred_direction_native::test_boundary_entry[corner]": "passed"
           }
         }
       }

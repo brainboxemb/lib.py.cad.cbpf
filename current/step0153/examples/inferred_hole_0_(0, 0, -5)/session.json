@@ -80,7 +80,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Plate\"\n  ],\n  \"feature\": 1,\n  \"ms\": 3.9649439999999996,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Plate\"\n  ],\n  \"feature\": 1,\n  \"ms\": 6.2152199999999995,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -91,89 +91,6 @@
     "request": {
       "jsonrpc": "2.0",
       "id": 3,
-      "method": "tools/call",
-      "params": {
-        "name": "execute",
-        "arguments": {
-          "command": "model.faces",
-          "params": {
-            "body": "Plate"
-          }
-        }
-      }
-    }
-  },
-  {
-    "notification": {
-      "jsonrpc": "2.0",
-      "method": "notifications/resources/list_changed"
-    }
-  },
-  {
-    "response": {
-      "id": 3,
-      "jsonrpc": "2.0",
-      "result": {
-        "content": [
-          {
-            "text": "{\n  \"body\": \"Plate\",\n  \"faces\": [\n    {\n      \"area\": 2400.0,\n      \"centroid\": [\n        0.0,\n        0.0,\n        5.0\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        -16.055512754639892,\n        -6.055512754639893,\n        5.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 600.0,\n      \"centroid\": [\n        0.0,\n        20.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        25.4138126514911,\n        20.0,\n        -0.4138126514910985\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 400.0,\n      \"centroid\": [\n        -30.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        -30.0,\n        15.615528128088306,\n        -0.6155281280883028\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 600.0,\n      \"centroid\": [\n        0.0,\n        -20.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        -25.4138126514911,\n        -20.0,\n        -0.4138126514910985\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 400.0,\n      \"centroid\": [\n        30.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        30.0,\n        -15.615528128088306,\n        -0.6155281280883028\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 2400.0,\n      \"centroid\": [\n        0.0,\n        0.0,\n        -5.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        -16.055512754639892,\n        -6.055512754639893,\n        -5.0\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
-            "type": "text"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 4,
-      "method": "tools/call",
-      "params": {
-        "name": "execute",
-        "arguments": {
-          "command": "view.pick",
-          "params": {
-            "rays": [
-              {
-                "origin": [
-                  0.0,
-                  0.0,
-                  -5.001
-                ],
-                "dir": [
-                  -0.0,
-                  -0.0,
-                  1.0
-                ]
-              }
-            ],
-            "bodies": [
-              "Plate"
-            ],
-            "clouds": false
-          }
-        }
-      }
-    }
-  },
-  {
-    "response": {
-      "id": 4,
-      "jsonrpc": "2.0",
-      "result": {
-        "content": [
-          {
-            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 0.001000000000000334,\n      \"face\": 5,\n      \"normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          -0.0,\n          -0.0,\n          1.0\n        ],\n        \"origin\": [\n          0.0,\n          0.0,\n          -5.001\n        ]\n      },\n      \"point\": [\n        0.0,\n        0.0,\n        -5.0\n      ]\n    }\n  ]\n}",
-            "type": "text"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 5,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -195,13 +112,19 @@
     }
   },
   {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
     "response": {
-      "id": 5,
+      "id": 3,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [\n    \"Plate\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 15.772035,\n  \"name\": \"Hole1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [\n    \"Plate\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 23.708899,\n  \"name\": \"Hole1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -211,7 +134,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 6,
+      "id": 4,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -229,7 +152,7 @@
   },
   {
     "response": {
-      "id": 6,
+      "id": 4,
       "jsonrpc": "2.0",
       "result": {
         "content": [

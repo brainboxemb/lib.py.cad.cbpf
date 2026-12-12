@@ -800,7 +800,7 @@
         },
         {
           "id": "SPEC-DRILL-ENTRY",
-          "statement": "Absolute entry uses owner-local XYZ on the actual receiver surface. An omitted direction is resolved inward on a unique actual planar face interior at initial native execution. Reject undefined or ambiguous entries."
+          "statement": "Absolute entry uses owner-local XYZ on the receiver surface. With direction omitted, delegate direction selection and entry validity to the CAD system, including supported boundary and curved-surface entries. Propagate a refused drilling operation."
         },
         {
           "id": "SPEC-DRILL-FACE",
@@ -812,7 +812,7 @@
         },
         {
           "id": "SPEC-DRILL-EDIT",
-          "statement": "Preserve authored symbolic drill dimensions and supported entry expressions in saved native designs; face-attached drilling follows supported upstream height changes. Independent saved CAD edits do not rerun Forge's initial entry guard."
+          "statement": "Preserve authored symbolic drill dimensions and supported entry expressions in saved CAD models; face-attached drilling follows supported upstream height changes."
         }
       ]
     },
@@ -1609,7 +1609,7 @@
       "realizes": [
         "SPEC-PLASTIC-INNER-FLOOR"
       ],
-      "statement": "Resolve exact shell-floor lineage and point membership before issuing the native Boss request. Fail for missing or invalid lineage and do not weaken ambiguity detection for an unqualified standalone face.\n",
+      "statement": "Resolve exact shell-floor lineage and planar interior point membership before issuing plastic.boss. Use observed incident planes and exact ray identity; reject missing, ambiguous or incomplete observations, including viewport replies and warnings. Keep standalone face ambiguity detection.\n",
       "backend": "solidcraft",
       "source": "docs/dhf/specifications/backends/solidcraft/plastic.yml"
     },
@@ -1879,16 +1879,7 @@
         "SPEC-DRILL-OPTIONS",
         "SPEC-DRILL-ENTRY"
       ],
-      "statement": "Lower a placed hole to native solid.hole on the bound target. Normalize explicit direction; omit unspecified direction and through-all depth. Preserve option-specific fields and omitted standard drill diameter.",
-      "backend": "solidcraft",
-      "source": "docs/dhf/specifications/backends/solidcraft/single-hole.yml"
-    },
-    {
-      "id": "BKS-SC-DRILL-GUARD",
-      "realizes": [
-        "SPEC-DRILL-ENTRY"
-      ],
-      "statement": "For inferred absolute entry use observed planar candidates and actual ray intersection identity; fail on no hit or ambiguous edge/corner rather than relying on nominal bounds.",
+      "statement": "Lower a placed hole directly to solid.hole on the bound target. For an absolute entry with omitted direction, preserve the original XYZ expressions and delegate direction and geometry to SolidCraft without a preliminary entry ray or coordinate evaluation. Normalize explicit direction; omit unspecified direction and through-all depth. Preserve option-specific fields and omitted standard drill diameter.",
       "backend": "solidcraft",
       "source": "docs/dhf/specifications/backends/solidcraft/single-hole.yml"
     },
@@ -3488,6 +3479,43 @@
         "Exactly four native Boss requests target the one named tray with the expected initial floor points.",
         "Independent outer bounds and analytic material volume agree.",
         "Eight rays measure each blind bore floor and annular top at the expected heights through wall and height edits and restoration."
+      ],
+      "source": "docs/dhf/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-DRILL-ENTRY-INTERIOR",
+      "verifies": [
+        "BKS-SC-PLASTIC-FLOOR"
+      ],
+      "owner": "unit.backend",
+      "method": "Supply an exact planar-face interior hit, then boundary identities, viewport frames and a ray-casting warning.",
+      "criteria": [
+        "One candidate ray; the exact interior hit validates and edge or vertex hits fail as ambiguous.",
+        "Viewport frames and warnings fail with BACKEND_INVALID_RESPONSE even when the hit otherwise appears to identify the interior."
+      ],
+      "source": "docs/dhf/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-DRILL-ENTRY-MISSING",
+      "verifies": [
+        "BKS-SC-PLASTIC-FLOOR"
+      ],
+      "owner": "unit.backend",
+      "method": "Supply a planar candidate but no ray intersection.",
+      "criteria": [
+        "Reject with HOLE_ENTRY_NOT_FOUND (existing shared entry-query diagnostic)."
+      ],
+      "source": "docs/dhf/verification/features/plastic.yml"
+    },
+    {
+      "id": "VER-DRILL-ENTRY-RAYS",
+      "verifies": [
+        "BKS-SC-PLASTIC-FLOOR"
+      ],
+      "owner": "unit.backend",
+      "method": "Compare a point on one observed plane and another on two planes.",
+      "criteria": [
+        "The exact single ray and two-candidate count agree."
       ],
       "source": "docs/dhf/verification/features/plastic.yml"
     },
@@ -5926,53 +5954,15 @@
       "source": "docs/dhf/verification/primitives3d/single-hole.yml"
     },
     {
-      "id": "VER-DRILL-ENTRY-INTERIOR",
-      "verifies": [
-        "BKS-SC-DRILL-GUARD"
-      ],
-      "owner": "unit.backend",
-      "method": "Supply an exact planar-face interior hit, then boundary identities, viewport frames and a ray-casting warning.",
-      "criteria": [
-        "One candidate ray; the exact interior hit validates and edge or vertex hits fail as ambiguous.",
-        "Viewport frames and warnings fail with BACKEND_INVALID_RESPONSE even when the hit otherwise appears to identify the interior."
-      ],
-      "source": "docs/dhf/verification/primitives3d/single-hole.yml"
-    },
-    {
-      "id": "VER-DRILL-ENTRY-MISSING",
-      "verifies": [
-        "BKS-SC-DRILL-GUARD"
-      ],
-      "owner": "unit.backend",
-      "method": "Supply a planar candidate but no ray intersection.",
-      "criteria": [
-        "Reject with HOLE_ENTRY_NOT_FOUND."
-      ],
-      "source": "docs/dhf/verification/primitives3d/single-hole.yml"
-    },
-    {
-      "id": "VER-DRILL-ENTRY-RAYS",
-      "verifies": [
-        "BKS-SC-DRILL-GUARD"
-      ],
-      "owner": "unit.backend",
-      "method": "Compare a point on one observed plane and another on two planes.",
-      "criteria": [
-        "The exact single ray and two-candidate count agree."
-      ],
-      "source": "docs/dhf/verification/primitives3d/single-hole.yml"
-    },
-    {
       "id": "VER-DRILL-NORMAL-NATIVE",
       "verifies": [
         "SPEC-DRILL-ENTRY",
-        "BKS-SC-DRILL-GUARD",
         "BKS-SC-DRILL-WIRE"
       ],
       "owner": "integration.forge",
       "method": "Drill four absolute entries on unrotated and rotated plates without an explicit direction.",
       "criteria": [
-        "One closed body has independent through-hole volume; native target is Plate and depth and direction remain omitted."
+        "One closed body has independent through-hole volume; target is Plate and depth and direction remain omitted. No entry ray query or coordinate evaluation precedes the hole."
       ],
       "source": "docs/dhf/verification/primitives3d/single-hole.yml"
     },
@@ -5980,12 +5970,51 @@
       "id": "VER-DRILL-BAD-ENTRY-NATIVE",
       "verifies": [
         "SPEC-DRILL-ENTRY",
-        "BKS-SC-DRILL-GUARD"
+        "BKS-SC-DRILL-WIRE"
       ],
       "owner": "integration.forge",
-      "method": "Drill an off-body, edge and corner entry with omitted direction.",
+      "method": "Drill off-surface, interior and near-off-surface entries with omitted direction.",
       "criteria": [
-        "All three requests fail in backend_execution."
+        "All three requests are refused by SolidCraft in backend_execution and leave the plate unchanged."
+      ],
+      "source": "docs/dhf/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-BOUNDARY",
+      "verifies": [
+        "SPEC-DRILL-ENTRY",
+        "BKS-SC-DRILL-WIRE"
+      ],
+      "owner": "integration.forge",
+      "method": "Drill an edge and corner of a plate with omitted direction.",
+      "criteria": [
+        "One closed named plate loses independently calculated half and quarter through-bore volumes; the direct command omits direction."
+      ],
+      "source": "docs/dhf/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-CURVED-ENTRY",
+      "verifies": [
+        "SPEC-DRILL-ENTRY",
+        "BKS-SC-DRILL-WIRE"
+      ],
+      "owner": "integration.forge",
+      "method": "Drill through the side of a cylinder with omitted direction.",
+      "criteria": [
+        "One closed receiver loses the independently integrated intersecting cylinder volume."
+      ],
+      "source": "docs/dhf/verification/primitives3d/single-hole.yml"
+    },
+    {
+      "id": "VER-DRILL-BORE-ENTRY",
+      "verifies": [
+        "SPEC-DRILL-ENTRY",
+        "BKS-SC-DRILL-WIRE"
+      ],
+      "owner": "integration.forge",
+      "method": "Enlarge an existing bore from its mouth or drill an overlapping bore from its rim.",
+      "criteria": [
+        "One closed plate loses the independently calculated annulus or overlapping-circle volume."
       ],
       "source": "docs/dhf/verification/primitives3d/single-hole.yml"
     },

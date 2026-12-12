@@ -2381,7 +2381,7 @@ Define a cylindrical drilled hole. Specify exactly one of diameter d or radius r
 
 **Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.
 
-**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.
+**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. Use an absolute entry on the actual receiving surface. If direction is omitted, SolidCraft resolves the drilling direction and geometry; supported edge, corner and curved-surface entries are allowed. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.
 
 
 ```python
@@ -2406,7 +2406,7 @@ model = Box(60, 40, 10, name="Plate") + Hole(
 | r | Scalar &#124; None | — | None | Drill radius in mm; alternative to d.  |
 | depth | Scalar &#124; None | — | None | Positive blind drill depth in mm.  |
 | through_all | bool &#124; None | — | None | True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.  |
-| direction | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) &#124; None | — | None | Drilling direction. If omitted, the receiving surface determines the inward direction.  |
+| direction | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) &#124; None | — | None | Drilling direction. If omitted, SolidCraft resolves the inward direction; specify an axis when the direction must be explicit.  |
 
 **Returns:** Hole. A hole definition that must be positioned before it is applied to a body.
 
@@ -2437,11 +2437,11 @@ model = Box(60, 40, 10, name="Plate") + Hole(d=6, direction=Vector(0, 0, -1)).at
 
 ### at {#primitives3d-hole-at}
 
-Set the hole entry point at coordinates x, y and z in the coordinate system owning the receiving body. The point must lie on the actual surface of that body.
+Set the hole entry point at coordinates x, y and z in the coordinate system owning the receiving body. The point should lie on the actual surface of that body.
 
-**Direction.** If the drilling direction is omitted, the initial model evaluation requires an entry in the interior of one identifiable planar face. The hole extends into the body along its inward normal. Missing surface entries and ambiguous edge or corner entries are rejected. A through-all hole starts at the specified entry.
+**Direction.** If the drilling direction is omitted, SolidCraft determines the inward drilling direction and whether the operation is possible. Supported entries include planar faces, edges, corners and curved surfaces. A hole at an edge may remove only part of its cylindrical volume. Specify direction when a particular drilling axis is required. SolidCraft reports entries or operations it cannot resolve.
 
-**Parameter changes.** The saved SolidCraft model retains the original coordinate expressions. If the model is edited directly in SolidCraft, Forge does not repeat its initial entry-point validation.
+**Parameter changes.** The saved SolidCraft model retains the original coordinate expressions.
 
 Apply the placed hole to the body using +.
 
@@ -2458,6 +2458,15 @@ Drill a centered plate.
 from cbpf import Box, Hole
 
 model = Box(60, 40, 10) + Hole(d=6, through_all=True).at(0, 0, 5)
+```
+
+Drill a half hole at a plate edge.
+
+```python
+from cbpf import Box, Hole
+
+plate = Box(60, 40, 10)
+model = plate + Hole(d=6).at(30, 0, 5)
 ```
 
 | Parameter | Type | Unit | Default | Description |

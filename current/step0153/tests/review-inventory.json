@@ -1308,16 +1308,43 @@
     "owner": "forge",
     "scope": "primary",
     "source": "tests/integration/forge/test_hole_inferred_direction_native.py",
-    "line": 40,
+    "line": 45,
     "test": "test_undefined_or_ambiguous_native_normal_fails_closed",
-    "contract": "Given: An entry off the plate, on an edge or at a corner.\nWhen: Execute a through-hole without an explicit direction.\nThen: Execution rejects the undefined or ambiguous normal.",
+    "contract": "Given: An entry off the plate, inside it or just above it.\nWhen: Delegate a through-hole without an explicit direction.\nThen: SolidCraft refuses the request and leaves the plate unchanged.",
     "documentation_status": "documented"
   },
   {
     "owner": "forge",
     "scope": "primary",
     "source": "tests/integration/forge/test_hole_inferred_direction_native.py",
-    "line": 59,
+    "line": 73,
+    "test": "test_boundary_entry",
+    "contract": "Given: A plate with an entry at its top edge or corner.\nWhen: Drill through all with direction omitted.\nThen: The plate loses a half or quarter cylindrical bore.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "forge",
+    "scope": "primary",
+    "source": "tests/integration/forge/test_hole_inferred_direction_native.py",
+    "line": 92,
+    "test": "test_curved_entry",
+    "contract": "Given: A radius-ten cylinder and a radius-three radial through-hole.\nWhen: Drill at the curved surface with direction omitted.\nThen: The closed receiver loses the intersecting-cylinder volume.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "forge",
+    "scope": "primary",
+    "source": "tests/integration/forge/test_hole_inferred_direction_native.py",
+    "line": 118,
+    "test": "test_existing_bore_entry",
+    "contract": "Given: A plate with a radius-four through-hole.\nWhen: Enlarge its mouth or drill a radius-three bore at its rim.\nThen: The closed plate has the calculated circular union removed.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "forge",
+    "scope": "primary",
+    "source": "tests/integration/forge/test_hole_inferred_direction_native.py",
+    "line": 146,
     "test": "test_symbolic_absolute_entry_keeps_native_expression_after_reopen",
     "contract": "Given: A through-hole with symbolic absolute entry on an anchored plate.\nWhen: Save, reopen and edit height and entry position.\nThen: The command retains the position expressions; edited volume and\n      the measured 3 mm radius hole center at (10, 0) agree.",
     "documentation_status": "documented"

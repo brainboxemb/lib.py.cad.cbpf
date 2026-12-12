@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "step": "step0153",
-  "source_sha": "9b49b9713563a002d48ca6191a43db79a4ddf3f5",
+  "source_sha": "ddf39ffbc533d4d5cf8a1aff35ed95e0ce7fe17b",
   "native_scope": "primary",
   "nodes": [
     {
@@ -541,6 +541,41 @@
       "id": "TEST-DRILL-BAD-ENTRY-NATIVE",
       "verifies": [
         "VER-DRILL-BAD-ENTRY-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_hole_inferred_direction_native.py::test_boundary_entry[edge]",
+      "id": "TEST-DRILL-BOUNDARY",
+      "verifies": [
+        "VER-DRILL-BOUNDARY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_hole_inferred_direction_native.py::test_boundary_entry[corner]",
+      "id": "TEST-DRILL-BOUNDARY",
+      "verifies": [
+        "VER-DRILL-BOUNDARY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_hole_inferred_direction_native.py::test_curved_entry",
+      "id": "TEST-DRILL-CURVED-ENTRY",
+      "verifies": [
+        "VER-DRILL-CURVED-ENTRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_hole_inferred_direction_native.py::test_existing_bore_entry[mouth]",
+      "id": "TEST-DRILL-BORE-ENTRY",
+      "verifies": [
+        "VER-DRILL-BORE-ENTRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_hole_inferred_direction_native.py::test_existing_bore_entry[rim]",
+      "id": "TEST-DRILL-BORE-ENTRY",
+      "verifies": [
+        "VER-DRILL-BORE-ENTRY"
       ]
     },
     {
