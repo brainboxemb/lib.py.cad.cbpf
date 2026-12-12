@@ -77,3 +77,12 @@ S142 adds direct feature mirror, S143 recursive repetition, S144
 multi-command and additive groups; existing integrated consumer verification
 moves to S145. Each dependent step starts after acceptance of its predecessor.
 P2–P5 remain separate. No all-or-nothing implementation branch.
+
+## Draft verification
+
+Focused run 48964989668 on `6e462692` passed lint, formatting, types,
+architecture, public API and composition contracts, all 1,483 unit cases,
+and the documentation contract. The first run 48964866793 failed only the
+formatter; its exact changes were corrected without changing assertions.
+No CAD execution occurred in this focused run. Full current-head checks,
+owner-authorized integration and permanent evidence remain outstanding.

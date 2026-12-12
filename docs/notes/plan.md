@@ -5,7 +5,12 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Current status — S139 accepted (2026-12-12)
+## Current status — S140 accepted (2026-12-12)
+
+S140 (#944/#945, Change 0406) is accepted on DEV at `e13ef0d4`.
+Permanent primary run 48957414526 and Extended run 48957767331 passed;
+`snapshot/step0140` was checked against the accepted source tree.
+The S141 candidate is tracked separately in #949.
 
 S139 (#939, #941, [Change 0404](../dhf/changes/0404-feature-pattern-recovery.md))
 is accepted at `fe15634f`; permanent primary publication in run
@@ -121,7 +126,7 @@ Writing and acceptance rules: [API writing standard](../dhf/architecture/documen
 | Deferred | Feature patterns | Qualify individual modifiers, then dependent operation sets if supported; retain existing cases. |
 | S138 | SolidCraft 0.61.0 compatibility (#930) | Accepted #931 at `ce6a2b6e`; permanent 48778459949 and Extended 48779268647 passed; exact snapshot `7719327b` verified. [Review](../dhf/history/reviews/step0138-solidcraft-061.md). Catalog acceptance separate. |
 | S139 | Feature patterns and named hole-rim selection (#939) | Accepted #941 at fe15634f; primary publication, Extended and exact snapshot verified. |
-| S140 | Standalone Text2D extrusion (#944) | Approved next step; Change 0406. Independent lettering, preserved counters and saved parameter edits. |
+| S140 | Standalone Text2D extrusion (#944) | Accepted #945 at `e13ef0d4`; permanent primary 48957414526 and Extended 48957767331 passed. Independent lettering, preserved counters and saved parameter edits. |
 | S141 | Shared applied-operation selection (#947) | Change 0407; neutral identity/offset contract, no public API or backend behavior change. |
 | S142 (proposed) | Direct applied feature mirror (#946) | Exact cut and supported modifier group; retain original and same receiver; preserve body mirror. Depends on accepted S141. |
 | S143 (proposed) | Recursive applied pattern and mirror composition | Explicit copies-only and seed-plus-copies; four existing pattern modes where valid, saved edits and reopen. Depends on S142. |

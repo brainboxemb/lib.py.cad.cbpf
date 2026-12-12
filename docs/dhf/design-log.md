@@ -25,4 +25,6 @@ mirror and recursive repetition are separate future steps; no new
 multi-body or geometry reference contracts. New unit cases cover exact
 identity, canonical offsets, singleton selection, invalid offsets,
 eligibility and body boundaries. Existing pattern/translation tests
-remain unchanged. Execution and integration evidence pending.
+remain unchanged. Focused run 48964989668 on 6e462692 passed all 1,483
+unit cases and static/documentation contracts. Full current-head checks
+and integration evidence remain pending.
