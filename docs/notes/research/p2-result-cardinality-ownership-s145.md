@@ -477,3 +477,25 @@ requires the reviewed API/specification update, complete current-head
 checks and integration sequencing before becoming DEV behavior.
 The consumer's tapered profile is a normal offset, not a loft
 with independent end-section scaling.
+
+### #483 applied alternative and connectivity boundary
+
+The four focused probes in 49026508003 pass. The existing applied
+join/cut repeat preserves one closed receiver through count
+3→4→2→1→3, pitch and height edits, saved reopen and restoration,
+without a separate tool body or Combine. This is a feasible
+bounded lowering candidate, not an ordinary pattern-set operator.
+
+The subsequent pitch=30 experiment (49026671057) moves the third
+station outside the receiver. Join reports one named Plate with
+max x=72 and volume 12276.460153515904 mm³, but the timeline warns
+that the joined piece does not touch Plate and Plate has two
+separate pieces. The parameter reply contains no errors. Cut has
+only two material pockets, volume 11949.734517542565 mm³, with a
+warning that one copy removes no material. Both restore correctly.
+Thus observed body cardinality cannot substitute for material
+connectivity. Review exact SolidCraft warning/connected-solid
+semantics and the saved-edit path for a strict ordinary join;
+keep cut no-op behavior separate. Do not add a CBPF kernel or
+relax existing applied-feature acceptance. Research evidence:
+[483-pattern-tool-members.md](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/issue/483-pattern-tool-members-research/docs/notes/research/483-pattern-tool-members.md).
