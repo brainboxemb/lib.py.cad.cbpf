@@ -40,4 +40,4 @@ this bounded operand; preserve the existing rectangular and other additive
 restrictions. Test each operation on a separate plate, three/two/three count,
 pitch and angle edits after reopen, closed body, independent volumes, cap area,
 station spacing, and exact single applied feature rather than a body copy or
-combine. This remains a research candidate pending CAD evidence.
+combine. CI 49022099431, revision 0fb26387ba27b64b4881562b45a42492c1b56c9d: 1713 unit tests and all seven selected SolidCraft tests passed, including both applied linear cut and join patterns. The straight-sided trapezoid is measured evidence, not proof for every concave contour or arbitrary offset. The API descriptions and specification remain unchanged on DEV; integration requires the approved sequencing, complete qualification, and matching API/verification updates. Catalog TEST remains untouched.
