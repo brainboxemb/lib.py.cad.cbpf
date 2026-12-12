@@ -664,3 +664,32 @@ not need an additional model-building path.
 This is an implementation plan, not completed software. S149 permanent
 qualification and exact snapshot must be verified before the first
 dependent code commit.
+
+
+## 13. Crown oracle cross-check and domain clarification
+
+Independently evaluated the stable sag formula against all previous
+numeric expectations. Additional independent single-parameter cases
+(a=14, b=22, R=130, H=35, w=16 nominal, all mm):
+
+| Changed parameter | Center height | Rim height | Shoulder height | Volume mm³ |
+| --- | ---: | ---: | ---: | ---: |
+| H=36 only | -94 | 34.124939024 | 18.124939024 | 36917.959683141 |
+| w=17 only | -95 | 33.124939024 | 16.124939024 | 37206.986207271 |
+| a=12 only | -95 | 33.124939024 | 17.124939024 | 33504.629226166 |
+
+The previously listed combined H36/w17 expectation is
+37822.738367375 mm³, and the T01/T02 volumes were independently
+recomputed with the formulas in section 10. These are mathematical
+oracles, not executed SolidCraft measurements.
+
+For the negative solver witness use R<b (e.g. R20 and b22): the
+required radial coordinate exceeds the circle radius with its center
+on the axis, so no real solution can satisfy all the declared
+relationships. R=b is geometrically a quarter-circle boundary case,
+not inherently impossible; the test's smooth shallow-crown domain
+R>b does not justify a universal rejection of R=b. Likewise a shoulder
+below the base violates this particular intended section, not the
+generic validity of all arcs. Preserve general solver semantics and
+test the intended closed-profile geometry; no consumer-specific
+validation rule should be added to the library.
