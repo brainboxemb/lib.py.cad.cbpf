@@ -59,7 +59,7 @@ with Sketch("Section", plane=Plane.XY) as sketch:
     # Explicitly mark the source as solver-controlled; these are seed points.
     profile = Path2D([
         Start(0, 0), LineTo(20, 0, name="base"),
-        ArcTo((20, 20), through=(30, 10), name="round"),
+        ArcTo(end=(20, 20), through=(30, 10), name="round"),
         LineTo(0, 20, name="top"), Close(name="side"),
     ])
     sketch.solve_geometry(profile)  # proposed opt-in; name not approved
@@ -226,3 +226,30 @@ S149 will provide broader geometric relationships; S150 combines
 them for the radius-defined connected crown profile. The Star Knob
 shape remains only one library verification witness; its catalog
 source and acceptance stay independent.
+
+## 6. Bounded execution choice for S148
+
+For the first dimension implementation, prefer the existing production-style
+owner selection and explicit driving dimensions, with a single shared typed
+IR. Keep public naming under the normal change-first review. The initial
+runtime witness must not depend on S149's unimplemented general relation
+API. Use minimal explicit anchoring already supported by the backend, with
+separate seed/constraint phases and observed DOF, rather than a blanket
+fixed-curve command. A line with start at the origin and independent driving
+length L and angle A should have end (L cos A, L sin A). An arc with fixed
+center and declared start direction, radius R and signed sweep S should
+have end at center + R (cos(start+S), sin(start+S)); preserve the intended
+major/minor branch. These are independent numerical test oracles, not
+lowering formulas. A circle with fixed center and driven diameter D should
+have area pi D^2 / 4 and extrusion volume pi D^2 h / 4. Require the actual
+backend dimension expressions to remain driving and inspect edited/reopened
+geometry. Use only authoring modes explicitly proven by those cases.
+
+S148 does not need to implement all geometric constraints to qualify the
+shared dimension types. If the required anchoring or signed sweep behavior
+is not established, stop that specific case at the native witness and
+record the gap; do not make a speculative public promise. S149 adds
+relation kinds and S150 verifies a connected profile. The existing
+coordinate-driven constructors and standalone extrusion API remain
+unchanged until an explicit relation-preserving composition contract is
+accepted.
