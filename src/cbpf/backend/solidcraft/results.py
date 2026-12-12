@@ -13,7 +13,11 @@ from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.loft import LoftCommand
-from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
+from cbpf.backend.solidcraft.commands.mirror import (
+    FeatureMirrorCommand,
+    MirrorCommand,
+    RemoveCommand,
+)
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
@@ -193,6 +197,21 @@ def validate_transition(
         ):
             raise _invalid("Perforation must preserve the exact body inventory.")
         feature = feature_identity(response, "Missing native sheet feature identity.")
+    if isinstance(command, FeatureMirrorCommand):
+        assert observed is not None
+        if (
+            target is None
+            or command.body != target
+            or target not in live
+            or tool is not None
+            or identities != (target,)
+            or observed.changed != (target,)
+            or observed.created
+            or observed.removed
+            or set(observed.bodies) != live | completed
+        ):
+            raise _invalid("Feature mirror must change only its exact receiver.")
+        feature = feature_identity(response, "Missing mirror feature identity.")
     if isinstance(command, PatternCommand):
         if (
             len(identities) != (1 if command.feature_sources else command.count)

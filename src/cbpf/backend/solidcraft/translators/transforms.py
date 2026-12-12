@@ -1,11 +1,20 @@
 """Plan rigid body transforms, naming and exact mirror removal."""
 
 from cbpf.backend.solidcraft.commands import MoveCommand
-from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
+from cbpf.backend.solidcraft.commands.mirror import (
+    FeatureMirrorCommand,
+    MirrorCommand,
+    RemoveCommand,
+)
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
-from cbpf.backend.solidcraft.translators.plan import PlanContext, PlannedCommand
+from cbpf.backend.solidcraft.translators.plan import (
+    PlanContext,
+    PlannedCommand,
+    planning_error,
+    resolve_feature_spans,
+)
 from cbpf.ir.dimensions import literal_dimension
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
@@ -13,14 +22,19 @@ from cbpf.ir.shape import (
     BodyMoveIR,
     BodyRenameIR,
     BodyRotateIR,
+    BooleanIR,
+    EdgeModifierIR,
+    FeatureMirrorIR,
+    HoleIR,
     ShapeIR,
 )
+from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.rotation import about_point
 
 
 def plan_transform(
     shape: ShapeIR,
-    geometry: BodyMirrorIR | BodyMoveIR | BodyRenameIR | BodyRotateIR,
+    geometry: BodyMirrorIR | BodyMoveIR | BodyRenameIR | BodyRotateIR | FeatureMirrorIR,
     position: tuple[float, float, float],
     context: PlanContext,
 ) -> int:
@@ -64,6 +78,36 @@ def plan_transform(
         if geometry.source.name == geometry.name:
             return source
         return context.emit(PlannedCommand(RenameBodyCommand(geometry.name), source))
+    if isinstance(geometry, FeatureMirrorIR):
+        if position != (0, 0, 0):
+            raise planning_error("Feature mirror requires an unshifted owner-local source.")
+        selected = geometry.feature_sources()
+        if any(
+            not (
+                isinstance(node.geometry, (HoleIR, EdgeModifierIR))
+                or (
+                    isinstance(node.geometry, BooleanIR)
+                    and node.geometry.operation == "cut"
+                )
+            )
+            for node in selected
+        ):
+            raise _unsupported_feature_mirror()
+        source = context.realize(geometry.source, position)
+        spans, indices = resolve_feature_spans(context, source, selected)
+        if any(len(span) != 1 for span in spans) or any(
+            context.step(index).tool is not None
+            or context.step(index).target is None
+            for index in indices
+        ):
+            raise _unsupported_feature_mirror()
+        return context.emit(
+            PlannedCommand(
+                FeatureMirrorCommand(geometry.plane, indices),
+                source,
+                expected_name=shape.name,
+            )
+        )
     if isinstance(geometry, BodyMirrorIR):
         source = context.realize(geometry.source, (0, 0, 0))
         if shape.name is not None:
@@ -88,3 +132,11 @@ def plan_transform(
     dx, dy, dz = geometry.offset
     move = MoveCommand((native_scalar(dx), native_scalar(dy), native_scalar(dz)), None)
     return context.emit(PlannedCommand(move, source))
+
+
+def _unsupported_feature_mirror() -> ForgeError:
+    return ForgeError(
+        "BACKEND_UNSUPPORTED_OPERATION",
+        "Feature mirror requires supported direct cuts or edge modifiers.",
+        "backend_translation",
+    )

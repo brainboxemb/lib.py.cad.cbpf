@@ -16,6 +16,7 @@ from cbpf.backend.solidcraft.translators.plan import (
     PlanContext,
     PlannedCommand,
     planning_error,
+    resolve_feature_spans,
 )
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
@@ -45,23 +46,9 @@ def plan_pattern(
     source = context.realize(geometry.source, parent)
     feature_indices: tuple[int, ...] = ()
     if geometry.has_feature_source:
-        spans = tuple(
-            context.feature_indices(node) for node in geometry.feature_sources()
+        spans, feature_indices = resolve_feature_spans(
+            context, source, geometry.feature_sources(), named=geometry.feature is not None
         )
-        feature_indices = tuple(sorted(index for span in spans for index in span))
-        ancestors: set[int] = set()
-        ancestor: int | None = source
-        while ancestor is not None:
-            ancestors.add(ancestor)
-            ancestor = context.step(ancestor).target
-        if (
-            any(not span for span in spans)
-            or len(set(feature_indices)) != len(feature_indices)
-            or not set(feature_indices) <= ancestors
-        ):
-            if geometry.feature is not None:
-                raise planning_error("Missing named feature in source history.")
-            raise planning_error("Missing exact applied operation in native history.")
         if geometry.operation_ref is not None:
             if len(feature_indices) != 1:
                 raise _unqualified_pattern()
