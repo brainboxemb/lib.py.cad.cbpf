@@ -53,7 +53,7 @@ with Component("Worktop") as part:
         direction=Vector(1, 1, 0),
     )
     upper = pair.mirror(Plane.YZ, source=[tool, finished, pair])
-    model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
+    board = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
 part.copy().at(x=300, y=50, rotation=(0, 0, 90))
 """
     output, command = native_case("combined_worktop")
