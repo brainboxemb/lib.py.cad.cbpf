@@ -101,8 +101,8 @@ All four measured cases (one/eight slots × chamfer/fillet) and
 source/controlled topology cases passed. PR #954 merged at
 `dc60c1e377a6232a618447763d9b7c47a75e6cda`; the accepted source
 tree matches the tested merge tree
-`0fd67a56f1a45899d5766419337b1f4c3dc29370`. Permanent
-qualification and archive are still separate acceptance obligations.
+`0fd67a56f1a45899d5766419337b1f4c3dc29370`. Permanent primary 48981548192, Extended 48982139634 and immutable
+snapshot 3c593b78 all passed; the snapshot tree is identical.
 Other generated cut families and implicit repeated-copy selection are
 not added by S145.
 
@@ -113,3 +113,7 @@ consumer-specific combination of a diagonal symbolic slot pattern,
 earlier revolved bore pattern, a stock corner modifier and component
 ownership remains the proposed S146 check; see
 [s145-consumer-verification-draft.md](s145-consumer-verification-draft.md).
+
+## 6. P2 preparation
+
+The next design review, [result cardinality and ownership](p2-result-cardinality-ownership-s145.md), maps current result kinds against downstream operations, identifies the scalar target/tool assumption in the existing command planner, and records twenty initial scenarios and seven proposed neutral contract obligations. It distinguishes whole-set operations from exact member selection, linked occurrence from independent body copy and independent history clone, and explicitly selected multi-target cuts from implicit scene-wide operations. No P2 implementation or milestone is authorized by the research note.
