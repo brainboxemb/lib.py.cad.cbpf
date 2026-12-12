@@ -121,3 +121,10 @@ Pinned upstream source: `4779e45a4dc7e81bded1b43a708281fc55cd3988`, issue #947. 
 | [sweep_clearance_pose_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/sweep_clearance_pose_tests.rs) | 10 | Read; behavior mapping open |
 | [urdf_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/urdf_tests.rs) | 112 | Read; behavior mapping open |
 | [view_dxf_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/view_dxf_tests.rs) | 36 | Read; behavior mapping open |
+| [weld_export_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/weld_export_tests.rs) | 10 | Read; behavior mapping open |
+| [weld_import_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/weld_import_tests.rs) | 4 | Read; behavior mapping open |
+| [where_used_tests.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/where_used_tests.rs) | 15 | Read; behavior mapping open |
+
+## Inventory checkpoint
+
+120/120 files listed; 120 read successfully; 5819 ordinary test declarations matched. No upstream tests executed. The pinned tree also contains 244 Rust files under `crates/engine/tests/`, plus inline/module tests; those are not included. Complete behavior mapping, not merely test-name counting, is still outstanding.
