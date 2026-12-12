@@ -14,6 +14,19 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [Step 0151] - 2026-12-12
+
+### Internal implementation
+
+- **Added:** Open related paths use the same three-point arc definition and
+  validation as closed contours. Independent length, radius, signed sweep
+  and tangent constraints retain exact adjacent endpoint identities.
+  An open contour with a 262-degree return roll is verified as a sheet
+  contour flange, including developed dimensions and saved sweep/radius
+  edits. Existing fixed-endpoint tangent arcs and public modeling
+  signatures are unchanged. Three-point open arcs require explicit related
+  numeric seed intent; no consumer migration is required.
+
 ## [Step 0150] - 2026-12-12
 
 ### Internal implementation

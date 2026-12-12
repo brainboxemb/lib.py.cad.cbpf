@@ -1313,6 +1313,9 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/sketch_reference.py": {
+            "cbpf.ir.shape",
+            "cbpf.ir.extrude",
+            "cbpf.shared.geometry.plane",
             "__future__",
             "dataclasses",
             "typing",
@@ -1340,6 +1343,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.plane",
         },
         "ir/sketch.py": {
+            "cbpf.ir.sketch_reference",
             "cbpf.ir.sketch_dimensions",
             "cbpf.ir.construction_plane",
             "cbpf.ir.scalar",
@@ -1638,6 +1642,7 @@ def test_layer_dependencies() -> None:
             "typing",
         },
         "backend/solidcraft/executors/sketch.py": {
+            "cbpf.backend.solidcraft.sketch_projection",
             "cbpf.backend.solidcraft.sketch_dimensions",
             "cbpf.ir.construction_plane",
             "__future__",
@@ -1658,6 +1663,7 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/solid.py": {
+            "cbpf.backend.solidcraft.sketch_projection",
             "cbpf.backend.solidcraft.commands.box",
             "cbpf.ir.construction_plane",
             "__future__",
@@ -1766,6 +1772,13 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/commands/command.py": {"abc", "dataclasses", "__future__"},
+        "backend/solidcraft/sketch_projection.py": {
+            "dataclasses",
+            "typing",
+            "cbpf.backend.solidcraft.commands.sketch",
+            "cbpf.ir.sketch_reference",
+            "cbpf.shared.diagnostics",
+        },
         "backend/solidcraft/sketch_dimensions.py": {
             "dataclasses",
             "math",

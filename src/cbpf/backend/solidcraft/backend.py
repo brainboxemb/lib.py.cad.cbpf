@@ -161,6 +161,16 @@ class SolidCraftBackend(Backend):
         parameters = ParameterExecutor(context)
         self._logger.info("SolidCraft execution %s", execution_id)
         try:
+            if (
+                len(model.objects) == 1
+                and isinstance(model.objects[0], SketchIR)
+                and model.objects[0].projections
+            ):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Projection requires an earlier independent extrusion root.",
+                    "backend_translation",
+                )
             self._shape_translator.validate_sheet_scope(model)
             self._validate_materials(model, assembly, context)
             if model.parameters:

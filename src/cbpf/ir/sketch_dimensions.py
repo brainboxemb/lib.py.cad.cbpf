@@ -13,6 +13,7 @@ from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, ContourIR, LineSeg
 from cbpf.ir.primitives2d.open_chain import OpenChainIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.sketch_reference import (
+    ProjectedCurveReferenceIR,
     SketchReferenceIR,
     endpoint_reference,
     resolve_sketch_reference,
@@ -125,7 +126,7 @@ class SketchGeometricConstraintIR:
         "tangent",
         "point_on_curve",
     ]
-    operands: tuple[SketchReferenceIR, ...]
+    operands: tuple[SketchReferenceIR | ProjectedCurveReferenceIR, ...]
 
     def __post_init__(self) -> None:
         """Reject unknown kinds, invalid arity and repeated addresses."""
@@ -144,15 +145,37 @@ class SketchGeometricConstraintIR:
         if (
             not isinstance(self.operands, tuple)
             or len(self.operands) not in counts
-            or not all(isinstance(ref, SketchReferenceIR) for ref in self.operands)
+            or not all(
+                isinstance(ref, (SketchReferenceIR, ProjectedCurveReferenceIR))
+                for ref in self.operands
+            )
             or len(set(self.operands)) != len(self.operands)
         ):
             raise _invalid("Expected distinct geometric constraint operands.")
 
     def validate(self, sketch: SketchIR) -> None:
         """Validate point and curve roles against the actual sketch owner."""
+        if any(isinstance(ref, ProjectedCurveReferenceIR) for ref in self.operands):
+            if self.kind != "point_on_curve" or len(self.operands) != 2:
+                raise _invalid(
+                    "Projected curves require a point-on-curve relationship."
+                )
+            point, projected = self.operands
+            if (
+                not isinstance(point, SketchReferenceIR)
+                or point.kind not in ("vertex", "center")
+                or not isinstance(projected, ProjectedCurveReferenceIR)
+                or projected.index >= len(sketch.projections)
+            ):
+                raise _invalid(
+                    "Expected an original point and an existing projected curve."
+                )
+            resolve_sketch_reference(sketch, point)
+            return
         roles = []
         for ref in self.operands:
+            if not isinstance(ref, SketchReferenceIR):
+                raise _invalid("Expected an original sketch reference.")
             source = resolve_sketch_reference(sketch, ref)
             if ref.kind in ("vertex", "center", "origin"):
                 roles.append("point")
@@ -183,7 +206,11 @@ class SketchGeometricConstraintIR:
             valid = roles in (["line", "round"], ["round", "line"], ["round", "round"])
             if valid:
                 a, b = self.operands
-                valid = _connected_curves(sketch, a, b)
+                valid = (
+                    isinstance(a, SketchReferenceIR)
+                    and isinstance(b, SketchReferenceIR)
+                    and _connected_curves(sketch, a, b)
+                )
         else:
             valid = roles in (["line", "line"], ["round", "round"])
         if not valid:
@@ -239,7 +266,9 @@ class SketchDimensionsIR:
             isinstance(c, SketchGeometricConstraintIR) for c in self.constraints
         ):
             raise _invalid("Expected immutable geometric constraints.")
-        seen_constraints: set[tuple[str, frozenset[SketchReferenceIR]]] = set()
+        seen_constraints: set[
+            tuple[str, frozenset[SketchReferenceIR | ProjectedCurveReferenceIR]]
+        ] = set()
         for constraint in self.constraints:
             constraint.validate(sketch)
             constraint_key = (constraint.kind, frozenset(constraint.operands))

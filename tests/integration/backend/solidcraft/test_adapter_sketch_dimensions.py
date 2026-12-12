@@ -25,7 +25,11 @@ from cbpf.ir.sketch_dimensions import (
     SketchGeometricConstraintIR,
     SketchLengthDimensionIR,
 )
-from cbpf.ir.sketch_reference import SketchReferenceIR
+from cbpf.ir.sketch_reference import (
+    ProjectedCurveReferenceIR,
+    SketchProjectionIR,
+    SketchReferenceIR,
+)
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
 
@@ -1602,3 +1606,224 @@ def test_related_major_roll_contour(native_case, native_session, native_query):
     with native_session(output, command, "reopen-session.json") as backend:
         native_query(backend, "doc.open", {"path": str(path)})
         assert check(backend, identity, name, 1.9, 240) == ids
+
+
+@pytest.mark.verifies("VER-SKPROJ-EDIT", id="TEST-SKPROJ-EDIT")
+@pytest.mark.parametrize("kind", ["circle", "line"])
+def test_associative_projection_edits(kind, native_case, native_session, native_query):
+    """Given: Separate extrusions with a target center on a projected original curve.
+    When: Change source size and independent target radius, save and reopen.
+    Then: Both solids and the exact live construction relationship follow the edits.
+    """
+    output, command = native_case(f"associated_projection_{kind}")
+    size = ParameterIR("source_mm", LiteralIR(10), "mm")
+    radius = ParameterIR("target_mm", LiteralIR(2), "mm")
+    if kind == "circle":
+        original = SketchIR(
+            "Source",
+            Plane.XY,
+            (Circle2DIR(10),),
+            dimensions=SketchDimensionsIR(
+                (0,),
+                (SketchReferenceIR("center", 0),),
+                (
+                    SketchLengthDimensionIR(
+                        SketchReferenceIR("curve", 0), "radius", size
+                    ),
+                ),
+            ),
+        )
+        reference = SketchReferenceIR("curve", 0)
+    else:
+        contour = ContourIR(
+            tuple(
+                ContourVertexIR(point, name)
+                for point, name in zip(
+                    ((0, -10), (10, -10), (10, 10), (0, 10)),
+                    ("a", "b", "c", "d"),
+                    strict=True,
+                )
+            ),
+            tuple(LineSegmentIR(name) for name in ("bottom", "right", "top", "left")),
+        )
+        refs = tuple(SketchReferenceIR("curve", 0, i) for i in range(4))
+        original = SketchIR(
+            "Source",
+            Plane.XY,
+            (contour,),
+            dimensions=SketchDimensionsIR(
+                (0,),
+                (SketchReferenceIR("vertex", 0, 0),),
+                (
+                    SketchLengthDimensionIR(refs[0], "length", size),
+                    SketchLengthDimensionIR(refs[1], "length", 20),
+                ),
+                tuple(
+                    SketchGeometricConstraintIR(axis, (ref,))
+                    for axis, ref in zip(
+                        ("horizontal", "vertical", "horizontal", "vertical"),
+                        refs,
+                        strict=True,
+                    )
+                ),
+            ),
+        )
+        reference = refs[1]
+    source = ShapeIR(ExtrudeIR(original, 2), name="SourceBody")
+    center = SketchReferenceIR("center", 0)
+    target = SketchIR(
+        "Target",
+        Plane.XY,
+        (Circle2DIR(4, (9.5, 0.3)),),
+        projections=(SketchProjectionIR(source, reference),),
+        dimensions=SketchDimensionsIR(
+            (0,),
+            (),
+            (SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "radius", radius),),
+            (
+                SketchGeometricConstraintIR(
+                    "horizontal", (center, SketchReferenceIR("origin"))
+                ),
+                SketchGeometricConstraintIR(
+                    "point_on_curve", (center, ProjectedCurveReferenceIR(0))
+                ),
+            ),
+        ),
+    )
+    model = ModelIR((source, ShapeIR(ExtrudeIR(target, -3), name="TargetBody")))
+    path = output / "model.sc"
+
+    def check(backend, identities, value, target_radius):
+        source_id, target_id = identities
+        source_curves = _solved(backend, native_query, source_id)
+        inspected = native_query(backend, "sketch.inspect", {"sketch": target_id})
+        (own,) = _solved(backend, native_query, target_id)
+        (projected,) = [curve for curve in inspected["curves"] if curve["construction"]]
+        (link,) = inspected["links"]
+        assert link["source"] == {
+            "type": "sketch_curve",
+            "sketch": source_id,
+            "curve": source_curves[0 if kind == "circle" else 1]["id"],
+        }
+        assert not link.get("lost", False) and not link.get("frozen", False)
+        assert projected["link"] == link["id"]
+        assert projected["type"] == kind and projected["fixed"]
+        if kind == "circle":
+            assert projected["radius"] == pytest.approx(value)
+            assert projected["center_at"] == pytest.approx((0, 0), abs=1e-6)
+            source_volume = 2 * math.pi * value**2
+        else:
+            assert projected["start_at"][0] == pytest.approx(value)
+            assert projected["end_at"][0] == pytest.approx(value)
+            source_volume = 40 * value
+        assert own["center_at"] == pytest.approx((value, 0), abs=1e-6)
+        assert own["radius"] == pytest.approx(target_radius)
+        (profile,) = inspected["profiles"]
+        assert profile["curves"] == [own["id"]]
+        assert not profile.get("holes")
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"SourceBody", "TargetBody"}
+        assert all(body.closed for body in bodies.values())
+        assert bodies["SourceBody"].volume_mm3 == pytest.approx(source_volume)
+        assert bodies["TargetBody"].volume_mm3 == pytest.approx(
+            3 * math.pi * target_radius**2
+        )
+        return link["id"], projected["id"], own["id"]
+
+    with native_session(output, command) as backend:
+        executed = backend.execute(model)
+        identities = executed.created_sketches
+        assert len(identities) == 2
+        ids = check(backend, identities, 10, 2)
+        for name, value, expected in (
+            ("source_mm", 14, (14, 2)),
+            ("target_mm", 3, (14, 3)),
+        ):
+            result = native_query(
+                backend,
+                "parameters.change",
+                {"name": name, "expression": f"{value} mm"},
+            )
+            assert result["errors"] == []
+            assert check(backend, identities, *expected) == ids
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identities, 14, 3) == ids
+        for name, value, expected in (
+            ("source_mm", 10, (10, 3)),
+            ("target_mm", 2, (10, 2)),
+        ):
+            result = native_query(
+                backend,
+                "parameters.change",
+                {"name": name, "expression": f"{value} mm"},
+            )
+            assert result["errors"] == []
+            assert check(backend, identities, *expected) == ids
+
+
+@pytest.mark.verifies("VER-SKPROJ-EDIT", id="TEST-SKPROJ-CONSTRUCTION")
+def test_construction_projection_without_relation(
+    native_case, native_session, native_query
+):
+    """Given: A linked construction circle with independent target material.
+    When: Change source diameter and reopen without a consuming relation.
+    Then: The projected geometry follows the source but adds no material.
+    """
+    output, command = native_case("projection_only")
+    diameter = ParameterIR("diameter_mm", LiteralIR(10), "mm")
+    original = SketchIR("Source", Plane.XY, (Circle2DIR(diameter),))
+    source = ShapeIR(ExtrudeIR(original, 2), name="SourceBody")
+    target = SketchIR(
+        "Target",
+        Plane.XY,
+        (Circle2DIR(4, (20, 0)),),
+        projections=(SketchProjectionIR(source, SketchReferenceIR("curve", 0)),),
+    )
+    model = ModelIR((source, ShapeIR(ExtrudeIR(target, -3), name="TargetBody")))
+    path = output / "model.sc"
+
+    def check(backend, identities, radius):
+        source_id, target_id = identities
+        source_sketch = native_query(backend, "sketch.inspect", {"sketch": source_id})
+        (original_curve,) = source_sketch["curves"]
+        inspected = native_query(backend, "sketch.inspect", {"sketch": target_id})
+        (own,) = [curve for curve in inspected["curves"] if not curve["construction"]]
+        (projected,) = [curve for curve in inspected["curves"] if curve["construction"]]
+        (link,) = inspected["links"]
+        assert link["source"] == {
+            "type": "sketch_curve",
+            "sketch": source_id,
+            "curve": original_curve["id"],
+        }
+        assert not link.get("lost", False) and not link.get("frozen", False)
+        assert projected["link"] == link["id"]
+        assert projected["radius"] == pytest.approx(radius)
+        assert original_curve["radius"] == pytest.approx(radius)
+        assert own["radius"] == pytest.approx(2)
+        assert own["center_at"] == pytest.approx((20, 0))
+        (profile,) = inspected["profiles"]
+        assert profile["curves"] == [own["id"]]
+        assert not profile.get("holes")
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"SourceBody", "TargetBody"}
+        assert all(body.closed for body in bodies.values())
+        assert bodies["SourceBody"].volume_mm3 == pytest.approx(2 * math.pi * radius**2)
+        assert bodies["TargetBody"].volume_mm3 == pytest.approx(12 * math.pi)
+        return link["id"], projected["id"], own["id"]
+
+    with native_session(output, command) as backend:
+        identities = backend.execute(model).created_sketches
+        ids = check(backend, identities, 5)
+        result = native_query(
+            backend,
+            "parameters.change",
+            {"name": "diameter_mm", "expression": "14 mm"},
+        )
+        assert result["errors"] == []
+        assert check(backend, identities, 7) == ids
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        assert check(backend, identities, 7) == ids
