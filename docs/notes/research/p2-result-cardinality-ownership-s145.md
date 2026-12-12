@@ -394,3 +394,86 @@ and do not use a generated name template as an authored identity.
 Reuse existing pattern grid/suppression mapping where applicable; keep
 feature spans separate from body member selection. A stable member
 selector and its missing-member policy remain a public review decision.
+
+
+## 12. P3 first checkpoint review after Desktop compatibility
+
+Current DEV `d6600a67f06ce5aa3d048325ffa9e60241391fc2`; software
+evidence at `ddf39ffbc533d4d5cf8a1aff35ed95e0ce7fe17b` (Change 0420).
+#963 is closed after the real Windows/Linux Bracket and saved-edit
+checks. #989 is separate; preserve its current behavior until review.
+No P3 milestone number or new public behavior is approved here.
+
+Proposed first checkpoint: **Planned result and operand semantics**.
+This is a small internal contract, not a new public BodyGroup or
+a second body ledger. Make the current plan's distinctions between
+single material result, terminal body set, and no surviving result
+explicit at the existing planner boundary. A generic Boolean's
+current response permits a varying material result; do not constrain
+that behavior in this internal checkpoint. Do not equate an omitted
+dependency with a removal result.
+
+Keep count/selected-text-region checks at the current SolidCraft
+response boundary; no precomputed count may replace an observed
+region count. Keep the existing owner-local BodyExecution tuples
+and existing one-body binding. A pattern with count one, and text
+with one selected region, remain semantically terminal even if
+the observed tuple has length one. Preserve all existing diagnostics,
+serialized IR, commands, feature spans, placement, nonconsuming
+support and projection references, and owner/presentation behavior.
+No new set-consuming caller or public selector is required for this
+checkpoint. Add a complete-set binding only in a subsequent reviewed
+operation that needs it, rather than adding an unused registry now.
+
+Acceptance review:
+- Source-only tests compare the planned result role for a primitive,
+  ordinary extrusion, independent text, independent body pattern
+  (one and three), applied feature pattern, body copy/mirror,
+  removal and generic Combine.
+- Scalar dependency on a terminal result still refuses at planning,
+  including the one-member case; the existing presentation and
+  cross-owner restrictions still apply. The plan does not infer a
+  result role from a runtime handle or from a feature-span count.
+- Existing pure response and ledger tests retain exact malformed,
+  consumed, owner and surviving-root cases. Verify new assertions
+  without changing existing acceptance criteria or response domains.
+- Public signatures, serialized IR, command sequences, current
+  examples and existing SolidCraft geometry remain unchanged.
+  Full current-step checks after implementation; no additional
+  CAD witness unless a changed execution path actually needs one.
+
+Separate consumer checkpoint #483:
+The direct experiment in draft #995, run 49025642770, proves static
+Combine tool membership is insufficient for editable count growth.
+With three original-inclusive cylinders, join/cut, fixed-count pitch
+and height edits, shrink 3 to 2 and restore all passed. Growing 3 to 4
+left a separate fourth body, kept the three-station receiver volume,
+returned no parameter error and preserved the wrong result on reopen.
+The nominal joined receiver volume is 12263.893782901545 mm³; nominal
+cut receiver is 11924.601776313848 mm³. Neither changed at count four.
+
+An internal applied-feature repeat is a candidate alternative only
+where its material behavior is demonstrably equivalent to the
+ordinary shape composition. Test the same plate and original seed
+through count growth, shrink, count one, pitch, height and reopen
+with the existing applied repeat. Then review the actual shell-floor
+annular extrusion and compare saved wall edits. Preserve the authored
+ordinary Boolean and terminal pattern as distinct public intents;
+do not expose an extra required feature selector. Before using this
+lowering, require a single unshared seed and receiver in one owner,
+unchanged placement/frame, one exact eligible applied feature, no
+independent use of the tool set and no unsupported naming,
+presentation, selection or suppression semantics. Do not infer
+arbitrary body-set composition from this bounded equivalence.
+Check invalid/disjoint stations separately; successful count
+growth with all stations inside the plate is not proof of disjoint
+join behavior. This is a research/design alternative, not approval
+to implement it or to replace an already accepted public contract.
+
+The direct contour draft candidate #990/#991 is also independent of
+the result contract: seven focused SolidCraft cases passed including
+the two applied linear cut/join repeats, plus 1713 unit cases. It
+requires the reviewed API/specification update, complete current-head
+checks and integration sequencing before becoming DEV behavior.
+The consumer's tapered profile is a normal offset, not a loft
+with independent end-section scaling.
