@@ -74,3 +74,48 @@ Production comparison: pinned SCPF stable bd9f4a4749c72be115eec78637ebf75667770c
 has public feature pattern selection; the proposed logical multi-command
 span selection is a CBPF extension, not a production parity claim.
 Existing signatures and wire formats remain unchanged. No model migration.
+
+## Additional executable target examples
+
+A dependent additive group can be authored with ordinary operations:
+
+```python
+from cbpf import Box, Cylinder, Plane
+
+plate = Box(120, 100, 10)
+boss = Cylinder(d=12, h=6).move(x=20, y=15, z=7)
+raised = plate + boss
+cutter = Cylinder(d=4, h=30).move(x=20, y=15)
+drilled = raised - cutter
+finished = drilled.chamfer(0.5, edges=[(22, 15, 10)])
+model = finished.mirror(Plane.YZ, source=[boss, cutter, finished])
+```
+
+The two raised annuli are centered at (±20,15). The plate extends
+from z=-5 to z=5, each boss reaches z=10 (five mm protrusion), and
+each radius-2 bore extends through the complete 15 mm thickness.
+Both upper bore rims have a 0.5 mm chamfer. The outside plate and
+lower rims are unchanged. Independent volume:
+`120000 + 2*pi*(36*5 - 4*15 - 0.5**2*(2+0.5/3))`.
+This is a target, not a measured S143 result.
+
+| Case | Expected logical/physical membership |
+| --- | --- |
+| Composite cut alone | one logical source; two observed cut commands |
+| Composite cut + modifier, reversed source order | two logical sources; cut A, cut B, modifier |
+| Composite cut group linear | original pair and one translated pair; only A upper rims modified |
+| Composite cut group rectangular | exact grid of pairs; complete group repeated |
+| Composite cut group circular | both cut centers rotated together, modifier on A |
+| Composite cut group path | both cut centers translated along the authored path |
+| Composite cut group mirror | centers above, one receiver |
+| Additive join + cut + modifier rectangular | each complete raised annulus and drilled rim repeated in order |
+| Additive join + cut + modifier mirror | two independent expected raised annuli on one plate |
+| Duplicate alias in group | refuse before any new authored root |
+| Overlapping physical span or foreign history | refuse before issuing the repeat |
+| Saved dimensional edit | all members follow source dimensions; independent volume/topology |
+
+The first implementation should reuse the existing composed-cut lowering
+and `resolve_feature_spans`; remove only the group-width restriction
+for spans already proven to be ordered target-bound operations. Avoid
+extending arbitrary boolean/tool types. Confirm additive eligibility
+separately instead of removing the immediate-join guard globally.
