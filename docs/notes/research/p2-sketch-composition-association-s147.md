@@ -194,3 +194,33 @@ source address only in the approved S152 scope.
 
 No dependent software, public syntax, topology repair or alternate
 projection framework is authorized by this preparation.
+
+
+## S153 follow-up — integrated verification without duplicated ownership
+
+S148/S149 already have measured line, circle, directed arc, rectangle
+and point-alignment witnesses with saved edits. S150 will add the crown
+and connected tangent witnesses. S153 should not repeat every primitive
+or all controlled response permutations. Use the existing independent
+test layers for their own obligations and add only integrated interaction
+cases that are not established by isolated tests.
+
+| Integration case | Independent expectation |
+| --- | --- |
+| Related closed profile, radius and tangent plus extrude | Compare exact endpoints, tangency, one closed body and analytic rounded-end area times depth. |
+| Stepped related XZ crown plus revolve | Independent stem/cylinder/spherical-cap volume, exact axis and height; edit size/height combination and reopen. |
+| Related circular source with a supported disjoint linear pattern | With three R5 copies and depth4, volume 300π; at R7, 588π. Spacing must keep profiles disjoint. Verify source and generated member identities and count. |
+| Related original plus a supported mirror | Compare source/copy membership separately; ensure no doubled original. Measure symmetric world positions and unchanged radius. |
+| Related placed profile and supported associative projection | Check local coordinate relation and world frame after upstream edit. Confirm projected construction curves do not contribute material. |
+| Refused incompatible owner or unsupported generated reference | No accepted substituted geometry or stale association. |
+
+Pattern and mirror examples are conditional on S151 support; association
+is conditional on S152 support. The test corpus must not force implementation
+of a new behavior solely because a conceptual witness was listed.
+For pattern and mirror use exact source versus generated membership rather
+than inferring it from a total volume or count alone.
+
+Require source-identity traceability, independent expected results and
+save/edit/reopen evidence. Separate pure IR and controlled command checks
+from measured backend integration. Do not make actual catalog migration
+or a consumer-specific helper an acceptance criterion.
