@@ -1,17 +1,19 @@
-# Step0149 — Sketch geometric constraints (Draft)
+# Step0150 — Sketch arc construction (Draft)
 
-[Change 0415](changes/0415-sketch-geometric-constraints.md), #947 and #957.
-S148 permanent primary and exact archive verified.
+[Change 0416](changes/0416-sketch-arc-construction.md), #947 and #957.
+S149 permanent primary and exact archive verified.
 
 ## Design
 
-Extend the existing internal sketch relation contract with typed geometric
-operands and exact observed reference binding. Preserve old serialization,
-coordinate-driven sketches and the public API. Qualify explicit constraint
-creation; point merge replies remain outside the first implementation.
+Add positive point-coordinate dimensions to the existing related-sketch
+contract and verify actual point identity and local position after solve.
+Use the same owner and command route. Qualify the connected stepped crown
+with independent sizes, center alignment and revolution; then qualify
+bounded tangent and point-on-curve relationships. Public syntax, arbitrary
+signed coordinates and generated members remain outside this slice.
 
 ## Verification
 
-Direct neutral IR, controlled command and response tests, and measured
-closed and open sketch geometry with parameter changes and reopen.
+Direct neutral IR, controlled exact command and point-observation tests,
+and measured mixed coordinate/arc sketches with saved edits.
 Execution evidence pending.

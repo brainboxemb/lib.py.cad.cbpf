@@ -30,6 +30,7 @@ from cbpf.backend.solidcraft.sketch_dimensions import (
     bind_seed_topology,
     observe_arc_order,
     verify_constraint,
+    verify_coordinate_positions,
     verify_dimension,
 )
 from cbpf.backend.solidcraft.text import observe_text, text_regions
@@ -290,6 +291,10 @@ class SketchExecutor:
                 or inspected.get("failing") != []
             ):
                 raise invalid_response("Related sketch must be fully constrained.")
+            if sketch.dimensions is not None:
+                verify_coordinate_positions(
+                    sketch.dimensions.dimensions, dimensions, inspected
+                )
             if datum is not None:
                 datum.validate_frame(inspected.get("plane"))
             if verify_curves:

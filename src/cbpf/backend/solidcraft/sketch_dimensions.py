@@ -11,6 +11,7 @@ from cbpf.backend.solidcraft.commands.sketch import (
     SketchEntityCommand,
     SketchFixPointsCommand,
     SketchPairConstraintCommand,
+    SketchPointCoordinateCommand,
     SketchPolylineCommand,
 )
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
@@ -18,9 +19,16 @@ from cbpf.ir.primitives2d.contour import ContourIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.sketch import SketchIR
-from cbpf.ir.sketch_dimensions import SketchAngleDimensionIR, SketchDimensionIR
+from cbpf.ir.sketch_dimensions import (
+    SketchAngleDimensionIR,
+    SketchCoordinateDimensionIR,
+    SketchDimensionIR,
+)
 from cbpf.ir.sketch_reference import SketchReferenceIR, resolve_sketch_reference
 from cbpf.shared.diagnostics import ForgeError
+
+
+BoundDimensionCommand = SketchDimensionCommand | SketchPointCoordinateCommand
 
 
 def bind_seed_topology(
@@ -75,7 +83,7 @@ def bind_dimensions(
     sketch: SketchIR,
     boundaries: list[list[str]],
     reversed_arcs: set[str] | None = None,
-) -> tuple[SketchFixPointsCommand, tuple[SketchDimensionCommand, ...]]:
+) -> tuple[SketchFixPointsCommand, tuple[BoundDimensionCommand, ...]]:
     """Bind the existing boundary order, never guessed engine identifiers."""
     relations = sketch.dimensions
     if relations is None:
@@ -105,15 +113,29 @@ def bind_dimensions(
     return (
         SketchFixPointsCommand(anchors),
         tuple(
-            SketchDimensionCommand(
-                _bind(sketch, dimension.target, boundaries, reversed_arcs),
-                dimension.kind,
-                native_scalar(
-                    dimension.value,
-                    "deg" if isinstance(dimension, SketchAngleDimensionIR) else "mm",
-                ),
-            )
+            _bind_dimension(sketch, dimension, boundaries, reversed_arcs)
             for dimension in relations.dimensions
+        ),
+    )
+
+
+def _bind_dimension(
+    sketch: SketchIR,
+    dimension: SketchDimensionIR,
+    boundaries: list[list[str]],
+    reversed_arcs: set[str],
+) -> BoundDimensionCommand:
+    target = _bind(sketch, dimension.target, boundaries, reversed_arcs)
+    if isinstance(dimension, SketchCoordinateDimensionIR):
+        return SketchPointCoordinateCommand(
+            target, dimension.axis, native_scalar(dimension.value, "mm")
+        )
+    return SketchDimensionCommand(
+        target,
+        dimension.kind,
+        native_scalar(
+            dimension.value,
+            "deg" if isinstance(dimension, SketchAngleDimensionIR) else "mm",
         ),
     )
 
@@ -178,7 +200,7 @@ def verify_constraint(result: dict[str, Any]) -> str:
 
 def verify_dimension(
     dimension: SketchDimensionIR,
-    command: SketchDimensionCommand,
+    command: BoundDimensionCommand,
     result: dict[str, Any],
 ) -> str:
     """Require a solved driving value, unit, kind and preserved expression."""
@@ -189,6 +211,7 @@ def verify_dimension(
         "diameter": "DiameterDimension",
         "angle": "AngularDimension",
         "sweep": "AngularDimension",
+        "coordinate": "LinearDimension",
     }[dimension.kind]
     name = result.get("param")
     expression = result.get("expression")
@@ -218,6 +241,62 @@ def verify_dimension(
     ):
         raise _invalid("Driving dimension expression was not preserved.")
     return name
+
+
+def verify_coordinate_positions(
+    dimensions: tuple[SketchDimensionIR, ...],
+    commands: tuple[BoundDimensionCommand, ...],
+    inspected: dict[str, Any],
+) -> None:
+    """Require the actual solved local point side, not just a distance magnitude."""
+    for dimension, command in zip(dimensions, commands, strict=True):
+        if not isinstance(dimension, SketchCoordinateDimensionIR):
+            continue
+        if not isinstance(command, SketchPointCoordinateCommand):
+            raise _invalid("Missing bound point coordinate command.")
+        point = _observed_point(command.point, inspected)
+        axis = 0 if dimension.axis == "x" else 1
+        if not math.isclose(
+            point[axis], scalar_value(dimension.value), rel_tol=0, abs_tol=1e-6
+        ):
+            raise _invalid("Solved point coordinate differs from authored value.")
+
+
+def _observed_point(alias: str, inspected: dict[str, Any]) -> tuple[float, float]:
+    curve_id, _, member = alias.rpartition(".")
+    curves = inspected.get("curves")
+    points = inspected.get("points")
+    if (
+        member not in ("start", "end", "center")
+        or not curve_id
+        or not isinstance(curves, list)
+        or not isinstance(points, list)
+    ):
+        raise _invalid("Missing observed coordinate point inventory.")
+    matches = [
+        item for item in curves if isinstance(item, dict) and item.get("id") == curve_id
+    ]
+    if len(matches) != 1:
+        raise _invalid("Missing or ambiguous coordinate curve identity.")
+    point_id = matches[0].get(member)
+    if not isinstance(point_id, str) or not point_id:
+        raise _invalid("Missing coordinate member point identity.")
+    actual = [
+        item for item in points if isinstance(item, dict) and item.get("id") == point_id
+    ]
+    if len(actual) != 1:
+        raise _invalid("Missing or ambiguous coordinate point identity.")
+    at = actual[0].get("at")
+    if (
+        not isinstance(at, (list, tuple))
+        or len(at) != 2
+        or any(
+            type(value) not in (int, float) or not math.isfinite(value) for value in at
+        )
+        or not _same_point(matches[0].get(f"{member}_at"), (at[0], at[1]))
+    ):
+        raise _invalid("Invalid observed coordinate point geometry.")
+    return float(at[0]), float(at[1])
 
 
 def _same_point(actual: object, expected: tuple[float | str, float | str]) -> bool:

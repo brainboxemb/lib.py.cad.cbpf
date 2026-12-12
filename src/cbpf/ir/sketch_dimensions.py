@@ -71,7 +71,40 @@ class SketchAngleDimensionIR:
         }
 
 
-SketchDimensionIR = SketchLengthDimensionIR | SketchAngleDimensionIR
+@dataclass(frozen=True)
+class SketchCoordinateDimensionIR:
+    """One driving positive local coordinate of an authored vertex."""
+
+    target: SketchReferenceIR
+    axis: Literal["x", "y"]
+    value: ScalarValue = field(metadata={"unit_role": "mm"})
+    kind: Literal["coordinate"] = field(default="coordinate", init=False)
+
+    def __post_init__(self) -> None:
+        """Require an original vertex, an explicit axis and a positive value."""
+        if (
+            not isinstance(self.target, SketchReferenceIR)
+            or self.target.kind != "vertex"
+        ):
+            raise _invalid("A driving coordinate requires an authored vertex.")
+        if self.axis not in ("x", "y"):
+            raise _invalid("Expected local X or Y coordinate axis.")
+        if _number(self.value) <= 0:
+            raise _invalid("A driving coordinate must be positive in this scope.")
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the explicit coordinate component and driving expression."""
+        return {
+            "kind": self.kind,
+            "target": self.target.to_dict(),
+            "axis": self.axis,
+            "value": dimension_dict(self.value),
+        }
+
+
+SketchDimensionIR = (
+    SketchLengthDimensionIR | SketchAngleDimensionIR | SketchCoordinateDimensionIR
+)
 
 
 @dataclass(frozen=True)
@@ -213,6 +246,12 @@ class SketchDimensionsIR:
         seen: set[tuple[SketchReferenceIR, str]] = set()
         for dimension in self.dimensions:
             source = resolve_sketch_reference(sketch, dimension.target)
+            if isinstance(dimension, SketchCoordinateDimensionIR):
+                coordinate_key = (dimension.target, f"coordinate_{dimension.axis}")
+                if coordinate_key in seen:
+                    raise _invalid("Duplicate driving point coordinate.")
+                seen.add(coordinate_key)
+                continue
             member = dimension.target.member
             curve: object
             if isinstance(source, (ContourIR, OpenChainIR)) and member is not None:

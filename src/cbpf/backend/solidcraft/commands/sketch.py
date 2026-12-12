@@ -625,6 +625,29 @@ class SketchDimensionCommand(Command):
 
 
 @dataclass(frozen=True)
+class SketchPointCoordinateCommand(Command):
+    """Apply one explicit local coordinate relative to the sketch origin."""
+
+    point: str
+    axis: str
+    value: float | str
+
+    def to_dict(self) -> dict[str, object]:
+        """Use an explicit axis and exact point alias without scaling."""
+        if self.axis not in ("x", "y"):
+            raise ValueError("Expected local X or Y coordinate axis.")
+        return {
+            "command": "sketch.dimension",
+            "params": {
+                "entities": ["origin", self.point],
+                "type": "horizontal" if self.axis == "x" else "vertical",
+                "value": self.value,
+                "scale_sketch": False,
+            },
+        }
+
+
+@dataclass(frozen=True)
 class SketchFinishCommand(Command):
     """Finish the active sketch without making a solid."""
 
