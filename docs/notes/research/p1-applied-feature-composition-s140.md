@@ -213,7 +213,8 @@ link in section 7; each step adopts only its own contract cases.
 | S142 | Direct feature mirror of a cut or supported cut/modifier group | Same body; selected originals retained; named and exact source groups; ordinary body mirror unchanged. Focused stub/command and CAD witnesses. |
 | S143 | Recursive applied pattern and mirror composition | Explicit copies-only versus seed-plus-copies; all four pattern modes where valid; eight-hole example, parameter edits and reopen. |
 | S144 | Multi-command feature spans and supported additive groups | Ordered composed cutter and dependent join/cut/modifier groups; exact owner and response; no fallback geometry. |
-| S145 | Existing integrated consumer-verification scope | Simple MFT slot rim and feature group, Flex Bench Dog and existing regressions, with independent measured acceptance; catalog integration separate. |
+| S145 | Named direct face-attached cut rim | One-slot and repeated eight-slot chamfer/fillet witnesses; exact generated-edge selection and independent saved geometry. |
+| S146 (proposed) | Integrated consumer verification | Diagonal Simple MFT composition, Flex Bench Dog and existing regressions; catalog integration separate. |
 
 S141 is deliberately a small internal checkpoint; S142 is the first new
 public feature. Reassess the exact scope of S144 after S143 evidence; retain
@@ -340,3 +341,80 @@ tests for the exact contract changed; retain unrelated rejection
 assertions. No second registry or new public class is needed for
 recursive selection. Implementation remains deferred until S142's
 permanent evidence and archive are verified.
+
+## Reconciliation after S144 — 2026-12-12
+
+The initial 20-case draft is a design input, not a second active test
+module. Reconcile it against the actual accepted test functions rather
+than adding duplicate tests. The four previous permanent primary and
+archive jobs were checked directly on GitHub Actions:
+
+| Step | Accepted source | Permanent run | Primary / archive |
+| --- | --- | --- | --- |
+| S141 | `3d7975a7e50ab44f08b933ff93a07339d77d058c` | [48966125455](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48966125455) | success / success |
+| S142 | `c3069116efabf775656c49ed687dda9a4aaa698b` | [48968965141](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48968965141) | success / success |
+| S143 | `e954c092c76a773eaeb53037d6fe99e57e34972b` | [48971424922](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48971424922) | success / success |
+| S144 | `c42ce8f2511f1aede7ba1f2fbddbf3a4b3e641ab` | [48974374287](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48974374287) | success / success |
+
+The paths below are relative to accepted S144, not to this research
+branch. The mapping establishes coverage of the proposed frontend
+examples, not a new execution of the original draft module.
+
+| Draft cases | Actual accepted test function (under tests/unit/frontend/) | Coverage |
+| --- | --- | --- |
+| 01–04 | `test_generic_pattern_source.py::test_grouped_sources_keep_exact_timeline_order` | All four modes; both selection orders. |
+| 05–08 | `test_recursive_feature_composition.py::test_recursive_pattern_selects_exact_repeat` | All four modes, prior pattern or mirror. |
+| 09 | `test_applied_feature_mirror.py::test_direct_mirror_preserves_exact_operation_group` | Fillet/chamfer, both selection orders. |
+| 10–12 | `test_recursive_feature_composition.py::test_recursive_mirror_membership_is_explicit` | Prior pattern/mirror, copies only or original plus copies. |
+| 13 | `test_recursive_feature_composition.py::test_recursive_pattern_selects_exact_repeat` | Pattern of mirror. |
+| 14 | `test_recursive_feature_composition.py::test_eight_hole_example_keeps_one_root` | Explicit operation references, one authored root. |
+| 15 | `test_applied_feature_mirror.py::test_direct_mirror_selects_one_exact_earlier_cut` | Operand, result and named selector. |
+| 16 | `test_applied_feature_mirror.py::test_whole_body_mirror_retains_boundary_and_legacy_serialization` | Existing body mirror contract. |
+| 17–19 | `test_applied_feature_mirror.py::test_invalid_mirror_selection_preserves_roots` and `test_generic_pattern_source.py::test_invalid_group_rejected_before_registration` | Invalid selections, unchanged authored roots. |
+| 20 | `test_applied_feature_mirror.py::test_foreign_mirror_source_preserves_roots` and `test_recursive_feature_composition.py::test_foreign_repeat_is_rejected_before_registration` | Reject foreign owner before registration. |
+
+Direct IR tests are in `tests/unit/ir/test_receiver_history.py` and
+`test_feature_mirror_ir.py`. S144's permanent log (job 150632283417)
+reports the following verification identities passing:
+
+| Verification | Concrete passing cases | Layer |
+| --- | ---: | --- |
+| TEST-FMIRROR-SOURCE | 4 | Source |
+| TEST-FMIRROR-NAMED | 3 | Source |
+| TEST-FMIRROR-INVALID | 4 | Source |
+| TEST-FMIRROR-IR | 2 | Source |
+| TEST-FMIRROR-IR-INVALID | 7 | Source |
+| TEST-FMIRROR-RESPONSE | 6 | Controlled response |
+| TEST-FMIRROR-GEOMETRY | 2 | SolidCraft |
+| TEST-SOLPAT-RECURSIVE-IR | 8 | Source |
+| TEST-SOLPAT-RECURSIVE-MEMBERS | 4 | Source |
+| TEST-SOLPAT-RECURSIVE-PLAN | 4 | Plan |
+| TEST-SOLPAT-RECURSIVE-RESPONSE | 6 | Controlled response |
+| TEST-SOLPAT-RECURSIVE-GEOMETRY | 9 | SolidCraft |
+| TEST-SOLPAT-RECURSIVE-EMPTY | 4 | SolidCraft |
+| TEST-SOLPAT-SPAN-PLAN | 10 | Plan |
+| TEST-SOLPAT-ADDITIVE-GROUP-PLAN | 2 | Plan |
+| TEST-SOLPAT-SPAN-RESPONSE | 4 | Controlled response |
+| TEST-SOLPAT-SPAN-GEOMETRY | 5 | SolidCraft |
+| TEST-SOLPAT-ADDITIVE-GROUP-GEOMETRY | 2 | SolidCraft |
+
+These are concrete cases of marked verification identities, not an
+aggregate count of all new tests or a claim that every SolidCraft
+operation is supported. The measured tests use direct IR in the backend
+integration layer and existing public examples in the Forge integration
+layer; response-only checks do not prove CAD geometry.
+
+S145 candidate `3670a40eaf77e3e804d9cf3d1e04703c698f305f` adds
+named cut-rim intent, plan, controlled topology and four real geometry
+cases (chamfer/fillet × one/eight slots). Focused run
+[48976697877](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48976697877)
+passed; full Ready run 48980898008 is the separate acceptance gate.
+No assertion about permanent S145 support is made here.
+
+The remaining S146 preparation is in
+[s145-consumer-verification-draft.md](s145-consumer-verification-draft.md).
+In particular, the diagonal Simple MFT composition after the existing
+revolved hole pattern in a component is not established by the
+axis-aligned S145 witnesses. Do not equate P1 completion with general
+multi-body, arbitrary extent, all additive families or all owner
+relationships. These remain separately scoped in P2–P5.
