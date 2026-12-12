@@ -69,26 +69,6 @@ def observe_arc_order(
     return reverse
 
 
-def _same_point(actual: object, expected: tuple[float | str, float | str]) -> bool:
-    return (
-        isinstance(actual, (list, tuple))
-        and len(actual) == 2
-        and all(
-            isinstance(a, (int, float))
-            and not isinstance(a, bool)
-            and isinstance(b, (int, float))
-            and math.isclose(a, b, rel_tol=0, abs_tol=1e-6)
-            for a, b in zip(actual, expected, strict=True)
-        )
-    )
-
-
-def _endpoint(curve: str, role: str, reversed_arcs: set[str]) -> str:
-    if curve in reversed_arcs:
-        role = "end" if role == "start" else "start"
-    return f"{curve}.{role}"
-
-
 def bind_dimensions(
     sketch: SketchIR,
     boundaries: list[list[str]],
@@ -178,6 +158,26 @@ def verify_dimension(
     ):
         raise _invalid("Driving dimension expression was not preserved.")
     return name
+
+
+def _same_point(actual: object, expected: tuple[float | str, float | str]) -> bool:
+    return (
+        isinstance(actual, (list, tuple))
+        and len(actual) == 2
+        and all(
+            isinstance(a, (int, float))
+            and not isinstance(a, bool)
+            and isinstance(b, (int, float))
+            and math.isclose(a, b, rel_tol=0, abs_tol=1e-6)
+            for a, b in zip(actual, expected, strict=True)
+        )
+    )
+
+
+def _endpoint(curve: str, role: str, reversed_arcs: set[str]) -> str:
+    if curve in reversed_arcs:
+        role = "end" if role == "start" else "start"
+    return f"{curve}.{role}"
 
 
 def _bind(
