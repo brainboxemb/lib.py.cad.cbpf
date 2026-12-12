@@ -874,3 +874,113 @@ authoring review from internal verification: #957 is not resolved
 for model authors solely by successful neutral-IR witnesses.
 Do not start P3 implementation or reserve another step from this
 design preparation.
+
+
+## Public authoring review — separate decision after internal verification
+
+P2's internal solver work must not be reported as a complete model
+authoring feature. At S152 there is no public call to construct
+`SketchDimensionsIR`, geometric constraints or projected references.
+Issue #957 therefore remains a consumer blocker even when S153 passes.
+
+The pinned production SCPF revision
+`bd9f4a4749c72be115eec78637ebf75667770cb1`, in
+`cadlib/src/scpf/frontend/sketch.py`, already uses `Sketch.segment(profile,
+index)`, `Sketch.horizontal(segment)`, `Sketch.vertical(segment)`
+and `Sketch.length(segment, value)`. Its segment handle retains the
+exact sketch, profile and index and refuses a foreign profile or
+inactive scope. Its initial contract supports straight Polygon2D
+members, not a general arc radius or projection. SCPF's
+`SketchRelationsIR` has an authored point/line graph and coordinate
+dimensions. The CBPF related arc and projected curve contracts
+are extensions, not just spelling parity. Preserve the existing
+CBPF `Path2D`, `Sketch` and coordinate-driven model semantics.
+
+The existing CBPF `Contour2D.segments` and `vertices` return
+theoretical immutable contour references for named boundary selection.
+They are not active-sketch solver handles. In particular a filleted
+theoretical vertex is not an actual solver point; moving an entity
+replaces its immutable value in the owner slot. Reuse the production
+owner-scoped handle concept and CBPF's existing authored-member names
+instead of converting these existing properties into mutable handles
+or using geometric equality.
+
+### Proposed review example (not an implemented API)
+
+One possible small public surface is an explicit related-sketch mode
+and owner-local member accessors. Use ordinary dimension and relation
+methods, modeled on the pinned production calls; do not make a
+radius-specific path constructor for the crown. Example spelling for
+discussion only:
+
+~~~python
+with Sketch(name="Crown", plane=Plane.XZ, related=True) as sketch:
+    profile = Path2D([
+        Start(0, 0),
+        LineTo(14, 0, name="bottom"),
+        LineTo(14, 17, name="stem"),
+        LineTo(22, 17, name="shoulder"),
+        LineTo(22, 33, name="wall"),
+        ArcTo(through=(11, 34.5), end=(0, 35), name="crown"),
+        Close(name="axis"),
+    ])
+    bottom = sketch.segment(profile, "bottom")
+    stem = sketch.segment(profile, "stem")
+    shoulder = sketch.segment(profile, "shoulder")
+    wall = sketch.segment(profile, "wall")
+    crown = sketch.segment(profile, "crown")
+    axis = sketch.segment(profile, "axis")
+    sketch.coincident(sketch.start(bottom), sketch.origin)
+    sketch.horizontal(bottom)
+    sketch.vertical(stem)
+    sketch.horizontal(shoulder)
+    sketch.vertical(wall)
+    sketch.vertical(axis)
+    sketch.vertical(sketch.center(crown), sketch.origin)
+    sketch.length(bottom, stem_radius_mm)
+    sketch.coordinate(sketch.end(wall), "x", head_radius_mm)
+    sketch.length(wall, rim_height_mm)
+    sketch.length(axis, overall_height_mm)
+    sketch.radius(crown, crown_radius_mm)
+
+body = sketch.revolve(axis=Axis.Z)
+~~~
+
+The numeric Path2D coordinates in this example are initial solver
+positions, not measured dimensions. The five driving parameters
+are ordinary declared model parameters; the radius, center alignment
+and other relations determine the exact solved endpoint. The example
+does not work with the current public CBPF API. Even the proposed
+`Sketch.revolve` call must match the existing axis signature in a
+final change review, not assume a new signature.
+
+Alternative: an explicit `sketch.seed(profile)` call instead of
+a sketch-wide mode. This can later distinguish fixed and free sources
+but the current neutral validator requires every initial source to be
+an explicit numeric seed. It must not imply mixed fixed/free behavior
+that is not supported. Prefer an explicit mode for the first bounded
+review; retain existing coordinate-driven default behavior and no
+automatic conversion when a dimension method is called.
+
+Before approval, decide exact method signatures (including origin
+and curve point names, how axes and positive coordinate dimensions
+are supplied), explicit seed declaration, validation timing and
+profile extraction behavior. Use existing active-scope owner/index
+validation. Freeze one immutable relation set only on successful
+context exit. Whole-sketch extrusion/revolution retain relations;
+detached Shape2D extrusion from related sketches must not silently
+drop them. Refuse unreviewed transforms, copies/patterns, ambiguous
+or foreign references, symbolic seeds and unqualified projected
+operands rather than infer support. No change to public defaults,
+existing coordinate-driven examples or the older theoretical boundary
+references.
+
+Proposed acceptance: one public-chain equivalent of the already
+measured S150 crown; independent exact public-to-neutral reference
+and parameter tests; existing SCPF straight segment/horizontal/
+vertical/length usage compared explicitly; closed profile extrusion
+and saved edits; stable old serialization and diagnostics; negative
+tests for detached or foreign inputs. Public API documentation and
+executable examples are required before claiming that model designers
+can use the feature. This is design preparation only; no new
+numbered step or API spelling is approved here.
