@@ -1767,6 +1767,7 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/commands/command.py": {"abc", "dataclasses", "__future__"},
         "backend/solidcraft/sketch_dimensions.py": {
+            "dataclasses",
             "math",
             "typing",
             "cbpf.backend.solidcraft.commands.sketch",
