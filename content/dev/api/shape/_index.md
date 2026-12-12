@@ -30,7 +30,7 @@ See [primitives](../primitives3d/) for constructors.
 | [align](../transformations/#transformations-align) | `shape.align(target, child)` | Translate a body until two parallel reference planes coincide. |
 | [at](../transformations/#transformations-at) | `shape.at(x=0, y=0, z=0, *, anchor=None)` | Position a body at absolute coordinates. |
 | [attach](../transformations/#transformations-attach) | `shape.attach(target, child)` | Position and orient a body using two named references. |
-| [mirror](../transformations/#transformations-mirror) | `shape.mirror(plane)` | Reflect a body across a plane. |
+| [mirror](../transformations/#transformations-mirror) | `shape.mirror(plane, *, source=None, feature=None)` | Reflect a body or selected applied features across a plane. |
 | [move](../transformations/#transformations-move) | `shape.move(x=0, y=0, z=0)` | Translate a body by relative XYZ distances. |
 | [on](../transformations/#transformations-on) | `shape.on(target, *, x=0, y=0)` | Place the bottom of a body on a target reference. |
 | [rotate](../transformations/#transformations-rotate) | `shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)` | Rotate a body about its local origin. |

@@ -3,9 +3,9 @@
 Status: accepted architecture, maintainer 2026-12-04; Change 0190
 reorganizes source ownership, not the relation semantics. The original T02
 design and pilot reviews are retained in
-[historical design](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/history/design/test-traceability-t02.md).
+[historical design](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/history/design/test-traceability-t02.md).
 Live work packages and status belong in issue #374 and the
-[workstream plan](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/notes/planning/test-infrastructure-program.md).
+[workstream plan](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/notes/planning/test-infrastructure-program.md).
 
 ## Authorities and relationships
 
@@ -51,7 +51,7 @@ in root api/. No VER declarations or copied API contracts belong there.
 | Concrete case | Exact pytest node ID | Collected test inventory and JUnit |
 | Outcome | Source SHA, run, scope, case | Observed qualification artifacts |
 
-The [initial repository requirements](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/notes/archive/repository-requirements.md)
+The [initial repository requirements](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/notes/archive/repository-requirements.md)
 are historical development context, not a current product contract. Do not
 add REQ or refines links to current specifications. Keep historical input
 and published evidence readable without changing old snapshots.
@@ -64,8 +64,8 @@ closure remains unknown.
 
 ## Authoring and evidence
 
-Use the [verification authoring guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/verification/authoring.md) and
-[test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/architecture/testing.md). Describe independent acceptance criteria
+Use the [verification authoring guide](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/verification/authoring.md) and
+[test architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/architecture/testing.md). Describe independent acceptance criteria
 before implementation. Test code owns the concrete parameters and assertions.
 A function marker applies to all parameterized cases; do not mark a mixed
 matrix as though every case verifies a narrower obligation. Retain the scoped
@@ -85,10 +85,10 @@ do not add a manually maintained duplicate registry.
 
 | Link | Existing source and identity |
 | --- | --- |
-| Required rectangular solid | [SPEC-BOX-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/specifications/primitives3d/box.yml) |
-| Public construction | [Box API](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/api/modeling/primitives3d/box.yml) |
-| Geometric acceptance | [VER-BOX-NATIVE-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/verification/primitives3d/box.yml): one closed body, volume 24000 mm³, bounds, six face centers/normals/areas |
-| Test declaration | [TEST-BOX-NATIVE-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/tests/integration/backend/solidcraft/test_adapter_box.py), the explicit marker on `test_adapter_box_geometry` |
+| Required rectangular solid | [SPEC-BOX-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/specifications/primitives3d/box.yml) |
+| Public construction | [Box API](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/api/modeling/primitives3d/box.yml) |
+| Geometric acceptance | [VER-BOX-NATIVE-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/verification/primitives3d/box.yml): one closed body, volume 24000 mm³, bounds, six face centers/normals/areas |
+| Test declaration | [TEST-BOX-NATIVE-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/tests/integration/backend/solidcraft/test_adapter_box.py), the explicit marker on `test_adapter_box_geometry` |
 | Concrete case | `tests/integration/backend/solidcraft/test_adapter_box.py::test_adapter_box_geometry` |
 | Observed result | Same-revision `tests/verification.json`, `tests/backend.xml` and `manifest.json`, with the actual worker report and retained trace when present |
 
@@ -105,7 +105,7 @@ Pages consumes version-bound generated data, never current dev contracts as
 a substitute for an older revision. The family reading view joins functional
 behavior, API, backend realization and verification; the verification matrix
 and technical details retain exact IDs, source and report links. See
-[documentation architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/dhf/architecture/documentation.md). Preserve standalone API and
+[documentation architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/dhf/architecture/documentation.md). Preserve standalone API and
 cheatsheet routes. A declaration is not evidence that a test passed, or that
 the assertions are sufficient. Unknown, unsupported, unmapped, not collected,
 omitted, skipped, failed, passed, diagnostic and stale are distinct states.
@@ -116,4 +116,4 @@ test selection or automatically waive gates. Full exact-head qualification
 remains mandatory. Sphinx-Needs is an optional downstream reporting candidate,
 not the canonical schema or a CAD runtime dependency. Proposed backend symbol
 links remain a separate decision in
-[working proposals](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d7975a7e50ab44f08b933ff93a07339d77d058c/docs/notes/proposals/backend-implementation-traceability.md).
+[working proposals](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c3069116efabf775656c49ed687dda9a4aaa698b/docs/notes/proposals/backend-implementation-traceability.md).

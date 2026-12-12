@@ -5,9 +5,9 @@ type: "docs"
 
 ## Syntax {#modeling-cheatsheet}
 
-Step: **step0141**
+Step: **step0142**
 
-Source revision: `3d7975a7e50ab44f08b933ff93a07339d77d058c`
+Source revision: `c3069116efabf775656c49ed687dda9a4aaa698b`
 
 Qualification: **passed**
 
@@ -248,7 +248,7 @@ Qualification: **passed**
 | [Shape.attach](../api/transformations/#transformations-attach) | Method | `shape.attach(target, child)` | Position and orient a body using two named references. |
 | [ConstructionPlane.move](../api/transformations/#transformations-construction-plane-move) | Method | `construction_plane.move(x=0, y=0, z=0)` | Translate a plane along the owning X, Y and Z axes. |
 | [ConstructionPlane.rotate](../api/transformations/#transformations-construction-plane-rotate) | Method | `construction_plane.rotate(x=0, y=0, z=0)` | Rotate a plane around its own origin. |
-| [Shape.mirror](../api/transformations/#transformations-mirror) | Method | `shape.mirror(plane)` | Reflect a body across a plane. |
+| [Shape.mirror](../api/transformations/#transformations-mirror) | Method | `shape.mirror(plane, *, source=None, feature=None)` | Reflect a body or selected applied features across a plane. |
 | [Shape.move](../api/transformations/#transformations-move) | Method | `shape.move(x=0, y=0, z=0)` | Translate a body by relative XYZ distances. |
 | [Shape2D.move](../api/transformations/#transformations-move2d) | Method | `entity.move(x=0, y=0)` | Translate a planar profile within its sketch plane. |
 | [Shape.on](../api/transformations/#transformations-on) | Method | `shape.on(target, *, x=0, y=0)` | Place the bottom of a body on a target reference. |
