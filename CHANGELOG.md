@@ -14,27 +14,37 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
-### Known limitations
+### Public API and behavior
 
-- **Known limitation:** Absolute `Hole.at(...)` placement may fail during
-  model execution through SolidCraft Desktop 0.61.0 or 0.62.0, including
-  CBPF Remote on Windows and Linux. The geometry query returns viewport
-  observations instead of exact world-ray observations. Execution can stop
-  before the holes are made and leave a partial model. Headless execution
-  does not have this response mismatch. No model-source migration is
-  prescribed; the compatibility fix is pending.
+- **Changed:** `Hole.at(x, y, z)` with omitted `direction` delegates
+  drilling direction and entry validity to SolidCraft in both Desktop and
+  headless execution. The same applies to CounterboreHole, CountersinkHole
+  and ThreadedHole. Existing valid model source, explicit directions and
+  face-relative `on(...)` placement are unchanged. Supported edge, corner
+  and curved-surface entries no longer require a unique planar interior.
+  A partial bore is possible at a material boundary. Use an explicit
+  direction to select a drilling axis. SolidCraft refusals are reported.
+  No model-source migration is required.
 
   ```python
   from cbpf import Box, Hole
 
-  plate = Box(40, 30, 10)
-  model = plate + Hole(d=8, through_all=True).at(10, 4, 5)
+  plate = Box(60, 40, 10)
+  model = plate + Hole(d=6).at(30, 0, 5)
   ```
 
-  This is valid CBPF model source. Desktop execution can fail with
-  `ForgeError: Incomplete native entry observations.` The same exact
-  query is also used for point-selected shell-floor Boss placement;
-  that additional Desktop case has not yet been reproduced.
+  This example removes half of a through-hole at the plate edge.
+  The direct-command behavior has been measured in headless SolidCraft
+  0.61.0. Verification of this CBPF change and the unchanged catalog
+  Bracket in Desktop is pending.
+
+### Known limitations
+
+- **Known limitation:** Point-selected shell-floor `Boss.on(...)`
+  still requires exact face membership. SolidCraft Desktop 0.61.0 and
+  0.62.0 return viewport observations for the exact ray request, which
+  cannot establish that membership. The resulting Boss failure has not
+  yet been reproduced on Desktop; the query mismatch is confirmed.
 
 ## [Step 0153] - 2026-12-12
 
