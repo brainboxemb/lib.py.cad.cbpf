@@ -13,6 +13,8 @@ from cbpf.ir.profile_selection import (
 from cbpf.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
 from cbpf.ir.sketch import (
     Circle2DIR,
+    ContourIR,
+    LineSegmentIR,
     ProfileIR,
     Rectangle2DIR,
     RoundedRectangle2DIR,
@@ -72,7 +74,7 @@ class ExtrudeIR:
                     raise _invalid_taper()
                 profile = profile.entities[0]
             if (
-                not isinstance(profile, (Rectangle2DIR, Circle2DIR))
+                not _supports_taper(profile)
                 or self.profiles is not None
                 or self.through_all
                 or self.direction is Direction.BOTH
@@ -205,6 +207,16 @@ class ExtrudeIR:
         return result
 
 
+def _supports_taper(profile: ProfileIR) -> bool:
+    if isinstance(profile, (Rectangle2DIR, Circle2DIR)):
+        return True
+    return (
+        isinstance(profile, ContourIR)
+        and all(isinstance(segment, LineSegmentIR) for segment in profile.segments)
+        and all(vertex.radius is None for vertex in profile.vertices)
+    )
+
+
 def _finite(value: object) -> bool:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return False
@@ -226,7 +238,7 @@ def _invalid_taper() -> ForgeError:
     return ForgeError(
         "INVALID_TAPER",
         "Expected finite taper strictly between -90 and 90 degrees on a "
-        "single finite one-sided rectangle or circle extrusion.",
+        "single finite one-sided rectangle, circle or straight-sided contour extrusion.",
         "model_definition",
     )
 

@@ -4,6 +4,7 @@ from collections.abc import Callable
 from dataclasses import replace
 
 from cbpf.backend.solidcraft.commands import CombineCommand
+from cbpf.backend.solidcraft.pattern_sources import is_detached_tapered_contour
 from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
 from cbpf.backend.solidcraft.translators.loft import translate_loft
 from cbpf.backend.solidcraft.translators.plan import (
@@ -69,6 +70,21 @@ def plan_boolean(
                 indices.append(target)
             context.record_feature_indices(shape, tuple(indices))
             return target
+    if (
+        geometry.operation in {"join", "cut"}
+        and context.is_direct_pattern_source(shape)
+        and isinstance(right_geometry, ExtrudeIR)
+        and is_detached_tapered_contour(geometry.right)
+        and position == (0, 0, 0)
+        and not context.is_copy_dependency(geometry.right)
+    ):
+        # Keep the draft and profile in a single applied extrusion feature.
+        left = context.realize(geometry.left, position)
+        extrusion = translate(right_geometry)
+        command = replace(extrusion.command, operation=geometry.operation)
+        return context.emit(
+            PlannedCommand(command, left, extrusion=extrusion, expected_name=shape.name)
+        )
     if isinstance(right_geometry, RevolveIR):
         if (
             geometry.operation not in {"join", "cut"}

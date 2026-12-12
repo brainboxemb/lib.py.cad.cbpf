@@ -15,7 +15,8 @@ from cbpf.ir.shape import (
     FeatureMirrorIR,
     ShapeIR,
 )
-from cbpf.ir.sketch import SketchIR
+from cbpf.ir.sketch import ContourIR, SketchIR
+from cbpf.shared.geometry.plane import Plane
 
 
 def is_empty_applied_repeat(node: ShapeIR) -> bool:
@@ -42,7 +43,7 @@ def is_immediate_feature_pattern(pattern: BodyPatternIR) -> bool:
 
 
 def is_immediate_additive_pattern(pattern: BodyPatternIR) -> bool:
-    """Recognize the qualified immediate rectangular additive native seed subset."""
+    """Recognize the admitted immediate additive feature subset."""
     return is_eligible_additive_source(pattern, pattern.feature_source())
 
 
@@ -50,11 +51,14 @@ def is_eligible_additive_source(pattern: BodyPatternIR, selected: ShapeIR) -> bo
     """Apply the existing additive restriction to each selected source."""
     applied = selected.geometry
     if (
-        pattern.kind != "rectangular"
-        or selected is not pattern.source
+        selected is not pattern.source
         or not isinstance(applied, BooleanIR)
         or applied.operation != "join"
     ):
+        return False
+    if pattern.kind == "linear":
+        return is_detached_tapered_contour(applied.right)
+    if pattern.kind != "rectangular":
         return False
     tool = applied.right.geometry
     if isinstance(tool, CylinderIR):
@@ -68,6 +72,25 @@ def is_eligible_additive_source(pattern: BodyPatternIR, selected: ShapeIR) -> bo
     ):
         return True
     return False
+
+
+def is_detached_tapered_contour(tool: ShapeIR) -> bool:
+    """Identify the bounded direct drafted contour operand for a feature pattern."""
+    geometry = tool.geometry
+    return (
+        isinstance(geometry, ExtrudeIR)
+        and geometry.taper_deg != 0
+        and isinstance(geometry.source, SketchIR)
+        and isinstance(geometry.source.plane, Plane)
+        and len(geometry.source.entities) == 1
+        and isinstance(geometry.source.entities[0], ContourIR)
+        and tool.position == (0, 0, 0)
+        and tool.name is None
+        and tool.feature_name is None
+        and tool.operation_name is None
+        and tool.material is None
+        and tool.appearance is None
+    )
 
 
 def is_eligible_additive_group(

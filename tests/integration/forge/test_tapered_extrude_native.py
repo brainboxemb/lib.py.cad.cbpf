@@ -8,11 +8,19 @@ import pytest
 
 from cbpf import (
     Anchor,
+    Axis,
+    Box,
+    Close,
     Circle2D,
     Direction,
+    LineTo,
     Parameter,
+    Path2D,
+    Plane,
     Rectangle2D,
+    Right,
     Sketch,
+    Start,
     TaperedBox,
 )
 from cbpf.ir import ModelIR
@@ -254,3 +262,139 @@ def _verify_circle(forge, backend, query, height, angle):
         and face["point"][2] == pytest.approx(-height)
     ]
     assert cap["area"] == pytest.approx(math.pi * radius**2, rel=1e-7)
+
+
+@pytest.mark.verifies("VER-EXTRUDE-TAPER-NATIVE", id="TEST-EXTRUDE-TAPER-CONTOUR-GEOMETRY")
+def test_tapered_trapezoid_saved_edits(native_case, forge_session, native_query):
+    """Given: A 10/6 mm trapezoid, 3 mm high, and editable depth and draft.
+    When: Extrude, reopen, edit depth and angle, and restore the inputs.
+    Then: The far cap and volume follow the independent edge-offset formula.
+    """
+    depth = Parameter("depth_mm", 8)
+    draft = Parameter("draft_deg", -2)
+    with Sketch("Dovetail section") as sketch:
+        Path2D([Start(-5, 0), Right(10), LineTo(3, 3), LineTo(-3, 3), Close()])
+    shape = sketch.extrude(depth, taper_deg=draft, name="Dovetail")
+    output, command = native_case("tapered_trapezoid")
+    design = output / "model.sc"
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(ModelIR((shape.to_ir(),)))
+        assert result.created_bodies == ("Dovetail",)
+        _verify_trapezoid(forge, backend, native_query, 8, -2)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_trapezoid(fresh, backend, native_query, 8, -2)
+        for name, value, height, angle in (
+            ("draft_deg", 2, 8, 2),
+            ("depth_mm", 10, 10, 2),
+            ("draft_deg", -2, 10, -2),
+            ("depth_mm", 8, 8, -2),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == []
+            _verify_trapezoid(fresh, backend, native_query, height, angle)
+
+
+def _verify_trapezoid(forge, backend, query, height, angle):
+    (body,) = forge.measure()
+    assert body.closed and body.name == "Dovetail"
+    delta = height * math.tan(math.radians(angle))
+    perimeter = 16 + 2 * math.sqrt(13)
+    corner_factor = 4 * math.sqrt(13) / 3
+    volume = height * (24 + perimeter * delta / 2 + corner_factor * delta**2 / 3)
+    assert body.volume_mm3 == pytest.approx(volume, rel=1e-7)
+    faces = query(backend, "model.faces", {"body": body.name})["faces"]
+    (cap,) = [
+        face
+        for face in faces
+        if face.get("plane_normal") is not None
+        and face["plane_normal"][2] == pytest.approx(1)
+        and face["point"][2] == pytest.approx(height)
+    ]
+    area = 24 + perimeter * delta + corner_factor * delta**2
+    assert cap["area"] == pytest.approx(area, rel=1e-7)
+
+
+@pytest.mark.verifies("VER-EXTRUDE-TAPER-NATIVE", id="TEST-EXTRUDE-TAPER-LINEAR-PATTERN")
+@pytest.mark.parametrize("cut", [False, True])
+def test_tapered_contour_linear_pattern(cut, native_case, forge_session, native_query):
+    """Given: A plate and a detached trapezoid draft applied to it.
+    When: Repeat the exact cut or join, edit count and pitch, and reopen.
+    Then: Retain one closed plate and the expected drafted stations and volume.
+    """
+    count = Parameter("key_count", 3)
+    pitch = Parameter("pitch_mm", 20)
+    draft = Parameter("draft_deg", -2)
+    plate = Box(60, 100, 10, anchor=Anchor.BOTTOM, name="Plate")
+    with Sketch("Dovetail", plane=Plane.XY, offset=10) as sketch:
+        Path2D([
+            Start(-5, -21.5), Right(10), LineTo(3, -18.5),
+            LineTo(-3, -18.5), Close(),
+        ])
+    tool = sketch.extrude(
+        3, dir=Direction.NEGATIVE if cut else Direction.POSITIVE, taper_deg=draft,
+    )
+    plate = plate - tool if cut else plate + tool
+    model = plate.linear_pattern(tool, count=count, spacing=pitch, direction=Axis.Y)
+    output, command = native_case(f"taper_pattern_{'cut' if cut else 'join'}")
+    design = output / "model.sc"
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(ModelIR((model.to_ir(),)))
+        assert result.created_bodies == ("Plate",)
+        commands = [item.to_dict() for item in backend.last_commands]
+        (seed,) = [item for item in commands if item["command"] == "solid.extrude"]
+        assert seed["params"]["operation"] == ("cut" if cut else "join")
+        assert seed["params"]["targets"] == ["Plate"]
+        (pattern,) = [
+            item for item in commands if item["command"] == "solid.pattern.rectangular"
+        ]
+        assert len(pattern["params"]["features"]) == 1
+        assert "bodies" not in pattern["params"]
+        assert not any(item["command"] == "solid.combine" for item in commands)
+        _verify_pattern(forge, backend, native_query, cut, 3, 20, -2)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        _verify_pattern(fresh, backend, native_query, cut, 3, 20, -2)
+        for name, value, n, spacing, angle in (
+            ("key_count", 2, 2, 20, -2),
+            ("pitch_mm", 18, 2, 18, -2),
+            ("key_count", 3, 3, 18, -2),
+            ("draft_deg", 2, 3, 18, 2),
+            ("draft_deg", -2, 3, 18, -2),
+            ("pitch_mm", 20, 3, 20, -2),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == []
+            _verify_pattern(fresh, backend, native_query, cut, n, spacing, angle)
+
+
+def _verify_pattern(forge, backend, query, cut, count, pitch, angle):
+    (body,) = forge.measure()
+    assert body.closed and body.name == "Plate"
+    delta = 3 * math.tan(math.radians(angle))
+    perimeter = 16 + 2 * math.sqrt(13)
+    corner_factor = 4 * math.sqrt(13) / 3
+    volume = 3 * (24 + perimeter * delta / 2 + corner_factor * delta**2 / 3)
+    expected = 60000 + (-1 if cut else 1) * count * volume
+    assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
+    faces = query(backend, "model.faces", {"body": body.name})["faces"]
+    caps = [
+        face
+        for face in faces
+        if face.get("plane_normal") is not None
+        and face["plane_normal"][2] == pytest.approx(1)
+        and face["point"][2] == pytest.approx(7 if cut else 13)
+    ]
+    assert len(caps) == count
+    area = 24 + perimeter * delta + corner_factor * delta**2
+    assert [face["area"] for face in caps] == pytest.approx([area] * count, rel=1e-7)
+    stations = sorted(face["point"][1] for face in caps)
+    assert [b - a for a, b in zip(stations, stations[1:])] == pytest.approx(
+        [pitch] * (count - 1), abs=1e-5,
+    )
