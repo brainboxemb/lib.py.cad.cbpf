@@ -27,6 +27,7 @@ def test_nested_body_set_count_replay(initial, native_case, native_session, nati
     }
     values = initial_values.copy()
     feature_ids = {}
+    surviving = {}
 
     def verify(backend):
         nx, ny = values["nx_count"], values["ny_count"]
@@ -70,6 +71,16 @@ def test_nested_body_set_count_replay(initial, native_case, native_session, nati
         assert sum(body.volume_mm3 for body in bodies) == pytest.approx(
             64 + 2 * nx * ny * size**3, abs=1e-4
         )
+        # A logical station that survives an edit must retain its observed name.
+        stations = {
+            tuple(round((lo + hi) / 2, 6) for lo, hi in zip(body.minimum, body.maximum, strict=True)): body.name
+            for body in by_name.values()
+        }
+        if (dx, dy) == (10, 10):
+            for center, name in surviving.items():
+                if center in stations:
+                    assert stations[center] == name, (center, name, stations[center])
+            surviving.update(stations)
         for name, identity in feature_ids.items():
             assert native_query(backend, "timeline.inspect", {"feature": identity})["name"] == name
 
@@ -92,6 +103,12 @@ def test_nested_body_set_count_replay(initial, native_case, native_session, nati
                 "reversed": False, "reversed2": False,
             },
         )
+        first_bodies = {body.name for body in backend.measure()}
+        assert len(first_bodies) == 1 + initial[0] * initial[1]
+        assert set(first["bodies"]) == first_bodies
+        assert set(first["created_bodies"]) == first_bodies - {"Seed", "Sentinel"}
+        assert set(first["changed_bodies"]) <= {"Seed"}
+        assert first["removed_bodies"] == []
         first_id = first["feature"]
         assert type(first_id) is int and first_id >= 0
         first_name = native_query(backend, "timeline.inspect", {"feature": first_id})["name"]
@@ -104,6 +121,13 @@ def test_nested_body_set_count_replay(initial, native_case, native_session, nati
                 "axis": "Z", "count": 2, "angle": "360 deg",
             },
         )
+        second_bodies = {body.name for body in backend.measure()}
+        assert set(second["bodies"]) == second_bodies
+        assert set(second["created_bodies"]) == second_bodies - first_bodies
+        assert len(second["created_bodies"]) == initial[0] * initial[1]
+        assert set(second["changed_bodies"]) <= first_bodies - {"Sentinel"}
+        assert second["removed_bodies"] == []
+        assert first_bodies <= second_bodies
         second_id = second["feature"]
         assert type(second_id) is int and second_id != first_id
         second_name = native_query(backend, "timeline.inspect", {"feature": second_id})["name"]
