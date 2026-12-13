@@ -288,7 +288,10 @@ class ShapeTranslator:
             geometry = node.geometry
             if isinstance(geometry, BooleanIR):
                 pattern = geometry.right.geometry
-                if isinstance(pattern, BodyPatternIR) and not pattern.has_feature_source:
+                if (
+                    isinstance(pattern, BodyPatternIR)
+                    and not pattern.has_feature_source
+                ):
                     candidates[key] = (geometry.right, pattern.source)
             for dependency in material_dependencies(node):
                 visit(dependency)

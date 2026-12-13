@@ -116,10 +116,7 @@ def test_ordinary_pattern_tool(
             {
                 "bodies": ["Plate"],
                 "clouds": False,
-                "rays": [
-                    {"origin": [x, y, 30], "dir": [0, 0, -1]}
-                    for x, y in points
-                ],
+                "rays": [{"origin": [x, y, 30], "dir": [0, 0, -1]} for x, y in points],
             },
         )["hits"]
         assert len(hits) == len(points)
@@ -133,7 +130,9 @@ def test_ordinary_pattern_tool(
         assert result.created_bodies == ("Plate",)
         assert model.to_dict() == authored
         commands = [item.to_dict() for item in backend.last_commands]
-        (seed_command,) = [row for row in commands if row["command"] == "solid.cylinder"]
+        (seed_command,) = [
+            row for row in commands if row["command"] == "solid.cylinder"
+        ]
         assert seed_command["params"]["operation"] == operation
         assert seed_command["params"]["targets"] == ["Plate"]
         (pattern,) = [

@@ -82,7 +82,9 @@ def test_ordinary_pattern_tool_exact_plan(operation, count):
     assert plan[2].result_role == "single"
 
 
-@pytest.mark.verifies("VER-SHAPE-PATTERN-TOOL-PLAN", id="TEST-SHAPE-PATTERN-TOOL-TERMINAL")
+@pytest.mark.verifies(
+    "VER-SHAPE-PATTERN-TOOL-PLAN", id="TEST-SHAPE-PATTERN-TOOL-TERMINAL"
+)
 def test_independent_pattern_and_subsequent_cut():
     """Given: The standalone tool or the completed ordinary Boolean.
     When: Plan the independent pattern and a later material cut.
@@ -98,7 +100,9 @@ def test_independent_pattern_and_subsequent_cut():
     assert plan[-1].target == 2
 
 
-@pytest.mark.verifies("VER-SHAPE-PATTERN-TOOL-SCOPE", id="TEST-SHAPE-PATTERN-TOOL-SHARED")
+@pytest.mark.verifies(
+    "VER-SHAPE-PATTERN-TOOL-SCOPE", id="TEST-SHAPE-PATTERN-TOOL-SHARED"
+)
 @pytest.mark.parametrize(
     "fault",
     ["tool-root", "seed-root", "tool-reuse", "seed-reuse", "ancestor", "copy", "face"],
@@ -129,7 +133,9 @@ def test_independent_tool_uses_are_refused(fault):
         ShapeTranslator().translate(ModelIR((root, other)))
 
 
-@pytest.mark.verifies("VER-SHAPE-PATTERN-TOOL-SCOPE", id="TEST-SHAPE-PATTERN-TOOL-OWNERS")
+@pytest.mark.verifies(
+    "VER-SHAPE-PATTERN-TOOL-SCOPE", id="TEST-SHAPE-PATTERN-TOOL-OWNERS"
+)
 def test_pattern_tool_owner_preflight():
     """Given: Distinct definitions, a shared seed and a linked occurrence.
     When: Audit the actual material construction paths before local planning.
@@ -155,11 +161,24 @@ def test_pattern_tool_owner_preflight():
     )
 
 
-@pytest.mark.verifies("VER-SHAPE-PATTERN-TOOL-SCOPE", id="TEST-SHAPE-PATTERN-TOOL-LIMITS")
+@pytest.mark.verifies(
+    "VER-SHAPE-PATTERN-TOOL-SCOPE", id="TEST-SHAPE-PATTERN-TOOL-LIMITS"
+)
 @pytest.mark.parametrize(
     "fault",
-    ["box", "linear", "center", "reverse", "named-seed", "named-tool",
-     "painted-seed", "intersect", "moved-tool", "named-cut", "selected-cut"],
+    [
+        "box",
+        "linear",
+        "center",
+        "reverse",
+        "named-seed",
+        "named-tool",
+        "painted-seed",
+        "intersect",
+        "moved-tool",
+        "named-cut",
+        "selected-cut",
+    ],
 )
 def test_ordinary_pattern_tool_scope(fault):
     """Given: An ordinary pattern outside the bounded cylinder tool contract.

@@ -50,7 +50,10 @@ def plan_boolean(
 ) -> int:
     """Preserve direct applied features and exact composite tool dependencies."""
     right_geometry = geometry.right.geometry
-    if isinstance(right_geometry, BodyPatternIR) and not right_geometry.has_feature_source:
+    if (
+        isinstance(right_geometry, BodyPatternIR)
+        and not right_geometry.has_feature_source
+    ):
         return _plan_pattern_tool(shape, geometry, right_geometry, position, context)
     if geometry.operation == "cut" and context.is_direct_pattern_source(shape):
         tool = geometry.right

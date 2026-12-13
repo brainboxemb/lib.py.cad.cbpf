@@ -12,7 +12,9 @@ from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
     "VER-SHAPE-PATTERN-TOOL-PUBLIC", id="TEST-SHAPE-PATTERN-TOOL-PUBLIC"
 )
 @pytest.mark.parametrize("operator", ["+", "|", "-"])
-def test_public_ordinary_pattern_tool(operator, native_case, forge_session, native_query):
+def test_public_ordinary_pattern_tool(
+    operator, native_case, forge_session, native_query
+):
     """Given: An ordinary public rectangular pattern of cylindrical tools.
     When: Combine it with a named component-local plate and edit after reopen.
     Then: Only the plate belongs to the component and the geometry is editable.
@@ -64,10 +66,7 @@ model = owner
             {
                 "bodies": ["Plate"],
                 "clouds": False,
-                "rays": [
-                    {"origin": [x, y, 30], "dir": [0, 0, -1]}
-                    for x, y in points
-                ],
+                "rays": [{"origin": [x, y, 30], "dir": [0, 0, -1]} for x, y in points],
             },
         )["hits"]
         assert len(hits) == len(points)
