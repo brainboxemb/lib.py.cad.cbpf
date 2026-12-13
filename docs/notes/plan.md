@@ -72,7 +72,7 @@ Complete Pi consumer-shaped research 49101097579 passed independently;
 no catalog migration or STEP acceptance implied. Independent Extended
 49101138563 is separate.
 
-## S160 candidate — symbolic cylinder join repeat
+## S160 accepted — symbolic cylinder join repeat
 
 Maintainer continuation at 17:02 UTC after the concrete bounded proposal
 is interpreted as approval. #475, Change 0428: immediate applied
@@ -84,8 +84,20 @@ existing sphere route. Source 49139170588 passed (1825 unit, 479 integration).
 Focused SolidCraft job 49139410033 passed all four cases, including
 BusPrint base with only the spacer construction replaced; independent
 verification found missing test-description metadata, corrected before Ready.
-Do not claim acceptance before full Ready, owner integration, permanent
-primary and exact immutable archive.
+Full Ready 49139666569 and permanent primary 49148293429 passed.
+Accepted DEV 91d5a3f1; evidence 7eb9b8af; exact snapshot 824009c5.
+1825 unit, 479 integration, 539 tooling, 729 SolidCraft cases.
+[Review](../dhf/history/reviews/step0160-symbolic-cylinder-repeat.md).
+Independent Extended 49149072827 is separate.
+
+Next proposed checkpoint (review only): #483 ordinary patterned
+symbolically moved cylinder tools, immediate join/cut on the same
+receiver. Reuse S160 move-chain recognition and center composition plus
+S158 ordinary-pattern ownership checks. Research #1018 run 49148922431
+passed ten cases: existing ordinary refusal, independent terminal and
+explicit applied-cut routes, direct symbolic cut, overlap and original
+outside cut. Existing S160 join and S158 ordinary literal paths remain
+unchanged. No active step or new public behavior before scope approval.
 
 ## S158 accepted — ordinary patterned Boolean tools
 
