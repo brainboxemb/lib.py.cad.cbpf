@@ -90,3 +90,23 @@ height edits, saved reopen and restoration. This extends the #995
 applied-route evidence to a later face operation across count changes.
 S159 ordinary attached-pattern operand remains a separate proposed
 implementation; no product or catalog change is claimed.
+
+
+## Complete Pi consumer-shaped S159 witness (2026-12-13)
+
+Run 49101097579, head 4723042a, passed the full restored catalog
+PlasticEnclosurePi source (blob 70e33350c7d9a3e302f5e1d00dc10dbdf9438ebe,
+catalog DEV c50ac0a5088ec9cc8f72dfde8a67e91937abf239) with only the
+mounting-post helper switched to ordinary attached pattern tool syntax.
+Nominal independent volume 23844.172022030103 mm³, all five cumulative
+parameter edits, restore, combined edit and saved reopening passed with
+the catalog reference volumes and bounds. All five user parameters,
+PETG density/mass/color, exact command inventory (including zero
+solid.combine), and final closed body passed. The first run failed
+because the test requested generated dimensions as well as user inputs;
+the documented parameters.list filter=user corrected the query, not
+the expected input set or geometry tolerance.
+
+This is a focused library research witness, not a catalog change or
+the independent catalog STEP reference comparison. No research file
+belongs to the accepted S159 source snapshot.
