@@ -1,6 +1,7 @@
 """Research the actual parameter-dependent Path2D profile used by the clamp."""
 
 import math
+from textwrap import indent
 
 import pytest
 
@@ -75,17 +76,24 @@ model = body.draft(
 
 
 @pytest.mark.parametrize("kind", ["socket", "key"])
-def test_clamp_parametric_path_draft(kind, native_case, forge_session, native_query):
+@pytest.mark.parametrize("owned", [False, True])
+def test_clamp_parametric_path_draft(owned, kind, native_case, forge_session, native_query):
     """Given: The clamp's named straight Path2D profile and dimension expressions.
     When: Draft its actual sides and independently edit dimensions after reopen.
     Then: The closed volume, section coordinates and fixed planes match each state.
     """
-    output, command = native_case(f"draft_parametric_path_{kind}")
+    output, command = native_case(f"draft_parametric_path_{kind}_{owned}")
     design = output / "model.sc"
     values = dict(width_mm=60, thickness_mm=10, wall_mm=3, margin_mm=6,
                   pitch_mm=20, ratio=0.1, land_mm=0.5)
 
+    owner_id = None
+
     def verify(backend):
+        if owner_id is not None:
+            tree = native_query(backend, "component.list", {})
+            (owner,) = [row for row in tree["components"] if row["id"] == owner_id]
+            assert owner["bodies"] == ["Tool"]
         outer = values["width_mm"] / 2 + 0.2 + values["wall_mm"]
         inner = values["width_mm"] / 2 - values["margin_mm"]
         frame_top = values["thickness_mm"] + values["wall_mm"]
@@ -153,9 +161,19 @@ def test_clamp_parametric_path_draft(kind, native_case, forge_session, native_qu
             assert hit["point"] == pytest.approx([x, center + sign * half, z], abs=1e-5)
 
     with forge_session(output, command, "initial-session.json") as (forge, backend):
-        model = forge.load_model(_BASE + (_SOCKET if kind == "socket" else _KEY),
-                                 filename=f"{kind}.py")
-        forge.execute(model)
+        geometry = _SOCKET if kind == "socket" else _KEY
+        if owned:
+            geometry = (
+                "from cbpf import Component\nwith Component(\"Owner\") as owner:\n"
+                + indent(geometry.strip() + "\n", "    ")
+                + "\nmodel = owner\n"
+            )
+        model = forge.load_model(_BASE + geometry, filename=f"{kind}.py")
+        result = forge.execute(model)
+        if owned:
+            (owner,) = result.created_components
+            assert owner.name == "Owner" and owner.bodies == ("Tool",)
+            owner_id = owner.component
         commands = [item.to_dict() for item in backend.last_commands]
         (draft,) = [row for row in commands if row["command"] == "solid.draft"]
         assert draft["params"]["body"] == "Tool"
