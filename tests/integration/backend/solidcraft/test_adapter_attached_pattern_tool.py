@@ -28,8 +28,13 @@ def test_adapter_attached_pattern_tool(
     output, command = native_case(f"attached_tool_{kind}_{initial_count}")
     design = output / "model.sc"
     annulus = kind == "annulus"
-    values = {"height_mm": 4, "nx": initial_count, "ny": initial_count,
-              "pitch_x_mm": 58 if annulus else 15, "pitch_y_mm": 49 if annulus else 20}
+    values = {
+        "height_mm": 4,
+        "nx": initial_count,
+        "ny": initial_count,
+        "pitch_x_mm": 58 if annulus else 15,
+        "pitch_y_mm": 49 if annulus else 20,
+    }
     if annulus:
         values["wall_mm"] = 2
     initial = values.copy()
@@ -48,7 +53,8 @@ def test_adapter_attached_pattern_tool(
     x0, y0 = (-39, -24.5) if annulus else (-20, -10)
     entities = (
         (Circle2DIR(6, (x0, y0)), Circle2DIR(2.5, (x0, y0)))
-        if annulus else (Rectangle2DIR(4, 6, (x0, y0)),)
+        if annulus
+        else (Rectangle2DIR(4, 6, (x0, y0)),)
     )
     sketch = SketchIR(
         "Post", Face(plate, Faces.INNER_BOTTOM if annulus else Faces.TOP), entities
@@ -56,9 +62,14 @@ def test_adapter_attached_pattern_tool(
     seed = ShapeIR(ExtrudeIR(sketch, params["height_mm"]))
     tools = ShapeIR(
         BodyPatternIR(
-            seed, "rectangular", (params["nx"], params["ny"]),
-            (params["pitch_x_mm"], params["pitch_y_mm"]), (1, 0, 0),
-            direction2=(0, 1, 0), alignment=("start", "start"), reversed=(False, False),
+            seed,
+            "rectangular",
+            (params["nx"], params["ny"]),
+            (params["pitch_x_mm"], params["pitch_y_mm"]),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
         )
     )
     root = ShapeIR(BooleanIR(plate, tools, "join"))
@@ -74,8 +85,14 @@ def test_adapter_attached_pattern_tool(
         floor = values["wall_mm"] if annulus else 5
         if annulus:
             outer = 95 * 66 - (4 - math.pi) * 25
-            inner = (95 - 2 * floor) * (66 - 2 * floor) - (4 - math.pi) * (5 - floor)**2
-            volume = 24 * outer - (24 - floor) * inner + nx * ny * math.pi * (9 - 1.25**2) * h
+            inner = (95 - 2 * floor) * (66 - 2 * floor) - (4 - math.pi) * (
+                5 - floor
+            ) ** 2
+            volume = (
+                24 * outer
+                - (24 - floor) * inner
+                + nx * ny * math.pi * (9 - 1.25**2) * h
+            )
             bounds = ((-47.5, -33, 0), (47.5, 33, 24))
             offsets = (0, 2, 4)
             expected_z = [floor, floor + h, floor]
@@ -89,12 +106,18 @@ def test_adapter_attached_pattern_tool(
         assert body.maximum == pytest.approx(bounds[1], abs=1e-5)
         points = [
             (x0 + i * px + offset, y0 + j * py)
-            for i in range(nx) for j in range(ny) for offset in offsets
+            for i in range(nx)
+            for j in range(ny)
+            for offset in offsets
         ]
         hits = native_query(
-            backend, "view.pick",
-            {"bodies": ["Plate"], "clouds": False,
-             "rays": [{"origin": [x, y, 34], "dir": [0, 0, -1]} for x, y in points]},
+            backend,
+            "view.pick",
+            {
+                "bodies": ["Plate"],
+                "clouds": False,
+                "rays": [{"origin": [x, y, 34], "dir": [0, 0, -1]} for x, y in points],
+            },
         )["hits"]
         assert len(hits) == len(points)
         assert [hit["point"][2] for hit in hits] == pytest.approx(
@@ -109,14 +132,21 @@ def test_adapter_attached_pattern_tool(
         (seed_command,) = [row for row in commands if row["command"] == "solid.extrude"]
         assert seed_command["params"]["operation"] == "join"
         assert seed_command["params"]["targets"] == ["Plate"]
-        (repeat,) = [row for row in commands if row["command"] == "solid.pattern.rectangular"]
+        (repeat,) = [
+            row for row in commands if row["command"] == "solid.pattern.rectangular"
+        ]
         (request,) = [
-            row["request"] for row in backend.trace
-            if row.get("request", {}).get("params", {}).get("arguments", {}).get("command")
+            row["request"]
+            for row in backend.trace
+            if row.get("request", {})
+            .get("params", {})
+            .get("arguments", {})
+            .get("command")
             == "solid.extrude"
         ]
         (response,) = [
-            row["response"] for row in backend.trace
+            row["response"]
+            for row in backend.trace
             if row.get("response", {}).get("id") == request["id"]
         ]
         identity = backend._payload(response["result"])["feature"]
@@ -126,18 +156,27 @@ def test_adapter_attached_pattern_tool(
         assert not any(row["command"] == "solid.combine" for row in commands)
         verify(backend)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        edits = [("pitch_x_mm", 29 if annulus else 12), ("nx", 3), ("ny", 2),
-                 ("height_mm", 5), ("pitch_y_mm", 47 if annulus else 18)]
+        edits = [
+            ("pitch_x_mm", 29 if annulus else 12),
+            ("nx", 3),
+            ("ny", 2),
+            ("height_mm", 5),
+            ("pitch_y_mm", 47 if annulus else 18),
+        ]
         if annulus:
             edits.append(("wall_mm", 3))
         edits.extend([("nx", 1), ("ny", 1), ("nx", 2), ("ny", 2)])
         edits.extend([("nx", initial_count), ("ny", initial_count)])
         edits.extend(initial.items())
         for name, value in edits:
-            change = native_query(backend, "parameters.change", {"name": name, "expression": value})
+            change = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
             assert change["errors"] == [], (name, change)
             values[name] = value
             verify(backend)

@@ -259,7 +259,12 @@ def _plan_pattern_tool(
     target = context.realize(boolean.left, position)
     if isinstance(seed.geometry, ExtrudeIR):
         index = _emit_face_extrusion(
-            seed.geometry, "join", target, shape.name, context, translate,
+            seed.geometry,
+            "join",
+            target,
+            shape.name,
+            context,
+            translate,
             pattern_source=True,
         )
     else:
@@ -311,7 +316,10 @@ def _attached_pattern_seed(
                 not any(
                     isinstance(value, ScalarIR)
                     for value in (
-                        first.diameter, second.diameter, *first.position, *second.position
+                        first.diameter,
+                        second.diameter,
+                        *first.position,
+                        *second.position,
                     )
                 )
                 and first.position == second.position

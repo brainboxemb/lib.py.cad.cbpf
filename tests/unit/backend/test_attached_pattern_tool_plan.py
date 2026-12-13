@@ -61,9 +61,7 @@ def test_attached_pattern_equivalent_plan(kind, count):
     assert tool.geometry.source is seed
     assert not tool.geometry.has_feature_source
     applied = ShapeIR(BooleanIR(root.geometry.left, seed, "join"))
-    equivalent = ShapeIR(
-        replace(tool.geometry, source=applied, operation_ref=0)
-    )
+    equivalent = ShapeIR(replace(tool.geometry, source=applied, operation_ref=0))
     assert plan == ShapeTranslator().translate_shape(equivalent)
     assert len(plan) == 3
     assert isinstance(plan[1].command, ExtrudeCommand)
@@ -88,10 +86,23 @@ def test_attached_pattern_equivalent_plan(kind, count):
 @pytest.mark.parametrize(
     "fault",
     [
-        "foreign", "detached", "cut", "negative", "symmetric", "interval",
-        "through-all", "taper", "offset-circles", "equal-circles", "single-circle",
-        "symbolic-profile", "shifted-seed", "named-seed", "different-axes",
-        "shared-seed", "shared-tool",
+        "foreign",
+        "detached",
+        "cut",
+        "negative",
+        "symmetric",
+        "interval",
+        "through-all",
+        "taper",
+        "offset-circles",
+        "equal-circles",
+        "single-circle",
+        "symbolic-profile",
+        "shifted-seed",
+        "named-seed",
+        "different-axes",
+        "shared-seed",
+        "shared-tool",
     ],
 )
 def test_attached_pattern_scope(fault):
@@ -135,10 +146,15 @@ def test_attached_pattern_scope(fault):
     if fault == "different-axes":
         pattern = replace(pattern, direction=(0, 1, 0), direction2=(1, 0, 0))
     tool = replace(tool, geometry=pattern)
-    root = replace(root, geometry=BooleanIR(plate, tool, "cut" if fault == "cut" else "join"))
+    root = replace(
+        root, geometry=BooleanIR(plate, tool, "cut" if fault == "cut" else "join")
+    )
     objects = (
-        (root, seed) if fault == "shared-seed"
-        else (root, tool) if fault == "shared-tool" else (root,)
+        (root, seed)
+        if fault == "shared-seed"
+        else (root, tool)
+        if fault == "shared-tool"
+        else (root,)
     )
     with pytest.raises(ForgeError) as caught:
         ShapeTranslator().translate(ModelIR(objects))

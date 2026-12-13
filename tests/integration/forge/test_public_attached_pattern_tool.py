@@ -11,9 +11,7 @@ from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
 @pytest.mark.verifies(
     "VER-SHAPE-ATTACHED-PATTERN-PUBLIC", id="TEST-SHAPE-ATTACHED-PATTERN-PUBLIC"
 )
-def test_ordinary_annular_grid_followup_ports(
-    native_case, forge_session, native_query
-):
+def test_ordinary_annular_grid_followup_ports(native_case, forge_session, native_query):
     """Given: A rounded shell, attached annular mounting posts and three ports.
     When: Edit the ordinary tool grid, wall and height with the later face cut present.
     Then: The exact floor and front wall remain valid through saved reopening.
@@ -81,10 +79,7 @@ model = owner
             {
                 "bodies": ["Tray"],
                 "clouds": False,
-                "rays": [
-                    {"origin": [x, y, 34], "dir": [0, 0, -1]}
-                    for x, y in points
-                ],
+                "rays": [{"origin": [x, y, 34], "dir": [0, 0, -1]} for x, y in points],
             },
         )["hits"]
         assert len(hits) == len(points)
@@ -107,8 +102,7 @@ model = owner
                 "bodies": ["Tray"],
                 "clouds": False,
                 "rays": [
-                    {"origin": [x, -40, z], "dir": [0, 1, 0]}
-                    for x, z, _ in front
+                    {"origin": [x, -40, z], "dir": [0, 1, 0]} for x, z, _ in front
                 ],
             },
         )["hits"]
