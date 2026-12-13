@@ -205,3 +205,32 @@ exactly one retained target. Do not replace these separate checks or
 assert connectivity from identity. Require a single remaining material
 receiver for the new bounded pattern-tool case; split and empty results
 remain deferred without altering ordinary unpatterned cut behavior.
+
+## Checkpoint allocation proposal
+
+Proposed S158, Change 0426, subject to acceptance of S157 and scope
+review: ordinary patterned direct Cylinder join/cut. This is a public
+behavior extension but does not change public signatures, neutral IR,
+serialization, production SCPF, runtime version, or existing working
+model syntax. The user-facing syntax is the #483 request above.
+Use the existing pinned production comparison; production Forge does
+not establish this ordinary pattern-tool contract. Do not assign the
+active step before approval.
+
+Keep the attached annular extrusion as the next independently accepted
+step. Its exact face-owner dependency must remain an extrusion support,
+not a new independent body creation or a numeric face-height guess.
+The desired Pi example uses a shelled body, two concentric circles,
+and one subsequent ordinary rectangular tool Boolean. The existing
+applied witness proves the target CAD operations, but not the ordinary
+authored dependency lowering. Do not treat it as already supported.
+
+New overlap evidence #1011 / 49090012683 passed all four cases:
+three overlapping cylinders via fixed-membership Combine and via
+applied feature repeat, join and cut. Applied edit sequence pitch
+3→1.5→6→10→3, count 3→4→1→3, including triple overlap, independently
+measured volumes and sections, saved reopen. No diameter/pitch ratio
+restriction is necessary for this measured collinear case. Static
+Combine is still not associative when count grows. The extra witness
+for an original cut outside the receiver is separate; its result must
+be recorded before general no-overlap seed behavior is claimed.
