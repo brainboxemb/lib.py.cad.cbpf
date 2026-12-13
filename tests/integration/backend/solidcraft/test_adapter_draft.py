@@ -400,8 +400,7 @@ def test_draft_four_named_key_faces(native_case, native_session, native_query):
         c = flank - neck_rate
         expected = (
             2 * (top - bottom) * (neck * length + neck_rate * length**2 / 2)
-            + (delta**2 * length + delta * c * length**2 + c**2 * length**3 / 3)
-            / flare
+            + (delta**2 * length + delta * c * length**2 + c**2 * length**3 / 3) / flare
         )
         assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
         assert body.minimum[0] == pytest.approx(inner, abs=1e-5)
