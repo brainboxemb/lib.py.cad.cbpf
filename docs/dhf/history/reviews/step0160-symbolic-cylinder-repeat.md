@@ -73,3 +73,10 @@ through saved edits. This is feasibility, not accepted ordinary
 pattern-tool support. #483 holds a concrete proposed next design;
 no new active step or dependent product implementation is authorized
 by this retrospective.
+
+Additional research 49149119813 passed 14/14 cases in 68.3 s (42.11 s
+selected tests). The four extra public S160 witnesses verify signed X/Y
+axes and center/top anchors with independent half-cylinder volumes,
+surface heights, stock/diameter/height/position/count/pitch edits and
+saved reopening. They are supplemental research, not a change to the
+frozen S160 acceptance set.

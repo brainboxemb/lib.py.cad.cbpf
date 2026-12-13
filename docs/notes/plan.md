@@ -97,7 +97,9 @@ S158 ordinary-pattern ownership checks. Research #1018 run 49148922431
 passed ten cases: existing ordinary refusal, independent terminal and
 explicit applied-cut routes, direct symbolic cut, overlap and original
 outside cut. Existing S160 join and S158 ordinary literal paths remain
-unchanged. No active step or new public behavior before scope approval.
+unchanged. Additional research 49149119813 passed all 14 cases,
+including four public S160 signed horizontal-axis and center/top anchor
+witnesses. No active step or new public behavior before scope approval.
 
 ## S158 accepted — ordinary patterned Boolean tools
 
