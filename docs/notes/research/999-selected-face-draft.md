@@ -79,8 +79,10 @@ it does not establish a general group of independent operations.
 Two additional cases exercise source width/length edits, a symbolic
 neutral offset, positive/negative angles, neutral-section invariance
 and preservation of an unrelated body, with save/reopen at every edit.
-Their focused run is [49032308579](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49032308579);
-the original six-case result is independent of this additional run.
+Their original focused run 49032308579 was canceled. The completed
+[14-case run](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49073688670)
+at 6f73c036 passed all CAD witnesses in 10.77 s, including actual
+construction-plane feature ID binding and symbolic offset edits.
 No full product qualification or merge is claimed for this research.
 
 ## Proposed implementation checkpoint S155 (contract review required)
@@ -147,3 +149,24 @@ Implementation sequence after contract review:
 The user-visible Draft API has not been implemented. Exact argument
 names and selection scope require review; the catalog and SCPF
 remain unchanged. Resume #483 after the Draft work.
+
+## Additional selection findings, 2026-12-13
+
+For the 20 x 12 x 6 prism, the initial volume is 1440 mm³. At
+5 degrees about x=0, an interior point on the +Y face produces the
+one-face volume 1335.013603769 mm³. Inside, outside and other-body
+points are refused, leaving the volume unchanged. But the top-side
+edge (10,6,3) and corner (20,6,3) both succeed with volume
+1230.027207538 mm³, the two-face result. The default point classifier
+reports only the +Z face for those boundary points. Consequently it
+cannot establish unique intended face membership. Do not expose raw
+point selection based on that classifier, even with an explicit body.
+
+The bounded cardinal method is implemented in candidate #1002, not
+accepted. For inclined flanks, investigate the existing exact contour
+side provenance: `Shape.segments` provides authored SegmentReference
+objects and the existing profile_faces resolver intersects the observed
+adjacent faces at both original extrusion caps. An explicit segment
+selection can therefore reuse existing topology observations rather than
+inventing a geometric classifier or public SolidCraft face names. This
+is a proposed extension, not a supported API or a consumer migration.
