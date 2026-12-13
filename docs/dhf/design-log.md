@@ -1,3 +1,13 @@
+# Step0162 — Ordinary cylinder pattern grid placement (Draft)
+
+[Change 0430](changes/0430-ordinary-cylinder-grid.md), #483.
+Reuse existing ordinary tool recognition and rectangular feature repeat
+mapping. Support principal planes and per-axis alignment/reversal for
+ordinary cylinders, preserving attached and explicit-source restrictions.
+Pinned SCPF bd9f4a4749c72be115eec78637ebf75667770cb1 does not establish
+ordinary pattern consumption. No public signature, neutral IR, runtime
+or production changes. Acceptance pending.
+
 # Step0161 — Ordinary symbolically moved cylinder pattern tool (Accepted)
 
 [Change 0429](changes/0429-symbolic-pattern-tool.md), #483.

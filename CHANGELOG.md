@@ -49,6 +49,33 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0162] - 2026-12-13
+
+### Public API and behavior
+
+- **Changed:** Ordinary cylinder patterns used with `+`, `|` or `-`
+  support `plane=Plane.XY`, `Plane.XZ` or `Plane.YZ`, per-axis
+  `alignment` and `reversed` even with parameter-dependent placement.
+
+  ```python
+  from cbpf import Axis, Box, Cylinder, Plane
+
+  plate = Box(100, 6, 80)
+  seed = Cylinder(d=4, h=4, axis=Axis.Y).move(y=3)
+  tools = seed.rectangular_pattern(
+      count=(4, 3), spacing=(15, 12), plane=Plane.XZ,
+      alignment=("center", "end"), reversed=(True, False),
+  )
+  model = plate + tools
+  ```
+
+  The original remains at its authored position. Count one and odd/even
+  centered counts remain editable. Attached extrusion grids and explicit
+  moved-cylinder feature selection retain their previous limits.
+  Ordinary omission, independent tool reuse and composite feature
+  selection remain unsupported. Existing models need no changes.
+  Candidate evidence pending acceptance.
+
 ## [Step 0161] - 2026-12-13
 
 ### Public API and behavior

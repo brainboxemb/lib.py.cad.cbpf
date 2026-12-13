@@ -90,6 +90,15 @@ Accepted DEV 91d5a3f1; evidence 7eb9b8af; exact snapshot 824009c5.
 [Review](../dhf/history/reviews/step0160-symbolic-cylinder-repeat.md).
 Independent Extended 49149072827 passed (four cases).
 
+## S162 candidate — ordinary cylinder pattern grid placement
+
+Maintainer continuation at 19:26 UTC after the concrete S162 proposal
+is interpreted as approval. Change 0430, #483. Extend ordinary cylinder
+pattern operands to principal planes and per-axis alignment/reversal.
+Keep attached extrusion and explicit moved-source limits; no omissions,
+new syntax or ownership changes. #1022 mixed vertical-grid research
+passed; public and neutral measured acceptance pending.
+
 ## S161 accepted — ordinary patterned moved cylinder
 
 Maintainer continuation at 18:54 UTC after the concrete S161 proposal is
