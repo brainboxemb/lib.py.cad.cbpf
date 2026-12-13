@@ -67,10 +67,10 @@ from cbpf.ir.sheet_metal import (
     SheetPathFlangeIR,
     SheetPerforateIR,
 )
-from cbpf.ir.sketch import ContourIR, SketchIR
+from cbpf.ir.sketch import ContourIR, LineSegmentIR, SketchIR
 from cbpf.ir.sketch_pattern import grid_origin_index, validate_grid_indices
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Anchor, Edges, Faces, Plane, Vector
+from cbpf.shared.geometry import Anchor, Direction, Edges, Faces, Plane, Vector
 from cbpf.shared.geometry.faces import CARDINAL_FACES
 from cbpf.shared.geometry.frame import XYZ, Frame, add, dot, scale, sub
 from cbpf.shared.geometry.plane import standard_frame
@@ -1693,7 +1693,7 @@ class DraftIR(SourceOperationIR):
 
     source: ShapeIR
     angle_deg: ScalarValue = field(metadata={"unit_role": "deg"})
-    faces: tuple[Faces, ...]
+    faces: tuple[Faces | str, ...]
     neutral_plane: Plane | ConstructionPlaneIR
     pull: XYZ | None = None
 
@@ -1704,16 +1704,20 @@ class DraftIR(SourceOperationIR):
             or not isinstance(self.faces, tuple)
             or not self.faces
             or not all(
-                isinstance(face, Faces) and face in CARDINAL_FACES
+                (isinstance(face, Faces) and face in CARDINAL_FACES)
+                or (isinstance(face, str) and bool(face.strip()))
                 for face in self.faces
             )
             or len(set(self.faces)) != len(self.faces)
         ):
             raise ForgeError(
                 "INVALID_DRAFT",
-                "Expected distinct cardinal faces on one shape.",
+                "Expected distinct cardinal faces or authored segment names.",
                 "model_definition",
             )
+        named = tuple(face for face in self.faces if isinstance(face, str))
+        if named:
+            self._validate_profile_faces(named)
         angle = self.angle_deg
         value = coordinate(
             scalar_value(angle) if isinstance(angle, ScalarIR) else angle, "angle_deg"
@@ -1758,7 +1762,10 @@ class DraftIR(SourceOperationIR):
             "type": "draft",
             "source": self.source.to_dict(),
             "angle_deg": dimension_dict(self.angle_deg),
-            "faces": [face.value for face in self.faces],
+            "faces": [
+                face.value if isinstance(face, Faces) else {"segment": face}
+                for face in self.faces
+            ],
             "neutral_plane": (
                 self.neutral_plane.value
                 if isinstance(self.neutral_plane, Plane)
@@ -1768,6 +1775,52 @@ class DraftIR(SourceOperationIR):
         if self.pull is not None:
             result["pull"] = list(self.pull)
         return result
+
+    def _validate_profile_faces(self, names: tuple[str, ...]) -> None:
+        """Require one direct straight contour and exact authored segment names."""
+        geometry = self.source.geometry
+        if (
+            not isinstance(geometry, ExtrudeIR)
+            or self.source.position != (0, 0, 0)
+            or geometry.through_all
+            or geometry.profiles is not None
+            or geometry.direction is Direction.BOTH
+            or isinstance(geometry.distance, tuple)
+            or geometry.taper_deg != 0
+        ):
+            raise ForgeError(
+                "INVALID_DRAFT",
+                "Named Draft requires one direct finite one-sided contour extrusion.",
+                "model_definition",
+            )
+        profile = geometry.source
+        if isinstance(profile, SketchIR):
+            if (
+                len(profile.entities) != 1
+                or not isinstance(profile.plane, Plane)
+                or profile.patterns
+                or profile.dimensions is not None
+                or profile.projections
+                or profile.origin is not None
+                or profile.rotation is not None
+            ):
+                raise ForgeError(
+                    "INVALID_DRAFT",
+                    "Named Draft requires one contour on a standard or offset sketch plane.",
+                    "model_definition",
+                )
+            profile = profile.entities[0]
+        if (
+            not isinstance(profile, ContourIR)
+            or any(vertex.radius is not None for vertex in profile.vertices)
+            or not all(isinstance(segment, LineSegmentIR) for segment in profile.segments)
+            or not all(name in profile.segment_names() for name in names)
+        ):
+            raise ForgeError(
+                "INVALID_DRAFT",
+                "Named Draft requires exact straight segments of an unrounded contour.",
+                "model_definition",
+            )
 
 
 def body_label(name: str | None) -> str | None:

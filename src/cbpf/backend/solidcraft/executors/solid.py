@@ -279,7 +279,7 @@ class SolidExecutor:
             if isinstance(command, ShellCommand):
                 command, shell_before = self.topology.bind_shell(command, target)
             if isinstance(command, DraftCommand):
-                command, bound_faces = self.topology.bind_draft(command, target)
+                command, bound_faces = self.topology.bind_draft(command, target, step)
             if isinstance(command, EdgeModifierCommand) and command.name is not None:
                 command = replace(
                     command, name=self._context.physical_feature_name(command.name)
