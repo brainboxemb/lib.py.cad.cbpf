@@ -27,3 +27,14 @@ specifications:
       Preserve supported symbolic tangent offsets in the saved SolidCraft
       model. Do not substitute an unrelated solid or fall back to a
       numeric frame when the required support is unavailable.
+  - id: BKS-SC-SHAPE-PATTERN-TOOL
+    title: Apply an exact cylinder and repeat its material feature
+    realizes: [SPEC-SHAPE-PATTERN-TOOL]
+    statement: >-
+      Resolve the exact unshared unnamed and unannotated tool and seed across
+      authored roots and component definitions before execution. Apply one
+      cylinder to the exact receiver and repeat its observed material feature.
+      Do not freeze tool member names, create independent tool bodies or
+      silently substitute a separate body pattern. Refuse independent uses,
+      unsupported pattern modes and single-feature selection of the composite
+      Boolean. Retain the single-receiver and terminal-pattern checks.

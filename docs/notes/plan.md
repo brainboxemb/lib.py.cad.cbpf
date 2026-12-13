@@ -56,10 +56,10 @@ The actual component-local two-/four-face Path2D profile witnesses
 also passed. Full catalog assembly adoption remains independent; no
 consumer or production SCPF changes.
 
-## Next proposed modeling checkpoint — ordinary patterned Boolean tools
+## Active candidate — S158 ordinary patterned Boolean tools
 
-Return to P3 / #483 after the accepted Draft work. Proposed S158
-(Change 0426, not yet assigned): one unshared direct cylinder seed
+Return to P3 / #483 after the accepted Draft work. S158
+(Change 0426, implementation candidate): one unshared direct cylinder seed
 and ordinary rectangular pattern used as the right-hand join/cut
 operand. Preserve the authored Boolean and pattern IR. Reuse the
 receiver-bound material operation and existing feature-pattern
@@ -70,8 +70,8 @@ limitations and next attached annular extrusion scope. #995 proves
 the dynamic applied route and disproves a static Combine list;
 #1011 runs 49090012683 and 49090194297 additionally establish
 overlapping cylinder stations and an unchanged original cut with
-later intersecting stations. Scope review before implementation;
-research is not accepted public behavior.
+later intersecting stations. Maintainer continuation after the concrete proposal interpreted as approval
+for this bounded change. Full source and geometry evidence pending.
 
 ## S156 accepted (2026-12-13)
 

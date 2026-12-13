@@ -244,6 +244,7 @@ class AssemblyExecutor:
     ) -> None:
         """Validate every solid/planar group before native edits."""
         if owner is None:
+            self._shape_translator.validate_pattern_tool_uses(model)
             if model.configuration is not None:
                 switches = model.configuration.switches
             for joint in plan_assembly(model.objects).joints:
