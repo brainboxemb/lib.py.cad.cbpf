@@ -22,9 +22,7 @@ def _intent(axis=Axis.Z, multiple=False):
     plate = ShapeIR(BoxIR(60, 40, 2), name="Plate", anchor=Anchor.BOTTOM)
     cylinder = ShapeIR(CylinderIR(8, 4, axis), anchor=Anchor.BOTTOM)
     x = ParameterIR("x_mm", LiteralIR(-20), "mm")
-    inner = ShapeIR(
-        BodyMoveIR(cylinder, (x, -1, 2)), position=(0, 1, 0)
-    )
+    inner = ShapeIR(BodyMoveIR(cylinder, (x, -1, 2)), position=(0, 1, 0))
     tool = ShapeIR(BodyMoveIR(inner, (2, 0, 0))) if multiple else inner
     joined = ShapeIR(BooleanIR(plate, tool, "join"))
     count = ParameterIR("nx_count", LiteralIR(1), "")
@@ -68,7 +66,7 @@ def test_symbolic_cylinder_repeat_plan(axis, multiple):
         0,
         2 if axis == Axis.Z else 6,
     )
-    assert seed.command.axis == axis.value
+    assert seed.command.axis == (axis.value if isinstance(axis, Axis) else axis.unit_vector())
     assert seed.target == 0 and seed.tool is None and seed.pattern_source
     repeat = plan[2]
     assert isinstance(repeat.command, PatternCommand)
