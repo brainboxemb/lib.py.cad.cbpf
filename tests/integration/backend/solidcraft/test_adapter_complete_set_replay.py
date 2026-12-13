@@ -1,11 +1,14 @@
 """Execute the first complete-set operand through the neutral adapter."""
 
+import math
+
 import pytest
 
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyPatternIR
+from cbpf.ir.primitives3d import CylinderIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR
 
 
 @pytest.mark.parametrize("initial", [(2, 2), (1, 1)])
@@ -262,3 +265,112 @@ def test_independent_complete_set_replays(native_case, native_session, native_qu
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+def test_complete_set_replays_asymmetric_cut_seed(
+    native_case, native_session, native_query
+):
+    """Given: A body with an off-center through hole, patterned as separate bodies.
+    When: Repeat the entire grid by a half turn and edit the saved count and pitch.
+    Then: Every copy retains the measured rotated hole offset and exact volume.
+    """
+    output, command = native_case("complete_set_asymmetric_cut_seed")
+    design = output / "model.sc"
+    count = ParameterIR("nx_count", LiteralIR(1), "")
+    pitch = ParameterIR("pitch_x_mm", LiteralIR(16), "mm")
+    diameter = ParameterIR("hole_mm", LiteralIR(2), "mm")
+    plate = ShapeIR(BoxIR(10, 6, 4), position=(20, 5, 3), name="Seed")
+    tool = ShapeIR(CylinderIR(diameter, 12), position=(23, 6, 3))
+    seed = ShapeIR(BooleanIR(plate, tool, "cut"))
+    grid = ShapeIR(
+        BodyPatternIR(
+            seed,
+            "rectangular",
+            (count, 2),
+            (pitch, 12),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+        )
+    )
+    root = ShapeIR(BodyPatternIR(grid, "circular", (2,), (), (0, 0, 1)))
+    model = ModelIR((root,))
+    values = {"nx_count": 1, "pitch_x_mm": 16, "hole_mm": 2}
+
+    def verify(backend):
+        expected = {}
+        for i in range(values["nx_count"]):
+            for j in range(2):
+                x, y = 20 + i * values["pitch_x_mm"], 5 + j * 12
+                expected[(x, y, 3)] = (x + 3, y + 1)
+                expected[(-x, -y, 3)] = (-x - 3, -y - 1)
+        radius = values["hole_mm"] / 2
+        bodies = backend.measure()
+        assert len(bodies) == len(expected)
+        observed = set()
+        for body in bodies:
+            assert body.closed
+            assert body.volume_mm3 == pytest.approx(
+                240 - 4 * math.pi * radius**2, abs=1e-5
+            )
+            center = tuple(
+                round((lo + hi) / 2, 6)
+                for lo, hi in zip(body.minimum, body.maximum, strict=True)
+            )
+            assert center in expected and center not in observed
+            observed.add(center)
+            x, y, z = center
+            assert body.minimum == pytest.approx((x - 5, y - 3, z - 2))
+            assert body.maximum == pytest.approx((x + 5, y + 3, z + 2))
+            faces = native_query(backend, "model.faces", {"body": body.name})["faces"]
+            bores = {
+                tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
+                for face in faces
+                if face.get("cylinder")
+                and face["cylinder"]["radius"] == pytest.approx(radius)
+            }
+            assert bores == {expected[center]}
+        assert observed == expected.keys()
+
+    with native_session(output, command, role="build") as backend:
+        authored = model.to_dict()
+        result = backend.execute(model)
+        assert model.to_dict() == authored
+        feature = result.created_features[-2]
+        name = native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+        commands = [item.to_dict() for item in backend.last_commands]
+        (repeat,) = [
+            row["params"]
+            for row in commands
+            if row["command"] == "solid.pattern.circular"
+        ]
+        assert repeat["features"] == [name] and "bodies" not in repeat
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("nx_count", 3),
+            ("pitch_x_mm", 18),
+            ("hole_mm", 3),
+            ("nx_count", 1),
+            ("pitch_x_mm", 16),
+            ("hole_mm", 2),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+            assert (
+                native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+                == name
+            )

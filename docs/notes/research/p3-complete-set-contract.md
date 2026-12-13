@@ -112,3 +112,21 @@ public behavior. Add independent negative cases for a missing completed
 body and an unexplained additional body, retaining all prior assertions.
 Run source feedback before repeating the measured complete-set cases.
 The candidate remains draft; no new milestone or merge is authorized.
+
+The first source run 49160387288 stopped at formatting in the earlier
+independent-set test. No test assertion changed when correcting it.
+Source run 49160572361 on 3554bb35 passed 1880 unit tests, 479 integration
+and seven architecture tests, static checks and API documentation.
+
+## Independent orientation witness
+
+The existing cubes prove member count, centers and volume, but their
+symmetry cannot establish a half turn of the individual body. Add one
+neutral test of the same bounded complete-set caller using an existing
+cut solid: 10 x 6 x 4 mm box with a through hole offset (+3,+1) from its
+center. Each original grid member has that relative hole offset; the
+half-turn copies must have (-3,-1). Verify measured cylinder axes,
+body bounds and analytic volume 240 - 4*pi*r^2, editable source count,
+pitch and hole diameter and saved reopening. This is a new independent
+oracle for the existing candidate, not another public operation or
+primitive-specific implementation. Keep the prior cube tests.
