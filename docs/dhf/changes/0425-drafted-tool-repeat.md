@@ -67,8 +67,9 @@ the latter references the former's exact one-feature span. Reuse
 the existing feature binding, timeline.inspect, ledger and response
 validators; the tool must be consumed and the receiver must be one
 live body before repetition. Do not mark Combine as an always-single
-result or weaken its variable-result validation. Failed or disjoint
-material results remain explicit failures.
+result or weaken its variable-result validation. Failed operations and ambiguous material inventories remain explicit
+failures. Disconnected material represented under a single body identity
+is not established; no new connectivity classifier is introduced.
 
 ## Ordered work and acceptance
 
@@ -100,4 +101,14 @@ Extended 49088211146 passed. The maintainer's 2026-12-13 continuation
 after the explicit remaining join/mirror work is interpreted as approval
 for this bounded existing-syntax change only. #1008 run 49088152564
 also passed initial count one and three, angle/count/pitch edits and
-actual component-local Path2D profiles. Implementation candidate follows.
+actual component-local Path2D profiles. The bounded implementation followed in #1010.
+
+## Accepted checkpoint
+
+Full Ready 49089236127 passed. Owner-policy integration of #1010 at
+f4afab58d50e6e6e215055a12d55da35410c4dcf has the same tree as the
+tested merge. Permanent primary 49089796261 passed and published
+ce63312a31689e992d1bbedc8c94fa58fbe614f9; immutable snapshot
+7cde17ecd24600ff372ee3808ff864babefd1994 matches tree
+d95016e0aaf3d844ffff8b3156251485523dd9c5. All 709 SolidCraft cases
+passed. [S157 review](../history/reviews/step0157-drafted-tool-repeat.md).

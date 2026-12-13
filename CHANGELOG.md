@@ -79,7 +79,10 @@ and API of the step in which they appear.
   features. Other detached tool groups, standalone Draft repetition,
   other mirror planes for this new case and whole-body pattern
   consumption are not added. No existing model migration is required.
-  Candidate evidence pending full acceptance.
+  The supported rows and mirror cases preserve the receiver through
+  saved angle, pitch and count changes. Count one retains an editable
+  original. Disconnected material, other new source and pattern modes,
+  and the full consumer assembly are not established.
 
 ## [Step 0156] - 2026-12-13
 
