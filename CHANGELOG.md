@@ -77,8 +77,8 @@ and API of the step in which they appear.
   horizontal. Raw point picks, inclined profile face selectors, rotated
   neutral planes and applied Draft repetition are not supported in this
   initial scope. SolidCraft can refuse angles or geometry that cannot be
-  built. Candidate evidence is pending; this entry is not an accepted
-  capability until the complete model checks pass.
+  built. The documented rectangular example and signed parameter edits
+  are verified in SolidCraft 0.61.0.
 
 ## [Step 0154] - 2026-12-12
 
