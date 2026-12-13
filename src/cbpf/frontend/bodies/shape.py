@@ -760,7 +760,12 @@ class Shape:
         self,
         angle_deg: Scalar,
         *,
-        faces: Faces | list[Faces] | tuple[Faces, ...],
+        faces: (
+            Faces
+            | SegmentReference
+            | list[Faces | SegmentReference]
+            | tuple[Faces | SegmentReference, ...]
+        ),
         neutral_plane: Plane | ConstructionPlane,
         pull: Axis | Vector | None = None,
     ) -> Shape:
@@ -768,7 +773,7 @@ class Shape:
 
         Args:
             angle_deg: Signed nonzero draft angle in degrees.
-            faces: Distinct cardinal faces of the current body.
+            faces: Distinct cardinal faces or authored straight profile segments.
             neutral_plane: Standard or translated plane retaining its section.
             pull: Direction parallel or opposite to the plane normal.
                 Defaults to the plane normal.
@@ -777,15 +782,40 @@ class Shape:
             The same body history with the Draft operation.
         """
         require_owned(self)
-        selection: tuple[Faces, ...]
-        if isinstance(faces, Faces):
-            selection = (faces,)
+        requested: tuple[Faces | SegmentReference, ...]
+        if isinstance(faces, (Faces, SegmentReference)):
+            requested = (faces,)
         elif isinstance(faces, (tuple, list)):
-            selection = tuple(faces)
+            requested = tuple(faces)
         else:
             raise ForgeError(
-                "INVALID_DRAFT", "Expected cardinal Faces.", "model_definition"
+                "INVALID_DRAFT",
+                "Expected cardinal Faces or authored segment references.",
+                "model_definition",
             )
+        selection: list[Faces | str] = []
+        for face in requested:
+            if isinstance(face, Faces):
+                selection.append(face)
+            elif isinstance(face, SegmentReference):
+                actual = self.segments.get(face.name)
+                if (
+                    actual is None
+                    or actual.source is not face.source
+                    or actual.index != face.index
+                ):
+                    raise ForgeError(
+                        "INVALID_DRAFT",
+                        "Segment reference does not belong to the authored contour.",
+                        "model_definition",
+                    )
+                selection.append(face.name)
+            else:
+                raise ForgeError(
+                    "INVALID_DRAFT",
+                    "Expected cardinal Faces or authored segment references.",
+                    "model_definition",
+                )
         if pull is not None and not isinstance(pull, (Axis, Vector)):
             raise ForgeError(
                 "INVALID_DRAFT", "Expected Axis or Vector pull.", "model_definition"
@@ -800,7 +830,7 @@ class Shape:
                 DraftIR(
                     self._intent,
                     dimension_value(angle_deg),
-                    selection,
+                    tuple(selection),
                     support,
                     None if pull is None else pull.unit_vector(),
                 ),

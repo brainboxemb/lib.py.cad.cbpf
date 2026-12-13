@@ -36,3 +36,50 @@ verifications:
     method: Execute the documented block example and inspect its neutral IR and volume.
     criteria:
       - The closed Slide matches the independently calculated drafted volume and the committed example intent.
+
+  - id: VER-DRAFT-PROFILE-INTENT
+    verifies: [SPEC-DRAFT-PROFILE-FACES, SPEC-DRAFT-PARAMETERS]
+    owner: unit.frontend
+    method: Inspect authored segment identity, serialized selection and parameter dependencies.
+    criteria:
+      - The exact receiver, segment names, angle, length and plane dependencies are retained.
+  - id: VER-DRAFT-PROFILE-INVALID
+    verifies: [SPEC-DRAFT-PROFILE-FACES, SPEC-DRAFT-VALIDATION]
+    owner: unit.frontend
+    method: Author foreign, duplicate, raw and unsupported contour selections.
+    criteria:
+      - ForgeError prevents invalid intent before execution.
+  - id: VER-DRAFT-PROFILE-WIRE
+    verifies: [SPEC-DRAFT-PROFILE-FACES]
+    owner: unit.backend
+    method: Inspect the demanded cap observations and bound Draft request.
+    criteria:
+      - Each selected segment demands both cap boundaries of the exact extrusion.
+  - id: VER-DRAFT-PROFILE-OBSERVED
+    verifies: [SPEC-DRAFT-PROFILE-FACES, SPEC-DRAFT-VALIDATION]
+    owner: unit.backend
+    method: Resolve exact measured planar face identity and reject bad observations.
+    criteria:
+      - Only one exact planar face on the requested receiver is accepted.
+  - id: VER-DRAFT-PROFILE-GEOMETRY
+    verifies: [SPEC-DRAFT-PROFILE-FACES, SPEC-DRAFT-PARAMETERS]
+    owner: integration.backend.solidcraft
+    method: Measure negative-offset trapezoid sections and volume through saved edits.
+    criteria:
+      - Both selected sides change, the four other planes and unrelated solid remain unchanged.
+      - Length, angle and neutral plane edits preserve the independently predicted geometry.
+      - Four distinct named flanks and neck faces preserve the nominal key shoulder below the edge land and the independently calculated closed volume.
+  - id: VER-DRAFT-PROFILE-EXAMPLE
+    verifies: [features.draft, SPEC-DRAFT-PROFILE-FACES]
+    owner: integration.forge
+    method: Execute the documented inclined flank example and inspect its neutral IR and volume.
+    criteria:
+      - The closed Slide matches the committed intent and independently calculated volume.
+
+  - id: VER-DRAFT-PROFILE-MIXED
+    verifies: [SPEC-DRAFT-PROFILE-FACES, SPEC-DRAFT-VALIDATION]
+    owner: integration.backend.solidcraft
+    method: Mix one named side and one distinct or identical cardinal face.
+    criteria:
+      - Distinct sides produce the independently calculated closed volume.
+      - Selecting the same actual face twice is refused before Draft.

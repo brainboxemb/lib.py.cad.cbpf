@@ -49,6 +49,40 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0156] - 2026-12-13
+
+### Public API and behavior
+
+- **Added:** `Shape.draft(..., faces=...)` accepts straight original
+  profile segment references as well as cardinal faces. This allows
+  drafting an already inclined dovetail flank without tapering the
+  top, bottom or all profile edges.
+
+  ```python
+  from cbpf import Axis, Direction, Plane, Polygon2D, Sketch
+
+  with Sketch("Section", plane=Plane.YZ, offset=24) as section:
+      Polygon2D([
+          ("bottom", (-6, 0)), ("right_flank", (6, 0)),
+          ("top", (3, 6)), ("left_flank", (-3, 6)),
+      ])
+  body = section.extrude(12, dir=Direction.NEGATIVE)
+  model = body.draft(
+      angle_deg=-5,
+      faces=(body.segments["left_flank"], body.segments["right_flank"]),
+      neutral_plane=Plane.YZ.move(x=24),
+      pull=-Axis.X,
+  )
+  ```
+
+  Named selection initially requires a direct one-sided extrusion of
+  one straight, unrounded contour on a standard or offset sketch plane.
+  References from another contour, raw strings, duplicate actual faces,
+  patterned or constrained sketches, multiple regions and prior body
+  operations are not supported. No model-source migration is required.
+  Candidate evidence is pending; this entry is not accepted until
+  complete qualification passes.
+
 ## [Step 0155] - 2026-12-13
 
 ### Public API and behavior

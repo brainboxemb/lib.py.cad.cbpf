@@ -27,7 +27,11 @@ from cbpf.backend.solidcraft.executors.context import (
     invalid_response,
     native_payload,
 )
-from cbpf.backend.solidcraft.faces import NativeFace, select_face
+from cbpf.backend.solidcraft.faces import (
+    NativeFace,
+    select_face,
+    select_named_planar_face,
+)
 from cbpf.backend.solidcraft.named_edges import (
     NamedPick,
     ObservedPick,
@@ -43,6 +47,7 @@ from cbpf.backend.solidcraft.shell_faces import (
 )
 from cbpf.backend.solidcraft.translators.plan import JoinEdgePlan, PlannedCommand
 from cbpf.ir.shape import Face
+from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges
 from cbpf.shared.geometry.faces import CARDINAL_FACES
 
@@ -300,7 +305,7 @@ class TopologyExecutor:
         return command.bind_faces(tuple(names)), response
 
     def bind_draft(
-        self, command: DraftCommand, target: str | None
+        self, command: DraftCommand, target: str | None, step: PlannedCommand
     ) -> tuple[DraftCommand, dict[str, Any]]:
         """Resolve the actual distinct selected planar faces on one body."""
         if target is None:
@@ -313,9 +318,22 @@ class TopologyExecutor:
         )
         names: list[str] = []
         for reference in command.selection:
-            selected = select_face(reference, target, response)
+            if isinstance(reference, str):
+                if step.named_source is None or step.named_source != step.target:
+                    raise invalid_response("Missing exact Draft extrusion provenance.")
+                observed = self._named_observed.get(step.named_source, {})
+                (name,) = profile_faces(reference, observed)
+                selected = select_named_planar_face(name, target, response)
+            else:
+                selected = select_face(reference, target, response)
             if not selected.exact or not selected.name:
                 raise invalid_response("Draft requires exact observed face names.")
+            if selected.name in names:
+                raise ForgeError(
+                    "INVALID_DRAFT",
+                    "Draft selections resolve to the same actual face.",
+                    "backend_execution",
+                )
             names.append(selected.name)
         return command.bind_faces(tuple(names)), response
 

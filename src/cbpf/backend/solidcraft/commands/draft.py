@@ -14,7 +14,7 @@ class DraftCommand(Command):
     """Tilt the exact selected faces of one body."""
 
     angle: float | str
-    selection: tuple[Face, ...]
+    selection: tuple[Face | str, ...]
     neutral_plane: Plane | ConstructionPlaneIR | int
     pull: XYZ | None = None
     body: str | None = None

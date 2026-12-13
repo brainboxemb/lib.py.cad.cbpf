@@ -12,7 +12,7 @@ from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
-from cbpf.backend.solidcraft.named_edges import plan_named_member
+from cbpf.backend.solidcraft.named_edges import plan_named_edges, plan_named_member
 from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.plan import (
@@ -97,16 +97,29 @@ def plan_modifier(
         source = context.realize(geometry.source, position)
         plane = geometry.neutral_plane
         base = plane if isinstance(plane, Plane) else plane.base
+        names = tuple(face for face in geometry.faces if isinstance(face, str))
+        picks = (
+            plan_named_edges(
+                geometry.source, Edges.from_profile(*names), position, translate
+            )
+            if names
+            else ()
+        )
         return context.emit(
             PlannedCommand(
                 DraftCommand(
                     native_scalar(geometry.angle_deg, "deg"),
-                    tuple(Face(geometry.source, face) for face in geometry.faces),
+                    tuple(
+                        face if isinstance(face, str) else Face(geometry.source, face)
+                        for face in geometry.faces
+                    ),
                     geometry.neutral_plane,
                     geometry.pull or standard_frame(base).z,
                 ),
                 source,
                 expected_name=shape.name,
+                named_picks=picks,
+                named_source=source if picks else None,
             )
         )
     if isinstance(geometry, ShellIR):
