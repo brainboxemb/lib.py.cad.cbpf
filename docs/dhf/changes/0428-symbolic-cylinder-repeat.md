@@ -60,3 +60,25 @@ Engine runs 49092818645 and 49100337926 establish symbolic placement,
 signed-axis and count-one feasibility, not the public extension.
 Run 49101587420 passed three consumer-shaped sphere-repeat templates.
 Do not expand sphere lowering based on those results.
+
+## Comparison and candidate evidence
+
+Pinned SCPF already lowers a translated primitive to its placement and
+can apply it directly as a CSG tool. Its rectangular pattern uses typed
+source selection and stable feature names, with a different public
+signature. The existing SCPF rectangular-pattern contract test covers an
+applied sketch cut, not this exact moved-cylinder join repeat. CBPF
+retains its own observed feature binding and authored identity audit.
+No production changes are necessary or included.
+
+Source run 49139170588 passed all static and documentation checks,
+1825 unit tests and 479 integration tests (30.4 seconds). The focused
+SolidCraft job of 49139410033 passed four cases (40.1 seconds), including
+two signed-axis adapter cases and the catalog BusPrint base with only
+spacer construction replaced. The latter preserves connector cutouts,
+notch, six bore walls and clearance, appearance, independent volume and
+bounds at lengths 64 and 68 mm and after reopening. The catalog source
+itself is unchanged. The separate verification module found the new
+witness lacked its structured Given/When/Then test description; correct
+that test metadata without changing its assertions. Full Ready remains
+required.

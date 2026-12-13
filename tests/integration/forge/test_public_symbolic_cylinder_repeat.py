@@ -261,10 +261,13 @@ model = BusPrintBase().with_appearance("#1E90FF")
 
 
 @pytest.mark.verifies(
-    "VER-SHAPE-SYMBOLIC-CYLINDER-PUBLIC", id="TEST-SHAPE-SYMBOLIC-CYLINDER-BUSPRINT"
+    "VER-SHAPE-SYMBOLIC-CYLINDER-BUSPRINT", id="TEST-SHAPE-SYMBOLIC-CYLINDER-BUSPRINT"
 )
 def test_busprint_base_symbolic_spacers(native_case, forge_session, native_query):
-    """Given the catalog base, preserve all cuts, bores and editable geometry."""
+    """Given: The catalog base with only its spacer construction replaced.
+    When: Apply both cylinder patterns and edit PCB length after reopening.
+    Then: Preserve the measured cuts, bores, appearance and editable geometry.
+    """
     output, command = native_case("public_busprint_symbolic_spacers")
     design = output / "busprint.sc"
 
@@ -283,9 +286,7 @@ def test_busprint_base_symbolic_spacers(native_case, forge_session, native_query
         assert body.minimum == pytest.approx((-length / 2 - 9, -12.5, 0), abs=1e-4)
         assert body.maximum == pytest.approx((length / 2 + 9, 12.5, 4), abs=1e-4)
         stations = [(sign * (length / 2 - 4), -0.5) for sign in (-1, 1)] + [
-            (sign * (length / 2 + 3.5), y)
-            for sign in (-1, 1)
-            for y in (-6, 6)
+            (sign * (length / 2 + 3.5), y) for sign in (-1, 1) for y in (-6, 6)
         ]
         faces = native_query(backend, "model.faces", {"body": body.name})["faces"]
         bore_faces = [
@@ -330,11 +331,15 @@ def test_busprint_base_symbolic_spacers(native_case, forge_session, native_query
         assert model.to_dict() == authored
         commands = [item.to_dict() for item in backend.last_commands]
         joins = [
-            row for row in commands
-            if row["command"] == "solid.cylinder" and row["params"]["operation"] == "join"
+            row
+            for row in commands
+            if row["command"] == "solid.cylinder"
+            and row["params"]["operation"] == "join"
         ]
         assert len(joins) == 2
-        patterns = [row for row in commands if row["command"] == "solid.pattern.rectangular"]
+        patterns = [
+            row for row in commands if row["command"] == "solid.pattern.rectangular"
+        ]
         assert len(patterns) == 4
         assert all(len(row["params"]["features"]) == 1 for row in patterns)
         assert len({tuple(row["params"]["features"]) for row in patterns}) == 4
@@ -349,7 +354,8 @@ def test_busprint_base_symbolic_spacers(native_case, forge_session, native_query
         verify(fresh, backend, 64)
         for length in (68, 64):
             edit = native_query(
-                backend, "parameters.change",
+                backend,
+                "parameters.change",
                 {"name": "pcb_length_mm", "expression": length},
             )
             assert edit["errors"] == [], edit

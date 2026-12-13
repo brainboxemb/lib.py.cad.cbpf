@@ -143,3 +143,9 @@ verifications:
     method: Generate a component with successive public spacer patterns and six later through bores; edit PCB length and spacer height and reopen.
     criteria:
       - Preserve one component-owned receiver and distinct applied pattern sources; measured volume, bounds, station tops and bore walls agree after edits and reopening.
+  - id: VER-SHAPE-SYMBOLIC-CYLINDER-BUSPRINT
+    verifies: [SPEC-SHAPE-SYMBOLIC-CYLINDER-REPEAT, BKS-SC-SHAPE-SYMBOLIC-CYLINDER-REPEAT]
+    owner: integration.forge
+    method: Use the pinned catalog BusPrint base and dimensions with only spacer construction replaced by two cylinder joins and their applied rectangular patterns; retain the connector openings, notch, six bores and appearance. Edit PCB length from 64 to 68 and back, saving and reopening each state.
+    criteria:
+      - Two cylinder joins and four distinct feature repeats produce one closed receiver with independent catalog volume and bounds; all six cylindrical walls and through-bore rays match the independently derived stations; appearance is preserved.

@@ -80,8 +80,11 @@ rectangular join repeat, limited to an exclusive relative move chain
 and existing public signature. Default XY, start alignment, no
 reversal or omission. #1014 public baseline 49100751773 confirms the
 cylinder refusal and already-working sphere cut repeat. Retain the
-existing sphere route. Candidate source and geometry evidence pending;
-do not claim acceptance before full Ready, owner integration, permanent
+existing sphere route. Source 49139170588 passed (1825 unit, 479 integration).
+Focused SolidCraft job 49139410033 passed all four cases, including
+BusPrint base with only the spacer construction replaced; independent
+verification found missing test-description metadata, corrected before Ready.
+Do not claim acceptance before full Ready, owner integration, permanent
 primary and exact immutable archive.
 
 ## S158 accepted — ordinary patterned Boolean tools
