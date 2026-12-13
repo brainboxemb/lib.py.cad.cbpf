@@ -33,3 +33,17 @@ closed receiver, the measured sections, independent volumes, bounds
 and saved reopening. This removes a potential need to constrain
 pitch to exceed diameter in the proposed ordinary-tool contract.
 It is not a CBPF ordinary patterned Boolean implementation.
+
+## Outside original cut — additional boundary witness
+
+Existing ordinary cut removes material only where overlapping. The
+original pattern member may be outside the receiver while later members
+intersect it. Test the current applied route with the r=2 cut seed
+center x=-5, plate x=0..60 and pitch 10 or 8. Only the original is
+outside; every later station is wholly in material. For count N
+the expected volume is 12000-(N-1)*8*pi, including unchanged count
+one. Test both initial counts one and three, count growth/shrink,
+pitch edits, independent pocket bottom and saved reopening. A refusal
+or wrong geometry is evidence of a route limitation, not permission
+to drop the original or silently select a different seed. No product
+or acceptance criteria change.
