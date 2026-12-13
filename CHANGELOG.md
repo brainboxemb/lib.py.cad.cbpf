@@ -49,6 +49,33 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0159] - 2026-12-13
+
+### Public API and behavior
+
+- **Added:** Join an ordinary rectangular pattern of an extrusion
+  attached to the exact receiving face.
+
+  ```python
+  from cbpf import Anchor, Box, Faces, Rectangle2D, Sketch
+
+  plate = Box(60, 40, 5, anchor=Anchor.BOTTOM)
+  with Sketch("Post", plane=plate.face(Faces.TOP)) as sketch:
+      Rectangle2D(4, 6).move(-20, -10)
+  post = sketch.extrude(4)
+  posts = post.rectangular_pattern(count=(3, 2), spacing=(15, 20))
+  model = plate + posts
+  ```
+
+  One literal rectangle or two concentric circles, positive one-sided
+  extrusion, default XY grid, start alignment, no reversal or omissions.
+  Height and grid quantities remain editable, including count one.
+  No separate tool naming, sharing, taper, projections, explicit profile
+  selection, other profile types or attached cutting patterns.
+  Existing explicit applied patterns remain supported; no migration.
+  Measured count, pitch, height and receiver-wall edits, including saved
+  reopening and later cuts on the same component, passed.
+
 ## [Step 0158] - 2026-12-13
 
 ### Public API and behavior
@@ -71,13 +98,12 @@ and API of the step in which they appear.
   cylinder with literal placement, start alignment, no reversal or
   omission and a single
   material receiver. Connected joins and cuts retaining one solid
-  are supported by this candidate; arbitrary disconnected, split
+  are supported; arbitrary disconnected, split
   or empty results, other tool families and independent reuse of
   the tool set remain outside this scope. The composite Boolean
   cannot itself be selected as one named or applied feature.
   Existing explicit applied patterns and standalone body patterns
-  are unchanged. No consumer migration. Candidate evidence pending
-  full acceptance.
+  are unchanged. No consumer migration.
 
 ## [Step 0157] - 2026-12-13
 
