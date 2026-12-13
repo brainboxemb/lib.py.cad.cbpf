@@ -782,6 +782,7 @@ class Shape:
             The same body history with the Draft operation.
         """
         require_owned(self)
+        requested: tuple[Faces | SegmentReference, ...]
         if isinstance(faces, (Faces, SegmentReference)):
             requested = (faces,)
         elif isinstance(faces, (tuple, list)):

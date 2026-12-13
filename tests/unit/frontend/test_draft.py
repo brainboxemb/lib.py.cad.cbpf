@@ -78,7 +78,12 @@ def test_draft_profile_references_preserve_exact_source_and_serialization():
     """
     with Sketch("Section", plane=Plane.YZ, offset=24) as section:
         profile = Polygon2D(
-            [("base", (-6, 0)), ("right", (6, 0)), ("top", (3, 6)), ("left", (-3, 6))]
+            [
+                ("base", (-6, 0)),
+                ("right", (6, 0)),
+                ("top", (3, 6)),
+                ("left", (-3, 6)),
+            ]
         )
     body = section.extrude(Parameter("length_mm", 12), dir=Direction.NEGATIVE)
     result = body.draft(

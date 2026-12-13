@@ -22,7 +22,7 @@ usage:
   - description: Widen only the inclined flanks of a trapezoid toward negative X.
     code: |
       from cbpf import Axis, Direction, Plane, Polygon2D, Sketch
-      
+
       with Sketch("Section", plane=Plane.YZ, offset=24) as section:
           Polygon2D(
               [

@@ -288,7 +288,9 @@ def test_draft_named_negative_profile(native_case, native_session, native_query)
         assert len(names) == len(set(names)) == 2
         verify(backend, 20, 24, -5)
         backend.save(path)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(path)})
         verify(backend, 20, 24, -5)
         for name, expression, extent, neutral, angle in (
@@ -309,3 +311,40 @@ def test_draft_named_negative_profile(native_case, native_session, native_query)
             backend.save(path)
             native_query(backend, "doc.open", {"path": str(path)})
             verify(backend, extent, neutral, angle)
+
+
+@pytest.mark.verifies("VER-DRAFT-PROFILE-MIXED", id="TEST-DRAFT-PROFILE-MIXED")
+@pytest.mark.parametrize("duplicate", [False, True])
+def test_named_and_cardinal_draft(duplicate, native_case, native_session):
+    """Given: A direct rectangular contour extrusion with a named right side.
+    When: Draft that side and a distinct or coincident cardinal face.
+    Then: Draft exactly two sides or refuse the repeated actual face.
+    """
+    output, command = native_case(f"draft_named_cardinal_{duplicate}")
+    points = ((-10, -6), (10, -6), (10, 6), (-10, 6))
+    profile = ContourIR(
+        tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
+        tuple(LineSegmentIR(name) for name in ("front", "right", "back", "left")),
+    )
+    source = ShapeIR(ExtrudeIR(profile, 6), name="Slide")
+    cardinal = Faces.RIGHT if duplicate else Faces.FRONT
+    root = ShapeIR(
+        DraftIR(source, 5, ("right", cardinal), Plane.XY),
+        name="Slide",
+    )
+    with native_session(output, command, role="build") as backend:
+        if duplicate:
+            with pytest.raises(ForgeError) as caught:
+                backend.execute(ModelIR((root,)))
+            assert caught.value.code == "INVALID_DRAFT"
+            assert "same actual face" in str(caught.value)
+            return
+        backend.execute(ModelIR((root,)))
+        (body,) = backend.measure()
+        assert body.name == "Slide" and body.closed
+        factor = math.tan(math.radians(5))
+        expected = 20 * 12 * 6 - 32 * 18 * factor + 72 * factor**2
+        assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
+        commands = [item.to_dict() for item in backend.last_commands]
+        (draft,) = [row for row in commands if row["command"] == "solid.draft"]
+        assert len(set(draft["params"]["faces"])) == 2

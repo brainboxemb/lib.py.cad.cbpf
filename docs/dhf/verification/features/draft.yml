@@ -74,3 +74,11 @@ verifications:
     method: Execute the documented inclined flank example and inspect its neutral IR and volume.
     criteria:
       - The closed Slide matches the committed intent and independently calculated volume.
+
+  - id: VER-DRAFT-PROFILE-MIXED
+    verifies: [SPEC-DRAFT-PROFILE-FACES, SPEC-DRAFT-VALIDATION]
+    owner: integration.backend.solidcraft
+    method: Mix one named side and one distinct or identical cardinal face.
+    criteria:
+      - Distinct sides produce the independently calculated closed volume.
+      - Selecting the same actual face twice is refused before Draft.
