@@ -26,7 +26,10 @@ from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetPerforateCommand,
 )
 from cbpf.backend.solidcraft.named_edges import NamedPick, plan_sheet_profile
-from cbpf.backend.solidcraft.pattern_sources import symbolic_cylinder_join_chain
+from cbpf.backend.solidcraft.pattern_sources import (
+    moved_cylinder_chain,
+    symbolic_cylinder_join_chain,
+)
 from cbpf.backend.solidcraft.presentation import presentation_owners
 from cbpf.backend.solidcraft.translators.booleans import plan_boolean
 from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
@@ -293,7 +296,8 @@ class ShapeTranslator:
                     isinstance(pattern, BodyPatternIR)
                     and not pattern.has_feature_source
                 ):
-                    candidates[key] = (geometry.right, pattern.source)
+                    chain = moved_cylinder_chain(pattern.source)
+                    candidates[key] = (geometry.right, *(chain or (pattern.source,)))
             if isinstance(geometry, BodyPatternIR):
                 chain = symbolic_cylinder_join_chain(geometry)
                 if chain is not None:
@@ -712,6 +716,12 @@ class ShapeTranslator:
             _PlanContext(self, commands, copies),
             self._extrude.translate,
             moved_cylinder=copies.symbolic_cylinder_joins.get(id(shape)),
+            pattern_tool_chain=(
+                moved_cylinder_chain(geometry.right.geometry.source)
+                if isinstance(geometry.right.geometry, BodyPatternIR)
+                and not geometry.right.geometry.has_feature_source
+                else None
+            ),
         )
 
     def _primitive_translator(self, geometry: object) -> PrimitiveTranslator[Any]:

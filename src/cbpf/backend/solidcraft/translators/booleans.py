@@ -49,6 +49,7 @@ def plan_boolean(
     translate: Callable[[ExtrudeIR], ExtrudePlan],
     *,
     moved_cylinder: tuple[ShapeIR, ...] | None = None,
+    pattern_tool_chain: tuple[ShapeIR, ...] | None = None,
 ) -> int:
     """Preserve direct applied features and exact composite tool dependencies."""
     if moved_cylinder is not None:
@@ -60,22 +61,7 @@ def plan_boolean(
             raise planning_error(
                 "Moved cylinder repeat requires an exclusive local join."
             )
-        offset: ScalarXYZ = position
-        for node in moved_cylinder[:-1]:
-            move = node.geometry
-            assert isinstance(move, BodyMoveIR)
-            x, y, z = offset
-            px, py, pz = node.position
-            dx, dy, dz = move.offset
-            offset = (
-                add_scalar(add_scalar(x, px), dx),
-                add_scalar(add_scalar(y, py), dy),
-                add_scalar(add_scalar(z, pz), dz),
-            )
-        seed = moved_cylinder[-1]
-        x, y, z = offset
-        cx, cy, cz = seed.primitive_center_coordinates()
-        center = (add_scalar(x, cx), add_scalar(y, cy), add_scalar(z, cz))
+        seed, center = _moved_cylinder_center(moved_cylinder, position)
         target = context.realize(geometry.left, position)
         return context.apply_primitive(seed, position, "join", target, center=center)
     right_geometry = geometry.right.geometry
@@ -84,7 +70,13 @@ def plan_boolean(
         and not right_geometry.has_feature_source
     ):
         return _plan_pattern_tool(
-            shape, geometry, right_geometry, position, context, translate
+            shape,
+            geometry,
+            right_geometry,
+            position,
+            context,
+            translate,
+            pattern_tool_chain,
         )
     if geometry.operation == "cut" and context.is_direct_pattern_source(shape):
         tool = geometry.right
@@ -256,6 +248,7 @@ def _plan_pattern_tool(
     position: tuple[float, float, float],
     context: PlanContext,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
+    chain: tuple[ShapeIR, ...] | None,
 ) -> int:
     """Apply one eligible ordinary seed and repeat its observed material feature."""
     seed = pattern.source
@@ -271,7 +264,13 @@ def _plan_pattern_tool(
         or pattern.alignment != ("start", "start")
         or pattern.reversed != (False, False)
         or pattern.suppress
-        or (not isinstance(seed.geometry, CylinderIR) and not attached)
+        or (
+            not isinstance(seed.geometry, CylinderIR) and not attached and chain is None
+        )
+        or (
+            chain is not None
+            and (pattern.direction != (1, 0, 0) or pattern.direction2 != (0, 1, 0))
+        )
         or any(
             node.name is not None
             or node.feature_name is not None
@@ -279,7 +278,7 @@ def _plan_pattern_tool(
             or node.material is not None
             or node.appearance is not None
             or context.is_copy_dependency(node)
-            for node in (boolean.right, seed)
+            for node in (boolean.right, *(chain or (seed,)))
         )
     ):
         raise planning_error(
@@ -296,11 +295,44 @@ def _plan_pattern_tool(
             translate,
             pattern_source=True,
         )
+    elif chain is not None:
+        primitive, center = _moved_cylinder_center(chain, position)
+        index = context.apply_primitive(
+            primitive,
+            position,
+            boolean.operation,
+            target,
+            center=center,
+            pattern_source=True,
+        )
     else:
         index = context.apply_primitive(
             seed, position, boolean.operation, target, pattern_source=True
         )
     return emit_pattern(pattern, index, (index,), context)
+
+
+def _moved_cylinder_center(
+    chain: tuple[ShapeIR, ...], position: tuple[float, float, float]
+) -> tuple[ShapeIR, ScalarXYZ]:
+    """Compose relative offsets without evaluating the cylinder parameters."""
+    offset: ScalarXYZ = position
+    for node in chain[:-1]:
+        move = node.geometry
+        assert isinstance(move, BodyMoveIR)
+        x, y, z = offset
+        px, py, pz = node.position
+        dx, dy, dz = move.offset
+        offset = (
+            add_scalar(add_scalar(x, px), dx),
+            add_scalar(add_scalar(y, py), dy),
+            add_scalar(add_scalar(z, pz), dz),
+        )
+    seed = chain[-1]
+    x, y, z = offset
+    cx, cy, cz = seed.primitive_center_coordinates()
+    center = (add_scalar(x, cx), add_scalar(y, cy), add_scalar(z, cz))
+    return seed, center
 
 
 def _attached_pattern_seed(

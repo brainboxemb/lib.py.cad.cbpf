@@ -268,7 +268,63 @@ def test_busprint_base_symbolic_spacers(native_case, forge_session, native_query
     When: Apply both cylinder patterns and edit PCB length after reopening.
     Then: Preserve the measured cuts, bores, appearance and editable geometry.
     """
-    output, command = native_case("public_busprint_symbolic_spacers")
+    _verify_busprint_base(
+        _BUSPRINT_SOURCE,
+        "public_busprint_symbolic_spacers",
+        native_case,
+        forge_session,
+        native_query,
+    )
+
+
+@pytest.mark.verifies(
+    "VER-SHAPE-SYMBOLIC-PATTERN-BUSPRINT", id="TEST-SHAPE-SYMBOLIC-PATTERN-BUSPRINT"
+)
+def test_busprint_base_ordinary_symbolic_spacers(
+    native_case, forge_session, native_query
+):
+    """Given: The pinned catalog base with ordinary cylinder pattern operands.
+    When: Join both patterns, drill the six original bores and edit saved length.
+    Then: Preserve the same independently measured geometry and appearance.
+    """
+    start = _BUSPRINT_SOURCE.index("    def _add_spacers(")
+    end = _BUSPRINT_SOURCE.index("    def _drill_mounting_holes(")
+    source = (
+        _BUSPRINT_SOURCE[:start]
+        + """
+    def _add_spacers(self, body):
+        inner_x = self.pcb_length_mm / 2 - self.pcb_hole_inset_mm
+        outer_x = self.pcb_length_mm / 2 + self.outer_hole_offset_mm
+        inner = Cylinder(
+            d=self.inner_boss_diameter_mm, h=self.spacer_height_mm,
+            anchor=Anchor.BOTTOM,
+        ).move(x=-inner_x, y=self.hole_y_offset_mm, z=self.base_thickness_mm)
+        inner_posts = inner.rectangular_pattern(
+            count=(2, 1), spacing=(2 * inner_x, self.outer_hole_pitch_mm),
+        )
+        outer = Cylinder(
+            d=self.outer_boss_diameter_mm, h=self.spacer_height_mm,
+            anchor=Anchor.BOTTOM,
+        ).move(x=-outer_x, y=-self.outer_hole_pitch_mm / 2, z=self.base_thickness_mm)
+        outer_posts = outer.rectangular_pattern(
+            count=(2, 2), spacing=(2 * outer_x, self.outer_hole_pitch_mm),
+        )
+        return body + inner_posts + outer_posts
+
+"""
+        + _BUSPRINT_SOURCE[end:]
+    )
+    _verify_busprint_base(
+        source,
+        "public_busprint_ordinary_symbolic_spacers",
+        native_case,
+        forge_session,
+        native_query,
+    )
+
+
+def _verify_busprint_base(source, case, native_case, forge_session, native_query):
+    output, command = native_case(case)
     design = output / "busprint.sc"
 
     def verify(forge, backend, length):
@@ -325,7 +381,7 @@ def test_busprint_base_symbolic_spacers(native_case, forge_session, native_query
         assert appearance["body"]["appearance"]["color"].upper() == "#1E90FF"
 
     with forge_session(output, command) as (forge, backend):
-        model = forge.load_model(_BUSPRINT_SOURCE, filename="busprint_base.py")
+        model = forge.load_model(source, filename="busprint_base.py")
         authored = model.to_dict()
         forge.execute(model)
         assert model.to_dict() == authored
