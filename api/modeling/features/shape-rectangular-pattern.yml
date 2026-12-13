@@ -13,6 +13,8 @@ description: |
 
   **Supported additive features.** The immediate direct join of a cylinder or a sketch extrusion attached to an actual face can be repeated without creating temporary tool bodies. A complete explicitly selected cylinder join followed by cut(s) and optional modifiers can also be repeated; unrelated intervening operations remain excluded.
 
+  An immediate join of an exclusive unnamed and unannotated cylinder placed by parameter-dependent relative moves may be repeated by selecting that exact applied tool. This case requires a singular source, default XY grid, start alignment, no reversal and no omissions. Count one remains editable. Grouped or named selection of the moved tool and ordinary patterned Boolean operands with symbolic seed placement are outside this extension.
+
   **Supported cutting features.** In addition to holes and direct cuts, an unnamed union of relatively moved Cylinder and Cone cutters can be applied as ordered cuts and repeated together, retaining parameter-dependent placement, dimensions, counts and pitches. Other compound tools have not been verified. A direct cut of multiple profiles in one sketch can be repeated on the original flat sheet before folding; use separate closed regions in that sketch for disjoint openings.
 
   **Applied modifiers and groups.** An immediate fillet or chamfer result can be repeated on corresponding existing edges. Supply a sequence of distinct applied sources to repeat selected operations together in their original timeline order. Each selected operation must retain its complete supported feature span on the same body. An explicitly grouped unnamed union of placed cylinder or cone cutters retains every cut command. The additive restrictions above also apply to groups.
