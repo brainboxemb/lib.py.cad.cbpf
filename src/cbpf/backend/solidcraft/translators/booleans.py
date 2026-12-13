@@ -4,7 +4,6 @@ from collections.abc import Callable
 from dataclasses import replace
 
 from cbpf.backend.solidcraft.commands import CombineCommand
-from cbpf.backend.solidcraft.pattern_sources import moved_cylinder_chain
 from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
 from cbpf.backend.solidcraft.translators.loft import translate_loft
 from cbpf.backend.solidcraft.translators.patterns import emit_pattern
@@ -50,6 +49,7 @@ def plan_boolean(
     translate: Callable[[ExtrudeIR], ExtrudePlan],
     *,
     moved_cylinder: tuple[ShapeIR, ...] | None = None,
+    pattern_tool_chain: tuple[ShapeIR, ...] | None = None,
 ) -> int:
     """Preserve direct applied features and exact composite tool dependencies."""
     if moved_cylinder is not None:
@@ -70,7 +70,13 @@ def plan_boolean(
         and not right_geometry.has_feature_source
     ):
         return _plan_pattern_tool(
-            shape, geometry, right_geometry, position, context, translate
+            shape,
+            geometry,
+            right_geometry,
+            position,
+            context,
+            translate,
+            pattern_tool_chain,
         )
     if geometry.operation == "cut" and context.is_direct_pattern_source(shape):
         tool = geometry.right
@@ -242,10 +248,10 @@ def _plan_pattern_tool(
     position: tuple[float, float, float],
     context: PlanContext,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
+    chain: tuple[ShapeIR, ...] | None,
 ) -> int:
     """Apply one eligible ordinary seed and repeat its observed material feature."""
     seed = pattern.source
-    chain = moved_cylinder_chain(seed)
     attached = isinstance(seed.geometry, ExtrudeIR) and _attached_pattern_seed(
         boolean, pattern, seed.geometry
     )

@@ -716,6 +716,12 @@ class ShapeTranslator:
             _PlanContext(self, commands, copies),
             self._extrude.translate,
             moved_cylinder=copies.symbolic_cylinder_joins.get(id(shape)),
+            pattern_tool_chain=(
+                moved_cylinder_chain(geometry.right.geometry.source)
+                if isinstance(geometry.right.geometry, BodyPatternIR)
+                and not geometry.right.geometry.has_feature_source
+                else None
+            ),
         )
 
     def _primitive_translator(self, geometry: object) -> PrimitiveTranslator[Any]:
