@@ -11,11 +11,15 @@ from cbpf.backend.solidcraft.named_edges import (
     profile_faces,
 )
 from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
-from cbpf.ir import BoxIR, ExtrudeIR, ModelIR, ShapeIR
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir import BoxIR, DraftIR, ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, FeatureMirrorIR
 from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
-from cbpf.shared.geometry import Direction, Edges, Plane
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Direction, Edges, Faces, Plane
 
 
 def test_draft_named_negative_profile(native_case, native_session, native_query):
@@ -193,3 +197,159 @@ def test_draft_named_negative_profile(native_case, native_session, native_query)
             backend.save(path)
             native_query(backend, "doc.open", {"path": str(path)})
             verify(backend, extent, neutral, angle)
+
+
+def _detached_draft_tool(operation, angle):
+    """Build the same closed stock and a cardinal two-sided Draft tool."""
+    stock = ShapeIR(BoxIR(44, 60, 12), position=(0, 0, 6), name="Stock")
+    blank = ShapeIR(
+        BoxIR(20, 8, 6),
+        position=(12, -15, 7 if operation == "cut" else 14),
+        name="Tool",
+    )
+    tool = ShapeIR(
+        DraftIR(
+            blank,
+            angle,
+            (Faces.FRONT, Faces.BACK),
+            ConstructionPlaneIR(Plane.YZ, (2, 0, 0)),
+            (1, 0, 0),
+        ),
+        name="Tool",
+    )
+    return ShapeIR(BooleanIR(stock, tool, operation), name="Stock")
+
+
+@pytest.mark.parametrize(
+    "operation,repeat", [("cut", False), ("join", False), ("cut", True)]
+)
+def test_draft_detached_composition(
+    operation, repeat, native_case, native_session, native_query
+):
+    """Given: A stock and a detached, cardinal two-sided Draft tool.
+    When: Apply the tool using CBPF neutral intent; repeat the cut if requested.
+    Then: The exact consuming Combine and measured sections remain editable.
+    """
+    output, command = native_case(f"draft_detached_{operation}_{repeat}")
+    path = output / "model.sc"
+    angle = ParameterIR("draft_deg", LiteralIR(3), "deg")
+    combined = _detached_draft_tool(operation, angle)
+    count = ParameterIR("repeat_count", LiteralIR(3), "")
+    root = (
+        ShapeIR(
+            BodyPatternIR(combined, "linear", (count,), (15,), (0, 1, 0),
+                          source_step=0),
+            name="Stock",
+        )
+        if repeat
+        else combined
+    )
+
+    def verify(backend, angle, stations):
+        (body,) = backend.measure()
+        assert body.name == "Stock" and body.closed
+        cut = operation == "cut"
+        factor = math.tan(math.radians(angle))
+        volume = 20 * (6 if cut else 5) * (8 - 20 * factor)
+        expected = 44 * 60 * 12 + (-1 if cut else 1) * stations * volume
+        assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
+        samples = [
+            (x, -15 + station * 15, sign)
+            for x in (4, 12, 20)
+            for station in range(stations)
+            for sign in (-1, 1)
+        ]
+        z = 7 if cut else 14
+        hits = native_query(
+            backend,
+            "view.pick",
+            {
+                "bodies": ["Stock"],
+                "clouds": False,
+                "rays": [
+                    {
+                        "origin": [x, y if cut else y + sign * 7, z],
+                        "dir": [0, sign if cut else -sign, 0],
+                    }
+                    for x, y, sign in samples
+                ],
+            },
+        )["hits"]
+        assert len(hits) == len(samples)
+        for hit, (x, y, sign) in zip(hits, samples, strict=True):
+            half = 4 - (x - 2) * factor
+            assert hit["point"] == pytest.approx([x, y + sign * half, z], abs=1e-5)
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(ModelIR((root,)))
+        commands = [item.to_dict() for item in backend.last_commands]
+        (combine,) = [row for row in commands if row["command"] == "solid.combine"]
+        assert combine["params"]["operation"] == operation
+        assert combine["params"]["target"] == "Stock"
+        (draft,) = [row for row in commands if row["command"] == "solid.draft"]
+        assert draft["params"]["body"] == "Tool"
+        if repeat:
+            (request,) = [
+                event["request"]
+                for event in backend.trace
+                if event.get("request", {})
+                .get("params", {})
+                .get("arguments", {})
+                .get("command")
+                == "solid.combine"
+            ]
+            (reply,) = [
+                event["response"]
+                for event in backend.trace
+                if event.get("response", {}).get("id") == request["id"]
+            ]
+            applied = json.loads(reply["result"]["content"][0]["text"])
+            (pattern,) = [
+                row for row in commands
+                if row["command"] == "solid.pattern.rectangular"
+            ]
+            assert pattern["params"]["features"] == [applied["name"]]
+        verify(backend, 3, 3 if repeat else 1)
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        stations = 3 if repeat else 1
+        verify(backend, 3, stations)
+        edits = [("draft_deg", "-3 deg", -3, stations)]
+        if repeat:
+            edits.extend([
+                ("repeat_count", 2, -3, 2),
+                ("repeat_count", 3, -3, 3),
+            ])
+        edits.append(("draft_deg", "3 deg", 3, stations))
+        for name, expression, angle, stations in edits:
+            result = native_query(
+                backend, "parameters.change", {"name": name, "expression": expression}
+            )
+            assert result["errors"] == []
+            verify(backend, angle, stations)
+            backend.save(path)
+            native_query(backend, "doc.open", {"path": str(path)})
+            verify(backend, angle, stations)
+
+
+def test_draft_detached_composition_limits():
+    """Observe the current exact applied-source planning restrictions."""
+    joined = _detached_draft_tool("join", 3)
+    additive = ShapeIR(
+        BodyPatternIR(joined, "linear", (3,), (15,), (0, 1, 0), operation_ref=0)
+    )
+    with pytest.raises(ForgeError) as caught:
+        ShapeTranslator().translate(ModelIR((additive,)))
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert "applied pattern source" in str(caught.value)
+
+    cut = _detached_draft_tool("cut", 3)
+    patterned = ShapeIR(
+        BodyPatternIR(cut, "linear", (3,), (15,), (0, 1, 0), source_step=0)
+    )
+    mirrored = ShapeIR(FeatureMirrorIR(patterned, Plane.YZ, (0, 1)))
+    with pytest.raises(ForgeError) as caught:
+        ShapeTranslator().translate(ModelIR((mirrored,)))
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert "Feature mirror" in str(caught.value)
