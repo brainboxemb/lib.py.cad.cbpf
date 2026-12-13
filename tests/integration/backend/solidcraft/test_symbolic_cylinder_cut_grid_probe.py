@@ -183,3 +183,168 @@ def test_symbolic_cylinder_cut_grid(axis, native_case, native_session, native_qu
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.parametrize(
+    ("operation", "layout", "initial_count"),
+    [("join", "overlap", 3), ("cut", "overlap", 3), ("cut", "outside", 1), ("cut", "outside", 3)],
+)
+def test_symbolic_cylinder_overlap_outside(
+    operation, layout, initial_count, native_case, native_session, native_query
+):
+    """Given: A moved symbolic cylinder with overlapping or initially external stations.
+    When: Apply its exact SolidCraft feature and change position, pitch and count.
+    Then: Preserve the independently calculated union area and material stations.
+    """
+    output, command = native_case(f"symbolic_{operation}_{layout}_{initial_count}")
+    design = output / "model.sc"
+    cut = operation == "cut"
+    outside = layout == "outside"
+    initial = {
+        "length_mm": 60,
+        "inset_mm": -5 if outside else 10,
+        "y_mm": -5,
+        "diameter_mm": 4,
+        "height_mm": 5 if cut else 8,
+        "pitch_mm": 10 if outside else 3,
+        "tool_count": initial_count,
+    }
+    values = initial.copy()
+    parameters = {
+        name: ParameterIR(
+            name, LiteralIR(value), "" if name.endswith("_count") else "mm"
+        )
+        for name, value in initial.items()
+    }
+    plate = ShapeIR(
+        BoxIR(parameters["length_mm"], 40, 5), anchor=Anchor.BOTTOM, name="Plate"
+    )
+    seed = ShapeIR(
+        CylinderIR(parameters["diameter_mm"], parameters["height_mm"]),
+        anchor=Anchor.BOTTOM,
+    )
+    cx, cy, cz = seed.primitive_center_coordinates()
+    seed_z = 3 if cut else 4
+    center = (
+        add_scalar(
+            cx,
+            add_scalar(scale_scalar(parameters["length_mm"], -0.5), parameters["inset_mm"]),
+        ),
+        add_scalar(cy, parameters["y_mm"]),
+        add_scalar(cz, seed_z),
+    )
+    command_seed = CylinderTranslator().translate(seed.geometry, center, operation, "Plate")
+
+    def verify(backend):
+        (body,) = backend.measure()
+        assert body.name == "Plate" and body.closed
+        length = values["length_mm"]
+        radius = values["diameter_mm"] / 2
+        n, pitch, height = (
+            values["tool_count"], values["pitch_mm"], values["height_mm"]
+        )
+        y = values["y_mm"]
+        x0 = -length / 2 + values["inset_mm"]
+        centers = [x0 + i * pitch for i in range(n)]
+        # Every station is either fully inside or fully outside; no partial
+        # clipping is assumed by this independent oracle.
+        assert all(
+            abs(x) <= length / 2 - radius or abs(x) >= length / 2 + radius
+            for x in centers
+        )
+        assert abs(y) + radius < 20
+        active = [x for x in centers if abs(x) <= length / 2 - radius]
+        overlap = (
+            2 * radius**2 * math.acos(pitch / (2 * radius))
+            - pitch / 2 * math.sqrt(4 * radius**2 - pitch**2)
+            if pitch < 2 * radius else 0
+        )
+        area = len(active) * math.pi * radius**2 - max(0, len(active) - 1) * overlap
+        expected = 200 * length + area * (seed_z - 5 if cut else seed_z + height - 5)
+        assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
+        assert body.minimum == pytest.approx((-length / 2, -20, 0), abs=1e-5)
+        assert body.maximum == pytest.approx(
+            (length / 2, 20, 5 if cut else seed_z + height), abs=1e-5
+        )
+        xs = active + [(a + b) / 2 for a, b in zip(active, active[1:])]
+        points = [(0, 15)] + [
+            (x, y + offset) for x in xs for offset in (0, radius + 0.3)
+        ]
+        picks = native_query(
+            backend,
+            "view.pick",
+            {
+                "bodies": ["Plate"],
+                "clouds": False,
+                "rays": [
+                    {"origin": [x, yy, 30], "dir": [0, 0, -1]} for x, yy in points
+                ],
+            },
+        )
+        assert picks["frame"] == "rays" and not picks.get("warnings")
+        assert len(picks["hits"]) == len(points)
+        for hit, (x, yy) in zip(picks["hits"], points, strict=True):
+            covered = any((x - c)**2 + (yy - y)**2 < radius**2 for c in active)
+            z = (seed_z if cut else seed_z + height) if covered else 5
+            assert hit["point"] == pytest.approx((x, yy, z), abs=1e-5)
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(ModelIR((plate,)))
+        for key, value in initial.items():
+            if key != "length_mm":
+                native_query(
+                    backend, "parameters.add",
+                    {"name": key, "expression": value, "unit": parameters[key].unit},
+                )
+        wire = command_seed.to_dict()
+        observed = native_query(backend, wire["command"], wire["params"])
+        assert observed["bodies"] == ["Plate"]
+        assert observed["created_bodies"] == observed["removed_bodies"] == []
+        identity = observed["feature"]
+        assert type(identity) is int and identity >= 0
+        name = native_query(backend, "timeline.inspect", {"feature": identity})["name"]
+        assert isinstance(name, str) and name
+        repeated = native_query(
+            backend,
+            "solid.pattern.rectangular",
+            {
+                "features": [name],
+                "count1": "tool_count",
+                "spacing1": native_scalar(parameters["pitch_mm"]),
+                "dir1": [1, 0, 0],
+                "alignment": "right",
+                "reversed": False,
+                "count2": 1,
+                "spacing2": 20,
+                "dir2": [0, 1, 0],
+                "alignment2": "right",
+                "reversed2": False,
+            },
+        )
+        assert repeated["bodies"] == ["Plate"]
+        assert repeated["created_bodies"] == repeated["removed_bodies"] == []
+        verify(backend)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        edits = [("tool_count", 4), ("pitch_mm", 8 if outside else 1.5)]
+        edits += [
+            ("length_mm", 66), ("inset_mm", 5 if outside else 12),
+            ("y_mm", -7), ("diameter_mm", 4.6),
+            ("height_mm", initial["height_mm"] + 1),
+            ("tool_count", 1), ("tool_count", 3),
+            ("pitch_mm", 10 if outside else 6),
+            ("inset_mm", initial["inset_mm"]),
+        ]
+        edits += list(initial.items())
+        for key, value in edits:
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
