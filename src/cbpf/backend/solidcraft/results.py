@@ -9,6 +9,7 @@ from cbpf.backend.solidcraft.commands import Command, MoveCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
 from cbpf.backend.solidcraft.commands.cone import ConeCommand
 from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
+from cbpf.backend.solidcraft.commands.draft import DraftCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
@@ -151,6 +152,19 @@ def validate_transition(
         identity = feature_identity(response, "Missing native hole feature identity.")
         if not named_feature:
             feature = identity
+    if isinstance(command, DraftCommand):
+        assert observed is not None
+        if (
+            target is None
+            or tool is not None
+            or command.body != target
+            or identities != (target,)
+            or observed.changed != (target,)
+            or observed.created
+            or observed.removed
+        ):
+            raise _invalid("Draft must change only its exact receiver.")
+        feature = feature_identity(response, "Missing Draft feature identity.")
     if isinstance(command, (EdgeModifierCommand, PlasticCommand, ShellCommand)):
         assert observed is not None
         if identities != (target,) or observed.changed != (target,):

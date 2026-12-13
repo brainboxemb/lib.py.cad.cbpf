@@ -1,0 +1,38 @@
+verifications:
+  - id: VER-DRAFT-INTENT
+    verifies: [features.draft, SPEC-DRAFT-PARAMETERS]
+    owner: unit.frontend
+    method: Inspect exact receiver and symbolic angle and plane intent.
+    criteria:
+      - Source and angle identity, angle unit and translated plane parameter are retained.
+  - id: VER-DRAFT-INVALID
+    verifies: [SPEC-DRAFT-VALIDATION]
+    owner: unit.frontend
+    method: Author invalid selections, angles, planes and directions.
+    criteria:
+      - ForgeError prevents invalid intent before execution.
+  - id: VER-DRAFT-WIRE
+    verifies: [SPEC-DRAFT-SELECTED-FACES]
+    owner: unit.backend
+    method: Translate neutral Draft intent and bind observed face and plane identities.
+    criteria:
+      - Exactly one solid.draft command retains its angle expression and body, face, plane and direction bindings.
+  - id: VER-DRAFT-GEOMETRY
+    verifies: [SPEC-DRAFT-SELECTED-FACES, SPEC-DRAFT-PARAMETERS]
+    owner: integration.backend.solidcraft
+    method: Measure independent rectangular prism sections and volume through saved edits.
+    criteria:
+      - Both selected sides change, the four other planes and receiver remain unchanged, and the neutral section retains its dimensions.
+      - The default pull follows the documented normal of XY, XZ and YZ.
+  - id: VER-DRAFT-AMBIGUOUS
+    verifies: [SPEC-DRAFT-VALIDATION]
+    owner: integration.backend.solidcraft
+    method: Request a cardinal face absent on a trapezoid.
+    criteria:
+      - The exact face resolver refuses the absent face rather than selecting a sloping flank.
+  - id: VER-DRAFT-EXAMPLE
+    verifies: [features.draft, SPEC-DRAFT-SELECTED-FACES]
+    owner: integration.forge
+    method: Execute the documented block example and inspect its neutral IR and volume.
+    criteria:
+      - The closed Slide matches the independently calculated drafted volume and the committed example intent.
