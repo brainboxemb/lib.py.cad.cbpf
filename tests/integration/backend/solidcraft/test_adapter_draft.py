@@ -86,7 +86,9 @@ def test_draft_saved_geometry(pull_sign, native_case, native_session, native_que
         backend.execute(model)
         verify(backend, 12, 20, 2, 5)
         backend.save(path)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(path)})
         verify(backend, 12, 20, 2, 5)
         for name, expression, w, length, offset, angle in (

@@ -1704,7 +1704,10 @@ class DraftIR(SourceOperationIR):
             not isinstance(self.source, ShapeIR)
             or not isinstance(self.faces, tuple)
             or not self.faces
-            or not all(isinstance(face, Faces) and face in CARDINAL_FACES for face in self.faces)
+            or not all(
+                isinstance(face, Faces) and face in CARDINAL_FACES
+                for face in self.faces
+            )
             or len(set(self.faces)) != len(self.faces)
         ):
             raise ForgeError(
@@ -1738,7 +1741,9 @@ class DraftIR(SourceOperationIR):
             if (
                 not isinstance(self.pull, tuple)
                 or len(self.pull) != 3
-                or not all(type(v) in (float, int) and math.isfinite(v) for v in self.pull)
+                or not all(
+                    type(v) in (float, int) and math.isfinite(v) for v in self.pull
+                )
                 or not math.isclose(math.hypot(*self.pull), 1.0, abs_tol=1e-12)
                 or not math.isclose(abs(dot(normal, self.pull)), 1.0, abs_tol=1e-12)
             ):
