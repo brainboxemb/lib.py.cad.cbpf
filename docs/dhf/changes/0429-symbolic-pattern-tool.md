@@ -73,3 +73,10 @@ including both signed Z axes, overlap, outside original cut, and all
 three public Boolean operators. Add a separate ordinary-spacer BusPrint
 case using the unchanged S160 geometric oracle and original witness.
 Full Ready and permanent evidence remain pending.
+
+Focused 49151073086 passed 14/14 cases in 56.4 s, including the new
+ordinary-spacer BusPrint case and the two earlier public S160 witnesses.
+The original catalog geometry, six bores and appearance are retained
+at PCB lengths 64 and 68 mm through saved reopening. The catalog source
+itself is unchanged. The candidate is ready for the complete acceptance
+run; no acceptance claim before that and permanent publication.
