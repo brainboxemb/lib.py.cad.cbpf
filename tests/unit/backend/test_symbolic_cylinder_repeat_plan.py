@@ -27,14 +27,16 @@ from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Faces
 
 
-def _intent(axis=Axis.Z, multiple=False):
+def _intent(axis=Axis.Z, multiple=False, x=None, count=None):
     plate = ShapeIR(BoxIR(60, 40, 2), name="Plate", anchor=Anchor.BOTTOM)
     cylinder = ShapeIR(CylinderIR(8, 4, axis), anchor=Anchor.BOTTOM)
-    x = ParameterIR("x_mm", LiteralIR(-20), "mm")
+    if x is None:
+        x = ParameterIR("x_mm", LiteralIR(-20), "mm")
     inner = ShapeIR(BodyMoveIR(cylinder, (x, -1, 2)), position=(0, 1, 0))
     tool = ShapeIR(BodyMoveIR(inner, (2, 0, 0))) if multiple else inner
     joined = ShapeIR(BooleanIR(plate, tool, "join"))
-    count = ParameterIR("nx_count", LiteralIR(1), "")
+    if count is None:
+        count = ParameterIR("nx_count", LiteralIR(1), "")
     root = ShapeIR(
         BodyPatternIR(
             joined,
@@ -116,7 +118,7 @@ def test_symbolic_cylinder_repeat_copy_and_link():
     When: Check independent construction paths.
     Then: Reject the copy but permit the linked occurrence.
     """
-    root, _, _, cylinder = _intent(multiple=True)
+    root, _, inner, cylinder = _intent(multiple=True)
     definition = ComponentIR("Owner", (root,))
     translator = ShapeTranslator()
     translator.validate_pattern_tool_uses(
@@ -129,7 +131,10 @@ def test_symbolic_cylinder_repeat_copy_and_link():
     extrude = ShapeIR(ExtrudeIR(sketch, 2))
     with pytest.raises(ForgeError, match="exclusive authored use"):
         translator.validate_pattern_tool_uses(ModelIR((root, extrude)))
-    equal_root, _, _, _ = _intent(multiple=True)
+    equal_root, _, _, _ = _intent(
+        multiple=True, x=inner.geometry.offset[0], count=root.geometry.counts[0]
+    )
+    assert equal_root is not root and equal_root.to_dict() == root.to_dict()
     translator.validate_pattern_tool_uses(
         ModelIR((definition, ComponentIR("Other", (equal_root,))))
     )
