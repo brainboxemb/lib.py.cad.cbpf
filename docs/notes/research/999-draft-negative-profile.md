@@ -37,3 +37,26 @@ public SegmentReference selection, the male key's separate vertical
 neck faces, or the complete cut/join pattern and mating clearance.
 Do not modify consumer geometry, SCPF, the public API or acceptance
 gates. The earlier #1000 research branch is preserved unchanged.
+
+## Orientation result and composition follow-up
+
+Focused run 49081893221 at b09addfbc passed the negative-extrusion
+witness, including all saved length, plane and angle edits. The first
+run 49081838050 stopped before CAD execution because the probe was
+not registered in the existing qualification inventory; registration
+was corrected without changing any assertion.
+
+Separately test the already implemented cardinal Draft as a detached
+Boolean tool, through the current CBPF neutral adapter rather than
+direct SolidCraft commands. Use the existing applied-source contract
+and no changes to eligibility. A 20 x 8 x 6 tool starts at X=2 and
+extends to X=22; its two drafted sides have half-width
+4 - (x-2)*tan(angle). The 44 x 60 x 12 stock is centered at Z=6.
+The cut removes six mm of height, and the join adds five mm outside
+the stock, preserving a one mm overlap. Independently verify volume
+and station sections on the same closed stock for cut, join and
+the legacy cut pattern, including angle edits and pattern count edits.
+Inspect actual Combine and pattern identity in the adapter output.
+The existing linear additive and multi-source mirror eligibility
+guards are separate; report exact refusal, not broad support.
+This is diagnostic only and does not change public or neutral contracts.
