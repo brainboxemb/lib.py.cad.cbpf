@@ -184,3 +184,30 @@ Implementation review points:
   replace measurements with plan-only assertions.
 - Full Ready, owner integration, permanent primary and immutable archive
   follow the normal acceptance sequence. Catalog migration is separate.
+
+
+## Complete BusPrint DrillTemplate replay (2026-12-13)
+
+Focused geometry run 49101587420 (head be926ffd) passed FULL, LEFT and
+RIGHT consumer-shaped cases, 3/3 in 12.19 s test execution. Exact
+catalog template blob b644da7de6bf6526584cc1023db58eabfbe6536e and
+nominal dimensions blob b14fece6b7d278a1e0923cbb2c275871568358ec are
+reproduced with the imported constants inlined and only the four
+spherical relief cuts replaced by one cut plus existing applied
+rectangular repeat. Prior through marks and later crops remain.
+
+The independent catalog nominal volumes (4835.884302947845 mm³ full,
+1881.9421514739222 mm³ each end), bounds, open mark centers, diamond
+and spherical relief floor heights, appearance and length 64→68→64
+with save/reopen all passed. Exactly one sphere command and three
+solid rectangular patterns (two existing drilling patterns plus
+the relief repeat) were observed. This witness does not replace the
+catalog bore-wall assertions or its acceptance workflow.
+
+Initial focused selection needed the research module mapped in the
+inventory; the geometry then passed. Verification tooling separately
+required an explicit Given/When/Then test contract, added without
+changing geometry assertions. Product implementation, production
+runtime and catalog remain unchanged. No moved-sphere capability change
+is needed for these measured template variants; retain the cylinder
+join as the next proposed checkpoint.
