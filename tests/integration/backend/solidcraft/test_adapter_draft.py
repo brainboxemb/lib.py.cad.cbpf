@@ -238,12 +238,7 @@ def test_draft_named_negative_profile(native_case, native_session, native_query)
         stations = [24 - extent * fraction for fraction in (0.1, 0.5, 0.9)]
         if 24 - extent < neutral < 24:
             stations.append(neutral)
-        samples = [
-            (x, z, sign)
-            for x in stations
-            for z in (1, 5)
-            for sign in (-1, 1)
-        ]
+        samples = [(x, z, sign) for x in stations for z in (1, 5) for sign in (-1, 1)]
         hits = native_query(
             backend,
             "view.pick",
@@ -259,9 +254,7 @@ def test_draft_named_negative_profile(native_case, native_session, native_query)
         assert len(hits) == len(samples)
         for hit, (x, z, sign) in zip(hits, samples, strict=True):
             half = 6 - 0.5 * z - (neutral - x) * factor
-            assert hit["point"] == pytest.approx(
-                [x, -15 + sign * half, z], abs=1e-5
-            )
+            assert hit["point"] == pytest.approx([x, -15 + sign * half, z], abs=1e-5)
         faces = native_query(backend, "model.faces", {"body": "Slide"})["faces"]
         assert len(faces) == 6
         for axis, value, sign in (

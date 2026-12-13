@@ -63,16 +63,16 @@ def test_named_draft_plans_exact_cap_observations():
         Plane.YZ,
         (
             ContourIR(
-                tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
+                tuple(
+                    ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)
+                ),
                 tuple(LineSegmentIR(f"s{i}") for i in range(4)),
             ),
         ),
         offset=24,
     )
     source = ShapeIR(ExtrudeIR(sketch, 12, direction=Direction.NEGATIVE))
-    model = ModelIR(
-        (ShapeIR(DraftIR(source, -5, ("s1", "s3"), Plane.YZ, (-1, 0, 0))),)
-    )
+    model = ModelIR((ShapeIR(DraftIR(source, -5, ("s1", "s3"), Plane.YZ, (-1, 0, 0))),))
     plan = ShapeTranslator().translate(model)
     step = plan[-1]
     assert isinstance(step.command, DraftCommand)
