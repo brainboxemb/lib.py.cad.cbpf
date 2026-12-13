@@ -57,7 +57,9 @@ def plan_boolean(
             or shape.feature_name is not None
             or any(context.is_copy_dependency(node) for node in moved_cylinder)
         ):
-            raise planning_error("Moved cylinder repeat requires an exclusive local join.")
+            raise planning_error(
+                "Moved cylinder repeat requires an exclusive local join."
+            )
         offset: ScalarXYZ = position
         for node in moved_cylinder[:-1]:
             move = node.geometry
