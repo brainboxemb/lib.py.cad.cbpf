@@ -90,7 +90,10 @@ Accepted DEV 91d5a3f1; evidence 7eb9b8af; exact snapshot 824009c5.
 [Review](../dhf/history/reviews/step0160-symbolic-cylinder-repeat.md).
 Independent Extended 49149072827 passed (four cases).
 
-Next proposed checkpoint (review only): #483 ordinary patterned
+## S161 candidate — ordinary patterned moved cylinder
+
+Maintainer continuation at 18:54 UTC after the concrete S161 proposal is
+interpreted as approval. Change 0429, #483 ordinary patterned
 symbolically moved cylinder tools, immediate join/cut on the same
 receiver. Reuse S160 move-chain recognition and center composition plus
 S158 ordinary-pattern ownership checks. Research #1018 run 49148922431
@@ -99,7 +102,9 @@ explicit applied-cut routes, direct symbolic cut, overlap and original
 outside cut. Existing S160 join and S158 ordinary literal paths remain
 unchanged. Additional research 49149119813 passed all 14 cases,
 including four public S160 signed horizontal-axis and center/top anchor
-witnesses. No active step or new public behavior before scope approval.
+witnesses. Research 49149461271 passed all 18 cases including non-default
+grid feasibility; retain default XY scope. Implementation candidate only;
+full Ready, permanent and immutable archive required.
 
 ## S158 accepted — ordinary patterned Boolean tools
 

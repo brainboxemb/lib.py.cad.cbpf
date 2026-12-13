@@ -149,3 +149,22 @@ verifications:
     method: Use the pinned catalog BusPrint base and dimensions with only spacer construction replaced by two cylinder joins and their applied rectangular patterns; retain the connector openings, notch, six bores and appearance. Edit PCB length from 64 to 68 and back, saving and reopening each state.
     criteria:
       - Two cylinder joins and four distinct feature repeats produce one closed receiver with independent catalog volume and bounds; all six cylindrical walls and through-bore rays match the independently derived stations; appearance is preserved.
+  - id: VER-SHAPE-SYMBOLIC-PATTERN-PLAN
+    verifies: [SPEC-SHAPE-SYMBOLIC-PATTERN-TOOL, BKS-SC-SHAPE-SYMBOLIC-PATTERN-TOOL]
+    owner: unit.backend
+    method: Plan ordinary moved-cylinder pattern joins and cuts, signed axes and multiple moves, independent references and unsupported grids.
+    criteria:
+      - Preserve exact authored identities and serialization, symbolic center and receiver-bound seed and repeat; compare the established explicit join.
+      - Reject independently used tool and move nodes, copies, unsupported grids and composite feature selection; retain independent terminal and linked occurrence behavior.
+  - id: VER-SHAPE-SYMBOLIC-PATTERN-GEOMETRY
+    verifies: [SPEC-SHAPE-SYMBOLIC-PATTERN-TOOL, BKS-SC-SHAPE-SYMBOLIC-PATTERN-TOOL]
+    owner: integration.backend.solidcraft
+    method: Execute neutral ordinary cylinder pattern joins and cuts, signed axes, overlap and outside original cuts; measure saved parameter edits.
+    criteria:
+      - The exact observed cylinder feature and pattern leave one closed receiver with independently predicted volume, bounds and surface stations through count, pitch, position and dimension edits and reopening.
+  - id: VER-SHAPE-SYMBOLIC-PATTERN-PUBLIC
+    verifies: [SPEC-SHAPE-SYMBOLIC-PATTERN-TOOL, BKS-SC-SHAPE-SYMBOLIC-PATTERN-TOOL]
+    owner: integration.forge
+    method: Generate a component using ordinary public patterned cylinder operands with symbolic position and edit the saved geometry.
+    criteria:
+      - Preserve original Boolean and ordinary pattern intent, component receiver, feature binding, independent volumes and surface stations after edits and reopening.
