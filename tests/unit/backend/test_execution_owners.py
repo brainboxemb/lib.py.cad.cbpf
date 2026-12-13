@@ -19,12 +19,12 @@ from cbpf.backend.solidcraft.stub_connector import StubConnector
 from cbpf.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
 from cbpf.backend.solidcraft.translators.plan import PlannedCommand
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
-from cbpf.ir.component import ComponentIR
+from cbpf.ir.component import ComponentIR, OccurrenceIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import EdgeModifierIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -479,6 +479,50 @@ def _exchange(identity, command, params, response):
 
 def _fixture(case=""):
     return json.loads((EXAMPLES / case / "connector-fixture.json").read_text())
+
+
+@pytest.mark.verifies(
+    "VER-SHAPE-PATTERN-TOOL-SCOPE", id="TEST-SHAPE-PATTERN-TOOL-PREFLIGHT"
+)
+@pytest.mark.parametrize("shared", [False, True])
+def test_assembly_preflight_ordinary_pattern_tool(shared):
+    """Given: A linked definition or independently shared seed across owners.
+    When: Validate all assembly plans before creating any component.
+    Then: Permit a linked occurrence but reject independent seed use.
+    """
+    context = _context(_fixture()[:2])
+    translator = ShapeTranslator()
+    solid = SolidExecutor(
+        context, translator, SketchExecutor(context, SketchTranslator())
+    )
+    executor = AssemblyExecutor(context, translator, solid, simulated=True)
+    seed = ShapeIR(CylinderIR(4, 8), position=(-20, -5, 4))
+    pattern = ShapeIR(
+        BodyPatternIR(
+            seed,
+            "rectangular",
+            (3, 2),
+            (10, 12),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+        )
+    )
+    plate = ShapeIR(BoxIR(60, 40, 5))
+    joined = ShapeIR(BooleanIR(plate, pattern, "join"))
+    definition = ComponentIR("First", (joined,))
+    second = ComponentIR("Second", (seed,)) if shared else OccurrenceIR(definition)
+    model = ModelIR((definition, second))
+    try:
+        if shared:
+            with pytest.raises(ForgeError, match="exclusive authored use"):
+                executor.validate_plans(model)
+        else:
+            executor.validate_plans(model)
+        assert not context.commands
+    finally:
+        context.session.close()
 
 
 def _context(exchanges):
