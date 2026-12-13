@@ -90,7 +90,7 @@ Accepted DEV 91d5a3f1; evidence 7eb9b8af; exact snapshot 824009c5.
 [Review](../dhf/history/reviews/step0160-symbolic-cylinder-repeat.md).
 Independent Extended 49149072827 passed (four cases).
 
-## S161 candidate — ordinary patterned moved cylinder
+## S161 accepted — ordinary patterned moved cylinder
 
 Maintainer continuation at 18:54 UTC after the concrete S161 proposal is
 interpreted as approval. Change 0429, #483 ordinary patterned
@@ -103,8 +103,17 @@ outside cut. Existing S160 join and S158 ordinary literal paths remain
 unchanged. Additional research 49149119813 passed all 14 cases,
 including four public S160 signed horizontal-axis and center/top anchor
 witnesses. Research 49149461271 passed all 18 cases including non-default
-grid feasibility; retain default XY scope. Implementation candidate only;
-full Ready, permanent and immutable archive required.
+grid feasibility; retain default XY scope. Full Ready 49151328672 and
+permanent primary 49151924837 passed. Accepted DEV 106652d1, published
+evidence dc517cdc, exact snapshot 4c3f37f4. See the
+[S161 review](../dhf/history/reviews/step0161-symbolic-pattern-tool.md).
+Next review-only proposal in #483: ordinary cylinder rectangular patterns
+on the three principal planes with center/end alignment and reversal,
+preserving attached-extrusion and explicit-source restrictions. #1022
+run 49152545786 passed eight direct vertical-grid cases, including four
+combined alignment/reversal cases. #1021 run 49151653446 passed four
+separate direct sphere cases; the sphere pole-ray diagnostic remains
+outside support. No new step or broader product contract authorized.
 
 ## S158 accepted — ordinary patterned Boolean tools
 
