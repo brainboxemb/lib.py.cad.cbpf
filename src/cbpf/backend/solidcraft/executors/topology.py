@@ -27,7 +27,11 @@ from cbpf.backend.solidcraft.executors.context import (
     invalid_response,
     native_payload,
 )
-from cbpf.backend.solidcraft.faces import NativeFace, select_face, select_named_planar_face
+from cbpf.backend.solidcraft.faces import (
+    NativeFace,
+    select_face,
+    select_named_planar_face,
+)
 from cbpf.backend.solidcraft.named_edges import (
     NamedPick,
     ObservedPick,

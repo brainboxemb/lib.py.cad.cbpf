@@ -55,8 +55,18 @@ and applied Boolean repeat remain review items. #1000 run 49075054423
 passed 15 focused cases including exact named cap provenance. #1003
 run 49081893221 passed the missing offset negative extrusion with
 saved edits. Raw edge/corner picks can draft two faces unexpectedly.
-Do not implement the proposed public segment selector without review.
-No catalog migration or SCPF change.
+The maintainer's continuation after the S156 proposal is recorded in
+Change 0424 as authorization for that bounded selector. No catalog
+migration or SCPF change.
+
+## Active candidate — S156 named profile face Draft
+
+Change 0424 and #999: reuse authored SegmentReference selections
+and existing exact cap observations for inclined side faces of one
+direct contour extrusion. #1005 run 49083585991 passed all seven
+focused feasibility cases. Additive repeat and grouped mirror remain
+separate. Complete full qualification and immutable archive before
+starting the dependent composition change.
 
 ## Current status — S154 accepted (2026-12-12)
 

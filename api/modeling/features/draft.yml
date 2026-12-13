@@ -5,7 +5,9 @@ summary: Tilt selected planar faces around a neutral plane.
 description: |
   Apply a signed draft angle to selected planar faces of a solid. The neutral plane fixes the section where the original dimensions are retained. The selected faces lean inward for a positive angle and outward for a negative angle along the pull direction.
 
-  Select distinct cardinal faces in the owning component's coordinates. Each selection must identify one actual planar face. Use a standard or translated standard plane; the plane position may depend on parameters. The pull direction defaults to the normal of the neutral plane, or may be reversed. Angles must be finite, nonzero and strictly between -90 and 90 degrees. SolidCraft may refuse geometry that cannot be built. Raw points, inclined profile face selection, rotated neutral planes and applied Draft repetition are not supported.
+  Select distinct cardinal faces in the owning component's coordinates, or use body.segments["name"] to select the side face made by a straight profile segment. The latter is supported on a direct one-sided extrusion of one straight, unrounded contour on a standard or offset sketch plane. A segment reference must belong to that original contour. Each selection must identify one actual planar face; selecting the same face twice is rejected.
+
+  Use a standard or translated standard neutral plane; the plane position may depend on parameters. The pull direction defaults to the plane normal, or may be reversed. Angles must be finite, nonzero and strictly between -90 and 90 degrees. SolidCraft may refuse geometry that cannot be built. Named segment selection after other body operations, curved or rounded contours, multiple regions, patterned or constrained sketches, raw points, rotated neutral planes and applied Draft repetition are not supported.
 usage:
   - description: Narrow the two side faces of a rectangular block.
     code: |
@@ -17,9 +19,29 @@ usage:
           neutral_plane=Plane.YZ.move(x=-10),
           pull=Axis.X,
       )
+  - description: Widen only the inclined flanks of a trapezoid toward negative X.
+    code: |
+      from cbpf import Axis, Direction, Plane, Polygon2D, Sketch
+      
+      with Sketch("Section", plane=Plane.YZ, offset=24) as section:
+          Polygon2D(
+              [
+                  ("bottom", (-6, 0)),
+                  ("right_flank", (6, 0)),
+                  ("top", (3, 6)),
+                  ("left_flank", (-3, 6)),
+              ]
+          )
+      body = section.extrude(12, dir=Direction.NEGATIVE, name="Slide")
+      model = body.draft(
+          angle_deg=-5,
+          faces=(body.segments["left_flank"], body.segments["right_flank"]),
+          neutral_plane=Plane.YZ.move(x=24),
+          pull=-Axis.X,
+      )
 parameters:
   - {name: angle_deg, type: Scalar, description: Signed draft angle in degrees.}
-  - {name: faces, type: "Faces | list[Faces] | tuple[Faces, ...]", kind: keyword-only, description: Distinct cardinal planar face selections.}
+  - {name: faces, type: "Faces | SegmentReference | list[Faces | SegmentReference] | tuple[Faces | SegmentReference, ...]", kind: keyword-only, description: Distinct cardinal faces or original straight profile segment references.}
   - {name: neutral_plane, type: "Plane | ConstructionPlane", kind: keyword-only, description: Standard or translated standard plane retaining its section.}
   - {name: pull, type: "Axis | Vector | None", kind: keyword-only, default: null, description: Direction parallel or opposite to the neutral plane normal; defaults to that normal.}
 returns: Shape
@@ -28,3 +50,6 @@ examples:
   - name: Selected side draft
     file: examples/draft_box/model.py
     expected_file: examples/draft_box/expected-ir.yml
+  - name: Inclined profile flank Draft
+    file: examples/draft_profile/model.py
+    expected_file: examples/draft_profile/expected-ir.yml

@@ -1,3 +1,19 @@
+# Step0156 — Draft from named profile segments (Draft)
+
+[Change 0424](changes/0424-named-profile-face-draft.md), #999.
+S155 permanent and Extended passed; immutable snapshot verified.
+
+Extend Draft's existing face selector with the original straight
+contour segment reference. Exact cap observations and existing
+SolidCraft Draft binding remain responsible for measured face identity.
+No new geometry classifier or selector class. Pinned SCPF
+bd9f4a4749c72be115eec78637ebf75667770cb1 has no selected-face Draft.
+Existing cardinal behavior, angle, plane and pull remain unchanged.
+Named selection initially requires a direct one-sided single unrounded
+straight contour extrusion. No pattern/mirror eligibility change or
+consumer migration. Source, backend and public evidence followed by
+full Ready, permanent and archive required.
+
 # Step0155 — Selected-face Draft (Accepted)
 
 [Change 0423](changes/0423-selected-face-draft.md), #999.

@@ -1813,7 +1813,9 @@ class DraftIR(SourceOperationIR):
         if (
             not isinstance(profile, ContourIR)
             or any(vertex.radius is not None for vertex in profile.vertices)
-            or not all(isinstance(segment, LineSegmentIR) for segment in profile.segments)
+            or not all(
+                isinstance(segment, LineSegmentIR) for segment in profile.segments
+            )
             or not all(name in profile.segment_names() for name in names)
         ):
             raise ForgeError(
