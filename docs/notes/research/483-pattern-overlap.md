@@ -21,3 +21,15 @@ only and is not a dynamic membership implementation.
 
 Do not merge this research PR. S157 permanent acceptance remains
 independent. Ordinary patterned Boolean lowering is still proposed.
+
+## Measured result
+
+Run 49090012683 at 0dbc8ea4: all four cases passed (7.25 s
+CAD test execution, 30.5 s focused check). Initial static Combine and
+applied repeat both match the independent overlapping union-area
+oracle for join and cut. Applied count growth/shrink and pitch edits
+through pairwise/triple overlap and separated stations preserve one
+closed receiver, the measured sections, independent volumes, bounds
+and saved reopening. This removes a potential need to constrain
+pitch to exceed diameter in the proposed ordinary-tool contract.
+It is not a CBPF ordinary patterned Boolean implementation.
