@@ -860,3 +860,97 @@ contract. No public syntax or step allocation is approved in this
 note. No new tests executed in this reconciliation; planned cases
 are not results. The accepted primary report and previously executed
 research remain separate evidence.
+
+
+## 16. P3a/P3b implementation evidence and replay boundaries (2026-12-13)
+
+Maintainer continuation at 20:02 UTC: develop the general result and
+operand contract, not another primitive-specific feature. Accepted
+baseline remains S161; S162 remains parked. The first implementation
+candidate is [#1027](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1027),
+with its [change and review record](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/issue/947-complete-set-contract/docs/notes/research/p3-complete-set-contract.md).
+This is an isolated draft; no new numbered milestone or acceptance.
+
+| Earlier test obligation | Actual observation | Disposition |
+| --- | --- | --- |
+| G01–G04 | #1027 source 49157793545: 1871 unit, 479 scripted integration, seven architecture tests; 21 new cases. After producer/seed ownership audit, 49158425327: 1878 unit, 479 integration, seven architecture tests; 28 new cases. | Candidate implements complete ordered live tuple demand, missing/empty/partial/foreign rejection, exact effect validation, scalar refusal and exclusive authored identity. |
+| G05–G08 | Direct #1026 49154741719: two cases passed, initial 2x2 and 1x1; count, pitch, size, all physical stations, sentinel and saved reopening. Candidate #1027 49157984771: seven cases passed, including two neutral and one public complete-set case and four unchanged scalar/body/applied controls. | Feature-based replay follows changing membership. This is measured candidate behavior, not accepted S161 support. |
+| G09 | Direct #1026 49155824826 failed its separate persistent-name expectation at station (-20,-5,3): Seed (5) became Seed (5) (2). Geometry assertions had passed. | Observed generated body names cannot be persistent authored member selectors. Keep failing probe; do not claim individual member identity. |
+| G10 | Direct #1026 49158221497: fixed-membership move passed through pitch, size and lift edits and reopening. Dynamic case failed on count 2x2→3x2: parameter edit reported no errors, but new bodies at (44,5,3) and (44,15,3) remained unmoved instead of z=28. | A list of initially observed names is not a dynamic whole-set operand. Retain failing independent oracle. Do not implement editable set Move or Rotate using a snapshot list. |
+
+### Separate four dimensions of a result contract
+
+| Dimension | Required distinction |
+| --- | --- |
+| Authored result | One prior operation/result node in the neutral model; not a CAD name or an observed order. |
+| Requested operand | Single live body, complete ordered live result, or an exact logical member (the last remains unimplemented). Count one does not turn a planned set into a scalar. |
+| Replay binding | For a count-driven set, a durable producer feature reference that follows changing membership, if supported by that particular CAD operation. A body-name list is only an initial observation; fixed membership needs its own proof. |
+| Observed effects | Retain, create, consume or split exact members; require complete requested results, no foreign changes, no stale references, and a complete final root inventory. |
+
+The #1027 candidate reuses BodyExecution.operands(index), the
+existing PlannedCommand result classification and a distinct target
+demand. PatternCommand binds the observed producer feature, with the
+complete live member tuple used only for initial effect validation.
+The prior set's handles move to the new result tuple together with
+its new copies; this is ledger ownership transfer, not physical
+deletion. The scalar execution path and prior fused ordinary cylinder
+tool path are unchanged. Reuse the material path/incoming-reference
+audit for the exclusive producer and seed; reject independent roots,
+copies, nonmaterial references and cross-owner use before execution.
+The candidate deliberately permits only the measured root-owner
+ordinary rectangular producer followed by an ordinary two-copy
+full-turn circular repeat about Z. It adds no new public method,
+neutral node, second ledger or persistent member registry. It does
+not authorize arbitrary set composition or a consumer migration.
+
+Existing result handles are owner-local observations, not persistent
+body IDs. The ledger currently cannot distinguish an old result
+version from a later body reusing its name. Static authored
+dependency availability prevents reuse of the consumed result in
+the first caller, but more general topology-derived sets and
+split/consume semantics require a reviewed lifetime contract.
+Do not globally change scalar identity semantics during this slice.
+
+### Upstream identity and replay evidence
+
+Pinned SolidCraft [PatternCircularParams and MoveParams](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/schema/features.rs#L1509-L1690):
+the repeat accepts an explicit prior feature selector; Move accepts
+body names, not an arbitrary producer-result selection. This is
+consistent with the measured growth failure, not a missing CBPF flag.
+
+[Pattern member catalogue](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/doc/src/eval_pattern_members.rs)
+uses stable omission keys for body sources (body and placement path),
+profiles and sketch points. This supports a pattern's own member
+exclusion mechanism; it is not evidence that a subsequent material
+operation or transform can select a generated member by that key.
+[Body-name templates](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/doc/src/format/v77/pattern-feature-body-names.rs)
+use copy and per-copy body indices, not a demonstrated persistent
+logical member identity across changing source cardinality.
+[BodyFeatures and DocumentBody](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/schema/inspect.rs#L352-L379)
+provide observed names and producing/history feature IDs, not a
+complete persistent generated-slot reference for downstream commands.
+Do not infer member identity from display geometry, name order,
+or an initial list of measured centers.
+
+### Review before the next implementation milestone
+
+Propose a single architecture-led milestone: complete-set operand
+and producer replay. Retain the exact first measured caller;
+review the complete-set contract and its limitations before numbering
+or merging #1027. Add normative SPEC/BKS/VER and public method
+documentation only for the approved scope, run complete exact-head
+acceptance, then permanent and immutable archive. Do not reuse the
+parked S162 implementation or silently skip/reassign its number.
+
+P3b individual member selection and editable set transforms remain
+open. Do not block the first whole-set replay contract on an
+unavailable persistent member selector. After it is accepted, P3c
+should first establish exact fixed same-owner material participants
+and consume/split effects independently of a pattern. Compare a
+selected set of two targets and a separate sentinel; verify actual
+changed, retained, created and removed bodies and saved replay.
+Separate fixed participants from count-driven membership. Do not
+expand public Boolean operands to a body list until the neutral
+ownership and lifetime contracts are reviewed. Component/occurrence
+membership and cross-owner operations remain P3d. No additional
+consumer-specific pattern expansion is an active priority.

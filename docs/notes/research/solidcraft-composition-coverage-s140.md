@@ -229,3 +229,18 @@ contract or establish a reusable body-set result. The revised
 reuses the existing result roles and identifies the next architectural
 decision. The original C/R rows and command inventory are historical,
 not rewritten to claim full parity.
+
+
+### P3 general complete-set evidence after S161
+
+The accepted matrix above is unchanged. Draft #1027 now has a first
+complete-set operand caller in the existing execution architecture.
+Source 49158425327 passed 1878 unit (+28), 479 integration and seven
+architecture tests; focused 49157984771 passed the three complete-set
+and four existing pattern controls. The latter precedes the additional
+ownership audit and independent-set geometry witness. The direct
+research #1026 confirms producer-feature replay, but separately fails
+persistent member names (49155824826) and editable set Move
+(49158221497; fixed membership passed). Keep those failures as gaps.
+No accepted result, public contract or archive is changed.
+See the [P3 evidence and design review](p2-result-cardinality-ownership-s145.md#16-p3ap3b-implementation-evidence-and-replay-boundaries-2026-12-13).
