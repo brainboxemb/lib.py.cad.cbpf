@@ -42,6 +42,15 @@ composition scope before implementation. Preserve #990 tapered extrusion
 research separately; it is not selected-face Draft. #989 Boss Desktop
 and #975 remain independent. No catalog migration is a library gate.
 
+## Active candidate — S157 repeat applied Draft tools
+
+Change 0425 and #999: preserve the existing public source selection,
+admit the exact consuming Combine of an immediate drafted join in a
+linear row, and mirror a drafted cut with its own immediate row in YZ.
+#1007 and #1008 verify SolidCraft feasibility, including count-one
+initial and saved states, angle and pitch edits. S156 accepted and
+archived. No ordinary Shape-pattern Boolean or catalog change.
+
 ## Current status — S156 accepted (2026-12-13)
 
 S156 (#1006, Change 0424) is accepted on DEV at `95e11a46`.

@@ -18,11 +18,16 @@ from cbpf.shared.geometry import Faces, Plane
 
 def _applied(operation):
     stock = ShapeIR(BoxIR(44, 60, 12), position=(0, 0, 6), name="Stock")
-    blank = ShapeIR(BoxIR(20, 8, 6), position=(12, -15, 7 if operation == "cut" else 14))
+    blank = ShapeIR(
+        BoxIR(20, 8, 6), position=(12, -15, 7 if operation == "cut" else 14)
+    )
     tool = ShapeIR(
         DraftIR(
-            blank, 3, (Faces.FRONT, Faces.BACK),
-            ConstructionPlaneIR(Plane.YZ, (2, 0, 0)), (1, 0, 0),
+            blank,
+            3,
+            (Faces.FRONT, Faces.BACK),
+            ConstructionPlaneIR(Plane.YZ, (2, 0, 0)),
+            (1, 0, 0),
         )
     )
     return ShapeIR(BooleanIR(stock, tool, operation))
@@ -37,18 +42,24 @@ def test_drafted_repeat_uses_exact_consuming_feature(operation):
     """
     applied = _applied(operation)
     selector = {"source_step": 0} if operation == "cut" else {"operation_ref": 0}
-    row = ShapeIR(
-        BodyPatternIR(applied, "linear", (3,), (15,), (0, 1, 0), **selector)
-    )
+    row = ShapeIR(BodyPatternIR(applied, "linear", (3,), (15,), (0, 1, 0), **selector))
     root = row
     if operation == "cut":
         root = ShapeIR(FeatureMirrorIR(row, Plane.YZ, (1, 0)))
         reverse = ShapeIR(FeatureMirrorIR(row, Plane.YZ, (0, 1)))
-        assert ShapeTranslator().translate_shape(root) == ShapeTranslator().translate_shape(reverse)
+        assert ShapeTranslator().translate_shape(root) == ShapeTranslator().translate_shape(
+            reverse
+        )
     plan = ShapeTranslator().translate_shape(root)
-    (draft_index,) = [i for i, step in enumerate(plan) if isinstance(step.command, DraftCommand)]
-    (combine_index,) = [i for i, step in enumerate(plan) if isinstance(step.command, CombineCommand)]
-    (repeat_index,) = [i for i, step in enumerate(plan) if isinstance(step.command, PatternCommand)]
+    (draft_index,) = [
+        i for i, step in enumerate(plan) if isinstance(step.command, DraftCommand)
+    ]
+    (combine_index,) = [
+        i for i, step in enumerate(plan) if isinstance(step.command, CombineCommand)
+    ]
+    (repeat_index,) = [
+        i for i, step in enumerate(plan) if isinstance(step.command, PatternCommand)
+    ]
     combine = plan[combine_index]
     assert combine.command.operation == operation
     assert combine.tool == draft_index and combine.target == 0
@@ -72,11 +83,18 @@ def test_drafted_join_rejects_unqualified_repeat(fault):
     joined = _applied("join")
     intent = BodyPatternIR(joined, "linear", (3,), (15,), (0, 1, 0), operation_ref=0)
     if fault == "earlier":
-        intent = replace(intent, source=ShapeIR(BodyMoveIR(joined, (0, 1, 0))), operation_ref=1)
+        intent = replace(
+            intent, source=ShapeIR(BodyMoveIR(joined, (0, 1, 0))), operation_ref=1
+        )
     elif fault == "rectangular":
         intent = replace(
-            intent, kind="rectangular", counts=(3, 2), spacing=(15, 15),
-            direction2=(1, 0, 0), alignment=("start", "start"), reversed=(False, False),
+            intent,
+            kind="rectangular",
+            counts=(3, 2),
+            spacing=(15, 15),
+            direction2=(1, 0, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
         )
     elif fault == "center":
         intent = replace(intent, alignment=("center",))
@@ -103,7 +121,9 @@ def test_drafted_cut_mirror_requires_exact_own_row(fault):
     elif fault == "other-plane":
         mirror = FeatureMirrorIR(ShapeIR(row), Plane.XZ, (1, 0))
     elif fault == "nondefault":
-        mirror = FeatureMirrorIR(ShapeIR(replace(row, alignment=("center",))), Plane.YZ, (1, 0))
+        mirror = FeatureMirrorIR(
+            ShapeIR(replace(row, alignment=("center",))), Plane.YZ, (1, 0)
+        )
     else:
         other = ShapeIR(BooleanIR(cut, ShapeIR(BoxIR(2, 2, 2)), "cut"))
         unrelated = ShapeIR(replace(row, source=other))

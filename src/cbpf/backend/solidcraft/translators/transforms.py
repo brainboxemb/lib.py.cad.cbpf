@@ -125,10 +125,7 @@ def plan_transform(
                 raise _unsupported_feature_mirror()
             consuming_cut = cut_index
         if any(
-            (
-                context.step(index).tool is not None
-                and index != consuming_cut
-            )
+            (context.step(index).tool is not None and index != consuming_cut)
             or context.step(index).target is None
             for index in indices
         ):
