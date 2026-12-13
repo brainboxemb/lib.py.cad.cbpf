@@ -55,3 +55,24 @@ the independently expected volume; count one preserves the unchanged
 stock. Count and pitch edits, pocket bottom, restoration and every
 saved reopen passed. No artificial requirement that the first cut
 must intersect the receiver is justified for this measured case.
+
+## Non-default alignment probe (2026-12-13)
+
+Focused run 49093756234, job 151015918352, at research head
+c36d8f7347cc97eaee96517b5f47b2f2350df0bd based on merged S158
+16d17cc9: 8/8 geometry cases passed. Ordinary terminal pattern
+plus fixed-member Combine and explicit applied repeat agree on
+physical grid stations and independent volume for joins and cuts
+with mixed center/end and reversed X axes. The applied route also
+retains stations after count 4→3→1→4, row count 2→3→1→2, both
+pitch edits, saved reopen and restoration. Center alignment keeps
+the original at its actual station, including the asymmetric even
+count; do not assume half-pitch centering. The ordinary fixed-member
+Combine is only an initial-geometry reference, not a dynamic solution.
+The earlier failed attempts were research-branch synchronization,
+missing Given/When/Then documentation and a tests-relative selector
+error; these were corrected without weakening geometry assertions.
+S158 ordinary Boolean lowering still deliberately rejects non-default
+alignment/reversal. This evidence supports a separate scope review;
+ordinary body-pattern suppression remains prohibited by neutral IR.
+No accepted tests or product source changed in this research.
