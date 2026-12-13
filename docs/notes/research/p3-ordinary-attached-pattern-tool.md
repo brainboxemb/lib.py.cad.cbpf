@@ -143,3 +143,14 @@ binding. Reject symmetric/negative or interval extent and unsupported
 sketch construction/selection in this slice. Later symbolic annular
 profile edits or broader region support require their own measured
 evidence; do not silently evaluate coordinates into fixed values.
+
+## Additional measured prerequisite
+
+Research #1011 run 49093928720 passed the existing explicit applied
+annular grid with the three actual Pi front-port rectangles applied to
+the resulting outer-front face. All independent volume, post/bore/floor
+and front-port/intact-wall station assertions passed through count,
+pitch, height and wall edits and every saved reopen. Use this exact
+witness as the comparison for the future ordinary attached pattern
+operand. It establishes the existing execution route, not S159
+eligibility or a catalog migration.
