@@ -1,0 +1,62 @@
+# Change 0429 — Ordinary symbolically moved cylinder pattern tool (S161)
+
+Refs #483, #1018. S160 permanent primary, Extended and exact archive
+are verified. Maintainer continuation at 2026-12-13 18:54 UTC after the
+concrete S161 proposal is interpreted as approval of its bounded scope.
+
+## Intent
+
+```python
+plate = Box(length_mm, 30, 5, anchor=Anchor.BOTTOM)
+seed = Cylinder(d=6, h=height_mm, anchor=Anchor.BOTTOM).move(
+    x=-length_mm / 2 + inset_mm, y=-pitch_y_mm / 2, z=3,
+)
+tools = seed.rectangular_pattern(
+    count=(nx_count, ny_count), spacing=(pitch_x_mm, pitch_y_mm),
+)
+model = plate + tools  # or plate - tools for cutting
+```
+
+Extend ordinary rectangular pattern Boolean operands to a single
+exclusive relative move chain ending in a cylinder. Default XY, start
+alignment, no reversal or omission, connected join or single remaining
+cut solid. Retain the exact authored pattern and Boolean, position
+expressions, dimensions, anchor and signed axis, including count one.
+No new signature, neutral IR, runtime, production SCPF changes or
+consumer migration. Pinned SCPF bd9f4a4749c72be115eec78637ebf75667770cb1
+supports direct moved primitive CSG and feature patterns but does not
+establish this ordinary patterned operand contract. Preserve existing
+ordinary literal and attached tools, explicit patterns, independent
+body patterns, and prior refusal of independent/shared/annotated tools,
+arbitrary transforms, named or selected composite operations, and
+unsupported result sets. Non-default grids remain separate.
+
+## Ordered work and acceptance
+
+1. Extract the existing structural moved-cylinder chain recognition
+   from the applied-join eligibility policy, preserving its selection
+   restrictions. Audit all consumed members plus the ordinary pattern
+   wrapper before execution, across material paths and owner boundaries.
+2. Share existing symbolic center composition with the ordinary tool
+   planner. Emit one receiver-bound cylinder join/cut and its exact
+   observed feature pattern. No temporary tools, Combine, synthesized
+   authored operation or parameter evaluation.
+3. Test exact plan, unchanged serialization, count-one retention,
+   signed axes, multiple moves, exclusive identity, copied and
+   nonmaterial references, equal independent tools, linked occurrences,
+   refusals for unsupported modes and selected composite operations.
+   Replace only the obsolete refusal of the newly approved valid case
+   with positive coverage; retain all other existing assertions.
+4. Measure neutral and public ordinary join/cut geometry, both signed
+   Z axes, count/pitch/size/position edits, overlapping stations and
+   an outside original cut. Verify exact feature identity and saved
+   reopening; retain explicit applied and independent pattern controls.
+5. Update specifications, verification, API, CHANGELOG and current plan.
+   Cheap source feedback, focused measured tests, full Ready, owner
+   integration, permanent primary and immutable archive.
+
+Research #1018 run 49149461271 passed 18 cases: current ordinary
+join/cut refusal, existing independent and explicit cut controls,
+direct symbolic cut and overlap/outside-original cut, S160 horizontal
+axis anchors, and direct non-default alignment/reversal. The last
+cases do not authorize a non-default grid extension.
