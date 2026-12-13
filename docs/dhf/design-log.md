@@ -1,4 +1,4 @@
-# Step0155 — Selected-face Draft (Draft)
+# Step0155 — Selected-face Draft (Accepted)
 
 [Change 0423](changes/0423-selected-face-draft.md), #999.
 S154 permanent and immutable snapshot verified; Extended passed.
@@ -20,4 +20,5 @@ remain separate review items. No consumer or production SCPF changes.
 Public/IR validation, exact command and same-receiver contract, independent
 volume and section checks including angle, source dimensions and translated
 neutral plane edits. Full Ready checks, permanent evidence and immutable
-archive required. Candidate execution pending.
+archive verified. Permanent primary 49081606742 passed; exact snapshot
+719e993bf06b50774667be893ee8f46449a2bc4e. See the [S155 review](history/reviews/step0155-selected-face-draft.md).
