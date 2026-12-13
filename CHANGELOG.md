@@ -80,8 +80,9 @@ and API of the step in which they appear.
   References from another contour, raw strings, duplicate actual faces,
   patterned or constrained sketches, multiple regions and prior body
   operations are not supported. No model-source migration is required.
-  Candidate evidence is pending; this entry is not accepted until
-  complete qualification passes.
+  The named flanks and four-face key are verified with closed volume,
+  section measurements and saved edits. Applied Draft repetition remains
+  outside this step.
 
 ## [Step 0155] - 2026-12-13
 
