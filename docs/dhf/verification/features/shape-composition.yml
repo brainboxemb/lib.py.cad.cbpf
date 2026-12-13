@@ -174,3 +174,9 @@ verifications:
     method: Replace only the spacer construction of the pinned BusPrint base with two ordinary cylinder pattern tools. Reuse the independent S160 geometric oracle and preserve the original applied-spacer test separately.
     criteria:
       - Two cylinder joins and four distinct feature patterns leave the same closed base, six through bores, appearance, volume and bounds at PCB lengths 64 and 68 mm and after reopening.
+  - id: VER-SHAPE-PATTERN-GRID-PLAN
+    verifies: [SPEC-SHAPE-PATTERN-GRID, BKS-SC-SHAPE-PATTERN-GRID]
+    owner: unit.backend
+    method: Plan literal and moved cylinder ordinary joins and cuts on all principal planes with mixed alignment and reversal.
+    criteria:
+      - The exact authored seed, receiver, original-inclusive count and grid arguments are retained; independent patterns and explicit moved-source limits remain unchanged.

@@ -101,6 +101,8 @@ def test_attached_pattern_equivalent_plan(kind, count):
         "shifted-seed",
         "named-seed",
         "different-axes",
+        "center",
+        "reverse",
         "shared-seed",
         "shared-tool",
     ],
@@ -145,6 +147,10 @@ def test_attached_pattern_scope(fault):
     pattern = replace(tool.geometry, source=seed)
     if fault == "different-axes":
         pattern = replace(pattern, direction=(0, 1, 0), direction2=(1, 0, 0))
+    elif fault == "center":
+        pattern = replace(pattern, alignment=("center", "start"))
+    elif fault == "reverse":
+        pattern = replace(pattern, reversed=(True, False))
     tool = replace(tool, geometry=pattern)
     root = replace(
         root, geometry=BooleanIR(plate, tool, "cut" if fault == "cut" else "join")

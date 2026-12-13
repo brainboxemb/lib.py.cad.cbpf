@@ -76,9 +76,8 @@ specifications:
       A separate, unshared direct cylinder repeated in an ordinary rectangular
       grid can be joined to or subtracted from a single material receiver.
       Preserve the authored Boolean and pattern operands, original-inclusive
-      counts, pitch and dimensions, with literal seed placement. Initially
-      support start alignment, no
-      reversal or omission, connected join and a single remaining cut solid.
+      counts, pitch and dimensions, with literal seed placement. Support start, center and end alignment and per-axis reversal,
+      without omission, with connected join and a single remaining cut solid.
       Count one retains an editable repeat.
   - id: SPEC-SHAPE-ATTACHED-PATTERN-TOOL
     title: Join an ordinary pattern of face-attached extrusions
@@ -107,6 +106,16 @@ specifications:
       chain may be repeated in an ordinary rectangular grid and joined to
       or subtracted from one receiving solid. Preserve authored operands,
       parameter-dependent placement, dimensions, anchor and signed axis.
-      Support the default XY start grid, without reversal or omission,
-      connected join and a single remaining cut solid. Count includes the
+      Support XY, XZ and YZ grids with start, center and end alignment and
+      per-axis reversal, without omission, connected join and a single
+      remaining cut solid. Count includes the
       original and remains editable at count one.
+  - id: SPEC-SHAPE-PATTERN-GRID
+    title: Place ordinary cylinder pattern instances around the original
+    statement: >-
+      Use the selected principal plane, alignment and reversal on each
+      axis of a rectangular cylinder pattern used as a material tool.
+      Retain the original seed position, including count one and the
+      specified side of the extra copy for even centered counts.
+      Preserve editable dimensions, spacing and counts; do not broaden
+      attached extrusion, explicit moved-cylinder selection or omission.

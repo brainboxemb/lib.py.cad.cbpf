@@ -8,7 +8,7 @@ description: |
 
   For example, subtract a 20 × 10 × 20 mm box from a centered 60 × 40 × 10 mm box to cut a rectangular opening through the plate. Use parentheses to control the order when combining cuts, joins and intersections.
 
-  **Patterned tool.** An ordinary rectangular pattern of an unshared, unnamed and unannotated cylinder with literal placement or parameter-dependent relative moves may be the right operand. Symbolic placement requires the default XY grid. With start alignment, no reversal or omissions, the supported case removes material at each station while retaining one solid. Placement expressions, cylinder dimensions, count and pitch remain editable; count includes the original. The original cut may remove no material. Independent reuse of the seed or pattern and selection of the composite Boolean as one feature are excluded.
+  **Patterned tool.** An ordinary rectangular pattern of an unshared, unnamed and unannotated cylinder with literal placement or parameter-dependent relative moves may be the right operand. Use XY, XZ or YZ with start, center or end alignment and independent reversal, without omissions. Material is removed at each station while retaining one solid. Placement expressions, cylinder dimensions, count and pitch remain editable; count includes the original. The original cut may remove no material. Independent reuse of the seed or pattern and selection of the composite Boolean as one feature are excluded.
 
   **Limitations.** SolidCraft supports cuts leaving one solid and a rectangular through-cut that splits a Box into two solids. Arbitrary later operations on split solids and successful empty results have not been established. Apply positioned Hole features using + instead of -.
 usage:
