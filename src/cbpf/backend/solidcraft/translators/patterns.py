@@ -2,12 +2,14 @@
 
 import math
 
+from cbpf.backend.solidcraft.commands import CombineCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.pattern_alignment import (
     native_alignment,
     native_grid_skips,
 )
 from cbpf.backend.solidcraft.pattern_sources import (
+    is_drafted_join_pattern,
     is_eligible_additive_group,
     is_eligible_additive_source,
     is_immediate_feature_pattern,
@@ -72,9 +74,17 @@ def plan_pattern(
                     feature_indices[0] != source
                     and not is_applied_repeat(geometry.feature_source())
                 )
-                or seed.tool is not None
                 or seed.target is None
             ):
+                raise _unqualified_pattern()
+            if is_drafted_join_pattern(geometry):
+                if (
+                    not isinstance(seed.command, CombineCommand)
+                    or seed.command.operation != "join"
+                    or seed.tool is None
+                ):
+                    raise _unqualified_pattern()
+            elif seed.tool is not None:
                 raise _unqualified_pattern()
         if geometry.operation_refs is not None:
             if any(

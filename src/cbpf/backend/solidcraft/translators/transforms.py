@@ -1,6 +1,6 @@
 """Plan rigid body transforms, naming and exact mirror removal."""
 
-from cbpf.backend.solidcraft.commands import MoveCommand
+from cbpf.backend.solidcraft.commands import CombineCommand, MoveCommand
 from cbpf.backend.solidcraft.commands.mirror import (
     FeatureMirrorCommand,
     MirrorCommand,
@@ -8,7 +8,9 @@ from cbpf.backend.solidcraft.commands.mirror import (
 )
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
+from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.pattern_sources import (
+    is_drafted_cut_row_mirror,
     is_eligible_additive_group,
     is_empty_applied_repeat,
 )
@@ -103,9 +105,31 @@ def plan_transform(
         ):
             raise _unsupported_feature_mirror()
         source = context.realize(geometry.source, position)
-        _, indices = resolve_feature_spans(context, source, selected)
+        spans, indices = resolve_feature_spans(context, source, selected)
+        consuming_cut = None
+        if is_drafted_cut_row_mirror(geometry, selected):
+            cut_span, repeat_span = spans
+            if len(cut_span) != 1 or len(repeat_span) != 1:
+                raise _unsupported_feature_mirror()
+            (cut_index,), (repeat_index,) = cut_span, repeat_span
+            cut_step = context.step(cut_index)
+            repeat_step = context.step(repeat_index)
+            if (
+                not isinstance(cut_step.command, CombineCommand)
+                or cut_step.command.operation != "cut"
+                or cut_step.tool is None
+                or not isinstance(repeat_step.command, PatternCommand)
+                or repeat_step.command.feature_sources != (cut_index,)
+                or repeat_step.target != cut_index
+            ):
+                raise _unsupported_feature_mirror()
+            consuming_cut = cut_index
         if any(
-            context.step(index).tool is not None or context.step(index).target is None
+            (
+                context.step(index).tool is not None
+                and index != consuming_cut
+            )
+            or context.step(index).target is None
             for index in indices
         ):
             raise _unsupported_feature_mirror()
