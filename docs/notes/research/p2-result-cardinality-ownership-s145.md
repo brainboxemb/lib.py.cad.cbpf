@@ -1201,3 +1201,31 @@ member reference. This example is not an accepted S161 capability.
 
 No production Forge, stable lane, archived source or active milestone
 change is made by this design review.
+
+
+### Pinned production Forge comparison
+
+Production repository identity 1470307101 now resolves to
+`brainboxemb/lib.py.cad.scpf`. Reviewed main at
+`0baee90cba948910821673293c2c58b8c58673f5` (read-only).
+[Public Shape methods](https://github.com/brainboxemb/lib.py.cad.scpf/blob/0baee90cba948910821673293c2c58b8c58673f5/cadlib/src/scpf/frontend/shape.py)
+require an explicit feature argument for rectangular and circular pattern.
+[Frontend validation](https://github.com/brainboxemb/lib.py.cad.scpf/blob/0baee90cba948910821673293c2c58b8c58673f5/cadlib/src/scpf/frontend/patterns.py)
+requires a Shape or nonempty Shape sequence already applied to the
+receiver; None is not a whole-body selector. Its
+[neutral normalizer](https://github.com/brainboxemb/lib.py.cad.scpf/blob/0baee90cba948910821673293c2c58b8c58673f5/cadlib/src/scpf/ir/normalizers/features.py)
+preserves explicit authored feature references, and the
+[SolidCraft lowering](https://github.com/brainboxemb/lib.py.cad.scpf/blob/0baee90cba948910821673293c2c58b8c58673f5/cadlib/src/scpf/backends/solidcraft/features.py)
+emits feature-source arrays. Its rectangular-slot and circular-Hole
+reference models both supply a prior applied feature.
+
+| Comparison | Disposition |
+| --- | --- |
+| Exact prior applied-feature selection and editable history | Preserve existing CBPF support; not changed by the complete-set candidate. |
+| Ordinary body pattern without a feature argument | Existing CBPF capability, not a production Forge parity claim. |
+| Ordinary nested complete-set replay | CBPF extension; same upstream command family is not evidence of production public support. |
+| Count/spacing/axis and alignment signatures | Existing differences remain: production count/count2 and left/center/right vocabulary are not rewritten. |
+| Member selection and general multi-body results | Not established by these production methods; remain separately reviewed architecture questions. |
+
+This is a pinned source comparison, not a new execution result for
+production Forge. No production source, release or configuration changed.
