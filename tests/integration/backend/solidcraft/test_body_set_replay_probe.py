@@ -8,7 +8,9 @@ from cbpf.ir.scalar import LiteralIR
 
 
 @pytest.mark.parametrize("initial", [(2, 2), (1, 1)])
-def test_nested_body_set_count_replay(initial, native_case, native_session, native_query):
+def test_nested_body_set_count_replay(
+    initial, native_case, native_session, native_query
+):
     """Given: A rectangular body set and an unrelated sentinel.
     When: Repeat the entire rectangular feature by 180 degrees and edit both counts.
     Then: Every current member is copied at its exact station through saved reopening.
@@ -34,13 +36,11 @@ def test_nested_body_set_count_replay(initial, native_case, native_session, nati
         dx, dy = values["pitch_x_mm"], values["pitch_y_mm"]
         size = values["side_mm"]
         original_centers = [
-            (20 + i * dx, 5 + j * dy, 3)
-            for i in range(nx)
-            for j in range(ny)
+            (20 + i * dx, 5 + j * dy, 3) for i in range(nx) for j in range(ny)
         ]
-        expected = sorted(original_centers + [
-            (-x, -y, z) for x, y, z in original_centers
-        ])
+        expected = sorted(
+            original_centers + [(-x, -y, z) for x, y, z in original_centers]
+        )
         bodies = backend.measure()
         assert len(bodies) == 1 + 2 * nx * ny
         by_name = {body.name: body for body in bodies}
@@ -65,7 +65,9 @@ def test_nested_body_set_count_replay(initial, native_case, native_session, nati
             actual.append(center)
         assert len(set(tuple(round(x, 6) for x in c) for c in actual)) == len(expected)
         for actual_center, expected_center in zip(
-            sorted(actual, key=lambda p: tuple(round(x, 6) for x in p)), expected, strict=True
+            sorted(actual, key=lambda p: tuple(round(x, 6) for x in p)),
+            expected,
+            strict=True,
         ):
             assert actual_center == pytest.approx(expected_center, abs=1e-5)
         assert sum(body.volume_mm3 for body in bodies) == pytest.approx(
@@ -73,7 +75,10 @@ def test_nested_body_set_count_replay(initial, native_case, native_session, nati
         )
         # A logical station that survives an edit must retain its observed name.
         stations = {
-            tuple(round((lo + hi) / 2, 6) for lo, hi in zip(body.minimum, body.maximum, strict=True)): body.name
+            tuple(
+                round((lo + hi) / 2, 6)
+                for lo, hi in zip(body.minimum, body.maximum, strict=True)
+            ): body.name
             for body in by_name.values()
         }
         if (dx, dy) == (10, 10):
@@ -82,25 +87,40 @@ def test_nested_body_set_count_replay(initial, native_case, native_session, nati
                     assert stations[center] == name, (center, name, stations[center])
             surviving.update(stations)
         for name, identity in feature_ids.items():
-            assert native_query(backend, "timeline.inspect", {"feature": identity})["name"] == name
+            assert (
+                native_query(backend, "timeline.inspect", {"feature": identity})["name"]
+                == name
+            )
 
     with native_session(output, command, role="build") as backend:
         backend.execute(ModelIR((seed, sentinel)))
         for key, value in initial_values.items():
             if key != "side_mm":
                 native_query(
-                    backend, "parameters.add",
-                    {"name": key, "expression": value,
-                     "unit": "" if key.endswith("_count") else "mm"},
+                    backend,
+                    "parameters.add",
+                    {
+                        "name": key,
+                        "expression": value,
+                        "unit": "" if key.endswith("_count") else "mm",
+                    },
                 )
         first = native_query(
-            backend, "solid.pattern.rectangular",
+            backend,
+            "solid.pattern.rectangular",
             {
-                "bodies": ["Seed"], "name": "BodyRectPat",
-                "dir1": [1, 0, 0], "count1": "nx_count", "spacing1": "pitch_x_mm",
-                "dir2": [0, 1, 0], "count2": "ny_count", "spacing2": "pitch_y_mm",
-                "alignment": "right", "alignment2": "right",
-                "reversed": False, "reversed2": False,
+                "bodies": ["Seed"],
+                "name": "BodyRectPat",
+                "dir1": [1, 0, 0],
+                "count1": "nx_count",
+                "spacing1": "pitch_x_mm",
+                "dir2": [0, 1, 0],
+                "count2": "ny_count",
+                "spacing2": "pitch_y_mm",
+                "alignment": "right",
+                "alignment2": "right",
+                "reversed": False,
+                "reversed2": False,
             },
         )
         first_bodies = {body.name for body in backend.measure()}
@@ -111,14 +131,20 @@ def test_nested_body_set_count_replay(initial, native_case, native_session, nati
         assert first["removed_bodies"] == []
         first_id = first["feature"]
         assert type(first_id) is int and first_id >= 0
-        first_name = native_query(backend, "timeline.inspect", {"feature": first_id})["name"]
+        first_name = native_query(backend, "timeline.inspect", {"feature": first_id})[
+            "name"
+        ]
         assert first_name == "BodyRectPat"
         feature_ids[first_name] = first_id
         second = native_query(
-            backend, "solid.pattern.circular",
+            backend,
+            "solid.pattern.circular",
             {
-                "features": [first_name], "name": "WholeSetRepeat",
-                "axis": "Z", "count": 2, "angle": "360 deg",
+                "features": [first_name],
+                "name": "WholeSetRepeat",
+                "axis": "Z",
+                "count": 2,
+                "angle": "360 deg",
             },
         )
         second_bodies = {body.name for body in backend.measure()}
@@ -130,22 +156,35 @@ def test_nested_body_set_count_replay(initial, native_case, native_session, nati
         assert first_bodies <= second_bodies
         second_id = second["feature"]
         assert type(second_id) is int and second_id != first_id
-        second_name = native_query(backend, "timeline.inspect", {"feature": second_id})["name"]
+        second_name = native_query(backend, "timeline.inspect", {"feature": second_id})[
+            "name"
+        ]
         assert second_name == "WholeSetRepeat"
         feature_ids[second_name] = second_id
         verify(backend)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
         for key, value in (
-            ("nx_count", 3), ("ny_count", 2),
-            ("nx_count", 1), ("ny_count", 1),
-            ("nx_count", 2), ("ny_count", 2),
-            ("pitch_x_mm", 12), ("pitch_y_mm", 14), ("side_mm", 7),
-            ("nx_count", 3), ("ny_count", 3),
-            ("nx_count", initial[0]), ("ny_count", initial[1]),
-            ("pitch_x_mm", 10), ("pitch_y_mm", 10), ("side_mm", 6),
+            ("nx_count", 3),
+            ("ny_count", 2),
+            ("nx_count", 1),
+            ("ny_count", 1),
+            ("nx_count", 2),
+            ("ny_count", 2),
+            ("pitch_x_mm", 12),
+            ("pitch_y_mm", 14),
+            ("side_mm", 7),
+            ("nx_count", 3),
+            ("ny_count", 3),
+            ("nx_count", initial[0]),
+            ("ny_count", initial[1]),
+            ("pitch_x_mm", 10),
+            ("pitch_y_mm", 10),
+            ("side_mm", 6),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}

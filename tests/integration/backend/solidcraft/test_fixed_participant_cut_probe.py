@@ -57,9 +57,7 @@ def test_fixed_participant_cut_replay(
             ([12, 2], [14, 4]),
             ([32, 2], [34, 4]),
         ):
-            native_query(
-                backend, "sketch.rectangle.two_point", {"p0": p0, "p1": p1}
-            )
+            native_query(backend, "sketch.rectangle.two_point", {"p0": p0, "p1": p1})
         native_query(backend, "sketch.finish", {})
         params = {
             "sketch": "Cutters",
@@ -92,9 +90,10 @@ def test_fixed_participant_cut_replay(
             )
             assert changed["errors"] == [], changed
             verify(backend, depth)
-            assert native_query(
-                backend, "timeline.inspect", {"feature": feature}
-            )["name"] == name
+            assert (
+                native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+                == name
+            )
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend, depth)

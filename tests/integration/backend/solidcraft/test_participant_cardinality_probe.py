@@ -74,9 +74,7 @@ def test_participant_cardinality_replay(
         native_query(backend, "sketch.create", {"plane": "XY", "name": "Cutters"})
         a0, a1 = ([2, -1], [3, 6]) if split else ([-1, -1], [6, 6])
         for p0, p1 in ((a0, a1), ([9, -1], [16, 6]), ([29, -1], [36, 6])):
-            native_query(
-                backend, "sketch.rectangle.two_point", {"p0": p0, "p1": p1}
-            )
+            native_query(backend, "sketch.rectangle.two_point", {"p0": p0, "p1": p1})
         native_query(backend, "sketch.finish", {})
         result = native_query(
             backend,
@@ -113,9 +111,10 @@ def test_participant_cardinality_replay(
             )
             assert changed["errors"] == [], changed
             verify(backend, depth)
-            assert native_query(
-                backend, "timeline.inspect", {"feature": feature}
-            )["name"] == name
+            assert (
+                native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+                == name
+            )
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend, depth)
@@ -158,9 +157,7 @@ def test_all_model_bodies_consumed_and_restored(
         )
         native_query(backend, "sketch.create", {"plane": "XY", "name": "Cutters"})
         for p0, p1 in (([-1, -1], [6, 6]), ([9, -1], [16, 6])):
-            native_query(
-                backend, "sketch.rectangle.two_point", {"p0": p0, "p1": p1}
-            )
+            native_query(backend, "sketch.rectangle.two_point", {"p0": p0, "p1": p1})
         native_query(backend, "sketch.finish", {})
         result = native_query(
             backend,

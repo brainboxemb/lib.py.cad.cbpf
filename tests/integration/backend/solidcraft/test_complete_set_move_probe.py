@@ -55,9 +55,7 @@ def test_complete_set_move_replay(
             assert center not in actual
             actual[center] = body.name
         expected = {
-            (20 + i * dx, 5 + j * dy, 3 + lift)
-            for i in range(nx)
-            for j in range(ny)
+            (20 + i * dx, 5 + j * dy, 3 + lift) for i in range(nx) for j in range(ny)
         }
         assert actual.keys() == expected, {
             "missing_moved_stations": sorted(expected - actual.keys()),
@@ -66,9 +64,10 @@ def test_complete_set_move_replay(
             },
             "parameters": values.copy(),
         }
-        assert native_query(
-            backend, "timeline.inspect", {"feature": move_feature}
-        )["name"] == move_name
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": move_feature})["name"]
+            == move_name
+        )
 
     with native_session(output, command, role="build") as backend:
         backend.execute(ModelIR((seed, sentinel)))
@@ -131,7 +130,12 @@ def test_complete_set_move_replay(
         verify(backend)
         edits = [("pitch_x_mm", 12), ("side_mm", 7), ("lift_mm", 25)]
         if editable_membership:
-            edits += [("nx_count", 3), ("ny_count", 3), ("nx_count", 1), ("nx_count", 2)]
+            edits += [
+                ("nx_count", 3),
+                ("ny_count", 3),
+                ("nx_count", 1),
+                ("nx_count", 2),
+            ]
         for key, value in edits:
             changed = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
