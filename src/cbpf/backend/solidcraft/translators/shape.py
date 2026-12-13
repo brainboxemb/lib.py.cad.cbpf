@@ -285,9 +285,10 @@ class ShapeTranslator:
         return commands, tuple(roots)
 
     def validate_pattern_tool_uses(self, model: ModelIR) -> None:
-        """Reject independent uses of tools consumed directly for a repeat."""
+        """Audit exclusive authored use of material tools and complete sets."""
         paths: dict[int, int] = {}
         candidates: dict[int, tuple[ShapeIR, ...]] = {}
+        complete_sets: dict[int, tuple[ShapeIR, ...]] = {}
 
         def visit(node: ShapeIR) -> None:
             key = id(node)
@@ -307,6 +308,13 @@ class ShapeTranslator:
                 chain = symbolic_cylinder_join_chain(geometry)
                 if chain is not None:
                     candidates[id(geometry.source)] = chain
+                prior = geometry.source.geometry
+                if (
+                    not geometry.has_feature_source
+                    and isinstance(prior, BodyPatternIR)
+                    and not prior.has_feature_source
+                ):
+                    complete_sets[key] = (geometry.source, prior.source)
             for dependency in material_dependencies(node):
                 visit(dependency)
 
@@ -318,7 +326,7 @@ class ShapeTranslator:
                     roots(obj.objects)
 
         roots(model.objects)
-        if not candidates:
+        if not candidates and not complete_sets:
             return
         incoming: dict[int, int] = {}
         seen: set[int] = set()
@@ -345,6 +353,15 @@ class ShapeTranslator:
             ):
                 raise _copy_error(
                     "A patterned Boolean tool and its seed require exclusive authored use."
+                )
+
+        for key, operands in complete_sets.items():
+            if paths[key] != 1 or any(
+                paths.get(id(node)) != 1 or incoming.get(id(node)) != 1
+                for node in operands
+            ):
+                raise _copy_error(
+                    "A complete-set producer and its seed require exclusive authored use."
                 )
 
     def validate_copy_groups(self, groups: list[ModelIR]) -> None:

@@ -72,3 +72,31 @@ it does not claim individual member persistence or enable individual
 member selection. The exploratory name assertion copied from #1026
 into the first unexecuted candidate test was separated before geometry
 execution. No accepted assertion, tolerance or snapshot was changed.
+
+## First implementation feedback and ownership review
+
+Source 49157793545 passed 1871 unit tests (21 additional), 479 scripted
+integration tests, seven architecture tests, static checks and API
+documentation. Focused 49157984771 passed seven cases (29.5 s):
+two neutral and one public whole-set replay, four existing scalar/body
+and applied-feature controls. The emitted second command selects the
+observed producer feature. Count-one, both count and pitch edits,
+independent sizes, physical stations, sentinel and saved reopening
+passed. This is draft evidence, not permanent acceptance.
+
+Review of the first implementation found a further ownership question:
+the prior producer or seed must not also be an independent authored
+root, tool/copy or face-support reference. Reuse the existing material
+path and incoming-reference audit across roots and definitions, without
+a second ownership registry. Require the exact planned producer index
+at execution as well. Equal independently authored shapes are not aliases.
+This is an additional preflight obligation for the first caller, not
+general authorization for arbitrary set consumers or references.
+
+The ledger currently treats body handles as owner-local observations,
+and transfers the previous result to a new result on a retained-body
+operation. It does not distinguish an old result version from a later
+physical body reusing the same display handle. Do not expose persistent
+member references or general split/consume authoring before P3b/P3c
+establishes that identity and replay contract. Keep scalar behavior and
+the existing result ledger unchanged outside the new complete-set demand.

@@ -113,8 +113,9 @@ class SolidExecutor:
                     not isinstance(command, PatternCommand)
                     or step.target is None
                     or step.tool is not None
+                    or command.feature_sources != (step.target,)
                 ):
-                    raise invalid_response("Missing complete-set operand.")
+                    raise invalid_response("Missing exact complete-set producer.")
                 target, tool = None, None
                 command = command.bind_set(execution.operands(step.target))
             else:

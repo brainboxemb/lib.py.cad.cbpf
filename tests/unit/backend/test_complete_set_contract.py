@@ -10,8 +10,11 @@ from cbpf.backend.solidcraft.results import ValidatedTransition, validate_transi
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.ir.component import ComponentIR
-from cbpf.ir.shape import BodyMoveIR, BodyPatternIR
+from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.shape import BodyCopyIR, BodyMoveIR, BodyPatternIR, Face
+from cbpf.ir.sketch import Circle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Faces
 
 
 def test_complete_operand_preserves_order_and_requires_every_member():
@@ -201,3 +204,45 @@ def test_invalid_set_binding_or_membership_is_rejected(members):
         bound = command.bind_set(members).bind_features(("ObservedProducer",))
         with pytest.raises(ForgeError, match="complete-set"):
             _validate(bound, _response())
+
+
+@pytest.mark.parametrize(
+    "use", ["producer-root", "seed-root", "second-consumer", "copy", "face", "owner"]
+)
+def test_complete_set_rejects_independent_authored_source(use):
+    """Given: A producer or seed with an independent authored use.
+    When: Audit the complete-set material and nonmaterial paths.
+    Then: Reject before execution rather than duplicating the producer.
+    """
+    producer = _pattern(2)
+    seed = producer.geometry.source
+    root = ShapeIR(BodyPatternIR(producer, "circular", (2,), (), (0, 0, 1)))
+    if use == "producer-root":
+        other = producer
+    elif use == "seed-root":
+        other = seed
+    elif use == "second-consumer":
+        other = ShapeIR(replace(root.geometry))
+    elif use == "copy":
+        other = ShapeIR(BodyCopyIR(seed))
+    elif use == "face":
+        sketch = SketchIR("Other", Face(seed, Faces.TOP), (Circle2DIR(2),))
+        other = ShapeIR(ExtrudeIR(sketch, 2))
+    else:
+        other = ComponentIR("Other", (producer,))
+    with pytest.raises(ForgeError, match="complete-set producer.*exclusive"):
+        ShapeTranslator().validate_pattern_tool_uses(ModelIR((root, other)))
+
+
+def test_equal_independent_sets_have_distinct_authored_identity():
+    """Given: Two equal-valued but independently authored body sets.
+    When: Audit their complete-set consumers.
+    Then: Neither consumes an alias of the other merely by geometric equality.
+    """
+    left, right = _pattern(2), _pattern(2)
+    roots = tuple(
+        ShapeIR(BodyPatternIR(producer, "circular", (2,), (), (0, 0, 1)))
+        for producer in (left, right)
+    )
+    assert left is not right and left.to_dict() == right.to_dict()
+    ShapeTranslator().validate_pattern_tool_uses(ModelIR(roots))
