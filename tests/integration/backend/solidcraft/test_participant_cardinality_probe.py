@@ -5,8 +5,18 @@ import pytest
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
 
 
-@pytest.mark.parametrize("split", [True, False])
-def test_participant_cardinality_replay(split, native_case, native_session, native_query):
+@pytest.mark.parametrize(
+    ("split", "selection_field"),
+    [
+        pytest.param(True, "participants", id="True"),
+        pytest.param(False, "participants", id="False"),
+        pytest.param(True, "targets", id="targets-split"),
+        pytest.param(False, "targets", id="targets-empty"),
+    ],
+)
+def test_participant_cardinality_replay(
+    split, selection_field, native_case, native_session, native_query
+):
     """Given: Two selected bodies and an intersecting, unselected sentinel.
     When: Cut through the participants, then vary the saved cut depth.
     Then: The complete result changes cardinality, not the sentinel.
@@ -14,7 +24,7 @@ def test_participant_cardinality_replay(split, native_case, native_session, nati
     The initial cut tests the mixed split/consume or empty-result response.
     Later checks use independent volumes and bounds, not generated names.
     """
-    output, command = native_case(f"participant_cardinality_{split}")
+    output, command = native_case(f"{selection_field}_cardinality_{split}")
     design = output / "model.sc"
     roots = tuple(
         ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
@@ -76,7 +86,7 @@ def test_participant_cardinality_replay(split, native_case, native_session, nati
                 "profiles": "all",
                 "distance": "cut_depth_mm",
                 "operation": "cut",
-                "participants": ["A", "B"],
+                selection_field: ["A", "B"],
             },
         )
         before = {"A", "B", "Sentinel"}
@@ -111,14 +121,15 @@ def test_participant_cardinality_replay(split, native_case, native_session, nati
             verify(backend, depth)
 
 
+@pytest.mark.parametrize("selection_field", ["participants", "targets"])
 def test_all_model_bodies_consumed_and_restored(
-    native_case, native_session, native_query
+    selection_field, native_case, native_session, native_query
 ):
     """Given: A model with two explicitly selected solids and no other bodies.
     When: Consume both with a cut, save the empty model and edit the depth.
     Then: The exact empty inventory and feature persist; both solids reappear.
     """
-    output, command = native_case("all_model_bodies_consumed_and_restored")
+    output, command = native_case(f"all_bodies_consumed_{selection_field}")
     design = output / "model.sc"
     roots = tuple(
         ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
@@ -159,7 +170,7 @@ def test_all_model_bodies_consumed_and_restored(
                 "profiles": "all",
                 "distance": "cut_depth_mm",
                 "operation": "cut",
-                "participants": ["A", "B"],
+                selection_field: ["A", "B"],
             },
         )
         assert result["bodies"] == []

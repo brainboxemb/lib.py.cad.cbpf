@@ -5,9 +5,16 @@ import pytest
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
 
 
-@pytest.mark.parametrize("explicit", [True, False])
+@pytest.mark.parametrize(
+    ("explicit", "selection_field"),
+    [
+        pytest.param(True, "participants", id="True"),
+        pytest.param(False, "participants", id="False"),
+        pytest.param(True, "targets", id="targets"),
+    ],
+)
 def test_fixed_participant_cut_replay(
-    explicit, native_case, native_session, native_query
+    explicit, selection_field, native_case, native_session, native_query
 ):
     """Given: Three independent bodies and three separated cutter profiles.
     When: Apply a finite cut and edit its depth across complete consumption.
@@ -16,7 +23,7 @@ def test_fixed_participant_cut_replay(
     Compare explicit participant selection with the engine's implicit
     selection. This is a feasibility probe, not an accepted CBPF contract.
     """
-    output, command = native_case(f"fixed_participant_cut_{explicit}")
+    output, command = native_case(f"fixed_{selection_field}_cut_{explicit}")
     design = output / "model.sc"
     roots = tuple(
         ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
@@ -61,7 +68,7 @@ def test_fixed_participant_cut_replay(
             "operation": "cut",
         }
         if explicit:
-            params["participants"] = ["A", "B"]
+            params[selection_field] = ["A", "B"]
         cut = native_query(backend, "solid.extrude", params)
         assert set(cut["bodies"]) == {"B", "C"}
         assert set(cut["changed_bodies"]) == ({"B"} if explicit else {"B", "C"})
