@@ -1,0 +1,151 @@
+"""Execute the first complete-set operand through the neutral adapter."""
+
+import pytest
+
+from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import BodyPatternIR
+
+
+@pytest.mark.parametrize("initial", [(2, 2), (1, 1)])
+def test_adapter_complete_set_count_replay(initial, native_case, native_session, native_query):
+    """Given: A rectangular body set and an unrelated sentinel.
+    When: Repeat the entire rectangular feature by 180 degrees and edit both counts.
+    Then: Every current member is copied at its exact station through saved reopening.
+    """
+    output, command = native_case(f"adapter_complete_set_replay_{initial[0]}_{initial[1]}")
+    design = output / "model.sc"
+    side = ParameterIR("side_mm", LiteralIR(6), "mm")
+    seed = ShapeIR(BoxIR(side, side, side), position=(20, 5, 3), name="Seed")
+    sentinel = ShapeIR(BoxIR(4, 4, 4), position=(0, 100, 2), name="Sentinel")
+    initial_values = {
+        "nx_count": initial[0],
+        "ny_count": initial[1],
+        "pitch_x_mm": 10,
+        "pitch_y_mm": 10,
+        "side_mm": 6,
+    }
+    values = initial_values.copy()
+    feature_ids = {}
+    surviving = {}
+
+    def verify(backend):
+        nx, ny = values["nx_count"], values["ny_count"]
+        dx, dy = values["pitch_x_mm"], values["pitch_y_mm"]
+        size = values["side_mm"]
+        original_centers = [
+            (20 + i * dx, 5 + j * dy, 3)
+            for i in range(nx)
+            for j in range(ny)
+        ]
+        expected = sorted(original_centers + [
+            (-x, -y, z) for x, y, z in original_centers
+        ])
+        bodies = backend.measure()
+        assert len(bodies) == 1 + 2 * nx * ny
+        by_name = {body.name: body for body in bodies}
+        assert len(by_name) == len(bodies)
+        fixed = by_name.pop("Sentinel")
+        assert fixed.closed and fixed.volume_mm3 == pytest.approx(64, abs=1e-5)
+        assert fixed.minimum == pytest.approx((-2, 98, 0), abs=1e-5)
+        assert fixed.maximum == pytest.approx((2, 102, 4), abs=1e-5)
+        original = by_name["Seed"]
+        assert original.minimum == pytest.approx(
+            (20 - size / 2, 5 - size / 2, 3 - size / 2), abs=1e-5
+        )
+        actual = []
+        for body in by_name.values():
+            assert body.closed and body.volume_mm3 == pytest.approx(size**3, abs=1e-5)
+            center = tuple(
+                (lo + hi) / 2 for lo, hi in zip(body.minimum, body.maximum, strict=True)
+            )
+            for lo, hi, c in zip(body.minimum, body.maximum, center, strict=True):
+                assert lo == pytest.approx(c - size / 2, abs=1e-5)
+                assert hi == pytest.approx(c + size / 2, abs=1e-5)
+            actual.append(center)
+        assert len(set(tuple(round(x, 6) for x in c) for c in actual)) == len(expected)
+        for actual_center, expected_center in zip(
+            sorted(actual, key=lambda p: tuple(round(x, 6) for x in p)), expected, strict=True
+        ):
+            assert actual_center == pytest.approx(expected_center, abs=1e-5)
+        assert sum(body.volume_mm3 for body in bodies) == pytest.approx(
+            64 + 2 * nx * ny * size**3, abs=1e-4
+        )
+        # A logical station that survives an edit must retain its observed name.
+        stations = {
+            tuple(round((lo + hi) / 2, 6) for lo, hi in zip(body.minimum, body.maximum, strict=True)): body.name
+            for body in by_name.values()
+        }
+        if (dx, dy) == (10, 10):
+            for center, name in surviving.items():
+                if center in stations:
+                    assert stations[center] == name, (center, name, stations[center])
+            surviving.update(stations)
+        for name, identity in feature_ids.items():
+            assert native_query(backend, "timeline.inspect", {"feature": identity})["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        nx = ParameterIR("nx_count", LiteralIR(initial[0]), "")
+        ny = ParameterIR("ny_count", LiteralIR(initial[1]), "")
+        dx = ParameterIR("pitch_x_mm", LiteralIR(10), "mm")
+        dy = ParameterIR("pitch_y_mm", LiteralIR(10), "mm")
+        first = ShapeIR(
+            BodyPatternIR(
+                seed,
+                "rectangular",
+                (nx, ny),
+                (dx, dy),
+                (1, 0, 0),
+                direction2=(0, 1, 0),
+                alignment=("start", "start"),
+                reversed=(False, False),
+            )
+        )
+        root = ShapeIR(BodyPatternIR(first, "circular", (2,), (), (0, 0, 1)))
+        model = ModelIR((sentinel, root))
+        authored = model.to_dict()
+        result = backend.execute(model)
+        assert model.to_dict() == authored
+        assert set(result.created_bodies) == {body.name for body in backend.measure()}
+        first_id, second_id = result.created_features[-2:]
+        assert first_id != second_id
+        for identity in (first_id, second_id):
+            name = native_query(backend, "timeline.inspect", {"feature": identity})["name"]
+            assert isinstance(name, str) and name
+            feature_ids[name] = identity
+        assert len(feature_ids) == 2
+        commands = [item.to_dict() for item in backend.last_commands]
+        (rectangular,) = [
+            row for row in commands if row["command"] == "solid.pattern.rectangular"
+        ]
+        (circular,) = [
+            row for row in commands if row["command"] == "solid.pattern.circular"
+        ]
+        assert rectangular["params"]["bodies"] == ["Seed"]
+        assert circular["params"]["features"] == [next(iter(feature_ids))]
+        assert "bodies" not in circular["params"]
+        assert not any(row["command"] == "solid.combine" for row in commands)
+        verify(backend)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("nx_count", 3), ("ny_count", 2),
+            ("nx_count", 1), ("ny_count", 1),
+            ("nx_count", 2), ("ny_count", 2),
+            ("pitch_x_mm", 12), ("pitch_y_mm", 14), ("side_mm", 7),
+            ("nx_count", 3), ("ny_count", 3),
+            ("nx_count", initial[0]), ("ny_count", initial[1]),
+            ("pitch_x_mm", 10), ("pitch_y_mm", 10), ("side_mm", 6),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
