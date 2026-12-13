@@ -66,7 +66,9 @@ def test_symbolic_cylinder_repeat_plan(axis, multiple):
         0,
         2 if axis == Axis.Z else 6,
     )
-    assert seed.command.axis == (axis.value if isinstance(axis, Axis) else axis.unit_vector())
+    assert seed.command.axis == (
+        axis.value if isinstance(axis, Axis) else axis.unit_vector()
+    )
     assert seed.target == 0 and seed.tool is None and seed.pattern_source
     repeat = plan[2]
     assert isinstance(repeat.command, PatternCommand)
@@ -137,7 +139,10 @@ def test_symbolic_cylinder_repeat_limits(fault):
         joined = replace(joined, geometry=replace(joined.geometry, right=named))
         pattern = replace(pattern, source=joined)
     else:
-        pattern = replace(pattern, operation_ref=None, operation_refs=(0,))
+        cut = ShapeIR(BooleanIR(pattern.source, ShapeIR(CylinderIR(2, 8)), "cut"))
+        pattern = replace(
+            pattern, source=cut, operation_ref=None, operation_refs=(1, 0)
+        )
     with pytest.raises(ForgeError) as caught:
         ShapeTranslator().translate_shape(replace(root, geometry=pattern))
     assert caught.value.phase == "backend_translation"
