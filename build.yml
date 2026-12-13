@@ -1,4 +1,8 @@
 schema: 1
 branch: issue/947-complete-set-contract
 steps: [step0161]
-layers: [static, unit, docs, integration]
+layers: [backend]
+library_tests:
+  - integration/backend/solidcraft/test_adapter_complete_set_replay.py
+  - integration/forge/test_public_complete_set_replay.py
+  - integration/backend/solidcraft/test_adapter_pattern.py
