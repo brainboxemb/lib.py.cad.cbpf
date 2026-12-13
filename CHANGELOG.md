@@ -49,6 +49,36 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0158] - 2026-12-13
+
+### Public API and behavior
+
+- **Added:** An ordinary rectangular pattern of an unshared direct
+  cylinder can be used as the right-hand operand of `+`, `|`
+  or `-`. No separate applied feature selection is needed.
+
+  ```python
+  from cbpf import Anchor, Box, Cylinder
+
+  plate = Box(60, 40, 5, anchor=Anchor.BOTTOM)
+  seed = Cylinder(d=4, h=8, anchor=Anchor.BOTTOM).move(x=-20, y=-5, z=4)
+  posts = seed.rectangular_pattern(count=(3, 1), spacing=(10, 20))
+  model = plate + posts
+  ```
+
+  Count includes the original and remains editable at count one.
+  The initial scope is one unnamed, unannotated, unshared direct
+  cylinder with literal placement, start alignment, no reversal or
+  omission and a single
+  material receiver. Connected joins and cuts retaining one solid
+  are supported by this candidate; arbitrary disconnected, split
+  or empty results, other tool families and independent reuse of
+  the tool set remain outside this scope. The composite Boolean
+  cannot itself be selected as one named or applied feature.
+  Existing explicit applied patterns and standalone body patterns
+  are unchanged. No consumer migration. Candidate evidence pending
+  full acceptance.
+
 ## [Step 0157] - 2026-12-13
 
 ### Public API and behavior

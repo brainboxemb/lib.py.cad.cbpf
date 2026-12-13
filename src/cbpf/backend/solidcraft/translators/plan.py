@@ -175,6 +175,7 @@ class PlanContext(Protocol):
         target: int,
         *,
         center: ScalarXYZ | None = None,
+        pattern_source: bool = False,
     ) -> int:
         """Emit one registered native primitive tool on its exact receiver."""
         ...
