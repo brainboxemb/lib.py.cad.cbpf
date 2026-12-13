@@ -74,8 +74,8 @@ def plan_boolean(
             )
         seed = moved_cylinder[-1]
         x, y, z = offset
-        px, py, pz = seed.primitive_center_coordinates()
-        center = (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
+        cx, cy, cz = seed.primitive_center_coordinates()
+        center = (add_scalar(x, cx), add_scalar(y, cy), add_scalar(z, cz))
         target = context.realize(geometry.left, position)
         return context.apply_primitive(seed, position, "join", target, center=center)
     right_geometry = geometry.right.geometry

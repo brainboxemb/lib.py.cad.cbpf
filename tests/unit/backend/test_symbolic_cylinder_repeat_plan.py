@@ -9,13 +9,15 @@ from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir.component import ComponentIR, OccurrenceIR
+from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyCopyIR, BodyMoveIR, BodyPatternIR, BooleanIR, ShapeIR
+from cbpf.ir.shape import BodyCopyIR, BodyMoveIR, BodyPatternIR, BooleanIR, Face, ShapeIR
+from cbpf.ir.sketch import Circle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Anchor, Axis
+from cbpf.shared.geometry import Anchor, Axis, Faces
 
 
 def _intent(axis=Axis.Z, multiple=False):
@@ -116,12 +118,22 @@ def test_symbolic_cylinder_repeat_copy_and_link():
     copy = ShapeIR(BodyCopyIR(cylinder))
     with pytest.raises(ForgeError, match="exclusive authored use"):
         translator.validate_pattern_tool_uses(ModelIR((root, copy)))
+    sketch = SketchIR("Other", Face(cylinder, Faces.TOP), (Circle2DIR(2),))
+    extrude = ShapeIR(ExtrudeIR(sketch, 2))
+    with pytest.raises(ForgeError, match="exclusive authored use"):
+        translator.validate_pattern_tool_uses(ModelIR((root, extrude)))
+    equal_root, _, _, _ = _intent(multiple=True)
+    translator.validate_pattern_tool_uses(
+        ModelIR((definition, ComponentIR("Other", (equal_root,))))
+    )
 
 
 @pytest.mark.verifies(
     "VER-SHAPE-SYMBOLIC-CYLINDER-PLAN", id="TEST-SHAPE-SYMBOLIC-CYLINDER-LIMITS"
 )
-@pytest.mark.parametrize("fault", ["center", "reverse", "named", "group"])
+@pytest.mark.parametrize(
+    "fault", ["center", "reverse", "named", "painted-seed", "other-grid", "group"]
+)
 def test_symbolic_cylinder_repeat_limits(fault):
     """Given: A moved cylinder outside the bounded singular default grid.
     When: Request an applied repeat.
@@ -138,6 +150,14 @@ def test_symbolic_cylinder_repeat_limits(fault):
         named = replace(tool, name="Tool")
         joined = replace(joined, geometry=replace(joined.geometry, right=named))
         pattern = replace(pattern, source=joined)
+    elif fault == "painted-seed":
+        joined = pattern.source
+        painted = replace(tool.geometry.source, appearance="#112233")
+        moved = replace(tool, geometry=replace(tool.geometry, source=painted))
+        joined = replace(joined, geometry=replace(joined.geometry, right=moved))
+        pattern = replace(pattern, source=joined)
+    elif fault == "other-grid":
+        pattern = replace(pattern, direction=(0, 1, 0), direction2=(1, 0, 0))
     else:
         cut = ShapeIR(BooleanIR(pattern.source, ShapeIR(CylinderIR(2, 8)), "cut"))
         pattern = replace(
