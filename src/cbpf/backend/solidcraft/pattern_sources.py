@@ -132,7 +132,6 @@ def is_eligible_additive_group(
     return False
 
 
-
 def _drafted_linear_row(pattern: BodyPatternIR) -> bool:
     return (
         pattern.kind == "linear"

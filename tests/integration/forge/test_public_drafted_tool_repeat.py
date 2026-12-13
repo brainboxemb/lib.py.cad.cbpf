@@ -75,7 +75,7 @@ model = body.draft(
 """
 
 
-@pytest.mark.verifies("VER-DRAFT-REPEAT-PUBLIC")
+@pytest.mark.verifies("VER-DRAFT-REPEAT-PUBLIC", id="TEST-DRAFT-REPEAT-PUBLIC")
 @pytest.mark.parametrize("kind", ["socket", "key"])
 def test_public_drafted_tool_repeat(kind, native_case, forge_session, native_query):
     """Given: A named drafted clamp profile and representative receiver.

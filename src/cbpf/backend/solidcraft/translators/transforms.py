@@ -7,8 +7,8 @@ from cbpf.backend.solidcraft.commands.mirror import (
     RemoveCommand,
 )
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
-from cbpf.backend.solidcraft.commands.rotate import RotateCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
+from cbpf.backend.solidcraft.commands.rotate import RotateCommand
 from cbpf.backend.solidcraft.pattern_sources import (
     is_drafted_cut_row_mirror,
     is_eligible_additive_group,
