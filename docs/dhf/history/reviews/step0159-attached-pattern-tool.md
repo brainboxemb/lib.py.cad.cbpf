@@ -1,0 +1,67 @@
+# S159 — Ordinary attached extrusion pattern tool
+
+Date: 2026-12-13 UTC. Change 0427, PR #1015, issue #483.
+
+## Accepted scope
+
+Join an ordinary rectangular pattern of a single exclusive extrusion
+attached to the exact current receiver face. One literal rectangle or
+two concentric circular boundaries, positive one-sided extent, default
+XY directions and start alignment, no reversal or omission. Reuse the
+existing applied face extrusion and exact feature repeat; no new
+signature, neutral contract, independent tool body or consuming Combine.
+Count includes the original and remains editable at count one. Refuse
+independent use and metadata on the tool, unsupported profiles, historical
+supports and attached cuts. Existing explicit patterns remain supported.
+
+## Evidence
+
+| Check | Result |
+| --- | --- |
+| Focused source | 49099887191; 1807 unit, 479 integration, 7 architecture checks |
+| Focused geometry | 49100043461; five cases passed, 23.88 s CAD tests, 50.0 s total |
+| Full Ready | 49100184357; all required checks passed in 242.7 s |
+| Candidate head | 2862c9db947f570f7cf892dd0300826d62b7b169 |
+| Tested merge | cc93ee54049c903ba24a77e35a8cce7c88c4100f |
+| Accepted DEV | 945fe6724973a861cac8c2912c1b6b352e398821 |
+| Permanent primary | 49100675450; fresh execution, all required checks passed in 231.8 s |
+| Permanent counts | 1807 unit, 479 integration, 539 tooling, 725 SolidCraft, seven architecture |
+| Published evidence | ec82a2ea2c00e1e025915f2a2c1803b803620d6b |
+| Immutable snapshot | snapshot/step0159, 4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f |
+| Exact tested/accepted/snapshot tree | bce87c5cbcaca030bf93974ededb8f51143fd3ca |
+| Independent Extended | 49101138563, requested separately |
+
+Twenty-one new source cases cover eligibility, precise command plans,
+authored identity and refusal boundaries. Five measured cases include
+rectangle and annulus with initial 1x1 and 2x2 counts, count/pitch/height
+and wall edits, saved reopening, and a public component with annular
+mounts plus three later face cuts. Independent volumes, bounds and
+surface stations match; only the receiver body remains.
+
+## Execution review
+
+The initial source run 49099817570 failed formatting. Corrected the
+format diff without changing test assertions or tolerance. Source and
+geometry passed, then full Ready, owner integration and fresh permanent
+qualification. Verified the immutable archive tree against the tested
+and accepted merge. No production SCPF, runtime, catalog or test gate
+changes.
+
+Research #1011 also replays the complete catalog PlasticEnclosurePi
+(source blob 70e33350c7d9a3e302f5e1d00dc10dbdf9438ebe) with only its
+mounting-post syntax changed. Run 49101097579 passed nominal and
+cumulative independent volumes, bounds, five user inputs, PETG material
+and appearance, command inventory, save/reopen, restore and combined
+parameter edits. Initial research incorrectly queried the generated
+dimension parameters together with the user inputs; the documented
+user filter corrected the query, not the expected inventory. This is
+consumer-shaped library research, not a catalog change or independent
+STEP acceptance.
+
+Separate #1014 research established signed-axis symbolic-cylinder
+repeat, count-one editing and spherical relief overlap. Public baseline
+49100751773 confirms the moved cylinder join repeat is refused but the
+moved sphere cut repeat already works in the measured plate via the
+existing consuming Combine route. Do not treat sphere lowering as a
+missing public capability on this evidence. Propose the bounded cylinder
+join checkpoint for review; do not activate it from this retrospective.
