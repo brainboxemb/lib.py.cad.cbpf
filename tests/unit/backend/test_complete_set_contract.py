@@ -177,6 +177,8 @@ def test_complete_set_transition_transfers_all_members_and_not_the_sentinel():
         {"removed_bodies": ["A"]},
         {"bodies": ["B", "A", "CopyA", "CopyB", "Foreign"]},
         {"bodies": ["Sentinel", "A", "CopyA", "CopyB"]},
+        {"bodies": ["Sentinel", "B", "A", "CopyA", "CopyB"]},
+        {"bodies": [*_response()["bodies"], "Unreported"]},
         {"feature": True},
     ],
 )

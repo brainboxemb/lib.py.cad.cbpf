@@ -500,7 +500,7 @@ def _complete_set_repeat(
         or observed.removed
         or not set(observed.changed) <= source
         or created.intersection(live | completed)
-        or not (live | created) <= set(observed.bodies)
+        or set(observed.bodies) != live | completed | created
     ):
         raise _invalid("Invalid complete-set pattern effects.")
     identity = feature_identity(response, "Missing complete-set feature identity.")

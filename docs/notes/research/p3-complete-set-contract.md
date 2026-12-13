@@ -100,3 +100,15 @@ physical body reusing the same display handle. Do not expose persistent
 member references or general split/consume authoring before P3b/P3c
 establishes that identity and replay contract. Keep scalar behavior and
 the existing result ledger unchanged outside the new complete-set demand.
+
+## Exact inventory review correction
+
+The review of #1027 identified that a subset check on the returned body
+inventory accepted missing completed-group bodies and undeclared extra
+bodies. The complete-set repeat must account for the exact document
+inventory: current live bodies, completed groups and declared new copies.
+This is the existing candidate's effect contract, not a new operand or
+public behavior. Add independent negative cases for a missing completed
+body and an unexplained additional body, retaining all prior assertions.
+Run source feedback before repeating the measured complete-set cases.
+The candidate remains draft; no new milestone or merge is authorized.
