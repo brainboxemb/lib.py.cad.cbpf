@@ -42,3 +42,33 @@ commands and subsequent feature repeat are therefore feasible for
 these witnesses. Public symbolically moved primitive recognition
 and lowering remain unimplemented; do not infer support for other
 transforms, shared operands, or full catalog models from this probe.
+
+## Proposed library design (review only)
+
+The existing composed-cut traversal in `translators/booleans.py`
+retains expressions via `add_scalar` while walking BodyMoveIR and
+using `primitive_center_coordinates()` on the terminal primitive.
+Consider extracting its single-primitive translation recognition
+rather than creating a separate model representation or evaluating
+coordinates. For the new scope, walk only unshared, unnamed,
+unannotated BodyMoveIR nodes ending at CylinderIR or SphereIR;
+retain all wrapper positions, move offsets, anchor and primitive
+size terms in the center expression. Keep the exact authored outer
+operand as the Boolean/feature selection identity. Reject rotations,
+copies, mirrors, nested Boolean tools and separately consumed
+geometry in this new path. Do not broaden ordinary unrelated
+Boolean behavior accidentally. Prove the existing composed-cut
+route is unchanged when sharing the recognition helper.
+
+First prove explicit immediate rectangular applied cylinder join and
+sphere cut with real public move expressions. Check source ownership,
+exact emitted primitive feature reference, a single receiver, and no
+independent tool body or Combine. Compare plans for literal and
+parameterized placement, one and several moves, different anchors,
+and signed axes. Include source-reuse, copy and unsupported transform
+refusals. Verify count-one growth, both grid pitches, length/width
+edits and save/reopen with independent measurements as in these
+probes. Then separately decide how the same helper can be reused by
+the ordinary pattern tool route after S158 acceptance. Do not change
+neutral serialization or existing public signatures. No step number
+or implementation authorization is inferred from this research.
