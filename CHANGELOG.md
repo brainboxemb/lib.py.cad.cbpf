@@ -73,7 +73,8 @@ and API of the step in which they appear.
   No separate tool naming, sharing, taper, projections, explicit profile
   selection, other profile types or attached cutting patterns.
   Existing explicit applied patterns remain supported; no migration.
-  Candidate evidence pending acceptance.
+  Measured count, pitch, height and receiver-wall edits, including saved
+  reopening and later cuts on the same component, passed.
 
 ## [Step 0158] - 2026-12-13
 

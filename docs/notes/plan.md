@@ -56,7 +56,7 @@ The actual component-local two-/four-face Path2D profile witnesses
 also passed. Full catalog assembly adoption remains independent; no
 consumer or production SCPF changes.
 
-## Active candidate — S159 attached extrusion pattern tools
+## S159 accepted — attached extrusion pattern tools
 
 Change 0427 follows S158 permanent and archive. Preserve the exact current
 face, ordinary pattern and Boolean; reuse existing applied extrusion and
@@ -64,7 +64,20 @@ repeat. Literal rectangle or concentric annulus, positive one-sided height,
 default XY grid, no independent use or other profile construction.
 The continuation after the concrete S159 proposal is interpreted as approval.
 Existing applied annular and front-port witness 49093928720 passed.
-Full candidate evidence pending.
+Full Ready 49100184357 and permanent primary 49100675450 passed.
+Accepted DEV 945fe672; evidence ec82a2ea; exact snapshot 4f2e2dd7.
+1807 unit, 479 integration, 539 tooling, 725 SolidCraft cases.
+[Review](../dhf/history/reviews/step0159-attached-pattern-tool.md).
+Complete Pi consumer-shaped research 49101097579 passed independently;
+no catalog migration or STEP acceptance implied. Independent Extended
+49101138563 is separate.
+
+Next proposed checkpoint (review only): #475 symbolic moved cylinder
+immediate applied rectangular join repeat, limited to an exclusive
+move chain and existing public signature. #1014 current public baseline
+49100751773 confirms the cylinder refusal and an already-working sphere
+cut repeat. Do not activate a new step or extend the sphere route on
+this evidence alone.
 
 ## S158 accepted — ordinary patterned Boolean tools
 
@@ -84,6 +97,8 @@ later intersecting stations. Maintainer continuation after the concrete proposal
 for this bounded change. Full Ready 49093065899 and permanent primary 49093637104 passed.
 Accepted DEV 16d17cc9; evidence 687b46c9; exact snapshot 119ffbf18.
 1786 unit, 479 integration, 539 tooling, 720 SolidCraft cases.
+Independent Extended 49094334133 passed.
+[Review](../dhf/history/reviews/step0158-ordinary-pattern-tool.md).
 
 ## S156 accepted (2026-12-13)
 
