@@ -1229,3 +1229,84 @@ reference models both supply a prior applied feature.
 
 This is a pinned source comparison, not a new execution result for
 production Forge. No production source, release or configuration changed.
+
+
+## 20. Reviewed result inventory, orientation and material replay evidence
+
+### Complete-set candidate
+
+PR #1027 at `36e722b9d1d0635b83f21d7e90872e81ea7d0468`,
+[focused run 49161625807](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49161625807):
+1880 unit tests, 479 source integration tests, seven architecture tests
+and ten measured SolidCraft cases passed (755 measured cases deselected).
+The full acceptance gate has not run.
+
+The review correction requires exact reported document inventory:
+live handles plus completed independent-group handles plus declared
+created handles. A subset comparison was insufficient; both an omitted
+completed handle and an undeclared extra handle now fail independent
+response-validation cases.
+
+The new asymmetric cut-seed checks verify the center, bounds, independent
+volume and off-center bore position of every member of the original set
+and its 180-degree copy, including edited source count, pitch, bore diameter
+and save/reopen. Both the XY/start producer and a vertical XZ producer
+with reversed X/start and Z/end pass. This supplements the independent
+cube and public authoring witnesses; it does not establish all planes,
+alignments, seed histories or arbitrary continuation.
+
+### Material participant feasibility
+
+Research-only PR #1026 at `41ebe5ed47a0998026997e338e2a103c7bee394a`,
+[run 49161155303](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49161155303):
+five measured cases passed. The added all-consumed case removes the
+sentinel entirely: the model really has zero bodies, saves and reopens
+in that state, restores its two bodies at depths five and two, and
+returns to zero at depth ten.
+
+At `d5f24da28055c59c210323a773b45ea60d537d8b`,
+[run 49161504023](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49161504023):
+nine measured cases passed, including explicit `targets` variants of
+fixed two-body selection, split/consume, complete selected consumption
+with sentinel and completely empty model. Existing explicit
+`participants` and implicit-scope controls remain unchanged. The
+existing CBPF extrusion command already uses `targets`; the pinned
+SolidCraft ExtrudeParams schema exposes both fields, and its extrude
+handler records the explicit target list. Fixed material scope therefore
+does not by itself require a new wire command or protocol.
+
+### Dynamic material scope counterexample
+
+Research-only PR #1026 at `d103fef8ab983e6c20ae14ed277ea31d88dddebe`,
+[run 49161731465](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49161731465):
+static checks passed, the single measured research case failed on its
+independent geometry assertion.
+
+Cut the explicit initial members of a two-by-two pattern of six-mm cubes.
+The cutting profile also intersects an independently authored sentinel.
+At pitch 12, cut depth 2 and edited first count 3, the added member centers
+(44,5) and (44,15) retained volume 216 mm³ and minimum Z=0 instead of
+the required 144 mm³ and minimum Z=2. The observed assertion records
+the actual member names and parameter values. The test and failure
+remain in the research branch; the acceptance inventory is unchanged.
+
+This is a material-operation counterexample separate from the earlier
+dynamic Move failure. A frozen target-name list is not an editable
+complete-set operand. The explicit two-root material slice may be
+reviewed independently of dynamic membership, but neither an implicit
+all-intersecting scope nor a generated-name snapshot is a substitute for
+an exact authored dynamic producer selection.
+
+### Disposition
+
+- P3a/P3b: bounded complete-set candidate has green focused evidence,
+  not accepted product behavior. Member identity and broader ownership
+  transfer remain open.
+- P3c: fixed explicit selection and empty/split material effects have
+  measured feasibility. Dynamic selection by initial target list is
+  disproved. The lifetime proposal in section 18 is not implemented.
+- P3d: component and occurrence ownership remains unimplemented.
+- S161 stays active and S162 stays parked. Scope/step approval,
+  normative specification and verification linkage, full Ready
+  acceptance, owner-authorized merge and permanent/archive evidence
+  are still required.
