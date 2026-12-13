@@ -152,8 +152,6 @@ def test_symbolic_pattern_references_and_independent_control():
 @pytest.mark.parametrize(
     "fault",
     [
-        "center",
-        "reverse",
         "other-grid",
         "painted-inner",
         "named-cylinder",
@@ -169,11 +167,7 @@ def test_symbolic_pattern_scope(fault):
     """
     root, tool, outer, inner, cylinder = _intent("cut")
     pattern = tool.geometry
-    if fault == "center":
-        pattern = replace(pattern, alignment=("center", "start"))
-    elif fault == "reverse":
-        pattern = replace(pattern, reversed=(True, False))
-    elif fault == "other-grid":
+    if fault == "other-grid":
         pattern = replace(pattern, direction=(0, 1, 0), direction2=(1, 0, 0))
     elif fault in {"painted-inner", "named-cylinder"}:
         if fault == "painted-inner":
@@ -203,3 +197,79 @@ def test_symbolic_pattern_scope(fault):
     with pytest.raises(ForgeError) as caught:
         ShapeTranslator().translate_shape(root)
     assert caught.value.phase == "backend_translation"
+
+
+@pytest.mark.verifies(
+    "VER-SHAPE-PATTERN-GRID-PLAN", id="TEST-SHAPE-PATTERN-GRID-PLAN"
+)
+@pytest.mark.parametrize("operation", ["join", "cut"])
+@pytest.mark.parametrize("moved", [False, True])
+@pytest.mark.parametrize(
+    ("direction", "direction2"),
+    [
+        ((1, 0, 0), (0, 1, 0)),
+        ((1, 0, 0), (0, 0, 1)),
+        ((0, 1, 0), (0, 0, 1)),
+    ],
+)
+@pytest.mark.parametrize(
+    ("alignment", "reversed_axes", "wire"),
+    [
+        (("center", "end"), (True, False), ("center", "left")),
+        (("end", "center"), (True, True), ("left", "center")),
+        (("start", "start"), (False, True), ("right", "right")),
+    ],
+)
+def test_ordinary_grid_plan(
+    operation, moved, direction, direction2, alignment, reversed_axes, wire
+):
+    """Given: A literal or moved cylinder and a principal rectangular grid.
+    When: Apply the ordinary pattern as a material tool.
+    Then: Preserve the authored grid and bind its exact receiver feature.
+    """
+    root, tool, outer, _, cylinder = _intent(operation)
+    seed = outer if moved else replace(cylinder, position=(-18, 0, 3))
+    pattern = replace(
+        tool.geometry,
+        source=seed,
+        direction=direction,
+        direction2=direction2,
+        alignment=alignment,
+        reversed=reversed_axes,
+    )
+    tool = replace(tool, geometry=pattern)
+    root = replace(root, geometry=BooleanIR(root.geometry.left, tool, operation))
+    authored = root.to_dict()
+    plan = ShapeTranslator().translate_shape(root)
+    assert root.to_dict() == authored
+    assert root.geometry.right is tool and tool.geometry.source is seed
+    assert not pattern.has_feature_source
+    assert len(plan) == 3
+    assert isinstance(plan[1].command, CylinderCommand)
+    assert plan[1].command.operation == operation
+    assert plan[1].target == 0 and plan[1].tool is None and plan[1].pattern_source
+    assert plan[1].command.base == (
+        "(2 mm + x_mm)" if moved else -18,
+        0,
+        3,
+    )
+    repeat = plan[2]
+    assert isinstance(repeat.command, PatternCommand)
+    assert repeat.command.feature_sources == (1,)
+    assert repeat.target == 1 and repeat.result_role == "single"
+    params = repeat.command.params
+    assert params["count1"] == "nx_count"
+    assert params["dir1"] == list(direction) and params["dir2"] == list(direction2)
+    assert (params["alignment"], params["alignment2"]) == wire
+    assert (params["reversed"], params["reversed2"]) == reversed_axes
+    assert ShapeTranslator().translate_shape(tool)[-1].result_role == "terminal_pattern"
+    if moved and operation == "join":
+        explicit = ShapeIR(
+            replace(
+                pattern,
+                source=ShapeIR(BooleanIR(root.geometry.left, seed, "join")),
+                operation_ref=0,
+            )
+        )
+        with pytest.raises(ForgeError):
+            ShapeTranslator().translate_shape(explicit)

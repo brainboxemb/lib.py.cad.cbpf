@@ -169,8 +169,6 @@ def test_pattern_tool_owner_preflight():
     [
         "box",
         "linear",
-        "center",
-        "reverse",
         "named-seed",
         "named-tool",
         "painted-seed",
@@ -192,10 +190,6 @@ def test_ordinary_pattern_tool_scope(fault):
         pattern = replace(pattern, source=ShapeIR(BoxIR(4, 4, 8)))
     elif fault == "linear":
         pattern = BodyPatternIR(seed, "linear", (3,), (10,), (1, 0, 0))
-    elif fault == "center":
-        pattern = replace(pattern, alignment=("center", "start"))
-    elif fault == "reverse":
-        pattern = replace(pattern, reversed=(True, False))
     elif fault == "named-seed":
         pattern = replace(pattern, source=replace(seed, name="Tool"))
     elif fault == "symbolic-other-grid":

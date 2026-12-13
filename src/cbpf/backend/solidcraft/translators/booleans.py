@@ -261,15 +261,18 @@ def _plan_pattern_tool(
         or boolean.right.position != (0, 0, 0)
         or shape.feature_name is not None
         or pattern.kind != "rectangular"
-        or pattern.alignment != ("start", "start")
-        or pattern.reversed != (False, False)
         or pattern.suppress
         or (
             not isinstance(seed.geometry, CylinderIR) and not attached and chain is None
         )
         or (
             chain is not None
-            and (pattern.direction != (1, 0, 0) or pattern.direction2 != (0, 1, 0))
+            and (pattern.direction, pattern.direction2)
+            not in (
+                ((1, 0, 0), (0, 1, 0)),
+                ((1, 0, 0), (0, 0, 1)),
+                ((0, 1, 0), (0, 0, 1)),
+            )
         )
         or any(
             node.name is not None
@@ -345,6 +348,8 @@ def _attached_pattern_seed(
         or pattern.source.position != (0, 0, 0)
         or pattern.direction != (1, 0, 0)
         or pattern.direction2 != (0, 1, 0)
+        or pattern.alignment != ("start", "start")
+        or pattern.reversed != (False, False)
         or extrusion.through_all
         or extrusion.distance is None
         or isinstance(extrusion.distance, tuple)
