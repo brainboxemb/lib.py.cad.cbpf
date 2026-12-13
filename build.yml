@@ -1,4 +1,6 @@
 schema: 1
-branch: issue/999-s155-selected-face-draft
+branch: issue/999-draft-negative-profile-current
 steps: [step0155]
-layers: [static, unit, docs, integration, backend]
+layers: [backend]
+library_tests:
+  - integration/backend/solidcraft/test_adapter_draft_negative_profile_probe.py
