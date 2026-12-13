@@ -182,3 +182,50 @@ S147 permanent primary 48987547239, Extended 48988217324 and immutable
 accepted and tested source tree. Closeout #961 is integrated. The formal
 [S148 Change 0414 design review](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/962)
 is proposed; public/internal scope and syntax review precede implementation.
+
+
+## 11. Architecture reconciliation at accepted S161 (2026-12-13)
+
+Maintainer direction at 19:34 UTC: return to the approved architecture
+program rather than continuing consumer-driven cylinder variants. Park
+S162 (#1024) without changing the accepted S161 or its archive.
+Current package numbering is P1 applied composition, P2 sketch
+dimensions/constraints, P3 cardinality/ownership, P4 distance/extent,
+P5 feature/reference coverage and P6 remaining domains. Historical
+filenames retain their original numbers.
+
+Accepted source [106652d1](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/106652d11883b132d99e9063027d40291dba501d),
+permanent [49151924837](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49151924837),
+archive 4c3f37f4075fdd241a2285955d31d63e252ea568, exact tree
+f71ad0d907d4721b4507b45a3df5dd8ad37e86d6. SolidCraft remains 0.61.0 at
+the original upstream revision. The published [S161 verification report](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/dc517cdc7edb6e5b86020bd50ba5235c0d1f7fd3/step0161/tests/verification.json)
+identifies 546 logical tests. Primary explicitly omits TEST-SOLPAT-WORKTOP;
+independent Extended 49152696139 succeeded. The primary and archive
+jobs were checked directly. No new CAD run or public contract is claimed.
+
+| Earlier row / program | Accepted S161 evidence (passing cases in report) | Current disposition / remaining gap |
+| --- | --- | --- |
+| C03–C06, C09 / P1 | TEST-SOLPAT-RECURSIVE-GEOMETRY 10; -EMPTY 4; -SPAN-GEOMETRY 5; TEST-FMIRROR-GEOMETRY 2; associated plan/response tests | Verified bounded applied histories and ordered spans. Do not equate feature membership with body membership. |
+| C07–C08 / P1 | TEST-SOLPAT-ADDITIVE-GROUP-GEOMETRY 2; existing mirror geometry 2 | Partial; exact rotated-owner recursive/other additive combinations need mapping. |
+| K01 / P2 | TEST-SKDIM-CIRCLE-EDIT 4, -LINE-EDIT 2, -ARC-EDIT 2; TEST-SKREL-LINES, -ROUND, -POINT-ALIGNMENT, -EQUAL-LINES, -ARC-CENTER, -RECTANGLE, -COINCIDENT-CENTERS, -GEOMETRIC-ONLY | Verified bounded neutral driving and relation behavior; public general authoring #957 remains a distinct gap. |
+| K02 / P2 | TEST-SKPATH-OPEN-EDIT 2, -MAJOR-ROLL 1; TEST-SKPROJ-EDIT 2, -CONSTRUCTION 1, -MULTIPLE-LINKS 1 | Verified bounded arc and earlier independent-root construction projection. Generated, transformed and foreign references remain open. |
+| C10 / P3–P4 | TEST-SOLPAT-TERMINAL-BODY 1 and TEST-SOLPAT-RESULT-EFFECT 2 | Terminal body patterns remain terminal even at count one; distance modes still P4. |
+| C11 / P3 | TEST-OCCURRENCE-INSTANCE-NATIVE 1, -EDITABLE 1, -REUSE 1 source | Linked copy/pose verified; occurrence pattern and membership edits not implemented. |
+| C18 / P3 | S154 result roles; existing detached single-receiver cut | Variable result recognition, not general multi-target binding or split/consumed-root authoring. |
+| C25–C26 / P3 | Existing same-owner copy and linked occurrence contracts | Cross-owner body copy and independent component clone remain separate gaps. |
+| E05 / P3 | TEST-EXTRUDE-TEXT 6, -EXAMPLE 1, -OWNERS 1 | Independent text body set supported as terminal; move, membership references and material consumption remain excluded. |
+| Draft / P5 and P1 | TEST-DRAFT-GEOMETRY 2, -STANDARD-PLANES 3, -PROFILE-GEOMETRY 1, -PROFILE-MIXED 2, -KEY-FOUR-FACES 1; -JOIN-REPEAT 2, -CUT-ROW-MIRROR 2, -REPEAT-PUBLIC 2 | S155–S157 accepted bounded public draft and dependent histories. Explicitly record the priority interruption; not general P3 progress. |
+| #483 / P3 | TEST-SHAPE-PATTERN-TOOL-GEOMETRY 8, -PUBLIC 3; -PLAN 4, -SHARED 7, -OWNERS 1, -LIMITS 12 | S158 single exclusive literal cylinder ordinary tool lowered to material feature repeat. Not a body-set consumer. |
+| #483 / P3 | TEST-SHAPE-ATTACHED-PATTERN-GEOMETRY 4, -PUBLIC 1; -PLAN 4, -LIMITS 17 | S159 exact current-face rectangle/annulus join. Not detached arbitrary extrusion or general participant set. |
+| #475 / P1 | TEST-SHAPE-SYMBOLIC-CYLINDER-GEOMETRY 2, -PUBLIC 1, -BUSPRINT 1; -PLAN 4, -SHARED 6, -COPY 1, -LIMITS 6, -NO-DEMAND 1 | S160 explicit moved-cylinder applied join. Reusable placement and ownership analysis, not a new cardinality primitive. |
+| #483 / P3 | TEST-SHAPE-SYMBOLIC-PATTERN-GRID 4, -OVERLAP 4, -PUBLIC 3, -BUSPRINT 1; -PLAN 8, -OWNERS 8, -REFERENCES 1, -LIMITS 8 | S161 exclusive symbolic cylinder ordinary join/cut, default XY. Same observed receiver, not an independently materialized set. |
+| S162 / P3 | #1024 draft; #1022 research 49152545786 | Parked; eight direct command cases are feasibility only, not public support. No change to prior scope. |
+
+The most important correction is that S158–S161 close a bounded
+equivalence between ordinary authored intent and an applied feature
+sequence. They do not change the execution ledger's scalar operand
+contract or establish a reusable body-set result. The revised
+[cardinality and ownership review](p2-result-cardinality-ownership-s145.md#15-s161-architecture-reconciliation-and-next-decision)
+reuses the existing result roles and identifies the next architectural
+decision. The original C/R rows and command inventory are historical,
+not rewritten to claim full parity.

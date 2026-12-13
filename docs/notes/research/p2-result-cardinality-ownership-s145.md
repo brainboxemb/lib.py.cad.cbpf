@@ -702,3 +702,161 @@ predict generated names or reconstruct associations from body volumes.
 Preserve the same owner-local command and result validation used by
 explicit applied repeats. Compare source-only command plans with that
 existing form before adding CAD tests of the new ordinary expression.
+
+
+## 15. S161 architecture reconciliation and next decision
+
+Maintainer direction 2026-12-13 19:34 UTC: park S162 (#1024), retain
+accepted S161, and resume the general P3 program. No new milestone,
+public spelling, runtime architecture or consumer change is approved
+by this review. Read the current DEV plan first. Evidence: accepted
+106652d11883b132d99e9063027d40291dba501d, exact archive 4c3f37f4,
+permanent 49151924837 and Extended 49152696139. See the [S161 evidence
+matrix](solidcraft-composition-coverage-s140.md#11-architecture-reconciliation-at-accepted-s161-2026-12-13).
+
+### Actual architecture at S161
+
+| Existing owner | What it owns | What it does not yet own |
+| --- | --- | --- |
+| ShapeIR / BodyPatternIR | Authored geometry, relative dependencies, source mode, count and pitch expressions | Public body-set selection or persistent generated-member references |
+| PlannedCommand.result_role (S154) | Derived single, terminal_text, terminal_pattern, variable, none roles; role independent of count | Explicit complete-set operand demand, stable member selector |
+| ShapeTranslator.plan_model | Scalar prior result indices, root ownership and terminal dependency rejection | Plan-level membership contract for a set consumer |
+| ShapeTranslator.validate_pattern_tool_uses (S158–S161) | Read-only material-path and incoming-reference audit for eligible fused tools; includes exact move chain and across component definitions | General group alias/ownership and member lifetime policy |
+| Boolean planner _plan_pattern_tool | One exact eligible receiver-bound seed and its observed feature repeat; shared symbolic center composition | Realization and consumption of independent member bodies, arbitrary tool families or general target sets |
+| BodyExecution | Owner-local ordered observed tuples, exact live set, separately indexed feature binding, atomic record validation, final surviving roots | Complete-set resolution API; operand() intentionally requires one live body |
+| SolidExecutor and validate_transition | Scalar target/tool binding and command-specific observed effects; exact feature and body identity checks | Whole-set command participant binding and all-member owner/effect validation |
+| CombineCommand | Two distinct scalar dependencies; wire tools array with one tool | General array binding or replay-aware dynamic membership |
+| ComponentIR / OccurrenceIR and assembly executor | Distinct definition and placement; linked occurrences, scoped copy | Occurrence pattern result identity, cross-owner transfer and independent history clone |
+
+These are separate layers and separate identities. No new result
+registry, type hierarchy, geometry engine or conversion of a runtime
+name into an authored identifier is required. The actual scalar
+restriction remains at plan.py, shape.py, solid.py and execution.py.
+Changing only frontend Shape or broadening a seed-type guard would
+not address it.
+
+### Disposition of the original proposed obligations
+
+| Obligation | Accepted state | Remaining architecture work |
+| --- | --- | --- |
+| IR-P2-01 / result kind and owner | Partial: S154 distinguishes planned material roles; observed owner-local tuples already existed | Explicit requested result semantics and member stability, including occurrence sets |
+| IR-P2-02 / exact member vs whole set | Scalar exact-one resolution and explicit terminal refusal | Whole-set resolution and stable member selection; never first element |
+| IR-P2-03 / dynamic membership | Bounded original-inclusive body/feature repeat and symbolic count; no general reference to generated member | Fixed vs count-driven vs topology-derived identities and replay behavior |
+| IR-P2-04 / placement and identity | Linked occurrence and same-owner copy, independently posed | Cross-owner frames, occurrence patterns and independent clone |
+| IR-P2-05 / explicit participants and effects | Scalar operations; selected bounded material repeat | Multi-target cut, exact allowed split/consume effects and foreign/unrelated target rejection |
+| IR-P2-06 / ledger validation | Existing tuple/live validation and S154 planned roles | Validate complete requested sets and all-member effects at the existing boundary, not a second ledger |
+| IR-P2-07 / saved replay | S158–S161 edit and reopen one receiver through count growth/shrink; original stand-alone sets still terminal | Surviving/generated member identity and missing-reference behavior, not merely correct initial body count |
+
+### Evaluate current specialized lowering
+
+Keep the accepted S158–S161 route. It is an optimization with a
+strict semantic precondition: one exclusive ordinary tool intent,
+one receiver, one eligible material feature, no separate observable
+tool identity. Its exact authored Boolean and pattern remain in IR.
+It is appropriate where observed geometry and saved replay are
+equivalent; it must not be used to fake a body-set operation.
+The #995 static Combine experiment remains decisive: count 3→4
+left a separate fourth body and unchanged three-station receiver,
+without an error. Replacing a scalar tool with a list of initially
+observed body names is therefore insufficient for editable sets.
+Similarly, a closed named body does not establish connected material.
+The geometry kernel remains the authority.
+
+No need to revert or generalize these accepted code paths before
+the actual set contract is decided. S162, additional primitive
+families, non-default alignment and other per-seed extensions are
+parked. Keep their evidence, not their order, as inputs.
+
+### Evidence that bears on the generic design
+
+The following actual upstream functions were re-read at the pinned
+4779e45a4 revision. They establish upstream behavior, not CBPF parity.
+
+- [Pattern member names](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L6019-L6055):
+  explicit names Copy2, Custom3, Custom4 retain physical stations
+  through count 4→2, save/reopen, then 4. Absent names remain stored.
+  This motivates logical original/copy identity; it does not authorize
+  exposing arbitrary observed body names as neutral references.
+- [Nested body pattern](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L8527-L8585):
+  a circular pattern selecting the prior rectangular feature copies all
+  four bodies and produces eight exact stations; separate join=true
+  example produces two disjoint joined sides. Also a member omission
+  selects a particular copy. The first example is fixed-count; the
+  actual dynamic count and downstream-reference semantics still need
+  focused measurement. It is a useful candidate for a first generic
+  whole-set operation, not the existing single-receiver feature repeat.
+- [Occurrence pattern](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L1236-L1287):
+  count 2→4→2→4 retains the first-copy occurrence ID; centers
+  0/30/60/90 and saved reopen to count 3. Definition membership and
+  placement must not be treated as independent body histories.
+- [Exact participants](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/features_more_tests.rs#L436-L470):
+  cut A/B, consume A, B=210 and untouched C=250; automatic participants
+  also cut C to 210. CBPF should require exact participants, not an
+  implicit scene-wide cut.
+- [Cross-owner body copy](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/solid_move_copy_tests.rs#L43-L83):
+  six owner/rotation cases, +5 world X, source unchanged, independent
+  copy volume 6000, exact feature owner and reopened bounds.
+- [Independent component clone](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/component_clone_tests.rs#L254-L278):
+  independent generated parameter names and volumes 16→36 vs 16→64.
+  Do not change Component.copy's linked behavior to implement clone.
+
+### Proposed order, not new numbered steps
+
+1. **P3a remaining result/operand contract:** reconcile S154 roles
+   with the existing ordered live tuple. Define scalar, complete-set
+   and exact-member demands separately from planned result kind.
+   A complete-set request cannot silently filter consumed members;
+   an absent result and an empty result differ. Preserve existing
+   scalar variable-result behavior and all deliberate terminal
+   refusals. Do not add a generic execution API in isolation; bind
+   its first real caller only after the next checkpoint's feasibility
+   review. Existing A1–A10 tests are design input, not a request to
+   duplicate the existing scalar ledger tests.
+2. **P3b body-set replay and member identity:** use an independent
+   primitive body pattern as a first generic source, not a consumer
+   model. Review the upstream feature-based nested body pattern as a
+   possible complete-set consumer. Compare fixed set and editable
+   set (growth and shrink), including count one. Verify whether
+   downstream move/rotate and nested repeat use logical membership
+   or snapshot names; do not promise a dynamic move before the
+   actual command supports it. Define a logical selector only after
+   persistent original/copy mapping is established. Keep generated
+   text and topology-derived sets separate.
+3. **P3c material participant effects:** one explicit finite same-owner
+   participant set, then consumption/split policy. Validate exact
+   affected and unaffected bodies, old/new identity, no stale result,
+   and root inventory. Define whether a consumed member is removed
+   from the authored result or makes a dependent reference invalid.
+   Dynamic replay is a separate acceptance obligation from fixed
+   multi-target application. Retain the single-receiver fast path.
+4. **P3d assembly result/ownership:** linked occurrence pattern first
+   (definition vs occurrence result, count-driven membership and pose),
+   then cross-owner copy with explicit source/destination frames,
+   then independent clone with separate parameter ownership. Keep
+   these distinct; the existing linked copy behavior is not a clone.
+5. Review remaining P3 obligations and decide the boundary before P4
+   pattern distance/extent. P2 public sketch authoring remains a
+   parallel design decision under #957, not silently closed.
+
+### First test-first review: complete sets and replay
+
+| Case | Expected independent observation |
+| --- | --- |
+| G01 | A live tuple (A,B,C) requested as complete set returns all three in recorded order. Equal-valued bodies are not interchangeable. |
+| G02 | A consumed B in that tuple causes complete-set refusal before new CAD execution, without ledger mutation. A missing prior index is distinct from an absent optional operand. |
+| G03 | Existing scalar demand on a terminal pattern at count one refuses; a one-body variable ordinary result retains its current scalar behavior. |
+| G04 | Duplicate and foreign handles and a partially consumed set refuse; no global body search, no first-element fallback. |
+| G05 | Original-inclusive rectangular 2×2 boxes centered at (20,5), (30,5), (20,15), (30,15), side 6, volume 216 each. Prior whole pattern repeated around Z at 180° yields eight unique centers, total volume 1728. This is the upstream fixed witness. |
+| G06 | Extend first pattern X count 2→3→1→2, retain Y count 2 and repeat count 2. Expected bodies 8→12→4→8, total volumes 1728→2592→864→1728; centers from original grid and its 180° rotation. Verify saved reopening in every state and no unselected body changes. A direct command probe must establish this before any public implementation. |
+| G07 | An unrelated independent sentinel body stays unchanged. Source members and copies must remain distinguishable; no arbitrary body-order selection or fusion. |
+| G08 | Change original box dimensions (e.g. side 6→7), pitch and both counts independently; verify each body volume/bounds, total volume and retained feature/owner association. |
+| G09 | Where a member selector is feasible, original/copy logical slot survives count shrink and reopen; removed slot refuses or remains explicitly dormant according to a reviewed contract, never retargets a different body. |
+| G10 | Compare candidate whole-set transform with fresh build and saved grow/shrink. If engine binds only initial names, record limitation rather than claiming editable whole-set transformation. |
+
+First measure the G05/G06/G07 behavior on the pinned engine and
+review its feature binding and response shape. Then choose the
+smallest existing public operation that can express the actual set
+contract. No public syntax or step allocation is approved in this
+note. No new tests executed in this reconciliation; planned cases
+are not results. The accepted primary report and previously executed
+research remain separate evidence.

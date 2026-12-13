@@ -235,3 +235,28 @@ owner-local member identity and explicit related seed intent. It is
 a proposal, not an accepted public signature. Keep the approved P2
 verification order and resolve the public contract by normal review
 rather than calling every internal case available to model designers.
+
+
+## 10. S161 reconciliation — resume architecture program
+
+The maintainer redirected development at 19:34 UTC on 2026-12-13
+to the general capability and object-composition program. S162
+(#1024) is parked as a draft; no new milestone activated. S161
+remains the accepted baseline, with exact permanent evidence and
+archive. The original 1134-ID command inventory and 41 scenario
+matrix remain the baseline, not a claim of full matching coverage.
+
+The [updated composition evidence matrix](solidcraft-composition-coverage-s140.md#11-architecture-reconciliation-at-accepted-s161-2026-12-13)
+reconciles P1, internal P2, S154 planned result roles, S155–S157 Draft,
+and S158–S161 ordinary/applied patterned tools against the actual S161
+verification report. The [updated P3 design](p2-result-cardinality-ownership-s145.md#15-s161-architecture-reconciliation-and-next-decision)
+makes the key distinction: the fused ordinary-tool route retains
+one receiver; it does not materialize or consume a general body set.
+It records the remaining original obligations, the existing owner
+boundaries, six re-read upstream functions, an ordered architecture
+proposal and ten test-first cases for generic set binding/replay.
+Do not start another cylinder or sphere variant simply because
+a consumer or direct command probe suggests it. Consumer cases are
+useful independent witnesses after a reviewed general design.
+This is a targeted architectural reconciliation, not a new complete
+rescan of the entire command registry or a claim that P3 is complete.
