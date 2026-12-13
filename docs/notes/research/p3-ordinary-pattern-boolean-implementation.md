@@ -166,3 +166,42 @@ bore geometry including count, height, pitch and shell-wall changes.
 Acceptance requires actual ordinary public syntax and neutral adapter
 tests, documentation with honest scope, full Ready, permanent DEV and
 immutable archive. Research is not an accepted implementation.
+
+## Additional owner preflight review
+
+The current neutral ModelIR.validate_owner enforces component/occurrence
+identity and local placement order, but does not count ShapeIR identities
+across component definitions. SolidCraft AssemblyExecutor.validate_plans
+splits roots into local ModelIR groups, recurses into components and calls
+ShapeTranslator.validate_copy_groups; that last check is specific to explicit
+copies. A local count alone is insufficient for neutral models reusing a
+tool across separately executed groups.
+
+Perform candidate-specific exclusivity validation both in direct
+plan_model calls and in the existing whole-assembly preflight, before
+any CAD commands. Traverse actual component definitions' authored
+material roots once (linked OccurrenceIR and placement actions do not
+instantiate extra authoring uses). Count ShapeIR material paths with
+saturation at two: on first or second visit propagate through
+material_dependencies, on further visits stop. This handles shared
+ancestors without exponential expansion. Count references to the
+candidate seed and pattern in other fields separately; do not propagate
+a nonconsuming Face.owner reference as another material path through its
+receiver history. The completed Boolean may still serve as later face
+support. AttachmentIR and AlignmentIR are placement boundaries with
+explicit child and support dependencies; unlike _CopyPlan.collect,
+the exclusivity audit must account for references to the candidate.
+A linked occurrence is not a second independent seed use. No mutable
+state should persist in the translator between model executions.
+Preserve existing ordinary immutable reuse elsewhere.
+
+Add direct neutral tests for a shared seed between component definitions,
+between two root groups separated by an occurrence, a support reference
+to a candidate seed, and a linked occurrence of an eligible component
+definition. Distinguish frontend ownership from backend plan invariants.
+The direct response validator still accepts variable result inventory
+for primitive material operations. Applied feature pattern requires
+exactly one retained target. Do not replace these separate checks or
+assert connectivity from identity. Require a single remaining material
+receiver for the new bounded pattern-tool case; split and empty results
+remain deferred without altering ordinary unpatterned cut behavior.
