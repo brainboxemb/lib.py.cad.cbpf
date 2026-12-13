@@ -5,6 +5,32 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
+## Active priority — architecture program (maintainer direction 2026-12-13)
+
+At 19:34 UTC the maintainer directed a return to the approved general
+architecture program (#947 / #948). S161 is the last accepted source;
+S162 / Change 0430 / draft #1024 is parked, not cancelled or accepted.
+Keep its branch and evidence. Do not mark it Ready, merge it or start
+another primitive-specific extension until the architecture review
+determines its place. Keep ci.yml at step0161 and preserve all archives.
+
+Use the updated [composition evidence matrix](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/issue/947-solidcraft-capability-matrix/docs/notes/research/solidcraft-composition-coverage-s140.md#11-architecture-reconciliation-at-accepted-s161-2026-12-13)
+and [P3 architecture review](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/issue/947-solidcraft-capability-matrix/docs/notes/research/p2-result-cardinality-ownership-s145.md#15-s161-architecture-reconciliation-and-next-decision).
+S154 introduced planned result roles; S158–S161 verify bounded material
+tool lowering to one receiver, not general body-set consumption.
+Preserve those accepted contracts and use consumer models as independent
+witnesses, not as the order of the library program.
+
+Next work: review exact result and operand semantics and member identity,
+then one general complete-set operation with measured fixed and editable
+membership. The upstream nested body-pattern witness is a candidate,
+not an approved public contract. Evaluate set transforms, explicit
+multi-target material effects, split/consumed results and occurrence
+ownership in the recorded P3 order. P2 public sketch authoring remains
+open. P4–P6 remain in their approved order. Scope changes and numbered
+implementation require review; research alone does not authorize them.
+No new product step is active.
+
 ## Completed compatibility work — Desktop Hole placement (#963)
 
 Maintainer direction 2026-12-12: resolve the Remote/Desktop execution
@@ -107,7 +133,7 @@ grid feasibility; retain default XY scope. Full Ready 49151328672 and
 permanent primary 49151924837 passed. Accepted DEV 106652d1, published
 evidence dc517cdc, exact snapshot 4c3f37f4. See the
 [S161 review](../dhf/history/reviews/step0161-symbolic-pattern-tool.md).
-Next review-only proposal in #483: ordinary cylinder rectangular patterns
+Historical proposal, now parked in #1024: ordinary cylinder rectangular patterns
 on the three principal planes with center/end alignment and reversal,
 preserving attached-extrusion and explicit-source restrictions. #1022
 run 49152545786 passed eight direct vertical-grid cases, including four
@@ -308,7 +334,7 @@ independent; no catalog migration is an acceptance gate for these steps.
 | --- | --- | --- |
 | P1 | Applied Operation Composition | Bounded S141–S146 scope accepted; retain recorded limits. |
 | P2 | Sketch Dimensions and Geometric Constraints | Bounded internal S147–S153 accepted; public related sketch authoring remains for review. |
-| P3 | Result Cardinality and Ownership | S154 accepted #998; resume #483 after selected-face Draft #999. #948 retains broader design. |
+| P3 | Result Cardinality and Ownership | S154 planned roles accepted; S158–S161 bounded ordinary tools accepted. Resume general member/result semantics and ownership under #947/#948. S162 parked. |
 | P4 | Pattern Distance and Extrusion Extent | Design available in #948 (formerly P3). |
 | P5 | Feature and Reference Coverage | Partial design in #948 (formerly P4); coordinate sketch references with P2. |
 | P6 | Remaining Modeling Domains | Review scope (formerly P5). |
@@ -328,9 +354,11 @@ Do not rename immutable history or duplicate research merely to renumber it.
 | S153 | Integrated Sketch Verification | Accepted #979; exact two-member construction projection and independently edited extrusion/revolution roots, restoration and reopen. No additional public syntax or transformed/repeated related-sketch support. [Change 0419](../dhf/changes/0419-integrated-sketch-verification.md). |
 
 The bounded internal P2 sequence S147–S153 and the first internal P3
-checkpoint S154 are accepted. Selected-face Draft #999 is next priority. Further public
-API spellings, compatibility decisions and acceptance contracts require
-the normal change-first review.
+checkpoint S154 are accepted. The intervening selected-face Draft #999
+and bounded pattern tools are accepted through S161. The current priority
+is the general P3 architecture review at the top of this plan. Further
+public API spellings, compatibility decisions and acceptance contracts
+require the normal change-first review.
 Public related-sketch authoring remains open (#957). No dependent
 implementation before the preceding step's permanent primary and archive.
 Prepare later designs during qualification without stacking implementations.
