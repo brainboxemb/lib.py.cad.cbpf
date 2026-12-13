@@ -6,8 +6,8 @@ import pytest
 
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.primitives3d import CylinderIR
+from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyPatternIR, BooleanIR
 
 
