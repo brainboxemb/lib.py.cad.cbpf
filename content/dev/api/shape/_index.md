@@ -16,6 +16,7 @@ See [primitives](../primitives3d/) for constructors.
 | --- | --- | --- |
 | [with_material](../materials/#body-with-material) | `shape.with_material(name, *, density_g_cm3, color=None)` | Assign a physical material to a completed body. |
 | [chamfer](../features/#features-chamfer) | `shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Bevel selected edges with equal or unequal setbacks. |
+| [draft](../features/#features-draft) | `shape.draft(angle_deg, *, faces, neutral_plane, pull=None)` | Tilt selected planar faces around a neutral plane. |
 | [fillet](../features/#features-fillet) | `shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Round selected edges with a constant radius. |
 | [circular_pattern](../features/#features-shape-circular-pattern) | `shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment='start', reversed=False, feature=None, suppress=None)` | Repeat a body or applied feature around an axis. |
 | [linear_pattern](../features/#features-shape-linear-pattern) | `shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment='start', reversed=False, feature=None, suppress=None)` | Repeat a body or applied feature along a straight line. |

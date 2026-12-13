@@ -1,0 +1,30 @@
+id: features.draft
+name: draft
+form: method
+summary: Tilt selected planar faces around a neutral plane.
+description: |
+  Apply a signed draft angle to selected planar faces of a solid. The neutral plane fixes the section where the original dimensions are retained. The selected faces lean inward for a positive angle and outward for a negative angle along the pull direction.
+
+  Select distinct cardinal faces in the owning component's coordinates. Each selection must identify one actual planar face. Use a standard or translated standard plane; the plane position may depend on parameters. The pull direction defaults to the normal of the neutral plane, or may be reversed. Angles must be finite, nonzero and strictly between -90 and 90 degrees. SolidCraft may refuse geometry that cannot be built. Raw points, inclined profile face selection, rotated neutral planes and applied Draft repetition are not supported.
+usage:
+  - description: Narrow the two side faces of a rectangular block.
+    code: |
+      from cbpf import Axis, Box, Faces, Plane
+
+      model = Box(20, 12, 6, name="Slide").draft(
+          angle_deg=5,
+          faces=(Faces.FRONT, Faces.BACK),
+          neutral_plane=Plane.YZ.move(x=-10),
+          pull=Axis.X,
+      )
+parameters:
+  - {name: angle_deg, type: Scalar, description: Signed draft angle in degrees.}
+  - {name: faces, type: "Faces | list[Faces] | tuple[Faces, ...]", kind: keyword-only, description: Distinct cardinal planar face selections.}
+  - {name: neutral_plane, type: "Plane | ConstructionPlane", kind: keyword-only, description: Standard or translated standard plane retaining its section.}
+  - {name: pull, type: "Axis | Vector | None", kind: keyword-only, default: null, description: Direction parallel or opposite to the neutral plane normal; defaults to that normal.}
+returns: Shape
+return_description: The same solid with its selected faces drafted.
+examples:
+  - name: Selected side draft
+    file: examples/draft_box/model.py
+    expected_file: examples/draft_box/expected-ir.yml

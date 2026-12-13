@@ -5,9 +5,9 @@ type: "docs"
 
 ## Syntax {#modeling-cheatsheet}
 
-Step: **step0154**
+Step: **step0155**
 
-Source revision: `cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c`
+Source revision: `b26e7ee52e4f24474c2ec26fea94b6eeb31a364a`
 
 Qualification: **passed**
 
@@ -201,6 +201,7 @@ Qualification: **passed**
 | Operation | Kind | Syntax | Description |
 | --- | --- | --- | --- |
 | [Shape.chamfer](../api/features/#features-chamfer) | Method | `shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Bevel selected edges with equal or unequal setbacks. |
+| [Shape.draft](../api/features/#features-draft) | Method | `shape.draft(angle_deg, *, faces, neutral_plane, pull=None)` | Tilt selected planar faces around a neutral plane. |
 | [Shape2D.extrude](../api/features/#features-extrude) | Method | `profile.extrude(distance, *, dir=None, name=None, taper_deg=0)` | Extrude a planar profile to create a solid. |
 | [Sketch.extrude](../api/features/#features-extrude-sketch) | Method | `sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)` | Extrude a sketch to create a solid or a cutting tool. |
 | [Shape.fillet](../api/features/#features-fillet) | Method | `shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Round selected edges with a constant radius. |

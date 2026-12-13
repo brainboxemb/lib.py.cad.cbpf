@@ -77,9 +77,9 @@ Dimensions, math, reference geometry and path elements.
 
 ## Complete operation index {#modeling-api}
 
-Step: **step0154** · Qualification: **passed**
+Step: **step0155** · Qualification: **passed**
 
-Source revision: `cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c`
+Source revision: `b26e7ee52e4f24474c2ec26fea94b6eeb31a364a`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -242,6 +242,7 @@ Use this index for exact operations. Constructors and functions are standalone c
 ### Features — Methods and operators
 
 - {{< forge-anchor "features-chamfer" "" >}} [Shape.chamfer](features/#features-chamfer) — Method
+- {{< forge-anchor "features-draft" "" >}} [Shape.draft](features/#features-draft) — Method
 - {{< forge-anchor "features-extrude" "" >}} [Shape2D.extrude](features/#features-extrude) — Method
 - {{< forge-anchor "features-extrude-sketch" "" >}} [Sketch.extrude](features/#features-extrude-sketch) — Method
 - {{< forge-anchor "features-fillet" "" >}} [Shape.fillet](features/#features-fillet) — Method
