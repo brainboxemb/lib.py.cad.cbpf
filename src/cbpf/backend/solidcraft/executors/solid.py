@@ -9,6 +9,7 @@ from dataclasses import replace
 from cbpf.backend.core.execution import BodyExecution
 from cbpf.backend.solidcraft.commands.align import AlignCommand
 from cbpf.backend.solidcraft.commands.box import BoxCommand
+from cbpf.backend.solidcraft.commands.draft import DraftCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
@@ -111,6 +112,13 @@ class SolidExecutor:
             ) and isinstance(command.plane, ConstructionPlaneIR):
                 command = replace(
                     command, plane=self._context.plane_reference(command.plane)
+                )
+            if isinstance(command, DraftCommand) and isinstance(
+                command.neutral_plane, ConstructionPlaneIR
+            ):
+                command = replace(
+                    command,
+                    neutral_plane=self._context.plane_reference(command.neutral_plane),
                 )
             if isinstance(command, RenameBodyCommand) and native_owner is not None:
                 command = replace(
@@ -270,6 +278,8 @@ class SolidExecutor:
             shell_before = None
             if isinstance(command, ShellCommand):
                 command, shell_before = self.topology.bind_shell(command, target)
+            if isinstance(command, DraftCommand):
+                command, bound_faces = self.topology.bind_draft(command, target)
             if isinstance(command, EdgeModifierCommand) and command.name is not None:
                 command = replace(
                     command, name=self._context.physical_feature_name(command.name)

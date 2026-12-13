@@ -49,6 +49,37 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0155] - 2026-12-13
+
+### Public API and behavior
+
+- **Added:** `Shape.draft(angle_deg, *, faces, neutral_plane, pull=None)`
+  tilts selected cardinal planar faces around a standard or translated
+  neutral plane. Positive angles lean inward along the pull direction;
+  negative angles lean outward. The section on the neutral plane keeps
+  its original dimensions. The angle is in degrees and may be a parameter.
+  Pull defaults to the plane normal; use an Axis or Vector parallel or
+  opposite to it. Each selected face must identify one actual planar face.
+  No existing model-source migration is required.
+
+  ```python
+  from cbpf import Axis, Box, Faces, Plane
+
+  model = Box(20, 12, 6).draft(
+      angle_deg=5,
+      faces=(Faces.FRONT, Faces.BACK),
+      neutral_plane=Plane.YZ.move(x=-10),
+      pull=Axis.X,
+  )
+  ```
+
+  This example narrows the two side faces while leaving the top and bottom
+  horizontal. Raw point picks, inclined profile face selectors, rotated
+  neutral planes and applied Draft repetition are not supported in this
+  initial scope. SolidCraft can refuse angles or geometry that cannot be
+  built. Candidate evidence is pending; this entry is not an accepted
+  capability until the complete model checks pass.
+
 ## [Step 0154] - 2026-12-12
 
 ### Internal implementation

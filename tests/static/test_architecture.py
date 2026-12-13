@@ -1043,6 +1043,14 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.coordinates",
             "cbpf.shared.geometry.frame",
         },
+        "backend/solidcraft/commands/draft.py": {
+            "dataclasses",
+            "cbpf.backend.solidcraft.commands.command",
+            "cbpf.ir.shape",
+            "cbpf.ir.construction_plane",
+            "cbpf.shared.geometry",
+            "cbpf.shared.geometry.frame",
+        },
         "backend/solidcraft/commands/shell.py": {
             "dataclasses",
             "cbpf.backend.solidcraft.commands.command",
@@ -1570,6 +1578,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/results.py": {
+            "cbpf.backend.solidcraft.commands.draft",
             "cbpf.backend.solidcraft.commands.cone",
             "cbpf.backend.solidcraft.commands.cylinder",
             "dataclasses",
@@ -1663,6 +1672,7 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/solid.py": {
+            "cbpf.backend.solidcraft.commands.draft",
             "cbpf.backend.solidcraft.sketch_projection",
             "cbpf.backend.solidcraft.commands.box",
             "cbpf.ir.construction_plane",
@@ -1701,6 +1711,7 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/topology.py": {
+            "cbpf.backend.solidcraft.commands.draft",
             "__future__",
             "cbpf.backend.solidcraft.commands",
             "cbpf.backend.solidcraft.commands.edge_modifier",
@@ -1871,6 +1882,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/modifiers.py": {
+            "cbpf.backend.solidcraft.commands.draft",
             "cbpf.backend.solidcraft.commands.extrude",
             "cbpf.backend.solidcraft.commands.mirror",
             "cbpf.backend.solidcraft.commands.pattern",
@@ -1892,6 +1904,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
             "cbpf.shared.geometry",
             "cbpf.shared.geometry.rotation",
+            "cbpf.shared.geometry.plane",
         },
         "backend/solidcraft/translators/transforms.py": {
             "cbpf.backend.solidcraft.pattern_sources",

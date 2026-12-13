@@ -42,6 +42,14 @@ composition scope before implementation. Preserve #990 tapered extrusion
 research separately; it is not selected-face Draft. #989 Boss Desktop
 and #975 remain independent. No catalog migration is a library gate.
 
+## Active candidate — S155 selected-face Draft
+
+Change 0423 and #999: initial cardinal face method; actual inclined
+profile face selection and applied Boolean repeat remain review items.
+Direct SolidCraft research 49073688670 passed 14 cases including
+construction-plane ID and saved edits; raw edge/corner picks can draft
+two faces unexpectedly. S154 remains accepted until S155 passes all gates.
+
 ## Current status — S154 accepted (2026-12-12)
 
 S154 (#998, Change 0422) is accepted on DEV at `cb4b4c08`.

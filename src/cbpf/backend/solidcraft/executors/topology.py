@@ -6,6 +6,7 @@ from dataclasses import dataclass, replace
 from typing import Any
 
 from cbpf.backend.solidcraft.commands import CombineCommand, Command
+from cbpf.backend.solidcraft.commands.draft import DraftCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
@@ -296,6 +297,26 @@ class TopologyExecutor:
             if not opening.exact or not opening.name:
                 raise invalid_response("Shell requires exact native face names.")
             names.append(opening.name)
+        return command.bind_faces(tuple(names)), response
+
+    def bind_draft(
+        self, command: DraftCommand, target: str | None
+    ) -> tuple[DraftCommand, dict[str, Any]]:
+        """Resolve the actual distinct selected planar faces on one body."""
+        if target is None:
+            raise invalid_response("Missing Draft target.")
+        response = native_payload(
+            self._context.session.call(
+                "execute",
+                {"command": "model.faces", "params": {"body": target}},
+            )
+        )
+        names: list[str] = []
+        for reference in command.selection:
+            selected = select_face(reference, target, response)
+            if not selected.exact or not selected.name:
+                raise invalid_response("Draft requires exact observed face names.")
+            names.append(selected.name)
         return command.bind_faces(tuple(names)), response
 
     def before_operation(
