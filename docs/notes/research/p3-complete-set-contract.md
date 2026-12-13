@@ -1,0 +1,59 @@
+# P3 — Complete-set operand contract: first implementation candidate
+
+Maintainer continuation at 20:02 UTC, 2026-12-13. Refs #947/#948, #1026.
+S161 remains accepted; S162 remains parked. No milestone allocated.
+Run 49154741719 measured dynamic nested body-pattern replay on the pinned
+SolidCraft release at initial 2x2 and 1x1, through count, pitch, size
+changes, sentinel preservation and saved reopening.
+
+## First real caller
+
+```python
+group = Box(6, 6, 6).move(x=20, y=5).rectangular_pattern(
+    count=(2, 2), spacing=(10, 10),
+)
+model = group.circular_pattern(count=2, angle=360)
+```
+
+This candidate uses a complete result as an operand of the existing
+ordinary pattern call. No BodyGroup, new public signature or IR node.
+Initially review a root-owner rectangular body pattern followed by a
+two-copy full turn about Z (original plus 180-degree copy), without
+feature selection, annotation, suppression or transforms of the set.
+Do not generalize to other modes until measured. Seed shape family is
+not the architectural boundary. Root-only is a temporary evidence
+boundary, not a second ownership model.
+
+Separate result kind from operand demand. A terminal body-pattern
+result remains ineligible for scalar operations regardless of count.
+A complete-set demand resolves the exact ordered nonempty prior tuple
+only when every member is live. Missing, empty or partially consumed
+results fail closed; no first-member selection or filtering. Reuse
+the existing BodyExecution ledger. The first caller binds the exact
+observed producer feature, not a snapshot of body names; names are used
+only for response validation. Transfer all previous result handles to
+the new result tuple together with all newly created members; this is
+ledger ownership transfer, not physical removal. Validate exact effects,
+no unexpected removals or changes, no foreign or completed member,
+and the expected initial cardinality independently of the response.
+Verify that all unrelated live bodies survive. No changes to existing
+scalar, applied feature, ordinary tool, independent text or assembly
+behavior. Member reference identity and dynamic material participants
+remain subsequent architecture obligations.
+
+## Ordered work
+
+1. Reuse BodyExecution and existing command plan / response validation;
+   add complete-set demand and bind the actual first caller.
+2. Test missing/empty/partially consumed/foreign references and atomic
+   ledger transitions, exact initial effects, feature binding, and
+   continued scalar refusal even at count one.
+3. Execute neutral and public nested pattern cases; independently
+   verify count/size/pitch changes, saved replay, unrelated body and
+   identity. Review actual SolidCraft responses before acceptance.
+4. Review the resulting architectural contract in #948. Only after
+   explicit scope review choose an active milestone and complete the
+   normal acceptance cycle. This draft must not be merged as research.
+
+Pinned production Forge parity has not been established for the nested
+ordinary body-pattern contract; no production changes are proposed.
