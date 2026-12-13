@@ -248,3 +248,24 @@ S157 permanent and archive are verified: DEV f4afab58, primary
 49089796261, snapshot/step0157 7cde17ec with matching tree d95016e0.
 The prerequisite is met; S158 remains a scope proposal before
 implementation. Review #1012 records the next checkpoint.
+
+## S158 implementation feedback (2026-12-13)
+
+Candidate #1013 (Change 0426) implements the bounded direct cylinder
+ordinary-pattern operand without changing authored serialization.
+Focused source run 49092726712 passed 1786 unit, 479 integration,
+7 architecture and API checks; run 49092903848 passed all 11
+measured adapter and public cases. The candidate is Ready at
+b2323793, with full acceptance run 49093065899 not yet established
+at this checkpoint. The actual first-slice initial seed placement
+is literal: public symbolic move creates BodyMoveIR rather than a
+parameter-bearing ShapeIR.position. Editable diameter, height and
+both pattern counts/pitches are measured, and the symbolic moved
+seed is explicitly refused. This corrects the earlier broad wording
+about symbolic placement; it is not permission to evaluate moves.
+Separate BusPrint-oriented research #1014 run 49092818645 proves
+symbolic cylinder/sphere applied repeat feasibility at SolidCraft
+command level (2/2). Review the shared authored-source lowering
+separately under #475. S159 design preparation is in
+[p3-ordinary-attached-pattern-tool.md](p3-ordinary-attached-pattern-tool.md).
+Neither proposed extension is implemented by this record.
