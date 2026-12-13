@@ -18,7 +18,10 @@ from cbpf.shared.geometry import Anchor
 def test_nondefault_alignment_equivalence(
     cut, applied, layout, native_case, native_session, native_query
 ):
-    """Measure exact physical stations, not only total material volume."""
+    """Given: Cylinders in a mixed aligned and reversed rectangular pattern.
+    When: Combine the initial body set or repeat an applied material feature.
+    Then: Measure exact physical stations, volume and saved edited geometry.
+    """
     operation = "cut" if cut else "join"
     output, command = native_case(f"alignment_{layout}_{operation}_{applied}")
     design = output / "model.sc"
