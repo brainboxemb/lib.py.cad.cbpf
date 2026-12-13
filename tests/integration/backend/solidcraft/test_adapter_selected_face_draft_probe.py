@@ -5,12 +5,18 @@ import math
 
 import pytest
 
+from cbpf.backend.solidcraft.named_edges import (
+    observe_named_edges,
+    plan_named_edges,
+    profile_faces,
+)
+from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from cbpf.ir import BoxIR, ExtrudeIR, ModelIR, ShapeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Plane
+from cbpf.shared.geometry import Edges, Plane
 
 
 @pytest.mark.parametrize(
@@ -20,6 +26,7 @@ from cbpf.shared.geometry import Plane
         (0, 5, -1, False),
         (0.5, 0, 1, False),
         (0.5, 5, -1, True),
+        (0.5, 0, 1, "profile"),
     ],
 )
 def test_selected_face_draft(
@@ -29,7 +36,9 @@ def test_selected_face_draft(
     When: Draft around a standard or offset plane, edit and reopen.
     Then: Both flanks, untouched faces and volume match independent geometry.
     """
-    output, command = native_case(f"selected_draft_{slope}_{neutral_x}_{pull_sign}")
+    output, command = native_case(
+        f"selected_draft_{slope}_{neutral_x}_{pull_sign}_{use_names}"
+    )
     path = output / "model.sc"
     points = ((-6, 0), (6, 0), (6 + 6 * slope, 6), (-6 - 6 * slope, 6))
     sketch = SketchIR(
@@ -42,7 +51,8 @@ def test_selected_face_draft(
             ),
         ),
     )
-    model = ModelIR((ShapeIR(ExtrudeIR(sketch, 20), name="Slide"),))
+    source = ShapeIR(ExtrudeIR(sketch, 20), name="Slide")
+    model = ModelIR((source,))
 
     def verify(backend, angle):
         (body,) = backend.measure()
@@ -85,10 +95,46 @@ def test_selected_face_draft(
         print("DRAFT_WITNESS", slope, neutral_x, pull_sign, angle, volume, body.volume_mm3)
 
     with native_session(output, command, role="build") as backend:
-        backend.execute(model)
+        result = backend.execute(model)
         verify(backend, 0)
         faces = native_query(backend, "model.faces", {"body": "Slide"})["faces"]
-        if use_names:
+        if use_names == "profile":
+            # Use actual sketch creation response IDs, never assumed kernel names.
+            (request,) = [
+                event["request"]
+                for event in backend.trace
+                if event.get("request", {})
+                .get("params", {})
+                .get("arguments", {})
+                .get("command")
+                == "sketch.line"
+            ]
+            (reply,) = [
+                event["response"]
+                for event in backend.trace
+                if event.get("response", {}).get("id") == request["id"]
+            ]
+            curve_ids = json.loads(reply["result"]["content"][0]["text"])["curves"]
+            bindings = dict(zip(("s0", "s1", "s2", "s3"), curve_ids, strict=True))
+            (sketch_id,) = result.created_sketches
+            picks_plan = plan_named_edges(
+                source,
+                Edges.from_profile("s1", "s3"),
+                (0, 0, 0),
+                ExtrudeTranslator().translate,
+            )
+            observed = observe_named_edges(
+                picks_plan,
+                bindings,
+                native_query(backend, "sketch.inspect", {"sketch": sketch_id}),
+                native_query(backend, "model.edges", {"body": "Slide"})["edges"],
+                faces,
+            )
+            picks = [
+                next(iter(profile_faces(name, observed))) for name in ("s1", "s3")
+            ]
+            assert len(set(picks)) == 2
+        elif use_names:
             sides = [
                 face
                 for face in faces
