@@ -14,12 +14,15 @@ from cbpf.shared.geometry import Axis
 
 @pytest.mark.parametrize("operation", ["join", "cut"])
 @pytest.mark.parametrize("plane", ["XZ", "YZ"])
-def test_symbolic_vertical_grid(operation, plane, native_case, native_session, native_query):
+@pytest.mark.parametrize("layout", ["start", "mixed"])
+def test_symbolic_vertical_grid(
+    operation, plane, layout, native_case, native_session, native_query
+):
     """Given: A symbolic cylinder crossing a vertical receiver face.
     When: Apply and repeat the material feature on XZ or YZ and edit saved parameters.
     Then: Preserve the measured station positions, half-cylinder volumes and bounds.
     """
-    output, command = native_case(f"symbolic_vertical_grid_{plane}_{operation}")
+    output, command = native_case(f"symbolic_vertical_grid_{plane}_{operation}_{layout}")
     design = output / "model.sc"
     cut = operation == "cut"
     u, v, normal = (0, 2, 1) if plane == "XZ" else (1, 2, 0)
@@ -32,6 +35,9 @@ def test_symbolic_vertical_grid(operation, plane, native_case, native_session, n
         "pitch_u_mm": 22, "pitch_v_mm": 18,
         "nu_count": 1, "nv_count": 1,
     }
+    mixed = layout == "mixed"
+    if mixed:
+        initial.update(length_mm=110, width_mm=100, inset_mm=51)
     values = initial.copy()
     parameters = {
         name: ParameterIR(
@@ -53,7 +59,7 @@ def test_symbolic_vertical_grid(operation, plane, native_case, native_session, n
     )
     center = xyz(
         add_scalar(scale_scalar(parameters["length_mm"], -0.5), parameters["inset_mm"]),
-        scale_scalar(parameters["pitch_v_mm"], -0.5),
+        scale_scalar(parameters["pitch_v_mm"], 0.5 if mixed else -0.5),
         scale_scalar(parameters["thickness_mm"], 0.5),
     )
     command_seed = CylinderTranslator().translate(
@@ -80,15 +86,24 @@ def test_symbolic_vertical_grid(operation, plane, native_case, native_session, n
             xyz(length / 2, width / 2, thickness / 2 if cut else (thickness + h) / 2),
             abs=1e-5,
         )
-        a0, b0 = -length / 2 + values["inset_mm"], -values["pitch_v_mm"] / 2
+        a0 = -length / 2 + values["inset_mm"]
+        b0 = values["pitch_v_mm"] * (0.5 if mixed else -0.5)
+        if mixed:
+            # Independent explicit physical offsets, including the even-count extra station.
+            u_offsets = {1: (0,), 3: (-1, 0, 1), 4: (-2, -1, 0, 1)}[nu]
+            v_offsets = {1: (0,), 2: (-1, 0), 3: (-2, -1, 0)}[nv]
+            samples_u, samples_v = range(-2, 3), range(-2, 2)
+        else:
+            u_offsets, v_offsets = range(nu), range(nv)
+            samples_u, samples_v = range(2), range(2)
         points = []
         origins = []
-        for i in range(2):
-            for j in range(2):
+        for i in samples_u:
+            for j in samples_v:
                 a, b = a0 + i * values["pitch_u_mm"], b0 + j * values["pitch_v_mm"]
                 for offset in (0, r + 1):
                     face = thickness / 2
-                    if i < nu and j < nv and offset == 0:
+                    if i in u_offsets and j in v_offsets and offset == 0:
                         face += -h / 2 if cut else h / 2
                     points.append(xyz(a + offset, b, face))
                     origins.append(xyz(a + offset, b, 30))
@@ -129,9 +144,11 @@ def test_symbolic_vertical_grid(operation, plane, native_case, native_session, n
             {
                 "features": [name],
                 "count1": "nu_count", "spacing1": "pitch_u_mm",
-                "dir1": list(xyz(1, 0, 0)), "alignment": "right", "reversed": False,
+                "dir1": list(xyz(1, 0, 0)),
+                "alignment": "center" if mixed else "right", "reversed": mixed,
                 "count2": "nv_count", "spacing2": "pitch_v_mm",
-                "dir2": list(xyz(0, 1, 0)), "alignment2": "right", "reversed2": False,
+                "dir2": list(xyz(0, 1, 0)),
+                "alignment2": "left" if mixed else "right", "reversed2": False,
             },
         )
         assert repeated["bodies"] == ["Plate"]
@@ -148,7 +165,17 @@ def test_symbolic_vertical_grid(operation, plane, native_case, native_session, n
             ("diameter_mm", 5), ("height_mm", 6),
             ("nu_count", 1), ("nv_count", 1),
             ("nu_count", 2), ("nv_count", 2),
-        ] + list(initial.items())
+        ]
+        if mixed:
+            edits = [
+                ("nu_count", 3), ("nv_count", 3), ("nu_count", 4),
+                ("length_mm", 116), ("width_mm", 104), ("thickness_mm", 8),
+                ("inset_mm", 56), ("pitch_u_mm", 24), ("pitch_v_mm", 20),
+                ("diameter_mm", 5), ("height_mm", 6),
+                ("nu_count", 1), ("nv_count", 1),
+                ("nu_count", 4), ("nv_count", 2),
+            ]
+        edits += list(initial.items())
         for key, value in edits:
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
