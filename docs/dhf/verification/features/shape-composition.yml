@@ -106,3 +106,21 @@ verifications:
     method: Use the public ordinary pattern as a Boolean operand in a component, then edit the grid and dimensions after reopening.
     criteria:
       - The component owns only the measured receiver; the original Boolean and ordinary pattern intent and editable geometry agree with independent expectations.
+  - id: VER-SHAPE-ATTACHED-PATTERN-PLAN
+    verifies: [SPEC-SHAPE-ATTACHED-PATTERN-TOOL, BKS-SC-SHAPE-ATTACHED-PATTERN-TOOL]
+    owner: unit.backend
+    method: Compare ordinary and explicitly applied attached extrusion plans and reject unsupported tools.
+    criteria:
+      - Exact original sketch and receiver, one applied extrusion and one repeat with matching feature index; unsupported scope is rejected.
+  - id: VER-SHAPE-ATTACHED-PATTERN-GEOMETRY
+    verifies: [SPEC-SHAPE-ATTACHED-PATTERN-TOOL, BKS-SC-SHAPE-ATTACHED-PATTERN-TOOL]
+    owner: integration.backend.solidcraft
+    method: Measure neutral rectangular and annular tool grids and their edited saved geometry.
+    criteria:
+      - One closed receiver, exact feature repeat, independent volume, bounds and surface stations after edits and reopening.
+  - id: VER-SHAPE-ATTACHED-PATTERN-PUBLIC
+    verifies: [SPEC-SHAPE-ATTACHED-PATTERN-TOOL, BKS-SC-SHAPE-ATTACHED-PATTERN-TOOL]
+    owner: integration.forge
+    method: Join an ordinary annular grid to a rounded shell, then cut front ports and edit grid, wall and height.
+    criteria:
+      - The exact authored Boolean and sketch owner remain intact; independent volume, post and port stations match throughout saved edits.
