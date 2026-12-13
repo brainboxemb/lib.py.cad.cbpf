@@ -81,3 +81,28 @@ verifications:
     criteria:
       - Two closed solids each have volume 10000 mm³.
       - Bounds are (-30, -20, -5) to (-5, 20, 5) and (5, -20, -5) to (30, 20, 5) mm and persist after reopening.
+  - id: VER-SHAPE-PATTERN-TOOL-PLAN
+    verifies: [SPEC-SHAPE-PATTERN-TOOL, BKS-SC-SHAPE-PATTERN-TOOL]
+    owner: unit.backend
+    method: Plan ordinary join and cut of direct rectangular cylinder patterns and compare to their explicit applied equivalents.
+    criteria:
+      - The exact authored operand identities and serialization are unchanged; one receiver-bound seed and one repeat bind the same feature indices, including initial count one.
+      - Terminal standalone patterns and later material operations preserve their established result roles.
+  - id: VER-SHAPE-PATTERN-TOOL-SCOPE
+    verifies: [BKS-SC-SHAPE-PATTERN-TOOL]
+    owner: unit.backend
+    method: Plan unsupported modes, annotations, feature demands and independent or shared tool uses across material roots, ancestors and owners.
+    criteria:
+      - Refuse before executing CAD; equal distinct tools and linked occurrences do not count as shared independent construction.
+  - id: VER-SHAPE-PATTERN-TOOL-GEOMETRY
+    verifies: [SPEC-SHAPE-PATTERN-TOOL, BKS-SC-SHAPE-PATTERN-TOOL]
+    owner: integration.backend.solidcraft
+    method: Execute neutral ordinary cylinder pattern joins and cuts, including overlapping rows and an outside original cut, through count, pitch, size edits and reopening.
+    criteria:
+      - One closed receiver, exact observed seed feature, independent volumes, bounds and surface positions agree in all tested saved states.
+  - id: VER-SHAPE-PATTERN-TOOL-PUBLIC
+    verifies: [SPEC-SHAPE-PATTERN-TOOL, BKS-SC-SHAPE-PATTERN-TOOL]
+    owner: integration.forge
+    method: Use the public ordinary pattern as a Boolean operand in a component, then edit the grid and dimensions after reopening.
+    criteria:
+      - The component owns only the measured receiver; the original Boolean and ordinary pattern intent and editable geometry agree with independent expectations.
