@@ -12,15 +12,21 @@ from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BooleanIR
 from cbpf.shared.geometry import Anchor, Axis
 
 
-@pytest.mark.verifies("VER-SHAPE-SYMBOLIC-PATTERN-GEOMETRY", id="TEST-SHAPE-SYMBOLIC-PATTERN-GRID")
+@pytest.mark.verifies(
+    "VER-SHAPE-SYMBOLIC-PATTERN-GEOMETRY", id="TEST-SHAPE-SYMBOLIC-PATTERN-GRID"
+)
 @pytest.mark.parametrize("operation", ["join", "cut"])
 @pytest.mark.parametrize("axis", [Axis.Z, -Axis.Z])
-def test_symbolic_cylinder_grid(operation, axis, native_case, native_session, native_query):
+def test_symbolic_cylinder_grid(
+    operation, axis, native_case, native_session, native_query
+):
     """Given: An ordinary cylinder grid with parameter-dependent position.
     When: Join or cut the grid and edit count, pitch, position, depth and diameter.
     Then: Measure the original receiver and every station across saved reopening.
     """
-    output, command = native_case(f"ordinary_symbolic_grid_{operation}_{axis == Axis.Z}")
+    output, command = native_case(
+        f"ordinary_symbolic_grid_{operation}_{axis == Axis.Z}"
+    )
     design = output / "model.sc"
     cut = operation == "cut"
     values = {
@@ -63,9 +69,13 @@ def test_symbolic_cylinder_grid(operation, axis, native_case, native_session, na
             ),
         )
     )
-    model = _model(stock, moved, operation,
+    model = _model(
+        stock,
+        moved,
+        operation,
         (parameters["nx_count"], parameters["ny_count"]),
-        (parameters["pitch_x_mm"], parameters["pitch_y_mm"]))
+        (parameters["pitch_x_mm"], parameters["pitch_y_mm"]),
+    )
 
     def verify(backend):
         (body,) = backend.measure()
@@ -76,10 +86,14 @@ def test_symbolic_cylinder_grid(operation, axis, native_case, native_session, na
         nx, ny = values["nx_count"], values["ny_count"]
         extent = depth if cut else values["height_mm"] - depth
         surface = 5 - extent if cut else 5 + extent
-        expected = 5 * length * width + nx * ny * math.pi * radius**2 * (-extent if cut else extent)
+        expected = 5 * length * width + nx * ny * math.pi * radius**2 * (
+            -extent if cut else extent
+        )
         assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
         assert body.minimum == pytest.approx((-length / 2, -width / 2, 0), abs=1e-5)
-        assert body.maximum == pytest.approx((length / 2, width / 2, 5 if cut else surface), abs=1e-5)
+        assert body.maximum == pytest.approx(
+            (length / 2, width / 2, 5 if cut else surface), abs=1e-5
+        )
         x0 = -length / 2 + values["inset_mm"]
         y0 = -values["pitch_y_mm"] / 2
         stations = [
@@ -123,14 +137,20 @@ def test_symbolic_cylinder_grid(operation, axis, native_case, native_session, na
             assert matched
             area = sum(face["area"] for face in matched)
             assert area == pytest.approx(2 * math.pi * radius * extent, abs=1e-4)
-            centroid = sum(face["area"] * face["centroid"][2] for face in matched) / area
-            assert centroid == pytest.approx(5 - extent / 2 if cut else 5 + extent / 2, abs=1e-4)
+            centroid = (
+                sum(face["area"] * face["centroid"][2] for face in matched) / area
+            )
+            assert centroid == pytest.approx(
+                5 - extent / 2 if cut else 5 + extent / 2, abs=1e-4
+            )
 
     with native_session(output, command, role="build") as backend:
         _execute_grid(backend, model, operation, native_query)
         verify(backend)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
         for key, value in (
@@ -160,10 +180,17 @@ def test_symbolic_cylinder_grid(operation, axis, native_case, native_session, na
             verify(backend)
 
 
-@pytest.mark.verifies("VER-SHAPE-SYMBOLIC-PATTERN-GEOMETRY", id="TEST-SHAPE-SYMBOLIC-PATTERN-OVERLAP")
+@pytest.mark.verifies(
+    "VER-SHAPE-SYMBOLIC-PATTERN-GEOMETRY", id="TEST-SHAPE-SYMBOLIC-PATTERN-OVERLAP"
+)
 @pytest.mark.parametrize(
     ("operation", "layout", "initial_count"),
-    [("join", "overlap", 3), ("cut", "overlap", 3), ("cut", "outside", 1), ("cut", "outside", 3)],
+    [
+        ("join", "overlap", 3),
+        ("cut", "overlap", 3),
+        ("cut", "outside", 1),
+        ("cut", "outside", 3),
+    ],
 )
 def test_symbolic_cylinder_overlap_outside(
     operation, layout, initial_count, native_case, native_session, native_query
@@ -213,8 +240,13 @@ def test_symbolic_cylinder_overlap_outside(
             ),
         )
     )
-    model = _model(plate, moved, operation,
-        (parameters["tool_count"], 1), (parameters["pitch_mm"], 20))
+    model = _model(
+        plate,
+        moved,
+        operation,
+        (parameters["tool_count"], 1),
+        (parameters["pitch_mm"], 20),
+    )
 
     def verify(backend):
         (body,) = backend.measure()
@@ -222,7 +254,9 @@ def test_symbolic_cylinder_overlap_outside(
         length = values["length_mm"]
         radius = values["diameter_mm"] / 2
         n, pitch, height = (
-            values["tool_count"], values["pitch_mm"], values["height_mm"]
+            values["tool_count"],
+            values["pitch_mm"],
+            values["height_mm"],
         )
         y = values["y_mm"]
         x0 = -length / 2 + values["inset_mm"]
@@ -238,7 +272,8 @@ def test_symbolic_cylinder_overlap_outside(
         overlap = (
             2 * radius**2 * math.acos(pitch / (2 * radius))
             - pitch / 2 * math.sqrt(4 * radius**2 - pitch**2)
-            if pitch < 2 * radius else 0
+            if pitch < 2 * radius
+            else 0
         )
         area = len(active) * math.pi * radius**2 - max(0, len(active) - 1) * overlap
         expected = 200 * length + area * (seed_z - 5 if cut else seed_z + height - 5)
@@ -265,7 +300,7 @@ def test_symbolic_cylinder_overlap_outside(
         assert picks["frame"] == "rays" and not picks.get("warnings")
         assert len(picks["hits"]) == len(points)
         for hit, (x, yy) in zip(picks["hits"], points, strict=True):
-            covered = any((x - c)**2 + (yy - y)**2 < radius**2 for c in active)
+            covered = any((x - c) ** 2 + (yy - y) ** 2 < radius**2 for c in active)
             z = (seed_z if cut else seed_z + height) if covered else 5
             assert hit["point"] == pytest.approx((x, yy, z), abs=1e-5)
 
@@ -273,15 +308,20 @@ def test_symbolic_cylinder_overlap_outside(
         _execute_grid(backend, model, operation, native_query)
         verify(backend)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
         edits = [("tool_count", 4), ("pitch_mm", 8 if outside else 1.5)]
         edits += [
-            ("length_mm", 66), ("inset_mm", 5 if outside else 12),
-            ("y_mm", -7), ("diameter_mm", 4.6),
+            ("length_mm", 66),
+            ("inset_mm", 5 if outside else 12),
+            ("y_mm", -7),
+            ("diameter_mm", 4.6),
             ("height_mm", initial["height_mm"] + 1),
-            ("tool_count", 1), ("tool_count", 3),
+            ("tool_count", 1),
+            ("tool_count", 3),
             ("pitch_mm", 10 if outside else 6),
             ("inset_mm", initial["inset_mm"]),
         ]
@@ -301,8 +341,13 @@ def test_symbolic_cylinder_overlap_outside(
 def _model(plate, moved, operation, counts, spacing):
     tool = ShapeIR(
         BodyPatternIR(
-            moved, "rectangular", counts, spacing, (1, 0, 0),
-            direction2=(0, 1, 0), alignment=("start", "start"),
+            moved,
+            "rectangular",
+            counts,
+            spacing,
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
             reversed=(False, False),
         )
     )

@@ -43,7 +43,13 @@ with Component("Owner") as owner:
 model = owner
 """
     owner_id = None
-    values = {"tool_count": 1, "pitch_mm": 10, "height_mm": height, "length_mm": 60, "inset_mm": 10}
+    values = {
+        "tool_count": 1,
+        "pitch_mm": 10,
+        "height_mm": height,
+        "length_mm": 60,
+        "inset_mm": 10,
+    }
 
     def verify(backend):
         tree = native_query(backend, "component.list", {})
@@ -99,9 +105,13 @@ model = owner
         assert seed["params"]["operation"] == ("cut" if cut else "join")
         assert "length_mm" in seed["params"]["base"][0]
         assert "inset_mm" in seed["params"]["base"][0]
-        (repeat,) = [row for row in commands if row["command"] == "solid.pattern.rectangular"]
+        (repeat,) = [
+            row for row in commands if row["command"] == "solid.pattern.rectangular"
+        ]
         assert len(repeat["params"]["features"]) == 1
-        assert not any(row["command"] in {"solid.combine", "solid.move"} for row in commands)
+        assert not any(
+            row["command"] in {"solid.combine", "solid.move"} for row in commands
+        )
         (owner,) = result.created_components
         assert owner.name == "Owner" and owner.bodies == ("Plate",)
         owner_id = owner.component

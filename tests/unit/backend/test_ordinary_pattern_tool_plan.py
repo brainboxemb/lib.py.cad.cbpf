@@ -203,7 +203,8 @@ def test_ordinary_pattern_tool_scope(fault):
         pattern = replace(
             pattern,
             source=ShapeIR(BodyMoveIR(seed, (offset, 0, 0))),
-            direction=(0, 1, 0), direction2=(1, 0, 0),
+            direction=(0, 1, 0),
+            direction2=(1, 0, 0),
         )
     elif fault == "painted-seed":
         pattern = replace(pattern, source=replace(seed, appearance="#112233"))

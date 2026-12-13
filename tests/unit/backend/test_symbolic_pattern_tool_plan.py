@@ -37,15 +37,22 @@ def _intent(operation="join", axis=Axis.Z, multiple=True, x=None, count=None):
         count = ParameterIR("nx_count", LiteralIR(1), "")
     tool = ShapeIR(
         BodyPatternIR(
-            outer, "rectangular", (count, 1), (20, 12), (1, 0, 0),
-            direction2=(0, 1, 0), alignment=("start", "start"),
+            outer,
+            "rectangular",
+            (count, 1),
+            (20, 12),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
             reversed=(False, False),
         )
     )
     return ShapeIR(BooleanIR(plate, tool, operation)), tool, outer, inner, cylinder
 
 
-@pytest.mark.verifies("VER-SHAPE-SYMBOLIC-PATTERN-PLAN", id="TEST-SHAPE-SYMBOLIC-PATTERN-PLAN")
+@pytest.mark.verifies(
+    "VER-SHAPE-SYMBOLIC-PATTERN-PLAN", id="TEST-SHAPE-SYMBOLIC-PATTERN-PLAN"
+)
 @pytest.mark.parametrize("operation", ["join", "cut"])
 @pytest.mark.parametrize("axis", [Axis.Z, -Axis.Z])
 @pytest.mark.parametrize("multiple", [False, True])
@@ -66,7 +73,9 @@ def test_symbolic_ordinary_plan(operation, axis, multiple):
     assert isinstance(seed.command, CylinderCommand)
     assert seed.command.operation == operation
     assert seed.command.base == (
-        "(2 mm + x_mm)" if multiple else "x_mm", 0, 3 if axis == Axis.Z else 11,
+        "(2 mm + x_mm)" if multiple else "x_mm",
+        0,
+        3 if axis == Axis.Z else 11,
     )
     assert seed.command.axis == (
         axis.value if isinstance(axis, Axis) else axis.unit_vector()
@@ -83,7 +92,9 @@ def test_symbolic_ordinary_plan(operation, axis, multiple):
         assert plan == ShapeTranslator().translate_shape(explicit)
 
 
-@pytest.mark.verifies("VER-SHAPE-SYMBOLIC-PATTERN-PLAN", id="TEST-SHAPE-SYMBOLIC-PATTERN-OWNERS")
+@pytest.mark.verifies(
+    "VER-SHAPE-SYMBOLIC-PATTERN-PLAN", id="TEST-SHAPE-SYMBOLIC-PATTERN-OWNERS"
+)
 @pytest.mark.parametrize("member", ["pattern", "outer", "inner", "cylinder"])
 @pytest.mark.parametrize("separate_owner", [False, True])
 def test_symbolic_pattern_shared_member(member, separate_owner):
@@ -92,16 +103,21 @@ def test_symbolic_pattern_shared_member(member, separate_owner):
     Then: Reject that shared identity before CAD execution.
     """
     root, tool, outer, inner, cylinder = _intent()
-    other = {"pattern": tool, "outer": outer, "inner": inner, "cylinder": cylinder}[member]
+    other = {"pattern": tool, "outer": outer, "inner": inner, "cylinder": cylinder}[
+        member
+    ]
     objects = (
         (ComponentIR("First", (root,)), ComponentIR("Second", (other,)))
-        if separate_owner else (root, other)
+        if separate_owner
+        else (root, other)
     )
     with pytest.raises(ForgeError, match="exclusive authored use"):
         ShapeTranslator().validate_pattern_tool_uses(ModelIR(objects))
 
 
-@pytest.mark.verifies("VER-SHAPE-SYMBOLIC-PATTERN-PLAN", id="TEST-SHAPE-SYMBOLIC-PATTERN-REFERENCES")
+@pytest.mark.verifies(
+    "VER-SHAPE-SYMBOLIC-PATTERN-PLAN", id="TEST-SHAPE-SYMBOLIC-PATTERN-REFERENCES"
+)
 def test_symbolic_pattern_references_and_independent_control():
     """Given: Exact independent references, or a linked component occurrence.
     When: Audit ownership and plan the independent and completed geometry.
@@ -110,7 +126,9 @@ def test_symbolic_pattern_references_and_independent_control():
     root, tool, _, inner, cylinder = _intent()
     translator = ShapeTranslator()
     definition = ComponentIR("Owner", (root,))
-    translator.validate_pattern_tool_uses(ModelIR((definition, OccurrenceIR(definition))))
+    translator.validate_pattern_tool_uses(
+        ModelIR((definition, OccurrenceIR(definition)))
+    )
     copy = ShapeIR(BodyCopyIR(cylinder))
     with pytest.raises(ForgeError, match="exclusive authored use"):
         translator.validate_pattern_tool_uses(ModelIR((root, copy)))
@@ -120,14 +138,30 @@ def test_symbolic_pattern_references_and_independent_control():
         translator.validate_pattern_tool_uses(ModelIR((root, extrude)))
     equal_root, *_ = _intent(x=inner.geometry.offset[0], count=tool.geometry.counts[0])
     assert equal_root is not root and equal_root.to_dict() == root.to_dict()
-    translator.validate_pattern_tool_uses(ModelIR((definition, ComponentIR("Other", (equal_root,)))))
+    translator.validate_pattern_tool_uses(
+        ModelIR((definition, ComponentIR("Other", (equal_root,))))
+    )
     assert translator.translate_shape(tool)[-1].result_role == "terminal_pattern"
     later = ShapeIR(BooleanIR(root, ShapeIR(CylinderIR(2, 20)), "cut"))
     assert translator.translate_shape(later)[-1].target == 2
 
 
-@pytest.mark.verifies("VER-SHAPE-SYMBOLIC-PATTERN-PLAN", id="TEST-SHAPE-SYMBOLIC-PATTERN-LIMITS")
-@pytest.mark.parametrize("fault", ["center", "reverse", "other-grid", "painted-inner", "named-cylinder", "shifted-pattern", "intersect", "selected-cut"])
+@pytest.mark.verifies(
+    "VER-SHAPE-SYMBOLIC-PATTERN-PLAN", id="TEST-SHAPE-SYMBOLIC-PATTERN-LIMITS"
+)
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "center",
+        "reverse",
+        "other-grid",
+        "painted-inner",
+        "named-cylinder",
+        "shifted-pattern",
+        "intersect",
+        "selected-cut",
+    ],
+)
 def test_symbolic_pattern_scope(fault):
     """Given: A moved cylinder outside the bounded ordinary grid contract.
     When: Request material combination or single-feature selection.
@@ -145,14 +179,27 @@ def test_symbolic_pattern_scope(fault):
         if fault == "painted-inner":
             inner = replace(inner, appearance="#112233")
         else:
-            inner = replace(inner, geometry=replace(inner.geometry, source=replace(cylinder, name="Tool")))
-        pattern = replace(pattern, source=replace(outer, geometry=replace(outer.geometry, source=inner)))
+            inner = replace(
+                inner,
+                geometry=replace(inner.geometry, source=replace(cylinder, name="Tool")),
+            )
+        pattern = replace(
+            pattern,
+            source=replace(outer, geometry=replace(outer.geometry, source=inner)),
+        )
     tool = replace(tool, geometry=pattern)
     if fault == "shifted-pattern":
         tool = replace(tool, position=(1, 0, 0))
-    root = replace(root, geometry=BooleanIR(root.geometry.left, tool, "intersect" if fault == "intersect" else "cut"))
+    root = replace(
+        root,
+        geometry=BooleanIR(
+            root.geometry.left, tool, "intersect" if fault == "intersect" else "cut"
+        ),
+    )
     if fault == "selected-cut":
-        root = ShapeIR(BodyPatternIR(root, "linear", (2,), (10,), (1, 0, 0), source_step=0))
+        root = ShapeIR(
+            BodyPatternIR(root, "linear", (2,), (10,), (1, 0, 0), source_step=0)
+        )
     with pytest.raises(ForgeError) as caught:
         ShapeTranslator().translate_shape(root)
     assert caught.value.phase == "backend_translation"
