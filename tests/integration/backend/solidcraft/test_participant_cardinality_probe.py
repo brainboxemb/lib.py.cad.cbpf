@@ -109,3 +109,86 @@ def test_participant_cardinality_replay(split, native_case, native_session, nati
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend, depth)
+
+
+def test_all_model_bodies_consumed_and_restored(
+    native_case, native_session, native_query
+):
+    """Given: A model with two explicitly selected solids and no other bodies.
+    When: Consume both with a cut, save the empty model and edit the depth.
+    Then: The exact empty inventory and feature persist; both solids reappear.
+    """
+    output, command = native_case("all_model_bodies_consumed_and_restored")
+    design = output / "model.sc"
+    roots = tuple(
+        ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
+        for name, x in (("A", 0), ("B", 10))
+    )
+
+    def verify(backend, depth):
+        actual = {body.name: body for body in backend.measure()}
+        if depth == 10:
+            assert actual == {}
+            return
+        assert actual.keys() == {"A", "B"}
+        for name, x in (("A", 0), ("B", 10)):
+            body = actual[name]
+            assert body.closed
+            assert body.volume_mm3 == pytest.approx(25 * (10 - depth))
+            assert body.minimum == pytest.approx((x, 0, depth))
+            assert body.maximum == pytest.approx((x + 5, 5, 10))
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(ModelIR(roots))
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "cut_depth_mm", "expression": 10, "unit": "mm"},
+        )
+        native_query(backend, "sketch.create", {"plane": "XY", "name": "Cutters"})
+        for p0, p1 in (([-1, -1], [6, 6]), ([9, -1], [16, 6])):
+            native_query(
+                backend, "sketch.rectangle.two_point", {"p0": p0, "p1": p1}
+            )
+        native_query(backend, "sketch.finish", {})
+        result = native_query(
+            backend,
+            "solid.extrude",
+            {
+                "sketch": "Cutters",
+                "profiles": "all",
+                "distance": "cut_depth_mm",
+                "operation": "cut",
+                "participants": ["A", "B"],
+            },
+        )
+        assert result["bodies"] == []
+        assert result["created_bodies"] == []
+        assert result["changed_bodies"] == []
+        assert set(result["removed_bodies"]) == {"A", "B"}
+        feature = result["feature"]
+        name = native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+        assert isinstance(name, str) and name
+        verify(backend, 10)
+        backend.save(design)
+
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 10)
+        for depth in (5, 10, 2, 10):
+            changed = native_query(
+                backend,
+                "parameters.change",
+                {"name": "cut_depth_mm", "expression": depth},
+            )
+            assert changed["errors"] == [], changed
+            verify(backend, depth)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend, depth)
+            assert (
+                native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+                == name
+            )
