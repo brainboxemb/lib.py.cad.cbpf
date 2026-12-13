@@ -1123,3 +1123,81 @@ make body names persistent across executions.
 The exact-inventory correction for #1027 is independent of this proposal.
 Keep S161 active and S162 parked. Review and accept the bounded first
 complete-set scope before implementing a dependent material milestone.
+
+
+## 19. Proposed acceptance scope for the first complete-set milestone
+
+This is a review proposal, not a normative specification or an assigned
+step. S161 remains the accepted baseline and the existing S162 branch
+remains parked. Do not silently reuse its step number.
+
+### Proposed external contract
+
+Keep the existing Shape API and neutral BodyPatternIR. An ordinary
+rectangular body pattern may be used directly as the operand of an
+ordinary circular pattern of exactly two original-inclusive positions,
+360 degrees, about the root Z axis, with start alignment and no reversal
+or omission. The complete original set and its 180-degree copies remain
+distinct bodies. Editable source counts and pitch regenerate the set
+through the producing feature. A source set currently containing one
+body remains a set; a scalar operation cannot consume it.
+
+The prior ordinary rectangular pattern and its source must be used
+exclusively in this chain. Other independently authored roots remain
+independent. Explicit applied-feature selection, a named or annotated
+set, component-local set consumption, member selection, arbitrary further
+operations, transforms of editable sets and general multi-body material
+operations remain outside this milestone. No new public class, method
+signature, backend-dependent IR field or consumer migration.
+
+Review the scope of already supported rectangular producer alignments and
+planes against measured evidence: the original direct, neutral and public
+witnesses use XY/start. Do not claim that every producer mode or every
+seed history has been measured. A symmetric cube verifies stations,
+cardinality and volume but cannot establish orientation of each member.
+The independent asymmetric cut-seed witness added to #1027 checks the
+actual rotated hole offset as well as bounds and volume.
+
+### Controlled document changes after scope approval
+
+| Existing owner | Proposed change |
+| --- | --- |
+| `docs/dhf/specifications/features/solid-patterns.yml` | Keep SPEC-SOLPAT-BODY's terminal ordinary-body policy with one explicitly linked exception for the bounded complete-set repeat. Add proposed SPEC-SOLPAT-COMPLETE-SET defining authored original-inclusive membership, exact producer and saved replay. |
+| `docs/dhf/specifications/backends/solidcraft/solid-patterns.yml` | Add proposed BKS-SC-SOLPAT-COMPLETE-SET: bind the observed rectangular producer feature, not generated body names; validate exact effect inventory, same-owner exclusive use and the initial independent expected count. |
+| `docs/dhf/verification/features/solid-patterns.yml` | Add proposed verification clauses for operand demand and scope, transition validation, neutral replay and the public authoring example. Preserve VER-SOLPAT-TERMINAL-BODY's existing Move refusal. |
+| `api/modeling/features/shape-circular-pattern.yml` | Explain the ordinary set-repeat exception, distinguish it from the explicit applied source selector and add a compact executable usage example. Do not change signature, types or the explicit applied-feature eligibility rules. |
+| `api/modeling/features/shape-rectangular-pattern.yml` | Explain that a standalone body grid is still terminal for scalar operations and link the bounded ordinary circular continuation. |
+| `tests/qualification.yml` and existing test functions | Keep the current independent candidate tests and link the accepted clauses to unique TEST IDs once the milestone is approved. Add no redundant test simply to increase a suite total. |
+
+The initial example is ordinary Python modeling:
+
+~~~python
+from cbpf import Box, Parameter
+
+nx = Parameter("nx_count", 1)
+seed = Box(6, 6, 6).move(x=20, y=5)
+grid = seed.rectangular_pattern(count=(nx, 2), spacing=(10, 10))
+model = grid.circular_pattern(count=2, angle=360)
+~~~
+
+The example begins with four bodies and grows to twelve when nx changes
+from one to three. With pitch fixed at ten, the original grid centers and
+their signed XY counterparts determine the expected stations independently
+of command serialization. No generated name is promised as a stable
+member reference. This example is not an accepted S161 capability.
+
+### Required acceptance review
+
+- Compare the public contract against a pinned production Forge revision;
+  do not infer parity from shared method names.
+- Confirm the exact approved scope, step allocation and current DEV base.
+- Run the full source and measured primary acceptance on the exact
+  Ready head, not just the focused draft selection.
+- Use only the existing owner-authorized merge policy and verify permanent
+  acceptance and exact immutable snapshot before a dependent milestone.
+- Keep the failed generated-name and dynamic Move research observations.
+  The broader result lifetime and material participant proposal in
+  section 18 remains separate from this first replay milestone.
+
+No production Forge, stable lane, archived source or active milestone
+change is made by this design review.
