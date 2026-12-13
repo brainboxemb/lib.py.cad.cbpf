@@ -1,3 +1,21 @@
+# Step0158 — Ordinary patterned cylinder as a Boolean tool (Draft)
+
+[Change 0426](changes/0426-ordinary-pattern-tool.md), #483.
+S157 permanent, immutable archive and Extended verified.
+
+Preserve ordinary authored pattern and Boolean operands; internally apply
+one exclusive direct cylinder seed and the exact rectangular feature repeat
+on one receiver. No new public signature or neutral contract structures,
+no fixed tool-name list, no independent tool body creation. Restrict
+new support to default alignment, reversal and omission; no separate
+selection of the composite Boolean as one feature. Candidate-specific
+authored identity preflight across material roots and component owners.
+Existing terminal body patterns and explicit applied patterns unchanged.
+Pinned production SCPF bd9f4a4749c72be115eec78637ebf75667770cb1 does
+not establish this ordinary pattern-tool behavior. No production changes.
+Attached sketch extrusion and arbitrary tool sets remain deferred.
+Full source, measured geometry, Ready, permanent and archive required.
+
 # Step0157 — Repeat applied Draft tools (Accepted)
 
 [Change 0425](changes/0425-drafted-tool-repeat.md), #999.

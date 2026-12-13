@@ -8,6 +8,8 @@ description: |
 
   For example, subtract a 20 × 10 × 20 mm box from a centered 60 × 40 × 10 mm box to cut a rectangular opening through the plate. Use parentheses to control the order when combining cuts, joins and intersections.
 
+  **Patterned tool.** An ordinary rectangular pattern of an unshared, unnamed and unannotated direct cylinder may be the right operand. With start alignment, no reversal or omissions, the supported case removes material at each station while retaining one solid. Count includes the original and remains editable. The original cut may remove no material. Independent reuse of the seed or pattern and selection of the composite Boolean as one feature are excluded.
+
   **Limitations.** SolidCraft supports cuts leaving one solid and a rectangular through-cut that splits a Box into two solids. Arbitrary later operations on split solids and successful empty results have not been established. Apply positioned Hole features using + instead of -.
 usage:
   - description: Cut a rectangular through-hole.
@@ -17,6 +19,14 @@ usage:
       a = Box(60, 40, 10)
       b = Box(20, 10, 20)
       model = a - b
+  - description: Subtract an ordinary rectangular pattern of cylindrical pockets.
+    code: |
+      from cbpf import Anchor, Box, Cylinder
+
+      plate = Box(60, 40, 5, anchor=Anchor.BOTTOM)
+      seed = Cylinder(d=4, h=5, anchor=Anchor.BOTTOM).move(x=-20, y=-5, z=3)
+      pockets = seed.rectangular_pattern(count=(3, 1), spacing=(10, 20))
+      model = plate - pockets
   - description: Cut a previously joined shape.
     code: |
       from cbpf import Box

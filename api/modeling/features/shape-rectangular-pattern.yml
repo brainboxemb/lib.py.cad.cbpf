@@ -5,6 +5,8 @@ summary: Repeat a body or applied feature in a rectangular grid.
 description: |
   **Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source. An eligible applied additive tool may also be selected.
 
+  **Ordinary Boolean tool.** An unnamed, unannotated and unshared direct cylinder repeated without a source argument may be joined to or subtracted from a single receiver, using the default start alignment, no reversal and no omissions. Other ordinary body sets remain independent and are not material operands.
+
   **Grid.** Count is a pair of positive integers for the two named axes of plane, with at most 500 total instances including the original. A count of one on an axis introduces no additional copies along that axis. Use one positive pitch in millimeters for both axes or supply a pair of pitches.
 
   **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. Alignment and reversal can be set independently for the two axes.
