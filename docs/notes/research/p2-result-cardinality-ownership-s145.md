@@ -959,3 +959,58 @@ consumer-specific pattern expansion is an active priority.
 ### Final focused candidate evidence (2026-12-13)
 
 PR #1027, commit `564e7007a6ed16dd4f9c2a324d86cfec2cbf7a47`: run 49158645668 passed 8/8 focused SolidCraft cases in 33.6 s. The additional case verifies two independent complete-set producers with equal-sized members, distinct observed producer feature identities, separate count edits and save/reopen. Source run 49158425327 passed 1878 unit tests (+28), 479 integration tests and 7 architecture tests. The candidate remains draft; these are focused checks, not full acceptance. The stable-member-name and dynamic Move failures in #1026 remain open architecture boundaries.
+
+
+## 17. P3c independent feasibility: fixed participants and changing material results
+
+Research PR #1026, commit `148b8e0422480b9e5eb6c03e6e93ebaf984d7f31`,
+focused run 49159348712: four cases passed (34.6 s). No product
+implementation, public participant syntax or new numbered step is
+included.
+
+| Direct pinned-engine observation | Result |
+| --- | --- |
+| Explicit participants A and B; all three bodies intersect separate profiles | A fully consumed, B cut to 210 mm³, C unchanged at 250 mm³ |
+| Implicit participation, same geometry | A consumed, B and C each cut to 210 mm³ |
+| Mixed split/consume | A splits into two closed 100 mm³ bodies, B is consumed, intersecting sentinel remains 250 mm³ |
+| Complete consumption | Both selected bodies disappear, intersecting sentinel remains 250 mm³ |
+
+The initial response lists were checked against actual independent
+measurement: created, changed and removed bodies match the selected
+effects; the unrelated sentinel is neither changed nor consumed.
+All four cases use the same saved cut-depth edits 10→5→10→2→10,
+analytic bounds and volumes, and reopening at every edit. At partial
+depth the earlier selected bodies are present again; at full depth
+they split or disappear. The feature identity remains stable.
+The initial all-consumed material result is valid and empty, not
+an absent or invalid producer reference.
+
+### Consequences for the subsequent material contract review
+
+- Distinguish *selection* (explicit authored receiver roots), *effect*
+  (changed, retained, created, removed bodies) and *result* (the
+  complete live result of that operation). An intersecting unrelated
+  root must never become an implicit receiver in CBPF.
+- Keep fixed participant replay distinct from editable membership:
+  these experiments use the same two independent input roots at the
+  cut's timeline position. They do not prove that a body list obtained
+  from an earlier count-driven pattern follows membership changes.
+  The failed dynamic Move is a counterexample to that assumption.
+- Permit an empty material result in the reviewed result contract,
+  while a subsequent operation requiring nonempty live operands
+  must reject it explicitly. A missing result and a valid empty
+  result must remain distinguishable.
+- A split can change result cardinality without creating an authored
+  independent root. New handles belong to the result's owner. A
+  consumed result can reappear when saved inputs change; do not
+  treat generated names or a prior execution's handles as persistent
+  authored references.
+- Before a generic participant operation is introduced, review
+  result lifetime/transfer semantics, effect completeness and
+  provenance of split members. The complete-set repeat candidate
+  keeps its narrower exclusive producer contract and remains draft.
+  No dynamic Move workaround or material API has been introduced.
+
+These results supplement, rather than replace, the retained failing
+persistent-name and dynamic Move probes. They establish the next
+architectural evidence, not full acceptance of the research branch.
