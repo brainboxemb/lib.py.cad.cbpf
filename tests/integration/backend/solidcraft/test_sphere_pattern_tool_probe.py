@@ -87,7 +87,10 @@ def test_sphere_pattern_grid(
                 x = x0 + i * values["pitch_x_mm"]
                 y = y0 + j * values["pitch_y_mm"]
                 for offset, rise in (
-                    (0, radius),
+                    # Do not query the singular spherical pole; the bounds
+                    # and volume independently check the full hemisphere.
+                    (-0.6 * radius, 0.8 * radius),
+                    (0.3 * radius, math.sqrt(0.91) * radius),
                     (0.6 * radius, 0.8 * radius),
                     (radius + 1, 0),
                 ):
