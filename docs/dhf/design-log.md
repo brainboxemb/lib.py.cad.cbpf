@@ -1,3 +1,16 @@
+# Step0160 — Symbolically moved cylinder join repeat (Draft)
+
+[Change 0428](changes/0428-symbolic-cylinder-repeat.md), #475.
+S159 permanent and immutable archive verified. Preserve the existing
+singular immediate applied source selection and neutral move chain;
+apply the original cylinder on its receiver using the composed
+parameter expressions. Reuse the ownership preflight and exact feature
+binding. Default XY start alignment only; no reversal, omission,
+independent tool, ordinary symbolic patterned Boolean tool or grouped
+selection. Pinned SCPF bd9f4a4749c72be115eec78637ebf75667770cb1 does not
+establish this exact contract. Existing joins and cuts remain unchanged.
+Source, measured geometry, full Ready, permanent and archive pending.
+
 # Step0159 — Ordinary attached extrusion pattern tool (Accepted)
 
 [Change 0427](changes/0427-attached-pattern-tool.md), #483.
