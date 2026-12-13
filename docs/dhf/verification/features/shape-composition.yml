@@ -124,3 +124,22 @@ verifications:
     method: Join an ordinary annular grid to a rounded shell, then cut front ports and edit grid, wall and height.
     criteria:
       - The exact authored Boolean and sketch owner remain intact; independent volume, post and port stations match throughout saved edits.
+  - id: VER-SHAPE-SYMBOLIC-CYLINDER-PLAN
+    verifies: [SPEC-SHAPE-SYMBOLIC-CYLINDER-REPEAT, BKS-SC-SHAPE-SYMBOLIC-CYLINDER-REPEAT]
+    owner: unit.backend
+    method: Plan a singular immediate moved-cylinder join repeat with signed axes, one or several moves, and independent or unsupported source uses.
+    criteria:
+      - Original intent is unchanged; exactly one receiver-bound cylinder preserves the coordinate expression and seed identity.
+      - Shared chain nodes, unsupported source selection and copies are refused before CAD; linked occurrences and unrelated ordinary joins retain existing behavior.
+  - id: VER-SHAPE-SYMBOLIC-CYLINDER-GEOMETRY
+    verifies: [SPEC-SHAPE-SYMBOLIC-CYLINDER-REPEAT, BKS-SC-SHAPE-SYMBOLIC-CYLINDER-REPEAT]
+    owner: integration.backend.solidcraft
+    method: Execute neutral moved-cylinder grids along both signed Z axes and measure saved count, pitch, plate and cylinder edits.
+    criteria:
+      - One closed receiver and one observed cylinder feature followed by its repeat; independent bounds, volume and surface stations agree throughout count growth, shrink and reopening.
+  - id: VER-SHAPE-SYMBOLIC-CYLINDER-PUBLIC
+    verifies: [SPEC-SHAPE-SYMBOLIC-CYLINDER-REPEAT, BKS-SC-SHAPE-SYMBOLIC-CYLINDER-REPEAT]
+    owner: integration.forge
+    method: Generate a component with successive public spacer patterns and six later through bores; edit PCB length and spacer height and reopen.
+    criteria:
+      - Preserve one component-owned receiver and distinct applied pattern sources; measured volume, bounds, station tops and bore walls agree after edits and reopening.
