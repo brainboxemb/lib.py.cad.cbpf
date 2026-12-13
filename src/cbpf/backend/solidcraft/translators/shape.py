@@ -1,6 +1,6 @@
 """Plan ordered solid Booleans and body moves without executing CAD."""
 
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, is_dataclass, replace
 from typing import Any
 
 from cbpf.backend.core.references import local_owner_orientation
@@ -146,6 +146,7 @@ class ShapeTranslator:
     ) -> tuple[list[PlannedCommand], tuple[int, ...]]:
         """Return ordered commands and the final result index of each root."""
         self.validate_sheet_scope(model, owner=owner)
+        self.validate_pattern_tool_uses(model)
         commands: list[PlannedCommand] = []
         roots: list[int] = []
         if model.configuration is not None and model.configuration.switches:
@@ -274,6 +275,61 @@ class ShapeTranslator:
             _component_presentation(commands, roots, owner)
         return commands, tuple(roots)
 
+    def validate_pattern_tool_uses(self, model: ModelIR) -> None:
+        """Reject independent uses of an ordinary patterned Boolean tool."""
+        paths: dict[int, int] = {}
+        candidates: dict[int, tuple[ShapeIR, ShapeIR]] = {}
+
+        def visit(node: ShapeIR) -> None:
+            key = id(node)
+            if paths.get(key, 0) >= 2:
+                return
+            paths[key] = paths.get(key, 0) + 1
+            geometry = node.geometry
+            if isinstance(geometry, BooleanIR):
+                pattern = geometry.right.geometry
+                if isinstance(pattern, BodyPatternIR) and not pattern.has_feature_source:
+                    candidates[key] = (geometry.right, pattern.source)
+            for dependency in material_dependencies(node):
+                visit(dependency)
+
+        def roots(objects: tuple[object, ...]) -> None:
+            for obj in objects:
+                if isinstance(obj, ShapeIR):
+                    visit(obj)
+                elif isinstance(obj, ComponentIR):
+                    roots(obj.objects)
+
+        roots(model.objects)
+        if not candidates:
+            return
+        incoming: dict[int, int] = {}
+        seen: set[int] = set()
+
+        def references(value: object) -> None:
+            key = id(value)
+            if isinstance(value, ShapeIR):
+                incoming[key] = incoming.get(key, 0) + 1
+            if key in seen:
+                return
+            seen.add(key)
+            if isinstance(value, tuple):
+                for item in value:
+                    references(item)
+            elif is_dataclass(value) and not isinstance(value, type):
+                for item in fields(value):
+                    references(getattr(value, item.name))
+
+        references(model)
+        for key, operands in candidates.items():
+            if paths[key] != 1 or any(
+                paths.get(id(node)) != 1 or incoming.get(id(node)) != 1
+                for node in operands
+            ):
+                raise _copy_error(
+                    "A patterned Boolean tool and its seed require exclusive authored use."
+                )
+
     def validate_copy_groups(self, groups: list[ModelIR]) -> None:
         """Reject shared copy dependencies across separately executed groups."""
         seen: set[int] = set()
@@ -391,6 +447,20 @@ class ShapeTranslator:
     ) -> int:
         """Schedule native copies immediately after their exact source exists."""
         key = id(shape)
+        geometry = shape.geometry
+        if (
+            isinstance(geometry, BooleanIR)
+            and isinstance(geometry.right.geometry, BodyPatternIR)
+            and not geometry.right.geometry.has_feature_source
+            and (
+                key in copies.pattern_sources
+                or key in copies.switches
+                or shape.feature_name is not None
+            )
+        ):
+            raise _copy_error(
+                "A patterned tool Boolean is not a single selectable feature."
+            )
         tracked = key in copies.dependencies or isinstance(shape.geometry, BodyCopyIR)
         if tracked and parent != (0, 0, 0):
             raise _copy_error(
@@ -743,13 +813,16 @@ class _PlanContext:
         target: int,
         *,
         center: ScalarXYZ | None = None,
+        pattern_source: bool = False,
     ) -> int:
         primitive = shape.primitive_geometry()
         translator = self.translator._primitive_translator(primitive)
         position = _primitive_position(shape, parent) if center is None else center
         return self.emit(
             PlannedCommand(
-                translator.translate(primitive, position, operation, None), target
+                translator.translate(primitive, position, operation, None),
+                target,
+                pattern_source=pattern_source,
             )
         )
 
