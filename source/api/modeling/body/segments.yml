@@ -3,7 +3,7 @@ name: segments
 form: property
 summary: Read the names and references of original profile segments.
 description: |
-  Read an ordered, read-only collection of the named segments in the body's original contour. Use body.segments.names to list the names, or body.segments["name"] to obtain a segment reference for an edge selector.
+  Read an ordered, read-only collection of the named segments in the body's original contour. Use body.segments.names to list the names, or body.segments["name"] to obtain a segment reference for an edge selector or for Draft on a supported direct contour extrusion.
 
   The collection describes the original contour, not the current SolidCraft edge list. A segment can remain listed even if its corresponding edge was removed by a later operation. Such an edge may no longer be selectable.
 usage:
