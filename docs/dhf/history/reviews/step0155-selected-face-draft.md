@@ -31,7 +31,7 @@ has taper but no selected-face Draft method.
 | Published evidence | 54febd82879b587cde1b2f1b673eb68931b12a00 |
 | Immutable snapshot | snapshot/step0155, 719e993bf06b50774667be893ee8f46449a2bc4e |
 | Exact tested/accepted/snapshot tree | 509ed221f80b6628a5e19103e3f66f7e92ab74d1 |
-| Independent Extended | 49082155076 requested; completion independent |
+| Independent Extended | 49082155076 passed (4 tests, 82.5 s) |
 
 Independent geometry checks cover the selected faces, closed analytic
 volume, neutral section, unchanged planes, exact body identity,
