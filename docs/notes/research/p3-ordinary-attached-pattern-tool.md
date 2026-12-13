@@ -128,3 +128,18 @@ Backend geometry (neutral IR) and public syntax:
 Complete source and measured geometry checks, executable public
 examples, specs, API/CHANGELOG, full Ready, permanent DEV and
 immutable archive before the next dependent implementation.
+
+## Implementation review detail
+
+Do not infer a single profile from `len(entities) == 2`. The first
+annular witness uses two explicitly concentric circles with literal
+center and strictly ordered positive diameters; the other witness
+uses one rectangle. Restrict any first-slice eligibility check to the
+actual authored supported profiles, rather than adding a generic region
+classifier. Existing extrusion translation owns direction and distance
+expression rendering and existing response validation owns result
+cardinality. Preserve parameterized positive height and exact face
+binding. Reject symmetric/negative or interval extent and unsupported
+sketch construction/selection in this slice. Later symbolic annular
+profile edits or broader region support require their own measured
+evidence; do not silently evaluate coordinates into fixed values.
