@@ -76,3 +76,17 @@ S158 ordinary Boolean lowering still deliberately rejects non-default
 alignment/reversal. This evidence supports a separate scope review;
 ordinary body-pattern suppression remains prohibited by neutral IR.
 No accepted tests or product source changed in this research.
+
+## Attached annulus and later front ports (2026-12-13)
+
+Focused run 49093928720 at 397c25eb5cefd7368d1bdc8a11b0f107fa6feca8
+passed the public explicit applied-pattern witness. The rounded shell
+has annular posts on the exact inner-bottom face and the three actual
+Pi front-port rectangles on the resulting outer-front face. Join and
+cut target the same Tray, with no independent tool Combine. Independent
+volume, bore/floor/post top, three open front-wall stations and intact
+front wall were verified initially and after count, pitch, wall and
+height edits, saved reopen and restoration. This extends the #995
+applied-route evidence to a later face operation across count changes.
+S159 ordinary attached-pattern operand remains a separate proposed
+implementation; no product or catalog change is claimed.
