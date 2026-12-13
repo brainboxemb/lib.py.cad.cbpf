@@ -3,6 +3,7 @@
 from collections.abc import Callable
 
 from cbpf.backend.solidcraft.commands import CombineCommand, MoveCommand
+from cbpf.backend.solidcraft.commands.draft import DraftCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
@@ -27,6 +28,7 @@ from cbpf.ir.shape import (
     CounterboreIR,
     CountersinkIR,
     Depth,
+    DraftIR,
     EdgeModifierIR,
     Face,
     HoleIR,
@@ -42,7 +44,7 @@ from cbpf.shared.geometry.rotation import Matrix4
 
 def plan_modifier(
     shape: ShapeIR,
-    geometry: PlasticIR | HoleIR | ShellIR | EdgeModifierIR,
+    geometry: PlasticIR | HoleIR | ShellIR | DraftIR | EdgeModifierIR,
     position: tuple[float, float, float],
     context: PlanContext,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
@@ -86,6 +88,22 @@ def plan_modifier(
                 source,
                 expected_name=shape.name,
                 hole_face=geometry.face,
+            )
+        )
+    if isinstance(geometry, DraftIR):
+        if position != (0, 0, 0):
+            raise planning_error("Draft requires an unshifted receiver operation.")
+        source = context.realize(geometry.source, position)
+        return context.emit(
+            PlannedCommand(
+                DraftCommand(
+                    native_scalar(geometry.angle_deg, "deg"),
+                    tuple(Face(geometry.source, face) for face in geometry.faces),
+                    geometry.neutral_plane,
+                    geometry.pull,
+                ),
+                source,
+                expected_name=shape.name,
             )
         )
     if isinstance(geometry, ShellIR):

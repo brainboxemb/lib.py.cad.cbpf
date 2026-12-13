@@ -73,6 +73,7 @@ from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Edges, Faces, Plane, Vector
 from cbpf.shared.geometry.faces import CARDINAL_FACES
 from cbpf.shared.geometry.frame import XYZ, Frame, add, dot, scale, sub
+from cbpf.shared.geometry.plane import standard_frame
 from cbpf.shared.geometry.rotation import rotation_matrix
 
 __all__ = [
@@ -89,6 +90,7 @@ __all__ = [
     "CounterboreIR",
     "CountersinkIR",
     "Depth",
+    "DraftIR",
     "EdgeModifierIR",
     "ShellIR",
     "Face",
@@ -131,6 +133,7 @@ class ShapeIR:
         | BodyPatternIR
         | EdgeModifierIR
         | ShellIR
+        | DraftIR
         | HoleIR
         | PlasticIR
         | BodyRotateIR
@@ -171,6 +174,7 @@ class ShapeIR:
                 BodyPatternIR,
                 EdgeModifierIR,
                 ShellIR,
+                DraftIR,
                 HoleIR,
                 PlasticIR,
                 BodyRotateIR,
@@ -237,6 +241,7 @@ class ShapeIR:
                     BodyPatternIR,
                     EdgeModifierIR,
                     ShellIR,
+                    DraftIR,
                     HoleIR,
                     PlasticIR,
                     BodyRotateIR,
@@ -418,6 +423,7 @@ class ShapeIR:
                 BodyPatternIR,
                 EdgeModifierIR,
                 ShellIR,
+                DraftIR,
                 HoleIR,
                 PlasticIR,
                 BodyRotateIR,
@@ -532,6 +538,7 @@ class ShapeIR:
                     BodyPatternIR,
                     EdgeModifierIR,
                     ShellIR,
+                    DraftIR,
                     HoleIR,
                     PlasticIR,
                     BodyRotateIR,
@@ -591,6 +598,7 @@ class ShapeIR:
                 BodyPatternIR,
                 EdgeModifierIR,
                 ShellIR,
+                DraftIR,
                 HoleIR,
                 PlasticIR,
                 BodyRotateIR,
@@ -749,6 +757,7 @@ class BodyMoveIR(SourceOperationIR):
                     BodyPatternIR,
                     EdgeModifierIR,
                     ShellIR,
+                    DraftIR,
                     HoleIR,
                     PlasticIR,
                     BodyRotateIR,
@@ -1417,6 +1426,7 @@ class AttachmentIR:
                     BodyPatternIR,
                     EdgeModifierIR,
                     ShellIR,
+                    DraftIR,
                     BodyMoveIR,
                     BodyRenameIR,
                     BodyCopyIR,
@@ -1676,6 +1686,84 @@ class ShellIR(SourceOperationIR):
             "thickness": dimension_dict(self.thickness),
             "open": [face.value for face in self.open_faces],
         }
+
+
+@dataclass(frozen=True)
+class DraftIR(SourceOperationIR):
+    """Tilt selected planar faces about an authored neutral plane."""
+
+    source: ShapeIR
+    angle_deg: ScalarValue = field(metadata={"unit_role": "deg"})
+    faces: tuple[Faces, ...]
+    neutral_plane: Plane | ConstructionPlaneIR
+    pull: XYZ | None = None
+
+    def __post_init__(self) -> None:
+        """Validate authored selection, signed angle and direction."""
+        if (
+            not isinstance(self.source, ShapeIR)
+            or not isinstance(self.faces, tuple)
+            or not self.faces
+            or not all(isinstance(face, Faces) and face in CARDINAL_FACES for face in self.faces)
+            or len(set(self.faces)) != len(self.faces)
+        ):
+            raise ForgeError(
+                "INVALID_DRAFT",
+                "Expected distinct cardinal faces on one shape.",
+                "model_definition",
+            )
+        angle = self.angle_deg
+        value = coordinate(
+            scalar_value(angle) if isinstance(angle, ScalarIR) else angle, "angle_deg"
+        )
+        if not 0 < abs(value) < 90:
+            raise ForgeError(
+                "INVALID_DRAFT",
+                "Draft angle must be nonzero and between -90 and 90 degrees.",
+                "model_definition",
+            )
+        if not isinstance(angle, ScalarIR):
+            object.__setattr__(self, "angle_deg", value)
+        plane = self.neutral_plane
+        if not isinstance(plane, (Plane, ConstructionPlaneIR)) or (
+            isinstance(plane, ConstructionPlaneIR) and plane.rotations
+        ):
+            raise ForgeError(
+                "INVALID_DRAFT",
+                "Expected a standard or translated standard neutral plane.",
+                "model_definition",
+            )
+        normal = standard_frame(plane if isinstance(plane, Plane) else plane.base).z
+        if self.pull is not None:
+            if (
+                not isinstance(self.pull, tuple)
+                or len(self.pull) != 3
+                or not all(type(v) in (float, int) and math.isfinite(v) for v in self.pull)
+                or not math.isclose(math.hypot(*self.pull), 1.0, abs_tol=1e-12)
+                or not math.isclose(abs(dot(normal, self.pull)), 1.0, abs_tol=1e-12)
+            ):
+                raise ForgeError(
+                    "INVALID_DRAFT",
+                    "Pull must be parallel or opposite to the neutral plane normal.",
+                    "model_definition",
+                )
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the authored operation and no transient face identities."""
+        result: dict[str, object] = {
+            "type": "draft",
+            "source": self.source.to_dict(),
+            "angle_deg": dimension_dict(self.angle_deg),
+            "faces": [face.value for face in self.faces],
+            "neutral_plane": (
+                self.neutral_plane.value
+                if isinstance(self.neutral_plane, Plane)
+                else self.neutral_plane.to_dict()
+            ),
+        }
+        if self.pull is not None:
+            result["pull"] = list(self.pull)
+        return result
 
 
 def body_label(name: str | None) -> str | None:

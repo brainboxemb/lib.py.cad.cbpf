@@ -48,6 +48,7 @@ from cbpf.ir.shape import (
     BodyPatternIR,
     BodyRenameIR,
     BooleanIR,
+    DraftIR,
     EdgeModifierIR,
     Face,
     FeatureMirrorIR,
@@ -754,6 +755,59 @@ class Shape:
         return self._edge_modifier(
             "chamfer", distance, edges, distance2, flip, tangent_chain, name
         )
+
+    def draft(
+        self,
+        angle_deg: Scalar,
+        *,
+        faces: Faces | list[Faces] | tuple[Faces, ...],
+        neutral_plane: Plane | ConstructionPlane,
+        pull: Axis | Vector | None = None,
+    ) -> Shape:
+        """Tilt selected planar faces about a neutral plane.
+
+        Args:
+            angle_deg: Signed nonzero draft angle in degrees.
+            faces: Distinct cardinal faces of the current body.
+            neutral_plane: Standard or translated plane retaining its section.
+            pull: Direction parallel or opposite to the plane normal.
+                Defaults to the plane normal.
+
+        Returns:
+            The same body history with the Draft operation.
+        """
+        require_owned(self)
+        if isinstance(faces, Faces):
+            selection = (faces,)
+        elif isinstance(faces, (tuple, list)):
+            selection = tuple(faces)
+        else:
+            raise ForgeError(
+                "INVALID_DRAFT", "Expected cardinal Faces.", "model_definition"
+            )
+        if pull is not None and not isinstance(pull, (Axis, Vector)):
+            raise ForgeError(
+                "INVALID_DRAFT", "Expected Axis or Vector pull.", "model_definition"
+            )
+        support = (
+            plane_intent(neutral_plane)
+            if isinstance(neutral_plane, ConstructionPlane)
+            else neutral_plane
+        )
+        result = Shape(
+            ShapeIR(
+                DraftIR(
+                    self._intent,
+                    dimension_value(angle_deg),
+                    selection,
+                    support,
+                    None if pull is None else pull.unit_vector(),
+                ),
+                name=self.name,
+            )
+        )
+        register(result, self)
+        return result
 
     def shell(
         self,
