@@ -92,7 +92,11 @@ def symbolic_cylinder_join_chain(pattern: BodyPatternIR) -> tuple[ShapeIR, ...] 
     applied = pattern.source.geometry
     if not isinstance(applied, BooleanIR) or applied.operation != "join":
         return None
-    node = applied.right
+    return moved_cylinder_chain(applied.right)
+
+
+def moved_cylinder_chain(node: ShapeIR) -> tuple[ShapeIR, ...] | None:
+    """Recognize an unannotated relative move chain ending in a cylinder."""
     if not isinstance(node.geometry, BodyMoveIR):
         return None
     chain = []
