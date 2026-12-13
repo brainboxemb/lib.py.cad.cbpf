@@ -199,9 +199,7 @@ def test_symbolic_pattern_scope(fault):
     assert caught.value.phase == "backend_translation"
 
 
-@pytest.mark.verifies(
-    "VER-SHAPE-PATTERN-GRID-PLAN", id="TEST-SHAPE-PATTERN-GRID-PLAN"
-)
+@pytest.mark.verifies("VER-SHAPE-PATTERN-GRID-PLAN", id="TEST-SHAPE-PATTERN-GRID-PLAN")
 @pytest.mark.parametrize("operation", ["join", "cut"])
 @pytest.mark.parametrize("moved", [False, True])
 @pytest.mark.parametrize(
