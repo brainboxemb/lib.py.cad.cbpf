@@ -1,4 +1,4 @@
-# Step0161 — Ordinary symbolically moved cylinder pattern tool (Draft)
+# Step0161 — Ordinary symbolically moved cylinder pattern tool (Accepted)
 
 [Change 0429](changes/0429-symbolic-pattern-tool.md), #483.
 S160 permanent, Extended and exact archive verified. Reuse its structural
@@ -7,7 +7,9 @@ ownership and feature binding. Keep exact authored Boolean and pattern,
 default XY start grid, join or cut, no reversal or omission. Pinned SCPF
 bd9f4a4749c72be115eec78637ebf75667770cb1 does not establish this ordinary
 patterned operand contract. No signature, neutral IR, runtime or production
-changes. Source, measured geometry, full Ready, permanent and archive pending.
+changes. Full Ready 49151328672 and permanent 49151924837 passed;
+immutable snapshot 4c3f37f4075fdd241a2285955d31d63e252ea568 matches the
+accepted tree. [S161 review](history/reviews/step0161-symbolic-pattern-tool.md).
 
 # Step0160 — Symbolically moved cylinder join repeat (Accepted)
 

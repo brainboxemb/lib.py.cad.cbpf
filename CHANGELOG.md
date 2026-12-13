@@ -75,7 +75,7 @@ and API of the step in which they appear.
   size remain editable, including count one. Connected join or one
   remaining cut solid; independently reused tools and selecting the
   composite as one feature remain unsupported. Existing models need no
-  changes. Candidate evidence pending acceptance.
+  changes. Full primary acceptance and exact immutable snapshot verified.
 
 ## [Step 0160] - 2026-12-13
 
