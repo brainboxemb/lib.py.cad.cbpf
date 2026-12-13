@@ -1,4 +1,22 @@
-# Step0157 — Repeat applied Draft tools (Draft)
+# Step0158 — Ordinary patterned cylinder as a Boolean tool (Draft)
+
+[Change 0426](changes/0426-ordinary-pattern-tool.md), #483.
+S157 permanent, immutable archive and Extended verified.
+
+Preserve ordinary authored pattern and Boolean operands; internally apply
+one exclusive direct cylinder seed and the exact rectangular feature repeat
+on one receiver. No new public signature or neutral contract structures,
+no fixed tool-name list, no independent tool body creation. Restrict
+new support to default alignment, reversal and omission; no separate
+selection of the composite Boolean as one feature. Candidate-specific
+authored identity preflight across material roots and component owners.
+Existing terminal body patterns and explicit applied patterns unchanged.
+Pinned production SCPF bd9f4a4749c72be115eec78637ebf75667770cb1 does
+not establish this ordinary pattern-tool behavior. No production changes.
+Attached sketch extrusion and arbitrary tool sets remain deferred.
+Full source, measured geometry, Ready, permanent and archive required.
+
+# Step0157 — Repeat applied Draft tools (Accepted)
 
 [Change 0425](changes/0425-drafted-tool-repeat.md), #999.
 S156 permanent, Extended and exact immutable snapshot verified.
@@ -10,8 +28,9 @@ preserve receiver ancestry and consumed-tool response validation.
 No neutral or public signature changes, no arbitrary Combine
 permission. Pinned SCPF bd9f4a4749c72be115eec78637ebf75667770cb1
 has no selected-face Draft; existing behavior and production code
-remain unchanged. Full source and independent geometry checks,
-Ready, permanent and archive required.
+remain unchanged. Full Ready 49089236127 and permanent primary
+49089796261 passed; exact snapshot 7cde17ecd24600ff372ee3808ff864babefd1994
+verified. [S157 review](history/reviews/step0157-drafted-tool-repeat.md).
 
 # Step0156 — Draft from named profile segments (Accepted)
 

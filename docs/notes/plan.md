@@ -28,7 +28,7 @@ belongs to the separate Remote workstream. #989 / draft #992 tracks
 the unresolved Boss support query; measured classification is not a
 replacement for strict boundary rejection without review.
 
-## Active modeling priority — selected-face Draft
+## Completed modeling priority — selected-face Draft
 
 Maintainer direction 2026-12-12: resume the general modeling program at
 S154 (#997, Change 0422); park the specific Star Knob cut/fillet group
@@ -42,16 +42,38 @@ composition scope before implementation. Preserve #990 tapered extrusion
 research separately; it is not selected-face Draft. #989 Boss Desktop
 and #975 remain independent. No catalog migration is a library gate.
 
-## Active candidate — S157 repeat applied Draft tools
+## Current status — S157 accepted (2026-12-13)
 
-Change 0425 and #999: preserve the existing public source selection,
-admit the exact consuming Combine of an immediate drafted join in a
-linear row, and mirror a drafted cut with its own immediate row in YZ.
-#1007 and #1008 verify SolidCraft feasibility, including count-one
-initial and saved states, angle and pitch edits. S156 accepted and
-archived. No ordinary Shape-pattern Boolean or catalog change.
+S157 (#1010, Change 0425) is accepted on DEV at `f4afab58`.
+Permanent primary 49089796261 published `ce63312a`; immutable
+`snapshot/step0157` at `7cde17ec` matches the exact tested source tree.
+1759 unit, 479 integration, 539 tooling, 709 SolidCraft cases, all
+required checks passed. Independent Extended 49090308617 is separate.
+[Review](../dhf/history/reviews/step0157-drafted-tool-repeat.md).
+Immediate drafted join rows and exact cut-plus-row YZ mirror are
+accepted through measured count/pitch/angle edits and saved reopening.
+The actual component-local two-/four-face Path2D profile witnesses
+also passed. Full catalog assembly adoption remains independent; no
+consumer or production SCPF changes.
 
-## Current status — S156 accepted (2026-12-13)
+## Active candidate — S158 ordinary patterned Boolean tools
+
+Return to P3 / #483 after the accepted Draft work. S158
+(Change 0426, implementation candidate): one unshared direct cylinder seed
+and ordinary rectangular pattern used as the right-hand join/cut
+operand. Preserve the authored Boolean and pattern IR. Reuse the
+receiver-bound material operation and existing feature-pattern
+binding. Other independent tool sets remain terminal. The
+[implementation design](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/issue/947-solidcraft-capability-matrix/docs/notes/research/p3-ordinary-pattern-boolean-implementation.md)
+records the ownership preflight, exact source and geometry tests,
+limitations and next attached annular extrusion scope. #995 proves
+the dynamic applied route and disproves a static Combine list;
+#1011 runs 49090012683 and 49090194297 additionally establish
+overlapping cylinder stations and an unchanged original cut with
+later intersecting stations. Maintainer continuation after the concrete proposal interpreted as approval
+for this bounded change. Full source and geometry evidence pending.
+
+## S156 accepted (2026-12-13)
 
 S156 (#1006, Change 0424) is accepted on DEV at `95e11a46`.
 Permanent primary 49087586010 published `5d90b176`; immutable
@@ -64,8 +86,7 @@ mixed distinct selection, is accepted. #1008 run 49088152564 verifies
 both actual parameter-dependent Path2D profiles standalone and in a
 component, and the direct SolidCraft consuming Combine repeat/mirror
 cases with initial count one and three, angle/count/pitch edits and
-reopen. The proposed next bounded composition step is S157 / Change
-0425. The research branches are not part of the accepted product.
+reopen. S157 / Change 0425 follows. The research branches are not part of the accepted product.
 
 ## S155 accepted (2026-12-13)
 

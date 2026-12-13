@@ -6,6 +6,7 @@ from dataclasses import replace
 from cbpf.backend.solidcraft.commands import CombineCommand
 from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
 from cbpf.backend.solidcraft.translators.loft import translate_loft
+from cbpf.backend.solidcraft.translators.patterns import emit_pattern
 from cbpf.backend.solidcraft.translators.plan import (
     PlanContext,
     PlannedCommand,
@@ -49,6 +50,11 @@ def plan_boolean(
 ) -> int:
     """Preserve direct applied features and exact composite tool dependencies."""
     right_geometry = geometry.right.geometry
+    if (
+        isinstance(right_geometry, BodyPatternIR)
+        and not right_geometry.has_feature_source
+    ):
+        return _plan_pattern_tool(shape, geometry, right_geometry, position, context)
     if geometry.operation == "cut" and context.is_direct_pattern_source(shape):
         tool = geometry.right
         while isinstance(tool.geometry, BodyMoveIR):
@@ -212,6 +218,45 @@ def plan_boolean(
         return _apply(geometry.left, position, "join", right, context)
     left = context.realize(geometry.left, position)
     return _apply(geometry.right, position, geometry.operation, left, context)
+
+
+def _plan_pattern_tool(
+    shape: ShapeIR,
+    boolean: BooleanIR,
+    pattern: BodyPatternIR,
+    position: tuple[float, float, float],
+    context: PlanContext,
+) -> int:
+    """Apply one ordinary cylinder seed and repeat its observed material feature."""
+    seed = pattern.source
+    if (
+        boolean.operation not in {"join", "cut"}
+        or position != (0, 0, 0)
+        or boolean.right.position != (0, 0, 0)
+        or shape.feature_name is not None
+        or pattern.kind != "rectangular"
+        or pattern.alignment != ("start", "start")
+        or pattern.reversed != (False, False)
+        or pattern.suppress
+        or not isinstance(seed.geometry, CylinderIR)
+        or any(
+            node.name is not None
+            or node.feature_name is not None
+            or node.operation_name is not None
+            or node.material is not None
+            or node.appearance is not None
+            or context.is_copy_dependency(node)
+            for node in (boolean.right, seed)
+        )
+    ):
+        raise planning_error(
+            "Body pattern results are terminal outside the supported cylinder tool."
+        )
+    target = context.realize(boolean.left, position)
+    index = context.apply_primitive(
+        seed, position, boolean.operation, target, pattern_source=True
+    )
+    return emit_pattern(pattern, index, (index,), context)
 
 
 def _apply(
