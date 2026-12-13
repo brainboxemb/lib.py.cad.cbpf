@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Nested assembly placement – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/assembly_alignment/model.py
 from cbpf import Anchor, Assembly, Box, Component with Assembly(&#34;Fixture&#34;) as model: with Assembly(&#34;BaseGroup&#34;) as group: with Component(&#34;Base&#34;): Box(60, 40, 10) with Component(&#34;Top&#34;) as top: Box(20, 10, 6) base = group.child(&#34;Base&#34;) top.on(base.datum(Anchor.TOP), x=8, y=4) linked = top.copy(name=&#34;Lower&#34;) linked.align(base.datum(Anchor.BOTTOM), linked.datum(Anchor.TOP)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
@@ -18,8 +18,8 @@ Expected model setup (IR) { &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#3
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1200 Min: [-2,-1,5]
 Max: [18,9,11] Body1 (Fixture:1/Top:2) true 1200 Min: [-2,-1,-11]
 Max: [18,9,-5] Box true 24000 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 18, 9, 11 ], &#34;minimum&#34;: [ -2, -1, 5 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 18, 9, -5 ], &#34;minimum&#34;: [ -2, -1, -11 ], &#34;name&#34;: &#34;Body1 (Fixture:1/Top:2)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;be0f4508-2525-4912-9329-3540f0f35dbe&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0154 · passed
-Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 18, 9, 11 ], &#34;minimum&#34;: [ -2, -1, 5 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 18, 9, -5 ], &#34;minimum&#34;: [ -2, -1, -11 ], &#34;name&#34;: &#34;Body1 (Fixture:1/Top:2)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;2e2c4e18-b450-49d9-9cc5-7a4cf91b06be&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0158 · passed
+Source revision: 16d17cc912e866c6bb8ee4b6a348e49913f88024
 Related record Overview API Reference align Align two parallel occurrence datum planes without a joint.
 component.align(target, child)
 Translate the receiving occurrence along the target datum&#39;s normal until the two parallel datum planes coincide. Its orientation and coordinates within the plane remain unchanged. The child datum must belong to the receiving occurrence; the target must belong to another occurrence in the same active owner. A named nested assembly can expose a member datum using child().datum(). This changes placement only; it creates no material union or mechanical joint. **Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported. Parameters target · OccurrenceDatum Datum on another root in the current owner. child · OccurrenceDatum Exact datum belonging to the receiver. Full API Reference
@@ -166,6 +166,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Cylinder Z
+            
+          
+            
+          
             
           
             
@@ -450,6 +454,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               SlotCenterToCenter2D cut in plate
+            
+          
+            
+          
             
           
             
@@ -989,6 +997,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               Reusable angled sketch support
             
           
@@ -1176,6 +1188,14 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
+            
+          
+            
+              Selected side draft
+            
+          
+            
+              Inclined profile flank Draft
             
           
             
@@ -1609,6 +1629,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               Face hole
             
           
@@ -1878,6 +1902,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Independent rounded contours
+            
+          
+            
+          
             
           
             
@@ -2313,6 +2341,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               Post-construction length
             
           
@@ -2542,6 +2574,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Component profile and explicit compensated width
+            
+          
+            
+          
             
           
             
@@ -3001,6 +3037,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               Move a box
             
           
@@ -3204,6 +3244,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Top attachment of an oriented cylinder
+            
+          
+            
+          
             
           
             
@@ -3699,6 +3743,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               Optional cut
             
           
@@ -3827,6 +3875,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
         
       
         
+          
+            
+          
+            
           
             
           
@@ -4451,6 +4503,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               Technical plate drawing
             
           
@@ -4530,23 +4586,6 @@ No explicit example-to-verification evidence link in this projection." /><link r
     
   
     
-      
-      
-        
-          
-        
-      
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
   
     
       
@@ -4568,150 +4607,127 @@ No explicit example-to-verification evidence link in this projection." /><link r
     
   
     
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-  
-    
-    
       
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
       
         
           
         
       
     
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  
+    
+    
       
-        
-          
-        
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -4757,6 +4773,48 @@ No explicit example-to-verification evidence link in this projection." /><link r
       
     
       
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+          
+        
+      
+    
+      
+        
+          
+        
+      
+    
+      
         
           
         
@@ -4800,6 +4858,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
         
           
         
+      
+    
       
     
       
@@ -5218,7 +5278,7 @@ with Assembly(&#34;Fixture&#34;) as model:
       &#34;volume_mm3&#34;: 24000
     }
   ],
-  &#34;execution_id&#34;: &#34;be0f4508-2525-4912-9329-3540f0f35dbe&#34;,
+  &#34;execution_id&#34;: &#34;2e2c4e18-b450-49d9-9cc5-7a4cf91b06be&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5228,8 +5288,8 @@ with Assembly(&#34;Fixture&#34;) as model:
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0154 · passed
-  Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c
+  step0158 · passed
+  Source revision: 16d17cc912e866c6bb8ee4b6a348e49913f88024
   
   
 
@@ -5417,7 +5477,7 @@ The target must belong to another root in the active owning context. This change
 
 	<meta itemprop="name" content="Nested assembly placement">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/assembly_alignment/model.py
 from cbpf import Anchor, Assembly, Box, Component with Assembly(&#34;Fixture&#34;) as model: with Assembly(&#34;BaseGroup&#34;) as group: with Component(&#34;Base&#34;): Box(60, 40, 10) with Component(&#34;Top&#34;) as top: Box(20, 10, 6) base = group.child(&#34;Base&#34;) top.on(base.datum(Anchor.TOP), x=8, y=4) linked = top.copy(name=&#34;Lower&#34;) linked.align(base.datum(Anchor.BOTTOM), linked.datum(Anchor.TOP)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
@@ -5425,8 +5485,8 @@ Expected model setup (IR) { &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#3
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1200 Min: [-2,-1,5]
 Max: [18,9,11] Body1 (Fixture:1/Top:2) true 1200 Min: [-2,-1,-11]
 Max: [18,9,-5] Box true 24000 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 18, 9, 11 ], &#34;minimum&#34;: [ -2, -1, 5 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 18, 9, -5 ], &#34;minimum&#34;: [ -2, -1, -11 ], &#34;name&#34;: &#34;Body1 (Fixture:1/Top:2)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;be0f4508-2525-4912-9329-3540f0f35dbe&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0154 · passed
-Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 18, 9, 11 ], &#34;minimum&#34;: [ -2, -1, 5 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 18, 9, -5 ], &#34;minimum&#34;: [ -2, -1, -11 ], &#34;name&#34;: &#34;Body1 (Fixture:1/Top:2)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;2e2c4e18-b450-49d9-9cc5-7a4cf91b06be&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0158 · passed
+Source revision: 16d17cc912e866c6bb8ee4b6a348e49913f88024
 Related record Overview API Reference align Align two parallel occurrence datum planes without a joint.
 component.align(target, child)
 Translate the receiving occurrence along the target datum&#39;s normal until the two parallel datum planes coincide. Its orientation and coordinates within the plane remain unchanged. The child datum must belong to the receiving occurrence; the target must belong to another occurrence in the same active owner. A named nested assembly can expose a member datum using child().datum(). This changes placement only; it creates no material union or mechanical joint. **Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported. Parameters target · OccurrenceDatum Datum on another root in the current owner. child · OccurrenceDatum Exact datum belonging to the receiver. Full API Reference
@@ -5450,11 +5510,11 @@ occurrence.on(target, *, x=0, y=0, child=None)
 Position the receiver&#39;s bottom datum on the target datum. Optional X and Y offsets are measured in millimeters along the target&#39;s local tangent axes. For a component with one body, the default child datum is its bottom reference. For a named assembly or a component with several bodies, supply the specific bottom datum using child; a nested member reference can be obtained with child().datum(). The target must belong to another root in the active owning context. This changes placement only, without creating a mechanical joint or joining material. **Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported. Parameters target · OccurrenceDatum Datum on another root in the current owner. x · Scalar Offset along target local X. y · Scalar Offset along target local Y. child · OccurrenceDatum | None Explicit receiving bottom datum or default single-body bottom. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="1996">
+	<meta itemprop="wordCount" content="2003">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Nested assembly placement">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/assembly_alignment/model.py
 from cbpf import Anchor, Assembly, Box, Component with Assembly(&#34;Fixture&#34;) as model: with Assembly(&#34;BaseGroup&#34;) as group: with Component(&#34;Base&#34;): Box(60, 40, 10) with Component(&#34;Top&#34;) as top: Box(20, 10, 6) base = group.child(&#34;Base&#34;) top.on(base.datum(Anchor.TOP), x=8, y=4) linked = top.copy(name=&#34;Lower&#34;) linked.align(base.datum(Anchor.BOTTOM), linked.datum(Anchor.TOP)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
@@ -5462,8 +5522,8 @@ Expected model setup (IR) { &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#3
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1200 Min: [-2,-1,5]
 Max: [18,9,11] Body1 (Fixture:1/Top:2) true 1200 Min: [-2,-1,-11]
 Max: [18,9,-5] Box true 24000 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 18, 9, 11 ], &#34;minimum&#34;: [ -2, -1, 5 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 18, 9, -5 ], &#34;minimum&#34;: [ -2, -1, -11 ], &#34;name&#34;: &#34;Body1 (Fixture:1/Top:2)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;be0f4508-2525-4912-9329-3540f0f35dbe&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0154 · passed
-Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 18, 9, 11 ], &#34;minimum&#34;: [ -2, -1, 5 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 18, 9, -5 ], &#34;minimum&#34;: [ -2, -1, -11 ], &#34;name&#34;: &#34;Body1 (Fixture:1/Top:2)&#34;, &#34;volume_mm3&#34;: 1200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;2e2c4e18-b450-49d9-9cc5-7a4cf91b06be&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0158 · passed
+Source revision: 16d17cc912e866c6bb8ee4b6a348e49913f88024
 Related record Overview API Reference align Align two parallel occurrence datum planes without a joint.
 component.align(target, child)
 Translate the receiving occurrence along the target datum&#39;s normal until the two parallel datum planes coincide. Its orientation and coordinates within the plane remain unchanged. The child datum must belong to the receiving occurrence; the target must belong to another occurrence in the same active owner. A named nested assembly can expose a member datum using child().datum(). This changes placement only; it creates no material union or mechanical joint. **Parameter-dependent placement.** Editable length expressions are supported for the first placement of an occurrence that starts at the origin without rotation. Fixed dimensioned constants are also accepted. Later combinations of parameter-dependent placement operations are not supported. Parameters target · OccurrenceDatum Datum on another root in the current owner. child · OccurrenceDatum Exact datum belonging to the receiver. Full API Reference
@@ -6238,6 +6298,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="moved-sphere">Moved sphere</option>
             
           
@@ -6437,6 +6501,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="center-to-center-slot">SlotCenterToCenter2D cut in plate</option>
+            
+          
+            
+          
             
           
             
@@ -6976,6 +7044,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="reusable-construction-plane">Reusable angled sketch support</option>
             
           
@@ -7163,6 +7235,14 @@ No explicit example-to-verification evidence link in this projection.">
           
             
           
+            
+          
+            
+              <option value="draft-box">Selected side draft</option>
+            
+          
+            
+              <option value="draft-profile">Inclined profile flank Draft</option>
             
           
             
@@ -7596,6 +7676,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="hole-face">Face hole</option>
             
           
@@ -7865,6 +7949,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="contour-copy-mirror">Independent rounded contours</option>
+            
+          
+            
+          
             
           
             
@@ -8300,6 +8388,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="model-set-component">Post-construction length</option>
             
           
@@ -8529,6 +8621,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="component-properties">Component profile and explicit compensated width</option>
+            
+          
+            
+          
             
           
             
@@ -8988,6 +9084,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="move">Move a box</option>
             
           
@@ -9191,6 +9291,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="attach-top">Top attachment of an oriented cylinder</option>
+            
+          
+            
+          
             
           
             
@@ -9686,6 +9790,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="optional-cut-set">Optional cut</option>
             
           
@@ -9814,6 +9922,10 @@ No explicit example-to-verification evidence link in this projection.">
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
+          
+            
           
             
           
@@ -10438,6 +10550,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -10478,7 +10594,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/assembly_alignment/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/assembly_alignment/preview.png" alt="Native preview of Nested assembly placement" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/assembly_alignment/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/assembly_alignment/preview.png" alt="Native preview of Nested assembly placement" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10517,23 +10633,6 @@ No explicit example-to-verification evidence link in this projection.">
     
   
     
-      
-      
-        
-          
-        
-      
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
   
     
       
@@ -10555,150 +10654,127 @@ No explicit example-to-verification evidence link in this projection.">
     
   
     
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-  
-    
-    
       
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
       
         
           
         
       
     
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  
+    
+    
       
-        
-          
-        
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -10744,6 +10820,48 @@ No explicit example-to-verification evidence link in this projection.">
       
     
       
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+        
+          
+        
+      
+    
+      
+        
+          
+        
+      
+    
+      
         
           
         
@@ -10787,6 +10905,8 @@ No explicit example-to-verification evidence link in this projection.">
         
           
         
+      
+    
       
     
       
@@ -10950,7 +11070,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c/examples/assembly_alignment/model.py"><code>examples/assembly_alignment/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16d17cc912e866c6bb8ee4b6a348e49913f88024/examples/assembly_alignment/model.py"><code>examples/assembly_alignment/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Assembly</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Assembly</span><span class="p">(</span><span class="s2">&#34;Fixture&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
@@ -11205,18 +11325,18 @@ No explicit example-to-verification evidence link in this projection.">
       "volume_mm3": 24000
     }
   ],
-  "execution_id": "be0f4508-2525-4912-9329-3540f0f35dbe",
+  "execution_id": "2e2c4e18-b450-49d9-9cc5-7a4cf91b06be",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/assembly_alignment/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/assembly_alignment/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/assembly_alignment/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/assembly_alignment/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/assembly_alignment/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/assembly_alignment/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/assembly_alignment/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/assembly_alignment/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/assembly_alignment/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/assembly_alignment/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/assembly_alignment/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/assembly_alignment/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0154 · passed</p>
-  <p>Source revision: <code>cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c</code></p>
+  <p>step0158 · passed</p>
+  <p>Source revision: <code>16d17cc912e866c6bb8ee4b6a348e49913f88024</code></p>
   
   
 </section>
@@ -11509,7 +11629,7 @@ The target must belong to another root in the active owning context. This change
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.9f88500319943210c79ef99949dbe57b3a1412370965bd6ba9a8ad094926bedf.js" integrity="sha256-n4hQAxmUMhDHnvmZSdvlezoUEjcJZb1rqaitCUkmvt8="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.21c97c0468ed008aae7ba39df37cdc6af2a54d15679440403317eeb74b1061cb.js" integrity="sha256-Icl8BGjtAIque6Od83zcavKlTRVnlEBAMxfut0sQYcs="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

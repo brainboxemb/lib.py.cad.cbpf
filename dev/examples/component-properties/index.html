@@ -15,8 +15,8 @@ Model source examples/component_properties/model.py
 from cbpf import Box, Compensation, ComponentProperties, Material, component, shrink @component class Pin: diameter_mm = 10 properties = ComponentProperties() def build(self): return Box(shrink(self.diameter_mm, self.properties.compensation), 6, 4) PRINT = ComponentProperties( material=Material(&#34;PETG&#34;, density_g_cm3=1.27), appearance=&#34;#404040&#34;, compensation=Compensation(fixed=0.1), ) PrintedPin = Pin.with_properties(PRINT) model = PrintedPin() Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit diameter_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;appearance&#34;: &#34;#404040&#34;, &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 1.27, &#34;name&#34;: &#34;PETG&#34; }, &#34;name&#34;: &#34;Pin&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 6 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 235.2 Min: [-4.9,-3,-2]
-Max: [4.9,3,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.9, 3, 2 ], &#34;minimum&#34;: [ -4.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 235.2 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 9.9, 3, 2 ], &#34;minimum&#34;: [ -9.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 475.20000000000005 }, &#34;diameter_mm&#34;: 20 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.9, 3, 2 ], &#34;minimum&#34;: [ -4.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 235.2 }, &#34;diameter_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;bd04d16b-9b4c-4864-a394-d47d5d4bd9dd&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0154 · passed
-Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/component-properties/" itemprop="url" />
+Max: [4.9,3,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.9, 3, 2 ], &#34;minimum&#34;: [ -4.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 235.2 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 9.9, 3, 2 ], &#34;minimum&#34;: [ -9.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 475.20000000000005 }, &#34;diameter_mm&#34;: 20 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.9, 3, 2 ], &#34;minimum&#34;: [ -4.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 235.2 }, &#34;diameter_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;fe9f2db2-9a11-43eb-9acb-cfb335a9b91e&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0158 · passed
+Source revision: 16d17cc912e866c6bb8ee4b6a348e49913f88024" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/component-properties/" itemprop="url" />
 
 <meta property="og:title" content="Component profile and explicit compensated width">
 <meta
@@ -71,23 +71,6 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c" /><link rel="canonica
     
   
     
-      
-      
-        
-          
-        
-      
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
   
     
       
@@ -109,6 +92,25 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c" /><link rel="canonica
     
   
     
+      
+      
+        
+          
+        
+      
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
   
     
   
@@ -271,6 +273,8 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c" /><link rel="canonica
         
           
         
+      
+    
       
     
       
@@ -661,7 +665,7 @@ model = PrintedPin()
       &#34;diameter_mm&#34;: 10
     }
   ],
-  &#34;execution_id&#34;: &#34;bd04d16b-9b4c-4864-a394-d47d5d4bd9dd&#34;,
+  &#34;execution_id&#34;: &#34;fe9f2db2-9a11-43eb-9acb-cfb335a9b91e&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -671,8 +675,8 @@ model = PrintedPin()
     Execution evidenceGeometry verificationIRNative modelNative session traceReopened and restored modelSaved-edit trace
   
   Qualification context
-  step0154 · passed
-  Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c
+  step0158 · passed
+  Source revision: 16d17cc912e866c6bb8ee4b6a348e49913f88024
   
   
 
@@ -695,8 +699,8 @@ Model source examples/component_properties/model.py
 from cbpf import Box, Compensation, ComponentProperties, Material, component, shrink @component class Pin: diameter_mm = 10 properties = ComponentProperties() def build(self): return Box(shrink(self.diameter_mm, self.properties.compensation), 6, 4) PRINT = ComponentProperties( material=Material(&#34;PETG&#34;, density_g_cm3=1.27), appearance=&#34;#404040&#34;, compensation=Compensation(fixed=0.1), ) PrintedPin = Pin.with_properties(PRINT) model = PrintedPin() Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit diameter_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;appearance&#34;: &#34;#404040&#34;, &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 1.27, &#34;name&#34;: &#34;PETG&#34; }, &#34;name&#34;: &#34;Pin&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 6 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 235.2 Min: [-4.9,-3,-2]
-Max: [4.9,3,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.9, 3, 2 ], &#34;minimum&#34;: [ -4.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 235.2 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 9.9, 3, 2 ], &#34;minimum&#34;: [ -9.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 475.20000000000005 }, &#34;diameter_mm&#34;: 20 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.9, 3, 2 ], &#34;minimum&#34;: [ -4.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 235.2 }, &#34;diameter_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;bd04d16b-9b4c-4864-a394-d47d5d4bd9dd&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0154 · passed
-Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
+Max: [4.9,3,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.9, 3, 2 ], &#34;minimum&#34;: [ -4.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 235.2 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 9.9, 3, 2 ], &#34;minimum&#34;: [ -9.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 475.20000000000005 }, &#34;diameter_mm&#34;: 20 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.9, 3, 2 ], &#34;minimum&#34;: [ -4.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 235.2 }, &#34;diameter_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;fe9f2db2-9a11-43eb-9acb-cfb335a9b91e&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0158 · passed
+Source revision: 16d17cc912e866c6bb8ee4b6a348e49913f88024">
 	<meta itemprop="wordCount" content="825">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Component profile and explicit compensated width">
@@ -706,8 +710,8 @@ Model source examples/component_properties/model.py
 from cbpf import Box, Compensation, ComponentProperties, Material, component, shrink @component class Pin: diameter_mm = 10 properties = ComponentProperties() def build(self): return Box(shrink(self.diameter_mm, self.properties.compensation), 6, 4) PRINT = ComponentProperties( material=Material(&#34;PETG&#34;, density_g_cm3=1.27), appearance=&#34;#404040&#34;, compensation=Compensation(fixed=0.1), ) PrintedPin = Pin.with_properties(PRINT) model = PrintedPin() Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit diameter_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;appearance&#34;: &#34;#404040&#34;, &#34;material&#34;: { &#34;color&#34;: null, &#34;density_g_cm3&#34;: 1.27, &#34;name&#34;: &#34;PETG&#34; }, &#34;name&#34;: &#34;Pin&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 6 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 235.2 Min: [-4.9,-3,-2]
-Max: [4.9,3,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.9, 3, 2 ], &#34;minimum&#34;: [ -4.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 235.2 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 9.9, 3, 2 ], &#34;minimum&#34;: [ -9.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 475.20000000000005 }, &#34;diameter_mm&#34;: 20 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.9, 3, 2 ], &#34;minimum&#34;: [ -4.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 235.2 }, &#34;diameter_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;bd04d16b-9b4c-4864-a394-d47d5d4bd9dd&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0154 · passed
-Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
+Max: [4.9,3,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.9, 3, 2 ], &#34;minimum&#34;: [ -4.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 235.2 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 9.9, 3, 2 ], &#34;minimum&#34;: [ -9.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 475.20000000000005 }, &#34;diameter_mm&#34;: 20 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 4.9, 3, 2 ], &#34;minimum&#34;: [ -4.9, -3, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 235.2 }, &#34;diameter_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;fe9f2db2-9a11-43eb-9acb-cfb335a9b91e&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0158 · passed
+Source revision: 16d17cc912e866c6bb8ee4b6a348e49913f88024">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
@@ -1266,7 +1270,7 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/component_properties/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/component_properties/preview.png" alt="Native preview of Component profile and explicit compensated width" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/component_properties/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/component_properties/preview.png" alt="Native preview of Component profile and explicit compensated width" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1305,23 +1309,6 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
     
   
     
-      
-      
-        
-          
-        
-      
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
   
     
       
@@ -1343,6 +1330,25 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
     
   
     
+      
+      
+        
+          
+        
+      
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
   
     
   
@@ -1505,6 +1511,8 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
         
           
         
+      
+    
       
     
       
@@ -1714,7 +1722,7 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c/examples/component_properties/model.py"><code>examples/component_properties/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16d17cc912e866c6bb8ee4b6a348e49913f88024/examples/component_properties/model.py"><code>examples/component_properties/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Compensation</span><span class="p">,</span> <span class="n">ComponentProperties</span><span class="p">,</span> <span class="n">Material</span><span class="p">,</span> <span class="n">component</span><span class="p">,</span> <span class="n">shrink</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
@@ -1895,18 +1903,18 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
       "diameter_mm": 10
     }
   ],
-  "execution_id": "bd04d16b-9b4c-4864-a394-d47d5d4bd9dd",
+  "execution_id": "fe9f2db2-9a11-43eb-9acb-cfb335a9b91e",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/component_properties/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/component_properties/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/component_properties/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/component_properties/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/component_properties/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/component_properties/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/component_properties/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/component_properties/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/component_properties/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/component_properties/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/component_properties/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/component_properties/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/component_properties/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/component_properties/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0154 · passed</p>
-  <p>Source revision: <code>cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c</code></p>
+  <p>step0158 · passed</p>
+  <p>Source revision: <code>16d17cc912e866c6bb8ee4b6a348e49913f88024</code></p>
   
   
 </section>
@@ -2141,6 +2149,12 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
             
               
             
+              
+            
+              
+            
+              
+            
             
             
               
@@ -2204,6 +2218,16 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
               
                 
               
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
             
               
                 
@@ -2300,53 +2324,9 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
               
                 
               
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
                 
               
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -2376,24 +2356,6 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
               
                 
               
-            
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
                 
               
                 
@@ -2414,15 +2376,41 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
               
                 
               
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
             
               
                 
               
                 
               
-                
-              
-                
+            
               
                 
               
@@ -2484,6 +2472,46 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -2561,6 +2589,8 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
                 
               
             
+              
+                
               
                 
               
@@ -2596,10 +2626,10 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-COMPENSATION-PROPERTIES-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c/tests/integration/forge/test_compensation_native.py#L73">Test source</a></p>
-                <code>tests/integration/forge/test_compensation_native.py::test_component_profile_native</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/native-workers/worker-2/tests/backend.xml">Report</a>
+                <p><code>TEST-COMPENSATION-PROPERTIES-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16d17cc912e866c6bb8ee4b6a348e49913f88024/tests/integration/forge/test_compensation_native.py#L73">Test source</a></p>
+                <code>tests/integration/forge/test_compensation_native.py::test_component_profile_native</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/component_properties/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/98fcb9fc8e06af1bf355503ff56dd1ff31aea1d2/step0154/examples/component_properties/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/component_properties/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/component_properties/session.json">Wire trace</a>
 
 
               
@@ -2650,6 +2680,12 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
 </p>
           <p>Realizes: <a href="#example-spec-compensation-dependencies" data-forge-record-link>SPEC-COMPENSATION-DEPENDENCIES</a> </p>
         </details>
+      
+    
+      
+    
+      
+    
       
     
       
@@ -2870,6 +2906,16 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
       
         
       
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
     
       
         
@@ -2966,53 +3012,9 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
       
         
       
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
       
         
       
@@ -3042,24 +3044,6 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
       
         
       
-    
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
         
       
         
@@ -3080,15 +3064,41 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
     
       
         
       
         
       
-        
-      
-        
+    
       
         
       
@@ -3150,6 +3160,46 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
       
         
       
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -3227,6 +3277,8 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
         
       
     
+      
+        
       
         
       
@@ -3374,7 +3426,7 @@ Source revision: cb4b4c08e4c48e9aeeec2c0d6564e5a983806c3c">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.9f88500319943210c79ef99949dbe57b3a1412370965bd6ba9a8ad094926bedf.js" integrity="sha256-n4hQAxmUMhDHnvmZSdvlezoUEjcJZb1rqaitCUkmvt8="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.21c97c0468ed008aae7ba39df37cdc6af2a54d15679440403317eeb74b1061cb.js" integrity="sha256-Icl8BGjtAIque6Od83zcavKlTRVnlEBAMxfut0sQYcs="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
