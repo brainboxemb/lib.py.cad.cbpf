@@ -47,3 +47,11 @@ pitch edits, independent pocket bottom and saved reopening. A refusal
 or wrong geometry is evidence of a route limitation, not permission
 to drop the original or silently select a different seed. No product
 or acceptance criteria change.
+
+Run 49090194297 at cbb2c5f1 passed both initial counts (3.64 s
+CAD test execution, 27.2 s focused check). The original unchanged
+cut still owns an editable feature. Later intersecting copies remove
+the independently expected volume; count one preserves the unchanged
+stock. Count and pitch edits, pocket bottom, restoration and every
+saved reopen passed. No artificial requirement that the first cut
+must intersect the receiver is justified for this measured case.
