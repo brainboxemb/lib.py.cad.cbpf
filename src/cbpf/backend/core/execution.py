@@ -38,6 +38,19 @@ class BodyExecution(Generic[BodyHandle, FeatureHandle]):
             )
         return identities[0]
 
+    def operands(self, index: int) -> tuple[BodyHandle, ...]:
+        """Resolve the complete ordered, nonempty live result of an operation."""
+        if not 0 <= index < len(self._results):
+            raise _invalid("Missing earlier operation result.")
+        identities = self._results[index]
+        if not identities or not set(identities) <= self._live:
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Operation requires the complete live operand set.",
+                "backend_execution",
+            )
+        return identities
+
     def record(
         self,
         identities: tuple[BodyHandle, ...],

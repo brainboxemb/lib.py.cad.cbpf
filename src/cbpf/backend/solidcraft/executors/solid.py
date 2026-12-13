@@ -96,6 +96,9 @@ class SolidExecutor:
         paths: dict[int, tuple[int, tuple[str, ...]]] = {}
         demanded = {source for step in plan for source in step.projection_sources}
         observed_sources: dict[int, tuple[int, tuple[tuple[str, ...], ...]]] = {}
+        set_sources = {
+            step.target for step in plan if step.target_demand == "complete_set"
+        }
         features: list[int] = []
         suppressed_features: list[int] = []
         self.topology.begin(plan)
@@ -103,10 +106,20 @@ class SolidExecutor:
             source_bindings: dict[str, str] = {}
             source_sketch: int | None = None
             expected_new_bodies = 1
-            target = execution.operand(step.target)
             tool = execution.operand(step.tool)
             live = execution.live
-            command = step.command.bind(target, tool)
+            if step.target_demand == "complete_set":
+                if (
+                    not isinstance(step.command, PatternCommand)
+                    or step.target is None
+                    or tool is not None
+                ):
+                    raise invalid_response("Missing complete-set operand.")
+                target = None
+                command = step.command.bind_set(execution.operands(step.target))
+            else:
+                target = execution.operand(step.target)
+                command = step.command.bind(target, tool)
             if isinstance(
                 command, (MirrorCommand, FeatureMirrorCommand)
             ) and isinstance(command.plane, ConstructionPlaneIR):
@@ -316,6 +329,7 @@ class SolidExecutor:
                 step.named_feature is not None
                 or step.pattern_source
                 or step.feature_target is not None
+                or index in set_sources
             ):
                 identity = feature_identity(
                     response, "Missing named native feature identity."

@@ -225,7 +225,12 @@ class ShapeTranslator:
                     raise _copy_error(
                         "Apply material and appearance after geometry operations."
                     )
-                if source.result_role == "terminal_pattern":
+                if source.result_role == "terminal_pattern" and not (
+                    step.target == dependency
+                    and step.tool is None
+                    and step.target_demand == "complete_set"
+                    and owner is None
+                ):
                     raise _copy_error(
                         "Body pattern results are terminal; multi-body operations are deferred."
                     )
@@ -880,7 +885,9 @@ def _component_presentation(
 def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:
     if shape.material is None and shape.appearance is None:
         return step
-    if isinstance(step.command, PatternCommand) and not step.command.feature_sources:
+    if isinstance(step.command, PatternCommand) and (
+        step.command.complete_set or not step.command.feature_sources
+    ):
         raise _copy_error("Presentation requires exactly one final body.")
     return replace(
         step,

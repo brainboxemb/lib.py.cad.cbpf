@@ -92,7 +92,32 @@ def plan_pattern(
                 raise _unqualified_pattern()
         elif len(feature_indices) > 1 and geometry.kind != "rectangular":
             raise planning_error("Composed cut patterns require a rectangular pattern.")
-    return emit_pattern(geometry, source, feature_indices, context)
+    complete_set = False
+    if context.step(source).result_role == "terminal_pattern":
+        prior = geometry.source.geometry
+        if (
+            geometry.has_feature_source
+            or not isinstance(prior, BodyPatternIR)
+            or prior.kind != "rectangular"
+            or prior.has_feature_source
+            or geometry.kind != "circular"
+            or geometry.counts != (2,)
+            or geometry.angle != 360
+            or geometry.direction != (0, 0, 1)
+            or geometry.alignment != ("start",)
+            or geometry.reversed != (False,)
+            or geometry.suppress
+            or shape.name is not None
+            or shape.feature_name is not None
+        ):
+            raise planning_error(
+                "Body pattern results are terminal outside complete-set repeat."
+            )
+        complete_set = True
+        feature_indices = (source,)
+    return emit_pattern(
+        geometry, source, feature_indices, context, complete_set=complete_set
+    )
 
 
 def emit_pattern(
@@ -100,6 +125,8 @@ def emit_pattern(
     source: int,
     feature_indices: tuple[int, ...],
     context: PlanContext,
+    *,
+    complete_set: bool = False,
 ) -> int:
     """Emit the existing pattern quantities on already resolved feature indices."""
     params: dict[str, object] = {
@@ -150,7 +177,9 @@ def emit_pattern(
     count = math.prod(int(scalar_value(v)) for v in geometry.counts)
     return context.emit(
         PlannedCommand(
-            PatternCommand(kind, params, count, feature_indices),
+            PatternCommand(
+                kind, params, count, feature_indices, complete_set=complete_set
+            ),
             source,
             pattern_path=geometry.path,
         )

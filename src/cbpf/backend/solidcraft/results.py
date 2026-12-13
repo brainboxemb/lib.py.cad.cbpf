@@ -74,6 +74,10 @@ def validate_transition(
     expected_new_bodies: int = 1,
 ) -> ValidatedTransition:
     """Validate native body/feature effects without queries or ledger mutation."""
+    if isinstance(command, PatternCommand) and command.complete_set:
+        if target is not None or tool is not None or native_owner is not None:
+            raise _invalid("Invalid complete-set pattern scope.")
+        return _complete_set_repeat(command, response, live, completed)
     if expected_new_bodies != 1 and (
         expected_new_bodies < 1
         or not isinstance(command, ExtrudeCommand)
@@ -470,6 +474,37 @@ def _sheet_rule_names(response: dict[str, Any]) -> set[str]:
             raise _invalid("Invalid native sheet rule inventory.")
         names.add(name.casefold())
     return names
+
+
+def _complete_set_repeat(
+    command: PatternCommand,
+    response: dict[str, Any],
+    live: Set[str],
+    completed: Set[str],
+) -> ValidatedTransition:
+    """Validate all retained set members and exactly the additional copies."""
+    observed = normalize_response(response)
+    members = command.members
+    source = set(members)
+    created = set(observed.created)
+    result = (*members, *observed.created)
+    if (
+        not members
+        or len(source) != len(members)
+        or not source <= live
+        or source.intersection(completed)
+        or len(command.feature_sources) != 1
+        or len(command.features) != 1
+        or command.count < 2
+        or len(created) != len(members) * (command.count - 1)
+        or observed.removed
+        or not set(observed.changed) <= source
+        or created.intersection(live | completed)
+        or not (live | created) <= set(observed.bodies)
+    ):
+        raise _invalid("Invalid complete-set pattern effects.")
+    identity = feature_identity(response, "Missing complete-set feature identity.")
+    return ValidatedTransition(result, members, identity, None)
 
 
 def _body_result(
