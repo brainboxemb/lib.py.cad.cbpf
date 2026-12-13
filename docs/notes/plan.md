@@ -42,13 +42,21 @@ composition scope before implementation. Preserve #990 tapered extrusion
 research separately; it is not selected-face Draft. #989 Boss Desktop
 and #975 remain independent. No catalog migration is a library gate.
 
-## Active candidate — S155 selected-face Draft
+## Current status — S155 accepted (2026-12-13)
 
-Change 0423 and #999: initial cardinal face method; actual inclined
-profile face selection and applied Boolean repeat remain review items.
-Direct SolidCraft research 49073688670 passed 14 cases including
-construction-plane ID and saved edits; raw edge/corner picks can draft
-two faces unexpectedly. S154 remains accepted until S155 passes all gates.
+S155 (#1002, Change 0423) is accepted on DEV at `b26e7ee5`.
+Permanent primary 49081606742 published `54febd82`; immutable
+`snapshot/step0155` at `719e993b` matches the accepted source tree.
+All required checks passed: 1733 unit, 479 integration, 539 tooling,
+698 SolidCraft. Extended 49082155076 is independent.
+[Review](../dhf/history/reviews/step0155-selected-face-draft.md).
+Cardinal planar Draft is accepted; inclined profile face selection
+and applied Boolean repeat remain review items. #1000 run 49075054423
+passed 15 focused cases including exact named cap provenance. #1003
+run 49081893221 passed the missing offset negative extrusion with
+saved edits. Raw edge/corner picks can draft two faces unexpectedly.
+Do not implement the proposed public segment selector without review.
+No catalog migration or SCPF change.
 
 ## Current status — S154 accepted (2026-12-12)
 
