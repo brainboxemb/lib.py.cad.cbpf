@@ -129,3 +129,19 @@ This completes the proposed bounded alternative witnesses for #483,
 not the public ordinary-tool-set implementation. The strict disjoint
 join policy, ordinary lowering eligibility, shared-set ownership and
 exact first P3 checkpoint are still review decisions.
+
+## Overlapping station equivalence — additional witness
+
+The proposed ordinary rectangular cylinder tool does not require the pitch
+to exceed the tool diameter. For three radius-2 disks at pitch 3, compare
+the existing independent body-pattern and fixed membership Combine with
+the associative applied repeat for both join and cut. The independent
+area formula is N*4*pi - (N-1)*[8*acos(p/4) - p/2*sqrt(16-p^2)] for
+p<4, otherwise N*4*pi. Because the centers are collinear, it remains
+valid when three disks overlap. The volume uses the previous plate and
+height oracle. Check body bounds and vertical sections at all centers
+and midpoints, inside and outside the footprint. In the associative
+route, also edit pitch 3→1.5→6→10→3, grow and shrink count, including
+count one, with save/reopen. The static route remains diagnostic only;
+no claim of dynamic membership. Do not treat geometric overlap as
+supported merely because the command returns success.
