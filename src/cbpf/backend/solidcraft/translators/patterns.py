@@ -92,6 +92,16 @@ def plan_pattern(
                 raise _unqualified_pattern()
         elif len(feature_indices) > 1 and geometry.kind != "rectangular":
             raise planning_error("Composed cut patterns require a rectangular pattern.")
+    return emit_pattern(geometry, source, feature_indices, context)
+
+
+def emit_pattern(
+    geometry: BodyPatternIR,
+    source: int,
+    feature_indices: tuple[int, ...],
+    context: PlanContext,
+) -> int:
+    """Emit the existing pattern quantities on already resolved feature indices."""
     params: dict[str, object] = {
         "alignment": native_alignment(geometry.alignment[0]),
         "reversed": geometry.reversed[0],
