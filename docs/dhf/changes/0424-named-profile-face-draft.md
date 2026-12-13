@@ -97,3 +97,14 @@ face refusal and the public example. All affected module jobs passed.
 Research run 49084488059 independently measured the nominal socket,
 key and relief; sampled unilateral clearance 0.21–0.34 mm. Add a
 four-face neutral key regression on the product path before full Ready.
+
+## Accepted checkpoint
+
+Full candidate 49085479871 and fresh Ready 49086888851 passed. Owner
+policy merged #1006 at 95e11a460938a313e0427894a4ee3542f43234be.
+Permanent primary 49087586010 passed all layers and published
+5d90b17624fd5375e2727329dbb9d27910fa67a3. Immutable snapshot
+a346174fd50725a06745efca245bc7840eecd82d has exact tree
+76979452a5497937ac59a4a15ad415862a431200, equal to the tested merge.
+703 SolidCraft cases include the four-face key regression.
+See [S156 review](../history/reviews/step0156-named-profile-face-draft.md).

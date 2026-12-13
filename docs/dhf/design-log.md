@@ -1,4 +1,4 @@
-# Step0156 — Draft from named profile segments (Draft)
+# Step0156 — Draft from named profile segments (Accepted)
 
 [Change 0424](changes/0424-named-profile-face-draft.md), #999.
 S155 permanent and Extended passed; immutable snapshot verified.
@@ -11,8 +11,9 @@ bd9f4a4749c72be115eec78637ebf75667770cb1 has no selected-face Draft.
 Existing cardinal behavior, angle, plane and pull remain unchanged.
 Named selection initially requires a direct one-sided single unrounded
 straight contour extrusion. No pattern/mirror eligibility change or
-consumer migration. Source, backend and public evidence followed by
-full Ready, permanent and archive required.
+consumer migration. Full Ready 49086888851, permanent primary
+49087586010 and immutable snapshot a346174fd50725a06745efca245bc7840eecd82d
+verified. [S156 review](history/reviews/step0156-named-profile-face-draft.md).
 
 # Step0155 — Selected-face Draft (Accepted)
 
