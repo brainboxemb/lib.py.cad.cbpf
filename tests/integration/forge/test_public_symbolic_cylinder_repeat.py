@@ -10,7 +10,9 @@ from cbpf.ir.component import ComponentIR
 @pytest.mark.verifies(
     "VER-SHAPE-SYMBOLIC-CYLINDER-PUBLIC", id="TEST-SHAPE-SYMBOLIC-CYLINDER-PUBLIC"
 )
-def test_successive_symbolic_cylinder_patterns(native_case, forge_session, native_query):
+def test_successive_symbolic_cylinder_patterns(
+    native_case, forge_session, native_query
+):
     """Given: A component with two independently authored spacer grids and six bores.
     When: Generate and change the PCB length and spacer height after reopening.
     Then: Preserve the same receiver, station positions, bore walls and volume.
@@ -69,9 +71,7 @@ model = owner
         assert body.maximum == pytest.approx(
             ((length + 18) / 2, 12.5, height + 2), abs=1e-5
         )
-        stations = [
-            (sign * (length / 2 - 4), -0.5) for sign in (-1, 1)
-        ] + [
+        stations = [(sign * (length / 2 - 4), -0.5) for sign in (-1, 1)] + [
             (sign * (length / 2 + 4), y) for sign in (-1, 1) for y in (-6, 6)
         ]
         hits = native_query(
@@ -81,8 +81,7 @@ model = owner
                 "bodies": ["Plate"],
                 "clouds": False,
                 "rays": [
-                    {"origin": [x, y + 2.5, 20], "dir": [0, 0, -1]}
-                    for x, y in stations
+                    {"origin": [x, y + 2.5, 20], "dir": [0, 0, -1]} for x, y in stations
                 ],
             },
         )["hits"]
@@ -90,18 +89,14 @@ model = owner
         for hit, (x, y) in zip(hits, stations, strict=True):
             assert hit["point"] == pytest.approx((x, y + 2.5, height + 2), abs=1e-5)
         # Rays from inside each bore measure both the stock and spacer wall.
-        rays = [
-            (x, y, z) for x, y in stations for z in (1, 2 + height / 2)
-        ]
+        rays = [(x, y, z) for x, y in stations for z in (1, 2 + height / 2)]
         hits = native_query(
             backend,
             "view.pick",
             {
                 "bodies": ["Plate"],
                 "clouds": False,
-                "rays": [
-                    {"origin": [x, y, z], "dir": [1, 0, 0]} for x, y, z in rays
-                ],
+                "rays": [{"origin": [x, y, z], "dir": [1, 0, 0]} for x, y, z in rays],
             },
         )["hits"]
         assert len(hits) == 12
@@ -120,8 +115,10 @@ model = owner
         owner_id = owner.component
         commands = [item.to_dict() for item in backend.last_commands]
         joins = [
-            row for row in commands
-            if row["command"] == "solid.cylinder" and row["params"]["operation"] == "join"
+            row
+            for row in commands
+            if row["command"] == "solid.cylinder"
+            and row["params"]["operation"] == "join"
         ]
         assert len(joins) == 2
         assert all(row["params"]["targets"] == ["Plate"] for row in joins)

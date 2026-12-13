@@ -112,8 +112,7 @@ def test_symbolic_cylinder_repeat(axis, native_case, native_session, native_quer
                 "bodies": ["Plate"],
                 "clouds": False,
                 "rays": [
-                    {"origin": [x, y, 20], "dir": [0, 0, -1]}
-                    for x, y, _ in points
+                    {"origin": [x, y, 20], "dir": [0, 0, -1]} for x, y, _ in points
                 ],
             },
         )["hits"]
@@ -126,9 +125,7 @@ def test_symbolic_cylinder_repeat(axis, native_case, native_session, native_quer
         assert result.created_bodies == ("Plate",)
         assert model.to_dict() == authored
         commands = [item.to_dict() for item in backend.last_commands]
-        (cylinder,) = [
-            row for row in commands if row["command"] == "solid.cylinder"
-        ]
+        (cylinder,) = [row for row in commands if row["command"] == "solid.cylinder"]
         assert cylinder["params"]["operation"] == "join"
         assert cylinder["params"]["targets"] == ["Plate"]
         assert "length_mm" in cylinder["params"]["base"][0]
