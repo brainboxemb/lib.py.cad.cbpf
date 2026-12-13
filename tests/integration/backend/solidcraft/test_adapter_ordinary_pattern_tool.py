@@ -98,9 +98,7 @@ def test_ordinary_pattern_tool(
             if pitch < 2 * radius
             else 0
         )
-        area = rows * (
-            len(xs) * math.pi * radius**2 - max(0, len(xs) - 1) * overlap
-        )
+        area = rows * (len(xs) * math.pi * radius**2 - max(0, len(xs) - 1) * overlap)
         expected = 12000 + area * (z - 5 if cut else z + height - 5)
         assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
         assert body.minimum == pytest.approx((0, 0, 0), abs=1e-5)
