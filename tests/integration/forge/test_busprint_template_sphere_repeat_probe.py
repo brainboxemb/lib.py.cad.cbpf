@@ -15,7 +15,10 @@ _SOURCE = "\"\"\"Full drill template and symmetric end templates in the mounting
 def test_busprint_template_sphere_repeat(
     part, native_case, forge_session, native_query
 ):
-    """Measure the actual template with its prior marks and later crop."""
+    """Given: The actual full or cropped drill template with prior marks.
+    When: Repeat one spherical cut, edit length and reopen the saved model.
+    Then: The independent volume, bounds, mark sections and color agree.
+    """
     output, command = native_case(f"busprint_template_sphere_repeat_{part.lower()}")
     design = output / "model.sc"
     sides = (-1, 1) if part == "FULL" else ((-1,) if part == "LEFT" else (1,))
