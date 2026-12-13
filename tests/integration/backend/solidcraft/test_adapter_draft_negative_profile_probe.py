@@ -496,3 +496,192 @@ def _observed_profile_faces(
     picks = [next(iter(profile_faces(name, observed))) for name in selected]
     assert len(set(picks)) == len(selected)
     return picks
+
+
+def test_nominal_socket_key_section_clearance(native_case, native_session, native_query):
+    """Given: The catalog's nominal socket, relieved opening and six-sided key.
+    When: Draft both socket flanks and all four key flank and neck faces.
+    Then: Measured independent sections give the predicted positive clearance.
+    """
+    center = -20
+    key_outer, key_inner = 33.2, 24
+    socket_outer, socket_inner = 34.2, 22
+    bottom, shoulder, top = 10.2, 12.25, 13.5
+    neck, foot, flare = 2.75, 3.775, 0.5
+    angle = -math.degrees(math.atan(0.1))
+    flank = 0.1 * math.sqrt(1 + flare**2)
+    neck_rate = 0.1
+    relief_z = 12.5
+    samples = [
+        (x, z)
+        for x in (24.05, 29, 33.15)
+        for z in (10.25, 11, 12.24, 12.49, 12.51, 12.95)
+    ]
+
+    def contour(points):
+        names = tuple(f"s{i}" for i in range(len(points)))
+        return ContourIR(
+            tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
+            tuple(LineSegmentIR(name) for name in names),
+        ), names
+
+    def widths(backend, name, stations, expected):
+        hits = native_query(
+            backend,
+            "view.pick",
+            {
+                "bodies": [name],
+                "clouds": False,
+                "rays": [
+                    {"origin": [x, center + sign * 20, z], "dir": [0, -sign, 0]}
+                    for x, z in stations
+                    for sign in (-1, 1)
+                ],
+            },
+        )["hits"]
+        assert len(hits) == 2 * len(stations)
+        result = {}
+        for (x, z), left, right in zip(stations, hits[::2], hits[1::2], strict=True):
+            half = expected(x, z)
+            assert left["point"] == pytest.approx([x, center - half, z], abs=1e-5)
+            assert right["point"] == pytest.approx([x, center + half, z], abs=1e-5)
+            result[(x, z)] = (center - left["point"][1], right["point"][1] - center)
+        return result
+
+    def drafted_widths(name, points, selected, outer, inner, expected, volume):
+        output, command = native_case(f"nominal_draft_{name}")
+        profile, names = contour(points)
+        source = ShapeIR(
+            ExtrudeIR(
+                SketchIR(name, Plane.YZ, (profile,), offset=outer),
+                outer - inner,
+                direction=Direction.NEGATIVE,
+            ),
+            name=name,
+        )
+        with native_session(output, command, role="build") as backend:
+            result = backend.execute(ModelIR((source,)))
+            faces = _observed_profile_faces(
+                backend, native_query, result, source, names, selected, name
+            )
+            applied = native_query(
+                backend,
+                "solid.draft",
+                {
+                    "body": name,
+                    "faces": faces,
+                    "angle": angle,
+                    "neutral": {"origin": [outer, 0, 0], "normal": [1, 0, 0]},
+                    "pull": [-1, 0, 0],
+                },
+            )
+            assert applied["changed_bodies"] == [name]
+            assert applied["created_bodies"] == applied["removed_bodies"] == []
+            (body,) = backend.measure()
+            assert body.name == name and body.closed
+            assert body.volume_mm3 == pytest.approx(volume, abs=1e-4, rel=0)
+            assert body.minimum[0] == pytest.approx(inner, abs=1e-5)
+            assert body.maximum[0] == pytest.approx(outer, abs=1e-5)
+            assert body.minimum[2] == pytest.approx(min(z for _, z in points))
+            assert body.maximum[2] == pytest.approx(max(z for _, z in points))
+            measured = widths(backend, name, samples, expected)
+            backend.save(output / "model.sc")
+        return measured
+
+    socket_bottom, socket_top = 9.9, 14
+    upper = 2.1
+    lower = upper + (socket_top - socket_bottom) * flare
+    socket_length = socket_outer - socket_inner
+    socket_volume = (
+        socket_length * (socket_top - socket_bottom) * (lower + upper)
+        + (socket_top - socket_bottom) * socket_length**2 * flank
+    )
+    socket_width = drafted_widths(
+        "Socket",
+        (
+            (center - lower, socket_bottom),
+            (center + lower, socket_bottom),
+            (center + upper, socket_top),
+            (center - upper, socket_top),
+        ),
+        ("s1", "s3"),
+        socket_outer,
+        socket_inner,
+        lambda x, z: upper + (socket_top - z) * flare + (socket_outer - x) * flank,
+        socket_volume,
+    )
+    length = key_outer - key_inner
+    height = top - bottom
+    delta = foot - neck
+    c = flank - neck_rate
+    key_volume = (
+        2 * height * (neck * length + neck_rate * length**2 / 2)
+        + (delta**2 * length + delta * c * length**2 + c**2 * length**3 / 3)
+        / flare
+    )
+    key_width = drafted_widths(
+        "Key",
+        (
+            (center - foot, bottom),
+            (center + foot, bottom),
+            (center + neck, shoulder),
+            (center + neck, top),
+            (center - neck, top),
+            (center - neck, shoulder),
+        ),
+        ("s1", "s2", "s4", "s5"),
+        key_outer,
+        key_inner,
+        lambda x, z: max(
+            neck + neck_rate * (key_outer - x),
+            foot + flank * (key_outer - x) - flare * (z - bottom),
+        ),
+        key_volume,
+    )
+    relief_outer_half = upper + (socket_top - relief_z) * flare
+    relief_inner_half = relief_outer_half + socket_length * flank
+    relief_profile, _ = contour(
+        (
+            (socket_outer, center - relief_outer_half),
+            (socket_outer, center + relief_outer_half),
+            (socket_inner, center + relief_inner_half),
+            (socket_inner, center - relief_inner_half),
+        )
+    )
+    relief = ShapeIR(
+        ExtrudeIR(
+            SketchIR("Relief", Plane.XY, (relief_profile,), offset=relief_z),
+            socket_top - relief_z,
+        ),
+        name="Relief",
+    )
+    output, command = native_case("nominal_draft_relief")
+    with native_session(output, command, role="build") as backend:
+        backend.execute(ModelIR((relief,)))
+        (body,) = backend.measure()
+        assert body.name == "Relief" and body.closed
+        assert body.volume_mm3 == pytest.approx(
+            socket_length * (relief_outer_half + relief_inner_half) * (socket_top - relief_z),
+            abs=1e-4,
+            rel=0,
+        )
+        relief_width = widths(
+            backend,
+            "Relief",
+            [(x, z) for x, z in samples if z > relief_z],
+            lambda x, z: relief_outer_half + (socket_outer - x) * flank,
+        )
+        backend.save(output / "model.sc")
+
+    gaps = []
+    for x, z in samples:
+        for side in (0, 1):
+            aperture = socket_width[(x, z)][side]
+            if z > relief_z:
+                aperture = max(aperture, relief_width[(x, z)][side])
+            clearance = aperture - key_width[(x, z)][side]
+            assert 0.21 < clearance < 0.34
+            gaps.append(clearance)
+    assert shoulder + (flank - neck_rate) * length / flare < relief_z
+    assert shoulder + flank * length / flare > top
+    print("NOMINAL_CLEARANCE_MM", min(gaps), max(gaps))
