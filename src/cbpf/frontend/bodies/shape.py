@@ -777,6 +777,7 @@ class Shape:
             The same body history with the Draft operation.
         """
         require_owned(self)
+        selection: tuple[Faces, ...]
         if isinstance(faces, Faces):
             selection = (faces,)
         elif isinstance(faces, (tuple, list)):
