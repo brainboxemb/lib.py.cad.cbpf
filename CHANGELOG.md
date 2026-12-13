@@ -68,7 +68,8 @@ and API of the step in which they appear.
 
   Count includes the original and remains editable at count one.
   The initial scope is one unnamed, unannotated, unshared direct
-  cylinder, start alignment, no reversal or omission and a single
+  cylinder with literal placement, start alignment, no reversal or
+  omission and a single
   material receiver. Connected joins and cuts retaining one solid
   are supported by this candidate; arbitrary disconnected, split
   or empty results, other tool families and independent reuse of

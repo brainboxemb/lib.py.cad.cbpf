@@ -46,7 +46,7 @@ def test_ordinary_pattern_tool(
         "pitch_mm": 3 if layout == "overlap" else 10,
         "row_pitch_mm": 12,
         "height_mm": 5 if cut else 8,
-        "seed_z_mm": 3 if cut else 4,
+        "diameter_mm": 4,
     }
     values = initial.copy()
     params = {
@@ -56,6 +56,7 @@ def test_ordinary_pattern_tool(
         for name, value in initial.items()
     }
     x0 = -5 if layout == "outside" else 10
+    z = 3 if cut else 4
     plate = ShapeIR(
         BoxIR(60, 40, 5),
         position=(30, 20, 0),
@@ -63,8 +64,8 @@ def test_ordinary_pattern_tool(
         name="Plate",
     )
     seed = ShapeIR(
-        CylinderIR(4, params["height_mm"]),
-        position=(x0, 15, params["seed_z_mm"]),
+        CylinderIR(params["diameter_mm"], params["height_mm"]),
+        position=(x0, 15, z),
         anchor=Anchor.BOTTOM,
     )
     tools = ShapeIR(
@@ -88,15 +89,18 @@ def test_ordinary_pattern_tool(
         assert body.name == "Plate" and body.closed
         count, rows = values["tool_count"], values["row_count"]
         pitch, dy = values["pitch_mm"], values["row_pitch_mm"]
-        height, z = values["height_mm"], values["seed_z_mm"]
+        height, radius = values["height_mm"], values["diameter_mm"] / 2
         xs = [x0 + i * pitch for i in range(count) if x0 + i * pitch >= 0]
         ys = [15 + j * dy for j in range(rows)]
         overlap = (
-            8 * math.acos(pitch / 4) - pitch / 2 * math.sqrt(16 - pitch**2)
-            if pitch < 4
+            2 * radius**2 * math.acos(pitch / (2 * radius))
+            - pitch / 2 * math.sqrt(4 * radius**2 - pitch**2)
+            if pitch < 2 * radius
             else 0
         )
-        area = rows * (len(xs) * 4 * math.pi - max(0, len(xs) - 1) * overlap)
+        area = rows * (
+            len(xs) * math.pi * radius**2 - max(0, len(xs) - 1) * overlap
+        )
         expected = 12000 + area * (z - 5 if cut else z + height - 5)
         assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
         assert body.minimum == pytest.approx((0, 0, 0), abs=1e-5)
@@ -108,7 +112,7 @@ def test_ordinary_pattern_tool(
             (x, y + offset)
             for x in xs + [(a + b) / 2 for a, b in zip(xs, xs[1:])]
             for y in ys
-            for offset in (0, 2.5)
+            for offset in (0, 3)
         ]
         hits = native_query(
             backend,
@@ -121,7 +125,9 @@ def test_ordinary_pattern_tool(
         )["hits"]
         assert len(hits) == len(points)
         for hit, (x, y) in zip(hits, points, strict=True):
-            covered = any((x - cx) ** 2 + (y - cy) ** 2 < 4 for cx, cy in centers)
+            covered = any(
+                (x - cx) ** 2 + (y - cy) ** 2 < radius**2 for cx, cy in centers
+            )
             expected_z = (z if cut else z + height) if covered else 5
             assert hit["point"] == pytest.approx((x, y, expected_z), abs=1e-5)
 
@@ -159,7 +165,7 @@ def test_ordinary_pattern_tool(
         edits.extend(
             [
                 ("height_mm", initial["height_mm"] + 1),
-                ("seed_z_mm", initial["seed_z_mm"] - 0.5),
+                ("diameter_mm", 4.6),
                 ("tool_count", 2),
                 ("tool_count", 1),
                 ("tool_count", 3),

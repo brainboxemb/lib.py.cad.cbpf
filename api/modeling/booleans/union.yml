@@ -8,7 +8,7 @@ description: |
 
   **Operation order.** Use parentheses to control which bodies are joined first. For a + b + c, the first two bodies are joined before adding c. For a + (b + c), b and c are joined first. SolidCraft uses that completed right-hand union as the target of the final join, while Forge retains the written operand order. The result can be positioned like a primitive.
 
-  **Patterned tool.** An ordinary rectangular pattern of an unshared, unnamed and unannotated direct cylinder may be the right operand. The initial case supports start alignment, no reversal or omissions and one connected receiver. Count and pitch remain editable, including count one. Do not separately realize or reuse the seed or pattern as independent geometry, or select the resulting composite Boolean as one feature.
+  **Patterned tool.** An ordinary rectangular pattern of an unshared, unnamed and unannotated direct cylinder with literal placement may be the right operand. The initial case supports start alignment, no reversal or omissions and one connected receiver. Count and pitch remain editable, including count one. Do not separately realize or reuse the seed or pattern as independent geometry, or select the resulting composite Boolean as one feature.
 
   **Limitations.** Connected unions producing one solid are supported. Joining bodies is different from grouping independent bodies in a component or assembly. Arbitrary disconnected unions have not been established.
 usage:

@@ -27,8 +27,9 @@ Existing models need no migration.
 First scope is a direct unshared unnamed unannotated CylinderIR
 seed, ordinary unshifted rectangular BodyPatternIR, original-inclusive
 count, start/start alignment, false/false reversal and no omission,
-right operand of join or cut on one material receiver. Keep direct
-primitive dimensions/placement expressions and pattern expressions.
+right operand of join or cut on one material receiver. Keep editable direct primitive dimensions and pattern expressions;
+initial seed placement is literal. Symbolic move is a distinct BodyMoveIR
+source and is outside this direct CylinderIR checkpoint.
 Count one retains an editable repeat. Overlapping cylinders and an
 unchanged original cut are permitted where SolidCraft supports the
 material operation. Connected-solid join and single remaining cut
@@ -79,3 +80,16 @@ engine feasibility, not proof of the new authored lowering.
 S157 exact snapshot 7cde17ec, permanent 49089796261 and Extended
 49090308617 passed. Attached annular extrusion remains a separate
 checkpoint, not part of this implementation.
+
+## First geometry feedback
+
+49092469261 failed before CAD execution: the new test attempted to put a
+ParameterIR directly into ShapeIR.position. The existing neutral contract
+requires finite numeric coordinates; a symbolic public move creates a
+BodyMoveIR instead. That source is not the direct CylinderIR subset.
+Use the actual supported literal placement and independently edit diameter
+and height, both grid counts and pitches. Retain the same analytic volume,
+section, identity and save/reopen assertions. Add a refusal for symbolic
+moved seed and document the limitation explicitly; do not broaden neutral
+placement or silently freeze the expression. Track the symbolic placement
+case as a separate capability under #483/#475.
