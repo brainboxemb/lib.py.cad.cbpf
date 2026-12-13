@@ -38,3 +38,12 @@ specifications:
       silently substitute a separate body pattern. Refuse independent uses,
       unsupported pattern modes and single-feature selection of the composite
       Boolean. Retain the single-receiver and terminal-pattern checks.
+  - id: BKS-SC-SHAPE-ATTACHED-PATTERN-TOOL
+    title: Repeat the exact attached extrusion on its current receiver
+    realizes: [SPEC-SHAPE-ATTACHED-PATTERN-TOOL]
+    statement: >-
+      Reuse the existing face extrusion and feature repeat on one receiver.
+      Preserve the exact sketch face and observed extrusion feature, with
+      no independent tool body or Combine. Reject unsupported profiles,
+      extent, placement, independent use and other source owners before
+      execution. Preserve later face operations on the completed receiver.
