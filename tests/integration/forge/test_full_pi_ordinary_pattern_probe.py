@@ -45,7 +45,7 @@ def test_full_pi_ordinary_pattern_consumer(native_case, forge_session, native_qu
         y = (values["board_depth_mm"] + 10) / 2
         assert body.minimum == pytest.approx((-x, -y, 0), abs=1e-4)
         assert body.maximum == pytest.approx((x, y, values["height_mm"]), abs=1e-4)
-        rows = native_query(backend, "parameters.list", {})["parameters"]
+        rows = native_query(backend, "parameters.list", {"user_only": True})["parameters"]
         assert {row["name"] for row in rows} == set(_NOMINAL)
         for row in rows:
             assert row["unit"] == "mm"
