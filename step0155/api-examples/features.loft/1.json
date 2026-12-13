@@ -1,0 +1,49 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "loft",
+        "sections": [
+          {
+            "type": "sketch",
+            "name": "Foot",
+            "plane": "XY",
+            "entities": [
+              {
+                "type": "circle2d",
+                "diameter": 16.0,
+                "position": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "type": "sketch",
+            "name": "Tip",
+            "plane": "XY",
+            "entities": [
+              {
+                "type": "circle2d",
+                "diameter": 8.0,
+                "position": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "offset": 12.0
+          }
+        ]
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Frustum"
+    }
+  ]
+}
