@@ -39,3 +39,6 @@ specifications:
   - id: BKS-SC-CUT-RIM
     realizes: [SPEC-CUT-RIM]
     statement: Bind the exact target-bound named extrusion command and reuse the existing observed generated faces and adjacent cardinal cap selection. Do not select by fixed coordinate picks or create duplicate geometry.
+  - id: BKS-SC-DRAFT-REPEAT-JOIN
+    realizes: [SPEC-DRAFT-REPEAT-JOIN, SPEC-SOLPAT-EDIT, SPEC-SOLPAT-COUNT-ONE]
+    statement: Bind the exact observed consuming Combine feature of one immediate joined drafted box or named straight contour extrusion to the linear feature pattern; require one live material receiver and preserve consumed-tool validation. Do not select the standalone Draft or reconstruct copies.

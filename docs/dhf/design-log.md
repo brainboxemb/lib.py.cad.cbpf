@@ -1,3 +1,18 @@
+# Step0157 — Repeat applied Draft tools (Draft)
+
+[Change 0425](changes/0425-drafted-tool-repeat.md), #999.
+S156 permanent, Extended and exact immutable snapshot verified.
+
+Extend existing applied source eligibility only for one immediate
+linear drafted join and its separate cut-row YZ mirror case.
+Use the actual consuming Combine feature and observed repeat names,
+preserve receiver ancestry and consumed-tool response validation.
+No neutral or public signature changes, no arbitrary Combine
+permission. Pinned SCPF bd9f4a4749c72be115eec78637ebf75667770cb1
+has no selected-face Draft; existing behavior and production code
+remain unchanged. Full source and independent geometry checks,
+Ready, permanent and archive required.
+
 # Step0156 — Draft from named profile segments (Accepted)
 
 [Change 0424](changes/0424-named-profile-face-draft.md), #999.
