@@ -77,7 +77,9 @@ and API of the step in which they appear.
   Grouped or named selection of the moved tool and symbolic ordinary
   patterned Boolean tools remain outside this extension. Existing
   ordinary joins and cutting patterns are unchanged; no migration.
-  Candidate evidence pending acceptance.
+  Measured on SolidCraft with both signed Z axes, count growth/shrink,
+  saved position and size edits, and the BusPrint spacer and bore
+  arrangement. No catalog migration.
 
 ## [Step 0159] - 2026-12-13
 

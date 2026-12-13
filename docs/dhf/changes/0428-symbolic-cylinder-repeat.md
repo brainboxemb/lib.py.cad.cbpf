@@ -82,3 +82,11 @@ itself is unchanged. The separate verification module found the new
 witness lacked its structured Given/When/Then test description; correct
 that test metadata without changing its assertions. Full Ready remains
 required.
+
+## Accepted result
+
+Full Ready 49139666569 passed at 85fb2509. Owner-policy integration
+at 91d5a3f1 followed; permanent primary 49148293429 passed and
+published 7eb9b8af. Immutable snapshot/step0160 824009c5 has the
+identical source tree 34520e7901b3e3d36686d172dfbd0b3dd4254489.
+See the [completed review](../history/reviews/step0160-symbolic-cylinder-repeat.md).
