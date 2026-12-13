@@ -60,3 +60,16 @@ join/cut refusal, existing independent and explicit cut controls,
 direct symbolic cut and overlap/outside-original cut, S160 horizontal
 axis anchors, and direct non-default alignment/reversal. The last
 cases do not authorize a non-default grid extension.
+
+## Candidate feedback
+
+Source 49150712700 passed 1850 unit, 479 integration, seven architecture
+and the API checks (34.6 s). Earlier lint, formatter and architecture
+failures were corrected: the existing shape planner owns eligibility and
+passes the chain to the Boolean translator. The architecture dependency
+assertions and all existing geometry tolerances are unchanged. Focused
+SolidCraft 49150845168 passed 11/11 neutral and public cases (61.1 s),
+including both signed Z axes, overlap, outside original cut, and all
+three public Boolean operators. Add a separate ordinary-spacer BusPrint
+case using the unchanged S160 geometric oracle and original witness.
+Full Ready and permanent evidence remain pending.
