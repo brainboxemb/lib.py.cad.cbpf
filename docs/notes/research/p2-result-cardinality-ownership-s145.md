@@ -1014,3 +1014,112 @@ an absent or invalid producer reference.
 These results supplement, rather than replace, the retained failing
 persistent-name and dynamic Move probes. They establish the next
 architectural evidence, not full acceptance of the research branch.
+
+
+## 18. Proposed result lifetime contract before multi-participant material operations
+
+Design review only. The first complete-set repeat candidate remains bounded
+to the exclusive producer path in #1027. The following proposal does not
+authorize a new public operand, step number, or modification of existing
+accepted scalar behavior.
+
+### Current implementation boundary
+
+The generic ledger in `src/cbpf/backend/core/execution.py` stores ordered
+result tuples, a set of currently live opaque handles, and feature bindings
+by operation index. The current `operand`, `operands` and `final` methods
+test live handle membership; they do not prove which operation currently
+owns that handle. The planner's `_available` check excludes consumed
+indices, except for nonconsuming copy and mirror, and the complete-set
+candidate adds the exclusive authored-use preflight. Those restrictions
+are useful and should remain, but are not a general lifetime model.
+
+For example, after recording result 0 = (A, B), then result 1 =
+(A, B, C, D) consuming (A, B), the current ledger still resolves result 0
+as a complete operand, because A and B remain live. A removed handle can
+also be observed again later under the same name. Neither fact proves
+that the earlier authored result is still available. The feature produced
+by operation 0 can remain a valid history reference while its body
+result has been transferred to operation 1.
+
+### Proposed internal representation
+
+Retain the existing owner-local BodyExecution ledger and operation indices.
+Consider replacing its live-handle set with a handle-to-current-result-index
+mapping, deriving the live-handle view from its keys. This is a replacement
+of the ledger's membership representation, not a second registry or a
+persistent body ID. Keep the ordered result tuples for the exact result
+at each operation. Resolve a complete operand only when every tuple member
+is still owned by that result index; reject missing, empty, partially
+transferred and stale results before binding a CAD command. The first
+material slice should consume entire explicitly selected prior results.
+An individual member, a partially surviving result and a persistent
+topology selector remain separate, unapproved capabilities.
+
+For an operation that replaces its inputs, transfer ownership of every
+retained handle, add genuinely new handles and retire physically removed
+handles. For a nonconsuming copy or mirror, keep source ownership and
+record new members under the new result. Validate the entire transition
+before mutating the ledger. A rejected CAD response does not imply the
+CAD model rolled back; report execution failure rather than retrying it.
+
+A material result may be a valid empty tuple with a recorded producer.
+A missing index and an empty result are different; an empty result can
+be an authored final result but not a nonempty operand. An operation
+with no material result (for example an internal removal) must not be
+silently equated with an authored empty material result. Preserve the
+planned result classification and review empty-root handling explicitly.
+Feature references have their own history contract; a transferred body
+result does not by itself invalidate its producing feature.
+
+### Test-first obligations for the next design review
+
+| Case | Expected independent observation |
+| --- | --- |
+| L01 | Record (A,B), transfer both to (A,B,C,D); old complete result refuses, new result resolves all four; the old feature binding remains available. |
+| L02 | Record A, remove A, then create a new observed A; old operand and old final root refuse, new result resolves. No persistent name claim. |
+| L03 | Consume only B of (A,B,C); earlier complete set refuses. A and C remain physically live; the first material slice must reject such a partial-source request before execution rather than silently filtering the tuple. |
+| L04 | Nonconsuming copy of A produces B; both original and copy resolve and are accounted for as distinct roots. |
+| L05 | Explicit independent A and B plus sentinel C; selected A is consumed, B retained, C unchanged. New result owns B; neither old A nor old B resolves as the earlier result. |
+| L06 | Split A into two and remove B; new result owns exactly the two split bodies, C remains a distinct live root. No persistent per-split member identity claimed. |
+| L07 | Consume A and B completely; record a valid empty material result. Nonempty operand demand refuses it; final inventory contains only C. Missing or duplicate root indices are rejected. |
+| L08 | Invalid duplicate, unknown consumed or unrelated live handle in a transition fails without changing result ownership or feature bindings. |
+| L09 | Reopen and vary saved cut depth so selected bodies disappear and reappear; verify analytic bounds and volumes and exact feature identity. A prior execution's observed body handles are not persistent authored references. |
+| L10 | Two owner-local ledgers may observe equal handle values; neither is evidence of ownership in the other owner. Reject cross-owner participation in planning. |
+
+L01/L02 are currently known gaps by source inspection, not executed test
+failures. L03–L10 define proposed acceptance criteria, not completed tests.
+Before changing existing scalar resolution, review all current copy, mirror,
+attachment, topology and feature dependencies against the new ownership
+rules. Preserve existing independent expected results and measure the
+single-receiver path; do not broaden the first complete-set repeat to
+all material/transform operations.
+
+### Material participant boundary
+
+The explicit fixed-participant cut probes in #1026 show that participant
+selection, observed material effects and result ownership are distinct.
+For a first bounded material application, require two explicitly authored
+same-owner single-body results, one finite cut feature and independent
+unchanged roots. With selected handles P, live owner inventory L,
+completed other groups O, created bodies N, removed bodies R and changed
+bodies H, proposed adapter checks include:
+
+- P is nonempty, unique and a subset of L, disjoint from O.
+- R and H are disjoint subsets of P; N is disjoint from L and O.
+- The observed document inventory equals (L minus R) union O union N,
+  within the fresh-model execution scope.
+- The new owner-local result comprises retained selected bodies and
+  declared new bodies; unrelated roots are never transferred.
+- Actual retained/changed/split effects must match independent geometry
+  evidence. The response list alone cannot prove the correct cut.
+
+This is not a dynamic membership contract. The upstream fixed-participant
+command uses names at its timeline position. A producer feature selection
+that follows parameter-driven membership would require separate evidence.
+An initially empty result that becomes nonempty on saved replay does not
+make body names persistent across executions.
+
+The exact-inventory correction for #1027 is independent of this proposal.
+Keep S161 active and S162 parked. Review and accept the bounded first
+complete-set scope before implementing a dependent material milestone.
