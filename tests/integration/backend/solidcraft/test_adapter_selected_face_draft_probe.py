@@ -1,5 +1,6 @@
 """Measure selected-face Draft directly on the pinned SolidCraft runtime."""
 
+import json
 import math
 
 import pytest
@@ -8,6 +9,7 @@ from cbpf.ir import BoxIR, ExtrudeIR, ModelIR, ShapeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
+from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Plane
 
 
@@ -366,6 +368,23 @@ def test_draft_follows_source_and_neutral_edits(
             if use_names
             else [[10, -6, 0], [10, 6, 0]]
         )
+        neutral = {"origin": ["neutral_mm", 0, 0], "normal": [1, 0, 0]}
+        if use_names:
+            # Exercise the actual reusable construction-plane command and ID.
+            plane = native_query(
+                backend,
+                "construct.plane.offset",
+                {
+                    "name": "DraftNeutral",
+                    "base": {
+                        "origin": ["neutral_mm", 0, 0],
+                        "x_dir": [0, 1, 0],
+                        "y_dir": [0, 0, 1],
+                    },
+                    "offset": 0,
+                },
+            )
+            neutral = plane["feature"]
         result = native_query(
             backend,
             "solid.draft",
@@ -373,7 +392,7 @@ def test_draft_follows_source_and_neutral_edits(
                 "body": "Slide",
                 "faces": picks,
                 "angle": "draft_deg",
-                "neutral": {"origin": ["neutral_mm", 0, 0], "normal": [1, 0, 0]},
+                "neutral": neutral,
             },
         )
         assert result["changed_bodies"] == ["Slide"]
@@ -403,3 +422,80 @@ def test_draft_follows_source_and_neutral_edits(
             backend.save(path)
             native_query(backend, "doc.open", {"path": str(path)})
             verify(backend, w, length, offset, angle)
+
+
+@pytest.mark.parametrize(
+    "point,expected_class",
+    [
+        ((10, 6, 0), "on"),
+        ((10, 5, 0), "inside"),
+        ((10, 7, 0), "outside"),
+        ((10, 6, 3), "on"),
+        ((20, 6, 3), "on"),
+        ((10, 27.5, 0), "outside"),
+    ],
+)
+def test_draft_point_selection_observations(
+    point, expected_class, native_case, native_session, native_query
+):
+    """Given: A prism, another body and interior, off-surface or boundary picks.
+    When: Observe exact point classification and attempt a raw Draft.
+    Then: The classification agrees with the known geometry; retain the
+          actual command outcome without asserting unsupported rejection rules.
+    """
+    output, command = native_case(
+        "draft_pick_" + "_".join(str(v) for v in point)
+    )
+    model = ModelIR(
+        (
+            ShapeIR(BoxIR(20, 12, 6), position=(10, 0, 0), name="Slide"),
+            ShapeIR(BoxIR(5, 5, 5), position=(10, 30, 0), name="Other"),
+        )
+    )
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        before = {body.name: body for body in backend.measure()}
+        observed = native_query(
+            backend,
+            "inspect.classify_points",
+            {"body": "Slide", "points": [list(point)]},
+        )
+        assert observed["body"] == "Slide"
+        (row,) = observed["results"]
+        assert row["class"] == expected_class
+        if expected_class == "on":
+            assert row["face"]
+            assert math.hypot(*row["normal"]) == pytest.approx(1)
+        # A single face identity from the classifier is not proof of unique
+        # interior membership. Preserve actual raw outcomes for review.
+        outcome = {"classification": row}
+        try:
+            result = native_query(
+                backend,
+                "solid.draft",
+                {
+                    "body": "Slide",
+                    "faces": [list(point)],
+                    "angle": 5,
+                    "neutral": "YZ",
+                },
+            )
+            outcome["response"] = result
+            assert result["changed_bodies"] == ["Slide"]
+            assert not result["created_bodies"] and not result["removed_bodies"]
+        except ForgeError as error:
+            outcome["refusal"] = str(error)
+        after = {body.name: body for body in backend.measure()}
+        assert after["Other"].volume_mm3 == pytest.approx(125)
+        assert after["Other"].minimum == before["Other"].minimum
+        assert after["Other"].maximum == before["Other"].maximum
+        assert set(after) == {"Slide", "Other"}
+        assert after["Slide"].closed
+        if "refusal" in outcome:
+            assert after["Slide"].volume_mm3 == pytest.approx(1440)
+        elif point == (10, 6, 0):
+            assert after["Slide"].volume_mm3 == pytest.approx(
+                1440 - 6 * 200 * math.tan(math.radians(5)), abs=1e-4
+            )
+        outcome["volume_mm3"] = after["Slide"].volume_mm3
+        (output / "draft_pick.json").write_text(json.dumps(outcome, indent=2))
