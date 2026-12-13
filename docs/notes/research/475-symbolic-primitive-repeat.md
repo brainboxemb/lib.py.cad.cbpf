@@ -101,3 +101,25 @@ The next probe checks the actual current public moved-cylinder and
 moved-sphere paths, rather than inferring a public limitation from
 command-level research. S159 merged at 945fe672; permanent pending
 when this research was prepared. No implementation changes.
+
+## Current public behavior — measured correction
+
+Run 49100751773 on merged S159 (research head 79de8b02) passed both
+baseline cases. The public symbolically moved cylinder join is refused
+at backend translation with BACKEND_UNSUPPORTED_OPERATION. The public
+symbolically moved sphere cut and rectangular repeat actually works for
+the measured simple plate, via an independently created and moved sphere,
+then a consuming Combine whose feature is repeated. Independent volume,
+all four relief depths, length and width edits and saved reopening pass.
+The earlier command-level result must not be interpreted as evidence that
+the public sphere repeat is unsupported. Direct receiver-bound sphere
+lowering would be an optimization / history simplification, not a
+prerequisite to repeating the measured sphere cut. The actual full drill
+template with preceding round marks and later crop has not yet been
+verified through this public Combine route. Raw receiver-bound overlap
+research passed separately (49100534538).
+
+Prioritize the actual cylinder join capability gap for the next reviewed
+implementation. Reassess the sphere optimization and its effect on
+existing Combine behavior separately; do not broaden the change merely
+because both direct commands are feasible.
