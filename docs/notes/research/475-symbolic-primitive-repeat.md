@@ -88,3 +88,16 @@ The follow-up probe measures the union of the through mark and half
 sphere cap, not the full sphere subtraction on untouched stock.
 Its pitch derives from PCB length plus the end extension, as in the
 actual model. This is separate engine-level research.
+
+## Actual round mark overlap
+
+Run 49100534538 at baaf992f on S158 passed the four half-cylinder
+marks followed by repeated spherical reliefs. Independent union volume
+and bottom ray sections passed through PCB length and width edits and
+saved reopening. The direct applied feature route is feasible even
+when the original relief overlaps existing through-cut geometry.
+
+The next probe checks the actual current public moved-cylinder and
+moved-sphere paths, rather than inferring a public limitation from
+command-level research. S159 merged at 945fe672; permanent pending
+when this research was prepared. No implementation changes.
