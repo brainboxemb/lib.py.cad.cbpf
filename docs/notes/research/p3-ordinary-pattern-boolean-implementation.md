@@ -234,3 +234,17 @@ restriction is necessary for this measured collinear case. Static
 Combine is still not associative when count grows. The extra witness
 for an original cut outside the receiver is separate; its result must
 be recorded before general no-overlap seed behavior is claimed.
+
+The outside-original-cut witness also passed, #1011 run 49090194297:
+both initial count one and three, with the original cylinder entirely
+outside Plate and later stations wholly in material. Count one
+preserves the unchanged Plate and the editable cut/pattern features;
+count growth, reduction and pitch edits retain the predicted pocket
+volumes and saved reopening. Do not introduce a requirement for
+initial seed intersection for this measured cut subset. The
+connected-solid join limitation remains separate.
+
+S157 permanent and archive are verified: DEV f4afab58, primary
+49089796261, snapshot/step0157 7cde17ec with matching tree d95016e0.
+The prerequisite is met; S158 remains a scope proposal before
+implementation. Review #1012 records the next checkpoint.
