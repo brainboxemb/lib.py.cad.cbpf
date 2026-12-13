@@ -123,3 +123,64 @@ Prioritize the actual cylinder join capability gap for the next reviewed
 implementation. Reassess the sphere optimization and its effect on
 existing Combine behavior separately; do not broaden the change merely
 because both direct commands are feasible.
+
+
+## Proposed next bounded checkpoint — symbolic cylinder join repeat
+
+Pending maintainer review; do not activate a step or change product source
+from this research branch. The current public failure is specifically the
+immediate applied rectangular cylinder join. Preserve the existing
+public form:
+
+```python
+post = Cylinder(d=8, h=post_height_mm, anchor=Anchor.BOTTOM).move(
+    x=-pcb_length_mm / 2 + 4, y=-0.5, z=2,
+)
+plate = plate + post
+plate = plate.rectangular_pattern(
+    post, count=(2, 1), spacing=(pcb_length_mm - 8, 12),
+)
+```
+
+Initial scope: exact immediate singular applied source, default XY grid,
+start alignment, no reversal or omission; one exclusive unnamed,
+unannotated cylinder and its relative BodyMoveIR chain. Keep the outer
+authored operand identity for source selection. Do not interpret equal
+geometry as the same authored tool. Retain the cylinder axis, anchor,
+dimension and coordinate expressions. Count includes the original and
+count one remains editable. No ordinary symbolic-pattern Boolean operand,
+named selection, transformed group, rotation, shared tool, copy, new
+mirror mode or new public signature. Unrelated ordinary Boolean operations
+and the already working moved-sphere cut route remain unchanged.
+
+Implementation review points:
+
+- Eligibility in pattern_sources.py must require the singular immediate
+  operation reference, not broaden the additive group predicate. Use
+  a single recognition routine for the admissible move chain.
+- _CopyPlan.direct_pattern_sources also includes mirror/group demands;
+  membership alone is not sufficient to opt a join into this new
+  lowering. Record or pass the exact qualified rectangular demand,
+  without altering other demand classifications.
+- The S158 material-ownership preflight must check the complete chain
+  and terminal cylinder for independent use, including roots and owners.
+  Reject metadata on any consumed chain node. Do not consume a shared
+  cylinder merely because only the outer move is exclusive.
+- Compose offsets with add_scalar and primitive_center_coordinates,
+  including each wrapper position. Reuse apply_primitive(center=...)
+  on the original terminal primitive and actual receiver. Bind its
+  observed feature index to the authored join, then use existing
+  emit_pattern and resolve_feature_spans. No frozen coordinates,
+  synthetic shape, temporary tool body or Combine for this route.
+- Source tests must check exact symbolic center/anchor, signed axis,
+  multiple moves, preserved authored IR, exact feature index and
+  pre-execution refusal of independent uses, metadata, unsupported
+  operations and source references. Retain existing tests for all
+  unaffected routes.
+- Measured adapter and public component cases must independently verify
+  station centers, post tops, receiver bounds and volumes through
+  count 1→2→1→2, PCB length, width, diameter/height, both pitches and
+  saved reopen. Compare the command-level evidence above; do not
+  replace measurements with plan-only assertions.
+- Full Ready, owner integration, permanent primary and immutable archive
+  follow the normal acceptance sequence. Catalog migration is separate.
