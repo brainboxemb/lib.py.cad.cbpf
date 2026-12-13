@@ -1426,7 +1426,6 @@ class AttachmentIR:
                     BodyPatternIR,
                     EdgeModifierIR,
                     ShellIR,
-                    DraftIR,
                     BodyMoveIR,
                     BodyRenameIR,
                     BodyCopyIR,

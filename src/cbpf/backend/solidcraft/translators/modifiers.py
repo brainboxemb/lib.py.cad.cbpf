@@ -38,7 +38,8 @@ from cbpf.ir.shape import (
     ShellIR,
 )
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Edges
+from cbpf.shared.geometry import Edges, Plane
+from cbpf.shared.geometry.plane import standard_frame
 from cbpf.shared.geometry.rotation import Matrix4
 
 
@@ -94,13 +95,15 @@ def plan_modifier(
         if position != (0, 0, 0):
             raise planning_error("Draft requires an unshifted receiver operation.")
         source = context.realize(geometry.source, position)
+        plane = geometry.neutral_plane
+        base = plane if isinstance(plane, Plane) else plane.base
         return context.emit(
             PlannedCommand(
                 DraftCommand(
                     native_scalar(geometry.angle_deg, "deg"),
                     tuple(Face(geometry.source, face) for face in geometry.faces),
                     geometry.neutral_plane,
-                    geometry.pull,
+                    geometry.pull or standard_frame(base).z,
                 ),
                 source,
                 expected_name=shape.name,

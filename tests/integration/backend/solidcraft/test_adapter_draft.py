@@ -82,6 +82,21 @@ def test_draft_saved_geometry(pull_sign, native_case, native_session, native_que
                 abs=1e-5,
             )
 
+        planes = native_query(backend, "model.faces", {"body": "Slide"})["faces"]
+        assert len(planes) == 6
+        for axis, value, sign in (
+            (0, 10 - length / 2, -1),
+            (0, 10 + length / 2, 1),
+            (2, -3, -1),
+            (2, 3, 1),
+        ):
+            normal = [sign if i == axis else 0 for i in range(3)]
+            selected = [
+                face for face in planes if face["plane_normal"] == pytest.approx(normal)
+            ]
+            assert len(selected) == 1
+            assert selected[0]["point"][axis] == pytest.approx(value, abs=1e-5)
+
     with native_session(output, command, role="build") as backend:
         backend.execute(model)
         verify(backend, 12, 20, 2, 5)
@@ -135,3 +150,31 @@ def test_draft_refuses_absent_cardinal_face(native_case, native_session):
         with pytest.raises(ForgeError) as caught:
             backend.execute(model)
         assert caught.value.code == "FACE_NOT_FOUND"
+
+
+@pytest.mark.verifies("VER-DRAFT-GEOMETRY", id="TEST-DRAFT-STANDARD-PLANES")
+@pytest.mark.parametrize(
+    "plane,position,faces",
+    [
+        (Plane.XY, (0, 0, 10), (Faces.LEFT, Faces.RIGHT)),
+        (Plane.XZ, (0, -10, 0), (Faces.LEFT, Faces.RIGHT)),
+        (Plane.YZ, (10, 0, 0), (Faces.FRONT, Faces.BACK)),
+    ],
+)
+def test_draft_standard_plane_default_pull(
+    plane, position, faces, native_case, native_session
+):
+    """Given: A cube lying on the positive side of a standard plane.
+    When: Draft its two opposite sides without an explicit pull.
+    Then: The volume shrinks along the CBPF plane normal.
+    """
+    output, command = native_case(f"draft_standard_{plane.value}")
+    source = ShapeIR(BoxIR(20, 20, 20), position=position, name="Block")
+    model = ModelIR((ShapeIR(DraftIR(source, 5, faces, plane), name="Block"),))
+    with native_session(output, command) as backend:
+        backend.execute(model)
+        (body,) = backend.measure()
+        assert body.name == "Block" and body.closed
+        assert body.volume_mm3 == pytest.approx(
+            8000 * (1 - math.tan(math.radians(5))), abs=1e-4, rel=0
+        )

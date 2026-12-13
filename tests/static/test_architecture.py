@@ -1904,6 +1904,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
             "cbpf.shared.geometry",
             "cbpf.shared.geometry.rotation",
+            "cbpf.shared.geometry.plane",
         },
         "backend/solidcraft/translators/transforms.py": {
             "cbpf.backend.solidcraft.pattern_sources",
