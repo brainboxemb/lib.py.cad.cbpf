@@ -1,4 +1,7 @@
 schema: 1
 branch: issue/475-s160-symbolic-cylinder-repeat
 steps: [step0160]
-layers: [static, unit, docs, integration]
+layers: [backend]
+library_tests:
+  - integration/backend/solidcraft/test_adapter_symbolic_cylinder_repeat.py
+  - integration/forge/test_public_symbolic_cylinder_repeat.py
