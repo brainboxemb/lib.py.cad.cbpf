@@ -42,7 +42,32 @@ composition scope before implementation. Preserve #990 tapered extrusion
 research separately; it is not selected-face Draft. #989 Boss Desktop
 and #975 remain independent. No catalog migration is a library gate.
 
-## Current status — S155 accepted (2026-12-13)
+## Active candidate — S157 repeat applied Draft tools
+
+Change 0425 and #999: preserve the existing public source selection,
+admit the exact consuming Combine of an immediate drafted join in a
+linear row, and mirror a drafted cut with its own immediate row in YZ.
+#1007 and #1008 verify SolidCraft feasibility, including count-one
+initial and saved states, angle and pitch edits. S156 accepted and
+archived. No ordinary Shape-pattern Boolean or catalog change.
+
+## Current status — S156 accepted (2026-12-13)
+
+S156 (#1006, Change 0424) is accepted on DEV at `95e11a46`.
+Permanent primary 49087586010 published `5d90b176`; immutable
+`snapshot/step0156` at `a346174f` has the exact tested source tree.
+1748 unit, 479 integration, 539 tooling, 703 SolidCraft, all required
+checks passed. Independent Extended 49088211146 is separate.
+[Review](../dhf/history/reviews/step0156-named-profile-face-draft.md).
+Named straight profile Draft, including negative-offset extrusion and
+mixed distinct selection, is accepted. #1008 run 49088152564 verifies
+both actual parameter-dependent Path2D profiles standalone and in a
+component, and the direct SolidCraft consuming Combine repeat/mirror
+cases with initial count one and three, angle/count/pitch edits and
+reopen. The proposed next bounded composition step is S157 / Change
+0425. The research branches are not part of the accepted product.
+
+## S155 accepted (2026-12-13)
 
 S155 (#1002, Change 0423) is accepted on DEV at `b26e7ee5`.
 Permanent primary 49081606742 published `54febd82`; immutable
@@ -58,15 +83,6 @@ saved edits. Raw edge/corner picks can draft two faces unexpectedly.
 The maintainer's continuation after the S156 proposal is recorded in
 Change 0424 as authorization for that bounded selector. No catalog
 migration or SCPF change.
-
-## Active candidate — S156 named profile face Draft
-
-Change 0424 and #999: reuse authored SegmentReference selections
-and existing exact cap observations for inclined side faces of one
-direct contour extrusion. #1005 run 49083585991 passed all seven
-focused feasibility cases. Additive repeat and grouped mirror remain
-separate. Complete full qualification and immutable archive before
-starting the dependent composition change.
 
 ## Current status — S154 accepted (2026-12-12)
 

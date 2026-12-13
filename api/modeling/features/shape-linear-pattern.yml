@@ -15,7 +15,9 @@ description: |
 
   **Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
 
-  **Limitations.** Arbitrary histories, copied bodies, unsupported composite tool types and body or sheet omission are not supported. Direct additive joins outside the documented rectangular cases and Boss patterns are not supported.
+  **Drafted joins.** Immediately after joining a separately drafted box or a supported straight-contour extrusion, supply that drafted tool as source. Repeat its applied join on the same body, not the independent tool. This case supports a start-aligned, unreversed row without omissions, including an editable count of one.
+
+  **Limitations.** Arbitrary histories, copied bodies, unsupported composite tool types and body or sheet omission are not supported. Other direct additive joins outside the documented rectangular cases and Boss patterns are not supported.
 usage:
   - description: Repeat a hole along a row, leaving two empty positions.
     code: |
@@ -35,6 +37,18 @@ usage:
       cutter = Cylinder(d=8, h=20).move(x=-60)
       plate = plate - cutter
       plate = plate.linear_pattern(cutter, count=4, spacing=30)
+  - description: Repeat a drafted additive tool on the same stock.
+    code: |
+      from cbpf import Axis, Box, Faces, Plane
+
+      stock = Box(44, 60, 12).move(z=6)
+      key = Box(20, 8, 6).move(x=12, y=-15, z=14)
+      key = key.draft(
+          3, faces=(Faces.FRONT, Faces.BACK),
+          neutral_plane=Plane.YZ.move(x=2), pull=Axis.X,
+      )
+      stock = stock + key
+      model = stock.linear_pattern(key, count=3, spacing=15, direction=Axis.Y)
   - description: Pattern a body.
     code: |
       from cbpf import Axis, Box

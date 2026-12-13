@@ -113,3 +113,9 @@ verifications:
     method: Load the documented cutter mirror example through Forge and execute it.
     criteria:
       - Expected IR, one closed plate, two exact cylindrical bores, independent volume and bounds agree; one feature-mode mirror and no body removal. Retain IR, execution, measurement and preview evidence.
+  - id: VER-DRAFT-REPEAT-MIRROR-GEOMETRY
+    verifies: [SPEC-DRAFT-REPEAT-MIRROR, BKS-SC-DRAFT-REPEAT-MIRROR, SPEC-SOLPAT-EDIT]
+    owner: integration.backend.solidcraft
+    method: Execute a drafted cut and its immediate row mirrored together, initially count one and three, with angle, count and pitch edits and reopen.
+    criteria:
+      - The mirror selects the exact cut and its repeat in timeline order, retains the single closed stock, and independently measured sections and volumes agree on both sides.

@@ -695,6 +695,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.frame",
         },
         "backend/solidcraft/pattern_sources.py": {
+            "cbpf.shared.geometry",
             "cbpf.ir.operations.history",
             "cbpf.ir.primitives3d.hole",
             "math",
@@ -1908,6 +1909,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.plane",
         },
         "backend/solidcraft/translators/transforms.py": {
+            "cbpf.backend.solidcraft.commands.pattern",
             "cbpf.backend.solidcraft.pattern_sources",
             "cbpf.ir.operations.history",
             "cbpf.shared.diagnostics",

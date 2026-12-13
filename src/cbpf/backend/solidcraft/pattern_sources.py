@@ -4,18 +4,20 @@ import math
 
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.history import receiver_history
-from cbpf.ir.primitives3d import CylinderIR
+from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.hole import HoleIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import (
     BodyPatternIR,
     BooleanIR,
+    DraftIR,
     EdgeModifierIR,
     Face,
     FeatureMirrorIR,
     ShapeIR,
 )
 from cbpf.ir.sketch import SketchIR
+from cbpf.shared.geometry import Plane
 
 
 def is_empty_applied_repeat(node: ShapeIR) -> bool:
@@ -38,6 +40,7 @@ def is_immediate_feature_pattern(pattern: BodyPatternIR) -> bool:
     return pattern.feature_source() is pattern.source and (
         isinstance(pattern.source.geometry, EdgeModifierIR)
         or is_immediate_additive_pattern(pattern)
+        or is_drafted_join_pattern(pattern)
     )
 
 
@@ -70,6 +73,37 @@ def is_eligible_additive_source(pattern: BodyPatternIR, selected: ShapeIR) -> bo
     return False
 
 
+def is_drafted_join_pattern(pattern: BodyPatternIR) -> bool:
+    """Admit one immediate linear join of a supported detached Draft tool."""
+    return (
+        pattern.operation_ref is not None
+        and pattern.feature_source() is pattern.source
+        and _drafted_linear_row(pattern)
+        and _drafted_application(pattern.source, "join")
+    )
+
+
+def is_drafted_cut_row_mirror(
+    mirror: FeatureMirrorIR, sources: tuple[ShapeIR, ...]
+) -> bool:
+    """Admit exactly the consuming cut and its own immediate linear row."""
+    if len(sources) != 2 or mirror.plane is not Plane.YZ:
+        return False
+    cut, repeated = sources
+    pattern = repeated.geometry
+    if (
+        repeated is not mirror.source
+        or not isinstance(pattern, BodyPatternIR)
+        or pattern.source is not cut
+        or not pattern.has_feature_source
+        or not _drafted_linear_row(pattern)
+        or not _drafted_application(cut, "cut")
+    ):
+        return False
+    selected = pattern.feature_sources()
+    return len(selected) == 1 and selected[0] is cut
+
+
 def is_eligible_additive_group(
     receiver: ShapeIR, selected: ShapeIR, sources: tuple[ShapeIR, ...]
 ) -> bool:
@@ -96,3 +130,26 @@ def is_eligible_additive_group(
         elif not isinstance(applied, EdgeModifierIR):
             return False
     return False
+
+
+def _drafted_linear_row(pattern: BodyPatternIR) -> bool:
+    return (
+        pattern.kind == "linear"
+        and pattern.alignment == ("start",)
+        and pattern.reversed == (False,)
+        and not pattern.suppress
+    )
+
+
+def _drafted_application(node: ShapeIR, operation: str) -> bool:
+    geometry = node.geometry
+    if not isinstance(geometry, BooleanIR) or geometry.operation != operation:
+        return False
+    tool = geometry.right.geometry
+    return isinstance(tool, DraftIR) and (
+        isinstance(tool.source.geometry, BoxIR)
+        or (
+            isinstance(tool.source.geometry, ExtrudeIR)
+            and any(isinstance(face, str) for face in tool.faces)
+        )
+    )

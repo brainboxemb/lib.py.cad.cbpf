@@ -49,6 +49,38 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0157] - 2026-12-13
+
+### Public API and behavior
+
+- **Added:** `Shape.linear_pattern(source, ...)` can repeat the
+  immediate applied join of a direct drafted box or a supported
+  straight-contour extrusion, keeping one receiver.
+
+  ```python
+  arm = arm + key
+  arm = arm.linear_pattern(key, count=3, spacing=20, direction=Axis.Y)
+  ```
+
+  The drafted tool is the exact applied source, not a separate
+  pattern of independent bodies. Count includes the original.
+  This case supports start alignment, no reversal and no omissions.
+- **Added:** `Shape.mirror(Plane.YZ, source=[cutter, base])` can
+  reflect the original applied drafted cut and its own immediately
+  following supported linear row together on the same receiver.
+
+  ```python
+  base = base - cutter
+  base = base.linear_pattern(cutter, count=3, spacing=20, direction=Axis.Y)
+  base = base.mirror(Plane.YZ, source=[cutter, base])
+  ```
+
+  The cut and generated row members remain editable as applied
+  features. Other detached tool groups, standalone Draft repetition,
+  other mirror planes for this new case and whole-body pattern
+  consumption are not added. No existing model migration is required.
+  Candidate evidence pending full acceptance.
+
 ## [Step 0156] - 2026-12-13
 
 ### Public API and behavior
@@ -80,8 +112,9 @@ and API of the step in which they appear.
   References from another contour, raw strings, duplicate actual faces,
   patterned or constrained sketches, multiple regions and prior body
   operations are not supported. No model-source migration is required.
-  Candidate evidence is pending; this entry is not accepted until
-  complete qualification passes.
+  The named flanks and four-face key are verified with closed volume,
+  section measurements and saved edits. Applied Draft repetition remains
+  outside this step.
 
 ## [Step 0155] - 2026-12-13
 

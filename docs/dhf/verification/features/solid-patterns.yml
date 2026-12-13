@@ -383,3 +383,27 @@ verifications:
     method: Build a component with a bottom datum, corner chamfers, a revolved lead-in bore pattern and a diagonal named slot cut with a grouped chamfer, pattern and two mirrors. Place a linked rotated occurrence, edit saved dimensions and reopen.
     criteria:
       - Both placements retain independently calculated volume, bounds, exact bore and slot wall and cone stations, bevel areas, rim lengths and picked bevel heights. The slot repetition binds only the selected observed operation identities in order, and both placements share one definition.
+  - id: VER-DRAFT-REPEAT-PLAN
+    verifies: [SPEC-DRAFT-REPEAT-JOIN, SPEC-DRAFT-REPEAT-MIRROR, BKS-SC-DRAFT-REPEAT-JOIN, BKS-SC-DRAFT-REPEAT-MIRROR]
+    owner: unit.backend
+    method: Plan direct detached drafted join repetition and cut-row mirror with both source orders.
+    criteria:
+      - Only the actual consuming Combine and, for mirror, its own exact row feature are selected on the same receiver.
+  - id: VER-DRAFT-REPEAT-SCOPE
+    verifies: [BKS-SC-DRAFT-REPEAT-JOIN, BKS-SC-DRAFT-REPEAT-MIRROR]
+    owner: unit.backend
+    method: Plan an earlier join, other pattern modes and unsupported mirror selections.
+    criteria:
+      - Unsupported cases are refused before SolidCraft execution; existing applied source eligibility remains unchanged.
+  - id: VER-DRAFT-REPEAT-JOIN-GEOMETRY
+    verifies: [SPEC-DRAFT-REPEAT-JOIN, BKS-SC-DRAFT-REPEAT-JOIN, SPEC-SOLPAT-EDIT, SPEC-SOLPAT-COUNT-ONE]
+    owner: integration.backend.solidcraft
+    method: Execute immediate drafted join rows initially at count one and three; edit count, pitch and angle and reopen.
+    criteria:
+      - The exact consuming Combine name is selected; the closed stock, unrelated body, all sections and analytic volume agree through edits.
+  - id: VER-DRAFT-REPEAT-PUBLIC
+    verifies: [SPEC-DRAFT-REPEAT-JOIN, SPEC-DRAFT-REPEAT-MIRROR, BKS-SC-DRAFT-REPEAT-JOIN, BKS-SC-DRAFT-REPEAT-MIRROR]
+    owner: integration.forge
+    method: Execute parameter-dependent named Path2D socket and key with applied row and mirror inside a component owner.
+    criteria:
+      - One closed receiver per owner has all original and generated measured sections and independent volume through saved count, pitch, ratio and dimension edits.
