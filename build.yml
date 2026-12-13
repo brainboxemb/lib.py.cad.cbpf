@@ -1,4 +1,7 @@
 schema: 1
 branch: issue/999-s155-selected-face-draft
 steps: [step0155]
-layers: [static, unit, docs]
+layers: [backend]
+library_tests:
+  - integration/backend/solidcraft/test_adapter_draft.py
+  - integration/forge/test_public_draft.py
