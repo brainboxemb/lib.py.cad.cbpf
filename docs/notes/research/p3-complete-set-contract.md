@@ -130,3 +130,17 @@ body bounds and analytic volume 240 - 4*pi*r^2, editable source count,
 pitch and hole diameter and saved reopening. This is a new independent
 oracle for the existing candidate, not another public operation or
 primitive-specific implementation. Keep the prior cube tests.
+
+Run 49160920527 on c7548fe4 passed 1880 unit, 479 integration,
+seven architecture, static/API checks and 9/9 focused SolidCraft cases.
+The asymmetric seed retained the measured signed bore offset at every
+station, including after count, pitch, diameter edits and saved reopening.
+
+The candidate's prior rectangular producer is not restricted to XY by
+its plan. Add one independent vertical XZ grid witness using the same
+asymmetric seed, reversed X/start and Z/end alignment. The expected
+stations are (60-i*pitch,15,30-j*12) and their half-turn counterparts;
+check the same signed hole offsets, bounds, volume and saved edits.
+Retain the original XY/start witness unchanged in meaning. This tests
+the existing candidate source domain without changing its planner or
+introducing another consumer-specific feature.

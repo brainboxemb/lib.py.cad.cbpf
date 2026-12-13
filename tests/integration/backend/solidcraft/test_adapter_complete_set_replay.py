@@ -267,20 +267,24 @@ def test_independent_complete_set_replays(native_case, native_session, native_qu
             verify(backend)
 
 
+@pytest.mark.parametrize("vertical", [False, True])
 def test_complete_set_replays_asymmetric_cut_seed(
-    native_case, native_session, native_query
+    vertical, native_case, native_session, native_query
 ):
     """Given: A body with an off-center through hole, patterned as separate bodies.
     When: Repeat the entire grid by a half turn and edit the saved count and pitch.
     Then: Every copy retains the measured rotated hole offset and exact volume.
     """
-    output, command = native_case("complete_set_asymmetric_cut_seed")
+    output, command = native_case(f"complete_set_asymmetric_cut_seed_{vertical}")
     design = output / "model.sc"
     count = ParameterIR("nx_count", LiteralIR(1), "")
     pitch = ParameterIR("pitch_x_mm", LiteralIR(16), "mm")
     diameter = ParameterIR("hole_mm", LiteralIR(2), "mm")
-    plate = ShapeIR(BoxIR(10, 6, 4), position=(20, 5, 3), name="Seed")
-    tool = ShapeIR(CylinderIR(diameter, 12), position=(23, 6, 3))
+    origin = (60, 15, 30) if vertical else (20, 5, 3)
+    plate = ShapeIR(BoxIR(10, 6, 4), position=origin, name="Seed")
+    tool = ShapeIR(
+        CylinderIR(diameter, 12), position=(origin[0] + 3, origin[1] + 1, origin[2])
+    )
     seed = ShapeIR(BooleanIR(plate, tool, "cut"))
     grid = ShapeIR(
         BodyPatternIR(
@@ -289,9 +293,9 @@ def test_complete_set_replays_asymmetric_cut_seed(
             (count, 2),
             (pitch, 12),
             (1, 0, 0),
-            direction2=(0, 1, 0),
-            alignment=("start", "start"),
-            reversed=(False, False),
+            direction2=(0, 0, 1) if vertical else (0, 1, 0),
+            alignment=("start", "end") if vertical else ("start", "start"),
+            reversed=(True, False) if vertical else (False, False),
         )
     )
     root = ShapeIR(BodyPatternIR(grid, "circular", (2,), (), (0, 0, 1)))
@@ -302,9 +306,12 @@ def test_complete_set_replays_asymmetric_cut_seed(
         expected = {}
         for i in range(values["nx_count"]):
             for j in range(2):
-                x, y = 20 + i * values["pitch_x_mm"], 5 + j * 12
-                expected[(x, y, 3)] = (x + 3, y + 1)
-                expected[(-x, -y, 3)] = (-x - 3, -y - 1)
+                if vertical:
+                    x, y, z = 60 - i * values["pitch_x_mm"], 15, 30 - j * 12
+                else:
+                    x, y, z = 20 + i * values["pitch_x_mm"], 5 + j * 12, 3
+                expected[(x, y, z)] = (x + 3, y + 1)
+                expected[(-x, -y, z)] = (-x - 3, -y - 1)
         radius = values["hole_mm"] / 2
         bodies = backend.measure()
         assert len(bodies) == len(expected)
