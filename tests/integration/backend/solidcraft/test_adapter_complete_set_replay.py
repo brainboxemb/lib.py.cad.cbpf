@@ -160,3 +160,104 @@ def test_adapter_complete_set_count_replay(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+def test_independent_complete_set_replays(native_case, native_session, native_query):
+    """Given: Two independent body sets with equal seed dimensions.
+    When: Repeat both producers and edit only one source count at a time.
+    Then: Preserve the other set and bind each exact observed producer.
+    """
+    output, command = native_case("independent_complete_set_replays")
+    design = output / "model.sc"
+
+    def root(name, z, count):
+        seed = ShapeIR(BoxIR(6, 6, 6), position=(20, 5, z), name=name)
+        grid = ShapeIR(
+            BodyPatternIR(
+                seed,
+                "rectangular",
+                (count, 2),
+                (10, 10),
+                (1, 0, 0),
+                direction2=(0, 1, 0),
+                alignment=("start", "start"),
+                reversed=(False, False),
+            )
+        )
+        return ShapeIR(BodyPatternIR(grid, "circular", (2,), (), (0, 0, 1)))
+
+    counts = {"a_count": 2, "b_count": 1}
+    model = ModelIR(
+        (
+            root("SeedA", 3, ParameterIR("a_count", LiteralIR(2), "")),
+            root("SeedB", 30, ParameterIR("b_count", LiteralIR(1), "")),
+        )
+    )
+    producer_names = ()
+
+    def verify(backend):
+        expected = set()
+        for key, z in (("a_count", 3), ("b_count", 30)):
+            original = {
+                (20 + 10 * i, 5 + 10 * j, z)
+                for i in range(counts[key])
+                for j in range(2)
+            }
+            expected.update(original | {(-x, -y, z) for x, y, z in original})
+        bodies = backend.measure()
+        assert len(bodies) == len(expected)
+        actual = set()
+        for body in bodies:
+            assert body.closed and body.volume_mm3 == pytest.approx(216, abs=1e-5)
+            center = tuple(
+                round((lo + hi) / 2, 6)
+                for lo, hi in zip(body.minimum, body.maximum, strict=True)
+            )
+            for lo, hi, c in zip(body.minimum, body.maximum, center, strict=True):
+                assert lo == pytest.approx(c - 3, abs=1e-5)
+                assert hi == pytest.approx(c + 3, abs=1e-5)
+            actual.add(center)
+        assert actual == expected
+        for name in producer_names:
+            assert native_query(backend, "timeline.inspect", {"feature": name})[
+                "name"
+            ] == name
+
+    with native_session(output, command, role="build") as backend:
+        authored = model.to_dict()
+        result = backend.execute(model)
+        assert model.to_dict() == authored
+        assert set(result.created_bodies) == {body.name for body in backend.measure()}
+        commands = [item.to_dict() for item in backend.last_commands]
+        repeats = [
+            row["params"]
+            for row in commands
+            if row["command"] == "solid.pattern.circular"
+        ]
+        assert len(repeats) == 2
+        assert all(len(row["features"]) == 1 and "bodies" not in row for row in repeats)
+        producer_names = tuple(row["features"][0] for row in repeats)
+        assert len(set(producer_names)) == 2
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("a_count", 3),
+            ("b_count", 4),
+            ("a_count", 1),
+            ("b_count", 1),
+            ("a_count", 2),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            counts[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
