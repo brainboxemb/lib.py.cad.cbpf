@@ -97,3 +97,41 @@ Run 49082520097 stopped in change classification: the DEV documentation
 merge raced the pull request event, so the checkout parents did not match
 its event base/head. No CAD case ran; retain all gates and retry on the
 current base with a fresh head.
+
+## Current-base result
+
+Fresh #1005 replay on ae84d664 retained the exact seven research
+cases and passed run 49083585991. Both two- and four-face Draft
+variants preserve their independently calculated shoulder, volume
+and other planes through signed angle edits and reopen. The stale
+#1003 branch and evidence remain preserved.
+
+## Nominal socket/key fit witness
+
+Use dimensions independently transcribed from catalog PR #457,
+head 899d89a6, without editing its source:
+- Socket seed X=34.2, length 12.2, bottom Z=9.9, top Z=14,
+  top half-width 2.1, vertical flare 0.5.
+- Key seed X=33.2, length 9.2, bottom Z=10.2, shoulder Z=12.25,
+  top Z=13.5, neck half-width 2.75, foot half-width 3.775.
+- Relief starts at Z=12.5 (0.5 mm below the frame top), with
+  half-width 2.85 at X=34.2, widening toward negative X.
+- Inward travel widens each flank at 0.1*sqrt(1.25) mm/mm.
+  A drafted vertical neck widens at 0.1 mm/mm. Draft angle is
+  -atan(0.1) degrees after conversion from radians, pull -X.
+
+For two flanks alone the predicted shoulder at X=24 is Z=14.30718,
+above the original key top. For four selected faces it is Z=12.46718,
+just below the intended Z=12.5 land. The model-designer decision is
+therefore material; never silently replace four-face selection by
+two-face Draft. At nominal geometry the predicted minimum unilateral
+clearance over the common key/wood-support region is 0.211803 mm;
+below the shoulder the nominal flank clearance is 0.336803 mm.
+
+Measure independent socket, four-face key and relief tools using
+actual face names, closed volume and measured section points. Compare
+per-side aperture clearance at interior X/Z stations; use the wider
+of the measured socket and relief half widths where relief is present.
+This is a diagnostic of nominal mating-section geometry, not an
+accepted catalog migration, physical insertion test or whole assembly
+interference qualification.
