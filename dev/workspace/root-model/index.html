@@ -17,8 +17,8 @@ from cbpf import Box model = Box(60, 40, 10) Model parameters Declared parameter
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;4cbe8e5b-172a-48a4-8f3c-b53c82329417&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 24000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0158 · passed
-Source revision: 16d17cc912e866c6bb8ee4b6a348e49913f88024
+Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;89bc9a83-8d68-4a14-9d2a-9063e8d9ae53&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 24000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0159 · passed
+Source revision: 945fe6724973a861cac8c2912c1b6b352e398821
 Related record Overview API Reference Box Create a rectangular solid with a selectable origin.
 Box(length, width, height, *, anchor=Anchor.CENTER, name=None)
 Create a rectangular solid with length along the local X axis, width along Y and height along Z. All three dimensions must be finite and greater than zero. Dimensions are specified in millimeters. **Origin.** The default origin is the center of the solid. Use Anchor to place the origin at a face center, edge midpoint or corner instead. For example, Anchor.BOTTOM places the origin at the center of the bottom face. **Resizing.** Each dimension can be a number or a parameter expression. When dimensions change and the placement remains unchanged, the selected point on the bounding box stays at the same position in the owning coordinate system. Parameters length · Scalar (mm) Dimension along X. width · Scalar (mm) Dimension along Y. height · Scalar (mm) Dimension along Z. anchor · Anchor | str Point on the bounding box placed at the local origin. name · str | None Optional name of the body. Full API Reference
@@ -4705,7 +4705,7 @@ model = Box(60, 40, 10)
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;4cbe8e5b-172a-48a4-8f3c-b53c82329417&#34;,
+  &#34;execution_id&#34;: &#34;89bc9a83-8d68-4a14-9d2a-9063e8d9ae53&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -4750,8 +4750,8 @@ model = Box(60, 40, 10)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0158 · passed
-  Source revision: 16d17cc912e866c6bb8ee4b6a348e49913f88024
+  step0159 · passed
+  Source revision: 945fe6724973a861cac8c2912c1b6b352e398821
   
   
 
@@ -4832,8 +4832,8 @@ from cbpf import Box model = Box(60, 40, 10) Model parameters Declared parameter
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;4cbe8e5b-172a-48a4-8f3c-b53c82329417&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 24000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0158 · passed
-Source revision: 16d17cc912e866c6bb8ee4b6a348e49913f88024
+Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;89bc9a83-8d68-4a14-9d2a-9063e8d9ae53&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 24000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0159 · passed
+Source revision: 945fe6724973a861cac8c2912c1b6b352e398821
 Related record Overview API Reference Box Create a rectangular solid with a selectable origin.
 Box(length, width, height, *, anchor=Anchor.CENTER, name=None)
 Create a rectangular solid with length along the local X axis, width along Y and height along Z. All three dimensions must be finite and greater than zero. Dimensions are specified in millimeters. **Origin.** The default origin is the center of the solid. Use Anchor to place the origin at a face center, edge midpoint or corner instead. For example, Anchor.BOTTOM places the origin at the center of the bottom face. **Resizing.** Each dimension can be a number or a parameter expression. When dimensions change and the placement remains unchanged, the selected point on the bounding box stays at the same position in the owning coordinate system. Parameters length · Scalar (mm) Dimension along X. width · Scalar (mm) Dimension along Y. height · Scalar (mm) Dimension along Z. anchor · Anchor | str Point on the bounding box placed at the local origin. name · str | None Optional name of the body. Full API Reference
@@ -4850,8 +4850,8 @@ from cbpf import Box model = Box(60, 40, 10) Model parameters Declared parameter
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;4cbe8e5b-172a-48a4-8f3c-b53c82329417&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 24000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0158 · passed
-Source revision: 16d17cc912e866c6bb8ee4b6a348e49913f88024
+Max: [30,20,5] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;89bc9a83-8d68-4a14-9d2a-9063e8d9ae53&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;volume_mm3&#34;: 24000 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0159 · passed
+Source revision: 945fe6724973a861cac8c2912c1b6b352e398821
 Related record Overview API Reference Box Create a rectangular solid with a selectable origin.
 Box(length, width, height, *, anchor=Anchor.CENTER, name=None)
 Create a rectangular solid with length along the local X axis, width along Y and height along Z. All three dimensions must be finite and greater than zero. Dimensions are specified in millimeters. **Origin.** The default origin is the center of the solid. Use Anchor to place the origin at a face center, edge midpoint or corner instead. For example, Anchor.BOTTOM places the origin at the center of the bottom face. **Resizing.** Each dimension can be a number or a parameter expression. When dimensions change and the placement remains unchanged, the selected point on the bounding box stays at the same position in the owning coordinate system. Parameters length · Scalar (mm) Dimension along X. width · Scalar (mm) Dimension along Y. height · Scalar (mm) Dimension along Z. anchor · Anchor | str Point on the bounding box placed at the local origin. name · str | None Optional name of the body. Full API Reference
@@ -9904,7 +9904,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/single_box/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/single_box/preview.png" alt="Native preview of Simple box" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/3d8cfe4987954f4c6b8ee18232337811265fc309/step0159/examples/single_box/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/3d8cfe4987954f4c6b8ee18232337811265fc309/step0159/examples/single_box/preview.png" alt="Native preview of Simple box" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10003,7 +10003,7 @@ No explicit example-to-verification evidence link in this projection.">
   
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16d17cc912e866c6bb8ee4b6a348e49913f88024/examples/model.py"><code>examples/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/945fe6724973a861cac8c2912c1b6b352e398821/examples/model.py"><code>examples/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
@@ -10081,7 +10081,7 @@ No explicit example-to-verification evidence link in this projection.">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "4cbe8e5b-172a-48a4-8f3c-b53c82329417",
+  "execution_id": "89bc9a83-8d68-4a14-9d2a-9063e8d9ae53",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -10123,11 +10123,11 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/single_box/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/single_box/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/single_box/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/single_box/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cf0009514540c2bde463696b3fe43602cd3f09ad/step0158/examples/single_box/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d8cfe4987954f4c6b8ee18232337811265fc309/step0159/examples/single_box/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d8cfe4987954f4c6b8ee18232337811265fc309/step0159/examples/single_box/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d8cfe4987954f4c6b8ee18232337811265fc309/step0159/examples/single_box/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d8cfe4987954f4c6b8ee18232337811265fc309/step0159/examples/single_box/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d8cfe4987954f4c6b8ee18232337811265fc309/step0159/examples/single_box/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0158 · passed</p>
-  <p>Source revision: <code>16d17cc912e866c6bb8ee4b6a348e49913f88024</code></p>
+  <p>step0159 · passed</p>
+  <p>Source revision: <code>945fe6724973a861cac8c2912c1b6b352e398821</code></p>
   
   
 </section>
@@ -10306,7 +10306,7 @@ owning coordinate system.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.21c97c0468ed008aae7ba39df37cdc6af2a54d15679440403317eeb74b1061cb.js" integrity="sha256-Icl8BGjtAIque6Od83zcavKlTRVnlEBAMxfut0sQYcs="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.322d14a4a6c19fd6ef8eb1e0b4cfe19ef15fc78c0139db7c5567d7f74a1aa8a0.js" integrity="sha256-Mi0UpKbBn9bvjrHgtM/hnvFfx4wBOdt8VWfX90oaqKA="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
