@@ -88,7 +88,7 @@ Full Ready 49139666569 and permanent primary 49148293429 passed.
 Accepted DEV 91d5a3f1; evidence 7eb9b8af; exact snapshot 824009c5.
 1825 unit, 479 integration, 539 tooling, 729 SolidCraft cases.
 [Review](../dhf/history/reviews/step0160-symbolic-cylinder-repeat.md).
-Independent Extended 49149072827 is separate.
+Independent Extended 49149072827 passed (four cases).
 
 Next proposed checkpoint (review only): #483 ordinary patterned
 symbolically moved cylinder tools, immediate join/cut on the same

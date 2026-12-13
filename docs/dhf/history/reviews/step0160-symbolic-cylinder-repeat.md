@@ -33,7 +33,7 @@ SCPF changes.
 | Published evidence | 7eb9b8afaaca23f034d6cd6ae6422c511118f38e |
 | Immutable snapshot | snapshot/step0160, 824009c5fee317ff2ebd58142ed0f7354efcefca |
 | Exact tested/accepted/snapshot tree | 34520e7901b3e3d36686d172dfbd0b3dd4254489 |
-| Independent Extended | 49149072827, requested separately |
+| Independent Extended | 49149072827; four cases passed, 106.9 s |
 
 Eighteen source cases verify precise seed and repeat binding, one or
 more moves, signed Z axes, exclusive use of all move-chain nodes,
