@@ -109,39 +109,10 @@ def test_draft_named_negative_profile(native_case, native_session, native_query)
     with native_session(output, command, role="build") as backend:
         result = backend.execute(model)
         verify(backend, 20, 24, 0)
-        (request,) = [
-            event["request"]
-            for event in backend.trace
-            if event.get("request", {})
-            .get("params", {})
-            .get("arguments", {})
-            .get("command")
-            == "sketch.line"
-        ]
-        (reply,) = [
-            event["response"]
-            for event in backend.trace
-            if event.get("response", {}).get("id") == request["id"]
-        ]
-        curve_ids = json.loads(reply["result"]["content"][0]["text"])["curves"]
-        bindings = dict(zip(("s0", "s1", "s2", "s3"), curve_ids, strict=True))
-        (sketch_id,) = result.created_sketches
-        picks_plan = plan_named_edges(
-            source,
-            Edges.from_profile("s1", "s3"),
-            (0, 0, 0),
-            ExtrudeTranslator().translate,
+        picks = _observed_profile_faces(
+            backend, native_query, result, source, ("s0", "s1", "s2", "s3"),
+            ("s1", "s3"), "Slide",
         )
-        faces = native_query(backend, "model.faces", {"body": "Slide"})["faces"]
-        observed = observe_named_edges(
-            picks_plan,
-            bindings,
-            native_query(backend, "sketch.inspect", {"sketch": sketch_id}),
-            native_query(backend, "model.edges", {"body": "Slide"})["edges"],
-            faces,
-        )
-        picks = [next(iter(profile_faces(name, observed))) for name in ("s1", "s3")]
-        assert len(set(picks)) == 2
         for name, expression, unit in (
             ("draft_deg", "-5 deg", "deg"),
             ("neutral_mm", "24 mm", "mm"),
@@ -361,3 +332,167 @@ def test_draft_detached_composition_limits():
         ShapeTranslator().translate(ModelIR((mirrored,)))
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
     assert "Feature mirror" in str(caught.value)
+
+
+@pytest.mark.parametrize("include_neck", [False, True])
+def test_draft_male_key_shoulder(
+    include_neck, native_case, native_session, native_query
+):
+    """Given: A six-sided key with distinct inclined flanks and vertical neck.
+    When: Draft the two inclined faces or also draft both neck faces.
+    Then: The independently predicted shoulder and section geometry agree.
+    """
+    output, command = native_case(f"draft_key_neck_{include_neck}")
+    path = output / "model.sc"
+    points = ((-5, 0), (5, 0), (3, 4), (3, 6), (-3, 6), (-3, 4))
+    curve_names = tuple(f"s{i}" for i in range(6))
+    sketch = SketchIR(
+        "MaleKey",
+        Plane.YZ,
+        (
+            ContourIR(
+                tuple(ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)),
+                tuple(LineSegmentIR(name) for name in curve_names),
+            ),
+        ),
+        offset=24,
+    )
+    source = ShapeIR(
+        ExtrudeIR(sketch, 12, direction=Direction.NEGATIVE), name="Key"
+    )
+    model = ModelIR((source,))
+    selected = ("s1", "s2", "s4", "s5") if include_neck else ("s1", "s5")
+
+    def verify(backend, angle):
+        (body,) = backend.measure()
+        assert body.name == "Key" and body.closed
+        length, height, bottom, neck, k = 12, 6, 5, 3, 0.5
+        slope = -math.tan(math.radians(angle))
+        b = slope * math.sqrt(1 + k**2)
+        n = slope if include_neck else 0
+        delta = bottom - neck
+        c = b - n
+        volume = (
+            2 * height * (neck * length + n * length**2 / 2)
+            + (delta**2 * length + delta * c * length**2 + c**2 * length**3 / 3)
+            / k
+        )
+        assert body.volume_mm3 == pytest.approx(volume, abs=1e-4, rel=0)
+        assert body.minimum[0] == pytest.approx(12, abs=1e-5)
+        assert body.maximum[0] == pytest.approx(24, abs=1e-5)
+        assert body.minimum[2] == pytest.approx(0, abs=1e-5)
+        assert body.maximum[2] == pytest.approx(6, abs=1e-5)
+        samples = []
+        for x in (13, 18, 23):
+            d = 24 - x
+            shoulder = (delta + c * d) / k
+            assert 0.2 < shoulder < height - 0.2
+            for z in (1, shoulder - 0.2, shoulder + 0.2, 5.8):
+                half = max(neck + n * d, bottom + b * d - k * z)
+                for sign in (-1, 1):
+                    samples.append((x, z, sign, half))
+        hits = native_query(
+            backend,
+            "view.pick",
+            {
+                "bodies": ["Key"],
+                "clouds": False,
+                "rays": [
+                    {"origin": [x, sign * 20, z], "dir": [0, -sign, 0]}
+                    for x, z, sign, _ in samples
+                ],
+            },
+        )["hits"]
+        assert len(hits) == len(samples)
+        for hit, (x, z, sign, half) in zip(hits, samples, strict=True):
+            assert hit["point"] == pytest.approx([x, sign * half, z], abs=1e-5)
+        faces = native_query(backend, "model.faces", {"body": "Key"})["faces"]
+        assert len(faces) == 8
+        for axis, value, sign in ((0, 12, -1), (0, 24, 1), (2, 0, -1), (2, 6, 1)):
+            normal = [sign if i == axis else 0 for i in range(3)]
+            planes = [
+                face for face in faces if face["plane_normal"] == pytest.approx(normal)
+            ]
+            assert len(planes) == 1
+            assert planes[0]["point"][axis] == pytest.approx(value, abs=1e-5)
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        verify(backend, 0)
+        picks = _observed_profile_faces(
+            backend, native_query, result, source, curve_names, selected, "Key"
+        )
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "draft_deg", "expression": "-3 deg", "unit": "deg"},
+        )
+        applied = native_query(
+            backend,
+            "solid.draft",
+            {
+                "body": "Key",
+                "faces": picks,
+                "angle": "draft_deg",
+                "neutral": {"origin": [24, 0, 0], "normal": [1, 0, 0]},
+                "pull": [-1, 0, 0],
+            },
+        )
+        assert applied["changed_bodies"] == ["Key"]
+        assert applied["created_bodies"] == applied["removed_bodies"] == []
+        verify(backend, -3)
+        backend.save(path)
+    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        verify(backend, -3)
+        for angle in (3, -3):
+            result = native_query(
+                backend,
+                "parameters.change",
+                {"name": "draft_deg", "expression": f"{angle} deg"},
+            )
+            assert result["errors"] == []
+            verify(backend, angle)
+            backend.save(path)
+            native_query(backend, "doc.open", {"path": str(path)})
+            verify(backend, angle)
+
+
+def _observed_profile_faces(
+    backend, native_query, result, source, curve_names, selected, body
+):
+    """Reuse actual sketch IDs and exact observed cap adjacency."""
+    (request,) = [
+        event["request"]
+        for event in backend.trace
+        if event.get("request", {})
+        .get("params", {})
+        .get("arguments", {})
+        .get("command")
+        == "sketch.line"
+    ]
+    (reply,) = [
+        event["response"]
+        for event in backend.trace
+        if event.get("response", {}).get("id") == request["id"]
+    ]
+    curve_ids = json.loads(reply["result"]["content"][0]["text"])["curves"]
+    bindings = dict(zip(curve_names, curve_ids, strict=True))
+    (sketch_id,) = result.created_sketches
+    picks_plan = plan_named_edges(
+        source,
+        Edges.from_profile(*selected),
+        (0, 0, 0),
+        ExtrudeTranslator().translate,
+    )
+    faces = native_query(backend, "model.faces", {"body": body})["faces"]
+    observed = observe_named_edges(
+        picks_plan,
+        bindings,
+        native_query(backend, "sketch.inspect", {"sketch": sketch_id}),
+        native_query(backend, "model.edges", {"body": body})["edges"],
+        faces,
+    )
+    picks = [next(iter(profile_faces(name, observed))) for name in selected]
+    assert len(set(picks)) == len(selected)
+    return picks
