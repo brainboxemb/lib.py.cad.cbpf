@@ -1,4 +1,16 @@
-# Step0158 — Ordinary patterned cylinder as a Boolean tool (Draft)
+# Step0159 — Ordinary attached extrusion pattern tool (Draft)
+
+[Change 0427](changes/0427-attached-pattern-tool.md), #483.
+S158 permanent and exact immutable snapshot verified.
+Reuse the existing face extrusion and feature repeat on the exact
+receiver for one literal rectangle or concentric annulus, positive
+one-sided extent and default XY rectangular grid. No new signature or
+neutral contract; no separate tool body or synthetic authored operation.
+Pinned SCPF bd9f4a4749c72be115eec78637ebf75667770cb1 does not establish
+ordinary pattern consumption. Existing explicit patterns unchanged.
+Full source, measured geometry, Ready, permanent and archive required.
+
+# Step0158 — Ordinary patterned cylinder as a Boolean tool (Accepted)
 
 [Change 0426](changes/0426-ordinary-pattern-tool.md), #483.
 S157 permanent, immutable archive and Extended verified.
@@ -14,7 +26,7 @@ Existing terminal body patterns and explicit applied patterns unchanged.
 Pinned production SCPF bd9f4a4749c72be115eec78637ebf75667770cb1 does
 not establish this ordinary pattern-tool behavior. No production changes.
 Attached sketch extrusion and arbitrary tool sets remain deferred.
-Full source, measured geometry, Ready, permanent and archive required.
+Full Ready 49093065899 and permanent 49093637104 passed; exact snapshot 119ffbf189060e3a2e7e3cc53e2098147cd14cdb verified.
 
 # Step0157 — Repeat applied Draft tools (Accepted)
 

@@ -56,7 +56,17 @@ The actual component-local two-/four-face Path2D profile witnesses
 also passed. Full catalog assembly adoption remains independent; no
 consumer or production SCPF changes.
 
-## Active candidate — S158 ordinary patterned Boolean tools
+## Active candidate — S159 attached extrusion pattern tools
+
+Change 0427 follows S158 permanent and archive. Preserve the exact current
+face, ordinary pattern and Boolean; reuse existing applied extrusion and
+repeat. Literal rectangle or concentric annulus, positive one-sided height,
+default XY grid, no independent use or other profile construction.
+The continuation after the concrete S159 proposal is interpreted as approval.
+Existing applied annular and front-port witness 49093928720 passed.
+Full candidate evidence pending.
+
+## S158 accepted — ordinary patterned Boolean tools
 
 Return to P3 / #483 after the accepted Draft work. S158
 (Change 0426, implementation candidate): one unshared direct cylinder seed
@@ -71,7 +81,9 @@ the dynamic applied route and disproves a static Combine list;
 #1011 runs 49090012683 and 49090194297 additionally establish
 overlapping cylinder stations and an unchanged original cut with
 later intersecting stations. Maintainer continuation after the concrete proposal interpreted as approval
-for this bounded change. Full source and geometry evidence pending.
+for this bounded change. Full Ready 49093065899 and permanent primary 49093637104 passed.
+Accepted DEV 16d17cc9; evidence 687b46c9; exact snapshot 119ffbf18.
+1786 unit, 479 integration, 539 tooling, 720 SolidCraft cases.
 
 ## S156 accepted (2026-12-13)
 

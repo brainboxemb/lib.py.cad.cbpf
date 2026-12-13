@@ -17,7 +17,7 @@ from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.loft import LoftIR
 from cbpf.ir.primitives3d import ConeIR, CylinderIR
 from cbpf.ir.revolve import RevolveIR
-from cbpf.ir.scalar import add_scalar
+from cbpf.ir.scalar import ScalarIR, add_scalar
 from cbpf.ir.shape import (
     AlignmentIR,
     AttachmentIR,
@@ -36,9 +36,9 @@ from cbpf.ir.shape import (
     ShellIR,
 )
 from cbpf.ir.sheet_metal import is_direct_sheet_cut, valid_sheet_history
-from cbpf.ir.sketch import SketchIR
+from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Plane
+from cbpf.shared.geometry import Direction, Plane
 
 
 def plan_boolean(
@@ -54,7 +54,9 @@ def plan_boolean(
         isinstance(right_geometry, BodyPatternIR)
         and not right_geometry.has_feature_source
     ):
-        return _plan_pattern_tool(shape, geometry, right_geometry, position, context)
+        return _plan_pattern_tool(
+            shape, geometry, right_geometry, position, context, translate
+        )
     if geometry.operation == "cut" and context.is_direct_pattern_source(shape):
         tool = geometry.right
         while isinstance(tool.geometry, BodyMoveIR):
@@ -169,10 +171,8 @@ def plan_boolean(
                 "backend_translation",
             )
         left = context.realize(geometry.left, position)
-        extrusion = translate(right_geometry)
-        command = replace(extrusion.command, operation=geometry.operation)
-        return context.emit(
-            PlannedCommand(command, left, extrusion=extrusion, expected_name=shape.name)
+        return _emit_face_extrusion(
+            right_geometry, geometry.operation, left, shape.name, context, translate
         )
     if (
         geometry.operation == "cut"
@@ -226,9 +226,13 @@ def _plan_pattern_tool(
     pattern: BodyPatternIR,
     position: tuple[float, float, float],
     context: PlanContext,
+    translate: Callable[[ExtrudeIR], ExtrudePlan],
 ) -> int:
-    """Apply one ordinary cylinder seed and repeat its observed material feature."""
+    """Apply one eligible ordinary seed and repeat its observed material feature."""
     seed = pattern.source
+    attached = isinstance(seed.geometry, ExtrudeIR) and _attached_pattern_seed(
+        boolean, pattern, seed.geometry
+    )
     if (
         boolean.operation not in {"join", "cut"}
         or position != (0, 0, 0)
@@ -238,7 +242,7 @@ def _plan_pattern_tool(
         or pattern.alignment != ("start", "start")
         or pattern.reversed != (False, False)
         or pattern.suppress
-        or not isinstance(seed.geometry, CylinderIR)
+        or (not isinstance(seed.geometry, CylinderIR) and not attached)
         or any(
             node.name is not None
             or node.feature_name is not None
@@ -250,13 +254,94 @@ def _plan_pattern_tool(
         )
     ):
         raise planning_error(
-            "Body pattern results are terminal outside the supported cylinder tool."
+            "Body pattern results are terminal outside the supported material tools."
         )
     target = context.realize(boolean.left, position)
-    index = context.apply_primitive(
-        seed, position, boolean.operation, target, pattern_source=True
-    )
+    if isinstance(seed.geometry, ExtrudeIR):
+        index = _emit_face_extrusion(
+            seed.geometry, "join", target, shape.name, context, translate,
+            pattern_source=True,
+        )
+    else:
+        index = context.apply_primitive(
+            seed, position, boolean.operation, target, pattern_source=True
+        )
     return emit_pattern(pattern, index, (index,), context)
+
+
+def _attached_pattern_seed(
+    boolean: BooleanIR, pattern: BodyPatternIR, extrusion: ExtrudeIR
+) -> bool:
+    """Recognize the bounded exact face-attached rectangle or annulus."""
+    sketch = extrusion.source
+    if (
+        boolean.operation != "join"
+        or pattern.source.position != (0, 0, 0)
+        or pattern.direction != (1, 0, 0)
+        or pattern.direction2 != (0, 1, 0)
+        or extrusion.through_all
+        or extrusion.distance is None
+        or isinstance(extrusion.distance, tuple)
+        or extrusion.direction not in (None, Direction.POSITIVE)
+        or extrusion.bounds()[0] != 0
+        or extrusion.taper_deg != 0
+        or extrusion.profiles is not None
+        or not isinstance(sketch, SketchIR)
+        or not isinstance(sketch.plane, Face)
+        or sketch.plane.owner is not boolean.left
+        or sketch.patterns
+        or sketch.projections
+        or sketch.dimensions is not None
+        or sketch.origin is not None
+        or sketch.rotation is not None
+        or sketch.offset != 0
+    ):
+        return False
+    entities = sketch.entities
+    if len(entities) == 1 and isinstance(entities[0], Rectangle2DIR):
+        rectangle = entities[0]
+        return not any(
+            isinstance(value, ScalarIR)
+            for value in (rectangle.length, rectangle.width, *rectangle.position)
+        )
+    if len(entities) == 2:
+        first, second = entities
+        if isinstance(first, Circle2DIR) and isinstance(second, Circle2DIR):
+            return (
+                not any(
+                    isinstance(value, ScalarIR)
+                    for value in (
+                        first.diameter, second.diameter, *first.position, *second.position
+                    )
+                )
+                and first.position == second.position
+                and first.diameter != second.diameter
+            )
+    return False
+
+
+def _emit_face_extrusion(
+    intent: ExtrudeIR,
+    operation: str,
+    target: int,
+    expected_name: str | None,
+    context: PlanContext,
+    translate: Callable[[ExtrudeIR], ExtrudePlan],
+    *,
+    pattern_source: bool = False,
+) -> int:
+    """Emit the existing receiver-bound extrusion with its authored sketch."""
+    extrusion = translate(intent)
+    command = replace(extrusion.command, operation=operation)
+    return context.emit(
+        PlannedCommand(
+            command,
+            target,
+            extrusion=extrusion,
+            expected_name=expected_name,
+            pattern_source=pattern_source,
+        )
+    )
 
 
 def _apply(
