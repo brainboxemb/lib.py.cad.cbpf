@@ -954,3 +954,8 @@ expand public Boolean operands to a body list until the neutral
 ownership and lifetime contracts are reviewed. Component/occurrence
 membership and cross-owner operations remain P3d. No additional
 consumer-specific pattern expansion is an active priority.
+
+
+### Final focused candidate evidence (2026-12-13)
+
+PR #1027, commit `564e7007a6ed16dd4f9c2a324d86cfec2cbf7a47`: run 49158645668 passed 8/8 focused SolidCraft cases in 33.6 s. The additional case verifies two independent complete-set producers with equal-sized members, distinct observed producer feature identities, separate count edits and save/reopen. Source run 49158425327 passed 1878 unit tests (+28), 479 integration tests and 7 architecture tests. The candidate remains draft; these are focused checks, not full acceptance. The stable-member-name and dynamic Move failures in #1026 remain open architecture boundaries.

@@ -244,3 +244,8 @@ persistent member names (49155824826) and editable set Move
 (49158221497; fixed membership passed). Keep those failures as gaps.
 No accepted result, public contract or archive is changed.
 See the [P3 evidence and design review](p2-result-cardinality-ownership-s145.md#16-p3ap3b-implementation-evidence-and-replay-boundaries-2026-12-13).
+
+
+### Final focused candidate evidence (2026-12-13)
+
+PR #1027, commit `564e7007a6ed16dd4f9c2a324d86cfec2cbf7a47`: run 49158645668 passed 8/8 focused SolidCraft cases in 33.6 s. The additional case verifies two independent complete-set producers with equal-sized members, distinct observed producer feature identities, separate count edits and save/reopen. Source run 49158425327 passed 1878 unit tests (+28), 479 integration tests and 7 architecture tests. The candidate remains draft; these are focused checks, not full acceptance. The stable-member-name and dynamic Move failures in #1026 remain open architecture boundaries.
