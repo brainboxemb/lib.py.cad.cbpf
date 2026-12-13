@@ -49,6 +49,34 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0161] - 2026-12-13
+
+### Public API and behavior
+
+- **Added:** Use an ordinary `Shape.rectangular_pattern(count=..., spacing=...)`
+  of a cylinder with parameter-dependent relative placement as the right
+  operand of `+`, `|` or `-`.
+
+  ```python
+  from cbpf import Anchor, Box, Cylinder
+
+  length_mm = 60
+  inset_mm = 10
+  plate = Box(length_mm, 40, 5, anchor=Anchor.BOTTOM)
+  seed = Cylinder(d=6, h=4, anchor=Anchor.BOTTOM).move(
+      x=-length_mm / 2 + inset_mm, y=-8, z=3,
+  )
+  tools = seed.rectangular_pattern(count=(2, 2), spacing=(20, 16))
+  model = plate + tools
+  ```
+
+  One exclusive unnamed and unannotated cylinder move chain, default XY,
+  start alignment, no reversal or omission. Counts, pitch, placement and
+  size remain editable, including count one. Connected join or one
+  remaining cut solid; independently reused tools and selecting the
+  composite as one feature remain unsupported. Existing models need no
+  changes. Candidate evidence pending acceptance.
+
 ## [Step 0160] - 2026-12-13
 
 ### Public API and behavior
@@ -77,7 +105,9 @@ and API of the step in which they appear.
   Grouped or named selection of the moved tool and symbolic ordinary
   patterned Boolean tools remain outside this extension. Existing
   ordinary joins and cutting patterns are unchanged; no migration.
-  Candidate evidence pending acceptance.
+  Measured on SolidCraft with both signed Z axes, count growth/shrink,
+  saved position and size edits, and the BusPrint spacer and bore
+  arrangement. No catalog migration.
 
 ## [Step 0159] - 2026-12-13
 

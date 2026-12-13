@@ -176,7 +176,7 @@ def test_pattern_tool_owner_preflight():
         "painted-seed",
         "intersect",
         "moved-tool",
-        "symbolic-moved-seed",
+        "symbolic-other-grid",
         "named-cut",
         "selected-cut",
     ],
@@ -198,9 +198,14 @@ def test_ordinary_pattern_tool_scope(fault):
         pattern = replace(pattern, reversed=(True, False))
     elif fault == "named-seed":
         pattern = replace(pattern, source=replace(seed, name="Tool"))
-    elif fault == "symbolic-moved-seed":
+    elif fault == "symbolic-other-grid":
         offset = ParameterIR("seed_x_mm", LiteralIR(2), "mm")
-        pattern = replace(pattern, source=ShapeIR(BodyMoveIR(seed, (offset, 0, 0))))
+        pattern = replace(
+            pattern,
+            source=ShapeIR(BodyMoveIR(seed, (offset, 0, 0))),
+            direction=(0, 1, 0),
+            direction2=(1, 0, 0),
+        )
     elif fault == "painted-seed":
         pattern = replace(pattern, source=replace(seed, appearance="#112233"))
     tool = replace(tool, geometry=pattern)
