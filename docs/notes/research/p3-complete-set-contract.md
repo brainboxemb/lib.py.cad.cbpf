@@ -57,3 +57,18 @@ remain subsequent architecture obligations.
 
 Pinned production Forge parity has not been established for the nested
 ordinary body-pattern contract; no production changes are proposed.
+
+## Separate member-name evidence
+
+The follow-up direct probe 49155824826 failed its newly added persistent
+name expectation: the same station (-20, -5, 3) changed from Seed (5)
+to Seed (5) (2). The preceding volume, bounds, count, sentinel and
+physical station assertions passed. The original failing probe is
+retained on #1026. Generated names must not become persistent authored
+member selectors. The complete-set candidate deliberately verifies
+physical set membership, exact producer binding and live handle
+effects instead. Its geometry and feature assertions remain intact;
+it does not claim individual member persistence or enable individual
+member selection. The exploratory name assertion copied from #1026
+into the first unexecuted candidate test was separated before geometry
+execution. No accepted assertion, tolerance or snapshot was changed.

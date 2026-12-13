@@ -33,9 +33,10 @@ model = group.circular_pattern(count=2, angle=360)
             body.volume_mm3 == pytest.approx(size**3, abs=1e-5) for body in bodies
         )
         centers = {
-            tuple(round((lo + hi) / 2, 5) for lo, hi in zip(
-                body.minimum, body.maximum, strict=True
-            ))
+            tuple(
+                round((lo + hi) / 2, 5)
+                for lo, hi in zip(body.minimum, body.maximum, strict=True)
+            )
             for body in bodies
         }
         original = {(20 + 10 * i, 5 + 10 * j, 3) for i in range(nx) for j in range(ny)}
@@ -53,9 +54,13 @@ model = group.circular_pattern(count=2, angle=360)
         assert model.to_dict() == authored
         assert len(result.created_bodies) == 2
         first_id = result.created_features[-2]
-        first_name = native_query(backend, "timeline.inspect", {"feature": first_id})["name"]
+        first_name = native_query(backend, "timeline.inspect", {"feature": first_id})[
+            "name"
+        ]
         commands = [item.to_dict() for item in backend.last_commands]
-        (repeat,) = [row for row in commands if row["command"] == "solid.pattern.circular"]
+        (repeat,) = [
+            row for row in commands if row["command"] == "solid.pattern.circular"
+        ]
         assert repeat["params"]["features"] == [first_name]
         assert "bodies" not in repeat["params"]
         verify(backend)

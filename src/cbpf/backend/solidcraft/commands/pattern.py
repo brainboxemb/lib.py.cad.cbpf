@@ -55,10 +55,16 @@ class PatternCommand(Command):
 
     def to_dict(self) -> dict[str, object]:
         """Serialize the native pattern operation."""
-        if (
-            (not self.members if self.complete_set else self.body is None)
-            or len(self.features) != len(self.feature_sources)
-        ):
+        if self.complete_set:
+            if (
+                not self.members
+                or self.body is not None
+                or len(set(self.members)) != len(self.members)
+                or len(self.feature_sources) != 1
+                or len(self.features) != 1
+            ):
+                raise ValueError("Missing complete-set pattern source.")
+        elif self.body is None or len(self.features) != len(self.feature_sources):
             raise ValueError("Missing observed pattern source.")
         if self.kind == "path" and "path" not in self.params:
             raise ValueError("Missing observed path curves.")

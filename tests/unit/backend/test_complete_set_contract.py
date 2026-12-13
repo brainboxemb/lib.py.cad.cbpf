@@ -90,7 +90,9 @@ def test_complete_set_plan_keeps_ordinary_source_and_terminal_scalar_policy(coun
         )
 
 
-@pytest.mark.parametrize("fault", ["wrong-angle", "wrong-count", "wrong-axis", "reverse"])
+@pytest.mark.parametrize(
+    "fault", ["wrong-angle", "wrong-count", "wrong-axis", "reverse"]
+)
 def test_other_set_repeat_modes_remain_outside_the_candidate(fault):
     """Given: A complete result and an unmeasured repeat mode.
     When: Plan that next pattern.
@@ -109,9 +111,11 @@ def test_other_set_repeat_modes_remain_outside_the_candidate(fault):
 
 
 def _command():
-    return PatternCommand(
-        "circular", {"count": 2}, 2, (0,), complete_set=True
-    ).bind_set(("B", "A")).bind_features(("ObservedProducer",))
+    return (
+        PatternCommand("circular", {"count": 2}, 2, (0,), complete_set=True)
+        .bind_set(("B", "A"))
+        .bind_features(("ObservedProducer",))
+    )
 
 
 def _response():
@@ -155,9 +159,7 @@ def test_complete_set_transition_transfers_all_members_and_not_the_sentinel():
     execution.record(("B", "A"))
     execution.record(("Sentinel",))
     execution.record(transition.identities, consumed=transition.consumed)
-    assert execution.final((2, 1)) == (
-        "B", "A", "CopyA", "CopyB", "Sentinel"
-    )
+    assert execution.final((2, 1)) == ("B", "A", "CopyA", "CopyB", "Sentinel")
 
 
 @pytest.mark.parametrize(

@@ -9,12 +9,16 @@ from cbpf.ir.shape import BodyPatternIR
 
 
 @pytest.mark.parametrize("initial", [(2, 2), (1, 1)])
-def test_adapter_complete_set_count_replay(initial, native_case, native_session, native_query):
+def test_adapter_complete_set_count_replay(
+    initial, native_case, native_session, native_query
+):
     """Given: A rectangular body set and an unrelated sentinel.
     When: Repeat the entire rectangular feature by 180 degrees and edit both counts.
     Then: Every current member is copied at its exact station through saved reopening.
     """
-    output, command = native_case(f"adapter_complete_set_replay_{initial[0]}_{initial[1]}")
+    output, command = native_case(
+        f"adapter_complete_set_replay_{initial[0]}_{initial[1]}"
+    )
     design = output / "model.sc"
     side = ParameterIR("side_mm", LiteralIR(6), "mm")
     seed = ShapeIR(BoxIR(side, side, side), position=(20, 5, 3), name="Seed")
@@ -28,20 +32,17 @@ def test_adapter_complete_set_count_replay(initial, native_case, native_session,
     }
     values = initial_values.copy()
     feature_ids = {}
-    surviving = {}
 
     def verify(backend):
         nx, ny = values["nx_count"], values["ny_count"]
         dx, dy = values["pitch_x_mm"], values["pitch_y_mm"]
         size = values["side_mm"]
         original_centers = [
-            (20 + i * dx, 5 + j * dy, 3)
-            for i in range(nx)
-            for j in range(ny)
+            (20 + i * dx, 5 + j * dy, 3) for i in range(nx) for j in range(ny)
         ]
-        expected = sorted(original_centers + [
-            (-x, -y, z) for x, y, z in original_centers
-        ])
+        expected = sorted(
+            original_centers + [(-x, -y, z) for x, y, z in original_centers]
+        )
         bodies = backend.measure()
         assert len(bodies) == 1 + 2 * nx * ny
         by_name = {body.name: body for body in bodies}
@@ -66,24 +67,21 @@ def test_adapter_complete_set_count_replay(initial, native_case, native_session,
             actual.append(center)
         assert len(set(tuple(round(x, 6) for x in c) for c in actual)) == len(expected)
         for actual_center, expected_center in zip(
-            sorted(actual, key=lambda p: tuple(round(x, 6) for x in p)), expected, strict=True
+            sorted(actual, key=lambda p: tuple(round(x, 6) for x in p)),
+            expected,
+            strict=True,
         ):
             assert actual_center == pytest.approx(expected_center, abs=1e-5)
         assert sum(body.volume_mm3 for body in bodies) == pytest.approx(
             64 + 2 * nx * ny * size**3, abs=1e-4
         )
-        # A logical station that survives an edit must retain its observed name.
-        stations = {
-            tuple(round((lo + hi) / 2, 6) for lo, hi in zip(body.minimum, body.maximum, strict=True)): body.name
-            for body in by_name.values()
-        }
-        if (dx, dy) == (10, 10):
-            for center, name in surviving.items():
-                if center in stations:
-                    assert stations[center] == name, (center, name, stations[center])
-            surviving.update(stations)
+        # Generated member names are not persistent selectors; #1026 retains
+        # the separate failing name-stability witness. Check the producer instead.
         for name, identity in feature_ids.items():
-            assert native_query(backend, "timeline.inspect", {"feature": identity})["name"] == name
+            assert (
+                native_query(backend, "timeline.inspect", {"feature": identity})["name"]
+                == name
+            )
 
     with native_session(output, command, role="build") as backend:
         nx = ParameterIR("nx_count", LiteralIR(initial[0]), "")
@@ -111,7 +109,9 @@ def test_adapter_complete_set_count_replay(initial, native_case, native_session,
         first_id, second_id = result.created_features[-2:]
         assert first_id != second_id
         for identity in (first_id, second_id):
-            name = native_query(backend, "timeline.inspect", {"feature": identity})["name"]
+            name = native_query(backend, "timeline.inspect", {"feature": identity})[
+                "name"
+            ]
             assert isinstance(name, str) and name
             feature_ids[name] = identity
         assert len(feature_ids) == 2
@@ -128,17 +128,28 @@ def test_adapter_complete_set_count_replay(initial, native_case, native_session,
         assert not any(row["command"] == "solid.combine" for row in commands)
         verify(backend)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
         for key, value in (
-            ("nx_count", 3), ("ny_count", 2),
-            ("nx_count", 1), ("ny_count", 1),
-            ("nx_count", 2), ("ny_count", 2),
-            ("pitch_x_mm", 12), ("pitch_y_mm", 14), ("side_mm", 7),
-            ("nx_count", 3), ("ny_count", 3),
-            ("nx_count", initial[0]), ("ny_count", initial[1]),
-            ("pitch_x_mm", 10), ("pitch_y_mm", 10), ("side_mm", 6),
+            ("nx_count", 3),
+            ("ny_count", 2),
+            ("nx_count", 1),
+            ("ny_count", 1),
+            ("nx_count", 2),
+            ("ny_count", 2),
+            ("pitch_x_mm", 12),
+            ("pitch_y_mm", 14),
+            ("side_mm", 7),
+            ("nx_count", 3),
+            ("ny_count", 3),
+            ("nx_count", initial[0]),
+            ("ny_count", initial[1]),
+            ("pitch_x_mm", 10),
+            ("pitch_y_mm", 10),
+            ("side_mm", 6),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
