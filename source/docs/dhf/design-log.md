@@ -1,4 +1,17 @@
-# Step0159 — Ordinary attached extrusion pattern tool (Draft)
+# Step0160 — Symbolically moved cylinder join repeat (Draft)
+
+[Change 0428](changes/0428-symbolic-cylinder-repeat.md), #475.
+S159 permanent and immutable archive verified. Preserve the existing
+singular immediate applied source selection and neutral move chain;
+apply the original cylinder on its receiver using the composed
+parameter expressions. Reuse the ownership preflight and exact feature
+binding. Default XY start alignment only; no reversal, omission,
+independent tool, ordinary symbolic patterned Boolean tool or grouped
+selection. Pinned SCPF bd9f4a4749c72be115eec78637ebf75667770cb1 does not
+establish this exact contract. Existing joins and cuts remain unchanged.
+Source, measured geometry, full Ready, permanent and archive pending.
+
+# Step0159 — Ordinary attached extrusion pattern tool (Accepted)
 
 [Change 0427](changes/0427-attached-pattern-tool.md), #483.
 S158 permanent and exact immutable snapshot verified.
@@ -8,7 +21,9 @@ one-sided extent and default XY rectangular grid. No new signature or
 neutral contract; no separate tool body or synthetic authored operation.
 Pinned SCPF bd9f4a4749c72be115eec78637ebf75667770cb1 does not establish
 ordinary pattern consumption. Existing explicit patterns unchanged.
-Full source, measured geometry, Ready, permanent and archive required.
+Full Ready 49100184357 and permanent 49100675450 passed; exact snapshot
+4f2e2dd7366e5ec91c69a6a9f51372a0ed20874f verified.
+[S159 review](history/reviews/step0159-attached-pattern-tool.md).
 
 # Step0158 — Ordinary patterned cylinder as a Boolean tool (Accepted)
 
@@ -27,6 +42,7 @@ Pinned production SCPF bd9f4a4749c72be115eec78637ebf75667770cb1 does
 not establish this ordinary pattern-tool behavior. No production changes.
 Attached sketch extrusion and arbitrary tool sets remain deferred.
 Full Ready 49093065899 and permanent 49093637104 passed; exact snapshot 119ffbf189060e3a2e7e3cc53e2098147cd14cdb verified.
+[S158 review](history/reviews/step0158-ordinary-pattern-tool.md).
 
 # Step0157 — Repeat applied Draft tools (Accepted)
 
