@@ -189,3 +189,142 @@ model = plate.rectangular_pattern(seed, count=(nx, ny), spacing=(pitch_x_mm, pit
             forge.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.parametrize(
+    ("axis", "anchor"),
+    [("Axis.X", "CENTER"), ("-Axis.X", "TOP"), ("Axis.Y", "TOP"), ("-Axis.Y", "CENTER")],
+)
+def test_symbolic_applied_horizontal_anchors(axis, anchor, native_case, forge_session, native_query):
+    """Given: A horizontal moved cylinder whose center lies on the stock top.
+    When: Apply and repeat it along the XY grid, then edit saved dimensions.
+    Then: Measure the half-cylinder volumes, profile heights and signed axis.
+    """
+    label = axis.replace("-", "negative_").replace(".", "_")
+    output, command = native_case(f"symbolic_horizontal_{label}_{anchor}")
+    design = output / "model.sc"
+    anchor_z = "plate_height_mm + diameter_mm / 2" if anchor == "TOP" else "plate_height_mm"
+    source = f"""
+from cbpf import Anchor, Axis, Box, Cylinder, Parameter
+
+length_mm = 60
+width_mm = 40
+plate_height_mm = 5
+diameter_mm = 4
+height_mm = 6
+inset_mm = 10
+pitch_x_mm = 24
+pitch_y_mm = 16
+nx = Parameter("nx_count", 1)
+ny = Parameter("ny_count", 1)
+plate = Box(length_mm, width_mm, plate_height_mm, anchor=Anchor.BOTTOM, name="Plate")
+seed = Cylinder(d=diameter_mm, h=height_mm, axis={axis}, anchor=Anchor.{anchor}).move(
+    x=-length_mm / 2 + inset_mm, y=-pitch_y_mm / 2, z={anchor_z},
+)
+plate = plate + seed
+model = plate.rectangular_pattern(seed, count=(nx, ny), spacing=(pitch_x_mm, pitch_y_mm))
+"""
+    along_x = axis.endswith("X")
+    values = {
+        "length_mm": 60,
+        "width_mm": 40,
+        "plate_height_mm": 5,
+        "diameter_mm": 4,
+        "height_mm": 6,
+        "inset_mm": 10,
+        "pitch_x_mm": 24,
+        "pitch_y_mm": 16,
+        "nx_count": 1,
+        "ny_count": 1,
+    }
+
+    def verify(backend):
+        (body,) = backend.measure()
+        assert body.name == "Plate" and body.closed
+        length, width, thickness = (
+            values["length_mm"], values["width_mm"], values["plate_height_mm"]
+        )
+        radius, height = values["diameter_mm"] / 2, values["height_mm"]
+        nx, ny = values["nx_count"], values["ny_count"]
+        expected = length * width * thickness + nx * ny * math.pi * radius**2 * height / 2
+        assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
+        assert body.minimum == pytest.approx((-length / 2, -width / 2, 0), abs=1e-5)
+        assert body.maximum == pytest.approx(
+            (length / 2, width / 2, thickness + radius), abs=1e-5
+        )
+        x0 = -length / 2 + values["inset_mm"]
+        y0 = -values["pitch_y_mm"] / 2
+        points = []
+        for i in range(2):
+            for j in range(2):
+                cx, cy = x0 + i * values["pitch_x_mm"], y0 + j * values["pitch_y_mm"]
+                for offset, rise in ((0, radius), (0.6 * radius, 0.8 * radius), (radius + 1, 0)):
+                    x, y = (cx, cy + offset) if along_x else (cx + offset, cy)
+                    points.append((x, y, thickness + rise if i < nx and j < ny else thickness))
+        observed = native_query(
+            backend,
+            "view.pick",
+            {
+                "bodies": ["Plate"], "clouds": False,
+                "rays": [
+                    {"origin": [x, y, 20], "dir": [0, 0, -1]} for x, y, _ in points
+                ],
+            },
+        )
+        assert observed["frame"] == "rays" and not observed.get("warnings")
+        assert len(observed["hits"]) == len(points)
+        for hit, expected_point in zip(observed["hits"], points, strict=True):
+            assert hit["point"] == pytest.approx(expected_point, abs=1e-5)
+
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_model(source, filename="horizontal_symbolic_repeat.py")
+        authored = model.to_dict()
+        forge.execute(model)
+        assert model.to_dict() == authored
+        commands = [item.to_dict() for item in backend.last_commands]
+        (seed,) = [row for row in commands if row["command"] == "solid.cylinder"]
+        assert seed["params"]["operation"] == "join"
+        assert seed["params"]["targets"] == ["Plate"]
+        expected_axis = [-1, 0, 0] if along_x else [0, -1, 0]
+        if not axis.startswith("-"):
+            expected_axis = axis[-1]
+        assert seed["params"]["axis"] == expected_axis
+        assert "plate_height_mm" in seed["params"]["base"][2]
+        (pattern,) = [
+            row for row in commands if row["command"] == "solid.pattern.rectangular"
+        ]
+        assert len(pattern["params"]["features"]) == 1
+        assert "bodies" not in pattern["params"]
+        assert not any(
+            row["command"] in {"solid.combine", "solid.move"} for row in commands
+        )
+        verify(backend)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("nx_count", 2),
+            ("ny_count", 2),
+            ("length_mm", 66),
+            ("width_mm", 44),
+            ("inset_mm", 12),
+            ("pitch_x_mm", 26),
+            ("pitch_y_mm", 18),
+            ("plate_height_mm", 6),
+            ("diameter_mm", 5),
+            ("height_mm", 8),
+            ("nx_count", 1),
+            ("ny_count", 1),
+            ("nx_count", 2),
+            ("ny_count", 2),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            forge.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
