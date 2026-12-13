@@ -219,9 +219,10 @@ def test_independent_complete_set_replays(native_case, native_session, native_qu
             actual.add(center)
         assert actual == expected
         for name in producer_names:
-            assert native_query(backend, "timeline.inspect", {"feature": name})[
-                "name"
-            ] == name
+            assert (
+                native_query(backend, "timeline.inspect", {"feature": name})["name"]
+                == name
+            )
 
     with native_session(output, command, role="build") as backend:
         authored = model.to_dict()
