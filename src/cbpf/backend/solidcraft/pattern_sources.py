@@ -8,6 +8,7 @@ from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.hole import HoleIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import (
+    BodyMoveIR,
     BodyPatternIR,
     BooleanIR,
     DraftIR,
@@ -59,6 +60,8 @@ def is_eligible_additive_source(pattern: BodyPatternIR, selected: ShapeIR) -> bo
         or applied.operation != "join"
     ):
         return False
+    if symbolic_cylinder_join_chain(pattern) is not None:
+        return True
     tool = applied.right.geometry
     if isinstance(tool, CylinderIR):
         return True
@@ -71,6 +74,44 @@ def is_eligible_additive_source(pattern: BodyPatternIR, selected: ShapeIR) -> bo
     ):
         return True
     return False
+
+
+def symbolic_cylinder_join_chain(pattern: BodyPatternIR) -> tuple[ShapeIR, ...] | None:
+    """Recognize only an immediate singular repeat of a relative cylinder move."""
+    if (
+        pattern.operation_ref is None
+        or pattern.feature_source() is not pattern.source
+        or pattern.kind != "rectangular"
+        or pattern.direction != (1, 0, 0)
+        or pattern.direction2 != (0, 1, 0)
+        or pattern.alignment != ("start", "start")
+        or pattern.reversed != (False, False)
+        or pattern.suppress
+    ):
+        return None
+    applied = pattern.source.geometry
+    if not isinstance(applied, BooleanIR) or applied.operation != "join":
+        return None
+    node = applied.right
+    if not isinstance(node.geometry, BodyMoveIR):
+        return None
+    chain = []
+    while True:
+        if (
+            node.name is not None
+            or node.feature_name is not None
+            or node.operation_name is not None
+            or node.material is not None
+            or node.appearance is not None
+        ):
+            return None
+        chain.append(node)
+        if isinstance(node.geometry, BodyMoveIR):
+            node = node.geometry.source
+        elif isinstance(node.geometry, CylinderIR):
+            return tuple(chain)
+        else:
+            return None
 
 
 def is_drafted_join_pattern(pattern: BodyPatternIR) -> bool:

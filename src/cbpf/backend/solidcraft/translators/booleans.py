@@ -47,8 +47,37 @@ def plan_boolean(
     position: tuple[float, float, float],
     context: PlanContext,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
+    *,
+    moved_cylinder: tuple[ShapeIR, ...] | None = None,
 ) -> int:
     """Preserve direct applied features and exact composite tool dependencies."""
+    if moved_cylinder is not None:
+        if (
+            position != (0, 0, 0)
+            or shape.feature_name is not None
+            or any(context.is_copy_dependency(node) for node in moved_cylinder)
+        ):
+            raise planning_error(
+                "Moved cylinder repeat requires an exclusive local join."
+            )
+        offset: ScalarXYZ = position
+        for node in moved_cylinder[:-1]:
+            move = node.geometry
+            assert isinstance(move, BodyMoveIR)
+            x, y, z = offset
+            px, py, pz = node.position
+            dx, dy, dz = move.offset
+            offset = (
+                add_scalar(add_scalar(x, px), dx),
+                add_scalar(add_scalar(y, py), dy),
+                add_scalar(add_scalar(z, pz), dz),
+            )
+        seed = moved_cylinder[-1]
+        x, y, z = offset
+        cx, cy, cz = seed.primitive_center_coordinates()
+        center = (add_scalar(x, cx), add_scalar(y, cy), add_scalar(z, cz))
+        target = context.realize(geometry.left, position)
+        return context.apply_primitive(seed, position, "join", target, center=center)
     right_geometry = geometry.right.geometry
     if (
         isinstance(right_geometry, BodyPatternIR)
