@@ -30,3 +30,15 @@ Use the existing primitive translators' expression rendering and
 the actual observed SolidCraft feature response, not an inferred
 timeline name. Research does not establish a public source
 eligibility change or exact full catalog assembly.
+
+## Measured result (2026-12-13)
+
+Focused SolidCraft run 49092818645, job 151012981533, at
+1b2848958fb5044b7ee03c418ad2d81c5af3167e: both geometry cases passed
+(2/2; 6.19 s test execution). Both retain one receiver, correct
+feature identity, independent volume and surface stations through
+length/width changes and save/reopen. Direct symbolic primitive
+commands and subsequent feature repeat are therefore feasible for
+these witnesses. Public symbolically moved primitive recognition
+and lowering remain unimplemented; do not infer support for other
+transforms, shared operands, or full catalog models from this probe.
