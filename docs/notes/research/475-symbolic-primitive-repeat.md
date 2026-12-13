@@ -211,3 +211,47 @@ changing geometry assertions. Product implementation, production
 runtime and catalog remain unchanged. No moved-sphere capability change
 is needed for these measured template variants; retain the cylinder
 join as the next proposed checkpoint.
+
+
+### Consumer acceptance witness for the cylinder proposal
+
+The current BusPrintBase catalog source (blob
+19da0e950846ad2644401e6fe763cc35f42063e0) raises the six spacer stations
+together in a face sketch. Preserve that existing catalog implementation.
+For an isolated consumer-shaped witness after the proposed bounded
+library implementation, replace only _add_spacers with two immediate
+cylinder join/repeat pairs:
+
+```python
+inner_x = self.pcb_length_mm / 2 - self.pcb_hole_inset_mm
+outer_x = self.pcb_length_mm / 2 + self.outer_hole_offset_mm
+inner = Cylinder(
+    d=self.inner_boss_diameter_mm, h=self.spacer_height_mm,
+    anchor=Anchor.BOTTOM,
+).move(x=-inner_x, y=self.hole_y_offset_mm, z=self.base_thickness_mm)
+body = body + inner
+body = body.rectangular_pattern(
+    inner, count=(2, 1), spacing=(2 * inner_x, self.outer_hole_pitch_mm),
+)
+outer = Cylinder(
+    d=self.outer_boss_diameter_mm, h=self.spacer_height_mm,
+    anchor=Anchor.BOTTOM,
+).move(x=-outer_x, y=-self.outer_hole_pitch_mm / 2, z=self.base_thickness_mm)
+body = body + outer
+return body.rectangular_pattern(
+    outer, count=(2, 2), spacing=(2 * outer_x, self.outer_hole_pitch_mm),
+)
+```
+
+This tests a second immediate qualified join on the earlier patterned
+receiver, symbolic XYZ and primitive dimensions, and the unchanged
+later bore operations. Use the independent catalog reference
+505baf705561a58a1157c9cf2da0e2a01e4eb65f: one closed body,
+nominal 3003.0371434285585 mm³; six through bores with radius 1.7 mm and
+z interval 0..4 mm; exact bounds and center stations. Change PCB length
+64→68→64 and reopen. Independent edited volume follows
+2*((length+18)*25-2*18*14-20*14+2*5*9)
++2*pi*(2*4**2+4*3.5**2)-6*4*pi*1.7**2.
+Keep the existing catalog bore-wall and saved-edit checks, rather than
+accepting volume alone. This is a proposed witness, not tested support
+or a catalog migration.
