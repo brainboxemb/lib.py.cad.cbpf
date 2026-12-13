@@ -1711,6 +1711,7 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/topology.py": {
+            "cbpf.shared.diagnostics",
             "cbpf.backend.solidcraft.commands.draft",
             "__future__",
             "cbpf.backend.solidcraft.commands",
