@@ -70,12 +70,9 @@ def plan_pattern(
                 raise _unqualified_pattern()
             seed = context.step(feature_indices[0])
             if (
-                (
-                    feature_indices[0] != source
-                    and not is_applied_repeat(geometry.feature_source())
-                )
-                or seed.target is None
-            ):
+                feature_indices[0] != source
+                and not is_applied_repeat(geometry.feature_source())
+            ) or seed.target is None:
                 raise _unqualified_pattern()
             if is_drafted_join_pattern(geometry):
                 if (

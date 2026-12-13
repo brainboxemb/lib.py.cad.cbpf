@@ -47,9 +47,9 @@ def test_drafted_repeat_uses_exact_consuming_feature(operation):
     if operation == "cut":
         root = ShapeIR(FeatureMirrorIR(row, Plane.YZ, (1, 0)))
         reverse = ShapeIR(FeatureMirrorIR(row, Plane.YZ, (0, 1)))
-        assert ShapeTranslator().translate_shape(root) == ShapeTranslator().translate_shape(
-            reverse
-        )
+        assert ShapeTranslator().translate_shape(
+            root
+        ) == ShapeTranslator().translate_shape(reverse)
     plan = ShapeTranslator().translate_shape(root)
     (draft_index,) = [
         i for i, step in enumerate(plan) if isinstance(step.command, DraftCommand)
@@ -74,7 +74,9 @@ def test_drafted_repeat_uses_exact_consuming_feature(operation):
 
 
 @pytest.mark.verifies("VER-DRAFT-REPEAT-SCOPE", id="TEST-DRAFT-REPEAT-SCOPE")
-@pytest.mark.parametrize("fault", ["earlier", "rectangular", "center", "reverse", "omit"])
+@pytest.mark.parametrize(
+    "fault", ["earlier", "rectangular", "center", "reverse", "omit"]
+)
 def test_drafted_join_rejects_unqualified_repeat(fault):
     """Given: A detached drafted join outside the immediate default linear row.
     When: Plan the unsupported applied repetition.
@@ -108,7 +110,9 @@ def test_drafted_join_rejects_unqualified_repeat(fault):
 
 
 @pytest.mark.verifies("VER-DRAFT-REPEAT-SCOPE", id="TEST-DRAFT-MIRROR-SCOPE")
-@pytest.mark.parametrize("fault", ["cut-only", "other-plane", "nondefault", "other-repeat"])
+@pytest.mark.parametrize(
+    "fault", ["cut-only", "other-plane", "nondefault", "other-repeat"]
+)
 def test_drafted_cut_mirror_requires_exact_own_row(fault):
     """Given: A direct drafted cut and a nonmatching mirror selection.
     When: Plan a separate-tool mirror outside the specific cut-row contract.

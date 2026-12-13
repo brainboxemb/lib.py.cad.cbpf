@@ -23,8 +23,12 @@ def test_drafted_join_repeat(initial_count, native_case, native_session, native_
 
 
 @pytest.mark.parametrize("initial_count", [1, 3])
-@pytest.mark.verifies("VER-DRAFT-REPEAT-MIRROR-GEOMETRY", id="TEST-DRAFT-CUT-ROW-MIRROR")
-def test_drafted_cut_row_mirror(initial_count, native_case, native_session, native_query):
+@pytest.mark.verifies(
+    "VER-DRAFT-REPEAT-MIRROR-GEOMETRY", id="TEST-DRAFT-CUT-ROW-MIRROR"
+)
+def test_drafted_cut_row_mirror(
+    initial_count, native_case, native_session, native_query
+):
     """Given: A direct drafted cut and its own row initially once or three times.
     When: Mirror both exact features and edit count, angle and pitch.
     Then: The original and reflected sections remain correct after every reopen.
@@ -41,9 +45,7 @@ def _verify_repeat(operation, initial_count, native_case, native_session, native
     design = output / "model.sc"
     cut = operation == "cut"
     stock = ShapeIR(BoxIR(44, 60, 12), position=(0, 0, 6), name="Stock")
-    blank = ShapeIR(
-        BoxIR(20, 8, 6), position=(12, -15, 7 if cut else 14), name="Tool"
-    )
+    blank = ShapeIR(BoxIR(20, 8, 6), position=(12, -15, 7 if cut else 14), name="Tool")
     angle = ParameterIR("draft_deg", LiteralIR(3), "deg")
     tool = ShapeIR(
         DraftIR(

@@ -84,8 +84,16 @@ def test_public_drafted_tool_repeat(kind, native_case, forge_session, native_que
     """
     output, command = native_case(f"public_drafted_tool_repeat_{kind}")
     design = output / "model.sc"
-    values = dict(width_mm=60, thickness_mm=10, wall_mm=3, margin_mm=6,
-                  pitch_mm=20, ratio=0.1, land_mm=0.5, repeat_count=3)
+    values = dict(
+        width_mm=60,
+        thickness_mm=10,
+        wall_mm=3,
+        margin_mm=6,
+        pitch_mm=20,
+        ratio=0.1,
+        land_mm=0.5,
+        repeat_count=3,
+    )
     geometry = (_SOCKET if kind == "socket" else _KEY).replace(
         "model = body.draft(", "tool = body.draft("
     )
@@ -109,8 +117,10 @@ stock = stock + tool
 model = stock.linear_pattern(tool, count=count, spacing=spacing, direction=Axis.Y)
 """
     source = (
-        _BASE + 'from cbpf import Box, Component\nwith Component("Owner") as owner:\n'
-        + indent(geometry.strip() + "\n", "    ") + "\nmodel = owner\n"
+        _BASE
+        + 'from cbpf import Box, Component\nwith Component("Owner") as owner:\n'
+        + indent(geometry.strip() + "\n", "    ")
+        + "\nmodel = owner\n"
     )
     owner_id = None
 
@@ -137,8 +147,8 @@ model = stock.linear_pattern(tool, count=count, spacing=spacing, direction=Axis.
             height = frame_top - bottom
             mean_z = (frame_top + bottom) / 2
             mean_d = outer - (inner + stock_outer) / 2
-            cut_volume = 2 * depth * height * (
-                2.1 + (top - mean_z) * 0.5 + mean_d * flank
+            cut_volume = (
+                2 * depth * height * (2.1 + (top - mean_z) * 0.5 + mean_d * flank)
             )
             expected = 2 * stock_outer * 56 * 6 - 2 * count * cut_volume
             minimum = [-stock_outer, -28, frame_top - 6]
@@ -170,8 +180,12 @@ model = stock.linear_pattern(tool, count=count, spacing=spacing, direction=Axis.
                 d = fraction * length
                 x = outer - d
                 shoulder_at_x = shoulder + c * d / 0.5
-                for z in (bottom + 0.1, shoulder_at_x - 0.05,
-                          shoulder_at_x + 0.05, frame_top - 0.05):
+                for z in (
+                    bottom + 0.1,
+                    shoulder_at_x - 0.05,
+                    shoulder_at_x + 0.05,
+                    frame_top - 0.05,
+                ):
                     half = max(neck + ratio * d, foot + flank * d - 0.5 * (z - bottom))
                     samples.append((x, z, half))
         (body,) = backend.measure()
@@ -205,8 +219,14 @@ model = stock.linear_pattern(tool, count=count, spacing=spacing, direction=Axis.
     with forge_session(output, command, "reopen-session.json") as (forge, backend):
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        edits = [("repeat_count", 2), ("pitch_mm", 18), ("ratio", 0.08),
-                 ("width_mm", 64), ("thickness_mm", 12), ("wall_mm", 3.5)]
+        edits = [
+            ("repeat_count", 2),
+            ("pitch_mm", 18),
+            ("ratio", 0.08),
+            ("width_mm", 64),
+            ("thickness_mm", 12),
+            ("wall_mm", 3.5),
+        ]
         edits.extend((name, values[name]) for name, _ in list(edits))
         for name, value in edits:
             change = native_query(
