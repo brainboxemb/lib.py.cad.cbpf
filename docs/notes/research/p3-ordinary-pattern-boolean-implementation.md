@@ -1,0 +1,168 @@
+# P3 — Ordinary patterned Boolean tool: first implementation checkpoint
+
+Refs #483, #995, #948 section 14, S154 accepted result roles and
+S157 candidate #1010. Design preparation only. Do not start the
+dependent implementation before S157 permanent acceptance and exact
+archive. The public extension requires review; this is not a new
+accepted step, nor permission to change product source.
+
+## User-facing intent
+
+The author should be able to construct an ordinary patterned tool and
+combine it with the receiver without selecting a feature:
+
+```python
+from cbpf import Anchor, Box, Cylinder
+
+plate = Box(60, 40, 5, anchor=Anchor.BOTTOM)
+seed = Cylinder(d=4, h=8, anchor=Anchor.BOTTOM).move(-20, -5, 4)
+posts = seed.rectangular_pattern(count=(3, 1), spacing=(10, 20))
+model = plate + posts
+```
+
+For subtraction, the seed enters at Z3 with height 5, and the same
+layout forms three blind pockets. Retain the authored
+BooleanIR(left, right=BodyPatternIR(...)) unchanged, including public
+serialization. This is different from explicitly repeating an applied
+feature. The author need not learn the backend lowering.
+
+First candidate: an unnamed, unannotated, unshared direct CylinderIR
+seed, ordinary unshifted rectangular BodyPatternIR, original-inclusive
+count, start/start alignment, false/false reversal, no omissions; exact
+same-owner single solid receiver, join or cut only. Cylinder placement
+and dimensions remain symbolic where already supported by the direct
+primitive route. The next checkpoint can add exact face-attached
+annular extrusion join, which is the Pi enclosure witness; do not
+assume its nonconsuming face owner dependencies are identical to the
+detached cylinder. No new public class, no general member API, no
+arbitrary disconnected union, no intersection, no patterned receiver
+or nested tool patterns. Other supported terminal body patterns and
+explicit feature patterns remain unchanged.
+
+## Implementation boundary in the current source
+
+S154 provides PlannedCommand.result_role with terminal_pattern versus
+variable Boolean and single material results. Do not remove the
+terminal-pattern operand guard or mark all patterns as single results.
+
+1. In plan_boolean, before realizing an ordinary right-hand pattern,
+   validate the exact authored shape/seed, operation, position and
+   demand for independent identity. Reuse the existing direct cylinder
+   lowering through context.apply_primitive(seed, parent, operation,
+   receiver). Do not build an artificial BooleanIR or a rewritten
+   public model. An eligible receiver's final plan is one seed material
+   operation followed by a feature pattern; no independent Tool, no
+   Combine participant list, no expanded authored copies.
+2. Extract only the existing quantity-to-command emission from
+   plan_pattern. Accept the already resolved source index and exact
+   feature index tuple; retain the same alignment, direction,
+   spacing/count expression handling and PatternCommand. Normal
+   plan_pattern still resolves and validates explicit authored sources.
+   Mark the seed PlannedCommand(pattern_source=True) when it is emitted
+   (use a narrow existing-plan operation, not a feature registry). The
+   emitted pattern has target=seed_index and feature_sources=(seed_index,).
+   Runtime observes the real feature identity through the existing
+   response and ledger. Do not predict a name or query body geometry
+   to identify the feature.
+3. Preserve final receiver presentation/name and subsequent supported
+   material operations. Do not register the seed as an authored
+   operation or register the generated pattern as a native realization
+   of the entire Boolean for explicit feature selection. Reject named
+   feature, suppression switch, or selected-operation demand on this
+   newly composite Boolean until a later exact-span contract exists;
+   no silent binding to just the last feature. Existing _realize
+   annotates the final command and binds requested feature spans, so
+   reject those demands before bypassing tool realization.
+4. Keep source validation independent of actual parameter values except
+   existing scalar validation. Count one still emits a pattern feature
+   so count growth is editable; do not optimize it away. No fallback
+   after a failed kernel command and no new connectivity algorithm.
+
+## Exclusivity check — important distinction
+
+_CopyPlan.seen is a deduplicated visited set. Its copy dependency map
+detects explicit copies, not all other uses of the same handle. An
+ordinary patterned Boolean may not consume/reinterpret independent
+seed or pattern identities that another root or operation needs.
+
+Use one read-only identity-use inventory of the existing authored
+model before lowering. Count incoming references (root entries and
+dependency edges) by object identity, not equality or serialized
+geometry. For a first conservative scope require exactly the Boolean's
+right reference to the pattern and the pattern's source reference to
+the seed, with no other independent authored use. Also account for
+shared ancestors: a Boolean or higher material subtree reused in
+multiple roots can be realized twice despite one immediate edge.
+Propagate saturated use counts (0, 1, 2+) along material dependency
+edges or explicitly reject a shared material ancestor in the eligible
+chain. Stop expansion at visited nodes only after recording each edge.
+Do not globally reject other immutable shape reuse; restrict the
+check to the candidate.
+
+The existing presentation_owners traversal demonstrates dataclass
+field and tuple walking by identity; it is not itself a use counter.
+Inspect explicit nonmaterial references to candidate pattern/seed
+(e.g. Face/Reference.owner, placement, projected sketch source,
+configuration, copied root, named source). For the first cylinder
+slice, a conservative additional reference is a refusal, not an
+excuse to drop it. Keep owner validation in the existing planner and
+respect component/placement boundaries before performing any
+transformation. Do not invent a persistent graph or runtime registry.
+Use a focused helper local to planning; verify by tests. For the later
+attached extrusion case, the sketch's exact support reference to
+the left receiver is expected and nonconsuming, not independent
+ownership of the tool; its presence is not grounds to waive exclusivity
+of the seed or pattern.
+
+The current _realize_geometry computes owner-relative positions and
+checks terminal result roles; keep existing numeric/symbolic placement
+rules. For a translated ordinary Boolean beyond the already proven
+direct unshifted case, retain refusal until a witness covers it. An
+independent copied receiver can only be admitted if its already
+supported result is exactly one live solid; no new copy semantics.
+
+## Verification plan before implementation
+
+| Case | Expected observation |
+| --- | --- |
+| Source IR of ordinary join and cut | Unchanged Boolean with ordinary pattern tool, no authored synthetic feature selection |
+| Direct cylinder join and cut plan | Box creation, one receiver-bound CylinderCommand, one PatternCommand with exact seed index; no Combine or tool creation |
+| Explicit applied equivalent | Same command quantities/feature binding; no change to explicit API |
+| Count one at initial generation | Pattern command retained with count one, one original; no independent tool |
+| Pattern or seed also listed as root | Explicit refusal before CAD execution |
+| Same pattern reused in a second Boolean | Refusal even with equal dimensions or different receiver |
+| Seed reused elsewhere, including via explicit copy | Refusal; do not alter its independent identity |
+| Shared ancestor reused in two roots | Refusal for the new lowering; test that unique incoming tool edge alone is insufficient |
+| Equal-valued distinct seeds | Do not confuse distinct identity with sharing; each independently eligible |
+| Candidate tool with name, operation/feature annotation, material or appearance | Refusal; no discarded metadata |
+| Named or selected composite Boolean, configuration suppression | Refusal rather than bind only final pattern |
+| Unsupported mode, reversal/alignment, translated tool set, pattern as receiver, intersect | Existing terminal boundary remains |
+| Existing terminal independent body pattern | Unchanged material set and result role |
+| Follow-up ordinary cut on completed result | One valid receiver, seed and repeat retained; no implicit selection of new Boolean |
+| Owner-local case and foreign use | Owner-local single receiver only; foreign references remain refused |
+
+Measured cases: plate X0..60, Y0..40, Z0..5 with r=2 seed at
+(10,15), join starts Z4 and H8, cut starts Z3 and H5. For N disjoint
+stations fully inside the plate in plan, independent volume is
+12000+N*4*pi*(H-1) for join or 12000-N*4*pi*2 for blind cut
+(H>=2). Verify one closed Plate, exact original and generated cylinder
+axes, bounds and top/pocket bottom. Parameter count initially 1 and 3;
+3→4→2→1→3, pitch 10→12→10, height edits/restoration, save/reopen
+after each count change. Use actual feature names returned from command
+and timeline inspection, compare with the explicit applied witness.
+
+Existing evidence 49026508003 establishes this applied route for the
+same cylinder geometry. Static tool-name Combine failed dynamic growth
+in 49025642770 (extra Tool (4)); never use that route as a fallback.
+Disjoint station edit 49026671057 returns an explicit SolidCraft
+separate-pieces warning on join and a no-material warning on cut,
+even when errors=[] and one body name. Retain engine diagnostics and
+the connected-solid union scope; do not claim that one closed name
+proves connectivity. No general warning rejection or geometry
+classifier. Preserve ordinary cut no-overlap behavior. The later
+attached case 49026984261 independently verifies annular floor and
+bore geometry including count, height, pitch and shell-wall changes.
+
+Acceptance requires actual ordinary public syntax and neutral adapter
+tests, documentation with honest scope, full Ready, permanent DEV and
+immutable archive. Research is not an accepted implementation.
