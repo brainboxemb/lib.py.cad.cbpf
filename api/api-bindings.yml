@@ -739,6 +739,12 @@ operations:
     evidence_case: shape_pattern_path
     stub: not verified
 
+  features.draft:
+    symbols: [cbpf.frontend.bodies.shape.Shape.draft]
+    evidence: cbpf.ir.DraftIR
+    evidence_case: draft_box
+    stub: not verified
+
   features.shell:
     symbols: [cbpf.frontend.bodies.shape.Shape.shell]
     evidence: cbpf.ir.ShellIR
