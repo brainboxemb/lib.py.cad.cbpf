@@ -60,3 +60,35 @@ Inspect actual Combine and pattern identity in the adapter output.
 The existing linear additive and multi-source mirror eligibility
 guards are separate; report exact refusal, not broad support.
 This is diagnostic only and does not change public or neutral contracts.
+
+The focused run 49082174806 at c6f52391 passed all five selected
+cases: orientation, cut, join, cut repeat and the explicit planning
+restrictions. The cut repeat binds the actual consuming Combine
+feature, not the Draft feature. Linear additive repetition and the
+cut/pattern mirror group are refused by the current planner. The
+verification module found a missing Given/When/Then contract in the
+planning diagnostic; 03b570a3 corrected its description without
+changing assertions, and run 49082354442 passed primary and verification.
+
+## Male key shoulder investigation
+
+The actual six-sided male key has straight vertical neck segments
+above its inclined flanks. Compare the geometry if only the two
+inclined faces are drafted or if the two neck faces are also drafted
+at the same angle. Do not select either design on the maintainer's
+behalf. A diagnostic section has height H=6, bottom half-width
+B=5, neck half-width N=3, flare magnitude k=0.5 and length L=12,
+extruded toward -X from X=24. The initial shoulder is at Z=4.
+
+At insertion travel d=24-x, for signed Draft angle a and pull -X:
+b=-tan(a)*sqrt(1+k*k), n=-tan(a) for four selected faces, otherwise
+n=0. The expected half-width is max(N+n*d, B+b*d-k*z).
+The shoulder is (B-N+(b-n)*d)/k. Restrict the witness angles to
++/-3 degrees so the shoulder remains within the original height.
+Independent volume is
+2*H*(N*L+n*L*L/2) +
+((B-N)^2*L+(B-N)*(b-n)*L^2+(b-n)^2*L^3/3)/k.
+Check both faces at sections on each side of the predicted shoulder,
+unchanged bottom/top and X bounds, closed volume and angle edits.
+Any solver refusal is evidence of a separate limitation; do not
+relax the required geometry. No change to public API or catalog.
