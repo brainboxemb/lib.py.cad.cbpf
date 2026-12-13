@@ -72,3 +72,19 @@ probes. Then separately decide how the same helper can be reused by
 the ordinary pattern tool route after S158 acceptance. Do not change
 neutral serialization or existing public signatures. No step number
 or implementation authorization is inferred from this research.
+
+## Additional count-one and signed-axis evidence
+
+Run 49100337926 on S158 at ee8a7b9a passed both geometry probes.
+One initial member remains editable; counts 1→2→1→2 preserve
+actual stations, including reversed XY spherical cut and negative-Z
+cylinder with a parameterized height and bottom anchor. Saved length,
+width and height edits match independent volumes and section points.
+The ordinary public source lowering remains unimplemented.
+
+The actual current catalog DrillTemplate first cuts four half-cylinder
+round marks, then removes only additional spherical material at each.
+The follow-up probe measures the union of the through mark and half
+sphere cap, not the full sphere subtraction on untouched stock.
+Its pitch derives from PCB length plus the end extension, as in the
+actual model. This is separate engine-level research.
