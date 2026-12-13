@@ -49,6 +49,36 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0160] - 2026-12-13
+
+### Public API and behavior
+
+- **Added:** `Shape.rectangular_pattern(source, ...)` can repeat the
+  immediate applied join of a cylinder placed by parameter-dependent
+  relative moves.
+
+  ```python
+  from cbpf import Anchor, Box, Cylinder
+
+  pcb_length_mm = 64
+  plate = Box(pcb_length_mm + 18, 25, 2, anchor=Anchor.BOTTOM)
+  post = Cylinder(d=8, h=2, anchor=Anchor.BOTTOM).move(
+      x=-pcb_length_mm / 2 + 4, y=-0.5, z=2,
+  )
+  plate = plate + post
+  model = plate.rectangular_pattern(
+      post, count=(2, 1), spacing=(pcb_length_mm - 8, 12),
+  )
+  ```
+
+  One exclusive unnamed and unannotated tool, default XY directions,
+  start alignment, no reversal or omission. The original cylinder's
+  position and dimensions remain editable, including count one.
+  Grouped or named selection of the moved tool and symbolic ordinary
+  patterned Boolean tools remain outside this extension. Existing
+  ordinary joins and cutting patterns are unchanged; no migration.
+  Candidate evidence pending acceptance.
+
 ## [Step 0159] - 2026-12-13
 
 ### Public API and behavior
@@ -73,7 +103,8 @@ and API of the step in which they appear.
   No separate tool naming, sharing, taper, projections, explicit profile
   selection, other profile types or attached cutting patterns.
   Existing explicit applied patterns remain supported; no migration.
-  Candidate evidence pending acceptance.
+  Measured count, pitch, height and receiver-wall edits, including saved
+  reopening and later cuts on the same component, passed.
 
 ## [Step 0158] - 2026-12-13
 

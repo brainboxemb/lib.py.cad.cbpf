@@ -26,6 +26,7 @@ from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetPerforateCommand,
 )
 from cbpf.backend.solidcraft.named_edges import NamedPick, plan_sheet_profile
+from cbpf.backend.solidcraft.pattern_sources import symbolic_cylinder_join_chain
 from cbpf.backend.solidcraft.presentation import presentation_owners
 from cbpf.backend.solidcraft.translators.booleans import plan_boolean
 from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
@@ -276,9 +277,9 @@ class ShapeTranslator:
         return commands, tuple(roots)
 
     def validate_pattern_tool_uses(self, model: ModelIR) -> None:
-        """Reject independent uses of an ordinary patterned Boolean tool."""
+        """Reject independent uses of tools consumed directly for a repeat."""
         paths: dict[int, int] = {}
-        candidates: dict[int, tuple[ShapeIR, ShapeIR]] = {}
+        candidates: dict[int, tuple[ShapeIR, ...]] = {}
 
         def visit(node: ShapeIR) -> None:
             key = id(node)
@@ -293,6 +294,10 @@ class ShapeTranslator:
                     and not pattern.has_feature_source
                 ):
                     candidates[key] = (geometry.right, pattern.source)
+            if isinstance(geometry, BodyPatternIR):
+                chain = symbolic_cylinder_join_chain(geometry)
+                if chain is not None:
+                    candidates[id(geometry.source)] = chain
             for dependency in material_dependencies(node):
                 visit(dependency)
 
@@ -706,6 +711,7 @@ class ShapeTranslator:
             position,
             _PlanContext(self, commands, copies),
             self._extrude.translate,
+            moved_cylinder=copies.symbolic_cylinder_joins.get(id(shape)),
         )
 
     def _primitive_translator(self, geometry: object) -> PrimitiveTranslator[Any]:
@@ -731,6 +737,9 @@ class _CopyPlan:
     named_features: set[str] = field(default_factory=set)
     pattern_sources: set[int] = field(default_factory=set)
     direct_pattern_sources: set[int] = field(default_factory=set)
+    symbolic_cylinder_joins: dict[int, tuple[ShapeIR, ...]] = field(
+        default_factory=dict
+    )
     applied_results: dict[int, tuple[int, ...]] = field(default_factory=dict)
     switches: dict[int, SuppressionSwitchIR] = field(default_factory=dict)
 
@@ -741,6 +750,10 @@ class _CopyPlan:
         if shape.name is not None:
             self.names.add(shape.name)
         geometry = shape.geometry
+        if isinstance(geometry, BodyPatternIR):
+            chain = symbolic_cylinder_join_chain(geometry)
+            if chain is not None:
+                self.symbolic_cylinder_joins[id(geometry.source)] = chain
         if isinstance(geometry, FeatureMirrorIR) or (
             isinstance(geometry, BodyPatternIR) and geometry.has_feature_source
         ):
