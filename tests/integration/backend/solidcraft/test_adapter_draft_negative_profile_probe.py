@@ -94,7 +94,10 @@ def test_draft_named_negative_profile(native_case, native_session, native_query)
         faces = native_query(backend, "model.faces", {"body": "Slide"})["faces"]
         assert len(faces) == 6
         for axis, value, sign in (
-            (0, 24 - extent, -1), (0, 24, 1), (2, 0, -1), (2, 6, 1)
+            (0, 24 - extent, -1),
+            (0, 24, 1),
+            (2, 0, -1),
+            (2, 6, 1),
         ):
             normal = [sign if i == axis else 0 for i in range(3)]
             selected = [
@@ -237,8 +240,9 @@ def test_draft_detached_composition(
     count = ParameterIR("repeat_count", LiteralIR(3), "")
     root = (
         ShapeIR(
-            BodyPatternIR(combined, "linear", (count,), (15,), (0, 1, 0),
-                          source_step=0),
+            BodyPatternIR(
+                combined, "linear", (count,), (15,), (0, 1, 0), source_step=0
+            ),
             name="Stock",
         )
         if repeat
@@ -305,8 +309,7 @@ def test_draft_detached_composition(
             ]
             applied = json.loads(reply["result"]["content"][0]["text"])
             (pattern,) = [
-                row for row in commands
-                if row["command"] == "solid.pattern.rectangular"
+                row for row in commands if row["command"] == "solid.pattern.rectangular"
             ]
             assert pattern["params"]["features"] == [applied["name"]]
         verify(backend, 3, 3 if repeat else 1)
@@ -317,10 +320,12 @@ def test_draft_detached_composition(
         verify(backend, 3, stations)
         edits = [("draft_deg", "-3 deg", -3, stations)]
         if repeat:
-            edits.extend([
-                ("repeat_count", 2, -3, 2),
-                ("repeat_count", 3, -3, 3),
-            ])
+            edits.extend(
+                [
+                    ("repeat_count", 2, -3, 2),
+                    ("repeat_count", 3, -3, 3),
+                ]
+            )
         edits.append(("draft_deg", "3 deg", 3, stations))
         for name, expression, angle, stations in edits:
             result = native_query(
@@ -334,7 +339,10 @@ def test_draft_detached_composition(
 
 
 def test_draft_detached_composition_limits():
-    """Observe the current exact applied-source planning restrictions."""
+    """Given: A detached drafted additive tool and a patterned drafted cut.
+    When: Plan the additive repeat or the cut and repeat mirror group.
+    Then: The current explicit applied-source guards refuse both plans.
+    """
     joined = _detached_draft_tool("join", 3)
     additive = ShapeIR(
         BodyPatternIR(joined, "linear", (3,), (15,), (0, 1, 0), operation_ref=0)
