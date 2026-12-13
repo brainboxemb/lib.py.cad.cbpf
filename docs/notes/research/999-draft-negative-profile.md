@@ -92,3 +92,8 @@ Check both faces at sections on each side of the predicted shoulder,
 unchanged bottom/top and X bounds, closed volume and angle edits.
 Any solver refusal is evidence of a separate limitation; do not
 relax the required geometry. No change to public API or catalog.
+
+Run 49082520097 stopped in change classification: the DEV documentation
+merge raced the pull request event, so the checkout parents did not match
+its event base/head. No CAD case ran; retain all gates and retry on the
+current base with a fresh head.
