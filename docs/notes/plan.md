@@ -72,12 +72,17 @@ Complete Pi consumer-shaped research 49101097579 passed independently;
 no catalog migration or STEP acceptance implied. Independent Extended
 49101138563 is separate.
 
-Next proposed checkpoint (review only): #475 symbolic moved cylinder
-immediate applied rectangular join repeat, limited to an exclusive
-move chain and existing public signature. #1014 current public baseline
-49100751773 confirms the cylinder refusal and an already-working sphere
-cut repeat. Do not activate a new step or extend the sphere route on
-this evidence alone.
+## S160 candidate — symbolic cylinder join repeat
+
+Maintainer continuation at 17:02 UTC after the concrete bounded proposal
+is interpreted as approval. #475, Change 0428: immediate applied
+rectangular join repeat, limited to an exclusive relative move chain
+and existing public signature. Default XY, start alignment, no
+reversal or omission. #1014 public baseline 49100751773 confirms the
+cylinder refusal and already-working sphere cut repeat. Retain the
+existing sphere route. Candidate source and geometry evidence pending;
+do not claim acceptance before full Ready, owner integration, permanent
+primary and exact immutable archive.
 
 ## S158 accepted — ordinary patterned Boolean tools
 
