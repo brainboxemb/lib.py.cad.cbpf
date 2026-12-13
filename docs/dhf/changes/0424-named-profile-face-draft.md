@@ -83,3 +83,17 @@ The nominal consumer-specific mating clearance is separate.
 4. Full current-head Ready qualification, owner-policy merge,
    permanent primary and immutable archive before the next dependent
    step. No test assertion or qualification gate may be weakened.
+
+## Candidate checkpoints
+
+Focused source run 49084924033 passed: 1748 unit, 479 integration,
+seven architecture tests, static checks and active API contract.
+The initial lint/import ordering, Ruff format and exact topology
+diagnostics allowlist issues were corrected without weakening any
+assertion. Focused geometry/public run 49085051379 passed all eleven
+Draft cases including existing cardinal behavior, negative-offset
+named flanks, mixed cardinal/named distinct faces, duplicate actual
+face refusal and the public example. All affected module jobs passed.
+Research run 49084488059 independently measured the nominal socket,
+key and relief; sampled unilateral clearance 0.21–0.34 mm. Add a
+four-face neutral key regression on the product path before full Ready.

@@ -341,3 +341,112 @@ def test_named_and_cardinal_draft(duplicate, native_case, native_session):
         commands = [item.to_dict() for item in backend.last_commands]
         (draft,) = [row for row in commands if row["command"] == "solid.draft"]
         assert len(set(draft["params"]["faces"])) == 2
+
+
+@pytest.mark.verifies("VER-DRAFT-PROFILE-GEOMETRY", id="TEST-DRAFT-KEY-FOUR-FACES")
+def test_draft_four_named_key_faces(native_case, native_session, native_query):
+    """Given: A nominal six-sided key with an inclined foot and vertical neck.
+    When: Draft all four named flank and neck faces at the insertion angle.
+    Then: The shoulder, closed volume and unchanged planes agree after reopen.
+    """
+    output, command = native_case("draft_four_named_key_faces")
+    path = output / "model.sc"
+    center, outer, inner = -20, 33.2, 24
+    bottom, shoulder, top = 10.2, 12.25, 13.5
+    neck, foot, flare = 2.75, 3.775, 0.5
+    length = outer - inner
+    angle = -math.degrees(math.atan(0.1))
+    flank = 0.1 * math.sqrt(1 + flare**2)
+    neck_rate = 0.1
+    points = (
+        (center - foot, bottom),
+        (center + foot, bottom),
+        (center + neck, shoulder),
+        (center + neck, top),
+        (center - neck, top),
+        (center - neck, shoulder),
+    )
+    profile = ContourIR(
+        tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
+        tuple(LineSegmentIR(f"s{i}") for i in range(6)),
+    )
+    source = ShapeIR(
+        ExtrudeIR(
+            SketchIR("Key", Plane.YZ, (profile,), offset=outer),
+            length,
+            direction=Direction.NEGATIVE,
+        ),
+        name="Key",
+    )
+    model = ModelIR(
+        (
+            ShapeIR(
+                DraftIR(
+                    source,
+                    angle,
+                    ("s1", "s2", "s4", "s5"),
+                    ConstructionPlaneIR(Plane.YZ, (outer, 0, 0)),
+                    (-1, 0, 0),
+                ),
+                name="Key",
+            ),
+        )
+    )
+
+    def verify(backend):
+        (body,) = backend.measure()
+        assert body.name == "Key" and body.closed
+        delta = foot - neck
+        c = flank - neck_rate
+        expected = (
+            2 * (top - bottom) * (neck * length + neck_rate * length**2 / 2)
+            + (delta**2 * length + delta * c * length**2 + c**2 * length**3 / 3)
+            / flare
+        )
+        assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
+        assert body.minimum[0] == pytest.approx(inner, abs=1e-5)
+        assert body.maximum[0] == pytest.approx(outer, abs=1e-5)
+        assert body.minimum[2] == pytest.approx(bottom, abs=1e-5)
+        assert body.maximum[2] == pytest.approx(top, abs=1e-5)
+        samples = []
+        for x in (24.05, 29, 33.15):
+            d = outer - x
+            z_shoulder = shoulder + c * d / flare
+            assert z_shoulder < 12.5
+            for z in (10.3, z_shoulder - 0.05, z_shoulder + 0.05, 13.3):
+                half = max(
+                    neck + neck_rate * d, foot + flank * d - flare * (z - bottom)
+                )
+                for sign in (-1, 1):
+                    samples.append((x, z, sign, half))
+        hits = native_query(
+            backend,
+            "view.pick",
+            {
+                "bodies": ["Key"],
+                "clouds": False,
+                "rays": [
+                    {"origin": [x, center + sign * 20, z], "dir": [0, -sign, 0]}
+                    for x, z, sign, _ in samples
+                ],
+            },
+        )["hits"]
+        assert len(hits) == len(samples)
+        for hit, (x, z, sign, half) in zip(hits, samples, strict=True):
+            assert hit["point"] == pytest.approx([x, center + sign * half, z], abs=1e-5)
+        faces = native_query(backend, "model.faces", {"body": "Key"})["faces"]
+        assert len(faces) == 8
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        commands = [item.to_dict() for item in backend.last_commands]
+        (draft,) = [row for row in commands if row["command"] == "solid.draft"]
+        assert draft["params"]["body"] == "Key"
+        assert len(set(draft["params"]["faces"])) == 4
+        verify(backend)
+        backend.save(path)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        verify(backend)
