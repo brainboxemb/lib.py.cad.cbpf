@@ -14,7 +14,14 @@ from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyCopyIR, BodyMoveIR, BodyPatternIR, BooleanIR, Face, ShapeIR
+from cbpf.ir.shape import (
+    BodyCopyIR,
+    BodyMoveIR,
+    BodyPatternIR,
+    BooleanIR,
+    Face,
+    ShapeIR,
+)
 from cbpf.ir.sketch import Circle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Faces
