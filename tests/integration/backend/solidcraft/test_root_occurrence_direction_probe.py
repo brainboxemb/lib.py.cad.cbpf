@@ -1,0 +1,187 @@
+"""Research parent-axis direction and exact retained occurrence identities."""
+
+import pytest
+
+from cbpf.ir import BoxIR, ComponentIR, ModelIR, ShapeIR
+from cbpf.ir.component import OccurrenceIR, PlacementIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+
+
+@pytest.mark.parametrize("axis", [0, 1, 2])
+@pytest.mark.parametrize("sign", [1, -1])
+@pytest.mark.parametrize("initial_count", [1, 2])
+def test_root_occurrence_row_in_parent_axes(
+    axis, sign, initial_count, native_case, native_session, native_query
+):
+    """Given: A rotated first root placement, linked sibling and other definition.
+    When: Repeat in a signed parent axis and edit the saved dimensions and pose.
+    Then: Retain the exact source, unrelated placements and measured geometry.
+    """
+    output, command = native_case(f"root_occurrence_{axis}_{sign}_{initial_count}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(4), "mm")
+    offset = ParameterIR("offset_mm", LiteralIR(20), "mm")
+    part = ComponentIR(
+        "Part", (ShapeIR(BoxIR(6, 4, height), anchor="bottom", name="Block"),)
+    )
+    sibling = OccurrenceIR(part, "Sibling", inherit_pose=False)
+    other = ComponentIR(
+        "Other", (ShapeIR(BoxIR(3, 5, 2), anchor="bottom", name="OtherBlock"),)
+    )
+    sentinel = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 1), name="Sentinel")
+    model = ModelIR(
+        (
+            sentinel,
+            part,
+            sibling,
+            other,
+            PlacementIR(part, "at", (offset, 5, 0), (0, 0, 90)),
+            PlacementIR(sibling, "at", (0, 50, 0)),
+            PlacementIR(other, "at", (150, 0, 0)),
+        )
+    )
+    values = {
+        "height_mm": 4,
+        "offset_mm": 20,
+        "count_n": initial_count,
+        "pitch_mm": 15,
+    }
+    direction = tuple(sign if i == axis else 0 for i in range(3))
+    component = seed = sibling_id = other_component = other_id = feature = None
+
+    def inventory(backend):
+        entries = native_query(backend, "component.list", {})["components"]
+        nodes = {entry["id"]: entry for entry in entries}
+        assert len(entries) == len(nodes) == 3
+        assert set(nodes) == {0, component, other_component}
+        assert nodes[0]["bodies"] == ["Sentinel"]
+        observed = {}
+        for identity, name in ((component, "Block"), (other_component, "OtherBlock")):
+            node = nodes[identity]
+            assert node["parent"] == 0 and node["bodies"] == [name]
+            for item in node["occurrences"]:
+                occurrence = item["id"]
+                assert type(occurrence) is int and occurrence not in observed
+                observed[occurrence] = (identity, item)
+        children = [item["id"] for item in nodes[0]["children"]]
+        assert len(children) == len(observed)
+        assert set(children) == set(observed)
+        return observed
+
+    def stations():
+        x = values["offset_mm"]
+        count = values["count_n"]
+        pitch = values["pitch_mm"]
+        return sorted(
+            tuple(
+                base + i * pitch * d
+                for base, d in zip((x, 5, 0), direction, strict=True)
+            )
+            for i in range(count)
+        )
+
+    def verify(backend):
+        h = values["height_mm"]
+        expected = [
+            ((-1, 99, 0), (1, 101, 2), 8),
+            ((-3, 48, 0), (3, 52, h), 24 * h),
+            ((148.5, -2.5, 0), (151.5, 2.5, 2), 30),
+        ]
+        for x, y, z in stations():
+            expected.append(((x - 2, y - 3, z), (x + 2, y + 3, z + h), 24 * h))
+        measured = sorted(backend.measure(), key=lambda item: item.minimum)
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume, abs=1e-5)
+        observed = inventory(backend)
+        assert {seed, sibling_id, other_id} <= set(observed)
+        assert observed[other_id][0] == other_component
+        assert observed[sibling_id][0] == component
+        assert observed[sibling_id][1]["transform"][3][:3] == pytest.approx((0, 50, 0))
+        assert observed[other_id][1]["transform"][3][:3] == pytest.approx((150, 0, 0))
+        assert observed[seed][1]["transform"][3][:3] == pytest.approx(
+            (values["offset_mm"], 5, 0)
+        )
+        actual = []
+        for identity, (definition, item) in observed.items():
+            if identity in {other_id, sibling_id}:
+                continue
+            assert definition == component
+            transform = item["transform"]
+            assert transform[0][:3] == pytest.approx((0, 1, 0), abs=1e-5)
+            assert transform[1][:3] == pytest.approx((-1, 0, 0), abs=1e-5)
+            assert transform[2][:3] == pytest.approx((0, 0, 1), abs=1e-5)
+            actual.append(tuple(transform[3][:3]))
+        assert len(actual) == len(stations())
+        for point, expected_point in zip(sorted(actual), stations(), strict=True):
+            assert point == pytest.approx(expected_point, abs=1e-5)
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == "RootRow"
+        )
+        return observed
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        parts = {item.name: item for item in result.created_components}
+        component, seed = parts["Part"].component, parts["Part"].occurrence
+        other_component, other_id = parts["Other"].component, parts["Other"].occurrence
+        (linked,) = result.created_occurrences
+        sibling_id = linked.occurrence
+        assert linked.component == component
+        for key, unit in (("count_n", ""), ("pitch_mm", "mm")):
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": key, "expression": values[key], "unit": unit},
+            )
+        before = inventory(backend)
+        assert set(before) == {seed, sibling_id, other_id}
+        reply = native_query(
+            backend,
+            "solid.pattern.rectangular",
+            {
+                "occurrences": [[seed]],
+                "dir1": list(direction),
+                "count1": "count_n",
+                "spacing1": "pitch_mm",
+                "name": "RootRow",
+            },
+        )
+        feature = reply.get("feature")
+        assert type(feature) is int and feature >= 0, reply
+        after = verify(backend)
+        added = reply["occurrences"]
+        assert all(type(identity) is int for identity in added)
+        assert len(added) == len(set(added)) == initial_count - 1
+        assert set(added) == after.keys() - before.keys()
+        assert all(after[identity] == item for identity, item in before.items())
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("offset_mm", 35),
+            ("count_n", 4),
+            ("pitch_mm", 18),
+            ("height_mm", 6),
+            ("count_n", 1),
+            ("offset_mm", -10),
+            ("count_n", 3),
+            ("offset_mm", 20),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
