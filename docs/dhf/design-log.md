@@ -1,3 +1,14 @@
+# Step0167 — Ordered scalar Scale and rigid transformation composition (Candidate)
+
+[Change 0436](changes/0436-scale-transform-composition.md), #1053.
+S166 permanent and archive verified. Existing public signatures;
+stable box-rooted Scale/Move/Rotate history, affine authored origin
+and explicit derived length-by-factor operand roles. Preserve exact
+material identity and operation order; no rigid frame approximation,
+other geometry consumers, external datums, dynamic sets or runtime
+upgrade. Research #1051 run 49352460754 passed six affine replay cases.
+Product acceptance pending.
+
 # Step0166 — Editable positive material scaling (Accepted)
 
 [Change 0435](changes/0435-material-scale.md), #1048.
