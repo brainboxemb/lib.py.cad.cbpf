@@ -69,9 +69,7 @@ def test_split_keep_one_convex_half_space(
         partition = reply["feature"]
         (created,) = reply["created_bodies"]
         assert created not in {"Stock", "Sentinel"}
-        kept, discarded = (
-            ("Stock", created) if keep_sign > 0 else (created, "Stock")
-        )
+        kept, discarded = ("Stock", created) if keep_sign > 0 else (created, "Stock")
         reply = native_query(
             backend,
             "solid.remove",
@@ -81,9 +79,9 @@ def test_split_keep_one_convex_half_space(
         assert type(removal) is int and removal != partition
         assert reply["removed_bodies"] == [discarded]
         assert not reply["created_bodies"]
-        removal_name = native_query(
-            backend, "timeline.inspect", {"feature": removal}
-        )["name"]
+        removal_name = native_query(backend, "timeline.inspect", {"feature": removal})[
+            "name"
+        ]
         assert removal_name
         verify(backend)
         backend.save(design)
