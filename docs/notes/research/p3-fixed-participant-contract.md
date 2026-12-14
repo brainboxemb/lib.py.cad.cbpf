@@ -1152,3 +1152,27 @@ The three previously unlinked passing unit controls receive explicit
 criteria and TEST identities; no production logic or existing
 assertion changed in the activation commit. Exact S163 Ready evidence
 is still required. S164 remains design/research only.
+
+### Exact occurrence inventory and split recovery (2026-12-14)
+
+P3d [49296874380](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49296874380) at
+`930631bed87ca2d10ae1002cf64f94ea76559054` passed seven focused measured
+cases (7.68 s backend, 41.1 s total) on the reconciled S162 base.
+The three complete-set cases and all four editable-pose cases
+(initial count one/two, definition/first-root route) passed. The initial
+managed feature exists even at count one; exact generated occurrence IDs
+match the observed additions, and the original plus independent sibling
+remain unchanged in identity. Saved edits and reopening preserve the
+measured pose, bounds, volume and exact definition inventory. This is
+research evidence for a terminal placement producer, not an accepted API.
+
+Split recovery [49297114126](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49297114126)
+at `add8980328d43a5540fc5e60cde6a84964d3d51b` passed both focused cases
+(4.30 s backend, 59.7 s total). After a valid split, editing the plane to
+x = -2 or 22 reports the expected invalid intersection. Restoring x = 12
+recovers the same saved split feature, both closed results and exact
+bounds/volumes through reopening. The original failing singleton oracle
+remains in its separate probe; recovery is not evidence that the invalid
+intermediate state is a successful split. The initially missed plane and
+touching-plane cases remain unmeasured. The stale-base rejection and the
+classifier-only synchronization run are not counted as geometric evidence.
