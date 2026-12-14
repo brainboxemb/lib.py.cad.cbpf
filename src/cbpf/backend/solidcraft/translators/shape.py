@@ -18,6 +18,7 @@ from cbpf.backend.solidcraft.commands.mirror import (
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
+from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
     SheetFoldCommand,
@@ -68,7 +69,7 @@ from cbpf.ir.operations.history import material_dependencies
 from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.revolve import RevolveIR
-from cbpf.ir.scalar import add_scalar
+from cbpf.ir.scalar import add_scalar, scalar_value
 from cbpf.ir.shape import (
     AlignmentIR,
     AttachmentIR,
@@ -88,6 +89,7 @@ from cbpf.ir.shape import (
     PlasticIR,
     Reference,
     ScalarXYZ,
+    ScaleIR,
     ShapeIR,
     ShellIR,
     SplitIR,
@@ -226,6 +228,23 @@ class ShapeTranslator:
                 raise _copy_error(
                     "Joint cut requires an unconfigured, unannotated root result."
                 )
+            if isinstance(step.command, ScaleCommand) and (
+                index not in roots
+                or step.target is None
+                or step.tool is not None
+                or commands[step.target].result_role != "single"
+                or model.configuration is not None
+                or switches
+                or step.material is not None
+                or step.appearance is not None
+                or (
+                    owner is not None
+                    and (owner.material is not None or owner.appearance is not None)
+                )
+            ):
+                raise _copy_error(
+                    "Scale requires an unannotated terminal result and stable scalar source."
+                )
             if isinstance(step.command, SplitCommand) and (
                 index not in roots
                 or step.target is None
@@ -329,6 +348,7 @@ class ShapeTranslator:
         complete_sets: dict[int, tuple[ShapeIR, ...]] = {}
         joint_results: dict[int, tuple[ShapeIR, ...]] = {}
         split_results: dict[int, tuple[ShapeIR, ...]] = {}
+        scale_results: dict[int, tuple[ShapeIR, ...]] = {}
 
         def joint_dependencies(node: ShapeIR) -> tuple[ShapeIR, ...]:
             members: list[ShapeIR] = []
@@ -374,6 +394,8 @@ class ShapeTranslator:
                 joint_results[key] = joint_dependencies(node)
             if isinstance(geometry, SplitIR):
                 split_results[key] = joint_dependencies(node)
+            if isinstance(geometry, ScaleIR):
+                scale_results[key] = joint_dependencies(node)
             for dependency in material_dependencies(node):
                 visit(dependency)
 
@@ -390,6 +412,7 @@ class ShapeTranslator:
             and not complete_sets
             and not joint_results
             and not split_results
+            and not scale_results
         ):
             return
         incoming: dict[int, int] = {}
@@ -442,6 +465,12 @@ class ShapeTranslator:
                 for node in members
             ):
                 raise _copy_error("Split dependencies require exclusive authored use.")
+        for members in scale_results.values():
+            if any(
+                paths.get(id(node)) != 1 or incoming.get(id(node)) != 1
+                for node in members
+            ):
+                raise _copy_error("Scale dependencies require exclusive authored use.")
 
     def validate_copy_groups(self, groups: list[ModelIR]) -> None:
         """Reject shared copy dependencies across separately executed groups."""
@@ -724,6 +753,42 @@ class ShapeTranslator:
                 _PlanContext(self, commands, copies),
                 self._extrude.translate,
             )
+        if isinstance(geometry, ScaleIR):
+            if parent != (0, 0, 0) or not _stable_scale_source(geometry.source):
+                raise _copy_error(
+                    "Scale requires a stable unannotated box source in its owner frame."
+                )
+            factors = (
+                geometry.factor
+                if isinstance(geometry.factor, tuple)
+                else (geometry.factor,)
+            )
+            values = tuple(scalar_value(value) for value in factors)
+            if not all(1e-9 < value < 1e6 for value in values):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "SolidCraft scale factors require 1e-9 < factor < 1e6.",
+                    "backend_translation",
+                )
+            if isinstance(geometry.factor, tuple):
+                x, y, z = geometry.factor
+                wire: float | str | tuple[float | str, float | str, float | str] = (
+                    native_scalar(x, ""),
+                    native_scalar(y, ""),
+                    native_scalar(z, ""),
+                )
+            else:
+                wire = native_scalar(geometry.factor, "")
+            source = self._realize(geometry.source, parent, commands, copies)
+            commands.append(
+                PlannedCommand(
+                    ScaleCommand(
+                        wire, geometry.origin, all(value == 1 for value in values)
+                    ),
+                    source,
+                )
+            )
+            return len(commands) - 1
         if isinstance(geometry, SplitIR):
             if parent != (0, 0, 0) or not _stable_split_source(geometry.source):
                 raise _copy_error(
@@ -1282,3 +1347,21 @@ def _stable_split_source(shape: ShapeIR) -> bool:
             and geometry.direction in (None, Direction.POSITIVE)
             and geometry.taper_deg == 0
         )
+
+
+def _stable_scale_source(shape: ShapeIR) -> bool:
+    """Require a stable scalar box history, not an observed singleton."""
+    while True:
+        if (
+            shape.material is not None
+            or shape.appearance is not None
+            or shape.feature_name is not None
+            or shape.operation_name is not None
+            or shape.feature_suppressed
+        ):
+            return False
+        geometry = shape.geometry
+        if isinstance(geometry, BodyMoveIR):
+            shape = geometry.source
+            continue
+        return isinstance(geometry, BoxIR)

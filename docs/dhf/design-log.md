@@ -1,3 +1,36 @@
+# Step0166 — Editable positive material scaling (Candidate)
+
+[Change 0435](changes/0435-material-scale.md), #1048.
+Maintainer-approved Scale target, first bounded fixed-point scalar
+implementation. Same material receiver, uniform or XYZ unitless
+positive expressions and fixed owner-local pivot. Box and relative
+moves only, terminal use; preserve identity even at factor one.
+Neutral ScaleIR, existing material ledger and exact SolidCraft effects
+and owner inventory; no new registry. Pinned production SCPF
+0baee90cba948910821673293c2c58b8c58673f5 has no equivalent public API;
+no production, consumer or runtime changes. General side selection,
+associative pivots, downstream geometry and dynamic sets remain open.
+Candidate acceptance and permanent archive are pending.
+
+# Step0165 — Editable complete material partition (Accepted)
+
+[Change 0434](changes/0434-material-partition.md), #1044, #1046.
+Public `Shape.split(plane)` consumes one exact source and retains the
+complete terminal material partition. Standard and transformed planes
+retain length and angle expressions, owner-local geometry and linked
+definitions. Neutral SplitIR and existing execution ledger; one managed
+SolidCraft split and independent owner inventory. Stable box or bounded
+single closed XY extrusion histories; no side selectors, keep modes,
+scalar continuation or MitCAD lowering. Pinned production SCPF
+0baee90cba948910821673293c2c58b8c58673f5 has no equivalent public
+contract; no production changes, consumer migration or runtime upgrade.
+Ready 49340599061 and permanent 49342210523 passed: 2137 unit,
+490 integration, 539 tooling, 7 architecture, 801 SolidCraft.
+Accepted DEV fe3ee09f, evidence 5e781f82 and immutable snapshot f0983202
+verified. [S165 review](history/reviews/step0165-material-partition.md).
+Next: oriented side retention/selection research and fixed scalar Scale;
+dynamic side participation remains blocked (#1032).
+
 # Step0164 — Root occurrence pattern (Accepted)
 
 [Change 0433](changes/0433-root-occurrence-pattern.md), #947, #1041.
@@ -17,8 +50,7 @@ seven architecture and 24 measured SolidCraft cases. Full Ready
 49324194181 and permanent 49332358945 passed. Accepted DEV 33250bc60,
 published evidence ef4559d9 and exact snapshot ba29a81b verified.
 [S164 review](history/reviews/step0164-root-occurrence-pattern.md).
-Next P3e Split design: [Change 0434](changes/0434-material-partition.md),
-#1044. Its implementation is not yet accepted.
+P3e Split followed as [Change 0434](changes/0434-material-partition.md).
 
 # Step0163 — Multi-body material operations (Accepted)
 

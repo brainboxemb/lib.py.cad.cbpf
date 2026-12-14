@@ -479,6 +479,12 @@ def _default_matches(actual: str, spec: dict[str, Any]) -> bool:
         ):
             raise ValueError("Invalid symbolic default")
         return actual == expected
+    if spec.get("default_kind") == "tuple":
+        expected = spec["default"]
+        if not isinstance(expected, list):
+            raise ValueError("Tuple default requires a YAML sequence")
+        value = ast.literal_eval(actual)
+        return isinstance(value, tuple) and value == tuple(expected)
     return ast.literal_eval(actual) == spec["default"]
 
 
@@ -504,6 +510,8 @@ def _syntax(op: dict[str, Any]) -> str:
         default = ""
         if "default" in p:
             value = p["default"]
+            if p.get("default_kind") == "tuple":
+                value = tuple(value)
             default = (
                 f"={value}" if p.get("default_kind") == "symbol" else f"={value!r}"
             )

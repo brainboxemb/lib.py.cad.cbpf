@@ -23,6 +23,7 @@ from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
 from cbpf.backend.solidcraft.commands.revolve import RevolveCommand
+from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
     SheetHemCommand,
@@ -330,7 +331,7 @@ class SolidExecutor:
                 perforation_before = self._sheets.observe_flat_pattern(target)
             fixed_owner_before = None
             fixed_owner_after = None
-            if step.fixed_targets or isinstance(command, SplitCommand):
+            if step.fixed_targets or isinstance(command, (SplitCommand, ScaleCommand)):
                 fixed_owner_before = observe_fixed_owner(
                     native_payload(
                         session.call(

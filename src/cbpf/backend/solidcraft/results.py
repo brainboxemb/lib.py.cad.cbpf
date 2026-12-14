@@ -24,6 +24,7 @@ from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
 from cbpf.backend.solidcraft.commands.revolve import RevolveCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
+from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
     SheetFlangeCommand,
@@ -125,6 +126,35 @@ def validate_transition(
         ):
             raise _invalid("Invalid partition component owner.")
         transition = _split_transition(response, target, live, completed)
+        _verify_fixed_owner_transition(
+            0 if native_owner is None else native_owner,
+            live,
+            completed,
+            transition,
+            fixed_owner_before,
+            fixed_owner_after,
+        )
+        return transition
+    if isinstance(command, ScaleCommand):
+        if (
+            target is None
+            or command.body_name != target
+            or tool is not None
+            or expected_name is not None
+            or dependent is not None
+            or named_feature
+            or join_required
+            or sheet_history
+            or expected_new_bodies != 1
+            or fixed_owner_before is None
+            or fixed_owner_after is None
+        ):
+            raise _invalid("Invalid scale material scope.")
+        if native_owner is not None and (
+            type(native_owner) is not int or native_owner <= 0
+        ):
+            raise _invalid("Invalid scale component owner.")
+        transition = _scale_transition(command, response, target, live, completed)
         _verify_fixed_owner_transition(
             0 if native_owner is None else native_owner,
             live,
@@ -600,6 +630,29 @@ def _sheet_rule_names(response: dict[str, Any]) -> set[str]:
             raise _invalid("Invalid native sheet rule inventory.")
         names.add(name.casefold())
     return names
+
+
+def _scale_transition(
+    command: ScaleCommand,
+    response: dict[str, Any],
+    target: str,
+    live: Set[str],
+    completed: Set[str],
+) -> ValidatedTransition:
+    """Preserve exactly the receiver and its managed transform identity."""
+    observed = normalize_response(response)
+    changed = set(observed.changed)
+    if (
+        target not in live
+        or live & completed
+        or observed.created
+        or observed.removed
+        or (changed != {target} and not (command.identity and not changed))
+        or set(observed.bodies) != live | completed
+    ):
+        raise _invalid("Invalid material scale effects.")
+    identity = feature_identity(response, "Missing managed scale feature identity.")
+    return ValidatedTransition((target,), (target,), identity, None)
 
 
 def _split_transition(
