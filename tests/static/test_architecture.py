@@ -734,6 +734,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "ir/component.py": {
+            "cbpf.ir.operations.history",
             "math",
             "cbpf.shared.geometry.anchor_frame",
             "cbpf.shared.geometry.anchor",
@@ -1850,6 +1851,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/plan.py": {
+            "cbpf.backend.solidcraft.commands.extrude",
             "cbpf.backend.solidcraft.commands.cone",
             "cbpf.backend.solidcraft.commands.mirror",
             "cbpf.backend.solidcraft.commands.pattern",
