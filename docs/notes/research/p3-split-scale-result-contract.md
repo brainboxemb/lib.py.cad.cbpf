@@ -106,6 +106,17 @@ checks the pinned original/created-name rule and binds the cut using
 that rule, with no geometry-based selection. General multi-piece side
 membership and component-local frames remain unverified.
 
+[49308835673](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49308835673)
+at `81c02e42af12751a9bc455ab7d2dabbc89b648f8` also passed all nine
+cases. The four downstream-binding cases now explicitly prove the
+positive side retains the original Stock identity and the negative
+side has the sole newly created identity, for both normal signs.
+They bind the selected cut to those identities, then independently
+verify the two geometric sides, exact removal and saved replay.
+No name suffix or geometry lookup is used to bind the cut. This
+supports a bounded adapter rule for two-piece plane splits, not a
+general stable member-selector guarantee.
+
 ## 3. P3f: Scale
 
 [49294443103](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49294443103)
