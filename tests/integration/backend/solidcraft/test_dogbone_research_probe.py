@@ -25,8 +25,12 @@ def test_dogbone_blind_pocket_saved_edits(
     """
     output, command = native_case(f"dogbone_pocket_{style}_{selection}")
     design = output / "model.sc"
-    plate = ShapeIR(BoxIR(40, 30, 10), position=(20, 15, 0), anchor="bottom", name="Plate")
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(60, 0, 0), anchor="bottom", name="Sentinel")
+    plate = ShapeIR(
+        BoxIR(40, 30, 10), position=(20, 15, 0), anchor="bottom", name="Plate"
+    )
+    witness = ShapeIR(
+        BoxIR(2, 2, 2), position=(60, 0, 0), anchor="bottom", name="Sentinel"
+    )
     model = ModelIR((plate, witness))
     feature = None
 
