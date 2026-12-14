@@ -184,9 +184,7 @@ def test_fixed_scale_follows_symbolic_factors_and_source_height(
                 "parameters.add",
                 {"name": key, "expression": values[key], "unit": ""},
             )
-        arguments = (
-            {"factors": list(names)} if anisotropic else {"factor": "factor_x"}
-        )
+        arguments = {"factors": list(names)} if anisotropic else {"factor": "factor_x"}
         reply = native_query(
             backend,
             "solid.scale",
