@@ -1298,9 +1298,7 @@ def _place(
     register_placement(target, action)
 
 
-def _require_before_pattern(
-    source: ComponentIR | OccurrenceIR, operation: str
-) -> None:
+def _require_before_pattern(source: ComponentIR | OccurrenceIR, operation: str) -> None:
     if any(
         isinstance(root, OccurrencePattern) and root.to_ir().source is source
         for root in active_owner_roots(required=False)
