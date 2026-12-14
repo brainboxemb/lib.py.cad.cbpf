@@ -1477,3 +1477,33 @@ the previous scalar Move refusal and all negative scope assertions.
 
 No normative files, public signatures, active marker or immutable
 snapshots are changed by this proposal.
+
+
+### Full lifetime oracle and bounded candidate evidence
+
+Research-only #1026 at `bed3e28cd34963f43b3b1ae3e5501cc63bd1dc69`,
+[run 49229088201](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49229088201):
+static checks passed. The grouped oracle ran all six independent
+scenarios before reporting failure, because the draft runner stops on
+the first failing test. Five exact failed expectations were reported:
+retained-handle old operand, recreated-handle old operand, retained-handle
+old final root, recreated-handle old final root, and duplicate empty
+root. The independent nonconsuming copy control passed. Current result
+and historical feature lookups checked before the individual stale
+assertions also passed. All five failures are missing expected
+ForgeError diagnostics, not unexpected runtime crashes. The retained
+research oracle does not change any accepted test or product source.
+
+Two intermediate research runs stopped at formatting and the required
+Given/When/Then test description respectively; both were corrected.
+The final diagnostic uses a newline-separated message so the CI log
+does not abbreviate the individual failed expectations.
+
+Candidate #1027 at `b5ca49c53789b443287179cb64027539393045ea`,
+[run 49228577175](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49228577175):
+1884 unit tests, 479 source integration, seven architecture and 11/11
+focused SolidCraft cases passed. The earlier rectangular producer name
+is now refused, consistent with the previously reviewed unnamed-set
+boundary; all four name/appearance combinations pass. A complete primary
+draft feedback request was committed separately at `681cf29f`.
+This does not change the active milestone or initiate Ready acceptance.
