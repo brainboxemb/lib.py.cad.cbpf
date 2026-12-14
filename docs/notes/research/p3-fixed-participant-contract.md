@@ -29,8 +29,11 @@ with an independent intersecting sentinel.
 | Earlier cut consumes A | 49254430167: targets reports unknown body A | Fixed body-name selection cannot follow an absent authored result |
 | Earlier cut splits A | 49255257831: a split member retains 100 mm³ instead of the expected 80 mm³ | Fixed names do not select all current members of the earlier result |
 | Earlier cut consumes A using participants | 49255824498: same unknown body A error | Changing the selection field is not a solution |
+| Earlier cut splits A using participants | 49256137883: same 100 instead of 80 mm³ | The alternate selection field also silently misses new material |
 
-All failing geometry assertions remain on the research branch. Do not
+All four failing geometry assertions remain on the research branch.
+Issue #1032 tracks the broader dynamic participation capability separately
+from the individual member selection in #1030. Do not
 reinterpret a replay error as success or reconstruct the feature after
 each parameter edit. The distinction between fixed authored roots,
 complete current membership and one persistent logical member is essential.
