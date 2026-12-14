@@ -47,11 +47,15 @@ and do not enable external face/datum operations by removing existing
 guards. No additional Shape roots, material result types or registries.
 
 Initial scope: stable Box with exclusive ordered Move/Rotate/Scale
-history, root owner, uniform and XYZ factors. Include repeated centre and
-vertex Scale in either order and subsequent rigid transforms. Shared
-component definitions are conditional on separate evidence proving
-definition-local construction before captured occurrence placement.
-Post-placement editing is not part of the proposed first contract.
+history, uniform and XYZ factors, root owner or unannotated root-level
+component definition including linked occurrences. Include repeated
+centre and vertex Scale in either order and subsequent rigid transforms.
+Build definition geometry before captured occurrence placement, as the
+existing AssemblyExecutor does. Both centre and vertex cases in this
+order passed #1069. Do not support editing an already placed definition
+via owner-local direct commands: SolidCraft 0.61.0 specifies world-space
+solid.move origin and axis. The retained post-placement test demonstrates
+the mismatch if owner-local coordinates are sent after placement.
 Curved-primitive centre support uses the same public selector in a later
 bounded extension; no generic curved vertex or arbitrary topology support.
 Dynamic sets, downstream Boolean/pattern/modifier use, presentation,
@@ -86,6 +90,13 @@ products; preserve declaration identities and inferred or explicit units.
 Compute only required relative points. Do not recursively expand absolute
 point expressions through a separate transform graph, create artificial
 input parameters, or evaluate an edit-dependent point to a fixed number.
+The pinned SolidCraft 0.61.0 move LengthExpr schema documents a maximum
+of 4096 characters per expression. The adapter must explicitly detect
+unsupported generated expressions before issuing geometry commands;
+never truncate, substitute initial values, or introduce hidden input
+parameters just to fit the limit. The long-chain probe #1068 measures
+whether the runtime also enforces that schema boundary. Further
+expression-sharing/lowering design is independent if required.
 Keep the existing fixed XYZ serialization; give associated selectors
 typed, distinguishable neutral serialization. Keep source and lineage
 exactly one same-receiver transform.
@@ -124,8 +135,8 @@ Other adapters continue to reject unsupported Scale.
    after affine history; centre/vertex in both orders; XYZ rotations and
    explicit/inferred units; length, width, height, displacement, rotation
    and factor edits, factor-one, saved reopening; coincident witness and
-   exact owner/feature identity. Component cases only if verified and
-   included in approved scope.
+   exact owner/feature identity. Shared-definition cases from #1069, preserving both rigid occurrence
+   poses and exact receiver despite duplicate authored labels.
 5. Update public API/specification/verification, documented examples and
    changelog, compare existing behavior, run focused cheap checks then
    complete Ready acceptance, controlled DEV merge, fresh permanent
@@ -139,8 +150,9 @@ Other adapters continue to reject unsupported Scale.
 | #1065 / 49376300749 | All eight edge-qualified Box corners after affine history and coincident witness |
 | #1066 / 49376774196 | Asymmetric frustum centre followed by derived-origin rotation |
 | #1068 / 49384678176 | Four repeated pivot cases using generated neutral expressions, inferred/explicit units and three-axis rotation |
-| #1069 / 49384877396 | Post-placement linked definition case failed independent geometry; owner construction order under investigation |
-| #1070 | Oriented asymmetric frustum with generated neutral support expressions; result pending |
+| #1069 / 49385807906 | Both centre/vertex definition-before-placement cases passed; retained post-placement centre rotation failed after scale stage passed (vertex post-placement not reached) |
+| #1070 / 49386086615 | Generated oriented asymmetric frustum support expressions and saved edits passed |
+| #1068 follow-up | Generated expression-length boundary test pending |
 
 Keep research branches unmerged. This proposal is not evidence that the
 public candidate works or that all geometry and owners are supported.
