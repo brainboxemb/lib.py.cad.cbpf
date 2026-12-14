@@ -203,3 +203,50 @@ parameter-moved stable scalar roots that initially have no cutter
 contact. Both preserve exact authored participation after saved edits.
 The prototype remains draft: no neutral joint operation, public
 signature or production executor integration has been implemented.
+
+
+## Neutral joint material operation prototype (2026-12-14)
+
+The next continuation developed the same research draft #1031 into an
+end-to-end neutral model and SolidCraft adapter candidate. This is a
+design prototype, not approval of a public API or a new numbered step.
+The neutral `JointCutIR(targets, tool)` retains an ordered tuple of
+equal-status authored results and a separate tool. It supplies no
+single receiver lineage, origin or body datum. Material dependency
+traversal includes every operand; owner validation rejects repeated
+consumption, including across independent definitions. Linked
+occurrences reference a definition rather than duplicating its
+authored material. No SolidCraft identity is stored in this type.
+
+The SolidCraft plan has explicit ordered fixed-target indices, distinct
+from scalar target/tool and complete-set demand. Its terminal joint
+result role does not depend on observed cardinality. The first adapter
+scope is stable independent Box roots (including relative moves),
+a finite positive XY rectangular sketch tool, and an unannotated,
+unconfigured root result. The existing executor resolves the current
+handles with the shared ledger, binds one extrusion and validates
+its complete effects before one ownership transition. No temporary
+tool bodies or new executor route. Preserve the refusal of dynamic
+pattern membership and cardinality-changing upstream histories.
+
+Focused run 49260119958 at 0d46e9eb passed 1988 unit tests,
+479 source integration, seven architecture and all ten selected
+measured cases: the five earlier direct-command controls and five
+new neutral-to-adapter cases. These include initial partial cut,
+split/consume, empty selected result, empty entire model and initially
+noncontacting independently moved roots, with saved replay and exact
+volumes and bounds. Source tests verify dependency order, parameter
+discovery, distinct identity, shared material rejection, terminal
+scope even at a singleton pattern, exact planned command and explicit
+Mitcad refusal. The neutral serialization is unchanged by planning
+and execution. Public authoring remains unchanged.
+
+The exact import audit required two new internal dependencies:
+ir/component.py -> ir/operations/history.py and SolidCraft plan.py
+-> SolidCraft commands/extrude.py. No direction or package-layer
+rule was relaxed. Formatting, lint and an invalid one-axis rectangular
+pattern test fixture were corrected; the latter now uses valid linear
+patterns, including count one, and retains the intended refusal.
+The later dependency/reference tests and independent mixed-primitive
+research must be checked at their own revisions before any scope or
+readiness claim. No automatic merge or milestone publication.
